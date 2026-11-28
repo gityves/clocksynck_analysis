@@ -10885,3 +10885,22 @@ normal primary data, inventory of 2026-10-10), adult donors, a donor counted for
   types hours apart. Fine types need expression from a new Census query (clock genes plus companion genes; A408's query
   took 4.3 h for 375k cells x 673 genes).
 <!-- src: paper/exploratory/celltype_organ_atlas/output/{step0_organs,step0_types}.csv -->
+
+## A428 (scored 2026-11-28; BLIND for every within-pair adjustment; one scoring run, 0.2 min): PER1 and RORA are lower in tumours than in their own adjacent normal beyond the stress programme and cis copy number (H428.1 holds for PER1, PER3, RORA); 17p13 / 1p36 copy loss explains about a tenth of the PER1 and PER3 deficits (H428.2 holds, at the generic dosage slope); the stress programme a third of PER1's; PER3 is not robust to purity
+619 of 621 A221 pairs (13 projects) with GISTIC; unadjusted differences reproduce A221. Random effects over projects (HKSJ).
+| gene | unadjusted Delta (log2) | adjusted a (95 %) | stress share (fraction) | copy-number share (fraction) | companion a q05 / median | Holm p | purity-adjusted a (95 %) |
+|---|---|---|---|---|---|---|---|
+| PER1 | -1.070 | -0.607 (-0.953 to -0.261) | -0.382 (36 %) | -0.119 (11 %) | -0.057 / +0.215 | 0.0024 | -0.809 (-1.394 to -0.224) |
+| PER3 | -0.719 | -0.473 (-0.869 to -0.077) | -0.104 (15 %) | -0.099 (14 %) | -0.277 / +0.093 | 0.0115 | -0.091 (-0.818 to 0.636) |
+| RORA | -0.656 | -0.576 (-0.822 to -0.329) | -0.013 (2 %) | -0.025 (4 %) | -0.278 / +0.105 | 0.0004 | -0.767 (-1.264 to -0.269) |
+- **H428.2:** cis copy-number slope PER1 0.355 (0.243 to 0.467; positive in 13 of 13 projects), PER3 0.429 (0.166 to 0.693);
+  generic dosage slope of the companions 0.31-0.33: dosage is ordinary, and copy loss accounts for 11 % / 14 % of the deficits.
+- **Stress signature in normals:** PER1 correlates with the immediate-early score among adjacent normals, r 0.32 (0.22 to
+  0.42), positive in 13 of 13 projects.
+- **Other genes (adjusted a):** CRY2 -0.565 and TEF -0.616 below 0 but not after purity adjustment; NR1D1 +0.438; ARNTL,
+  CLOCK, NPAS2, PER2, NR1D2, DBP, CIART, CRY1 include 0. Heterogeneity across projects is high (I^2 0.83-0.94).
+**Reading.** PER1's tumour deficit is part stress-responsive (a third), part 17p13 co-loss with TP53 (a tenth), and about
+-0.6 log2 remains beyond both and beyond decile-matched genes, also in the pure-tumour (purity-adjusted) contrast. RORA's
+deficit is neither stress nor copy number and survives purity. PER3, CRY2 and TEF deficits follow tumour composition. So the
+common level change of tumours is lower PER1 and RORA; the stress and copy-number routes are real but minor.
+<!-- src: paper/exploratory/A428_clock_levels_stress_cn/output/{pooled,tests,purity_sensitivity,normals_per1_vs_ieg,coverage}.csv -->
