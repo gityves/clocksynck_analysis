@@ -13876,6 +13876,8 @@ beta_g mean(y_hat_g) is the part of the A428 deficit explained by a damped tumou
 damping signature (pooled beta mean(y_hat_g)); the pooled beta against A304's gain (1 - G expected).
 **Limits.** y_hat inherits the GTEx waveform's fit to adjacent tissue and the projection noise of 13 genes (attenuating beta
 towards 0, which makes the sampling share conservative, i.e. smaller); the reliability of the leave-gene-out state is
-reported (split-half of the 13 genes) with the attenuation-corrected beta beside.
+reported (split-half of the 13 genes) with the attenuation-corrected beta beside. Attenuation shrinks the sampling share and so
+favours H430.1; H430.1 therefore holds only if m_g stays below 0 also with the attenuation-corrected beta (m_g recomputed as
+the A428 adjusted a minus corrected beta mean(y_hat), its SE from the pooled fit).
 **Stop rule.** One scoring run. **Code:** `paper/exploratory/A428_clock_levels_stress_cn/scripts/a430.py`; output
 `output/a430/`.
