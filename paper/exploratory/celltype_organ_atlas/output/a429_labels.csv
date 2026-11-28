@@ -1,0 +1,593 @@
+organ,census_cell_type,fine_type,family,donors_fine,datasets_fine,donors_label,datasets_label,role,enters,note
+colon,BEST4+ colonocyte,BEST4+ colonocyte,parenchyma/epithelial,4,1,4,1,excluded,False,< 20 donors
+colon,BEST4+ enterocyte,BEST4+ enterocyte,parenchyma/epithelial,16,3,16,3,excluded,False,own row
+colon,Langerhans cell,Langerhans cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+colon,M cell of gut,M cell of gut,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+colon,T follicular helper cell,T follicular helper cell,parenchyma/epithelial,7,1,7,1,excluded,False,< 20 donors
+colon,TREM2-positive macrophage,TREM2-positive macrophage,myeloid/blood,1,1,1,1,excluded,False,< 20 donors
+colon,abnormal cell,abnormal cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+colon,afferent neuron,afferent neuron,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+colon,alternatively activated macrophage,alternatively activated macrophage,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+colon,alveolar macrophage,alveolar macrophage,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+colon,capillary endothelial cell,capillary endothelial cell,stromal-vascular,3,2,3,2,excluded,False,< 20 donors
+colon,classical monocyte,classical monocyte,myeloid/blood,1,1,1,1,excluded,False,< 20 donors
+colon,colon endothelial cell,colon endothelial cell,stromal-vascular,2,1,2,1,excluded,False,< 20 donors
+colon,colon epithelial cell,colon epithelial cell,parenchyma/epithelial,7,1,7,1,excluded,False,< 20 donors
+colon,colon macrophage,colon macrophage,myeloid/blood,5,2,5,2,excluded,False,< 20 donors
+colon,conventional dendritic cell,conventional dendritic cell,myeloid/blood,7,4,7,4,excluded,False,< 20 donors
+colon,dendritic cell,dendritic cell,myeloid/blood,3,2,3,2,excluded,False,< 20 donors
+colon,"dendritic cell, human","dendritic cell, human",myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+colon,early colonocyte,early colonocyte,parenchyma/epithelial,8,1,8,1,excluded,False,less differentiated; not merged with colonocyte
+colon,endocrine cell,endocrine cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+colon,endothelial cell,endothelial cell,stromal-vascular,14,2,14,2,excluded,False,< 20 donors
+colon,endothelial cell of artery,endothelial cell of artery,stromal-vascular,5,2,5,2,excluded,False,< 20 donors
+colon,endothelial cell of lymphatic vessel,endothelial cell of lymphatic vessel,stromal-vascular,3,1,3,1,excluded,False,< 20 donors
+colon,enteric neuron,enteric neuron,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+colon,enterochromaffin-like cell,enterochromaffin-like cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+colon,enterocyte of epithelium of large intestine,enterocyte of epithelium of large intestine,parenchyma/epithelial,6,2,6,2,excluded,False,< 20 donors
+colon,enteroendocrine cell,enteroendocrine cell,parenchyma/epithelial,3,2,3,2,excluded,False,< 20 donors
+colon,enteroendocrine cell of colon,enteroendocrine cell of colon,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+colon,enteroglial cell,enteroglial cell,parenchyma/epithelial,6,2,6,2,excluded,False,< 20 donors
+colon,erythrocyte,erythrocyte,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+colon,erythroid lineage cell,erythroid lineage cell,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+colon,fibroblast of gingiva,fibroblast of gingiva,stromal-vascular,2,1,2,1,excluded,False,< 20 donors
+colon,fibroblastic reticular cell,fibroblastic reticular cell,stromal-vascular,1,1,1,1,excluded,False,< 20 donors
+colon,follicular dendritic cell,follicular dendritic cell,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+colon,glial cell,glial cell,parenchyma/epithelial,11,2,11,2,excluded,False,< 20 donors
+colon,interneuron,interneuron,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+colon,intestinal enteroendocrine cell,intestinal enteroendocrine cell,parenchyma/epithelial,2,2,2,2,excluded,False,< 20 donors
+colon,intestinal tuft cell,intestinal tuft cell,parenchyma/epithelial,3,2,3,2,excluded,False,< 20 donors
+colon,large intestine goblet cell,large intestine goblet cell,parenchyma/epithelial,3,1,3,1,excluded,False,< 20 donors
+colon,leukocyte,leukocyte,myeloid/blood,6,1,6,1,excluded,False,< 20 donors
+colon,malignant cell,malignant cell,parenchyma/epithelial,2,1,2,1,excluded,False,< 20 donors
+colon,mesenchymal stem cell,mesenchymal stem cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+colon,mesothelial cell,mesothelial cell,stromal-vascular,0,0,0,0,excluded,False,< 20 donors
+colon,monocyte,monocyte,myeloid/blood,9,3,9,3,excluded,False,< 20 donors
+colon,motor neuron,motor neuron,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+colon,myeloid cell,myeloid cell,myeloid/blood,1,1,1,1,excluded,False,< 20 donors
+colon,myeloid dendritic cell,myeloid dendritic cell,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+colon,myeloid leukocyte,myeloid leukocyte,myeloid/blood,2,1,2,1,excluded,False,< 20 donors
+colon,myofibroblast cell,myofibroblast cell,stromal-vascular,13,3,13,3,excluded,False,< 20 donors
+colon,neoplastic cell,neoplastic cell,parenchyma/epithelial,2,1,2,1,excluded,False,< 20 donors
+colon,neuroblast (sensu Vertebrata),neuroblast (sensu Vertebrata),parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+colon,neuron,neuron,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+colon,neutrophil,neutrophil,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+colon,paneth cell,paneth cell,parenchyma/epithelial,2,1,2,1,excluded,False,< 20 donors
+colon,paneth cell of colon,paneth cell of colon,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+colon,pericyte,pericyte,stromal-vascular,8,3,8,3,excluded,False,< 20 donors
+colon,plasmacytoid dendritic cell,plasmacytoid dendritic cell,myeloid/blood,10,1,10,1,excluded,False,< 20 donors
+colon,primordial germ cell,primordial germ cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+colon,professional antigen presenting cell,professional antigen presenting cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+colon,progenitor cell,progenitor cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+colon,progenitor cell of endocrine pancreas,progenitor cell of endocrine pancreas,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+colon,reticular cell,reticular cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+colon,secretory cell,secretory cell,parenchyma/epithelial,7,1,7,1,excluded,False,< 20 donors
+colon,smooth muscle cell,smooth muscle cell,stromal-vascular,2,1,2,1,excluded,False,< 20 donors
+colon,stromal cell,stromal cell,stromal-vascular,11,3,11,3,excluded,False,< 20 donors
+colon,tuft cell,tuft cell,parenchyma/epithelial,5,2,5,2,excluded,False,< 20 donors
+colon,tuft cell of colon,tuft cell of colon,parenchyma/epithelial,7,3,7,3,excluded,False,< 20 donors
+colon,tuft cell of small intestine,tuft cell of small intestine,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+colon,type D enteroendocrine cell,type D enteroendocrine cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+colon,type EC enteroendocrine cell,type EC enteroendocrine cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+colon,type L enteroendocrine cell,type L enteroendocrine cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+colon,type N enteroendocrine cell,type N enteroendocrine cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+colon,vascular associated smooth muscle cell,vascular associated smooth muscle cell,stromal-vascular,3,1,3,1,excluded,False,< 20 donors
+colon,vein endothelial cell,vein endothelial cell,stromal-vascular,7,2,7,2,excluded,False,< 20 donors
+colon,plasma cell,lymphocytes,lymphocyte,89,11,30,6,lymphocyte_ref,True,
+colon,IgA plasma cell,lymphocytes,lymphocyte,89,11,26,3,lymphocyte_ref,True,
+colon,"CD4-positive, alpha-beta T cell",lymphocytes,lymphocyte,89,11,23,4,lymphocyte_ref,True,
+colon,B cell,lymphocytes,lymphocyte,89,11,22,6,lymphocyte_ref,True,
+colon,"CD8-positive, alpha-beta T cell",lymphocytes,lymphocyte,89,11,22,3,lymphocyte_ref,True,
+colon,regulatory T cell,lymphocytes,lymphocyte,89,11,22,4,lymphocyte_ref,True,
+colon,gamma-delta T cell,lymphocytes,lymphocyte,89,11,21,6,lymphocyte_ref,True,
+colon,memory B cell,lymphocytes,lymphocyte,89,11,19,4,lymphocyte_ref,True,
+colon,"CD8-positive, alpha-beta memory T cell",lymphocytes,lymphocyte,89,11,14,4,lymphocyte_ref,True,
+colon,naive T cell,lymphocytes,lymphocyte,89,11,14,1,lymphocyte_ref,True,
+colon,"CD4-positive, alpha-beta memory T cell",lymphocytes,lymphocyte,89,11,12,2,lymphocyte_ref,True,
+colon,T cell,lymphocytes,lymphocyte,89,11,11,2,lymphocyte_ref,True,
+colon,T-helper 17 cell,lymphocytes,lymphocyte,89,11,11,2,lymphocyte_ref,True,
+colon,natural killer cell,lymphocytes,lymphocyte,89,11,11,2,lymphocyte_ref,True,
+colon,"naive thymus-derived CD4-positive, alpha-beta T cell",lymphocytes,lymphocyte,89,11,10,2,lymphocyte_ref,True,
+colon,"CD8-alpha-beta-positive, alpha-beta intraepithelial T cell",lymphocytes,lymphocyte,89,11,8,1,lymphocyte_ref,True,
+colon,"effector memory CD8-positive, alpha-beta T cell",lymphocytes,lymphocyte,89,11,8,1,lymphocyte_ref,True,
+colon,naive B cell,lymphocytes,lymphocyte,89,11,8,3,lymphocyte_ref,True,
+colon,IgG plasma cell,lymphocytes,lymphocyte,89,11,7,2,lymphocyte_ref,True,
+colon,innate lymphoid cell,lymphocytes,lymphocyte,89,11,6,2,lymphocyte_ref,True,
+colon,"activated CD8-positive, alpha-beta T cell",lymphocytes,lymphocyte,89,11,5,1,lymphocyte_ref,True,
+colon,IgM plasma cell,lymphocytes,lymphocyte,89,11,3,1,lymphocyte_ref,True,
+colon,T-helper 1 cell,lymphocytes,lymphocyte,89,11,3,1,lymphocyte_ref,True,
+colon,"activated CD4-positive, alpha-beta T cell",lymphocytes,lymphocyte,89,11,3,1,lymphocyte_ref,True,
+colon,follicular B cell,lymphocytes,lymphocyte,89,11,3,2,lymphocyte_ref,True,
+colon,group 3 innate lymphoid cell,lymphocytes,lymphocyte,89,11,3,2,lymphocyte_ref,True,
+colon,lymphocyte,lymphocytes,lymphocyte,89,11,2,1,lymphocyte_ref,True,
+colon,memory T cell,lymphocytes,lymphocyte,89,11,2,1,lymphocyte_ref,True,
+colon,mucosal invariant T cell,lymphocytes,lymphocyte,89,11,2,1,lymphocyte_ref,True,
+colon,"naive thymus-derived CD8-positive, alpha-beta T cell",lymphocytes,lymphocyte,89,11,2,1,lymphocyte_ref,True,
+colon,"CD16-negative, CD56-bright natural killer cell, human",lymphocytes,lymphocyte,89,11,1,1,lymphocyte_ref,True,
+colon,"CD4-positive, CD25-positive, alpha-beta regulatory T cell",lymphocytes,lymphocyte,89,11,1,1,lymphocyte_ref,True,
+colon,"central memory CD4-positive, alpha-beta T cell",lymphocytes,lymphocyte,89,11,1,1,lymphocyte_ref,True,
+colon,cycling T cell,lymphocytes,lymphocyte,89,11,1,1,lymphocyte_ref,True,
+colon,"effector memory CD4-positive, alpha-beta T cell",lymphocytes,lymphocyte,89,11,1,1,lymphocyte_ref,True,
+colon,germinal center B cell,lymphocytes,lymphocyte,89,11,1,1,lymphocyte_ref,True,
+colon,plasmablast,lymphocytes,lymphocyte,89,11,1,1,lymphocyte_ref,True,
+colon,"CD16-positive, CD56-dim natural killer cell, human",lymphocytes,lymphocyte,89,11,0,0,lymphocyte_ref,True,
+colon,CD4-positive helper T cell,lymphocytes,lymphocyte,89,11,0,0,lymphocyte_ref,True,
+colon,"CD8-positive, alpha-beta memory T cell, CD45RO-positive",lymphocytes,lymphocyte,89,11,0,0,lymphocyte_ref,True,
+colon,"CD8-positive, alpha-beta thymocyte",lymphocytes,lymphocyte,89,11,0,0,lymphocyte_ref,True,
+colon,alpha-beta T cell,lymphocytes,lymphocyte,89,11,0,0,lymphocyte_ref,True,
+colon,"central memory CD8-positive, alpha-beta T cell",lymphocytes,lymphocyte,89,11,0,0,lymphocyte_ref,True,
+colon,"effector memory CD4-positive, alpha-beta T cell, terminally differentiated",lymphocytes,lymphocyte,89,11,0,0,lymphocyte_ref,True,
+colon,"effector memory CD8-positive, alpha-beta T cell, terminally differentiated",lymphocytes,lymphocyte,89,11,0,0,lymphocyte_ref,True,
+colon,group 1 innate lymphoid cell,lymphocytes,lymphocyte,89,11,0,0,lymphocyte_ref,True,
+colon,mature NK T cell,lymphocytes,lymphocyte,89,11,0,0,lymphocyte_ref,True,
+colon,"plasmacytoid dendritic cell, human",lymphocytes,lymphocyte,89,11,0,0,lymphocyte_ref,True,
+colon,precursor B cell,lymphocytes,lymphocyte,89,11,0,0,lymphocyte_ref,True,
+colon,pro-B cell,lymphocytes,lymphocyte,89,11,0,0,lymphocyte_ref,True,
+colon,gut absorptive cell,absorptive,parenchyma/epithelial,35,2,35,2,type,True,"absorptive; kept as its own row, pooled with enterocyte / colonocyte only at scoring (H429.2)"
+colon,colonocyte,colonocyte,parenchyma/epithelial,22,2,22,2,type,True,
+colon,intestinal crypt stem cell of colon,crypt stem,parenchyma/epithelial,39,7,27,5,type,True,
+colon,intestinal crypt stem cell,crypt stem,parenchyma/epithelial,39,7,12,2,type,True,
+colon,enterocyte,enterocyte,parenchyma/epithelial,35,3,35,3,type,True,
+colon,epithelial cell,epithelial cell,parenchyma/epithelial,40,5,28,3,type,True,
+colon,intestinal epithelial cell,epithelial cell,parenchyma/epithelial,40,5,12,2,type,True,merged with epithelial cell (unspecified parent)
+colon,fibroblast,fibroblast,stromal-vascular,34,4,34,4,type,True,
+colon,goblet cell,goblet,parenchyma/epithelial,93,8,63,4,type,True,
+colon,intestine goblet cell,goblet,parenchyma/epithelial,93,8,20,2,type,True,
+colon,colon goblet cell,goblet,parenchyma/epithelial,93,8,10,2,type,True,
+colon,macrophage,macrophage,myeloid/blood,37,5,27,5,type,True,
+colon,gastrointestinal tract (lamina propria) macrophage,macrophage,myeloid/blood,37,5,13,1,type,True,merged with macrophage
+colon,mast cell,mast cell,myeloid/blood,26,7,26,7,type,True,
+colon,stem cell,stem cell,parenchyma/epithelial,23,2,23,2,type,True,"unspecified stem parent; own row, not merged into crypt stem; H429.2 pools by donor-weighted mean at scoring"
+colon,transit amplifying cell,transit amplifying,parenchyma/epithelial,66,7,50,4,type,True,
+colon,transit amplifying cell of colon,transit amplifying,parenchyma/epithelial,66,7,16,3,type,True,
+heart,CD14-positive monocyte,CD14-positive monocyte,myeloid/blood,5,1,5,1,excluded,False,< 20 donors
+heart,"CD14-positive, CD16-positive monocyte","CD14-positive, CD16-positive monocyte",myeloid/blood,8,1,8,1,excluded,False,< 20 donors
+heart,adipocyte of epicardial fat of left ventricle,adipocyte of epicardial fat of left ventricle,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+heart,alternatively activated macrophage,alternatively activated macrophage,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+heart,basophil,basophil,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+heart,blood vessel smooth muscle cell,blood vessel smooth muscle cell,stromal-vascular,6,1,6,1,excluded,False,< 20 donors
+heart,cardiac muscle myoblast,cardiac muscle myoblast,parenchyma/epithelial,4,1,4,1,excluded,False,< 20 donors
+heart,classical monocyte,classical monocyte,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+heart,contractile cell,contractile cell,parenchyma/epithelial,3,1,3,1,excluded,False,< 20 donors
+heart,dendritic cell,dendritic cell,myeloid/blood,6,1,6,1,excluded,False,< 20 donors
+heart,endothelial cell of vascular tree,endothelial cell of vascular tree,stromal-vascular,3,1,3,1,excluded,False,< 20 donors
+heart,epicardial adipocyte,epicardial adipocyte,parenchyma/epithelial,14,1,14,1,excluded,False,kept apart from adipocyte
+heart,epithelial cell,epithelial cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+heart,erythrocyte,erythrocyte,myeloid/blood,1,1,1,1,excluded,False,< 20 donors
+heart,intermediate monocyte,intermediate monocyte,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+heart,leukocyte,leukocyte,myeloid/blood,3,1,3,1,excluded,False,< 20 donors
+heart,lymphoid lineage restricted progenitor cell,lymphoid lineage restricted progenitor cell,parenchyma/epithelial,4,1,4,1,excluded,False,< 20 donors
+heart,mesothelial cell of epicardium,mesothelial cell of epicardium,stromal-vascular,3,1,3,1,excluded,False,< 20 donors
+heart,microcirculation associated smooth muscle cell,microcirculation associated smooth muscle cell,stromal-vascular,6,1,6,1,excluded,False,< 20 donors
+heart,monocyte,monocyte,myeloid/blood,8,3,8,3,excluded,False,< 20 donors
+heart,mononuclear phagocyte,mononuclear phagocyte,myeloid/blood,5,1,5,1,excluded,False,< 20 donors
+heart,neuronal receptor cell,neuronal receptor cell,parenchyma/epithelial,4,1,4,1,excluded,False,< 20 donors
+heart,neutrophil,neutrophil,myeloid/blood,4,2,4,2,excluded,False,< 20 donors
+heart,non-classical monocyte,non-classical monocyte,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+heart,plasmacytoid dendritic cell,plasmacytoid dendritic cell,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+heart,platelet,platelet,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+heart,professional antigen presenting cell,professional antigen presenting cell,parenchyma/epithelial,3,1,3,1,excluded,False,< 20 donors
+heart,smooth muscle myoblast,smooth muscle myoblast,stromal-vascular,4,1,4,1,excluded,False,< 20 donors
+heart,stromal cell,stromal cell,stromal-vascular,2,1,2,1,excluded,False,< 20 donors
+heart,subcutaneous adipocyte,subcutaneous adipocyte,parenchyma/epithelial,2,1,2,1,excluded,False,< 20 donors
+heart,vascular associated smooth muscle cell,vascular associated smooth muscle cell,stromal-vascular,6,1,6,1,excluded,False,< 20 donors
+heart,ventricular cardiac muscle cell,ventricular cardiac muscle cell,parenchyma/epithelial,3,1,3,1,excluded,False,< 20 donors
+heart,lymphocyte,lymphocytes,lymphocyte,95,13,66,8,lymphocyte_ref,True,
+heart,"CD4-positive, alpha-beta cytotoxic T cell",lymphocytes,lymphocyte,95,13,12,1,lymphocyte_ref,True,
+heart,"activated CD8-positive, alpha-beta T cell",lymphocytes,lymphocyte,95,13,12,1,lymphocyte_ref,True,
+heart,"CD8-positive, alpha-beta cytotoxic T cell",lymphocytes,lymphocyte,95,13,11,1,lymphocyte_ref,True,
+heart,natural killer cell,lymphocytes,lymphocyte,95,13,9,2,lymphocyte_ref,True,
+heart,mature NK T cell,lymphocytes,lymphocyte,95,13,8,3,lymphocyte_ref,True,
+heart,B cell,lymphocytes,lymphocyte,95,13,6,2,lymphocyte_ref,True,
+heart,"CD8-positive, alpha-beta T cell",lymphocytes,lymphocyte,95,13,4,1,lymphocyte_ref,True,
+heart,T cell,lymphocytes,lymphocyte,95,13,4,2,lymphocyte_ref,True,
+heart,immature innate lymphoid cell,lymphocytes,lymphocyte,95,13,4,1,lymphocyte_ref,True,
+heart,"CD4-positive, alpha-beta T cell",lymphocytes,lymphocyte,95,13,3,1,lymphocyte_ref,True,
+heart,"activated CD4-positive, alpha-beta T cell",lymphocytes,lymphocyte,95,13,3,1,lymphocyte_ref,True,
+heart,plasma cell,lymphocytes,lymphocyte,95,13,0,0,lymphocyte_ref,True,
+heart,Schwann cell,Schwann cell,parenchyma/epithelial,41,3,41,3,type,True,
+heart,adipocyte,adipocyte,parenchyma/epithelial,31,5,31,5,type,True,
+heart,endothelial cell of artery,arterial EC,stromal-vascular,53,4,53,4,type,True,
+heart,regular atrial cardiac myocyte,atrial myocyte,parenchyma/epithelial,30,4,30,4,type,True,
+heart,capillary endothelial cell,capillary EC,stromal-vascular,48,3,48,3,type,True,
+heart,cardiac muscle cell,cardiomyocyte,parenchyma/epithelial,85,8,85,8,type,True,
+heart,endocardial cell,endocardial cell,parenchyma/epithelial,61,2,61,2,type,True,
+heart,endothelial cell,endothelial cell,stromal-vascular,81,11,68,8,type,True,
+heart,cardiac endothelial cell,endothelial cell,stromal-vascular,81,11,14,4,type,True,merged with endothelial cell (organ-specific synonym of parent); ambiguous
+heart,fibroblast,fibroblast,stromal-vascular,148,13,133,10,type,True,
+heart,fibroblast of cardiac tissue,fibroblast,stromal-vascular,148,13,18,5,type,True,
+heart,endothelial cell of lymphatic vessel,lymphatic EC,stromal-vascular,25,5,25,5,type,True,
+heart,macrophage,macrophage,myeloid/blood,76,7,76,7,type,True,
+heart,mast cell,mast cell,myeloid/blood,22,4,22,4,type,True,
+heart,mesothelial cell,mesothelial cell,stromal-vascular,56,6,56,6,type,True,
+heart,mural cell,mural cell,stromal-vascular,21,3,21,3,type,True,
+heart,myeloid cell,myeloid cell,myeloid/blood,51,4,51,4,type,True,
+heart,neural cell,neural cell,parenchyma/epithelial,21,2,21,2,type,True,unspecified parent; own row
+heart,neuron,neuron,parenchyma/epithelial,26,6,18,4,type,True,
+heart,cardiac neuron,neuron,parenchyma/epithelial,26,6,8,2,type,True,merged with neuron
+heart,pericyte,pericyte,stromal-vascular,98,7,98,7,type,True,
+heart,smooth muscle cell,smooth muscle cell,stromal-vascular,84,8,84,8,type,True,
+heart,cardiac blood vessel endothelial cell,vascular EC,stromal-vascular,60,2,60,2,type,True,
+heart,vein endothelial cell,venous EC,stromal-vascular,48,3,48,3,type,True,
+heart,regular ventricular cardiac myocyte,ventricular myocyte,parenchyma/epithelial,48,3,48,3,type,True,
+kidney,MHC-II-positive classical monocyte,MHC-II-positive classical monocyte,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+kidney,alternatively activated macrophage,alternatively activated macrophage,myeloid/blood,1,1,1,1,excluded,False,< 20 donors
+kidney,capillary endothelial cell,capillary endothelial cell,stromal-vascular,2,1,2,1,excluded,False,< 20 donors
+kidney,classical monocyte,classical monocyte,myeloid/blood,4,1,4,1,excluded,False,< 20 donors
+kidney,collagen secreting cell,collagen secreting cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+kidney,columnar/cuboidal epithelial cell,columnar/cuboidal epithelial cell,parenchyma/epithelial,1,1,1,1,excluded,False,< 20 donors
+kidney,conventional dendritic cell,conventional dendritic cell,myeloid/blood,11,2,11,2,excluded,False,< 20 donors
+kidney,cord blood hematopoietic stem cell,cord blood hematopoietic stem cell,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+kidney,dendritic cell,dendritic cell,myeloid/blood,3,1,3,1,excluded,False,< 20 donors
+kidney,embryonic stem cell,embryonic stem cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+kidney,endocrine cell,endocrine cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+kidney,endothelial cell of arteriole,endothelial cell of arteriole,stromal-vascular,2,2,2,2,excluded,False,< 20 donors
+kidney,endothelial cell of lymphatic vessel,endothelial cell of lymphatic vessel,stromal-vascular,0,0,0,0,excluded,False,< 20 donors
+kidney,enterocyte,enterocyte,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+kidney,epithelial cell,epithelial cell,parenchyma/epithelial,4,2,4,2,excluded,False,< 20 donors
+kidney,epithelial cell of early distal convoluted tubule,epithelial cell of early distal convoluted tubule,parenchyma/epithelial,9,2,9,2,excluded,False,< 20 donors
+kidney,epithelial cell of proximal tubule segment 1,epithelial cell of proximal tubule segment 1,parenchyma/epithelial,3,1,3,1,excluded,False,< 20 donors
+kidney,epithelial cell of proximal tubule segment 3,epithelial cell of proximal tubule segment 3,parenchyma/epithelial,9,3,9,3,excluded,False,segment of proximal tubule; not merged
+kidney,erythroid progenitor cell,erythroid progenitor cell,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+kidney,fibroblast,fibroblast,stromal-vascular,4,3,4,3,excluded,False,< 20 donors
+kidney,glomerular capillary endothelial cell,glomerular capillary endothelial cell,stromal-vascular,8,3,8,3,excluded,False,< 20 donors
+kidney,glomerular endothelial cell,glomerular endothelial cell,stromal-vascular,1,1,1,1,excluded,False,< 20 donors
+kidney,intermediate monocyte,intermediate monocyte,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+kidney,interstitial cell,interstitial cell,parenchyma/epithelial,2,1,2,1,excluded,False,< 20 donors
+kidney,kidney capillary endothelial cell,kidney capillary endothelial cell,stromal-vascular,10,2,10,2,excluded,False,< 20 donors
+kidney,kidney collecting duct alpha-intercalated cell,kidney collecting duct alpha-intercalated cell,parenchyma/epithelial,10,2,10,2,excluded,False,< 20 donors
+kidney,kidney collecting duct cell,kidney collecting duct cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+kidney,kidney connecting tubule principal cell,kidney connecting tubule principal cell,parenchyma/epithelial,9,2,9,2,excluded,False,CNT principal; not merged with CNT or CD principal
+kidney,kidney cortex collecting duct epithelial cell,kidney cortex collecting duct epithelial cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+kidney,kidney epithelial cell,kidney epithelial cell,parenchyma/epithelial,1,1,1,1,excluded,False,< 20 donors
+kidney,kidney interstitial alternatively activated macrophage,kidney interstitial alternatively activated macrophage,myeloid/blood,11,2,11,2,excluded,False,< 20 donors
+kidney,kidney interstitial cell,kidney interstitial cell,stromal-vascular,14,1,14,1,excluded,False,step 0 family says parenchyma; stromal in biology; own row
+kidney,kidney interstitial fibroblast,kidney interstitial fibroblast,stromal-vascular,16,1,16,1,excluded,False,< 20 donors
+kidney,kidney loop of Henle ascending limb epithelial cell,kidney loop of Henle ascending limb epithelial cell,parenchyma/epithelial,8,2,8,2,excluded,False,< 20 donors
+kidney,kidney loop of Henle cortical thick ascending limb epithelial cell,kidney loop of Henle cortical thick ascending limb epithelial cell,parenchyma/epithelial,9,1,9,1,excluded,False,< 20 donors
+kidney,kidney loop of Henle descending limb epithelial cell,kidney loop of Henle descending limb epithelial cell,parenchyma/epithelial,4,1,4,1,excluded,False,< 20 donors
+kidney,kidney loop of Henle epithelial cell,kidney loop of Henle epithelial cell,parenchyma/epithelial,3,1,3,1,excluded,False,< 20 donors
+kidney,kidney loop of Henle thin ascending limb epithelial cell,kidney loop of Henle thin ascending limb epithelial cell,parenchyma/epithelial,11,5,11,5,excluded,False,< 20 donors
+kidney,kidney loop of Henle thin descending limb epithelial cell,kidney loop of Henle thin descending limb epithelial cell,parenchyma/epithelial,17,3,17,3,excluded,False,< 20 donors
+kidney,kidney outer medulla collecting duct intercalated cell,kidney outer medulla collecting duct intercalated cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+kidney,kidney proximal convoluted tubule epithelial cell,kidney proximal convoluted tubule epithelial cell,parenchyma/epithelial,16,3,16,3,excluded,False,PCT is a segment of proximal tubule; not merged; ambiguous
+kidney,kidney resident macrophage,kidney resident macrophage,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+kidney,leukocyte,leukocyte,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+kidney,macrophage,macrophage,myeloid/blood,10,4,10,4,excluded,False,< 20 donors
+kidney,macula densa epithelial cell,macula densa epithelial cell,parenchyma/epithelial,2,1,2,1,excluded,False,< 20 donors
+kidney,mast cell,mast cell,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+kidney,mesangial cell,mesangial cell,parenchyma/epithelial,5,3,5,3,excluded,False,< 20 donors
+kidney,mesenchymal stem cell,mesenchymal stem cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+kidney,monocyte,monocyte,myeloid/blood,15,5,15,5,excluded,False,< 20 donors
+kidney,mononuclear phagocyte,mononuclear phagocyte,myeloid/blood,13,3,13,3,excluded,False,myeloid (step 0 misfiled as parenchyma)
+kidney,myeloid cell,myeloid cell,myeloid/blood,4,1,4,1,excluded,False,< 20 donors
+kidney,myeloid dendritic cell,myeloid dendritic cell,myeloid/blood,3,1,3,1,excluded,False,< 20 donors
+kidney,myofibroblast cell,myofibroblast cell,stromal-vascular,1,1,1,1,excluded,False,< 20 donors
+kidney,neural cell,neural cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+kidney,neutrophil,neutrophil,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+kidney,non-classical monocyte,non-classical monocyte,myeloid/blood,2,1,2,1,excluded,False,< 20 donors
+kidney,papillary tips cell,papillary tips cell,parenchyma/epithelial,2,1,2,1,excluded,False,< 20 donors
+kidney,parietal epithelial cell,parietal epithelial cell,parenchyma/epithelial,19,5,19,5,excluded,False,< 20 donors
+kidney,peritubular capillary endothelial cell,peritubular capillary endothelial cell,stromal-vascular,6,1,6,1,excluded,False,< 20 donors
+kidney,plasmacytoid dendritic cell,plasmacytoid dendritic cell,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+kidney,professional antigen presenting cell,professional antigen presenting cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+kidney,progenitor cell,progenitor cell,parenchyma/epithelial,1,1,1,1,excluded,False,< 20 donors
+kidney,renal alpha-intercalated cell,renal alpha-intercalated cell,parenchyma/epithelial,13,5,13,5,excluded,False,< 20 donors
+kidney,renal beta-intercalated cell,renal beta-intercalated cell,parenchyma/epithelial,13,4,13,4,excluded,False,< 20 donors
+kidney,smooth muscle cell,smooth muscle cell,stromal-vascular,1,1,1,1,excluded,False,< 20 donors
+kidney,stratified epithelial cell,stratified epithelial cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+kidney,stromal cell,stromal cell,stromal-vascular,0,0,0,0,excluded,False,< 20 donors
+kidney,urothelial cell,urothelial cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+kidney,vascular associated smooth muscle cell,vascular associated smooth muscle cell,stromal-vascular,2,2,2,2,excluded,False,< 20 donors
+kidney,T cell,lymphocytes,lymphocyte,74,12,37,9,lymphocyte_ref,True,
+kidney,natural killer cell,lymphocytes,lymphocyte,74,12,20,7,lymphocyte_ref,True,
+kidney,B cell,lymphocytes,lymphocyte,74,12,10,6,lymphocyte_ref,True,
+kidney,"CD4-positive, alpha-beta T cell",lymphocytes,lymphocyte,74,12,9,3,lymphocyte_ref,True,
+kidney,mature NK T cell,lymphocytes,lymphocyte,74,12,8,4,lymphocyte_ref,True,
+kidney,"CD8-positive, alpha-beta T cell",lymphocytes,lymphocyte,74,12,7,3,lymphocyte_ref,True,
+kidney,vasa recta ascending limb cell,lymphocytes,lymphocyte,74,12,7,3,lymphocyte_ref,True,
+kidney,cytotoxic T cell,lymphocytes,lymphocyte,74,12,5,2,lymphocyte_ref,True,
+kidney,vasa recta descending limb cell,lymphocytes,lymphocyte,74,12,5,3,lymphocyte_ref,True,
+kidney,activated type II NK T cell,lymphocytes,lymphocyte,74,12,2,1,lymphocyte_ref,True,
+kidney,"effector memory CD8-positive, alpha-beta T cell",lymphocytes,lymphocyte,74,12,2,1,lymphocyte_ref,True,
+kidney,IgG plasma cell,lymphocytes,lymphocyte,74,12,1,1,lymphocyte_ref,True,
+kidney,lymphocyte,lymphocytes,lymphocyte,74,12,1,1,lymphocyte_ref,True,
+kidney,plasma cell,lymphocytes,lymphocyte,74,12,1,1,lymphocyte_ref,True,
+kidney,"CD4-positive, CD25-positive, alpha-beta regulatory T cell",lymphocytes,lymphocyte,74,12,0,0,lymphocyte_ref,True,
+kidney,IgA plasma cell,lymphocytes,lymphocyte,74,12,0,0,lymphocyte_ref,True,
+kidney,"effector memory CD4-positive, alpha-beta T cell",lymphocytes,lymphocyte,74,12,0,0,lymphocyte_ref,True,
+kidney,gamma-delta T cell,lymphocytes,lymphocyte,74,12,0,0,lymphocyte_ref,True,
+kidney,innate lymphoid cell,lymphocytes,lymphocyte,74,12,0,0,lymphocyte_ref,True,
+kidney,mucosal invariant T cell,lymphocytes,lymphocyte,74,12,0,0,lymphocyte_ref,True,
+kidney,naive B cell,lymphocytes,lymphocyte,74,12,0,0,lymphocyte_ref,True,
+kidney,"naive thymus-derived CD4-positive, alpha-beta T cell",lymphocytes,lymphocyte,74,12,0,0,lymphocyte_ref,True,
+kidney,"naive thymus-derived CD8-positive, alpha-beta T cell",lymphocytes,lymphocyte,74,12,0,0,lymphocyte_ref,True,
+kidney,"plasmacytoid dendritic cell, human",lymphocytes,lymphocyte,74,12,0,0,lymphocyte_ref,True,
+kidney,unswitched memory B cell,lymphocytes,lymphocyte,74,12,0,0,lymphocyte_ref,True,
+kidney,kidney collecting duct intercalated cell,CD intercalated,parenchyma/epithelial,61,5,52,3,type,True,
+kidney,renal intercalated cell,CD intercalated,parenchyma/epithelial,61,5,9,2,type,True,merged with CD intercalated (unspecified alpha / beta)
+kidney,kidney collecting duct principal cell,CD principal,parenchyma/epithelial,75,11,55,4,type,True,
+kidney,renal principal cell,CD principal,parenchyma/epithelial,75,11,25,7,type,True,
+kidney,kidney distal convoluted tubule epithelial cell,DCT,parenchyma/epithelial,59,8,59,8,type,True,
+kidney,kidney loop of Henle thick ascending limb epithelial cell,TAL,parenchyma/epithelial,71,10,71,10,type,True,
+kidney,kidney connecting tubule epithelial cell,connecting tubule,parenchyma/epithelial,49,7,49,7,type,True,
+kidney,endothelial cell,endothelial cell,stromal-vascular,73,8,73,8,type,True,
+kidney,renal interstitial pericyte,pericyte,stromal-vascular,30,3,30,3,type,True,
+kidney,pericyte,pericyte,stromal-vascular,30,3,0,0,type,True,
+kidney,podocyte,podocyte,parenchyma/epithelial,31,7,31,7,type,True,
+kidney,epithelial cell of proximal tubule,proximal tubule,parenchyma/epithelial,95,10,95,10,type,True,
+liver,T follicular helper cell,T follicular helper cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+liver,alveolar macrophage,alveolar macrophage,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+liver,basophil,basophil,myeloid/blood,4,1,4,1,excluded,False,< 20 donors
+liver,blood vessel endothelial cell,blood vessel endothelial cell,stromal-vascular,4,1,4,1,excluded,False,< 20 donors
+liver,cholangiocyte,cholangiocyte,parenchyma/epithelial,14,3,14,3,excluded,False,< 20 donors
+liver,classical monocyte,classical monocyte,myeloid/blood,12,4,12,4,excluded,False,< 20 donors
+liver,conventional dendritic cell,conventional dendritic cell,myeloid/blood,9,3,9,3,excluded,False,< 20 donors
+liver,cord blood hematopoietic stem cell,cord blood hematopoietic stem cell,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+liver,cycling myeloid cell,cycling myeloid cell,myeloid/blood,2,1,2,1,excluded,False,< 20 donors
+liver,dendritic cell,dendritic cell,myeloid/blood,3,1,3,1,excluded,False,< 20 donors
+liver,"dendritic cell, human","dendritic cell, human",myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+liver,endocrine cell,endocrine cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+liver,endothelial cell,endothelial cell,stromal-vascular,15,4,15,4,excluded,False,< 20 donors
+liver,endothelial cell of artery,endothelial cell of artery,stromal-vascular,0,0,0,0,excluded,False,< 20 donors
+liver,enterocyte,enterocyte,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+liver,epithelial cell,epithelial cell,parenchyma/epithelial,3,1,3,1,excluded,False,< 20 donors
+liver,epithelial cell of exocrine pancreas,epithelial cell of exocrine pancreas,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+liver,erythroblast,erythroblast,myeloid/blood,2,1,2,1,excluded,False,< 20 donors
+liver,erythrocyte,erythrocyte,myeloid/blood,5,2,5,2,excluded,False,< 20 donors
+liver,erythroid lineage cell,erythroid lineage cell,myeloid/blood,4,2,4,2,excluded,False,< 20 donors
+liver,erythroid progenitor cell,erythroid progenitor cell,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+liver,fibroblast,fibroblast,stromal-vascular,4,2,4,2,excluded,False,< 20 donors
+liver,goblet cell,goblet cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+liver,hematopoietic precursor cell,hematopoietic precursor cell,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+liver,hematopoietic stem cell,hematopoietic stem cell,myeloid/blood,1,1,1,1,excluded,False,< 20 donors
+liver,hepatic stellate cell,hepatic stellate cell,stromal-vascular,8,3,8,3,excluded,False,< 20 donors
+liver,hepatocyte,hepatocyte,parenchyma/epithelial,19,5,19,5,excluded,False,unspecified parent; own row (19 donors)
+liver,inflammatory macrophage,inflammatory macrophage,myeloid/blood,4,1,4,1,excluded,False,< 20 donors
+liver,intermediate monocyte,intermediate monocyte,myeloid/blood,2,1,2,1,excluded,False,< 20 donors
+liver,intrahepatic cholangiocyte,intrahepatic cholangiocyte,parenchyma/epithelial,5,2,5,2,excluded,False,< 20 donors
+liver,leukocyte,leukocyte,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+liver,liver dendritic cell,liver dendritic cell,myeloid/blood,9,1,9,1,excluded,False,< 20 donors
+liver,malignant cell,malignant cell,parenchyma/epithelial,1,1,1,1,excluded,False,< 20 donors
+liver,mast cell,mast cell,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+liver,megakaryocyte,megakaryocyte,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+liver,mononuclear phagocyte,mononuclear phagocyte,myeloid/blood,10,2,10,2,excluded,False,myeloid (step 0 misfiled as parenchyma)
+liver,myeloid cell,myeloid cell,myeloid/blood,10,3,10,3,excluded,False,< 20 donors
+liver,myeloid dendritic cell,myeloid dendritic cell,myeloid/blood,1,1,1,1,excluded,False,< 20 donors
+liver,neutrophil,neutrophil,myeloid/blood,19,5,19,5,excluded,False,< 20 donors
+liver,non-classical monocyte,non-classical monocyte,myeloid/blood,6,3,6,3,excluded,False,< 20 donors
+liver,plasmacytoid dendritic cell,plasmacytoid dendritic cell,myeloid/blood,9,1,9,1,excluded,False,< 20 donors
+liver,platelet,platelet,myeloid/blood,1,1,1,1,excluded,False,< 20 donors
+liver,professional antigen presenting cell,professional antigen presenting cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+liver,progenitor cell,progenitor cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+liver,endothelial cell of hepatic sinusoid,sinusoidal EC,stromal-vascular,8,2,8,2,excluded,False,< 20 donors
+liver,endothelial cell of periportal hepatic sinusoid,sinusoidal EC periportal,stromal-vascular,12,2,12,2,excluded,False,< 20 donors
+liver,smooth muscle cell,smooth muscle cell,stromal-vascular,0,0,0,0,excluded,False,< 20 donors
+liver,vascular associated smooth muscle cell,vascular associated smooth muscle cell,stromal-vascular,0,0,0,0,excluded,False,< 20 donors
+liver,vein endothelial cell,vein endothelial cell,stromal-vascular,3,1,3,1,excluded,False,< 20 donors
+liver,natural killer cell,lymphocytes,lymphocyte,68,11,41,7,lymphocyte_ref,True,
+liver,T cell,lymphocytes,lymphocyte,68,11,27,4,lymphocyte_ref,True,
+liver,B cell,lymphocytes,lymphocyte,68,11,22,5,lymphocyte_ref,True,
+liver,"CD8-positive, alpha-beta T cell",lymphocytes,lymphocyte,68,11,17,2,lymphocyte_ref,True,
+liver,plasma cell,lymphocytes,lymphocyte,68,11,15,7,lymphocyte_ref,True,
+liver,"CD4-positive, alpha-beta T cell",lymphocytes,lymphocyte,68,11,14,2,lymphocyte_ref,True,
+liver,"effector memory CD8-positive, alpha-beta T cell",lymphocytes,lymphocyte,68,11,11,2,lymphocyte_ref,True,
+liver,hepatic pit cell,lymphocytes,lymphocyte,68,11,11,1,lymphocyte_ref,True,
+liver,"CD16-negative, CD56-bright natural killer cell, human",lymphocytes,lymphocyte,68,11,6,2,lymphocyte_ref,True,
+liver,"CD16-positive, CD56-dim natural killer cell, human",lymphocytes,lymphocyte,68,11,6,2,lymphocyte_ref,True,
+liver,lymphocyte,lymphocytes,lymphocyte,68,11,6,2,lymphocyte_ref,True,
+liver,mature B cell,lymphocytes,lymphocyte,68,11,6,2,lymphocyte_ref,True,
+liver,mucosal invariant T cell,lymphocytes,lymphocyte,68,11,6,2,lymphocyte_ref,True,
+liver,"CD8-positive, alpha-beta memory T cell, CD45RO-positive",lymphocytes,lymphocyte,68,11,4,1,lymphocyte_ref,True,
+liver,gamma-delta T cell,lymphocytes,lymphocyte,68,11,4,3,lymphocyte_ref,True,
+liver,CD4-positive helper T cell,lymphocytes,lymphocyte,68,11,3,1,lymphocyte_ref,True,
+liver,"CD8-positive, alpha-beta memory T cell",lymphocytes,lymphocyte,68,11,3,2,lymphocyte_ref,True,
+liver,"effector memory CD8-positive, alpha-beta T cell, terminally differentiated",lymphocytes,lymphocyte,68,11,3,2,lymphocyte_ref,True,
+liver,mature NK T cell,lymphocytes,lymphocyte,68,11,3,1,lymphocyte_ref,True,
+liver,"CD4-positive, alpha-beta memory T cell",lymphocytes,lymphocyte,68,11,2,1,lymphocyte_ref,True,
+liver,alpha-beta T cell,lymphocytes,lymphocyte,68,11,2,1,lymphocyte_ref,True,
+liver,"central memory CD4-positive, alpha-beta T cell",lymphocytes,lymphocyte,68,11,2,1,lymphocyte_ref,True,
+liver,"effector memory CD4-positive, alpha-beta T cell",lymphocytes,lymphocyte,68,11,2,2,lymphocyte_ref,True,
+liver,cycling plasma cell,lymphocytes,lymphocyte,68,11,1,1,lymphocyte_ref,True,
+liver,"effector memory CD4-positive, alpha-beta T cell, terminally differentiated",lymphocytes,lymphocyte,68,11,1,1,lymphocyte_ref,True,
+liver,immature innate lymphoid cell,lymphocytes,lymphocyte,68,11,1,1,lymphocyte_ref,True,
+liver,memory B cell,lymphocytes,lymphocyte,68,11,1,1,lymphocyte_ref,True,
+liver,naive B cell,lymphocytes,lymphocyte,68,11,1,1,lymphocyte_ref,True,
+liver,plasmablast,lymphocytes,lymphocyte,68,11,1,1,lymphocyte_ref,True,
+liver,"CD4-positive, CD25-positive, alpha-beta regulatory T cell",lymphocytes,lymphocyte,68,11,0,0,lymphocyte_ref,True,
+liver,"central memory CD8-positive, alpha-beta T cell",lymphocytes,lymphocyte,68,11,0,0,lymphocyte_ref,True,
+liver,germinal center B cell,lymphocytes,lymphocyte,68,11,0,0,lymphocyte_ref,True,
+liver,group 1 innate lymphoid cell,lymphocytes,lymphocyte,68,11,0,0,lymphocyte_ref,True,
+liver,group 3 innate lymphoid cell,lymphocytes,lymphocyte,68,11,0,0,lymphocyte_ref,True,
+liver,"naive thymus-derived CD4-positive, alpha-beta T cell",lymphocytes,lymphocyte,68,11,0,0,lymphocyte_ref,True,
+liver,"naive thymus-derived CD8-positive, alpha-beta T cell",lymphocytes,lymphocyte,68,11,0,0,lymphocyte_ref,True,
+liver,precursor B cell,lymphocytes,lymphocyte,68,11,0,0,lymphocyte_ref,True,
+liver,regulatory T cell,lymphocytes,lymphocyte,68,11,0,0,lymphocyte_ref,True,
+liver,Kupffer cell,Kupffer cell,myeloid/blood,20,3,20,3,type,True,
+liver,centrilobular region hepatocyte,hepatocyte CL,parenchyma/epithelial,27,4,27,4,type,True,
+liver,midzonal region hepatocyte,hepatocyte MZ,parenchyma/epithelial,26,4,26,4,type,True,
+liver,periportal region hepatocyte,hepatocyte PP,parenchyma/epithelial,24,4,24,4,type,True,
+liver,macrophage,macrophage,myeloid/blood,40,7,40,7,type,True,
+liver,monocyte,monocyte,myeloid/blood,34,4,34,4,type,True,
+liver,endothelial cell of pericentral hepatic sinusoid,sinusoidal EC pericentral,stromal-vascular,23,3,23,3,type,True,
+lung,Schwann cell,Schwann cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+lung,T follicular helper cell,T follicular helper cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+lung,acinar cell,acinar cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+lung,adventitial cell,adventitial cell,stromal-vascular,12,2,12,2,excluded,False,< 20 donors
+lung,adventitial fibroblast,adventitial fibroblast,stromal-vascular,7,1,7,1,excluded,False,< 20 donors
+lung,airway submucosal gland collecting duct epithelial cell,airway submucosal gland collecting duct epithelial cell,parenchyma/epithelial,4,1,4,1,excluded,False,< 20 donors
+lung,airway submucosal gland duct basal cell,airway submucosal gland duct basal cell,parenchyma/epithelial,3,1,3,1,excluded,False,< 20 donors
+lung,alternatively activated macrophage,alternatively activated macrophage,myeloid/blood,4,2,4,2,excluded,False,< 20 donors
+lung,alveolar capillary type 1 endothelial cell,alveolar capillary type 1 endothelial cell,stromal-vascular,12,1,12,1,excluded,False,aerocyte (aCap) vs gCap not resolved by Census labels; kept apart
+lung,alveolar capillary type 2 endothelial cell,alveolar capillary type 2 endothelial cell,stromal-vascular,8,1,8,1,excluded,False,aerocyte (aCap) vs gCap not resolved by Census labels; kept apart
+lung,basophil,basophil,myeloid/blood,4,1,4,1,excluded,False,< 20 donors
+lung,blood vessel endothelial cell,blood vessel endothelial cell,stromal-vascular,13,2,13,2,excluded,False,< 20 donors
+lung,blood vessel smooth muscle cell,blood vessel smooth muscle cell,stromal-vascular,6,2,6,2,excluded,False,< 20 donors
+lung,bronchial epithelial cell,bronchial epithelial cell,parenchyma/epithelial,3,1,3,1,excluded,False,< 20 donors
+lung,bronchial goblet cell,bronchial goblet cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+lung,bronchial smooth muscle cell,bronchial smooth muscle cell,stromal-vascular,5,3,5,3,excluded,False,< 20 donors
+lung,bronchiolar smooth muscle cell,bronchiolar smooth muscle cell,stromal-vascular,1,1,1,1,excluded,False,< 20 donors
+lung,bronchus fibroblast of lung,bronchus fibroblast of lung,stromal-vascular,8,3,8,3,excluded,False,< 20 donors
+lung,brush cell of tracheobronchial tree,brush cell of tracheobronchial tree,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+lung,chondrocyte,chondrocyte,parenchyma/epithelial,7,2,7,2,excluded,False,< 20 donors
+lung,contractile cell,contractile cell,parenchyma/epithelial,2,1,2,1,excluded,False,< 20 donors
+lung,cord blood hematopoietic stem cell,cord blood hematopoietic stem cell,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+lung,"dendritic cell, human","dendritic cell, human",myeloid/blood,1,1,1,1,excluded,False,< 20 donors
+lung,deuterosomal cell,deuterosomal cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+lung,endocrine cell,endocrine cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+lung,endothelial cell of arteriole,endothelial cell of arteriole,stromal-vascular,10,1,10,1,excluded,False,< 20 donors
+lung,endothelial cell of vascular tree,endothelial cell of vascular tree,stromal-vascular,3,1,3,1,excluded,False,< 20 donors
+lung,enterocyte,enterocyte,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+lung,enucleate erythrocyte,enucleate erythrocyte,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+lung,epithelial cell of lung,epithelial cell of lung,parenchyma/epithelial,6,1,6,1,excluded,False,< 20 donors
+lung,erythrocyte,erythrocyte,myeloid/blood,2,1,2,1,excluded,False,< 20 donors
+lung,goblet cell,goblet cell,parenchyma/epithelial,5,3,5,3,excluded,False,< 20 donors
+lung,hematopoietic cell,hematopoietic cell,myeloid/blood,5,1,5,1,excluded,False,< 20 donors
+lung,hematopoietic stem cell,hematopoietic stem cell,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+lung,intermediate monocyte,intermediate monocyte,myeloid/blood,5,2,5,2,excluded,False,< 20 donors
+lung,ionocyte,ionocyte,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+lung,kidney loop of Henle epithelial cell,kidney loop of Henle epithelial cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+lung,leukocyte,leukocyte,myeloid/blood,1,1,1,1,excluded,False,< 20 donors
+lung,lung goblet cell,lung goblet cell,parenchyma/epithelial,5,3,5,3,excluded,False,< 20 donors
+lung,lung interstitial macrophage,lung interstitial macrophage,myeloid/blood,3,2,3,2,excluded,False,< 20 donors
+lung,lung megakaryocyte,lung megakaryocyte,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+lung,lung microvascular endothelial cell,lung microvascular endothelial cell,stromal-vascular,0,0,0,0,excluded,False,< 20 donors
+lung,lung perichondrial fibroblast,lung perichondrial fibroblast,stromal-vascular,1,1,1,1,excluded,False,< 20 donors
+lung,mature conventional dendritic cell,mature conventional dendritic cell,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+lung,megakaryocyte,megakaryocyte,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+lung,mesenchymal stem cell,mesenchymal stem cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+lung,mesothelial cell,mesothelial cell,stromal-vascular,1,1,1,1,excluded,False,< 20 donors
+lung,mesothelial cell of pleura,mesothelial cell of pleura,stromal-vascular,1,1,1,1,excluded,False,< 20 donors
+lung,mesothelial fibroblast,mesothelial fibroblast,stromal-vascular,0,0,0,0,excluded,False,< 20 donors
+lung,metallothionein-positive alveolar macrophage,metallothionein-positive alveolar macrophage,myeloid/blood,2,1,2,1,excluded,False,< 20 donors
+lung,mononuclear leukocyte,mononuclear leukocyte,myeloid/blood,3,1,3,1,excluded,False,< 20 donors
+lung,mononuclear phagocyte,mononuclear phagocyte,myeloid/blood,6,1,6,1,excluded,False,< 20 donors
+lung,mucus secreting cell,mucus secreting cell,parenchyma/epithelial,3,2,3,2,excluded,False,< 20 donors
+lung,mucus secreting cell of bronchus submucosal gland,mucus secreting cell of bronchus submucosal gland,parenchyma/epithelial,1,1,1,1,excluded,False,< 20 donors
+lung,mucus secreting cell of tracheobronchial tree submucosal gland,mucus secreting cell of tracheobronchial tree submucosal gland,parenchyma/epithelial,3,1,3,1,excluded,False,< 20 donors
+lung,multiciliated epithelial cell,multiciliated epithelial cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+lung,muscle cell,muscle cell,parenchyma/epithelial,5,1,5,1,excluded,False,< 20 donors
+lung,myelinating Schwann cell,myelinating Schwann cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+lung,myeloid cell,myeloid cell,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+lung,myeloid dendritic cell,myeloid dendritic cell,myeloid/blood,0,0,0,0,excluded,False,< 20 donors
+lung,"myeloid dendritic cell, human","myeloid dendritic cell, human",myeloid/blood,7,2,7,2,excluded,False,< 20 donors
+lung,myeloid leukocyte,myeloid leukocyte,myeloid/blood,3,1,3,1,excluded,False,< 20 donors
+lung,myoepithelial cell,myoepithelial cell,parenchyma/epithelial,6,2,6,2,excluded,False,< 20 donors
+lung,myoepithelial cell of bronchus submucosal gland,myoepithelial cell of bronchus submucosal gland,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+lung,myofibroblast cell,myofibroblast cell,stromal-vascular,8,3,8,3,excluded,False,< 20 donors
+lung,nasal mucosa goblet cell,nasal mucosa goblet cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+lung,neuroendocrine cell,neuroendocrine cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+lung,neuron,neuron,parenchyma/epithelial,3,1,3,1,excluded,False,< 20 donors
+lung,neutrophil,neutrophil,myeloid/blood,14,6,14,6,excluded,False,< 20 donors
+lung,non-myelinating Schwann cell,non-myelinating Schwann cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+lung,plasmacytoid dendritic cell,plasmacytoid dendritic cell,myeloid/blood,7,3,7,3,excluded,False,< 20 donors
+lung,professional antigen presenting cell,professional antigen presenting cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+lung,progenitor cell,progenitor cell,parenchyma/epithelial,2,1,2,1,excluded,False,< 20 donors
+lung,pulmonary alveolar epithelial cell,pulmonary alveolar epithelial cell,parenchyma/epithelial,14,3,14,3,excluded,False,unspecified AT1 / AT2 parent; own row
+lung,pulmonary interstitial fibroblast,pulmonary interstitial fibroblast,stromal-vascular,0,0,0,0,excluded,False,< 20 donors
+lung,pulmonary ionocyte,pulmonary ionocyte,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+lung,pulmonary neuroendocrine cell,pulmonary neuroendocrine cell,parenchyma/epithelial,3,2,3,2,excluded,False,< 20 donors
+lung,renal intercalated cell,renal intercalated cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+lung,respiratory tract goblet cell,respiratory tract goblet cell,parenchyma/epithelial,6,2,6,2,excluded,False,< 20 donors
+lung,respiratory tract hillock cell,respiratory tract hillock cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+lung,respiratory tract suprabasal cell,respiratory tract suprabasal cell,parenchyma/epithelial,6,2,6,2,excluded,False,< 20 donors
+lung,secondary crest myofibroblast,secondary crest myofibroblast,stromal-vascular,3,1,3,1,excluded,False,< 20 donors
+lung,secretory cell,secretory cell,parenchyma/epithelial,8,2,8,2,excluded,False,< 20 donors
+lung,serous cell of epithelium of bronchus,serous cell of epithelium of bronchus,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+lung,serous cell of epithelium of lobular bronchiole,serous cell of epithelium of lobular bronchiole,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+lung,serous secreting cell,serous secreting cell,parenchyma/epithelial,4,1,4,1,excluded,False,< 20 donors
+lung,serous secreting cell of bronchus submucosal gland,serous secreting cell of bronchus submucosal gland,parenchyma/epithelial,8,2,8,2,excluded,False,< 20 donors
+lung,smooth muscle cell,smooth muscle cell,stromal-vascular,10,5,10,5,excluded,False,< 20 donors
+lung,smooth muscle cell of the pulmonary artery,smooth muscle cell of the pulmonary artery,stromal-vascular,8,1,8,1,excluded,False,< 20 donors
+lung,stratified epithelial cell,stratified epithelial cell,parenchyma/epithelial,1,1,1,1,excluded,False,< 20 donors
+lung,stromal cell,stromal cell,stromal-vascular,8,3,8,3,excluded,False,< 20 donors
+lung,tracheobronchial goblet cell,tracheobronchial goblet cell,parenchyma/epithelial,0,0,0,0,excluded,False,< 20 donors
+lung,tracheobronchial serous cell,tracheobronchial serous cell,parenchyma/epithelial,3,1,3,1,excluded,False,< 20 donors
+lung,tracheobronchial smooth muscle cell,tracheobronchial smooth muscle cell,stromal-vascular,14,2,14,2,excluded,False,< 20 donors
+lung,vascular associated smooth muscle cell,vascular associated smooth muscle cell,stromal-vascular,13,5,13,5,excluded,False,< 20 donors
+lung,natural killer cell,lymphocytes,lymphocyte,193,22,92,13,lymphocyte_ref,True,
+lung,"CD8-positive, alpha-beta T cell",lymphocytes,lymphocyte,193,22,67,6,lymphocyte_ref,True,
+lung,"CD4-positive, alpha-beta T cell",lymphocytes,lymphocyte,193,22,66,7,lymphocyte_ref,True,
+lung,B cell,lymphocytes,lymphocyte,193,22,38,12,lymphocyte_ref,True,
+lung,T cell,lymphocytes,lymphocyte,193,22,38,10,lymphocyte_ref,True,
+lung,plasma cell,lymphocytes,lymphocyte,193,22,27,9,lymphocyte_ref,True,
+lung,"effector memory CD8-positive, alpha-beta T cell",lymphocytes,lymphocyte,193,22,24,3,lymphocyte_ref,True,
+lung,"effector memory CD4-positive, alpha-beta T cell",lymphocytes,lymphocyte,193,22,19,3,lymphocyte_ref,True,
+lung,"CD16-positive, CD56-dim natural killer cell, human",lymphocytes,lymphocyte,193,22,18,2,lymphocyte_ref,True,
+lung,"CD8-positive, alpha-beta cytotoxic T cell",lymphocytes,lymphocyte,193,22,18,3,lymphocyte_ref,True,
+lung,"naive thymus-derived CD4-positive, alpha-beta T cell",lymphocytes,lymphocyte,193,22,17,4,lymphocyte_ref,True,
+lung,"central memory CD4-positive, alpha-beta T cell",lymphocytes,lymphocyte,193,22,16,1,lymphocyte_ref,True,
+lung,"effector memory CD8-positive, alpha-beta T cell, terminally differentiated",lymphocytes,lymphocyte,193,22,16,2,lymphocyte_ref,True,
+lung,"CD8-positive, alpha-beta memory T cell",lymphocytes,lymphocyte,193,22,15,1,lymphocyte_ref,True,
+lung,memory B cell,lymphocytes,lymphocyte,193,22,15,3,lymphocyte_ref,True,
+lung,"CD4-positive, alpha-beta memory T cell",lymphocytes,lymphocyte,193,22,13,1,lymphocyte_ref,True,
+lung,naive B cell,lymphocytes,lymphocyte,193,22,12,2,lymphocyte_ref,True,
+lung,"CD16-negative, CD56-bright natural killer cell, human",lymphocytes,lymphocyte,193,22,11,2,lymphocyte_ref,True,
+lung,"CD4-positive, CD25-positive, alpha-beta regulatory T cell",lymphocytes,lymphocyte,193,22,11,1,lymphocyte_ref,True,
+lung,mucosal invariant T cell,lymphocytes,lymphocyte,193,22,11,3,lymphocyte_ref,True,
+lung,regulatory T cell,lymphocytes,lymphocyte,193,22,11,4,lymphocyte_ref,True,
+lung,gamma-delta T cell,lymphocytes,lymphocyte,193,22,9,3,lymphocyte_ref,True,
+lung,immature innate lymphoid cell,lymphocytes,lymphocyte,193,22,9,1,lymphocyte_ref,True,
+lung,"lung resident memory CD8-positive, alpha-beta T cell",lymphocytes,lymphocyte,193,22,9,2,lymphocyte_ref,True,
+lung,"effector CD4-positive, alpha-beta T cell",lymphocytes,lymphocyte,193,22,8,1,lymphocyte_ref,True,
+lung,helper T cell,lymphocytes,lymphocyte,193,22,7,2,lymphocyte_ref,True,
+lung,mature NK T cell,lymphocytes,lymphocyte,193,22,7,3,lymphocyte_ref,True,
+lung,"naive thymus-derived CD8-positive, alpha-beta T cell",lymphocytes,lymphocyte,193,22,7,3,lymphocyte_ref,True,
+lung,CD4-positive helper T cell,lymphocytes,lymphocyte,193,22,6,1,lymphocyte_ref,True,
+lung,IgA plasma cell,lymphocytes,lymphocyte,193,22,6,1,lymphocyte_ref,True,
+lung,"lung resident memory CD4-positive, alpha-beta T cell",lymphocytes,lymphocyte,193,22,6,1,lymphocyte_ref,True,
+lung,"effector memory CD4-positive, alpha-beta T cell, terminally differentiated",lymphocytes,lymphocyte,193,22,5,1,lymphocyte_ref,True,
+lung,IgG plasma cell,lymphocytes,lymphocyte,193,22,4,1,lymphocyte_ref,True,
+lung,plasmablast,lymphocytes,lymphocyte,193,22,4,1,lymphocyte_ref,True,
+lung,"CD8-positive, alpha-beta memory T cell, CD45RO-positive",lymphocytes,lymphocyte,193,22,3,1,lymphocyte_ref,True,
+lung,innate lymphoid cell,lymphocytes,lymphocyte,193,22,3,1,lymphocyte_ref,True,
+lung,"CD4-positive, alpha-beta thymocyte",lymphocytes,lymphocyte,193,22,2,1,lymphocyte_ref,True,
+lung,"CD8-positive, alpha-beta thymocyte",lymphocytes,lymphocyte,193,22,2,1,lymphocyte_ref,True,
+lung,alpha-beta T cell,lymphocytes,lymphocyte,193,22,2,1,lymphocyte_ref,True,
+lung,group 1 innate lymphoid cell,lymphocytes,lymphocyte,193,22,2,1,lymphocyte_ref,True,
+lung,immature alpha-beta T cell,lymphocytes,lymphocyte,193,22,2,1,lymphocyte_ref,True,
+lung,lymphocyte,lymphocytes,lymphocyte,193,22,2,2,lymphocyte_ref,True,
+lung,"central memory CD8-positive, alpha-beta T cell",lymphocytes,lymphocyte,193,22,1,1,lymphocyte_ref,True,
+lung,mature alpha-beta T cell,lymphocytes,lymphocyte,193,22,1,1,lymphocyte_ref,True,
+lung,"plasmacytoid dendritic cell, human",lymphocytes,lymphocyte,193,22,1,1,lymphocyte_ref,True,
+lung,germinal center B cell,lymphocytes,lymphocyte,193,22,0,0,lymphocyte_ref,True,
+lung,granzyme K-associated CD8 T cell,lymphocytes,lymphocyte,193,22,0,0,lymphocyte_ref,True,
+lung,group 3 innate lymphoid cell,lymphocytes,lymphocyte,193,22,0,0,lymphocyte_ref,True,
+lung,pulmonary alveolar type 1 cell,AT1,parenchyma/epithelial,103,12,103,12,type,True,
+lung,pulmonary alveolar type 2 cell,AT2,parenchyma/epithelial,151,13,151,13,type,True,
+lung,CD1c-positive myeloid dendritic cell,CD1c-positive myeloid dendritic cell,myeloid/blood,43,2,43,2,type,True,
+lung,alveolar adventitial fibroblast,alveolar adventitial fibroblast,stromal-vascular,31,4,31,4,type,True,
+lung,alveolar macrophage,alveolar macrophage,myeloid/blood,120,10,120,10,type,True,
+lung,alveolar type 1 fibroblast cell,alveolar type 1 fibroblast cell,stromal-vascular,24,2,24,2,type,True,
+lung,pulmonary artery endothelial cell,arterial EC,stromal-vascular,58,8,36,3,type,True,
+lung,endothelial cell of artery,arterial EC,stromal-vascular,58,8,21,5,type,True,merged with pulmonary artery EC; arteriole EC kept apart
+lung,basal cell,basal,parenchyma/epithelial,31,12,18,7,type,True,
+lung,respiratory basal cell,basal,parenchyma/epithelial,31,12,14,6,type,True,
+lung,capillary endothelial cell,capillary EC,stromal-vascular,66,8,50,6,type,True,
+lung,pulmonary capillary endothelial cell,capillary EC,stromal-vascular,66,8,16,2,type,True,
+lung,multiciliated columnar cell of tracheobronchial tree,ciliated,parenchyma/epithelial,116,14,44,2,type,True,
+lung,ciliated cell,ciliated,parenchyma/epithelial,116,14,41,5,type,True,merged with multiciliated labels (all ciliated airway cells); ambiguous
+lung,lung multiciliated epithelial cell,ciliated,parenchyma/epithelial,116,14,32,8,type,True,
+lung,classical monocyte,classical monocyte,myeloid/blood,113,7,105,6,type,True,
+lung,CD14-positive monocyte,classical monocyte,myeloid/blood,113,7,8,1,type,True,merged into classical monocyte (marker-based synonym); ambiguous
+lung,club cell,club cell,parenchyma/epithelial,31,8,31,8,type,True,step 0 family keyword misfiles club cell as lymphocyte ('b cell'); epithelial here
+lung,conventional dendritic cell,conventional dendritic cell,myeloid/blood,27,7,27,7,type,True,
+lung,dendritic cell,dendritic cell,myeloid/blood,22,7,22,7,type,True,
+lung,elicited macrophage,elicited macrophage,myeloid/blood,52,2,52,2,type,True,own row (2 datasets)
+lung,endothelial cell,endothelial cell,stromal-vascular,40,9,40,9,type,True,
+lung,epithelial cell,epithelial cell,parenchyma/epithelial,20,7,20,7,type,True,
+lung,epithelial cell of lower respiratory tract,epithelial cell of lower respiratory tract,parenchyma/epithelial,24,2,24,2,type,True,
+lung,fibroblast,fibroblast,stromal-vascular,55,13,38,11,type,True,
+lung,fibroblast of lung,fibroblast,stromal-vascular,55,13,17,2,type,True,
+lung,endothelial cell of lymphatic vessel,lymphatic EC,stromal-vascular,60,11,46,9,type,True,
+lung,endothelial cell of respiratory system lymphatic vessel,lymphatic EC,stromal-vascular,60,11,14,2,type,True,
+lung,macrophage,macrophage,myeloid/blood,120,16,81,12,type,True,
+lung,lung macrophage,macrophage,myeloid/blood,120,16,39,4,type,True,merged into macrophage (organ-specific synonym of the unspecified parent); ambiguous
+lung,mast cell,mast cell,myeloid/blood,70,13,70,13,type,True,
+lung,monocyte,monocyte,myeloid/blood,70,13,70,13,type,True,
+lung,non-classical monocyte,non-classical monocyte,myeloid/blood,57,5,57,5,type,True,
+lung,lung pericyte,pericyte,stromal-vascular,26,6,18,2,type,True,
+lung,pericyte,pericyte,stromal-vascular,26,6,8,4,type,True,merged with lung pericyte
+lung,lung secretory cell,secretory,parenchyma/epithelial,31,3,31,3,type,True,not merged with club cell (separate Census labels); secretory cell (parent) own row
+lung,vein endothelial cell,venous EC,stromal-vascular,82,10,62,8,type,True,
+lung,vein endothelial cell of respiratory system,venous EC,stromal-vascular,82,10,25,3,type,True,
