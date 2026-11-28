@@ -10853,3 +10853,35 @@ tumours (PER1 confounded with immediate-early stress). Not shown to be type-spec
 A423 H423.2 passes for LUAD / THCA / KIRC pooled, but pan-cancer there is no excess heterogeneity), colder-louder. The
 heterogeneous property is bulk pairing (I^2 0.60), and it is not explained by the tissue of origin's clock coupling.
 <!-- src: paper/exploratory/A427_cancer_meta/output/{per_readout,per_cancer,h427,descriptive_clock_genes,descriptive_prognosis,descriptive_other,moderators,subtype_candidates}.csv -->
+
+## Cell-type clock map per organ, step 0 (2026-11-28; feasibility from Census cell counts only, no expression read; not registered)
+User proposal: per organ, fine cell types pooled across donors and atlases, giving a CHIRAL-like map of each type's
+phase and amplitude relative to its organ's clock state. Inventory `census_normal_primary_grouped.parquet` (Census
+normal primary data, inventory of 2026-10-10), adult donors, a donor counted for a type with >= 50 cells in one dataset.
+
+| organ | non-lymphoid types with >= 20 donors (>= 10) | stromal-vascular / parenchyma at >= 20 | datasets (max per type) |
+|---|---|---|---|
+| lung | 29 (44) | 10 / 8 | 13 |
+| breast | 22 (32) | 11 / 6 | 5 |
+| heart | 21 (25) | 11 / 7 | 10 |
+| colon | 12 (22) | 1 / 9 | 7 |
+| kidney | 10 (25) | 2 / 8 | 10 |
+| small intestine | 9 (13) | 2 / 5 | 7 |
+| adipose tissue | 9 (14) | 5 / 2 | 7 |
+| skeletal muscle | 8 (19) | 3 / 4 | 5 |
+| pancreas | 7 (8) | 2 / 5 | 7 |
+| liver | 7 (16) | 1 / 3 | 7 |
+
+- **Biological axes with enough donors (donors, datasets):** kidney nephron (proximal tubule 95 / 10, thick ascending
+  limb 71 / 10, distal convoluted 59 / 8, connecting tubule 49 / 7, collecting-duct principal 55 / 4 and intercalated
+  52 / 3, podocyte 31 / 7); liver zonation (centrilobular 27, midzonal 26, periportal 24 hepatocytes, 4 datasets;
+  pericentral sinusoidal endothelium 23); lung alveolar (AT2 151 / 13, AT1 103 / 12) and vascular (arterial 36, capillary
+  50, venous 62); heart atrial vs ventricular myocytes (30 / 48); breast luminal hormone-sensing / secretory / basal (136-
+  140); colon crypt-to-surface (stem 27, transit amplifying 50, enterocyte / goblet 35-63); pancreas A / B / D / acinar /
+  ductal (32-44).
+- **Limits.** Census labels are author-level (synonyms not merged: "fibroblast" / "fibroblast of mammary gland");
+  per-type harmonisation is the main work. Phase differences within an organ are expected under 1 h (A389) and fall under
+  the pair-phase rule (companions also give near-0 pair phases): the map's informative axis is amplitude; phase only for
+  types hours apart. Fine types need expression from a new Census query (clock genes plus companion genes; A408's query
+  took 4.3 h for 375k cells x 673 genes).
+<!-- src: paper/exploratory/celltype_organ_atlas/output/{step0_organs,step0_types}.csv -->
