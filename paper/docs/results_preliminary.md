@@ -10904,3 +10904,21 @@ normal primary data, inventory of 2026-10-10), adult donors, a donor counted for
 deficit is neither stress nor copy number and survives purity. PER3, CRY2 and TEF deficits follow tumour composition. So the
 common level change of tumours is lower PER1 and RORA; the stress and copy-number routes are real but minor.
 <!-- src: paper/exploratory/A428_clock_levels_stress_cn/output/{pooled,tests,purity_sensitivity,normals_per1_vs_ieg,coverage}.csv -->
+
+## A430 (scored 2026-11-28; BLIND for every sampling-corrected deficit; one scoring run, 20 s): the PER1 and RORA tumour deficits are not a damped tumour rhythm read at daytime sampling (H430.1 holds for both, registered and attenuation-corrected); PER3's deficit is mostly the sampling term
+Sanity check: the leave-gene-out predicted PER1 deviation of each normal tracks its observed centred PER1, pooled r 0.263
+(positive in 13 of 13 projects, 0.16 to 0.47). Reliability of the 13-gene state on PER1 0.881, on RORA 0.788.
+| gene | A428 adjusted a | slope on predicted deviation beta (95 %) | mean y_hat of normals | sampling share (fraction of a) | m, sampling removed (95 %) | m, attenuation-corrected (95 %) | Holm p |
+|---|---|---|---|---|---|---|---|
+| PER1 | -0.607 | -1.353 (-2.257 to -0.450) | 0.064 | -0.086 (14 %) | -0.525 (-0.887 to -0.164) | -0.509 (-0.871 to -0.148) | 0.004 / 0.005 |
+| RORA | -0.576 | -0.357 (-0.843 to 0.128) | 0.136 | -0.049 (8 %) | -0.563 (-0.881 to -0.245) | -0.514 (-0.832 to -0.196) | 0.002 / 0.004 |
+| PER3 (descriptive) | -0.473 | -0.777 | 0.576 | -0.448 (95 %) | -0.069 (-0.568 to 0.429) | +0.151 | - |
+**Robustness of the origin.** y_hat is centred on the matched GTEx tissue mean (deaths at all hours, so close to the daily
+mean; batch not removable). For the sampling term to reach half of the PER1 deficit, the normals would have to sit 0.20 log2
+above that origin on PER1's cycle (observed 0.064, within-normal SD of y_hat 0.095); for RORA 0.64 (observed 0.136, SD 0.23).
+**Caveat.** beta is negative for most genes, also non-rhythmic deficits: y_hat comes from the normal itself, so shared
+normal-sample variation (composition, depth) and regression to the mean add to it; beta is not read as damping (A304r gain
+predicts -0.11). This does not move m for PER1 or RORA, where the sampling term is small.
+**Reading.** Lower PER1 and RORA in tumours are level changes, not the daytime reading of a damped tumour clock. PER3's
+deficit is accounted for by the sampling term (as by composition in A428): it is not a tumour level change.
+<!-- src: paper/exploratory/A428_clock_levels_stress_cn/output/a430/{tests,pooled,reliability,sanity_yhat_vs_observed,descriptive_genes}.csv -->
