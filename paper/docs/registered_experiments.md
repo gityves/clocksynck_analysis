@@ -13746,3 +13746,55 @@ PRAD 9, LUAD 8; `cancers.csv`).
 shuffled readouts -0.124. Power at -0.126: 0.57 (permutation), 0.51 (permutation and companion); at -0.10: 0.42 / 0.37;
 MDE (80 %) 0.172. Below the registered 0.8: a fail reads **"not replicated, inconclusive at power 0.5"**, the lead stays C;
 a pass upgrades it to B. Scored once as registered.
+
+## A427 (2026-11-28, on the user's instruction "perform a meta-analysis of the whole cancer arc: which mechanisms are common to all cancer types and which are type-specific; then follow interesting leads at subtype level"; one scoring run after the inventory; **NOT BLIND**: every per-cancer estimate collected in `paper/exploratory/A427_cancer_meta/inventory/estimates.csv` (2,014 rows from 55 output files; all were seen when scored), A424's heterogeneity of proliferation slopes (Q 7.82, I^2 0), A401 H401.2 / A423 D423.3 (cancer-cell excess vs A83 share across 8 cancers); **BLIND**: every pooled random-effects estimate, tau, I^2, prediction interval and Q of the readouts below (except A424), every cross-cancer correlation with tissue-of-origin clock strength, every leave-one-out outlier flag): which circadian properties of tumours are common across cancer types, which are type-specific, and is type specificity inherited from the tissue of origin?
+
+**Unit.** A cancer type (TCGA code; lung_mixed, unspecified and other unmapped labels are reported, not pooled). Within a
+readout cancers have disjoint patients; readouts share patients (single-cell table) and are not independent of each other.
+**Primary readouts** (>= 5 cancers with uncertainty; effect scale fixed by the inventory; coupling is never compared raw):
+- P1 **bulk tumour-normal pairing** (TCGA, A138 / A304 A3; 10 cancers): Poisson-corrected corr minus the per-cancer matched
+  median; SE from the bootstrap 90 % interval (width / 3.29).
+- P2 **stroma keeps the tumour's time** (A401 P401 leave-one-out / two-class stroma z vs 200 matched sets; per cancer).
+- P3 **purified cancer cells keep the tumour's time** (A423 z of c_HIGH vs matched; 14 cancers with >= 5 split patients).
+- P4 **tumour epithelium as labelled** (A401 z of c_mal vs matched; A423 c_LOW z beside): to show where labels mattered.
+- P5 **colder-louder** (phase-free slope; per cancer the inverse-variance combination of A403c (seen, post hoc) and A426
+  (blind replication) where both exist, each with its bootstrap SE; A403c alone reported beside).
+- P6 **proliferation and gain** (A424 per-cancer slopes, SE): heterogeneity already known; reported, not re-tested.
+**Descriptive readouts** (no uncertainty or no companions on disk): clock-gene level changes (A221; per gene, sign
+consistency across the 13 projects, binomial test per gene, Holm over the 14 genes), A83 clock-shaped share minus null,
+tumour-only coherence contrasts (A171 / A172 per project), immune-compartment coupling (A404), composition-phase (A402b),
+endothelium-fibroblast phase (A389, tumour vs normal per organ), prognosis (A97 log HR, 9 cancers; random effects).
+**Meta-analysis per readout.** Random effects, REML tau^2, Hartung-Knapp-Sidik-Jonkman 95 % interval of the pooled effect,
+95 % prediction interval (t with k - 2 df), Cochran Q, I^2. On z-scale readouts (P2-P4) each cancer's SE is 1 and the pooled
+z is the clock-specificity test (beyond matched sets by construction); on P1 and P5, where per-set companion values exist
+per cancer (`matched_<cancer>.csv`, A403b companion files), the same meta-analysis runs per companion set index and the
+pooled clock effect must lie beyond the companions' q95 (q05 for a negative effect); where they do not, the readout cannot
+be labelled clock-specific.
+**Classification (fixed now).**
+- **Common and consistent:** pooled effect beyond 0 (HKSJ interval) and beyond companions, and the prediction interval
+  excludes 0.
+- **Common but variable:** pooled effect beyond 0 and companions; prediction interval includes 0.
+- **Type-specific:** pooled effect not beyond 0 or companions, Q p < 0.05, and >= 1 cancer individually beyond its
+  companions (one-sided z > 1.645 after Holm within the readout).
+- **Bounded absent:** pooled not beyond 0, Q p >= 0.05; the upper 95 % bound of the pooled effect is the statement.
+- **Not decidable:** fewer than 5 cancers.
+Holm over the primary readouts P1-P5 for the pooled tests. **Outliers:** a cancer outside the leave-one-out 95 % prediction
+interval of the other cancers (P1-P5) is flagged.
+**H427.1 (primary cross-cancer hypothesis): tissue-of-origin inheritance.** Spearman, over cancers with a GTEx tissue of
+origin, between the GTEx coupling of that tissue (the A104 reliabilities used by A304; mapping BRCA breast, COAD colon
+transverse, KIRC / KIRP kidney cortex, LIHC liver, LUAD / LUSC lung, PRAD prostate, THCA thyroid, STAD stomach, ESCA
+oesophagus mucosa, PAAD pancreas, OV ovary, BLCA bladder, CESC / UCEC uterus; HNSC, SKCM, SARC unmapped) and the P3 z
+(purified cancer cells), > 0, exact one-sided p < 0.05. **H427.2 (secondary):** the same with P1 (bulk pairing excess).
+Holm over the two. Reading: pass = cancer types inherit the strength of their tissue's clock coupling; fail = type
+specificity is not explained by the tissue of origin at this resolution.
+**Moderators (descriptive):** per-cancer meta-regression of P1-P5 on TCGA mean ABSOLUTE purity, proliferation spread,
+immune infiltration, the A83 share; Spearman only, no tests (k <= 16).
+**Subtype step (rule fixed now).** Candidates for subtype follow-up are: (i) cancers flagged as outliers or individually
+beyond companions on a type-specific readout; (ii) readouts labelled common but variable, split by the subtypes on disk with
+>= 20 patients per arm (BRCA PAM50 / ER, COAD MSI / CIN, HNSC HPV, ESCA adenocarcinoma / squamous, lung LUAD / LUSC). Each
+candidate is registered as its own amendment with a power stage before any subtype value is scored; this amendment only
+lists them.
+**Limits.** All per-cancer inputs were seen; only the pooled, heterogeneity and cross-cancer quantities are blind. Cancer
+types and cohorts are confounded in single cell. k is small (5-16): tau and I^2 are imprecise, and classification errs
+toward "common but variable" or "bounded absent".
+**Stop rule.** One scoring run. **Code:** `paper/exploratory/A427_cancer_meta/scripts/a427.py`; output `output/`.
