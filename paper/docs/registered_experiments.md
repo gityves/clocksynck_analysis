@@ -13881,3 +13881,29 @@ favours H430.1; H430.1 therefore holds only if m_g stays below 0 also with the a
 the A428 adjusted a minus corrected beta mean(y_hat), its SE from the pooled fit).
 **Stop rule.** One scoring run. **Code:** `paper/exploratory/A428_clock_levels_stress_cn/scripts/a430.py`; output
 `output/a430/`.
+
+## A431 (2026-11-28, on the user's instruction "can we map this to cancer cells using the single-cell datasets?" after A428 / A430 (bulk: PER1 and RORA lower in tumours than own adjacent normal beyond stress, cis copy number and daytime sampling); one scoring run; **NOT BLIND**: A428 / A430 bulk results, A423 couplings of called-malignant vs called-normal epithelium (D423.2; no level compared); **BLIND**: every clock-gene level difference between single-cell compartments of the same patient): are PER1 and RORA lower in the cancer cells themselves?
+**Designs (pseudobulks, log2 CPM of genome-wide counts; per patient, paired).**
+- D1 (primary): called-malignant vs called-normal epithelium of the SAME tumour sample (A423 cache, copy-number calls; >= 50
+  cells each). Same patient, moment, handling and batch: stress and sampling time cancel except through a damped rhythm.
+- D2 (secondary): tumour-sample malignant (A388 label) vs adjacent-normal-sample epithelium of the same patient (A149 /
+  A387 cohorts).
+- D3 (descriptive): tumour vs adjacent-normal fibroblasts and endothelium of the same patient (A387 cohorts): is a deficit
+  tissue-wide or cancer-cell-specific?
+**Model** per cohort and gene g over patients i: Delta_ig = a_g + b_IEG dIEG_i + beta y_hat_ig + e, with dIEG the difference of
+the A221 immediate-early score between the two compartments and y_hat_ig the leave-gene-out predicted rhythmic deviation of
+g in the reference compartment (A430 construction, GTEx waveform, 13 other genes; attenuation-corrected version beside).
+Pooled over cohorts by random effects (REML, HKSJ); cohorts with >= 4 patients.
+**Companions.** 200 sets of genes matched on expression decile in the reference compartment (per cohort), same model; the
+pooled a of the clock gene must lie below the companion q05.
+- **H431.1 (primary; PER1, RORA; Holm over 2):** D1 pooled a_g < 0 (HKSJ upper bound < 0) and below the companion q05, with
+  the registered and the attenuation-corrected sampling term.
+- **H431.2 (secondary; PER1, RORA):** the same in D2.
+**Descriptive.** All 14 clock genes in D1-D3; per cancer; the unadjusted differences; cis copy number of the 17p13 (PER1)
+and 15q22 (RORA) segments per patient from the inferred copy-number profiles where stored (A423 clonality profiles), as a
+covariate; cells per compartment and median UMI.
+**Readings.** H431.1 holds: lower PER1 / RORA is a property of the cancer cells, not of the tumour's composition or handling.
+Fails with the bulk-sized deficit excluded (power stated from the companions' SD): the bulk deficit sits in composition or the
+tumour microenvironment (D3 then says whether stroma carries it).
+**Stop rule.** One scoring run. **Code:** `paper/exploratory/A428_clock_levels_stress_cn/scripts/a431.py`; output
+`output/a431/`.
