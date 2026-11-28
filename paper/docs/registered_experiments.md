@@ -13798,3 +13798,28 @@ lists them.
 types and cohorts are confounded in single cell. k is small (5-16): tau and I^2 are imprecise, and classification errs
 toward "common but variable" or "bounded absent".
 **Stop rule.** One scoring run. **Code:** `paper/exploratory/A427_cancer_meta/scripts/a427.py`; output `output/`.
+
+## A428 (2026-11-28, on the user's go-ahead after A427 (PER1 lower in tumours than own adjacent normal in 13 of 13 TCGA projects, PER3 and RORA in 12 of 13; immediate-early genes also lower in 12 of 13) and the user's remark that PER1 sits next to TP53 (17p13.1); one scoring run; **NOT BLIND**: A221 per-gene per-project log2 differences and its immediate-early companion, A427 sign counts, A224 (cis copy number of clock genes and the TP53 / subtype coherence contrasts); **BLIND**: every within-pair regression of a clock-gene difference on the immediate-early difference or on cis copy number, every adjusted difference): are the lower PER1, PER3 and RORA levels in tumours a clock change, cis copy-number loss (17p13 for PER1, 1p36 for PER3), or the stress-responsive programme?
+**Data.** The A221 TCGA tumour / own-adjacent-normal pairs (13 projects; A221 normalisation, log2), the A221 immediate-early
+set (FOS, FOSB, JUN, JUNB, EGR1, EGR2, EGR3, IER2, ATF3, NR4A1; score = mean within-project z of log2 expression), GISTIC
+thresholded copy number of each gene in the tumour (`tcga/xena_gistic/...thresholded.by_genes.gz`, A224; -2..2; the normal
+taken as diploid). Pairs without GISTIC are dropped (coverage reported).
+**Model** per project and gene g, over pairs i: Delta_ig = a_g + b_IEG,g dIEG_i + b_CN,g CN_ig + e (Delta = log2 tumour - log2
+normal; dIEG = tumour - normal immediate-early score). Pooled over projects by random effects (REML, HKSJ 95 %): the adjusted
+difference a_g (tumour vs normal at equal stress and diploid copy), b_IEG, b_CN; the unadjusted mean Delta beside (must
+reproduce A221). Decomposition of the mean difference: stress share b_IEG mean(dIEG), copy-number share b_CN mean(CN).
+**Companions.** The A221 decile-matched random genes per project (200 sets; each gene with its own cis copy number), same
+model: distribution of the pooled adjusted a.
+- **H428.1 (primary; PER1, PER3, RORA; Holm over 3):** the pooled adjusted a_g < 0 (HKSJ upper bound < 0) and below the
+  companion q05. Holds: the gene is lower in tumours beyond stress and cis copy loss. Falls: its tumour deficit is accounted
+  for by the stress programme and / or cis copy number (shares say which).
+- **H428.2 (secondary; PER1, PER3):** b_CN > 0 pooled and the copy-number share of the mean difference reported (dosage at
+  17p13 / 1p36); companions give the generic dosage slope for reference.
+**Descriptive.** The same model for every clock gene (ARNTL, CLOCK, CRY1, CRY2, NPAS2, NR1D1, NR1D2, DBP, TEF, PER2, CIART;
+core genes as controls not expected to follow the immediate-early score); per project; the correlation of PER1 with the
+immediate-early score among adjacent normals alone (pooled); sensitivity with ABSOLUTE purity as a covariate; sign counts of
+a_g across projects.
+**Reading caveat (stated now).** Immediate-early genes are lower in tumours both by handling (adjacent normal collected under
+surgical stress) and by tumour biology (dampened stress-responsive transcription); adjusting for them cannot separate the
+two. Either way a deficit absorbed by the stress score is not a clock change; that is the wording if H428.1 falls on stress.
+**Stop rule.** One scoring run. **Code:** `paper/exploratory/A428_clock_levels_stress_cn/scripts/a428.py`; output `output/`.
