@@ -10820,3 +10820,36 @@ its interval; with the A403 Holm failure, the A416-A422 post hoc trail and the w
 not a main-text result. Breast leans negative (-0.196, interval -0.45 to 0.05), as BRCA did in A403b (-0.22): a lead at
 most for breast.
 <!-- src: paper/exploratory/A401_cancer_timekeeping/output/a426/score/{h426,per_cancer,descriptive,combined,companions}.csv -->
+
+## A427 (scored 2026-11-28; BLIND for every pooled, heterogeneity, outlier and cross-cancer statistic; per-cancer inputs seen; one scoring run, 10 s): meta-analysis of the cancer arc: the stroma keeping the tumour's time is common and consistent across cancer types; purified cancer cells keeping it is bounded absent pan-cancer with no detectable heterogeneity; type specificity is not inherited from the tissue of origin (H427.1 / H427.2 FAIL)
+Random effects (REML, HKSJ 95 % interval, prediction interval t_{k-2}); 14 genes unless stated.
+| readout | k | pooled (95 %) | prediction interval | I^2 / Q p | class |
+|---|---|---|---|---|---|
+| P1 bulk tumour-normal pairing (corr minus matched median) | 10 | 0.166 (0.061 to 0.270) | -0.115 to 0.447 | 0.60 / 0.007 | beyond 0, heterogeneous; clock specificity not decidable (no per-set companions; approximate companion q95 0.117) |
+| P2 stroma keeps the tumour's time (z vs matched) | 14 | 3.00 (2.16 to 3.84) | 0.56 to 5.45 | 0.53 / 0.011 | **common and consistent** (core 1.38, 0.76 to 2.00, also) |
+| P3 purified cancer cells (A423 c_HIGH z) | 14 | 0.34 (-0.19 to 0.88) | -0.24 to 0.93 | 0 / 0.59 | **bounded absent** (core 0.18) |
+| P4 epithelium as labelled (A401 z) | 15 | 0.29 (-0.30 to 0.88) | -0.69 to 1.28 | 0.12 / 0.32 | bounded absent |
+| P4b less-aberrant epithelium (A423 c_LOW z; beside) | 14 | 1.00 (0.37 to 1.63), beyond companion q95 0.47 | -0.14 to 2.14 | 0.16 / 0.28 | common but variable (core: common and consistent, 0.68) |
+| P5 colder-louder (A403c + A426) | 11 | -0.112 (-0.226 to 0.002) | -0.253 to 0.029 | 0.18 / 0.27 | bounded absent |
+| P6 proliferation slope of gain (A424; reported) | 10 | -0.070 (-0.142 to 0.002) | -0.148 to 0.009 | 0 / 0.55 | (known) |
+Holm over P1-P5: P2 and P1 survive. Individually beyond companions (Holm within readout): P2 10 of 14 (not BRCA, PAAD,
+LIHC, HNSC); P3 none (LUAD z 2.33 does not survive 14 comparisons and the readout shows no heterogeneity). Leave-one-out
+outlier: THCA on P2 only (z 6.76).
+- **H427.1** (GTEx tissue coupling vs purified cancer-cell z): rho -0.10, n 9, p 0.61. **H427.2** (vs bulk pairing excess):
+  rho -0.79, n 8, p 0.99 (opposite to the hypothesis; descriptive). Pancreas, ovary, uterus, bladder lack an A104 tissue.
+- **Clock-gene levels in tumours vs own normal (A221, 13 projects):** PER1 lower in 13 of 13 (Holm 0.003), PER3 and RORA in
+  12 of 13 (Holm 0.044); CRY2, TEF 11 of 13 (Holm 0.25); NPAS2, NR1D1, CIART higher in 10 of 13 (n.s.); ARNTL, CLOCK, CRY1,
+  DBP balanced. The immediate-early-gene companion is also lower in 12 of 13: PER1 (an immediate-early responder) may carry
+  the surgical-stress difference between adjacent normal and tumour rather than a clock change.
+- **Prognosis (A97, 9 cancers):** pooled HR 0.977 (log HR -0.024, -0.083 to 0.036), tau 0: a consistent null.
+- **Descriptive:** A83 clock-shaped share above null in 9 of 11 projects; immune coupling to normal stroma myeloid 12 of
+  12 > 0 (median 0.33); moderators: P1 vs mean ABSOLUTE purity rho -0.69 (n 8; within cancer A424 found no purity slope of
+  gain, so this between-cancer pattern is not composition per tumour).
+- **Subtype candidates (registered rule):** THCA (P2 outlier); P4b split by BRCA PAM50 / ER, COAD MSI / CIN, HNSC HPV, ESCA
+  adenocarcinoma / squamous (beside readout; arms are TCGA counts, the single-cell eligibility must be rechecked).
+**Reading.** Common across cancer types: the stroma keeps the patient's time; non-malignant epithelium inside tumours keeps
+it; clock readouts carry no prognosis; proliferation does not lower clock-specific gain; PER1, PER3, RORA are lower in
+tumours (PER1 confounded with immediate-early stress). Not shown to be type-specific: cancer-cell timekeeping (LUAD leads,
+A423 H423.2 passes for LUAD / THCA / KIRC pooled, but pan-cancer there is no excess heterogeneity), colder-louder. The
+heterogeneous property is bulk pairing (I^2 0.60), and it is not explained by the tissue of origin's clock coupling.
+<!-- src: paper/exploratory/A427_cancer_meta/output/{per_readout,per_cancer,h427,descriptive_clock_genes,descriptive_prognosis,descriptive_other,moderators,subtype_candidates}.csv -->
