@@ -13859,3 +13859,23 @@ if the power to detect a log ratio of -0.3 at the companion q05 is >= 0.8. Other
 **Limits.** Author-level labels; living and post-mortem donors mixed across datasets; zonation labels come from the
 authors' scoring; phase differences under about 1 h are not readable beyond companions.
 **Code:** `paper/exploratory/celltype_organ_atlas/scripts/a429_*.py`; output `output/`.
+
+## A430 (2026-11-28, on the user's question whether the tumour PER1 deficit could be a sampling-time artefact: tumour and normal are taken together in daytime, when PER1 is high in normal tissue, so a damped or dephased tumour clock would read lower without a change of its mean level; one scoring run; **NOT BLIND**: A221 / A428 (PER1 adjusted deficit -0.607, RORA -0.576; NR1D1 +0.438, DBP +0.193), A304 (tumour gain below 1 on the patient's normal), A427; **BLIND**: every regression of a tumour-normal difference on the normal's predicted rhythmic deviation, every sampling-corrected deficit): is the tumour deficit of PER1 and RORA a damped tumour rhythm read at daytime sampling?
+**Model.** Normal N = mu + y(phi); tumour T = mu' + g y(phi) at the same moment, so Delta = (mu' - mu) + (g - 1) y_N. Per pair,
+the normal sample's clock state is projected with the GTEx waveform (`clocksync`, A221 normalisation) from the 13 clock genes
+other than g (leave-gene-out, so the noise of g does not enter its own predictor), and the predicted rhythmic deviation of
+g at that state is y_hat_ig (waveform of g at the projected state, log2 scale). Per project and gene: Delta_ig = m_g +
+beta_g y_hat_ig + b_IEG dIEG_i + b_CN CN_ig + e (A428 covariates); pooled over projects by random effects (REML, HKSJ).
+beta_g estimates g - 1 (damping: beta < 0); m_g is the deficit with the sampling-time term removed; the sampling share
+beta_g mean(y_hat_g) is the part of the A428 deficit explained by a damped tumour rhythm at the observed sampling phases.
+- **H430.1 (primary; PER1, RORA; Holm over 2):** m_g < 0 (HKSJ upper bound < 0). Holds: the deficit is a level change, not
+  a sampling-time artefact. Falls with |sampling share| >= half of the A428 deficit: the deficit is the damped tumour rhythm
+  read in daytime.
+**Descriptive.** The same for every clock gene (PER3, CRY2, TEF, NR1D1, DBP as daytime-phase checks); mean y_hat per gene
+(where the normals sit on each gene's cycle); across the 14 genes, the correlation of A428 adjusted a_g with the predicted
+damping signature (pooled beta mean(y_hat_g)); the pooled beta against A304's gain (1 - G expected).
+**Limits.** y_hat inherits the GTEx waveform's fit to adjacent tissue and the projection noise of 13 genes (attenuating beta
+towards 0, which makes the sampling share conservative, i.e. smaller); the reliability of the leave-gene-out state is
+reported (split-half of the 13 genes) with the attenuation-corrected beta beside.
+**Stop rule.** One scoring run. **Code:** `paper/exploratory/A428_clock_levels_stress_cn/scripts/a430.py`; output
+`output/a430/`.
