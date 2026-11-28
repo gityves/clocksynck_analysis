@@ -13907,3 +13907,24 @@ Fails with the bulk-sized deficit excluded (power stated from the companions' SD
 tumour microenvironment (D3 then says whether stroma carries it).
 **Stop rule.** One scoring run. **Code:** `paper/exploratory/A428_clock_levels_stress_cn/scripts/a431.py`; output
 `output/a431/`.
+
+## A432 (2026-11-29, on the user's go-ahead after A431 (PER1: cancer cells vs adjacent-normal epithelium -0.664, Holm 0.0001; vs normal epithelium of the same tumour sample -0.260, not decided); one run with a power gate; **NOT BLIND**: A431 D1-D3 (incl. tumour vs adjacent fibroblasts PER1 -0.219, endothelium -0.044); **BLIND**: every level difference between copy-number-normal epithelium of the tumour sample and adjacent-normal epithelium, and every within-patient epithelium-minus-stroma contrast): is the PER1 deficit a tumour-environment effect on epithelium?
+**Data.** Patients of the A431 D2 cohorts (copy-number calls, paired adjacent-normal sample) with >= 50 copy-number-normal
+epithelial cells in the tumour sample and >= 50 epithelial cells in the adjacent-normal sample (A149 rules); genome-wide
+pseudobulks, log2 CPM, as A431. Stroma of the same patients: fibroblasts (and endothelium) of both samples (A431 D3 rows).
+**Contrasts** (per cohort, paired over patients, A431 model without the sampling term, which is inoperative without a daily
+reference and not needed here: both samples come from one operation; immediate-early adjustment kept):
+- E = normal epithelium of the tumour sample minus adjacent-normal epithelium (environment plus sample-level effects).
+- DiD = E minus the same patient's tumour-sample minus adjacent-sample fibroblast difference (removes what both samples'
+  handling and dissociation share; patients with both fibroblast rows).
+Pooled over cohorts (REML, HKSJ); companions: 200 decile-matched gene sets (A431 rule, seed [432, 0]).
+- **H432.1 (primary, PER1):** pooled E < 0 (one-sided HKSJ p < 0.05) and below the companion q05.
+- **H432.2 (secondary, PER1):** pooled DiD < 0, same rule. Holm over the two.
+**Power gate (computed first, from companions only, before any PER1 value is read):** MDE = 2.49 x companion SD of the pooled
+E. If MDE > 0.40 (the A431 gap between D2 and D1), H432 is reported descriptively.
+**Descriptive.** All clock genes; RORA and PER3; per cohort and cancer; the decomposition check D2 ~ D1 + E on the patients
+common to the three contrasts.
+**Readings.** H432.1 holds: epithelium inside the tumour sample, malignant or not, has lower PER1 than the patient's adjacent
+epithelium; with H432.2 holding, the effect is specific to epithelium (tumour environment) rather than shared handling. E
+excluded at the 0.40 size: the D2 deficit is cancer-cell-intrinsic after all and D1 was imprecise.
+**Code:** `paper/exploratory/A428_clock_levels_stress_cn/scripts/a432.py` (reusing a431.py); output `output/a432/`.
