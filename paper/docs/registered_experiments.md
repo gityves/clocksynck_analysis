@@ -13823,3 +13823,39 @@ a_g across projects.
 surgical stress) and by tumour biology (dampened stress-responsive transcription); adjusting for them cannot separate the
 two. Either way a deficit absorbed by the stress score is not a clock change; that is the wording if H428.1 falls on stress.
 **Stop rule.** One scoring run. **Code:** `paper/exploratory/A428_clock_levels_stress_cn/scripts/a428.py`; output `output/`.
+
+## A429 (2026-11-28, on the user's proposal of a CHIRAL-like map of cell types per organ and go-ahead after step 0 (results_preliminary, "Cell-type clock map per organ, step 0"); staged: data (Census query), label harmonisation table committed before any expression is read, power (companions and design only), then one scoring run; **NOT BLIND**: step 0 counts; A293 / A350 (broad class gains conserved across organs), A389 (endothelium leads fibroblasts by about 0.5 h, organ-dependent, inside companions), A272-A288 (lymphocytes not coupled), A304 / A304r (tumour proliferation and gain), Droin et al. 2021 (mouse liver: core clock genes not zonated). BLIND for every fine-type clock value.)
+**Question.** Within each organ, what phase and amplitude does each fine cell type carry relative to the organ's shared
+clock state, pooled over donors and atlases; and do two prior predictions hold?
+**Data.** CELLxGENE Census (current stable release, recorded in PROVENANCE.md), normal primary data, adult donors (step 0
+rule), organs lung, kidney, liver, heart, colon; non-lymphoid fine types with >= 20 donors at >= 50 cells (step 0 list);
+lymphocytes kept only as one pooled reference row per organ. Genes: the 14 clock genes and the genes of 100
+expression-matched companion sets per organ (A263 rule; matching on mean log expression estimated from a random
+genome-wide subsample of >= 20,000 cells per organ, drawn before the clock query). Pseudobulk per donor x dataset x type
+(>= 50 cells); stratum = dataset x assay.
+**Label harmonisation.** An explicit synonym table per organ (Census `cell_type` -> fine type; e.g. "vein endothelial
+cell" and "vein endothelial cell of respiratory system" -> venous EC; "kidney collecting duct principal cell" and "renal
+principal cell" -> CD principal), committed before any expression is read; unspecified parents ("endothelial cell",
+"fibroblast", "epithelial cell") form their own rows and are not merged into subtypes.
+**Fit.** Per organ one `clocksync.Dataset`: compartments = fine types, anchors = the organ's stromal-vascular types
+(A17 rule), every type read leave-one-out on the host of the others; relative amplitude (gain) and phase offset per
+type with donor-bootstrap 90 % intervals (200); coupling; reliability flag per type (gate passed, gain interval width,
+phase interval width). Companion sets through the same fit give each type's companion band for gain ratios and phase
+offsets (pair-phase rule).
+**H429.1 (liver, equivalence; the mouse prediction).** Centrilobular, midzonal and periportal hepatocytes share the clock:
+every pairwise log gain ratio within +-log 1.25 and every pairwise phase offset within +-1 h (90 % intervals inside the
+margins). Pass: the human liver clock is not zonated, as in mouse. Fail with an interval outside a margin and beyond the
+companions' band: zonated clock.
+**H429.2 (colon, proliferation axis; directional).** Proliferating crypt cells (stem + transit-amplifying, pooled by
+donor-weighted mean) have a lower gain than differentiated surface cells (colonocyte / enterocyte / absorptive + goblet):
+log ratio < 0 with the 90 % interval below 0 and below the companions' q05 of the same ratio. Pass: within a healthy
+epithelium, proliferating cells express less of the organ's time, the cell-level counterpart of A304.
+**Descriptive.** Per-organ clock faces (angle = phase offset, radius = gain; intervals; companion bands); the nephron axis
+(proximal tubule -> loop of Henle -> distal convoluted -> connecting tubule -> collecting duct); lung AT2 vs AT1 and
+arterial / capillary / venous endothelium; heart atrial vs ventricular myocytes; cross-dataset agreement per type.
+**Power stage (gates, stated now).** From the companions' bootstrap SDs per type at the real design: H429.1 decidable if
+the expected 90 % half-width of each pairwise log gain ratio <= 0.15 and of each phase offset <= 0.8 h; H429.2 decidable
+if the power to detect a log ratio of -0.3 at the companion q05 is >= 0.8. Otherwise descriptive.
+**Limits.** Author-level labels; living and post-mortem donors mixed across datasets; zonation labels come from the
+authors' scoring; phase differences under about 1 h are not readable beyond companions.
+**Code:** `paper/exploratory/celltype_organ_atlas/scripts/a429_*.py`; output `output/`.
