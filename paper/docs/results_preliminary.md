@@ -10803,3 +10803,20 @@ Implied lambda from the fraction re-aligned f after t days, f = 1 - exp(-lambda 
 - **Use.** A forward-prediction check of the model at descriptive level; the in-house jet-lag data are left out (few
   mice sequenced; user, 2026-11-28).
 <!-- src: paper/exploratory/A201_aorta_jetlag/output/{tests,secondary}.csv; A335 table (results above); A293 families.csv -->
+
+## A426 (scored 2026-11-28; BLIND for every replication loudness, readout and slope; one scoring run, 13 min, after the power note): the colder-louder lead does not replicate blind (H426.1 FAIL: phase-free slope -0.016, p 0.41; power about 0.5 at the discovery slope)
+222 replication patients in 15 strata and 5 cancers (COAD 118, BRCA 62, unspecified 25, PRAD 9, LUAD 8), none scored in
+A403; on-disk unused patients (R1), 48 CRC-atlas donors, Navin TNBC and GSE312983 (snRNA).
+- **H426.1:** pooled within-stratum slope of immune-hot on phase-free loudness -0.0158 (shuffled null SD 0.070, one-sided p
+  0.41); matched pseudo-host companions median 0.011, q05 -0.112: **FAIL**. Bootstrap 90 % interval of the pooled slope
+  (`per_cancer.csv`) -0.150 to 0.090: the discovery value (-0.126, A403c) sits near its lower end.
+- **Descriptive:** raw loudness (A403 quantity) +0.033 (p 0.68); held-out patients of A403 cohorts +0.099 (78), independent
+  cohorts -0.078 (144, p 0.19); snRNA (GSE312983) -0.069 (68); scRNA +0.008 (154). Per cancer: BRCA -0.196 (59), COAD +0.011
+  (118), unspecified +0.239 (25), PRAD +0.072, LUAD +0.121; no heterogeneity (I^2 0). T/NK share +0.039, myeloid share
+  -0.005. Fixed-effect combination with A403c (post hoc discovery with blind replication): -0.084 (SE 0.045).
+**Reading (registered, power below 0.8).** Not replicated, inconclusive at power 0.5: the lead stays C. Beyond the registered
+wording, the blind estimate is near zero rather than a smaller negative, and a slope of the discovery size lies at the edge of
+its interval; with the A403 Holm failure, the A416-A422 post hoc trail and the withdrawn endothelial part, colder-louder is
+not a main-text result. Breast leans negative (-0.196, interval -0.45 to 0.05), as BRCA did in A403b (-0.22): a lead at
+most for breast.
+<!-- src: paper/exploratory/A401_cancer_timekeeping/output/a426/score/{h426,per_cancer,descriptive,combined,companions}.csv -->

@@ -5,17 +5,18 @@ Scope: every registered and post hoc cancer analysis to date (A97-A405; archive 
 Status: **A** registered, clock-specific, holds on the core loop or calibrated companions; **B** registered with a stated
 limit, or post hoc; **C** descriptive or a lead. Draft for the PI; not reviewed.
 
-## 0. Working picture
+## 0. Working picture (revised 2026-11-28 after A423, A424, A426; earlier wording in git history)
 
 A tumour keeps its patient's circadian time. The tumour stroma carries it in every cancer resolved, fibroblasts most
-faithfully (in phase with the patient's normal stroma, about 30 % quieter). Cancer cells join only in some cancer
-types (lung adenocarcinoma clearly; thyroid and kidney lean), and those are the cancer types whose bulk tumours look
-clock-structured. Proliferation dilutes how loudly the tumour expresses the patient's time (gain about two-thirds) without
-moving it away from that time. Immune cells share a body-wide state with the stroma that stress-responsive genes share
-too; lymphocytes carry no readable clock of their own. Time-of-day signals in tumour immune programs are seen against the
-hospital clock, but whether they follow the patient's internal clock cannot be decided with the time references we have.
-No clock readout predicts outcome beyond proliferation. The bottleneck of the next round is the time reference, not the
-sample size.
+faithfully (in phase with the patient's normal stroma, about 30 % quieter). Cancer cells keep it clearly in lung
+adenocarcinoma, also after copy-number purification (A423); thyroid and kidney lean. Elsewhere, epithelium inside tumours
+that keeps time is largely non-malignant: copy-number-normal tumour epithelium couples, called cancer cells do not
+(colorectal, gastric; A423). Immune cells share a body-wide state with the stroma that stress-responsive genes share too;
+lymphocytes carry no readable clock of their own. The TCGA proliferation gain loss is not purity, but it is not
+clock-specific per tumour, vanishes within breast subtypes and did not replicate in CPTAC (A304r, A424): proliferation is no
+longer a clock statement. The colder-louder lead did not replicate blind (A426; power about 0.5, estimate near zero).
+Time-of-day signals in tumour immune programs are seen against the hospital clock, but whether they follow the patient's
+internal clock cannot be decided with the time references we have. No clock readout predicts outcome beyond proliferation.
 
 ## 1. What we learned
 
@@ -266,3 +267,15 @@ outcome beyond proliferation."
 Holds for the stromal composite (phase-free -0.126; not composition, A416; not dilution, A422; timing unlikely, A403d);
 the endothelial clock-specific part was an immune-RNA dilution artefact (A422) and the IFN mechanism is not supported
 (A421); not reproduced within person in inflamed gut (A420). Post hoc on seen data: status C until a blind replication.
+
+## 7. Progress, 2026-11-28 (review items 1-3)
+
+| Item | Amendment | Outcome |
+|---|---|---|
+| Cancer-cell label audit | A423 | Normal epithelium inflates loose labels (Delta 0.095, Holm 0.030); purified cancer cells keep time in LUAD (0.56, z 2.33); THCA, KIRC lean, splits not validated. |
+| Proliferation vs purity | A424 | Not purity (ABSOLUTE r 0.037 with proliferation); per-pair slope not clock-specific (21.5th matched percentile); absent within breast PAM50. Erratum: the A127 "purity" proxy is an infiltrate score. |
+| Colder-louder blind replication | A426 | FAIL: -0.016 (p 0.41), 222 new patients, power about 0.5; status C, out of the main text; breast leans (-0.196). |
+
+Data use: 445 split patients (A423), 472 TCGA pairs with DNA purity plus 713 CPTAC pairs (A424), 222 never-scored tumours
+including 3 newly downloaded public sets (A426).
+
