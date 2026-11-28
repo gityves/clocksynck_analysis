@@ -10922,3 +10922,29 @@ predicts -0.11). This does not move m for PER1 or RORA, where the sampling term 
 **Reading.** Lower PER1 and RORA in tumours are level changes, not the daytime reading of a damped tumour clock. PER3's
 deficit is accounted for by the sampling term (as by composition in A428): it is not a tumour level change.
 <!-- src: paper/exploratory/A428_clock_levels_stress_cn/output/a430/{tests,pooled,reliability,sanity_yhat_vs_observed,descriptive_genes}.csv -->
+
+## A431 (scored 2026-11-28; BLIND for every single-cell level difference; one scoring run): PER1 is lower in copy-number-called cancer cells than in the patient's adjacent-normal epithelium, at the bulk size (H431.2 holds: -0.664, Holm 0.0001); within the same tumour sample, cancer cells vs normal epithelium do not differ beyond matched genes after the stress adjustment (H431.1 FAIL for PER1 and RORA); RORA's bulk deficit is not found in any single-cell compartment
+| design | patients (cohorts) | gene | unadjusted Delta | adjusted a (95 %) | companion q05 | Holm p | holds |
+|---|---|---|---|---|---|---|---|
+| D1 malignant vs normal epithelium, same tumour sample | 72 (10) | PER1 | -0.579 | -0.260 (-0.699 to 0.178) | -0.315 | 0.16 | no |
+| | | RORA | -0.442 | -0.200 (-0.499 to 0.099) | -0.382 | 0.16 | no |
+| D2 malignant vs adjacent-normal epithelium | 145 (17) | PER1 | -1.117 | -0.664 (-0.927 to -0.402) | -0.591 | 0.0001 | **yes** (also corrected) |
+| | | RORA | -0.576 | -0.407 (-1.404 to 0.590) | -0.477 | 0.20 | no |
+| D3 tumour vs normal fibroblasts | 93 (16) | PER1 / RORA / PER3 | -0.409 / -0.286 / -0.613 | -0.219 / -0.192 / -0.565 (-0.823 to -0.306) | -0.313 (PER1) | - | descriptive |
+| D3 tumour vs normal endothelium | 101 (14) | PER1 / RORA / PER3 | -0.107 / +0.012 / -0.331 | -0.044 / -0.073 / -0.340 (-0.545 to -0.136) | | - | descriptive |
+- **Sampling term inoperative (implementation limit, stated by the run).** With no daily-average single-cell reference, y_hat
+  was centred on the cohort's reference-compartment mean, so its mean is 0 and it cannot absorb a level difference; a is in
+  effect the stress-adjusted difference. The bulk A430 result (adjacent normals sit near PER1's daily mean, sampling share
+  14 %) is the available argument that daytime sampling does not carry the PER1 difference.
+- D1 power: the bulk-sized deficit is not excluded for PER1 (-0.607 inside the interval), excluded for RORA (lower bound
+  -0.499). PER1 unadjusted differences negative in 8 of 10 D1 cohorts; the stress adjustment removes about half (malignant and
+  normal epithelium differ in immediate-early expression within a sample).
+- Other genes: D2 TEF -0.62 below companions; stroma (D3) carries a PER3 deficit beyond companions (fibroblasts -0.565,
+  endothelium -0.340), matching PER3 following composition / sampling in bulk (A428, A430).
+**Reading.** The bulk PER1 deficit is found in cancer cells against their normal counterpart in adjacent tissue at full size
+(D2), but within one tumour sample cancer cells are not shown to be lower than the normal epithelium beside them (D1, about
+40 % of the D2 size, not decided). So the PER1 deficit is largely shared by epithelium in the tumour sample, malignant or not
+(a tumour-environment or sample-level effect), with a cancer-cell-intrinsic part that this size cannot decide. RORA's bulk
+deficit does not map onto the epithelium or stroma captured by single-cell data (composition outside the captured cells,
+e.g. adipocytes and smooth muscle, is a candidate; not tested).
+<!-- src: paper/exploratory/A428_clock_levels_stress_cn/output/a431/{tests,pooled,counts,per_cancer,implementation_choices}.csv -->
