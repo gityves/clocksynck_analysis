@@ -11110,3 +11110,31 @@ later); 90 % donor-bootstrap intervals (200). Coupling intervals were not writte
   This does not test glucocorticoids as a body-wide synchroniser (a shared signal cancels in the relative score; the steroid
   natural experiment was not powered: 22 users).
 <!-- src: paper/exploratory/A436_gc_synchronisation/output/{power,tests,per_cancer,companions_x,companions_y,gtex_power,gtex_tests,gtex_sensitivities,gtex_ventilated,gtex_across_tissues,gtex_companion_pools}.csv -->
+
+## A438 (scored 2026-11-29; BLIND for every composition score and adjusted statistic; one scoring run, 81 s, after the power note): cell composition explains neither the fetal clock-shaped covariation nor its two-dimensional shape (H438.1 PASS x3, H438.2 PASS x3); in liver the covariation is fragile to the composition model, and in the adrenal the extra elongation of A340 goes with the marker classes
+- Primary adjustment: 3 leading components of the marker-class scores appended to each readout's design; companions
+  and references under the same adjustment (`A438_fetal_composition/output/score/{c,iota,r2,verdicts}.csv`).
+
+  | readout | C unadj | C adj (p; matched / responsive q95) | retained | sensitivities s1 / s2 / s3 | iota unadj | iota adj (90 %) | p vs line (Holm) |
+  |---|---|---|---|---|---|---|---|
+  | del Valle 14 genes | 0.592 | 0.584 (0.001; 0.454 / 0.417) | 0.99 | P / P / P | 0.414 | 0.083 (0.075 to 0.632) | 0.002 |
+  | del Valle core | 0.803 | 0.806 (0.0001; 0.486 / 0.645) | 1.00 | P / P / P | 0.555 | 0.472 (0.179 to 0.743) | 0.001 |
+  | liver 14 genes | 0.583 | 0.426 (0.037; 0.400 / 0.412) | 0.73 | F / F / F | 0.677 | 0.684 (0.469 to 0.865) | 0.002 |
+
+  Re-drawn references at 0.75 (augmented Z), daily 5-95 % / line q05: del Valle 0.098-0.396 / 0.972, core 0.106-0.461 /
+  0.902, liver 0.115-0.530 / 0.946. Composition explains no more of the clock-plane states than of 200 matched gene sets
+  (R^2 0.20-0.40, 32nd-80th percentile of the matched sets, p >= 0.21).
+- **Reading (registered).** H438.1 PASS and H438.2 PASS in all three: "composition, as captured by the marker classes,
+  explains neither the covariation nor its two-dimensional shape". Sensitivities beside it (registered rule): in the
+  adrenal every composition model agrees (C 0.573-0.836, all clock-specific); in liver the primary pass is narrow (C just
+  above the responsive q95, 0.426 vs 0.412) and every sensitivity fails (all class scores 0.439, below the responsive
+  q95 0.464; 3 and 5 genome components 0.313 and 0.365, p 0.079 and 0.061). Liver: "not separated from composition
+  under the broader models"; the adrenal result is robust.
+- *Post hoc, descriptive.* In the adrenal the marker-class adjustment makes the states rounder (iota 0.414 -> 0.083 on
+  14 genes, 0.555 -> 0.472 core): the point estimates move from above the daily range of A340 to inside it (core) or
+  below it (14 genes), so the "additional axial component" of A340 goes with composition. The genome-component
+  adjustments do not do this (0.550, 0.421), and the bootstrap intervals are wide. Liver iota is unchanged (0.684,
+  inside the no-clock range as in A340).
+- Not addressed (registered limits): a single kick on the clock's own time scale (mifepristone; protocol metadata),
+  several independent non-compositional slow factors.
+<!-- src: paper/exploratory/A438_fetal_composition/output/score/{c,iota,r2,verdicts}.csv, output/power/iota_quantiles.csv -->
