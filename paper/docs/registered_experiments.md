@@ -14078,3 +14078,65 @@ relative GR responsiveness does not set participation at this size, and the A433
 against the permutation null but not the random-score companions: any responsive programme, not GR-specific.
 **Code:** `paper/exploratory/A436_gc_synchronisation/scripts/{a436_cancer.py, a436_gtex.py} --stage power|score` (Part A
 reuses `A401_cancer_timekeeping/scripts/a410.py`); output `paper/exploratory/A436_gc_synchronisation/output/`.
+
+## A437 (2026-11-29, on the user's go-ahead after the A429 clock faces ("I was expecting sd larger on the phase ... any idea of a mechanism of synchronization?"); staged: data (Census read of a glucocorticoid panel for the A429 cells), then one scoring run per part; **NOT BLIND**: every A429 fine-type gain, coupling and offset (`celltype_organ_atlas/output/score_types.csv`), and a post hoc look at them on 2026-11-29: organ-stratified Spearman of log gain on offset -0.33 over 81 types (kidney -0.77, lung -0.54, heart / colon / liver about 0); SD of type offsets per organ 0.8-1.6 h; A273 (mouse colon, timed: per-class phase and coupling against ZT, offsets unbiased, slope 1.005); A275 (FKBP5 / ZBTB16 most shared genes between cell types of a donor); A433 / A436 (registered, same GC set); **BLIND**: every companion offset or gain of A429 types (only their bootstrap SDs were seen in the power stage), every timed amplitude of the colon chrono-atlas compartments, every glucocorticoid-target value in the A429 cells): are the phase offsets between cell types of one organ real, do louder types lead, and does glucocorticoid input set the lead?
+
+**Why.** In A429 the fine types of every organ sit within about 1 h of the organ (SD 0.8-1.6 h, estimation noise included), and
+in lung and kidney the quiet types are late and the loud ones early. In the driven damped oscillator of METHOD §3b a type's
+response is z = K h / (lambda + i Delta) (Delta its detuning from 24 h): gain = (K / lambda) cos(phi), lag phi = arctan(Delta /
+lambda). Two readings follow. (a) Detuning: phase spread comes from intrinsic period differences; it moves the gain by
+cos(phi) only (a 2 h lag costs 13 % of gain), so it cannot make quiet types quiet. (b) Several cues: a type's phase is the
+mix of the cues it hears (cortisol peaks early in the human day, feeding and body temperature later); types driven more by
+the early cue are earlier, and, if that cue is the strongest input, louder. Before any of this is read, the offsets need the
+companion band (pair-phase rule: random gene sets also give offsets near 0 within a person).
+
+**Data.** The A429 pseudobulks, design, anchors, waveform and the 100 matched companion sets per organ, unchanged
+(`a429.py` functions). Mouse colon chrono-atlas (`data.load("colon_chrono")`, A273 design: rows >= 30 cells, compartments
+with >= 7 of 8 mice; arm C-DC (undamaged) primary). New Census read (same cells, same chunks, `a429_census.py` with a
+panel option): GC = FKBP5, TSC22D3, ZBTB16, KLF9 (the A433 set without DUSP1, an immediate-early gene), NR3C1, and 100
+companion sets of 4 genes per organ, one gene per GC gene from the same expression decile of the A429 genome-wide
+subsample (non-clock, non-GC, non-immediate-early; seed [437, organ index]).
+
+**H437.1 (phase offsets beyond companions; per type).** Each type's clock offset (A429 point, 200-bootstrap 90 % interval)
+against the point offsets of the same type over the 100 companion sets. A type "leads / lags beyond companions" when its
+interval excludes 0 and its offset is outside the companions' [q05, q95]. Reported: count per organ against the 10 % expected
+by chance, and the named types of the A429 summary (heart atrial / ventricular myocytes and cardiomyocytes, Schwann cells,
+lung alveolar fibroblasts and pericytes, kidney connecting tubule and endothelium). Organ-level: circular SD of the clock
+offsets over types against its companion distribution (is the clock spread larger, as expected if there is real phase
+structure beyond same-person noise, or not).
+
+**H437.2 (louder types lead).** Statistic R = sum over organs of n_o rho_o / sum n_o, rho_o the Spearman of log gain on offset
+over the types of organ o (all types with a gain; lymphocytes included). Pass: R below the companions' q05 (R of each
+companion set, its own gains and offsets) and the 95 % upper bound of R over the 200 clock bootstraps (organs resampled
+independently, R per replicate) below 0. Sensitivity (not deciding): without the pooled lymphocyte rows; per organ.
+
+**H437.3 (mouse, timed: louder types lead).** C-DC arm, compartments with timed coupling >= 0.5 (A273 rule), per compartment
+`timed_loadings("zt")`: log abs_amplitude and clock_offset_h centred on the circular mean of the compartments. Pass: Spearman
+< 0 with exact one-sided permutation p < 0.05 over compartments, and the sign kept in every leave-one-mouse-out refit.
+About 9 compartments: power is low (|rho| >= 0.6 needed); a fail is read as not decided. R-DC / R-PC (injury) descriptive.
+
+**H437.4 (glucocorticoid input sets the lead).** Per organ and type, GC sharing s_k = Pearson over donors of the type's GC
+score (mean log CPM of the four genes, centred within stratum) with the mean GC score of the donor's other types
+(leave-k-out); excess e_k = s_k minus the median of the same statistic over the 100 companion sets of that organ. Prediction:
+types with higher e_k are earlier. Statistic: organ-stratified Spearman of offset on e_k (as R). Pass: < 0 with one-sided
+p < 0.05 against 2,000 permutations of e_k among types within organ. Reported with it (not deciding): the same with log gain
+partialled out (rank regression), since louder types may both lead and share more; NR3C1 level per type in place of e_k.
+Lymphocytes (high GR, no readable clock) included in the primary statistic and dropped in a sensitivity.
+
+**D437 (descriptive).** (i) Detuning bound: the share of the variance of log gain over types (per organ) explained by
+log cos(offset - phi*), phi* fitted as the phase of the loudest types; the gain range that detuning alone could produce
+given the observed phase spread. (ii) Clock faces with the companion bands. (iii) The A436 Part C(ii) quantities (type NR3C1
+and GC score) are computed here from the same read and offered to that amendment.
+
+**Readings.** H437.1 none or few beyond companions: the near-common phase is all that can be said; lead / lag claims are
+withdrawn, and H437.2 / H437.4 are read with that limit. H437.2 and H437.3 pass: louder cell types lead their organ in human
+and in timed mouse colon; the direct reading under the model is that gain and phase share a cause (input), not detuning.
+H437.2 passes and H437.3 fails: human only, possibly a property of untimed reading; not decided. H437.4 passes beyond log
+gain: glucocorticoid hearing sets a type's phase within the organ, a candidate synchronising route (association: hearing is
+a sharing statistic, not a dose). D437 (i) share small: gain differences between types are input or damping (K / lambda),
+not detuning.
+**Limits.** Untimed offsets relative to the organ mean; types are not independent (overlapping labels in lung); the GC
+sharing statistic carries time as well as hormone state (GC targets are rhythmic), which the partial on log gain addresses
+only in part.
+**Code:** `paper/exploratory/celltype_organ_atlas/scripts/{a429_census.py --panel a437, a437.py --part h1h2|mouse|gc}`;
+output `paper/exploratory/celltype_organ_atlas/output/a437_*.csv`.
