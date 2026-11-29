@@ -10948,3 +10948,22 @@ deficit is accounted for by the sampling term (as by composition in A428): it is
 deficit does not map onto the epithelium or stroma captured by single-cell data (composition outside the captured cells,
 e.g. adipocytes and smooth muscle, is a candidate; not tested).
 <!-- src: paper/exploratory/A428_clock_levels_stress_cn/output/a431/{tests,pooled,counts,per_cancer,implementation_choices}.csv -->
+
+## A432 (scored 2026-11-29; BLIND for every E and DiD value; power gate passed before scoring; one scoring run): the PER1 deficit of cancer cells against adjacent-normal epithelium is not a tumour-environment effect on epithelium (H432.1 FAIL, E -0.138, 95 % -0.337 to 0.062; a 0.40 environment effect excluded); on the patients with all three contrasts most of it sits between cancer cells and the normal epithelium beside them
+Copy-number-normal tumour-sample epithelium rebuilt from the stored calls (>= 50 cells), adjacent-normal epithelium as A431.
+Power gate (companions only, written first): companion SD of pooled E 0.083, MDE 0.206 < 0.40: tested.
+| contrast | cohorts / patients | PER1 unadjusted | adjusted a (95 %) | companion q05 | Holm p | holds |
+|---|---|---|---|---|---|---|
+| E: normal epithelium of tumour sample - adjacent epithelium | 11 / 108 | -0.368 | -0.138 (-0.337 to 0.062) | -0.115 | 0.156 | no |
+| DiD: E - fibroblast tumour-vs-adjacent difference | 4 / 27 | +0.163 | +0.118 (-0.322 to 0.559) | -0.220 | 0.773 | no (MDE 0.60) |
+- **Decomposition** (6 cohorts, 36 patients with D2, D1 and E; unadjusted, exact at patient level): PER1 D2 -0.747 = D1 -0.429
+  (cancer cells vs normal epithelium of the same sample) + E -0.148; RORA -0.502 = -0.343 + -0.069; PER3 -0.419 = -0.081 +
+  -0.431 (95 % for PER3 E -0.768 to -0.095).
+- E for other genes: PER3 -0.306 (-0.591 to -0.021), TEF -0.39, DBP -0.29, NR1D2 -0.23 below companions (no correction beyond
+  the two primaries).
+**Reading (registered branch "E excluded at 0.40").** The PER1 deficit against adjacent epithelium (A431 D2, -0.664) is
+carried mainly by the cancer cells, not by the tumour environment acting on all epithelium: E is small and excludes 0.40, and
+on common patients D1 carries about 60 % of D2. The stress-adjusted D1 of A431 (-0.260) remains not decided at its size, so
+the cancer-cell-intrinsic PER1 deficit is the best-supported reading but not a test pass. PER3 behaves the other way: a
+tumour-sample effect on non-malignant epithelium (E) and stroma (A431 D3), consistent with composition and sampling in bulk.
+<!-- src: paper/exploratory/A428_clock_levels_stress_cn/output/a432/{power,tests,pooled,decomposition,counts}.csv -->
