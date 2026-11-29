@@ -10,7 +10,7 @@ same design, anchors, waveform and fit (`a429.py` functions); gate 1,000 permuta
   pooled  (descriptive) Q and R over the A429 + A442 organs; A429 single-gene companions level-matched on the A429
           subsample among genes present in the A429 or A437-panel pseudobulks.
 
-    paper/common/run.sh paper/exploratory/celltype_organ_atlas/scripts/a442.py --jobs 6
+    paper/common/run.sh paper/exploratory/celltype_organ_atlas/scripts/a442.py --jobs 6   (A442_SMOKE=1: quick plumbing check)
 Outputs (`../output/a442/`): a442_types.csv, a442_tests.csv, a442_boot.parquet, a442_companions.parquet,
 a442_pooled.csv. Aggregates only.
 """
@@ -22,6 +22,9 @@ import warnings
 from pathlib import Path
 
 os.environ["A429_BATCH"] = "a442"
+SMOKE = bool(os.environ.get("A442_SMOKE"))  # 2 bootstraps, 50 permutations, 3 companion sets, outputs suffixed _smoke
+if SMOKE:
+    os.environ["A437_SMOKE"] = "1"
 HERE = Path(__file__).resolve()
 sys.path.insert(0, str(HERE.parent))
 
@@ -34,7 +37,9 @@ import a429 as B  # noqa: E402
 import a429_common as C  # noqa: E402
 from a437 import R_stat, circ_mean, companion_points  # noqa: E402,F401  (a437 imports a429 with the same batch)
 
-OUT, ORGANS, SEED, N_BOOT, N_PERM = C.OUT, C.ORGANS, 442, 200, 2000
+OUT, ORGANS, SEED = C.OUT, C.ORGANS, 442
+N_BOOT, N_PERM, N_GATE = (2, 50, 50) if SMOKE else (200, 2000, 1000)
+SFX = "_smoke" if SMOKE else ""
 wrap = B.wrap
 
 
@@ -80,7 +85,7 @@ def clock(organs):
         t0 = time.time()
         pb, comps, anc, rule = B.setup_organ(o)
         ds = B.make_dataset(pb, B.WF, anc)
-        gate = ds.gate(n_perm=1000, seed=SEED)
+        gate = ds.gate(n_perm=N_GATE, seed=SEED)
         gates.append(dict(organ=o, anchor_rule=rule, anchors=";".join(anc), types=len(comps), donors=pb.donor.nunique(),
                           gate_passes=bool(gate.passes), gate_p_pairing=float(gate.p_pairing),
                           gate_p_acrophase=float(gate.p_acrophase)))
@@ -103,8 +108,8 @@ def by_organ(df, col):
 def main(jobs: int):
     pts, reps, gates = clock(ORGANS)
     OUT.mkdir(parents=True, exist_ok=True)
-    gates.to_csv(OUT / "a442_gates.csv", index=False)
-    reps.to_parquet(OUT / "a442_boot.parquet")
+    gates.to_csv(OUT / f"a442_gates{SFX}.csv", index=False)
+    reps.to_parquet(OUT / f"a442_boot{SFX}.parquet")
     passed = list(dict.fromkeys(pts.organ))
     # NR3C1 and its level-matched single-gene companions, per type
     nr = pd.read_csv(OUT / "a442_nr3c1_sets.csv")
@@ -132,7 +137,7 @@ def main(jobs: int):
     # H442.2
     comp = companion_points(jobs)
     comp = comp[comp.organ.isin(passed)]
-    comp.to_parquet(OUT / "a442_companions.parquet")
+    comp.to_parquet(OUT / f"a442_companions{SFX}.parquet")
     R, rho = R_stat(gain, off)
     Rc = np.array([R_stat(by_organ(x, "log_gain"), by_organ(x, "offset_h"))[0] for _, x in comp.groupby("set")])
     Rb = np.array([R_stat(by_organ(x, "log_gain"), by_organ(x, "offset_h"))[0] for _, x in reps.groupby("rep")])
@@ -140,8 +145,8 @@ def main(jobs: int):
                       frac_companion_below=float((Rc <= R).mean()), boot_lo=float(np.quantile(Rb, 0.05)),
                       boot_ub95=float(np.quantile(Rb, 0.95)),
                       passes=bool(R < np.quantile(Rc, 0.05) and np.quantile(Rb, 0.95) < 0), **{f"rho_{o}": v for o, v in rho.items()}))
-    pts.to_csv(OUT / "a442_types.csv", index=False)
-    pd.DataFrame(tests).to_csv(OUT / "a442_tests.csv", index=False)
+    pts.to_csv(OUT / f"a442_types{SFX}.csv", index=False)
+    pd.DataFrame(tests).to_csv(OUT / f"a442_tests{SFX}.csv", index=False)
     print(pd.DataFrame(tests).T.to_string(), flush=True)
     pooled(pts, comp_lev)
 
@@ -185,8 +190,8 @@ def pooled(pts442, comp_lev442):
                              p_perm=perm_p(off, lev_all), **{f"rho_{o}": v for o, v in per.items()}),
                         dict(stat="Q partial log gain", value=Qp, **{f"rho_{o}": v for o, v in perp.items()}),
                         dict(stat="R (log gain)", value=R, **{f"rho_{o}": v for o, v in rho.items()})])
-    out.to_csv(OUT / "a442_pooled.csv", index=False)
-    pd.DataFrame(missing).to_csv(OUT / "a442_pooled_a429_companions.csv", index=False)
+    out.to_csv(OUT / f"a442_pooled{SFX}.csv", index=False)
+    pd.DataFrame(missing).to_csv(OUT / f"a442_pooled_a429_companions{SFX}.csv", index=False)
     print(out.T.to_string(), flush=True)
 
 
