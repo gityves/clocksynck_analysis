@@ -14265,3 +14265,37 @@ E and D2 10 / 76; D3e and D2 8 / 41. Delta_mal (log2, IEG-adjusted, NOT BLIND) -
 Fixed now: numerator and denominator of each ratio on the same patients (cohorts with >= 4 such patients); R_endo on D3e and
 D2. Companion medians are not 0 (a general expression shift between the compared samples); the DiD and the ratios are
 reported beside their companion values.
+
+## A440 (2026-11-29, on the user's go-ahead after noting that the absent purity dependence of bulk clock gain (A424 H424.2: -0.022, p 0.27, power 0.994 against "gain proportional to 1 - purity"; A138 H138.8) is hard to reconcile with "the stroma carries the tumour's time, cancer cells do not"; staged: power (simulation at the real design, companions; no observed slope), then one scoring run; **NOT BLIND**: A424 (per-pair gain contribution u, ABSOLUTE slopes, A127 infiltrate-score slope -0.0823), A138 H138.8 (ESTIMATE purity D -0.029), A423 / A427 (purified cancer-cell coupling: LUAD / THCA / KIRC 0.432 vs matched 0.172; pan-cancer z 0.34, -0.19 to 0.88), A401 (cancer-cell loudness 0.10-0.97 of tumour fibroblasts); **BLIND**: every slope of u on a stromal or an immune score separately, and every single-cell gain / own-scatter decomposition of cancer cells): is the missing purity dependence of bulk clock gain an immune-dilution effect, or do cancer cells carry a weak aligned signal?
+**Two readings (fixed now).** (I) Immune dilution: cancer cells carry no aligned signal, but 1 - purity mixes clock-carrying
+stroma with lymphocytes that carry none; then u rises with the stromal fraction and not with the immune fraction. (W) Weak
+aligned cancer cells: cancer cells carry an aligned component that single cells resolve only in LUAD; then u follows neither
+fraction strongly (stroma replaces cancer cells at similar aligned content per unit RNA) and the immune fraction, replacing
+weakly aligned cancer cells by non-clock cells, lowers u.
+
+**Part A, TCGA (primary).** A424 pairs (472 with ABSOLUTE purity; 517 for the expression scores), u_i, projector and centring
+unchanged. Scores of the TUMOUR sample: ESTIMATE stromal and immune scores (Yoshihara 2013 gene sets on disk; the A138
+`h138_8.estimate_purity` implementation; clock genes removed from the sets), z within cancer. Model per A424: u on stromal and
+immune scores jointly, cancer intercepts, A127 proliferation as covariate; Freedman-Lane permutations within cancer (10,000).
+Companions: the A424 matched pseudo-clock sets (u recomputed per set, same model).
+- **H440.1 (primary):** stromal slope > 0, one-sided p < 0.05, above the matched q95. Reading: (I).
+- **H440.2 (secondary):** immune slope < 0, one-sided p < 0.05, below the matched q05. Reading: (W) when H440.1 fails.
+- Holm over H440.1-H440.2. Pattern table: H440.1 holds, H440.2 fails -> (I); H440.1 fails, H440.2 holds -> (W); both fail
+  with power -> neither composition axis moves bulk gain (the bulk gain is shared beyond composition, e.g. a systemic or
+  sampling-hour component common to tumour and normal, A138); both hold -> both.
+**Power stage.** Simulation at the real design (A424 calibration): scenario (I) gain proportional to the stromal share
+estimated from the stromal score (scaled to the ABSOLUTE non-tumour fraction within cancer), scenario (W) gain = stromal share
++ k x cancer share with k = 0.5 and immune cells 0; null. Power of H440.1 under (I) and of H440.2 under (W); each scored if
+power >= 0.8, otherwise descriptive.
+**Descriptive.** ABSOLUTE purity added (collinearity reported: VIF); per cancer slopes; CPTAC-3 (A304r pairs) with the same
+scores; a marker split of the stromal score into fibroblast (COL1A1 COL1A2 COL3A1 DCN LUM FAP PDGFRB) and endothelial (PECAM1
+VWF CDH5 KDR CLDN5 ESAM) means, and of the immune score into lymphocyte (CD3D CD3E CD2 CD79A MS4A1 NKG7) and myeloid (CD68 CD163
+LYZ CSF1R C1QA) means (log2 expression, z within cancer).
+
+**Part B, single cell (descriptive).** For the purified cancer cells (A423 c_HIGH halves), the less-aberrant halves and the
+tumour fibroblasts of the same patients on the tumour-stroma host: |z|^2 (gain on the host), psi (own unaligned scatter),
+loudness A = sqrt(|z|^2 V + 2 psi) and c, per cancer, each beside its matched pseudo-clock median. Reading: low |z|^2 with psi
+near fibroblasts -> the cancer cells' clock-gene variation is mostly unaligned (own drift or non-clock variation); low |z|^2
+and low psi -> quiet overall, with c limited by precision. No test.
+**Code:** `paper/exploratory/A304_cancer_gain_departure/scripts/a440.py --stage power|score` (Part A, reusing a424.py and
+A138 h138_8.py); `paper/exploratory/A401_cancer_timekeeping/scripts/a440_sc.py` (Part B, A423 fits); outputs `output/a440/`.
