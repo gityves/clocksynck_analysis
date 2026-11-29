@@ -11223,6 +11223,16 @@ Whether their unaligned variation is a drifted clock or non-clock variation is n
   where gain does not order phase, NR3C1 does (myeloid cells, Schwann cells and pericytes high and early). It needs a
   registered replication (other organs or atlases) before it is read; the receptor level is a capacity to hear the
   signal, not a measured input.
+- **Post hoc (2026-11-29, same outputs): gains against the same companions.** Offsets: 23 of 81 bootstrap intervals
+  exclude 0, 2 also outside the companion band. Gains: 3 of 81 types beyond the companions' [q05, q95] with the
+  bootstrap interval excluding 0 (lymphocyte rows -0.77 to -1.18, at the low edge of their bands, e.g. lung -1.13 vs
+  -1.22 / 0.15). SD of log gain over types, clock vs companion median: lung 0.46 vs 0.61, heart 0.33 vs 0.52, colon
+  0.42 vs 0.54, kidney 0.46 vs 0.41, liver 0.62 vs 0.61. Spearman of clock gain on the companions' median gain per type:
+  liver 0.90, lung 0.44, heart 0.39, colon -0.08, kidney -0.55. Reading: fine-type gains and offsets are measured
+  precisely, but at this donor count they are not separable type by type from what a random gene set gives in the same
+  type (a type-level property of shared donor variation, partly generic, e.g. liver). The A429 map is descriptive and
+  agrees with class-level results established elsewhere (A272 / A293 / A350; timed mouse A273); it is not independent
+  evidence for them. Fine-type claims rest on population tests (H437.2, A442).
 - Data: A437 glucocorticoid panel read (Census 2025-11-08, same 3,963,988 cells and 296 chunks as A429, 1,562 genes;
   `$SCCC_DATA/cells/a429_celltype_map/PROVENANCE_a437.md`, manifest sha256 ea07429d...). First h1h2 run failed on a
   table-assembly bug after the clock fits (fixed, smoke-tested, rerun unchanged otherwise).
