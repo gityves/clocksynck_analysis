@@ -14397,3 +14397,11 @@ means single-type offsets are biased (towards 0 below 1) and the map's angles ar
 would. Rounding to integer counts adds counting noise at low counts. The edit keeps every non-clock property of the type
 (depth, composition, shared donor variation), so the companion band is that of the real type.
 **Code.** `paper/exploratory/celltype_organ_atlas/scripts/a443.py`; output `paper/exploratory/celltype_organ_atlas/output/a443_*.csv`.
+**A441 power note (2026-11-29, before any coherence of the units; `output/a441/power/`, 31 min, 6 workers).** 16 cancers enter
+with 631 cancer-cell patients (BRCA 112 ... BLCA 10); fibroblasts enter in 13 cancers, 488 patients (KIRC, LIHC, BLCA < 10).
+Pooled companion q95, cancer cells: matched 0.029, responsive 0.031 (fibroblasts 0.071 / 0.097). Pooled pass rate (200
+replicates, 500 permutations each): s = 0 0.055 (type I), 0.25 0.095, **0.5 0.515**, 0.75 0.99, 1 1.0; D-psi 1.0. Per cancer
+at s = 0.5 all <= 0.17. **H441.1 is not scored** (0.515 < 0.8): it is reported descriptively and a FAIL is uninformative.
+Choices left open by the registration: psi of cancer cells = mean of the A440 c_HIGH / c_LOW psi (LUSC: median of the
+others, 1.65); D-psi clock radius sqrt(2 psi), i.e. total in-plane variance 2 psi (the unaligned scatter of clocksync's
+model), not psi; simulated passes use the real-data companion q95.
