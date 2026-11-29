@@ -10967,3 +10967,28 @@ on common patients D1 carries about 60 % of D2. The stress-adjusted D1 of A431 (
 the cancer-cell-intrinsic PER1 deficit is the best-supported reading but not a test pass. PER3 behaves the other way: a
 tumour-sample effect on non-malignant epithelium (E) and stroma (A431 D3), consistent with composition and sampling in bulk.
 <!-- src: paper/exploratory/A428_clock_levels_stress_cn/output/a432/{power,tests,pooled,decomposition,counts}.csv -->
+
+## A433 (scored 2026-11-29; BLIND for every score difference and PER1 adjustment; one scoring run): cancer cells carry a lower glucocorticoid-target score and lower NR3C1, and this score accounts for the PER1 deficit (H433.1, H433.2, H433.3 hold; share 0.94 in cancer cells vs adjacent epithelium, 1.01 in TCGA pairs); the score also tracks some non-target clock genes, more weakly
+| test | design | estimate (95 %) | companion | Holm p | holds |
+|---|---|---|---|---|---|
+| H433.1 PER1 tracks GC score, b | D2 (145 patients, 17 cohorts) | 0.727 (0.336 to 1.117) | q95 0.258 | 0.0006 | yes |
+| H433.2 GC score lower in cancer cells, dGC | D2 | -0.824 (-1.030 to -0.618) | q05 -0.251 | < 0.0001 | yes |
+| H433.3a b | TCGA pairs (617, 13 projects) | 0.709 (0.527 to 0.892) | q95 0.253 | < 0.0001 | yes |
+| H433.3b dGC | TCGA | -0.990 (-1.420 to -0.561) | q05 0.006 | 0.0001 | yes |
+- **Explained share of the stress-adjusted PER1 deficit:** D2 0.942 (deficit -0.623 -> -0.229 after GC; companion shares
+  -0.065 to 0.050), TCGA 1.015 (-0.695 -> -0.123), D1 1.388 (-0.321 -> -0.080; descriptive). Without DUSP1 (also
+  immediate-early): D2 0.673, TCGA 0.914.
+- **NR3C1 (the receptor) lower:** D2 -0.754 (-1.197 to -0.312), D1 -0.593, TCGA -0.746 (-1.424 to -0.069).
+- **Other scores alone (share in D2 / TCGA):** MYC -0.01 / 0.36, hypoxia 0.03 / -0.03, G2M -0.01 / 0.15, lineage -0.08 / 0.00;
+  joint with GC the GC term keeps 0.82-1.11 (D2).
+- **Specificity caveat (controls, b on GC score):** TCGA ARNTL 0.119, CLOCK 0.155 (p 0.002), CRY1 0.085, NR1D2 0.115; D2 CLOCK
+  0.281, NR1D2 0.648 (0.086 to 1.210). PER1's slope is 5-8 times the non-target genes' in TCGA, but the score is not specific
+  to PER1. RORA: no GC slope in D2 (0.027), strong in D1 (0.978) and TCGA (0.532).
+- Per cancer: b_GC > 0 in every D2 cancer; lung adenocarcinoma is the exception in share (0.03).
+**Reading.** Cancer cells express less of the glucocorticoid-receptor programme (receptor and targets), and PER1, the clock
+gene with glucocorticoid-response elements, falls with it: the programme accounts for essentially the whole PER1 deficit in
+cancer cells and in bulk. Association: the score may also index a broader hormone-responsive or quiescent epithelial state
+(it tracks CLOCK and NR1D2 weakly). It connects the level finding to the arc's main result: cancer cells listen less to a
+systemic timing signal, and barely couple to the patient's time (A427 P3). Methylation of NR3C1 is tested in A435 H435.3
+(now scored as a test, its condition met).
+<!-- src: paper/exploratory/A428_clock_levels_stress_cn/output/a433/{tests,pooled,controls,nr3c1,per_cancer}.csv -->
