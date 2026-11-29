@@ -13970,6 +13970,22 @@ promoter probes (probes with > 20 % missing or on SNPs / cross-reactive lists ex
 with power: hypermethylation is not the general route (it may still act in single projects; reported).
 **Code:** `paper/exploratory/A428_clock_levels_stress_cn/scripts/a434.py` (+ download script); output `output/a434/`.
 
+### A434 power note (2026-11-29; `a434_download.py`, `a434.py --stage power`, 3.8 min, peak 2 GB; `output/a434/power/{counts,probes_*,probe_counts_clock_genes,companion_pool,companions,coverage_a435_lists}.csv`; no clock-gene, NR3C1, GC-target, CIMP, epiTOC2 or LUMP methylation value read)
+**Download.** UCSC Xena TCGA hub HM450 matrices of the 13 projects (4.7 GB) plus the Illumina manifest (GPL13534), the Zhou
+2017 masks, UCSC cytobands, epiTOC2 CpGs and coefficients (Teschendorff 2020, 161 of 163 kept) and the 44 LUMP CpGs (Aran
+2015, 43 kept); `$SCCC_DATA/tcga_methylation/PROVENANCE.md` with sha256.
+**Probes.** Promoter = TSS1500 / TSS200 / 5'UTR / 1stExon; exclusion = Zhou MASK_general (fixed list written); kept PER1 13,
+RORA 23, PER2 11, PER3 9, CRY2 14, TEF 21; NR3C1 32; 17p regional companions for A435: 319 genes with >= 3 promoter probes.
+**Pairs.** Tumour (01) and own normal (11) methylation for 612 patients in 11 projects (KICH 0 normals, STAD 2: out of the
+paired contrasts); 325 of the 621 A428 expression pairs have a methylation pair; 4,915 tumours have expression and methylation.
+**Companions.** 12,793 non-clock autosomal genes; 200 per normal-methylation decile, matched on probe count (PER1 window
+widened by at most 4 probes in the top decile); the target's decile is read at scoring.
+**Decision rules fixed now (not fixed by the registration).** H434.1: pooled paired difference (REML, HKSJ, one-sided) and
+above the companion q95. H434.2 holds if the within-tumour slope of PER1 expression on promoter M-value is < 0 (one-sided HKSJ,
+Holm with H434.1); the shrinkage of the A428 deficit when the paired methylation difference is added is reported as a share
+with its bootstrap interval over projects and read as "explains part" only if that interval excludes 0. M-value = log2(b /
+(1 - b)), beta clipped to [0.001, 0.999]; 20 % missing rule per project.
+
 ## A435 (2026-11-29, on the user's go-ahead; registered before any methylation value of the A434 download is computed (A434 power stage running: probe list and exclusions fixed there and used unchanged here); one scoring run after the A434 score; **NOT BLIND**: A304 / A424 per-pair gain contributions, A428 (PER1 17p13 copy-number slope; 11 % of the deficit), A430-A432; **BLIND**: every methylation value of clock genes, NR3C1, glucocorticoid targets, the CIMP panel and the mitotic-clock CpGs in these data): what does promoter methylation say about PER1 loss and tumour clock loss?
 Data: A434 (TCGA HM450, 13 projects; promoter M-value per gene and sample as A434), A428 pairs and GISTIC, A424 per-pair
 gain contribution u_i and ABSOLUTE purity, A127 proliferation. Pooling over projects by random effects (REML, HKSJ) throughout.
