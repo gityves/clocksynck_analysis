@@ -14156,3 +14156,52 @@ output `paper/exploratory/celltype_organ_atlas/output/a437_*.csv`.
   (target excluded). (2) In Part B x is relative within donor, so units within a donor are dependent and the within-tissue
   permutation can be anti-conservative: H436.3 / H436.4 also require the donor-block bootstrap one-sided 95 % lower bound > 0.
   (3) Given MDE 0.034, a Part B slope that passes but is < 0.05 is reported as "detectable but small".
+
+## A438 (2026-11-29, user: "You can do the composition check"; follow-up of A340 and of slide 2.2b (a clock-shaped covariance is not yet a clock); staged: power, then one scoring run; **NOT BLIND**: the unadjusted fetal C (A328 part a del Valle 0.592 / core 0.803; A243 liver 0.583) and iota (A340: del Valle 0.41 / core 0.55, liver 0.68), A264 (10x cortex C 0.526 after the ACTH steroidogenic score), A244 (the 10x cortex class pseudobulk carries C 0.608; medulla none); **BLIND**: no marker-class score, genome principal component or composition-adjusted statistic has been computed on the del Valle or prenatal liver units (A241 computed adrenal marker fractions in Cao 2020 only)): does cell composition explain the fetal clock-shaped covariation or its two-dimensional shape?
+**Why.** Two cell types mixing at varying proportions move every sample along one line of the clock plane; three or
+more fill it, and look two-dimensional to iota without any daily rhythm. The signed coherence removes a per-sample shift
+shared by the clock genes, not cell-type-specific clock profiles. Whole adrenal mixes cortex (fetal and definitive
+zones), medulla, stroma and blood; fetal liver is haematopoietic (erythroid share varies strongly between fetuses).
+**Units.** C: del Valle whole adrenal (A328 part a design: 32 fetuses, stage and sex, permutations within stage; 14
+genes and core) and the A243 pooled liver (`liver:all`, 35 fetuses, 3 cohorts, cohort and age polynomial). iota: the
+A340 units (del Valle 32, 14 genes and core; Cardoso-Moreira prenatal liver 37, 14 genes; A328 part b covariates).
+**Composition covariates (fixed now).** Class score = log(summed marker counts / depth + 0.5 / depth), residualised on
+the readout's own covariates and standardised; a marker is kept if its mean count in the unit is >= 5, a class if one
+marker is kept.
+- Adrenal (A244 classes, stroma and blood split): cortex STAR, CYP11A1, CYP17A1, CYP21A2, CYP11B1, NR5A1; medulla CHGA,
+  CHGB, TH, DBH, PHOX2B, STMN2, ELAVL4, SOX10, PLP1; mesenchyme COL1A1, COL1A2, COL3A1, PDGFRB; endothelium PECAM1,
+  CDH5; erythroid HBG1, HBG2, HBA1, HBB; immune PTPRC.
+- Liver: hepatoblast ALB, AFP, APOA1, TTR, SERPINA1; erythroid HBA1, HBB, HBG1, HBG2, GYPA, ALAS2; myeloid PTPRC,
+  LYZ, CD68, MPO; megakaryocyte PF4, PPBP, ITGA2B; endothelium PECAM1, CDH5, KDR, STAB2; mesenchyme COL1A1, COL1A2,
+  COL3A1, DCN, PDGFRB; cholangiocyte KRT19, KRT7.
+- **Primary:** the 3 leading principal components of the unit's class scores. Sensitivity (not deciding): (s1) every
+  class score; (s2, s3) the 3 and 5 leading principal components of the log fractions of the 2,000 most variable genes
+  (mean count >= 10; clock genes and FKBP5, TSC22D3, ZBTB16, KLF9 excluded; residualised on the readout covariates),
+  which also catch unnamed composition such as the fetal / definitive zone ratio.
+**Statistics.** C: `common.development.l1_test` with the composition columns appended to the readout's design;
+companions (200 expression-matched, 200 responsive) under the same adjustment; 10,000 permutations within stage /
+cohort. iota: `power_a340.iota` with the composition columns appended to Z; references re-drawn as the A340 power stage
+(GTEx fast deaths 08-18 h, 1,000 draws, clock at 0.75 primary) with the augmented Z and noise matched to the adjusted
+fetal per-gene residual variance. Descriptive: retained fraction C_adj / C; R^2 of the clock-plane states on the
+composition columns against the same R^2 for the 200 matched sets.
+**Power (stage `power`, before any adjusted fetal statistic).** (i) C: the unit's adult feasibility (A242 / A243
+design, GTEx subsamples thinned to the unit, clock at 0.75) with 3 independent standard-normal columns appended (the
+degrees of freedom the adjustment costs); decidable if the pass rate is >= 0.8. (ii) iota: decidable if q95(daily) <
+q05(line) at 0.75 under the augmented Z (A340 rule). A readout that is not decidable is reported descriptively.
+- **H438.1 (per readout, each on its own as in A328 / A243: del Valle 14 genes, del Valle core, liver):** with the
+  primary composition adjustment C has p < 0.05 and lies above the q95 of both companion families.
+- **H438.2 (del Valle 14 genes and liver, Holm; del Valle core secondary):** with the primary adjustment iota lies
+  below the q05 of the re-drawn line reference.
+- Readings (fixed now). H438.1 PASS and H438.2 PASS: "composition, as captured by the marker classes, explains neither
+  the covariation nor its two-dimensional shape". H438.1 PASS and H438.2 FAIL with iota inside the line range: "once
+  composition is removed one axis remains: the second dimension was composition". H438.1 FAIL: "the covariation cannot
+  be separated from composition at this size" (an adjustment can absorb clock signal that covaries with the scores;
+  read with C_adj / C and the companions' change), never "the covariation is composition". Sensitivities disagreeing
+  with the primary are reported beside it.
+**Limits.** (1) Marker scores mix abundance and activity, and the scores are collinear (hence principal components).
+(2) Composition is captured only as far as the markers and genome components reach. (3) Adjusting can only remove
+variance: a pass bounds composition, a fail does not show it. (4) A single kick on the clock's own time scale (e.g.
+mifepristone 24-48 h before termination) is not addressed: it needs protocol metadata (A341 scout), and the pre-mRNA
+lead bounds (A338 / A339, post hoc) exclude only fast kicks. (5) Several independent non-compositional slow factors
+remain possible (A340 limitation 1).
+**Code.** `paper/exploratory/A438_fetal_composition/scripts/{power_a438,score_a438}.py`.
