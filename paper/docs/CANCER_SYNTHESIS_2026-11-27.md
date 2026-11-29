@@ -5,9 +5,29 @@ Scope: every registered and post hoc cancer analysis to date (A97-A405; archive 
 Status: **A** registered, clock-specific, holds on the core loop or calibrated companions; **B** registered with a stated
 limit, or post hoc; **C** descriptive or a lead. Draft for the PI; not reviewed.
 
-## 0. Working picture (revised 2026-11-28 after A423, A424, A426; earlier wording in git history)
+## 0. Working picture (revised 2026-11-29 after A427-A436; the 2026-11-28 wording follows below for reference)
 
-A tumour keeps its patient's circadian time. The tumour stroma carries it in every cancer resolved, fibroblasts most
+**Three-step arc (user, 2026-11-29; wording for the PI).**
+1. **Bulk.** Tumours keep their patient's circadian time on average: tumour-normal clock pairing is present but varies by
+   cancer type (A427: I^2 0.60; type differences not inherited from the tissue of origin).
+2. **Zoom in.** The tumour stroma carries that time in every cancer type (A427 pooled z 3.00, 2.16-3.84; prediction
+   interval 0.56-5.45). Cancer cells barely keep it (pooled 0.34, I^2 0); earlier per-cancer cancer-cell coupling was
+   largely normal epithelium inside the tumour (A423). Lung adenocarcinoma is the exception (purified 0.56, z 2.33).
+   Wording: "cancer cells do not keep the patient's time", not "have no clock": an autonomous but drifted clock is not
+   separable from no clock with a host-referenced readout.
+3. **A lead to a mechanism.** Cancer cells consistently lose PER1 (13 / 13 TCGA projects; single cell -0.664 vs adjacent
+   epithelium, A431), not explained by stress (36 %), 17p13 copy loss (11 %), purity, daytime sampling (14 %) or the
+   tumour environment (A432 E excluded at 0.40). A lower glucocorticoid-receptor programme accounts for it (A433: share
+   0.94 single cell, 1.01 TCGA; NR3C1 -0.75); promoter methylation adds about 15 %, type-specifically (A434). But how much
+   a cancer cell responds does not predict how well it couples (A436, MDE 0.111), so "less input" and "less time" are both
+   properties of cancer cells that are not linked patient by patient: an open question, not a mechanism. Whether the
+   neighbours of cancer cells keep the glucocorticoid response is tested in A439.
+
+**Out of the main text:** proliferation (A424), colder-louder (A426, A427 pooled -0.112), per-cancer cancer-cell coupling
+(A423), PER3 (sampling, A430), methylation two-hit and clock-gain links (A435), glucocorticoid responsiveness as a
+coupling route (A436). Clock readouts do not predict survival (A427 HR 0.977; A435 HR 0.990).
+
+**Wording of 2026-11-28.** A tumour keeps its patient's circadian time. The tumour stroma carries it in every cancer resolved, fibroblasts most
 faithfully (in phase with the patient's normal stroma, about 30 % quieter). Cancer cells keep it clearly in lung
 adenocarcinoma, also after copy-number purification (A423); thyroid and kidney lean. Elsewhere, epithelium inside tumours
 that keeps time is largely non-malignant: copy-number-normal tumour epithelium couples, called cancer cells do not
@@ -279,3 +299,25 @@ the endothelial clock-specific part was an immune-RNA dilution artefact (A422) a
 Data use: 445 split patients (A423), 472 TCGA pairs with DNA purity plus 713 CPTAC pairs (A424), 222 never-scored tumours
 including 3 newly downloaded public sets (A426).
 
+
+## 8. Progress, 2026-11-28 / 29 (meta-analysis, PER1 thread, glucocorticoid tests)
+
+| Item | Amendment | Outcome (status) |
+|---|---|---|
+| Meta-analysis of the cancer arc | A427 | Stroma common (z 3.00, 2.16-3.84; PI 0.56-5.45); purified cancer cells 0.34, I^2 0; less-aberrant epithelium 1.00 beyond companions; colder-louder -0.112 (bounded); bulk pairing heterogeneous (I^2 0.60); not inherited from tissue of origin (H427.1/2 FAIL); PER1 lower in 13 / 13 projects, PER3, RORA 12 / 13; HR 0.977 (A / B) |
+| PER1 / RORA deficit: stress, copy number, purity | A428 | PER1 adjusted -0.607 (-0.953 to -0.261); stress 36 %, cis copy number 11 %; purity-adjusted -0.809; RORA -0.576 / -0.767; PER3 not robust to purity (B) |
+| Daytime sampling of a damped rhythm | A430 | PER1 -0.525 after removing sampling (14 %); RORA -0.563 (8 %); PER3 deficit 95 % sampling (B) |
+| In the cancer cells? | A431 | Cancer cells vs adjacent epithelium -0.664, Holm 0.0001; vs normal epithelium of the same sample -0.260 (not decided); RORA not mapped (A) |
+| Tumour environment on epithelium? | A432 | E -0.138 (-0.337 to 0.062), FAIL; 0.40 excluded: deficit mainly in cancer cells (A) |
+| Glucocorticoid responsiveness | A433 | GC score -0.824, NR3C1 -0.75 in cancer cells; PER1 tracks GC (b 0.727); share 0.94 / 1.01; partial specificity (non-targets 0.09-0.16 TCGA, NR1D2 0.65 single cell) (A / B) |
+| PER1 promoter methylation | A434 | Pan-cancer FAIL (0.408, inside companions); UCEC, LUSC, BRCA, PRAD; reversed THCA; expression falls with methylation (-0.202, Holm 0.0065); ~15 % of deficit (B) |
+| Methylation follow-ups | A435 | All null: no 17p two-hit (-0.063), no link to clock gain (-0.080), no GR promoter silencing (0.061), epiTOC2 -0.042 (bounds) |
+| GC responsiveness as a coupling route | A436 | Cancer cells vs own stroma -0.051 / NR3C1 -0.070 (MDE 0.111); GTEx tissues vs donor's other tissues -0.013 / +0.019 (MDE 0.034); across tissues not GC-specific; steroid natural experiment unpowered (22 users) (bounds) |
+| Neighbours keep the GC response? | A439 | Registered 2026-11-29; power stage running |
+
+**Open question for the chapter.** Cancer cells hear less of a systemic timing signal and do not keep the patient's time,
+but the two are not linked between patients (A436). What synchronises the cells that do keep time (stroma; LUAD cancer
+cells) is not decided: glucocorticoid responsiveness relative to the same person does not set it, and a body-wide shared
+signal cannot be tested with relative scores.
+
+**For the PI:** §6.4 framing sentence and the claims-ledger wording need updating to the three-step arc of §0.
