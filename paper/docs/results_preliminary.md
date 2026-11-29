@@ -11323,3 +11323,60 @@ to clustered phases or a clock plus one factor, not to a clock seen uniformly ro
 clock-consistent covariation of cancer-cell clock genes between patients; "a running clock of their own" is not shown.
 (L) scaling: added states projected on one direction and rescaled by sqrt(2) to keep the added variance (registration).
 <!-- src: paper/exploratory/A401_cancer_timekeeping/output/a446/power/{decision,references,reproduction}.csv -->
+
+## A443 (scored 2026-11-29; calibration, truth injected; one run, 2.9 h, 324 spikes, no errors): a single fine-type offset of 1 h is almost never detected at the A429 donor counts (1 %), 2 h in a third, 3 h in half; offsets and gains are recovered without bias (slopes 0.93, 0.91)
+
+- Design as registered: one type at a time (81 types, 9 to 149 donors), its clock-plane deviations rotated in count
+  space to a target offset of +/-1, 2, 3 h or a log gain of +/-0.5 (sign alternating over types); refit with 100 donor
+  bootstraps (seed 443); detected = 90 % interval excludes 0 and estimate outside the real type's companion [q05, q95].
+- **Phase detection** (all types / per organ, median donors per type in brackets):
+
+  | injected | all (41) | kidney (69) | heart (51) | lung (38) | colon (36) | liver (34) |
+  |---|---|---|---|---|---|---|
+  | 1 h | 0.012 | 0.10 | 0.00 | 0.00 | 0.00 | 0.00 |
+  | 2 h | 0.333 | 0.90 | 0.48 | 0.14 | 0.08 | 0.25 |
+  | 3 h | 0.543 | 0.90 | 0.78 | 0.25 | 0.58 | 0.38 |
+
+  By donor tercile (median 24 / 41 / 82 donors): 1 h 0.00 / 0.00 / 0.04; 2 h 0.07 / 0.26 / 0.67; 3 h 0.15 / 0.67 / 0.82.
+  The interval alone excludes 0 more often (1 h: 0.43; 2 h: 0.67; 3 h: 0.83): the companion band is the binding
+  condition. Median 90 % half-width of the spiked offsets 1.1-1.2 h.
+- **Recovery:** slope of estimated on injected change 0.927, median |estimate - target| 0.15 h (about the 1 / K host share).
+- **Donors for 0.8 detection of a 1 h offset:** logistic fit on log donors gives about 3,000 per type; with 1 of 81
+  types detected at 1 h this is an extrapolation far outside the data and is not quoted as a number, only as "beyond
+  any current atlas".
+- **Gain:** a +/-0.5 log-gain change (x1.65 amplitude) is detected in 0.16 of types (interval alone 0.73; heart 0.26,
+  colon 0.17, liver 0.13, lung 0.11, kidney 0.10); recovery slope 0.905.
+- **Reading (registered).** 1 h offsets are rarely detected, so the absence of resolved per-type offsets in A429 / A437
+  is a power limit at these donor counts, consistent with the timed mouse colon differences (median 0.63 h, at most
+  1.79 h, A273); it says nothing on whether the human offsets exist. Offsets and gains are unbiased (slopes 0.93 / 0.91,
+  the expected 1 / K host share), so the map's angles are read at face value with their bands. Caption text for the
+  descriptive supplementary map: "at the atlas donor counts, a single cell type shifted by 1 h is detected in 1 % of
+  spike-ins, by 2 h in 33 %, by 3 h in 54 % (A443)".
+<!-- src: paper/exploratory/celltype_organ_atlas/output/{a443_summary.csv,a443_spikes.csv} -->
+
+## A442 (scored 2026-11-29; NOT BLIND as registered; the H442.1 / H442.2 point statistics were first seen in a smoke run of the code (2 bootstraps, 50 permutations) minutes before the registered run, which changed nothing; one registered run, 35 min): the NR3C1 phase order does not replicate beyond level-matched genes in five new organs (H442.1 FAIL, Q -0.193, p 0.073); louder types do not lead (H442.2 FAIL, R +0.049); the new evidence rests on breast
+
+- Design as registered: CELLxGENE Census, breast (302 donors, 21 types), adipose (62, 10), pancreas (46, 7), small
+  intestine (135, 11), muscle (54, 9). All five gates pass (pairing and acrophase p <= 0.002). Pancreas and small
+  intestine use the free host (< 3 stromal-vascular types), as registered.
+- **H442.1 FAIL.** Q = -0.193, one-sided permutation p 0.073 (2,000), level-matched single-gene companions median 0.030,
+  q05 -0.230 (12 % of companions at or below Q). Per organ: breast -0.81, pancreas -0.04, adipose -0.02, muscle +0.23,
+  small intestine +0.37.
+  Reported, not deciding: partialled on log gain -0.233 (p 0.043; companions q05 -0.283); without lymphocyte rows -0.285
+  (p 0.023; q05 -0.247, 2 % below); both -0.385 (p 0.004; q05 -0.274, 1 % below). The positive organs are pulled by
+  low-coupling immune rows with extreme offsets (small intestine lymphocytes coupling 0.02, +1.23 h, pDC 0.11, +4.12 h;
+  muscle lymphocytes 0.10, +4.30 h; muscle goes to -0.10 without them). Lymphocyte exclusion was a registered reported
+  variant, not the primary; it is not promoted.
+- **H442.2 FAIL.** R = +0.049; clock companions median -0.012, q05 -0.321 (63 % below); bootstrap 90 % -0.062 to 0.285.
+  Per organ: breast +0.35, muscle +0.10, small intestine -0.15, adipose -0.21, pancreas -0.21.
+- **Pooled ten organs (descriptive, not deciding; includes the five discovery organs).** Q -0.341, p 0.0005 (permutation
+  floor), below all 100 companions (q05 -0.117); partialled on log gain -0.368. R -0.171 (no companions in the pool).
+- **Breast, descriptive.** The breast order is largely a lineage split: luminal epithelial types have the lowest NR3C1
+  (log CPM 3.8-4.0) and sit late (+1.3 to +1.9 h); pericytes, smooth muscle and perivascular cells are high (5.0-5.3) and
+  early (-0.9 to -2.8 h). Which of lineage or receptor sets it is not separable here.
+- **Reading (registered: fails).** The A437 pattern is not replicated; NR3C1-ordered phase stays a post hoc observation
+  of the A429 organs, now with one strong new organ (breast) and four without it. Louder-types-lead (H437.2) does not
+  replicate either; it stays an A429 result carried by kidney and lung. By the agreed figure plan, no population panel
+  in the descriptive supplementary map; the ten-organ pooled numbers are descriptive only and mix discovery and test
+  organs.
+<!-- src: paper/exploratory/celltype_organ_atlas/output/a442/{a442_gates.csv,a442_tests.csv,a442_types.csv,a442_pooled.csv} -->
