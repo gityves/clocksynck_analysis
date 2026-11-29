@@ -352,7 +352,10 @@ def clock_matrix(p, ann, genes):
     pr = ann[ann.gene.isin({a for g in genes for a in ALIAS.get(g, [g])}) & ~ann.masked_zhou]
     ids = set(pr.probe); parts = []
     for ch in pd.read_csv(RAW / f"TCGA-{p}.HumanMethylation450.gz", sep="\t", index_col=0, chunksize=30000, dtype=DTYPE):
-        parts.append(ch[ch.index.isin(ids)])
+        ch = ch[ch.index.isin(ids)]
+        if args.smoke:
+            ch = pd.DataFrame(np.random.default_rng(zlib.crc32(p.encode())).uniform(size=ch.shape).astype(np.float32), index=ch.index, columns=ch.columns)
+        parts.append(ch)
     return pd.concat(parts), pr
 
 
@@ -411,11 +414,13 @@ def stage_score():
         tum, nor = split_samples(Mt.columns)
         for g in targets:
             M = Mt.loc[g]
-            d = paired_diff(M, pairs)
-            per_proj.append(dict(project=p, gene=g, n_pairs=len(d), mean_diff=d.mean(), sd=d.std(ddof=1),
-                                 se=d.std(ddof=1) / np.sqrt(len(d)), normal_M=M[nor].mean(), tumour_M=M[tum].mean()))
-            nor_score[g].append(M[nor].mean())
-        Bc = load_cache(p); Mc = promoter_matrix(Bc, ann[~ann.probe.isin(set(pr.probe))], set(comp.companion))
+            d = paired_diff(M, pairs); ok_d = len(d) >= 3
+            per_proj.append(dict(project=p, gene=g, n_pairs=len(d), mean_diff=d.mean() if ok_d else np.nan, sd=d.std(ddof=1) if ok_d else np.nan,
+                                 se=d.std(ddof=1) / np.sqrt(len(d)) if ok_d else np.nan, normal_M=M[nor].mean() if len(nor) else np.nan,
+                                 tumour_M=M[tum].mean()))
+            if len(nor) >= MIN_NORMALS:      # same projects as the companion normal score
+                nor_score[g].append(M[nor].mean())
+        Bc = load_cache(p); Mc = promoter_matrix(Bc, ann[~ann.probe.isin(set(pr.probe))], set(comp[comp.target.isin(targets)].companion))
         CP[p] = (Mc, pairs)
         # H434.2a: tumours with expression and methylation, expression on promoter methylation
         j = list(A.GENES).index("PER1")
@@ -429,15 +434,17 @@ def stage_score():
                                                                spearman=stats.spearmanr(x[m], y[m])[0]))
         # H434.2b: A428 pairs with a methylation pair; PER1 adjusted deficit without / with the methylation difference
         ok = []
-        for i, s in enumerate(P.sample):
-            nm = pairs.get(s)
-            ok.append(nm is not None and np.isfinite(Mt.loc["PER1", s]) and np.isfinite(Mt.loc["PER1", nm]))
+        m1 = Mt.loc["PER1"]
+        for s_ in P.sample:
+            nm = pairs.get(s_)
+            ok.append(nm is not None and np.isfinite(m1.get(s_, np.nan)) and np.isfinite(m1.get(nm, np.nan)))
         ok = np.array(ok) & keep_cn
-        dm = np.array([Mt.loc["PER1", s] - Mt.loc["PER1", pairs[s]] if o else np.nan for s, o in zip(P.sample, ok)])
+        dm = np.array([m1[s_] - m1[pairs[s_]] if o else np.nan for s_, o in zip(P.sample, ok)])
         cn = cnall.get(A.lookup(cnd, "PER1") or "")
         cnk = None if cn is None else cn[ok]
         y2, di = P.delta[ok][:, P.clock[j]], P.dieg[ok]
-        f0 = A.fit(y2, di, cnk); f1 = A.fit(y2, di, cnk, extra=dm[ok])
+        f0 = A.fit(y2, di, cnk) if ok.sum() >= 8 else None
+        f1 = A.fit(y2, di, cnk, extra=dm[ok]) if ok.sum() >= 8 else None
         if f0 and f1:
             a_fit.append(dict(project=p, n=int(ok.sum()), a0=f0["a"], se0=f0["se_a"], a1=f1["a"], se1=f1["se_a"],
                               mean_dmeth=np.nanmean(dm[ok])))
@@ -459,6 +466,7 @@ def stage_score():
     pooled = {}
     for g in targets:
         d = pp_[pp_.gene == g]
+        d = d[d.se.notna()]
         r = random_effects(d.mean_diff.to_numpy(), d.se.to_numpy())
         pooled[g] = r
     # companions: decile of the target (mean over projects of normal M, ranked into the pool deciles)
@@ -466,7 +474,7 @@ def stage_score():
         return int((comp_pool.normal_M < v).sum() * 10 // len(comp_pool)) + 1
     comp_rows = []
     for g in targets:
-        dec = min(decile_of(np.mean(nor_score[g])), 10)
+        dec = min(decile_of(np.nanmean(nor_score[g])), 10)
         names = comp[(comp.target == g) & (comp.decile == dec)].companion.tolist()
         for c in names:
             per = {}
@@ -482,7 +490,9 @@ def stage_score():
         tests.append(dict(hypothesis="H434.1" if g in PRIMARY else "desc", gene=g, pooled_diff=r["pooled"], ci_lo=r["ci_lo"], ci_hi=r["ci_hi"],
                           k=r["k"], p_greater_hksj=p_one(r, +1), tau=r["tau"], I2=r["I2"],
                           comp_q95=c.quantile(0.95), comp_median=c.median(), n_comp=len(c),
-                          comp_p_ge=(1 + (c >= r["pooled"]).sum()) / (1 + len(c)), n_projects_diff_positive=int((pp_[pp_.gene == g].mean_diff > 0).sum())))
+                          comp_p_ge=(1 + (c >= r["pooled"]).sum()) / (1 + len(c)), n_projects_diff_positive=int((pp_[pp_.gene == g].mean_diff > 0).sum()),
+                          n_projects_diff=int(pp_[pp_.gene == g].mean_diff.notna().sum()), n_pairs_total=int(pp_[pp_.gene == g].n_pairs.sum()),
+                          comp_decile=int(cdf[cdf.target == g].decile.iloc[0])))
     sl = pd.DataFrame(slopes); rs = random_effects(sl.slope.to_numpy(), sl.se.to_numpy())
     af = pd.DataFrame(a_fit); r0 = random_effects(af.a0.to_numpy(), af.se0.to_numpy()); r1 = random_effects(af.a1.to_numpy(), af.se1.to_numpy())
     share = 1 - r1["pooled"] / r0["pooled"]
@@ -501,6 +511,11 @@ def stage_score():
     T = pd.DataFrame(tests)
     prim = T.hypothesis.isin(["H434.1", "H434.2a"])
     T.loc[prim, "p_holm"] = holm(T.loc[prim, "p_greater_hksj"].to_numpy())
+    h1 = (T.hypothesis == "H434.1").to_numpy(); h2 = (T.hypothesis == "H434.2a").to_numpy()
+    holds = np.full(len(T), "", dtype=object)
+    holds[h1] = ((T.pooled_diff > 0) & (T.p_holm < 0.05) & (T.pooled_diff > T.comp_q95)).to_numpy()[h1]
+    holds[h2] = ((T.pooled_diff < 0) & (T.p_holm < 0.05)).to_numpy()[h2]
+    T["holds"] = holds
     T.to_csv(OUT / "tests.csv", index=False)
     say("score done", f"{(time.time() - t0) / 60:.1f} min")
 

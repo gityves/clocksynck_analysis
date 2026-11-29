@@ -10992,3 +10992,20 @@ cancer cells and in bulk. Association: the score may also index a broader hormon
 systemic timing signal, and barely couple to the patient's time (A427 P3). Methylation of NR3C1 is tested in A435 H435.3
 (now scored as a test, its condition met).
 <!-- src: paper/exploratory/A428_clock_levels_stress_cn/output/a433/{tests,pooled,controls,nr3c1,per_cancer}.csv -->
+
+## A434 (scored 2026-11-29; BLIND for every clock-gene methylation value; one scoring run, 4.4 min, after the power note): PER1 promoter hypermethylation is not a general route (H434.1 FAIL: pooled +0.41 M, 95 % -0.04 to 0.85, inside companions, q95 0.96); it is strong in breast, lung squamous, prostate and endometrium and reversed in thyroid and kidney; within tumours PER1 expression falls with promoter methylation (H434.2 holds) and methylation explains about 15 % of the tumour PER1 deficit
+612 tumour / own-normal methylation pairs in 11 projects (KICH, STAD without normals).
+- **H434.1:** PER1 paired difference 0.408 (-0.036 to 0.851), one-sided p 0.034; positive in 9 of 11 projects; I^2 0.96;
+  companion (decile 6, 200 genes) median 0.021, q95 0.965, companion p 0.18: **FAIL**. Per project: UCEC 1.41, LUSC 1.21,
+  BRCA 1.12, PRAD 0.99, LUAD 0.28; COAD, ESCA, KIRP, LIHC 0.00-0.16; KIRC -0.10, THCA -0.69.
+- **H434.2:** slope of PER1 log2 expression on promoter M within tumours -0.202 (-0.336 to -0.068; 13 projects, 4,915 tumours),
+  Holm 0.0065: **holds** (KIRC -0.82; COAD, ESCA, KICH, STAD near 0). Adding the paired methylation difference to the A428 model
+  (10 projects, 315 pairs) moves the PER1 deficit from -0.641 to -0.542: share 0.154 (bootstrap over projects 0.062 to 0.390),
+  read as "explains part" (power-note rule).
+- **Descriptive genes** (paired difference; companion p): RORA 0.294 (0.054 to 0.534; 0.21), PER3 0.185 (0.051 to 0.320; 0.30),
+  PER2 0.068, TEF 0.039, CRY2 -0.053; none beyond companions.
+**Reading.** Promoter methylation silences PER1 in some cancer types (breast, lung squamous, prostate, endometrium), and it
+explains a minority of the pan-cancer deficit; the glucocorticoid-receptor programme (A433) accounts for most of it across
+types. PER1 loss in tumours thus has a common route (lower GR programme) and a type-specific durable one (hypermethylation).
+A435 H435.4 (CIMP) is conditional on H434.1 and is therefore descriptive.
+<!-- src: paper/exploratory/A428_clock_levels_stress_cn/output/a434/{tests,per_project,slopes_per1_by_project,a_per1_by_project}.csv -->
