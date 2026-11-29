@@ -11050,3 +11050,38 @@ route that tracks CIMP and division history but not the tumour's clock gain; the
 cancer cells (A433) has no detectable promoter-methylation route (NR3C1 methylation tracks the programme weakly, descriptive).
 Division history, like the G2M snapshot (A424), does not erode clock gain clock-specifically.
 <!-- src: paper/exploratory/A428_clock_levels_stress_cn/output/a435/{tests,per_project,desc_h435_3_genes,desc_h435_3_slopes,desc_h435_4_cimp,desc_per1_vs_epitoc2_cimp,desc_lump,cox}.csv -->
+
+## A429 (scored 2026-11-29 as DESCRIPTIVE (gates not met, power note); BLIND for every fine-type clock value; one scoring run, 2,632 s, 6 workers): a cell-type clock map of five human organs: the clock gate passes in every organ; liver zones carry the same clock within wide intervals (as in mouse); colon crypt and surface cells are equally loud; lymphocytes are the quietest and least coupled type in every organ; heart myocytes are quiet and late; the distal nephron is quieter and later
+
+Gain = relative amplitude against the organ's types (geometric mean 1); offset in hours relative to the organ (+ = peaks
+later); 90 % donor-bootstrap intervals (200). Coupling intervals were not written by the script (point values only).
+
+**Registered hypotheses, descriptive.**
+- **H429.1, liver zones:** pairwise log gain ratios central / mid -0.12 (90 % -0.48 to 0.06), central / portal -0.03 (-0.49
+  to 0.07), mid / portal 0.09 (-0.18 to 0.23); phase offsets -0.3 / -0.9 / -0.6 h with intervals of 2-5 h. Point estimates
+  near equality (gains 1.22 / 1.38 / 1.26, coupling 0.81 / 0.87 / 0.77), none outside the companions' band; the intervals
+  do not fit the +-log 1.25 / +-1 h margins: consistent with the mouse non-zonated clock (Droin 2021), not shown.
+- **H429.2, colon proliferation axis:** crypt (stem + transit-amplifying) minus surface log gain -0.02 (-0.27 to 0.27),
+  inside the companion band (q05 -0.70): no lower loudness of proliferating epithelium detected at this precision.
+
+**Per organ (gain, 90 %; offset h).**
+| organ | loudest | quietest non-lymphoid | lymphocytes | notable |
+|---|---|---|---|---|
+| lung (28 types, 237 donors) | alveolar type-1 fibroblast 2.37 (1.72-3.24, -1.6 h), pericyte 2.23, adventitial fibroblast 2.13 (-1.7 h) | ciliated 0.59 (0.39-0.82), non-classical monocyte 0.41 | 0.32, coupling 0.06 | AT2 1.40 / AT1 1.27 (+1.1 / +0.4 h); arterial, capillary, venous EC 1.25-1.29; myeloid 0.6-1.0 |
+| kidney (10, 117) | pericyte 1.86 (1.40-2.20), endothelium 1.58 | connecting tubule 0.62 (0.41-0.94, +1.9 h) | 0.39, 0.10 | nephron: proximal tubule 1.15 (-0.4 h), TAL 1.17 (+0.2), DCT 0.83 (+0.5), connecting tubule 0.62 (+1.9), collecting duct 0.94-1.00 (+0.4 to +0.7): distal segments quieter and later |
+| liver (8, 79) | Kupffer 2.53 (0.82-4.46; 18 donors, wide) | monocyte 0.61 | 0.32, 0.13 | hepatocyte zones 1.22-1.38, coupling 0.77-0.87 |
+| heart (23, 154) | lymphatic EC 1.47, venous EC 1.35, vascular EC 1.32 | atrial myocyte 0.43 (0.34-0.53, +1.3 h), ventricular myocyte 0.64 (0.55-0.77, +1.0 h) | 0.46, 0.31 | stromal-vascular 1.15-1.47 within -0.6 to +0.9 h; Schwann cell -1.8 h (-2.4 to -1.1), myeloid -1.4 h |
+| colon (12, 135) | mast cell 1.55, fibroblast 1.52 (wide) | colonocyte 0.83 | 0.31, 0.04 | epithelial types 0.83-1.36, coupling 0.28-0.69 |
+
+- **Across organs:** lymphocytes are the quietest and least coupled type in all five organs (gain 0.31-0.46, coupling
+  0.04-0.31): the A272-A288 result at fine resolution. Stromal-vascular types (pericytes, fibroblasts, endothelium) are
+  the loudest in lung, kidney and heart, as the conserved class gains (A293). Parenchyma varies: heart myocytes are among
+  the quietest (atrial 0.43, ventricular 0.64), hepatocytes and proximal tubule sit near the organ mean.
+- **Phase (pair-phase rule).** Most types sit within about 1 h of their organ; the larger offsets (heart myocytes +1.0 to
+  +1.3 h, Schwann cells -1.8 h, lung alveolar fibroblasts -1.6 h, kidney connecting tubule +1.9 h) have intervals
+  excluding 0 but no companion phase band was computed: descriptive, to be checked against companions before any claim.
+- **Limits.** Gates not met with the pessimistic companion proxy; author labels; kidney, liver and colon on the free host;
+  living and post-mortem donors mixed; coupling intervals missing (script); Kupffer and pericentral sinusoidal EC rest on
+  9-18 donors.
+- Code: `exploratory/celltype_organ_atlas/scripts/a429.py --stage score`.
+<!-- src: paper/exploratory/celltype_organ_atlas/output/{score_tests,score_types}.csv -->
