@@ -11085,3 +11085,28 @@ later); 90 % donor-bootstrap intervals (200). Coupling intervals were not writte
   9-18 donors.
 - Code: `exploratory/celltype_organ_atlas/scripts/a429.py --stage score`.
 <!-- src: paper/exploratory/celltype_organ_atlas/output/{score_tests,score_types}.csv -->
+
+## A436 (scored 2026-11-29; BLIND for every relation of a glucocorticoid score or NR3C1 with coupling; one scoring run per part after the power note): cells that respond more to glucocorticoids than the rest of the same person do not keep more of the body's time, in cancer or in healthy tissues (H436.1-H436.4 FAIL with power)
+- **Part A, cancer cells** (560 patients, 47 cohorts, 12 cancers; tumour-stroma host; MDE 0.111). H436.1 relative GC score
+  (malignant minus own stroma): slope -0.051, one-sided p 0.87, Holm 1.0 (matched-waveform q95 0.092, responsive q95 0.079,
+  random-score q95 0.060). H436.2 relative NR3C1: -0.070, p 0.94, Holm 1.0 (q95 0.069, 0.060, 0.068). Sensitivities agree in
+  sign: without DUSP1 -0.066; A136 set -0.012 (497 patients); host-phase-free -0.040 / -0.075; 13-gene y without PER1
+  -0.042 / -0.069; copy-number-called cohorts -0.053 / +0.068 (120 patients). Every per-cancer 90 % interval contains 0.
+- **Part B, healthy GTEx tissues** (fast deaths; 38 tissues, 244 donors, 5,104 units; MDE 0.034). H436.3 relative GC score:
+  -0.013 (95 % donor-block bootstrap -0.036 to 0.008), p 0.83. H436.4 relative NR3C1: +0.019 (-0.001 to 0.038; one-sided lower
+  bound 0.001), p 0.092, below both companion q95s (waveform 0.019, random gene 0.021): FAIL. Sensitivities: time-of-death
+  residualised -0.013 / +0.020; without DUSP1 -0.021; A136 set -0.026; 13-gene y -0.013 / +0.019; ventilated Hardy 0
+  (36 tissues, 5,446 units) +0.001 / +0.021. The random relative scores have a negative median (-0.013 / -0.017).
+- **Across tissues (C(i), descriptive):** tissues with higher GC score or NR3C1 couple more (Spearman 0.55 and 0.41 over 38
+  tissues; 0.28 and 0.27 without brain), but random gene sets of matched expression do as well (companion median 0.30 / 0.16,
+  q95 0.56 / 0.50): not glucocorticoid-specific.
+- **Post hoc lead, not supported:** in Part A the tumour-fibroblast contribution falls with the relative score (-0.20 GC,
+  -0.15 NR3C1; null SD 0.050; 439 patients, no companions), i.e. stroma that responds more relative to its cancer cells
+  couples more. The healthy-tissue analogue (H436.3, a compartment's own relative response vs its own contribution) is null,
+  so this stays an unexplained descriptive slope (the stromal targets follow the stromal clock phase, A402b).
+- **Reading.** Bounds, not proof of absence: relative glucocorticoid responsiveness does not set a compartment's
+  participation in the person's clock beyond 0.11 SD in cancer cells or 0.04 SD in healthy tissues. With A433, cancer cells
+  respond less to glucocorticoids (and so carry less PER1), but how much they respond does not decide whether they keep time.
+  This does not test glucocorticoids as a body-wide synchroniser (a shared signal cancels in the relative score; the steroid
+  natural experiment was not powered: 22 users).
+<!-- src: paper/exploratory/A436_gc_synchronisation/output/{power,tests,per_cancer,companions_x,companions_y,gtex_power,gtex_tests,gtex_sensitivities,gtex_ventilated,gtex_across_tissues,gtex_companion_pools}.csv -->

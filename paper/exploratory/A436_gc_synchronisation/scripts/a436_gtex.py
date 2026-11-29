@@ -210,7 +210,7 @@ def table(pb, y, xs, donors):
 # ---- companion pools -------------------------------------------------------------------------------------------------
 
 def excluded_genes():
-    return {canonical(g) for g in CLOCK_LIKE} | {canonical(g) for g in IMMEDIATE_EARLY} | {canonical(g) for g in RESPONSIVE_GENES} \
+    return {canonical(g) for g in CLOCK_LIKE} | {canonical(g) for g in IMMEDIATE_EARLY} | {canonical(g) for g in A428_IEG} | {canonical(g) for g in RESPONSIVE_GENES} \
         | {canonical(g) for g in EXTRA} | {canonical(g) for g in WF.genes}
 
 
@@ -223,18 +223,25 @@ def gene_stats(pball):
     return pd.Series(cpm, index=genes)[keep]
 
 
+POOL_N = 1000
+A428_IEG = ["FOS", "FOSB", "JUN", "JUNB", "EGR1", "EGR2", "EGR3", "IER2", "ATF3", "NR4A1"]
+
+
 def pools(lc):
-    """Decile edges of mean log2 CPM over expressed genes, and for each GC gene / NR3C1 the pool of its decile (excluding
-    clock-like, immediate-early / glucocorticoid-responsive genes and the scoring genes themselves)."""
-    edges = np.quantile(lc, np.linspace(0, 1, N_BINS + 1))
-    binof = lambda v: np.clip(np.searchsorted(edges, v, side="right") - 1, 0, N_BINS - 1)
+    """For each GC gene / NR3C1 the POOL_N eligible genes nearest in mean log2 CPM (target excluded; eligible: expressed, not
+    clock-like, immediate-early / glucocorticoid-responsive, nor a scoring gene). Fixed after the power note (deciles put every
+    target in the top decile)."""
     ok = ~lc.index.map(canonical).isin(excluded_genes())
-    bins = pd.Series(binof(lc.to_numpy()), index=lc.index)
-    pool = {b: lc.index[(bins == b) & ok].to_numpy() for b in range(N_BINS)}
-    rows = [dict(gene=g, decile=int(binof(lc[g])) + 1, mean_log2cpm=float(lc[g]),
-                 decile_lo=float(edges[binof(lc[g])]), decile_hi=float(edges[binof(lc[g]) + 1]),
-                 pool_size=int(len(pool[int(binof(lc[g]))]))) for g in EXTRA if g in lc.index]
-    return pool, binof, pd.DataFrame(rows), lc.index.size
+    elig = lc[ok]
+    pool, rows = {}, []
+    for g in EXTRA:
+        if g not in lc.index:
+            continue
+        near = (elig - lc[g]).abs().sort_values(kind="stable").index[:POOL_N]
+        pool[g] = near.to_numpy()
+        rows.append(dict(gene=g, mean_log2cpm=float(lc[g]), pool_size=len(near), pool_min=float(lc[near].min()),
+                         pool_max=float(lc[near].max()), eligible_genes=int(ok.sum())))
+    return pool, pd.DataFrame(rows), lc.index.size
 
 
 # ---- power -------------------------------------------------------------------------------------------------------------
@@ -271,7 +278,7 @@ def stage_power(args):
     log("counts\n" + C.round(4).to_string(index=False))
     # companion pools (genes, deciles of mean log2 CPM on the analysed rows)
     lc = gene_stats(ana)
-    pool, _, P, ng = pools(lc)
+    pool, P, ng = pools(lc)
     P.insert(0, "expressed_genes", ng)
     P.to_csv(OUT / "gtex_companion_pools.csv", index=False)
     log("pools\n" + P.round(3).to_string(index=False))
@@ -325,7 +332,7 @@ def boot_ci(un, seed, n=N_BOOT):
             num += w.sum() * np.average((u["y"] - ym) * (u["x"] - xm), weights=w) / (sx * sy)
             den += w.sum()
         out.append(num / den if den else np.nan)
-    return float(np.nanquantile(out, 0.025)), float(np.nanquantile(out, 0.975))
+    return float(np.nanquantile(out, 0.025)), float(np.nanquantile(out, 0.975)), float(np.nanquantile(out, 0.05))
 
 
 def pseudo_y(ana, keep, wf):
@@ -333,14 +340,18 @@ def pseudo_y(ana, keep, wf):
 
 
 def stage_score(args):
-    pw = pd.read_csv(OUT / "gtex_power.csv").set_index("hypothesis")
+    src = OUT.parent if OUT.name == "smoke" else OUT
+    pw = pd.read_csv(src / "gtex_power.csv").set_index("hypothesis")
     scored = {"x1": bool(pw.scored.iloc[0]), "x2": bool(pw.scored.iloc[1])}
-    cn = pd.read_csv(OUT / "gtex_counts.csv")
+    cn = pd.read_csv(src / "gtex_counts.csv")  # tissue set and gates of the power stage (not recomputed)
     keep = list(cn.tissue[cn.status == "kept"])
+    if OUT.name == "smoke":
+        keep = keep[::6][:6]
     pb, donors = load_cohort(gtex.FAST, "all")
     ana = pb[pb.compartment.isin(keep)].reset_index(drop=True)
     lc = gene_stats(ana)
-    pool, binof, P, _ = pools(lc)
+    pool, P, _ = pools(lc)
+    P.to_csv(OUT / "gtex_companion_pools.csv", index=False)
     y = contributions(ana, WF, keep)
     xs = {"x1": relative_score(ana, GC5), "x2": relative_score(ana, [NR3C1]),
           "x1_no_dusp1": relative_score(ana, SETS["gc_no_dusp1"]), "x1_a136": relative_score(ana, SETS["gc_a136"])}
@@ -352,17 +363,17 @@ def stage_score(args):
     ys = Parallel(n_jobs=args.jobs)(delayed(pseudo_y)(ana[["donor", "compartment", "depth", "isch_h", *w.genes]], keep, w) for w in ws)
     log("pseudo y done")
     rng5, rng6 = np.random.default_rng([SEED, 5]), np.random.default_rng([SEED, 6])
-    sets5 = [[str(rng5.choice(pool[int(binof(lc[g]))])) for g in GC5] for _ in range(N_SET)]
-    sets1 = [str(rng6.choice(pool[int(binof(lc[NR3C1]))])) for _ in range(N_SET)]
+    sets5 = [[str(rng5.choice(pool[g])) for g in GC5] for _ in range(N_SET)]
+    sets1 = [str(rng6.choice(pool[NR3C1])) for _ in range(N_SET)]
     rows, comp = [], []
     for lab, xc, sets in (("H436.3", "x1", sets5), ("H436.4", "x2", [[g] for g in sets1])):
         obs, p, sd, n, nt, un = slope_row(df, "y", xc, [SEED, 7])
-        lo, hi = boot_ci(un, [SEED, 10])
+        lo, hi, lo1 = boot_ci(un, [SEED, 10])
         ypw = np.array([pooled_slope(units(df.assign(yp=v), "yp", xc)) for v in ys])
         xcw = np.array([pooled_slope(units(df.assign(xc_=relative_score(ana, s)), "y", "xc_")) for s in sets])
         comp += [dict(hypothesis=lab, family="y pseudo-waveform", set=j, slope=v) for j, v in enumerate(ypw)]
         comp += [dict(hypothesis=lab, family="x random score" if xc == "x1" else "x random gene", set=j, slope=v) for j, v in enumerate(xcw)]
-        rows.append(dict(hypothesis=lab, scored=scored[xc], tissues=nt, units=n, slope=obs, lo95=lo, hi95=hi, null_sd=sd, p_one_sided=p,
+        rows.append(dict(hypothesis=lab, scored=scored[xc], tissues=nt, units=n, slope=obs, lo95=lo, hi95=hi, boot_lower_onesided95=lo1, null_sd=sd, p_one_sided=p,
                          y_q95=float(np.nanquantile(ypw, .95)), y_median=float(np.nanmedian(ypw)), x_q95=float(np.nanquantile(xcw, .95)),
                          x_median=float(np.nanmedian(xcw)), x_sd=float(np.nanstd(xcw))))
     T = pd.DataFrame(rows)
@@ -373,7 +384,8 @@ def stage_score(args):
         ok = ok and T.p_one_sided.iloc[i] < 0.05 / (len(T) - r)
         holm[i] = ok
     T["holm_pass"] = holm
-    T["pass"] = T.scored & T.holm_pass & (T.slope > T.y_q95) & (T.slope > T.x_q95)
+    T["pass"] = T.scored & T.holm_pass & (T.slope > T.y_q95) & (T.slope > T.x_q95) & (T.boot_lower_onesided95 > 0)
+    T["small"] = T["pass"] & (T.slope < 0.05)
     T.to_csv(OUT / "gtex_tests.csv", index=False)
     pd.DataFrame(comp).to_csv(OUT / "gtex_companions.csv", index=False)
     log("tests\n" + T.round(4).to_string(index=False))
@@ -397,7 +409,7 @@ def stage_score(args):
     dfv = table(av, contributions(av, WF, tv), {"x1": relative_score(av, GC5), "x2": relative_score(av, [NR3C1])}, dv)
     V = []
     for xc in ("x1", "x2"):
-        V.append(dict(cohort="ventilated Hardy 0", x=xc, tissues=len(tv), **_s(dfv, "y", xc)))
+        V.append(dict(cohort="ventilated Hardy 0", x=xc, **_s(dfv, "y", xc)))
     pd.DataFrame(V).to_csv(OUT / "gtex_ventilated.csv", index=False)
     # Part C(i): across fast-cohort tissues, coupling vs tissue median NR3C1 / GC score (mean log2 CPM), with companions
     tc = pd.read_csv(ROOT / "results" / "figure_2" / "output" / "organs" / "tissues.csv")
@@ -435,8 +447,14 @@ def main():
     ap.add_argument("--stage", choices=("power", "score"), required=True)
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--n-gate", type=int, default=1000, help="permutations of each tissue gate (smoke tests: fewer)")
+    ap.add_argument("--smoke", action="store_true", help="6 tissues, 4 companions, 100 permutations; output/smoke/")
     args = ap.parse_args()
+    global OUT, N_PERM, N_BOOT, N_SET
+    if args.smoke:
+        OUT = OUT / "smoke"
+        N_PERM, N_BOOT, N_SET = 100, 20, 4
     limit_threads(1)
+    OUT.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     (stage_power if args.stage == "power" else stage_score)(args)
     log(f"done {(time.time() - t0) / 60:.1f} min")
