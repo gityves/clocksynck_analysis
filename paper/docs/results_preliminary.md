@@ -11380,3 +11380,20 @@ clock-consistent covariation of cancer-cell clock genes between patients; "a run
   in the descriptive supplementary map; the ten-organ pooled numbers are descriptive only and mix discovery and test
   organs.
 <!-- src: paper/exploratory/celltype_organ_atlas/output/a442/{a442_gates.csv,a442_tests.csv,a442_types.csv,a442_pooled.csv} -->
+
+## A448 (run 2026-11-30, EXPLORATORY; TCGA and single-cell inputs not blind, CPTAC blind; 1 min): across cancer types, bulk tumour coherence leans towards the cancer cells' coherence (rho 0.31) and not the fibroblasts' (-0.05), but nothing is resolved at 12-15 types and random gene sets reach the same correlation
+| estimate | types | rho (90 % bootstrap over types) | companion q95 (both families) / percentile |
+|---|---|---|---|
+| bulk TCGA C vs cancer-cell C | 15 | 0.307 (-0.233 to 0.679) | 0.561 / 73 |
+| bulk TCGA C vs fibroblast C | 12 | -0.049 (-0.539 to 0.444) | 0.518 / 36 |
+| difference (cancer - fibroblast) | 12 | 0.154 (-0.156 to 0.498) | - |
+| CPTAC-3 C vs cancer-cell C (blind) | 6 | 0.486 (-0.818 to 1.000) | - |
+| CPTAC-3 C vs fibroblast C (blind) | 5 | 0.200 (-0.875 to 1.000) | - |
+- ESTIMATE purity for every project: 0.350 / 0.021. Mixing model (12 types): b_cancer 0.307 (-0.282 to 0.946), b_stroma
+  -0.556 (-1.391 to 1.587), R^2 0.095 (ESTIMATE-all 0.055 / 0.511, R^2 0.022). Random gene sets give positive cross-type
+  rho by themselves (median 0.13-0.15): a structure every gene set carries. Bulk TCGA C per project 0.18 (BLCA) to 0.89
+  (THCA); CPTAC 0.64-0.82.
+**Reading (exploratory).** Not resolved at this number of types: the sign pattern predicted by "bulk coherence carries the
+cancer cells' own covariation" holds (rho_cancer > rho_fib, b_cancer > 0), but every interval includes 0 and the
+companions reach the observed values. The purity tension (A424 / A440) stays open.
+<!-- src: paper/exploratory/A428_clock_levels_stress_cn/output/a448/{estimates,companions,merged,bulk_tcga,bulk_cptac}.csv -->
