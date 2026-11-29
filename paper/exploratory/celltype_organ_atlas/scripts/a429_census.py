@@ -6,6 +6,9 @@ Stages
           the 14 clock genes + the genes of the 100 companion sets per organ); per-chunk files in `chunks/` (resumable);
           the parent merges them into counts.npz (cells x genes, int32), cells.csv, depth (all-gene count sum per cell),
           genes.csv and PROVENANCE.md. (Reading all genes is faster than a var-filtered query: 62 s vs 97 s per 10,000 cells.)
+  chunkpb pseudobulks straight from the chunk files (used for A429; `pb` needs the > 30 GB merge).
+  --panel a437   the same cells and chunks, keeping the A437 glucocorticoid panel (`a437_panel.csv`) instead; files go to
+          `chunks_a437/`, `pseudobulk_<organ>_a437.parquet`, `genes_a437.csv`, `PROVENANCE_a437.md` (A429 files untouched).
   pb      pseudobulks per organ: rows donor|dataset x fine type with >= 50 cells; stratum = dataset|assay; columns donor,
           compartment, stratum, depth, n_cells, 14 clock genes and companion genes (`pseudobulk_<organ>.parquet`).
 Cells: `a429_common.request` (adult normal primary, mapped types, majority assay, groups >= 50 cells).
@@ -28,10 +31,13 @@ import a429_common as C
 
 CHUNK, GAP, WORKERS = 50_000, 10_000, 4
 CHUNKS = C.DEST / "chunks"
+PANEL = ""  # "" (A429 genes) or "a437" (set by --panel)
 CLOCK = ["ARNTL", "CLOCK", "NPAS2", "PER1", "PER2", "PER3", "CRY1", "CRY2", "NR1D1", "NR1D2", "DBP", "RORA", "TEF", "CIART"]
 
 
 def gene_list() -> list[str]:
+    if PANEL == "a437":
+        return pd.read_csv(C.OUT / "a437_panel.csv").gene.tolist()
     s = pd.read_csv(C.OUT / "a429_sets.csv")
     g = list(CLOCK)
     seen = set(g)
@@ -107,10 +113,13 @@ def query():
     req = C.request()
     todo = chunks(req)
     print(f"cells {len(req)}, chunks {len(todo)}, genes {len(gene_list())}", flush=True)
-    procs = [subprocess.Popen([sys.executable, "-u", __file__, "--stage", "worker", "--k", str(k)]) for k in range(WORKERS)]
+    procs = [subprocess.Popen([sys.executable, "-u", __file__, "--stage", "worker", "--k", str(k), "--panel", PANEL])
+             for k in range(WORKERS)]
     codes = [p.wait() for p in procs]
     if any(codes):
         raise SystemExit(f"workers failed: {codes}")
+    if PANEL:
+        return chunk_pseudobulk()
     genes = gene_list()
     mats, depth, i0s = [], np.zeros(len(req)), []
     for ci in range(len(todo)):
@@ -192,10 +201,12 @@ def chunk_pseudobulk():
         sha.append(dict(chunk=f.name, rows=int(i1 - i0), nnz=int(M.nnz), sha256=hashlib.sha256(f.read_bytes()).hexdigest()))
         if ci % 50 == 0:
             print(f"chunk {ci}/{len(todo)} {time.time() - t0:.0f}s", flush=True)
-    req.assign(depth=depth).drop(columns=["donor", "stratum"]).to_parquet(C.DEST / "cells.parquet")
-    pd.Series(genes).to_csv(C.DEST / "genes.csv", index=False, header=False)
+    sfx = f"_{PANEL}" if PANEL else ""
+    if not PANEL:
+        req.assign(depth=depth).drop(columns=["donor", "stratum"]).to_parquet(C.DEST / "cells.parquet")
+    pd.Series(genes).to_csv(C.DEST / f"genes{sfx}.csv", index=False, header=False)
     man = pd.DataFrame(sha)
-    man.to_csv(C.DEST / "chunks_manifest.csv", index=False)
+    man.to_csv(C.DEST / f"chunks_manifest{sfx}.csv", index=False)
     first = req.groupby(code).first()
     full = pd.DataFrame({"organ": first.organ.to_numpy(), "donor": first.donor.to_numpy(),
                          "compartment": first.fine_type.to_numpy(), "stratum": first.stratum.to_numpy(),
@@ -206,25 +217,29 @@ def chunk_pseudobulk():
     rows = []
     for o in C.ORGANS:
         t = full[full.organ == o].drop(columns="organ").reset_index(drop=True)
-        t.to_parquet(C.DEST / f"pseudobulk_{o}.parquet")
+        t.to_parquet(C.DEST / f"pseudobulk_{o}{sfx}.parquet")
         rows.append(t.groupby("compartment").agg(donors=("donor", "nunique"), datasets=("stratum", lambda s: s.str[:8].nunique()),
                                                  cells=("n_cells", "sum")).assign(organ=o).reset_index())
     import cellxgene_census as cc
-    (C.DEST / "PROVENANCE.md").write_text(
-        f"# A429 per-cell counts (cell-type clock map per organ)\n- CELLxGENE Census {C.VERSION} (homo_sapiens, X \"raw\"), "
-        f"downloaded 2026-11-28/29 via cellxgene_census {cc.__version__}.\n- Query: obs filter tissue_general in {C.ORGANS}, "
+    what = (f"the A437 glucocorticoid panel (`a437_panel.csv`: FKBP5, TSC22D3, ZBTB16, KLF9, NR3C1 + 100 companion sets "
+            f"per organ, `a437_sets.csv`)" if PANEL else
+            "14 clock genes + the union of the 100 companion sets per organ, `a429_sets.csv`")
+    (C.DEST / f"PROVENANCE{sfx}.md").write_text(
+        f"# A429{sfx} per-cell counts (cell-type clock map per organ)\n- CELLxGENE Census {C.VERSION} (homo_sapiens, X \"raw\"), "
+        f"downloaded {date.today() if PANEL else '2026-11-28/29'} via cellxgene_census {cc.__version__}.\n- Query: obs filter tissue_general in {C.ORGANS}, "
         f"is_primary_data, disease == 'normal', adult donors (step 0 rule), Census cell_type in the A429 label table "
         f"(`paper/exploratory/celltype_organ_atlas/output/a429_labels.csv`, enters), donor's majority assay per organ x dataset, "
         f"groups donor x dataset x fine type with >= 50 cells: {len(req)} cells (`cells.parquet`, with all-gene count sum `depth`). "
-        f"Reads: contiguous soma_joinid chunks of {CHUNK}, all genes, keeping {len(genes)} genes (14 clock genes + the union of "
-        f"the 100 companion sets per organ, `a429_sets.csv`; Census feature_name, BMAL1 -> ARNTL; first occurrence of a symbol).\n"
-        f"- Per-cell counts stay in `chunks/` ({len(man)} chunk files, {man.nnz.sum()} non-zeros; sha256 per file in "
-        f"`chunks_manifest.csv`); pseudobulks `pseudobulk_<organ>.parquet` built from them chunk by chunk.\n"
-        f"- Script `paper/exploratory/celltype_organ_atlas/scripts/a429_census.py` (`--stage chunkpb`).\n"
-        f"- sha256 of chunks_manifest.csv: {hashlib.sha256((C.DEST / 'chunks_manifest.csv').read_bytes()).hexdigest()}\n"
+        f"Reads: contiguous soma_joinid chunks of {CHUNK}, all genes, keeping {len(genes)} genes ({what}; Census "
+        f"feature_name, BMAL1 -> ARNTL; first occurrence of a symbol).\n"
+        f"- Per-cell counts stay in `{CHUNKS.name}/` ({len(man)} chunk files, {man.nnz.sum()} non-zeros; sha256 per file in "
+        f"`chunks_manifest{sfx}.csv`); pseudobulks `pseudobulk_<organ>{sfx}.parquet` built from them chunk by chunk.\n"
+        f"- Script `paper/exploratory/celltype_organ_atlas/scripts/a429_census.py` (`--stage chunkpb{' --panel ' + PANEL if PANEL else ''}`).\n"
+        f"- sha256 of chunks_manifest{sfx}.csv: {hashlib.sha256((C.DEST / f'chunks_manifest{sfx}.csv').read_bytes()).hexdigest()}\n"
         f"- Untrusted data: parse only.\n")
     out = pd.concat(rows)
-    out.to_csv(C.OUT / "a429_pseudobulk_counts.csv", index=False)
+    if not PANEL:
+        out.to_csv(C.OUT / "a429_pseudobulk_counts.csv", index=False)
     print(out.to_string(), f"\n{time.time() - t0:.0f}s", flush=True)
 
 
@@ -232,5 +247,8 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", choices=["query", "worker", "pb", "chunkpb"], default="query")
     ap.add_argument("--k", type=int, default=0)
+    ap.add_argument("--panel", choices=["", "a437"], default="")
     a = ap.parse_args()
+    if a.panel:
+        PANEL, CHUNKS = a.panel, C.DEST / f"chunks_{a.panel}"
     {"query": query, "worker": lambda: worker(a.k), "pb": pseudobulk, "chunkpb": chunk_pseudobulk}[a.stage]()
