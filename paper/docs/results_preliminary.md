@@ -11165,3 +11165,28 @@ companion q05 / median of 200 random 5-gene scores):
   depth of the PER1 loss (cancer cells -0.62 vs fibroblasts -0.27 for a similar GC loss). The tumour stroma keeps the
   patient's time (A427) despite this lower programme, consistent with A436.
 <!-- src: paper/exploratory/A428_clock_levels_stress_cn/output/a439/{tests,ratios,pooled,per_cancer,companions_pooled}.csv -->
+
+## A440 (scored 2026-11-29; BLIND for every composition slope of bulk gain and every single-cell decomposition; one scoring run, 51 s, after the power note): bulk clock gain does not follow the stromal fraction either (H440.1 FAIL), so immune dilution does not explain the missing purity dependence; single cells: outside LUAD, cancer cells' clock genes vary as much as fibroblasts' or more, but without alignment to the patient (descriptive)
+**Part A (TCGA, 517 pairs, 10 cancers; u on ESTIMATE stromal and immune scores and proliferation, cancer intercepts).**
+- **H440.1 FAIL:** stromal slope 0.018, p 0.34, Holm 0.34; matched median -0.022, q95 0.104 (72.5th percentile). Under the
+  registered immune-dilution scenario the expected slope was 0.147 (power 0.943 against permutations; the matched-set q95 of
+  0.104 means power against companions was lower and was not simulated).
+- **H440.2 (descriptive, no power):** immune slope -0.040, p 0.17, matched 15.5th percentile.
+- With ABSOLUTE added (472 pairs): stromal -0.009, immune -0.035, ABSOLUTE -0.047 (p 0.15), proliferation -0.087 (p 0.009).
+  CPTAC-3 (713 pairs, 8 types): stromal -0.010, immune -0.055 (p 0.085). Per cancer, stromal slopes -0.359 (KIRP) to +0.308
+  (UCEC), all within about 2 SE of 0.
+- Marker split (post hoc lists, no companions, 8 rows unadjusted): fibroblast -0.040, endothelial +0.110 (one-sided p 0.002),
+  lymphocyte +0.038, myeloid -0.020.
+**Part B (single cell; A423 halves refitted, 14 genes; each value beside its matched pseudo-clock median).** Purified cancer
+cells outside LUAD have near-zero gain on the tumour-stroma host (z^2: breast 0.000 vs matched 0.161, colorectal 0.007 vs 0.105,
+oesophagus 0.064 vs 0.212, ovary 0.036 vs 0.259) but large own scatter (psi 3.09, 1.20, 2.62, 2.04; fibroblasts of the same
+cancers 0.45, 0.70, 0.89, 0.59; cancer-cell matched medians 1.46, 0.91, 1.30, 1.58) and a loudness similar to or above the
+fibroblasts' (A 2.49 / 1.76, 1.56 / 2.28, 2.35 / 2.17, 2.04 / 1.59). LUAD cancer cells: z^2 0.757 (matched 0.288), psi 1.02,
+c 0.560. Random genes also scatter more between patients in cancer cells than in fibroblasts, so part of the excess scatter
+is general heterogeneity (copy number, cell state); clock genes exceed their matched genes by about 1.3- to 2.1-fold.
+**Reading.** Neither stroma nor immune infiltrate moves bulk clock gain in TCGA or CPTAC-3: the registered branch "neither
+composition axis" applies; with the stroma-only scenario excluded, the bulk gain is either weakly aligned cancer-cell signal
+that single cells do not resolve, or a component shared by tumour and normal beyond composition (A138); Part A does not
+separate them. Single cells show cancer cells as loud but unaligned, not quiet: "very low amplitude" does not describe them.
+Whether their unaligned variation is a drifted clock or non-clock variation is not decided here.
+<!-- src: paper/exploratory/A304_cancer_gain_departure/output/a440/{power/power.csv,power/design.csv,score/tests.csv,score/companions.csv,score/absolute_added.csv,score/marker_split.csv,score/per_cancer.csv,score/cptac.csv}; paper/exploratory/A401_cancer_timekeeping/output/a440/decomposition.csv -->

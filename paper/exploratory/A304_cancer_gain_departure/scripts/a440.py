@@ -392,6 +392,8 @@ def check(a):
     """Code check on 2 cancers: power path on a few replicates; prints counts only."""
     a.reps, a.perms, a.jobs = 4, 50, 1
     stage_power(a, ["BRCA", "THCA"])
+    a.sets = 2
+    stage_score(a, ["BRCA", "THCA"])      # score path on 2 cancers, 2 matched sets, 50 permutations; output/a440/score_check (not read)
     log("check done")
 
 

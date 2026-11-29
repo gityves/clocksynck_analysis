@@ -321,4 +321,10 @@ but the two are not linked between patients (A436). What synchronises the cells 
 cells) is not decided: glucocorticoid responsiveness relative to the same person does not set it, and a body-wide shared
 signal cannot be tested with relative scores.
 
+| Purity paradox: stromal vs immune split; single-cell decomposition | A440 | Bulk gain follows neither stromal (0.018, H440.1 FAIL; scenario slope 0.147) nor immune fraction (TCGA, CPTAC-3); cancer cells outside LUAD loud but unaligned (z^2 ~ 0, psi 2-6x fibroblasts) (B / C) |
+
+**Tension to state in the chapter (A424, A138, A440).** Bulk clock gain does not follow tumour composition, yet single cells
+locate the aligned signal in the stroma. Open: weakly aligned cancer-cell signal summed in bulk, or a tumour-normal shared
+component beyond composition; and whether the cancer cells' unaligned variation is a drifted clock (clock-shape test).
+
 **For the PI:** §6.4 framing sentence and the claims-ledger wording need updating to the three-step arc of §0.
