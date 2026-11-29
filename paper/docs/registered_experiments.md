@@ -14321,3 +14321,48 @@ component shared beyond composition; the two are not separated by Part A. Part B
 - Readings (fixed now). H441.1 PASS: "cancer cells' clock genes covary between patients with the clock's own phase relations, beyond matched and responsive genes; with |z|^2 near 0 against the patient's host (A440), cancer cells keep a clock of their own that has lost the patient's time" (stated with the ambient sensitivity; if it falls below the companions there, "not separated from stromal ambient RNA"). H441.1 FAIL with power: "between patients, the cancer cells' clock-gene variation is not clock-shaped at the amplitude the power stage could detect; the loud unaligned scatter is not a drifted clock at the pseudobulk level". Never "cancer cells have no clock": cells desynchronised from each other within a tumour average out in the pseudobulk (limit 1). A per-cancer pass after a pooled fail is post hoc.
 **Limits.** (1) Pseudobulk coherence sees only a clock shared by the cancer cells of one tumour; cell-to-cell desynchrony within a tumour, or a clock in a minority subclone, is invisible. (2) The 14-gene waveform is the adult tissue one; a cancer clock with different relative phases (e.g. altered CRY / PER ratios) loses coherence. (3) Copy-number changes of clock-gene loci add non-clock variance and lower C; companions carry copy number too but not at the same loci. (4) Shared batch effects within a stratum are removed only on the mean.
 **Code.** `paper/exploratory/A401_cancer_timekeeping/scripts/a441.py` (`--stage power`, `--stage score`); outputs `output/a441/{power,score}/`.
+
+## A442 (2026-11-29, on the user's go-ahead ("Yes go ahead") to replicate the post hoc A437 finding in new organs; staged: labels and request (counts only), Census read, then one scoring run; **NOT BLIND**: A437 (post hoc: type NR3C1 level vs offset -0.424 over the five A429 organs; kidney -0.92, heart -0.52, colon -0.48, lung -0.29, liver +0.10; partialled on log gain similar; H437.2 louder types lead R -0.33, carried by kidney and lung); step 0 type counts of the new organs; **BLIND**: every expression value of the new organs (no Census expression of breast, adipose tissue, pancreas, small intestine or musculature has been read in this project's Census route; the bulk GTEx tissues are a different readout and are not used here)): do cell types with more glucocorticoid receptor sit earlier in their organ, and do louder types lead, in five organs not used to find it?
+
+**Why.** In A437 the type's NR3C1 level predicted an earlier phase within organ in four of five organs, beyond log gain
+(post hoc). A receptor-level ordering of phase would point to glucocorticoids, the earliest daily systemic cue in humans,
+as the cue that sets the small residual phase order between cell types. It was found after the fact; it is read only if
+it replicates where it was not seen, and only if a random gene of the same expression level does not do the same (cell-type
+expression differences alone could order types along any axis that correlates with family).
+
+**Data.** CELLxGENE Census 2025-11-08, the A429 route unchanged except the organ list (batch `a442`): breast, adipose
+tissue, pancreas, small intestine, musculature (step 0: >= 7 non-lymphocyte types with >= 20 donors, except adipose 9 /
+pancreas 7 / musculature 8; skin, stomach and large intestine dropped for <= 5 such types or overlap with colon). Label
+table written before any expression is read (same rules: synonyms merged, unspecified parents kept, lymphocytes pooled as
+one reference row, types with >= 20 donors enter); merges for the new organs: breast fibroblast + fibroblast of mammary
+gland, basal cell + basal-myoepithelial cell (ambiguous, flagged), small intestine goblet cell + goblet cell, muscle slow
+muscle cell + type I muscle cell and fast muscle cell + type II muscle cell; family corrections: fibro/adipogenic
+progenitor and mesenchymal stem cell (adipose, muscle) stromal-vascular. Anchors: A17 rule (>= 3 stromal-vascular types,
+lymphatic EC excluded), else free host. Clock fit as A429 (gate 1,000 permutations, 200 donor bootstraps, seed 442);
+organs whose gate fails are dropped from every test. 100 expression-matched clock companion sets per organ (A263 rule, seed
+[442, organ index]); 100 expression-matched single-gene companions of NR3C1 per organ (same decile of the genome-wide
+subsample; clock-like, glucocorticoid-target and immediate-early genes excluded; seed [442, 10 + organ index]). Type
+NR3C1 level = mean over the type's rows of log(1 + 1e6 x count / depth).
+
+**H442.1 (receptor level orders phase).** Statistic Q = type-weighted mean over the organs passing the gate of the
+within-organ Spearman of offset (wrapped around the organ's circular mean) on type NR3C1 level; all types with an offset,
+lymphocyte rows included. Pass: Q < 0 with one-sided p < 0.05 against 2,000 permutations of NR3C1 level among types within
+organ, **and** Q below the q05 of the same statistic computed with each of the 100 level-matched single-gene companions in
+place of NR3C1. Reported (not deciding): Q partialled on log gain (rank regression), without lymphocytes, per organ.
+**H442.2 (louder types lead; replication of H437.2).** R as in H437.2 on the new organs: pass when R is below the clock
+companions' q05 and the 95 % upper bound over the clock bootstraps is below 0.
+**Pooled (descriptive, not deciding):** Q and R over the ten organs of A437 + A442, with the A437 single-gene companion
+check run on the A429 organs (100 level-matched genes of NR3C1 per organ from the A429 subsample; they are read from the
+A437 panel chunks only if present, otherwise reported as missing).
+**Readings.** H442.1 passes: cell types that carry more glucocorticoid receptor sit earlier in their organ, beyond a
+random gene of the same level, replicated in organs not used to find it; with METHOD §3b, the residual phase order between
+cell types follows how strongly they hear the earliest systemic cue (association; receptor level is a capacity, not a
+dose). Passes against permutation but not against level-matched genes: phase follows cell-type identity along an axis
+NR3C1 shares with many genes; not attributed to the receptor. Fails: the A437 pattern is not replicated; it stays a post
+hoc observation of the A429 organs. H442.2 pass / fail read as replication or not of H437.2.
+**Limits.** Untimed offsets relative to the organ mean; per-type offsets are mostly inside companion bands (A437 H437.1),
+so the tests are population-level orderings; organs have few types (5 to 20), so power per organ is low and the pooled
+statistic decides.
+**Code.** `paper/exploratory/celltype_organ_atlas/scripts/` with `A429_BATCH=a442` (`a429_labels.py`, `a429_common.py`,
+`a429_subsample.py`, `a429_sets.py`, `a429_census.py`, `a429.py`), scoring `a442.py`; outputs
+`paper/exploratory/celltype_organ_atlas/output/a442/`.
