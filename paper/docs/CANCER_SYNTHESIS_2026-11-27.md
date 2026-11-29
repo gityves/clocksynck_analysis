@@ -334,7 +334,7 @@ component beyond composition; and whether the cancer cells' unaligned variation 
 
 Status: **A** registered and robust; **B** passes with a stated limit (one cohort, at the line on the core, partial
 specificity); **C** lead or descriptive; **bound** powered negative (size excluded). A444 (division history vs clock
-organisation) pending. Numbers from `results_preliminary.md`.
+organisation) scored 2026-11-29 (row 4.5). Numbers from `results_preliminary.md`.
 
 ### 9.1 Main arc: whose time does a tumour keep?
 | # | Claim | Evidence | Status |
@@ -373,7 +373,7 @@ organisation) pending. Numbers from `results_preliminary.md`.
 | 4.2 | The TCGA proliferation gain loss is not a clock statement | A304, A424, A304r (CPTAC 0.89, power 0.97) | bound |
 | 4.3 | Cancer-cell coupling does not follow proliferation or lineage retention | A411 MDE 0.110; A410 MDE 0.141 | bound |
 | 4.4 | Division history (epiTOC2) does not lower clock gain | A435 -0.042 | bound |
-| 4.5 | Division history and clock organisation | A444 | pending |
+| 4.5 | Division history does not lower clock organisation (coherence) either | A444 TCGA Delta -0.003 (power 1.00; 4,849 tumours); single-cell copy-number proxy 0.018 (descriptive) | bound |
 | 4.6 | Genomic states add nothing beyond subtype | A210-A217, A224 | B |
 
 ### 9.5 Composition and the purity paradox

@@ -11298,3 +11298,16 @@ C 0.57 / 0.69, mostly stromal signal in bulk). The 11-patient cohort outside the
 companions). Wording: "in colon, the loss of between-patient clock coherence is seen in the cancer cells and not in
 normal or copy-number-normal epithelium of the same tumours (descriptive)"; never "colon cancer cells have no clock".
 <!-- src: paper/exploratory/A401_cancer_timekeeping/output/a445/score/{units,q1,q2,q3_sc}.csv; paper/exploratory/A428_clock_levels_stress_cn/output/a445/score/q3_bulk.csv -->
+
+## A444 (scored 2026-11-29; BLIND for every group coherence; one scoring run per part after the power note): tumours whose cells have divided more do not express a less coherent clock (H444.1 FAIL with power 1.00); copy-number-aberrant cancer cells are not less coherent either (B1, descriptive); B2 not run
+| test | design | Delta = C_LOW - C_HIGH | p | matched / responsive q95 (percentile) | holds |
+|---|---|---|---|---|---|
+| H444.1 TCGA, epiTOC2 split (purity-residualised), 14 genes | 12 projects, 4,849 tumours | -0.003 | 0.54 | 0.097 / 0.098 (44.5 / 45.5) | no |
+| B1 cancer cells, less vs more copy-number-aberrant halves (descriptive; power 0.565, liberal null) | 14 cancers, 424 patients | 0.018 | 0.40 | 0.109 / 0.130 (62.0 / 69.5) | no |
+- **Descriptive:** pooled C, TCGA: LOW 0.645, HIGH 0.648 (core 0.777 / 0.738; core Delta 0.039, p 0.062). Per project
+  Delta from -0.331 (UCEC) to 0.246 (ESCA). B1 per cancer -0.555 (THCA) to 0.450 (PAAD); core Delta -0.097.
+**Reading (registered).** Division history (epiTOC2) does not erode clock organisation at the size tested (half the
+coherence-generating amplitude in the high-division half; power 1.00). Bulk C mixes cancer and stromal clocks (limit 1),
+and the single-cell copy-number proxy is underpowered. With A435 (gain) this closes division history as a route to clock
+loss in these data: neither alignment nor organisation follows it.
+<!-- src: paper/exploratory/A428_clock_levels_stress_cn/output/a444/score/{tests,pooled_group,per_project_delta_14,per_project_delta_core}.csv; paper/exploratory/A401_cancer_timekeeping/output/a444/score/{tests,per_cancer}.csv -->

@@ -378,14 +378,20 @@ def stage_power(args):
 # ---- score (written, NOT run) -----------------------------------------------------------------------------------------------
 
 def group_row(P: Project, wf, rows, n_perm, rng) -> dict:
-    """Registered per-group L1 of the real clock genes: C and its within-stratum per-gene permutation p (`development`)."""
-    o = P.obs.iloc[rows].copy()
-    o["compartment"], o["donor"] = "g", o.barcode
-    cov = lambda g: np.column_stack([g.lump - g.lump.mean(), pd.get_dummies(g.stratum, drop_first=True).to_numpy(float)])
-    tab, k = dev.adjust(dev.table(P.cnt.iloc[rows].set_index(o.index), o, wf.genes), wf.genes, cov)
-    tab["stratum"] = o.stratum.to_numpy()
-    c, p, q = dev.coherence(tab, wf, n_perm, rng, "stratum")
-    return dict(n=len(rows), C=c, p=p, null_q95=q)
+    """Registered per-group L1 of the real clock genes: C of the group (stratum + LUMP adjusted) and its per-gene permutation null
+    within stratum (the `development.coherence` null; the null draws are returned for pooling over projects)."""
+    y = resid(P.ylog(P.counts(wf.genes))[rows], P.codes[rows], P.lump[rows])
+    c = float(signed_coherence(y, wf))
+    codes = P.codes[rows]
+    base = np.argsort(codes, kind="stable")
+    G = y.shape[1]
+    null = np.empty(n_perm)
+    for i in range(n_perm):
+        pos = np.argsort(codes[:, None] + rng.random((len(y), G)), axis=0)
+        idx = np.empty_like(pos)
+        idx[base] = pos
+        null[i] = signed_coherence(y[idx, np.arange(G)], wf)
+    return dict(n=len(rows), C=c, p=pval(c, null), null_q95=float(np.quantile(null, .95)), _null=null)
 
 
 def stage_score(args):
@@ -416,10 +422,13 @@ def stage_score(args):
             ds.append(delta_project(P, y, P.high, wf))
             for gname, r in (("LOW", np.flatnonzero(~P.high)), ("HIGH", np.flatnonzero(P.high))):
                 pc.append(dict(project=P.p, readout=rd, group=gname, **group_row(P, wf, r, 100 if args.check else 1000, np.random.default_rng([SEED, 1, P.k]))))
+                log(f"group {P.p} {rd} {gname} ({(time.time() - t0) / 60:.1f} min)")
         obs[rd] = float(pooled(ds, w))
         nulls[rd] = np.array([pooled([delta_project(P, P.ylog(P.counts(wf.genes)), shuffled_high(P, np.random.default_rng([SEED, 9, b, P.k])), wf)
                                       for P in projs], w) for b in range(n_shuf)])
         pp = pd.DataFrame(dict(project=[P.p for P in projs], readout=rd, delta=ds, n=w))
+        pp["C_LOW"] = [x["C"] for x in pc if x["readout"] == rd and x["group"] == "LOW"]
+        pp["C_HIGH"] = [x["C"] for x in pc if x["readout"] == rd and x["group"] == "HIGH"]
         pp.to_csv(out / f"per_project_delta_{rd}.csv", index=False)
         log(f"{rd} done ({(time.time() - t0) / 60:.1f} min)")
     comp = {kind: pooled([companion_deltas(P, n_set)[kind] for P in projs], w) for kind in KINDS}
@@ -430,7 +439,16 @@ def stage_score(args):
     row["clock_specific"] = bool(obs["14"] > row["matched_q95"] and obs["14"] > row["responsive_q95"])
     row["pass"] = bool(row["p"] < 0.05 and row["clock_specific"] and obs["14"] > 0)
     pd.DataFrame([row]).to_csv(out / "tests.csv", index=False)
-    pd.DataFrame(pc).to_csv(out / "per_group.csv", index=False)
+    pg, pooled_rows = pd.DataFrame(pc), []
+    for rd in ("14", "core"):
+        for gname in ("LOW", "HIGH"):
+            sub = pg[(pg.readout == rd) & (pg.group == gname)]
+            ww = sub.n.to_numpy(float)
+            Cp = float(pooled(sub.C.to_numpy(), ww))
+            nl = pooled(list(sub._null), ww)
+            pooled_rows.append(dict(readout=rd, group=gname, n_tumours=int(ww.sum()), C_pooled=Cp, p_perm=pval(Cp, nl), null_q95=float(np.quantile(nl, .95))))
+    pd.DataFrame(pooled_rows).to_csv(out / "pooled_group.csv", index=False)
+    pg.drop(columns="_null").to_csv(out / "per_group.csv", index=False)
     pd.set_option("display.width", 250, "display.max_columns", 30)
     log("tests\n" + pd.DataFrame([row]).round(4).T.to_string())
     log(f"done {(time.time() - t0) / 60:.1f} min")

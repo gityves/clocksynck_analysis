@@ -325,7 +325,7 @@ def stage_score(args):
         log(f"{rd} done ({(time.time() - t0) / 60:.1f} min)")
     comp = {kind: pooled([companion_deltas(c, n_set)[kind] for c in cans], w) for kind in KINDS}
     scored = bool(dec.loc["H444.2", "scored"])
-    row = dict(hypothesis="H444.2" if scored else "descriptive (power)", part="B1", n_cancers=len(cans), n_patients=int(w.sum()), Delta=obs["14"],
+    row = dict(hypothesis="H444.2" if scored else "descriptive (power)", status="scored" if scored else "descriptive", part="B1", n_cancers=len(cans), n_patients=int(w.sum()), Delta=obs["14"],
                p=pval(obs["14"], nulls["14"]), Delta_core=obs["core"], p_core=pval(obs["core"], nulls["core"]))
     for kind in KINDS:
         row[f"{kind}_q95"], row[f"{kind}_pct"] = float(np.quantile(comp[kind], .95)), float(100 * np.mean(comp[kind] < obs["14"]))
