@@ -37,10 +37,11 @@ def main():
         depth = rows.depth.to_numpy()[keep]
         mean_count = np.asarray(S.mean(0)).ravel()
         frac = np.asarray(sp.diags(1 / depth).dot(S).mean(0)).ravel()
-        lm = pd.Series(np.log(frac + 1e-12), index=var.sym.to_numpy())[mean_count >= 1]
+        lm_all = pd.Series(np.log(frac + 1e-12), index=var.sym.to_numpy())
+        lm = lm_all[(mean_count >= 1) | lm_all.index.isin(wf.genes)]  # clock genes stay (their bins are the targets)
         missing = [g for g in wf.genes if g not in lm.index]
         if missing:
-            raise SystemExit(f"{o}: clock genes below the expression filter: {missing}")
+            raise SystemExit(f"{o}: clock genes absent from the Census var table: {missing}")
         for j, w in enumerate(pseudo_waveforms(lm, N_SETS, np.random.default_rng([429, oi]), wf, "matched")):
             sets.append(dict(organ=o, set=j, genes=";".join(w.genes)))
         info.append(dict(organ=o, rows=int(keep.sum()), cells=int(rows.n_cells[keep].sum()), genes_kept=len(lm)))

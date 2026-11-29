@@ -1,0 +1,6 @@
+organ,rows,cells,genes_kept
+lung,200,16563,19842
+kidney,100,19992,16369
+liver,45,19990,17771
+heart,47,19943,18863
+colon,84,19785,17419

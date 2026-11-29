@@ -1,8 +1,10 @@
 """A429 step 2a: random genome-wide subsample (>= 20,000 cells per organ) for the expression-matching variable.
 
-Run in `census_env`. Per organ (seed [429, organ index]): 20 blocks of 1000 consecutive cells of the organ's request
-(`a429_common.request`, soma_joinid order, so blocks are random draws proportional to dataset size), each read over all
-genes (raw counts) from its soma_joinid range; only the requested cells are kept (20,000 per organ). One Census read costs about 60 s whatever its size, hence few large blocks. Cells are summed
+Run in `census_env`. Per organ (seed [429, organ index]): random windows of 20,000 consecutive soma_joinids starting at a random requested
+cell (so windows fall in datasets in proportion to their requested cells), each read over all genes (raw counts); the
+requested cells in the window are kept until 20,000 cells (lung: 20 blocks of 1,000 consecutive requested cells, the
+first version of this script, kept since it ran cleanly; the later windows are bounded because a block spanning a wide
+soma_joinid range exhausted memory). One Census read costs about 60 s whatever its size, hence few large blocks. Cells are summed
 into rows donor x dataset x fine type; saved as sparse row sums (rows x genes), row metadata, depth (all-gene sum) and
 the gene table. No clock statistic is computed.
 
@@ -17,7 +19,8 @@ import scipy.sparse as sp
 
 import a429_common as C
 
-N_BLOCKS, BLOCK = 20, 1000
+N_CELLS, WINDOW = 20_000, 20_000
+MAX_PER_WINDOW = {"heart": 4_000}  # heart: the first run took 20,000 cells from 2 windows (2 datasets, 4 donors); capped for more spread
 
 
 def main(organs):
@@ -43,23 +46,26 @@ def main(organs):
                 continue
             r = req[req.organ == o].reset_index(drop=True)
             rng = np.random.default_rng([429, oi])
-            starts = np.sort(rng.choice(len(r) - BLOCK, N_BLOCKS, replace=False))
-            rows = []
-            for k, s0 in enumerate(starts):
-                b = r.iloc[s0:s0 + BLOCK]
-                lo, hi = int(b.soma_joinid.min()), int(b.soma_joinid.max())
+            sj_o = r.soma_joinid.to_numpy()
+            rows, got, k = [], 0, 0
+            while got < N_CELLS:
+                # window of WINDOW consecutive soma_joinids starting at a random requested cell (bounded read)
+                s0 = int(sj_o[rng.integers(len(sj_o))])
+                i0, i1 = np.searchsorted(sj_o, s0), np.searchsorted(sj_o, s0 + WINDOW)
+                b = r.iloc[i0:min(i1, i0 + N_CELLS - got, i0 + MAX_PER_WINDOW.get(o, N_CELLS))]
                 sj = b.soma_joinid.to_numpy()
-                tabs = [t for t in X.read((slice(lo, hi), slice(None))).tables()]
+                lo, hi = int(sj.min()), int(sj.max())
                 rr, cc_, vv = [], [], []
-                for t in tabs:
+                for t in X.read((slice(lo, hi), slice(None))).tables():  # streamed: memory stays small
                     d0 = t["soma_dim_0"].to_numpy()
-                    ok = np.isin(d0, sj)
-                    rr.append(np.searchsorted(sj, d0[ok])), cc_.append(t["soma_dim_1"].to_numpy()[ok])
-                    vv.append(t["soma_data"].to_numpy()[ok])
-                A = sp.csr_matrix((np.concatenate(vv), (np.concatenate(rr), np.concatenate(cc_))), shape=(BLOCK, nvar))
+                    pos = np.searchsorted(sj, d0)
+                    ok = (pos < len(sj)) & (sj[np.minimum(pos, len(sj) - 1)] == d0)
+                    rr.append(pos[ok]), cc_.append(t["soma_dim_1"].to_numpy()[ok]), vv.append(t["soma_data"].to_numpy()[ok])
+                A = sp.csr_matrix((np.concatenate(vv), (np.concatenate(rr), np.concatenate(cc_))), shape=(len(sj), nvar))
                 rows.append((b, A))
-                if True:
-                    print(o, k, f"{time.time() - t0:.0f}s", flush=True)
+                got += len(sj)
+                k += 1
+                print(o, k, got, f"{time.time() - t0:.0f}s", flush=True)
             meta = pd.concat([b for b, _ in rows], ignore_index=True)
             A = sp.vstack([a for _, a in rows]).tocsr()
             key = meta.organ + "|" + meta.dataset_id + "|" + meta.donor_id + "|" + meta.fine_type
