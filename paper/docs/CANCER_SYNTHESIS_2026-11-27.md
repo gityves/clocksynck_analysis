@@ -328,4 +328,88 @@ signal cannot be tested with relative scores.
 locate the aligned signal in the stroma. Open: weakly aligned cancer-cell signal summed in bulk, or a tumour-normal shared
 component beyond composition; and whether the cancer cells' unaligned variation is a drifted clock (clock-shape test).
 
-**For the PI:** §6.4 framing sentence and the claims-ledger wording need updating to the three-step arc of §0.
+**For the PI:** revised framing sentence and claims by category in §9 (2026-11-29).
+
+## 9. Claims of the cancer chapter by category (2026-11-29; replaces CLAIMS_LEDGER_2026-11-03.md for the cancer chapter)
+
+Status: **A** registered and robust; **B** passes with a stated limit (one cohort, at the line on the core, partial
+specificity); **C** lead or descriptive; **bound** powered negative (size excluded). A444 (division history vs clock
+organisation) pending. Numbers from `results_preliminary.md`.
+
+### 9.1 Main arc: whose time does a tumour keep?
+| # | Claim | Evidence | Status |
+|---|---|---|---|
+| 1.1 | Tumours keep their patient's circadian time (tumour clock state pairs with the patient's normal tissue) | A138 0.365 vs matched q95 0.261 (517 TCGA pairs); core at the line (A336) | A / core at the line |
+| 1.2 | Pairing strength differs by cancer type, not inherited from the tissue of origin | A427 I^2 0.60; H427.1/2 | B |
+| 1.3 | The tumour stroma carries the patient's time in every cancer resolved, fibroblasts most faithfully | A427 z 3.00 (2.16-3.84); A387 fibroblast peak -0.07 h, loudness 0.69 | A |
+| 1.4 | Cancer cells do not keep the patient's time, except in lung adenocarcinoma | A427 purified 0.34, I^2 0; A423 label audit; LUAD 0.56, z 2.33 | A overall; B LUAD |
+| 1.5 | Cancer cells keep a coherent clock of their own | A441 C 0.432 (631 patients; companion q95 0.03; fibroblasts 0.806), robust to stromal ambient RNA; aligned to the patient only in LUAD (A440) | A (shape); "off the patient's time" rests on A440 (A441 host-residual check partly informative: 0.76 vs fibroblasts 0.53 retained) |
+| 1.6 | Cancer cells are loud but unaligned | A440 Part B: z^2 ~ 0, psi 2-6x fibroblasts | C |
+| 1.7 | Colon exception: no coherent cancer-cell clock while normal and copy-number-normal epithelium of the same tumours keep one | A445: 0.016 vs 0.743 / 0.632; paired p 0.071; not mismatch repair | C |
+
+### 9.2 Clock-gene levels: the PER1 thread
+| # | Claim | Evidence | Status |
+|---|---|---|---|
+| 2.1 | Clock genes are lower in tumours, not uniformly (PER1, PER3 down; NR1D1, NPAS2 up) | A221 | A |
+| 2.2 | PER1 is lower in every cancer type, beyond stress, cis copy number, purity and daytime sampling | 13 / 13 projects (A427); adjusted -0.607 (A428); sampling 14 % (A430) | A |
+| 2.3 | The PER1 deficit sits in the cancer cells | A431 -0.664 (Holm 0.0001); environment effect excluded at 0.40 (A432) | A |
+| 2.4 | Promoter methylation silences PER1 in some cancer types only (about 15 % of the deficit) | A434 (BRCA, LUSC, PRAD, UCEC); pan-cancer FAIL | B |
+| 2.5 | PER1 is not a two-hit tumour suppressor at 17p13 | A435 -0.063 | bound |
+| 2.6 | PER1 methylation is not linked to the tumour's gain on the patient's time | A435 -0.080 | bound |
+
+### 9.3 Glucocorticoid signalling
+| # | Claim | Evidence | Status |
+|---|---|---|---|
+| 3.1 | Cancer cells have a lower glucocorticoid-target programme and NR3C1; PER1 tracks it | A433 -0.824 / -0.75; share 0.94-1.01; partial specificity | A / B |
+| 3.2 | The lower programme is tumour-wide: fibroblasts lose as much and still keep time | A439 -0.557 vs -0.533 | B |
+| 3.3 | NR3C1 loss and the depth of the PER1 loss lean cancer-cell-specific | A439 DiD -0.577; PER1 -0.62 vs -0.27 | C |
+| 3.4 | Glucocorticoid responsiveness does not set how well a cell keeps the patient's time (tumours, GTEx) | A436 MDE 0.111 / 0.034 | bound |
+| 3.5 | Stromal glucocorticoid state follows the clock phase | A402b r 0.385; beyond matched, not responsive | C |
+
+### 9.4 Proliferation and division
+| # | Claim | Evidence | Status |
+|---|---|---|---|
+| 4.1 | Proliferation per se does not swamp a clock | A211, A168 | B |
+| 4.2 | The TCGA proliferation gain loss is not a clock statement | A304, A424, A304r (CPTAC 0.89, power 0.97) | bound |
+| 4.3 | Cancer-cell coupling does not follow proliferation or lineage retention | A411 MDE 0.110; A410 MDE 0.141 | bound |
+| 4.4 | Division history (epiTOC2) does not lower clock gain | A435 -0.042 | bound |
+| 4.5 | Division history and clock organisation | A444 | pending |
+| 4.6 | Genomic states add nothing beyond subtype | A210-A217, A224 | B |
+
+### 9.5 Composition and the purity paradox
+| # | Claim | Evidence | Status |
+|---|---|---|---|
+| 5.1 | Bulk clock gain does not depend on purity | A424 -0.022 (power 0.994); A138 H138.8 | B |
+| 5.2 | Nor on the stromal or immune fraction separately (not immune dilution) | A440 stromal 0.018 (vs 0.147 predicted), immune -0.040; CPTAC-3 | bound |
+| 5.3 | Open tension: single cells place the aligned signal in the stroma, bulk gain ignores composition | weak aligned cancer-cell signal vs tumour-normal shared component, not separated | open |
+
+### 9.6 Immune context and time of day
+| # | Claim | Evidence | Status |
+|---|---|---|---|
+| 6.1 | Myeloid and T cells pair with the patient's clock beyond matched, not responsive genes | A227, A271, A404 | B |
+| 6.2 | Lymphocytes carry no readable own clock | A281, A404 | A (limit) |
+| 6.3 | Composition does not cycle with the stromal clock phase (about 3-fold resolution) | A402b / c, power 0.92-0.96 | bound |
+| 6.4 | Breast tumour immune programmes follow the recorded hour of surgery | A146 S 1.339, Holm 0.0012 (one cohort) | B |
+| 6.5 | Hour vs internal time not decidable with current references | A146 addendum, A414 | limit |
+| 6.6 | Colder, less myeloid tumours have louder stromal clocks | A403 / A403b; blind replication failed (A426) | C, out of main text |
+
+### 9.7 Clinical
+| # | Claim | Evidence | Status |
+|---|---|---|---|
+| 7.1 | No clock readout predicts outcome beyond proliferation | HR 0.92-0.99 (A191-A194, A198, A427, A435) | bound |
+| 7.2 | Endocrine therapy does not lower coherence; no visible link with anti-PD-1 response | A168 / A169; A405 (about 1 SD) | bound |
+| 7.3 | The chronotherapy window cannot be read from paired bulk | A249 / A250 (positive control fails) | limit |
+
+### 9.8 Published claims tested and not supported
+| # | Claim | Evidence | Status |
+|---|---|---|---|
+| 8.1 | Published tumour "uncoupling" is a sampling-window artefact | A265, A267 | A |
+| 8.2 | "Disruption" scores coexist with pairing | A207 | B |
+| 8.3 | The human TNBC phase result is not supported (immune compartments share a non-clock state) | A140 | A (limit) |
+
+### 9.9 Framing sentence (revised draft for the PI; supersedes §6.4)
+"Across 19 cancer types, about 14,000 bulk tumours and 660 patients at single-cell resolution, tumours keep their
+patient's circadian time through the stroma; cancer cells run a coherent clock of their own, aligned with the patient
+only in lung adenocarcinoma; and no clock readout informs outcome beyond proliferation."
+The core of the chapter is 1.1, 1.3, 1.4 and 1.5; the PER1 thread (2.2, 2.3) is a robust observation with an open
+mechanism; sections 9.4 and 9.7 bound what the clock does not do; 9.8 corrects the literature.
