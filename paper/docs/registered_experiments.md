@@ -14299,3 +14299,13 @@ near fibroblasts -> the cancer cells' clock-gene variation is mostly unaligned (
 and low psi -> quiet overall, with c limited by precision. No test.
 **Code:** `paper/exploratory/A304_cancer_gain_departure/scripts/a440.py --stage power|score` (Part A, reusing a424.py and
 A138 h138_8.py); `paper/exploratory/A401_cancer_timekeeping/scripts/a440_sc.py` (Part B, A423 fits); outputs `output/a440/`.
+
+### A440 power note (2026-11-29, before any score; `a440.py --stage power`, 66 s; `A304_cancer_gain_departure/output/a440/power/{power,design}.csv`; no observed slope of u on any score)
+517 TCGA pairs in 10 cancers have both ESTIMATE scores (472 with ABSOLUTE); within-cancer r stromal-immune 0.60 (0.34 UCEC to
+0.79 LUAD), stromal-ABSOLUTE -0.54, immune-ABSOLUTE -0.57; VIF 1.58 / 1.57 (1.78 / 1.88 with ABSOLUTE). Simulation (1,000
+replicates x 1,000 permutations; stromal score mapped per cancer to the ABSOLUTE non-tumour fraction, measured without error,
+so power under (I) is optimistic): type I error 0.050 (H440.1), 0.040 (H440.2). **H440.1 scored:** power 0.943 at alpha 0.025
+under (I) (mean slope 0.147); under (W) 0.367 (slope 0.066). **H440.2 descriptive:** power 0.043 under (W) (slope -0.012; with
+immune cells replacing cancer share, W2, 0.099). Reading of a failed H440.1 (fixed now): consistent with (W) or with a
+component shared beyond composition; the two are not separated by Part A. Part B (descriptive) was run with the power stage
+(`A401_cancer_timekeeping/output/a440/decomposition.csv`; 14 genes; A423 halves refitted with the clocksync API).
