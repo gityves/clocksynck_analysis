@@ -14321,6 +14321,23 @@ component shared beyond composition; the two are not separated by Part A. Part B
 - Readings (fixed now). H441.1 PASS: "cancer cells' clock genes covary between patients with the clock's own phase relations, beyond matched and responsive genes; with |z|^2 near 0 against the patient's host (A440), cancer cells keep a clock of their own that has lost the patient's time" (stated with the ambient sensitivity; if it falls below the companions there, "not separated from stromal ambient RNA"). H441.1 FAIL with power: "between patients, the cancer cells' clock-gene variation is not clock-shaped at the amplitude the power stage could detect; the loud unaligned scatter is not a drifted clock at the pseudobulk level". Never "cancer cells have no clock": cells desynchronised from each other within a tumour average out in the pseudobulk (limit 1). A per-cancer pass after a pooled fail is post hoc.
 **Limits.** (1) Pseudobulk coherence sees only a clock shared by the cancer cells of one tumour; cell-to-cell desynchrony within a tumour, or a clock in a minority subclone, is invisible. (2) The 14-gene waveform is the adult tissue one; a cancer clock with different relative phases (e.g. altered CRY / PER ratios) loses coherence. (3) Copy-number changes of clock-gene loci add non-clock variance and lower C; companions carry copy number too but not at the same loci. (4) Shared batch effects within a stratum are removed only on the mean.
 **Code.** `paper/exploratory/A401_cancer_timekeeping/scripts/a441.py` (`--stage power`, `--stage score`); outputs `output/a441/{power,score}/`.
+**A441 power note (2026-11-29, before any coherence of the units; `output/a441/power/`, 31 min, 6 workers).** 16 cancers enter
+with 631 cancer-cell patients (BRCA 112 ... BLCA 10); fibroblasts enter in 13 cancers, 488 patients (KIRC, LIHC, BLCA < 10).
+Pooled companion q95, cancer cells: matched 0.029, responsive 0.031 (fibroblasts 0.071 / 0.097). Pooled pass rate (200
+replicates, 500 permutations each): s = 0 0.055 (type I), 0.25 0.095, **0.5 0.515**, 0.75 0.99, 1 1.0; D-psi 1.0. Per cancer
+at s = 0.5 all <= 0.17. **H441.1 is not scored** (0.515 < 0.8): it is reported descriptively and a FAIL is uninformative.
+Choices left open by the registration: psi of cancer cells = mean of the A440 c_HIGH / c_LOW psi (LUSC: median of the
+others, 1.65); D-psi clock radius sqrt(2 psi), i.e. total in-plane variance 2 psi (the unaligned scatter of clocksync's
+model), not psi; simulated passes use the real-data companion q95.
+**A441 amendment (2026-11-29, user: "Yes change it"; written after the power note and before any coherence of the units;
+the decision rule changes because of the power result, so it is labelled as such).** H441.1 is decided against scenario
+D-psi, the alternative the question names ("the loud unaligned scatter of cancer cells is a drifted clock"), instead of
+s = 0.5. The D-psi simulation is rerun with the literal registered size: a uniform-phase clock of total in-plane variance
+psi (radius sqrt(psi); same seeds stream with a new scenario index, 200 replicates, same thresholds). **H441.1 is scored if
+the pooled pass rate at that size is >= 0.8**; otherwise it stays descriptive. Statistic, companions and readings are
+unchanged, except the FAIL reading: "the loud unaligned clock-gene variation of cancer cells is not mainly a drifted clock
+(pooled power >= 0.8 against that); a clock weaker than about 3/4 of adult amplitude is not excluded (pooled pass 0.99 at
+0.75, 0.515 at 0.5)".
 
 ## A442 (2026-11-29, on the user's go-ahead ("Yes go ahead") to replicate the post hoc A437 finding in new organs; staged: labels and request (counts only), Census read, then one scoring run; **NOT BLIND**: A437 (post hoc: type NR3C1 level vs offset -0.424 over the five A429 organs; kidney -0.92, heart -0.52, colon -0.48, lung -0.29, liver +0.10; partialled on log gain similar; H437.2 louder types lead R -0.33, carried by kidney and lung); step 0 type counts of the new organs; **BLIND**: every expression value of the new organs (no Census expression of breast, adipose tissue, pancreas, small intestine or musculature has been read in this project's Census route; the bulk GTEx tissues are a different readout and are not used here)): do cell types with more glucocorticoid receptor sit earlier in their organ, and do louder types lead, in five organs not used to find it?
 
@@ -14397,23 +14414,6 @@ means single-type offsets are biased (towards 0 below 1) and the map's angles ar
 would. Rounding to integer counts adds counting noise at low counts. The edit keeps every non-clock property of the type
 (depth, composition, shared donor variation), so the companion band is that of the real type.
 **Code.** `paper/exploratory/celltype_organ_atlas/scripts/a443.py`; output `paper/exploratory/celltype_organ_atlas/output/a443_*.csv`.
-**A441 power note (2026-11-29, before any coherence of the units; `output/a441/power/`, 31 min, 6 workers).** 16 cancers enter
-with 631 cancer-cell patients (BRCA 112 ... BLCA 10); fibroblasts enter in 13 cancers, 488 patients (KIRC, LIHC, BLCA < 10).
-Pooled companion q95, cancer cells: matched 0.029, responsive 0.031 (fibroblasts 0.071 / 0.097). Pooled pass rate (200
-replicates, 500 permutations each): s = 0 0.055 (type I), 0.25 0.095, **0.5 0.515**, 0.75 0.99, 1 1.0; D-psi 1.0. Per cancer
-at s = 0.5 all <= 0.17. **H441.1 is not scored** (0.515 < 0.8): it is reported descriptively and a FAIL is uninformative.
-Choices left open by the registration: psi of cancer cells = mean of the A440 c_HIGH / c_LOW psi (LUSC: median of the
-others, 1.65); D-psi clock radius sqrt(2 psi), i.e. total in-plane variance 2 psi (the unaligned scatter of clocksync's
-model), not psi; simulated passes use the real-data companion q95.
-**A441 amendment (2026-11-29, user: "Yes change it"; written after the power note and before any coherence of the units;
-the decision rule changes because of the power result, so it is labelled as such).** H441.1 is decided against scenario
-D-psi, the alternative the question names ("the loud unaligned scatter of cancer cells is a drifted clock"), instead of
-s = 0.5. The D-psi simulation is rerun with the literal registered size: a uniform-phase clock of total in-plane variance
-psi (radius sqrt(psi); same seeds stream with a new scenario index, 200 replicates, same thresholds). **H441.1 is scored if
-the pooled pass rate at that size is >= 0.8**; otherwise it stays descriptive. Statistic, companions and readings are
-unchanged, except the FAIL reading: "the loud unaligned clock-gene variation of cancer cells is not mainly a drifted clock
-(pooled power >= 0.8 against that); a clock weaker than about 3/4 of adult amplitude is not excluded (pooled pass 0.99 at
-0.75, 0.515 at 0.5)".
 
 ## A444 (2026-11-29, user: "Okay let's try to solve these two points", after A441 (cancer cells keep a coherent clock between patients, C 0.432) and the user's question "have you looked if the cells that divided more (using the methylation) were more disorganized?"; staged: power, then one scoring run; **NOT BLIND**: A435 H435.5 (gain contribution u on epiTOC2: -0.042, -0.102 to 0.016, inside companions; PER1 methylation vs epiTOC2 Spearman 0.197), A424 (G2M slope of u), A83 (clock-plane share of all tumours, BRCA and added projects), A423 split definitions and A440 Part B (z2, psi of c_HIGH / c_LOW halves), A441 (pooled and per-cancer C of unsplit cancer cells); **BLIND**: every coherence C of a group of TCGA tumours split by epiTOC2, and every C of the c_HIGH or c_LOW halves or of patients split by cycling fraction): is the cancer clock less organised where cells have divided more?
 **Why.** A435 asked whether division history lowers alignment to the patient (gain); it does not. A441 shows a clock of the cancer cells' own, so the question becomes whether that clock is less coherent in tumours with more divisions (organisation, not alignment).
