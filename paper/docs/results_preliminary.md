@@ -11190,3 +11190,40 @@ that single cells do not resolve, or a component shared by tumour and normal bey
 separate them. Single cells show cancer cells as loud but unaligned, not quiet: "very low amplitude" does not describe them.
 Whether their unaligned variation is a drifted clock or non-clock variation is not decided here.
 <!-- src: paper/exploratory/A304_cancer_gain_departure/output/a440/{power/power.csv,power/design.csv,score/tests.csv,score/companions.csv,score/absolute_added.csv,score/marker_split.csv,score/per_cancer.csv,score/cptac.csv}; paper/exploratory/A401_cancer_timekeeping/output/a440/decomposition.csv -->
+
+## A437 (scored 2026-11-29): cell-type offsets within an organ are not resolved one by one (H437.1: 2 of 81 beyond companions), but louder types lead as a population (H437.2 PASS, R -0.33); mouse colon not decided (H437.3); glucocorticoid sharing does not set the lead (H437.4 FAIL); post hoc: NR3C1 level predicts an early phase
+
+- **H437.1 (per type).** Beyond companions (90 % interval excludes 0 and offset outside the companions' [q05, q95]): 2 of
+  81 types, about the 8 expected by chance: kidney connecting tubule +1.88 h (0.81 to 3.22; companions -1.08 to 1.23) and
+  colon absorptive +2.13 h (0.84 to 3.73; -1.87 to 1.95). None of the other types named in the A429 summary (heart
+  myocytes, Schwann cells, lung alveolar fibroblasts and pericytes, kidney endothelium): their offsets lie inside
+  the companion bands (median band per organ from -1.3 / +1.3 h in kidney to -4.5 / +4.0 h in lung). **Reading
+  (registered): lead / lag claims for single types are withdrawn**; the near-common phase is what is said.
+- Spread over types (circular SD of offsets), clock vs companions: lung 1.09 h vs median 3.23 (0 of 100 companion
+  sets below the clock), heart 0.80 vs 1.58 (9 %), liver 0.93 vs 1.59 (31 %), kidney 0.91 vs 0.96 (44 %), colon 1.58 vs
+  2.13 (41 %). The clock offsets are as tight as or tighter than those of random gene sets, never wider.
+- **H437.2 PASS.** R (type-weighted mean of the within-organ Spearman of log gain on offset) = -0.328; companions'
+  median -0.002, q05 -0.240 (2 % of companion sets at or below the clock); 200 clock bootstraps 90 % -0.375 to -0.074
+  (95 % upper bound below 0). Per organ: kidney -0.77, lung -0.54, heart -0.12, colon -0.08, liver -0.02. Without the
+  pooled lymphocyte rows R -0.332 (companions q05 -0.253). Louder cell types sit earlier in their organ; the estimator
+  does not produce this (companion median 0). It is carried by kidney and lung.
+- **H437.3 not decided (low power, registered reading).** Mouse colon, arm C-DC, 8 timed-rhythmic compartments:
+  Spearman of log timed amplitude on timed phase -0.14, exact one-sided p 0.38; leave-one-mouse-out -0.48 to +0.24.
+  Human colon shows no relation either (-0.08). R-DC (6 compartments) +0.31, R-PC (3) -1.0, descriptive.
+- **D437 (i) detuning bound.** log gain = c + log cos(offset - phi*) explains 5-30 % of the variance of log gain over
+  types (colon 0.05, heart 0.18, kidney 0.25, lung 0.29, liver 0.30). Across the observed phase spread, detuning alone
+  could make gain ratios of 1.4-3.4; the observed ratios are 3.4-7.8. **Reading (registered): gain differences between
+  cell types are mostly input or damping (K / lambda), not detuning.**
+- **H437.4 FAIL.** Organ-stratified Spearman of offset on GC sharing excess (FKBP5, TSC22D3, ZBTB16, KLF9; leave-k-out
+  sharing minus the median of 100 matched companion sets): -0.110, one-sided permutation p 0.18. Reported (not deciding):
+  partialled on log gain -0.201 (p 0.036); without lymphocytes -0.151 (p 0.12).
+- **Reported, not deciding: NR3C1 level per type predicts an early phase.** -0.424 (p 0.0005; without lymphocytes -0.477,
+  p 0.0005). Post hoc per organ (this note): NR3C1 vs offset kidney -0.92, heart -0.52, colon -0.48, lung -0.29,
+  liver +0.10. Partialled on log gain: kidney -0.86, heart -0.52, colon -0.49, lung -0.35, liver +0.11. In the heart,
+  where gain does not order phase, NR3C1 does (myeloid cells, Schwann cells and pericytes high and early). It needs a
+  registered replication (other organs or atlases) before it is read; the receptor level is a capacity to hear the
+  signal, not a measured input.
+- Data: A437 glucocorticoid panel read (Census 2025-11-08, same 3,963,988 cells and 296 chunks as A429, 1,562 genes;
+  `$SCCC_DATA/cells/a429_celltype_map/PROVENANCE_a437.md`, manifest sha256 ea07429d...). First h1h2 run failed on a
+  table-assembly bug after the clock fits (fixed, smoke-tested, rerun unchanged otherwise).
+<!-- src: paper/exploratory/celltype_organ_atlas/output/{a437_types.csv,a437_tests.csv,a437_detuning.csv,a437_mouse.csv,a437_mouse_compartments.csv,a437_gc_types.csv,a437_gc_tests.csv} -->
