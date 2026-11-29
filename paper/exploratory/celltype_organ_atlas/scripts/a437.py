@@ -15,6 +15,7 @@ Outputs (`../output/`): a437_types.csv, a437_tests.csv, a437_detuning.csv, a437_
 a437_companions.parquet (companion points), a437_mouse.csv, a437_gc_types.csv. Aggregates only.
 """
 import argparse
+import os
 import itertools
 import sys
 import time
@@ -32,7 +33,8 @@ import a429 as B  # noqa: E402
 
 OUT = B.OUT
 ORGANS = B.ORGANS
-N_BOOT, SEED = 200, 437
+SMOKE = bool(os.environ.get("A437_SMOKE"))  # 2 bootstraps, 3 companion sets per organ, outputs suffixed _smoke
+N_BOOT, SEED = (2 if SMOKE else 200), 437
 wrap = B.wrap
 
 
@@ -69,7 +71,7 @@ def companion_points(jobs: int) -> pd.DataFrame:
         st["pb"][o], st["anchors"][o] = pb, anc
         st["sets"][o] = sets[sets.organ == o].sort_values("set").genes.tolist()
         st["donors"][o] = pb.groupby("compartment").donor.nunique()
-    todo = [(o, j) for o in ORGANS for j in range(len(st["sets"][o]))]
+    todo = [(o, j) for o in ORGANS for j in range(3 if SMOKE else len(st["sets"][o]))]
     rows = []
     t0 = time.time()
     with Pool(jobs, initializer=B.init, initargs=(st,)) as p:
@@ -89,7 +91,7 @@ def clock_boot() -> tuple[pd.DataFrame, pd.DataFrame]:
         t0 = time.time()
         pb, comps, anc, rule = B.setup_organ(o)
         ds = B.make_dataset(pb, B.WF, anc)
-        gate = ds.gate(n_perm=1000, seed=429)
+        gate = ds.gate(n_perm=50 if SMOKE else 1000, seed=429)
         tab, la, off = B.boot_fit(ds, N_BOOT, seed=SEED, gate=gate)
         if tab is None:
             print(o, "gate failed", flush=True)
@@ -99,7 +101,7 @@ def clock_boot() -> tuple[pd.DataFrame, pd.DataFrame]:
         for b in range(len(la)):
             reps += [dict(organ=o, rep=b, type=k, log_gain=la.iloc[b][k], offset_h=off.iloc[b][k]) for k in la.columns]
         print(f"{o} clock fit, {len(la)} bootstraps, {time.time() - t0:.0f}s", flush=True)
-    return pd.DataFrame(pts), pd.DataFrame(reps)
+    return pd.concat(pts, ignore_index=True), pd.DataFrame(reps)
 
 
 def detuning(pts: pd.DataFrame) -> pd.DataFrame:
@@ -127,9 +129,9 @@ def detuning(pts: pd.DataFrame) -> pd.DataFrame:
 
 def part_h1h2(jobs: int):
     pts, reps = clock_boot()
-    reps.to_parquet(OUT / "a437_boot.parquet")
+    reps.to_parquet(OUT / ("a437_boot" + ("_smoke" if SMOKE else "") + ".parquet"))
     comp = companion_points(jobs)
-    comp.to_parquet(OUT / "a437_companions.parquet")
+    comp.to_parquet(OUT / ("a437_companions" + ("_smoke" if SMOKE else "") + ".parquet"))
     lab = B.labels().rename(columns={"fine_type": "type"})
     # H437.1 per type
     types = []
@@ -147,7 +149,7 @@ def part_h1h2(jobs: int):
                           companion_q95=cq95, companion_sets=len(c), ci_excludes_0=ci_excl, outside_companions=outside,
                           beyond_companions=ci_excl and outside))
     types = pd.DataFrame(types)
-    types.to_csv(OUT / "a437_types.csv", index=False)
+    types.to_csv(OUT / ("a437_types" + ("_smoke" if SMOKE else "") + ".csv"), index=False)
     tests = []
     for o, x in types.groupby("organ"):
         csd = comp[comp.organ == o].groupby("set").offset_h.apply(B.circ_sd)
@@ -173,8 +175,8 @@ def part_h1h2(jobs: int):
                           boot_lo=float(np.quantile(Rb, 0.05)), boot_ub95=ub,
                           passes=bool(R < q05 and ub < 0) if not drop else np.nan,
                           **{f"rho_{o}": v for o, v in rho.items()}))
-    pd.DataFrame(tests).to_csv(OUT / "a437_tests.csv", index=False)
-    detuning(pts).to_csv(OUT / "a437_detuning.csv", index=False)
+    pd.DataFrame(tests).to_csv(OUT / ("a437_tests" + ("_smoke" if SMOKE else "") + ".csv"), index=False)
+    detuning(pts).to_csv(OUT / ("a437_detuning" + ("_smoke" if SMOKE else "") + ".csv"), index=False)
     print(pd.DataFrame(tests).T.to_string())
 
 
@@ -246,7 +248,7 @@ def sharing(pb: pd.DataFrame, genes: list[str]) -> pd.Series:
 
 def part_gc():
     sets = pd.read_csv(OUT / "a437_sets.csv")
-    types = pd.read_csv(OUT / "a437_types.csv")
+    types = pd.read_csv(OUT / ("a437_types" + ("_smoke" if SMOKE else "") + ".csv"))
     rows = []
     for o in ORGANS:
         pb = pd.read_parquet(B.DATA / f"pseudobulk_{o}_a437.parquet")
