@@ -167,9 +167,70 @@ def pseudobulk():
     print(pd.concat(rows).to_string())
 
 
+def chunk_pseudobulk():
+    """Pseudobulks straight from the chunk files (the single counts.npz merge of `query` needs > 30 GB): per chunk, sums
+    by donor|dataset x fine type; then the `pb` outputs. PROVENANCE.md lists the sha256 of every chunk file."""
+    t0 = time.time()
+    req = C.request()
+    genes = gene_list()
+    todo = chunks(req)
+    req["donor"] = req.dataset_id.str[:8] + "|" + req.donor_id
+    req["stratum"] = req.dataset_id.str[:8] + "|" + req.assay
+    code, uniq = pd.factorize(req.organ + "~" + req.donor + "~" + req.fine_type)
+    S = np.zeros((len(uniq), len(genes)), dtype=np.int64)
+    depth = np.zeros(len(req))
+    sha = []
+    for ci in range(len(todo)):
+        f = CHUNKS / f"chunk_{ci:05d}.npz"
+        i0, i1 = np.load(CHUNKS / f"start_{ci:05d}.npy")
+        M = sp.load_npz(f).tocsr()
+        assert M.shape == (i1 - i0, len(genes)), (ci, M.shape)
+        c = code[i0:i1]
+        G = sp.csr_matrix((np.ones(len(c)), (c, np.arange(len(c)))), shape=(len(uniq), len(c)))
+        S += (G @ M).toarray().astype(np.int64)
+        depth[i0:i1] = np.load(CHUNKS / f"depth_{ci:05d}.npy")
+        sha.append(dict(chunk=f.name, rows=int(i1 - i0), nnz=int(M.nnz), sha256=hashlib.sha256(f.read_bytes()).hexdigest()))
+        if ci % 50 == 0:
+            print(f"chunk {ci}/{len(todo)} {time.time() - t0:.0f}s", flush=True)
+    req.assign(depth=depth).drop(columns=["donor", "stratum"]).to_parquet(C.DEST / "cells.parquet")
+    pd.Series(genes).to_csv(C.DEST / "genes.csv", index=False, header=False)
+    man = pd.DataFrame(sha)
+    man.to_csv(C.DEST / "chunks_manifest.csv", index=False)
+    first = req.groupby(code).first()
+    full = pd.DataFrame({"organ": first.organ.to_numpy(), "donor": first.donor.to_numpy(),
+                         "compartment": first.fine_type.to_numpy(), "stratum": first.stratum.to_numpy(),
+                         "role": first.role.to_numpy(), "depth": np.bincount(code, weights=depth),
+                         "n_cells": np.bincount(code)})
+    full = pd.concat([full, pd.DataFrame(S, columns=genes)], axis=1)
+    full = full[full.n_cells >= C.MIN_CELLS]
+    rows = []
+    for o in C.ORGANS:
+        t = full[full.organ == o].drop(columns="organ").reset_index(drop=True)
+        t.to_parquet(C.DEST / f"pseudobulk_{o}.parquet")
+        rows.append(t.groupby("compartment").agg(donors=("donor", "nunique"), datasets=("stratum", lambda s: s.str[:8].nunique()),
+                                                 cells=("n_cells", "sum")).assign(organ=o).reset_index())
+    import cellxgene_census as cc
+    (C.DEST / "PROVENANCE.md").write_text(
+        f"# A429 per-cell counts (cell-type clock map per organ)\n- CELLxGENE Census {C.VERSION} (homo_sapiens, X \"raw\"), "
+        f"downloaded 2026-11-28/29 via cellxgene_census {cc.__version__}.\n- Query: obs filter tissue_general in {C.ORGANS}, "
+        f"is_primary_data, disease == 'normal', adult donors (step 0 rule), Census cell_type in the A429 label table "
+        f"(`paper/exploratory/celltype_organ_atlas/output/a429_labels.csv`, enters), donor's majority assay per organ x dataset, "
+        f"groups donor x dataset x fine type with >= 50 cells: {len(req)} cells (`cells.parquet`, with all-gene count sum `depth`). "
+        f"Reads: contiguous soma_joinid chunks of {CHUNK}, all genes, keeping {len(genes)} genes (14 clock genes + the union of "
+        f"the 100 companion sets per organ, `a429_sets.csv`; Census feature_name, BMAL1 -> ARNTL; first occurrence of a symbol).\n"
+        f"- Per-cell counts stay in `chunks/` ({len(man)} chunk files, {man.nnz.sum()} non-zeros; sha256 per file in "
+        f"`chunks_manifest.csv`); pseudobulks `pseudobulk_<organ>.parquet` built from them chunk by chunk.\n"
+        f"- Script `paper/exploratory/celltype_organ_atlas/scripts/a429_census.py` (`--stage chunkpb`).\n"
+        f"- sha256 of chunks_manifest.csv: {hashlib.sha256((C.DEST / 'chunks_manifest.csv').read_bytes()).hexdigest()}\n"
+        f"- Untrusted data: parse only.\n")
+    out = pd.concat(rows)
+    out.to_csv(C.OUT / "a429_pseudobulk_counts.csv", index=False)
+    print(out.to_string(), f"\n{time.time() - t0:.0f}s", flush=True)
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", choices=["query", "worker", "pb"], default="query")
+    ap.add_argument("--stage", choices=["query", "worker", "pb", "chunkpb"], default="query")
     ap.add_argument("--k", type=int, default=0)
     a = ap.parse_args()
-    {"query": query, "worker": lambda: worker(a.k), "pb": pseudobulk}[a.stage]()
+    {"query": query, "worker": lambda: worker(a.k), "pb": pseudobulk, "chunkpb": chunk_pseudobulk}[a.stage]()
