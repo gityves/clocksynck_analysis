@@ -11009,3 +11009,25 @@ explains a minority of the pan-cancer deficit; the glucocorticoid-receptor progr
 types. PER1 loss in tumours thus has a common route (lower GR programme) and a type-specific durable one (hypermethylation).
 A435 H435.4 (CIMP) is conditional on H434.1 and is therefore descriptive.
 <!-- src: paper/exploratory/A428_clock_levels_stress_cn/output/a434/{tests,per_project,slopes_per1_by_project,a_per1_by_project}.csv -->
+
+## A429 data and power note (2026-11-29; Census query 14,605 s (merge rewritten chunk-wise after a memory kill), power 2,354 s with 6 workers, peak 1.4 GB; companions only, no clock value): both registered gates fail: H429.1 and H429.2 are reported descriptively
+
+- **Data.** Census 2025-11-08, adult normal primary cells of the mapped fine types in lung, kidney, liver, heart and
+  colon: per-cell counts kept as 296 chunk files (2.3e9 non-zeros, sha256 per file, `$SCCC_DATA/cells/a429_celltype_map/`);
+  pseudobulks donor|dataset x fine type with >= 50 cells: lung 28 types (237 donors), kidney 10 (117), liver 8 (79), heart
+  23 (154), colon 12 (135); 20-154 donors and 2-14 datasets per type (`a429_pseudobulk_counts.csv`). Label table committed
+  before any expression (1479a75).
+- **Anchors (deviation from the registered rule, forced by the data):** lung and heart use their stromal-vascular types;
+  kidney, liver and colon have fewer than 3 stromal-vascular types in these atlases, so their host is the free host over
+  all types (each type still read leave-one-out).
+- **Gates (100 companion sets per organ, 25 with 30 donor bootstraps).** H429.1 (liver zones): expected 90 % half-width
+  of the pairwise log gain ratio up to 0.81 (gate 0.15) and of the phase offset up to 3.5 h (gate 0.8 h): **not
+  decidable**. H429.2 (colon crypt vs surface): SE of the pooled log ratio 0.40, companion q05 -0.70, power 0.16 for -0.3
+  (gate 0.8): **not decidable**. Median companion SD per organ (log gain / offset): heart 0.28 / 0.83 h, kidney 0.33 /
+  0.85 h, colon 0.43 / 1.55 h, liver 0.50 / 2.97 h, lung 0.51 / 3.00 h.
+- **Calibration caveat.** The registered proxy (companion bootstrap SDs) is pessimistic: non-rhythmic gene sets have no
+  shared rhythm, so their per-type gain and phase are barely defined; a clock signal is better resolved. Changing the
+  gate after it failed would be post hoc, so the registered fallback applies: the scoring run reports both hypotheses and
+  the per-organ maps descriptively, with the clock's own bootstrap intervals and the companions' band beside them.
+- Code: `a429_census.py` (query, `chunkpb`), `a429.py --stage power` (6 workers).
+<!-- src: paper/exploratory/celltype_organ_atlas/output/{a429_pseudobulk_counts,power_gates,power_pairs,power_types}.csv -->

@@ -303,4 +303,4 @@ if __name__ == "__main__":
     ap.add_argument("--stage", choices=["power", "score"], required=True)
     ap.add_argument("--jobs", type=int, default=4)
     a = ap.parse_args()
-    {"power": power, "score": score}[a.stage](min(a.jobs, 4))
+    {"power": power, "score": score}[a.stage](min(a.jobs, 6))
