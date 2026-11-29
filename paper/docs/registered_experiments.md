@@ -13969,3 +13969,34 @@ promoter probes (probes with > 20 % missing or on SNPs / cross-reactive lists ex
 **Readings.** Both hold: PER1 is silenced by promoter hypermethylation in tumours, a durable cell-intrinsic route. H434.1 fails
 with power: hypermethylation is not the general route (it may still act in single projects; reported).
 **Code:** `paper/exploratory/A428_clock_levels_stress_cn/scripts/a434.py` (+ download script); output `output/a434/`.
+
+## A435 (2026-11-29, on the user's go-ahead; registered before any methylation value of the A434 download is computed (A434 power stage running: probe list and exclusions fixed there and used unchanged here); one scoring run after the A434 score; **NOT BLIND**: A304 / A424 per-pair gain contributions, A428 (PER1 17p13 copy-number slope; 11 % of the deficit), A430-A432; **BLIND**: every methylation value of clock genes, NR3C1, glucocorticoid targets, the CIMP panel and the mitotic-clock CpGs in these data): what does promoter methylation say about PER1 loss and tumour clock loss?
+Data: A434 (TCGA HM450, 13 projects; promoter M-value per gene and sample as A434), A428 pairs and GISTIC, A424 per-pair
+gain contribution u_i and ABSOLUTE purity, A127 proliferation. Pooling over projects by random effects (REML, HKSJ) throughout.
+- **H435.1 (primary): two hits at 17p13.** Within tumours, PER1 promoter methylation is higher in tumours with PER1 copy loss
+  (GISTIC <= -1) than in copy-neutral ones (a remaining allele silenced), adjusted for ABSOLUTE purity; one-sided > 0, and
+  above the q95 of the same contrast for every other 17p gene with >= 3 promoter probes (regional companions, each with its own
+  GISTIC state).
+- **H435.2 (primary): methylation and rhythm.** In the A424 pairs with methylation, the slope of u_i on the tumour-minus-normal
+  PER1 promoter methylation difference (within project, z), adjusted for purity and proliferation, one-sided < 0, and below the
+  q05 of the same slope for 200 genes matched on normal-tissue methylation decile and probe count (A434 companions).
+- Holm over H435.1-H435.2.
+- **H435.3 (secondary, conditional on A433 H433.1 or H433.2 holding; otherwise descriptive):** NR3C1 and glucocorticoid-target
+  (FKBP5, TSC22D3, ZBTB16, KLF9, DUSP1) promoter methylation higher in tumour than normal (pooled, beyond A434 companions), and
+  the per-pair NR3C1 methylation difference tracks the glucocorticoid-score and PER1 differences (slopes reported).
+- **H435.4 (secondary, conditional on A434 H434.1 holding): not a CIMP passenger.** CIMP-high = >= 3 of CACNA1G, IGF2, NEUROG1,
+  RUNX3, SOCS1 with promoter beta >= 0.3 (Weisenberger panel, applied to all projects; counts reported). The tumour-minus-normal
+  PER1 methylation difference in CIMP-low tumours alone > 0 and above companions.
+- **H435.5 (secondary): proliferation history.** epiTOC2 cumulative mitotic estimate per tumour (Teschendorff 2020 CpG set and
+  formula; source file in PROVENANCE.md): slope of u_i on epiTOC2 (within project, z; purity adjusted) < 0 and below the A424
+  matched-set q05 (A424 construction, seed [304, 7, cancer index]).
+- Holm over H435.3-H435.5 (those scored).
+**Descriptive.** Promoter methylation tumour - normal for all 14 clock genes and RORA; LUMP methylation purity (Aran 2015
+CpGs) as a sensitivity for A424 and A428; PER1 methylation against epiTOC2 and CIMP; per project. Prognosis: Cox (overall
+survival, stratified by project) of PER1 promoter methylation with proliferation and purity as covariates, hazard ratio and
+interval only (prior clock prognosis tests were null).
+**Readings.** H435.1: PER1 behaves as a two-hit tumour suppressor at 17p13. H435.2: silencing PER1 goes with tumours expressing
+less of the patient's time (association; direction not decided). H435.3: lost glucocorticoid responsiveness has an epigenetic
+route. H435.4: PER1 silencing is not a by-product of the CIMP phenotype. H435.5: division history, unlike the G2M snapshot,
+erodes the tumour's clock gain clock-specifically. Fails with power (companion SD reported) read as bounds.
+**Code:** `paper/exploratory/A428_clock_levels_stress_cn/scripts/a435.py`; output `output/a435/`.
