@@ -14016,3 +14016,65 @@ less of the patient's time (association; direction not decided). H435.3: lost gl
 route. H435.4: PER1 silencing is not a by-product of the CIMP phenotype. H435.5: division history, unlike the G2M snapshot,
 erodes the tumour's clock gain clock-specifically. Fails with power (companion SD reported) read as bounds.
 **Code:** `paper/exploratory/A428_clock_levels_stress_cn/scripts/a435.py`; output `output/a435/`.
+
+## A436 (2026-11-29, on the user's go-ahead for the glucocorticoid "natural experiment" (synchronisation sources, items 3 and 2 of the plan of 2026-11-29); staged: power (counts, shuffles of x, companion construction; no relation of any glucocorticoid or NR3C1 value to any coupling contribution), then one scoring run; **NOT BLIND**: A433 (cancer cells: lower glucocorticoid-target score -0.824 and NR3C1 -0.75 vs adjacent epithelium; PER1 tracks the score; no coupling read), A410 / A411 (lineage and G2M do not predict cancer-cell contribution; same pool and code), A423 (purified cancer cells barely couple), A402b D2 (stromal glucocorticoid state follows the clock phase), A136 (GTEx: GR-target score far higher in ventilated than fast deaths; no GR dose-response of organ order), A248, A307 (fetal lung: signal-induced clock genes follow GC activity), A33 (ventilator coupling loss not specific to GC-target genes); design count of 2026-11-29: GTEx long-term steroid users 22 of 779 donors with >= 2 tissues (8 Hardy 0, 0 / 5 Hardy 1 / 2, 9 Hardy 3-4; no tissue pair with 20 users) -> no steroid-user test; **BLIND**: every slope or correlation of a glucocorticoid-target score or NR3C1 level with a coupling contribution or a tissue coupling, in cancer and in GTEx): do cells that hear the glucocorticoid signal better keep more of the body's time?
+**Why.** A433 shows that cancer cells carry a lower glucocorticoid-receptor (GR) programme, and A423 that they barely keep
+the patient's time. Glucocorticoids are a candidate systemic synchroniser of peripheral clocks. If they are one, cells that
+respond more to the signal should couple more to the host clock, between patients within a cancer, and between donors
+within a healthy tissue. A pass in cancer would point to a specific route where lineage and proliferation failed (A410 / A411).
+**Exposure, relative to the same person (fixed).** The absolute GR-target score of a sample is dominated by the systemic
+signal at sampling: cortisol hour, stress, ICU or perioperative steroids (A136: ventilated deaths +0.9 z). That signal reaches
+every compartment of the person, so each x below is a compartment's score **minus the same person's reference**: it reads how
+much this compartment responds relative to its neighbours, with the person's exposure cancelled to first order.
+- GC score = mean within-cohort (GTEx: within-tissue) z of log2 CPM of FKBP5, TSC22D3, ZBTB16, KLF9, DUSP1 (the A433 set;
+  sensitivities: without DUSP1; the A136 set FKBP5, TSC22D3, ZBTB16, KLF15, DDIT4). NR3C1 = log2 CPM of NR3C1, same z.
+- Cancer: x = score(malignant pseudobulk) - score(tumour stromal pseudobulk: fibroblast + endothelial + mural of the tumour
+  sample, summed counts). Cohorts without a genome-wide stromal pseudobulk drop out (count in the power note).
+- GTEx: x = tissue z - mean of the donor's z over their other analysed tissues (donors with >= 3 tissues).
+
+**Part A, cancer cells (primary family).** Data, pool, host and y as A411: A401 pooled table, 12 P401 cancers, tumour-stroma
+host, y = per-patient cancer-cell contribution Re(m conj(b h)) / mean |m|^2 (A410 `contrib`, 14 genes). Covariates as A410
+plus the relative immediate-early score (A428 set, malignant - stroma), since dissociation stress moves DUSP1 and FOS-type genes.
+Pooled within-cohort slope of standardised y on standardised x, residualised on covariates within stratum, patient weights
+(A410 `units` / `pooled_slope`).
+- **H436.1:** x = relative GC score. Slope > 0, one-sided p < 0.05 (10,000 within-cohort permutations of x), above the q95
+  of the same slope with y from 200 matched pseudo-waveforms ([436, 0]; responsive [436, 1] reported) **and** above the q95
+  with x from 200 random relative 5-gene scores (non-clock, non-immediate-early genes drawn per GC gene from its malignant
+  expression decile; [436, 2]).
+- **H436.2:** x = relative NR3C1; the same three conditions, x companions = 200 single genes from NR3C1's malignant expression
+  decile ([436, 3]).
+- Holm over H436.1-H436.2.
+
+**Part B, healthy tissues within GTEx (secondary family).** Fast deaths (Hardy 1-2); tissues passing the gate in the fast
+cohort with >= 40 donors having >= 3 tissues; whole blood (composition clock) and testis excluded and reported apart. y = the
+donor's per-tissue contribution on the leave-tissue-out host (same formula as Part A; clocksync host fit per tissue).
+Covariates: log depth, ischaemic time, age, sex. Pooled within-tissue slope, donor weights; permutations of x among donors
+within tissue; interval by donor-block bootstrap (donors resampled jointly across tissues).
+- **H436.3:** x = relative GC score; slope > 0, beyond the pseudo-waveform and the random-score companions (as H436.1,
+  seeds [436, 4], [436, 5], decile matching on GTEx expression).
+- **H436.4:** x = relative NR3C1 ([436, 6]).
+- Holm over H436.3-H436.4.
+
+**Sampling-time sensitivities (descriptive, not in Holm).** The targets are rhythmic; a relative score can still carry the
+hour through tissue-specific response amplitude. Cancer: x residualised on cos / sin of the host phase within stratum (A403c).
+GTEx: x residualised on cos / sin of time of death within tissue (controlled access: only pooled slopes are written).
+PER1 is in the 14-gene projection and is a direct GR target: y without PER1 (13 genes) is reported descriptively; under the
+gene-drop rule a change is never attributed to PER1 unless the A336 drop null decides it.
+
+**Part C, descriptive (no test).** (i) Across tissues: fast-cohort tissue coupling (`figure_2/output/organs/tissues.csv`) vs
+tissue median NR3C1 and median GC score, Spearman with the random-score / random-gene companions; brain tissues flagged;
+blood and testis apart. (ii) Across cell classes per organ: atlas class coupling (A17 / A293 fits; A429 fine types) vs class
+NR3C1 and GC score; lymphocytes (high GR, no readable clock) shown apart, classes failing the gate not pooled with those
+passing. (iii) Ventilated GTEx donors (Hardy 0, often given steroids in donor management; dose not recorded): Part B slopes
+side by side. (iv) Per cancer slopes of Part A with 90 % bootstrap intervals; tumour-fibroblast contribution on x
+(specificity, as A410); the copy-number-called cohorts alone (A410 caveat).
+**Power stage (no identity pairing of x and y).** Counts per cancer / tissue; null SD of each pooled slope from shuffles of
+x; MDE = 2.49 x SD. A hypothesis is scored if its MDE <= 0.20 (standardised slope); otherwise its part is descriptive.
+**Readings.** H436.1 / H436.2 pass: cancer cells that respond more to glucocorticoids than their own stroma keep more of the
+tumour's time; with A433 this names a route by which cancer cells leave the body clock (association; acute GR induction of
+clock genes and entrainment are not separated). H436.3 / H436.4 pass: the same holds between people in healthy tissues, a
+human in-vivo signature of glucocorticoids as a synchroniser. Fails with power (companion SD reported) read as bounds:
+relative GR responsiveness does not set participation at this size, and the A433 deficit stays a level effect. A pass only
+against the permutation null but not the random-score companions: any responsive programme, not GR-specific.
+**Code:** `paper/exploratory/A436_gc_synchronisation/scripts/{a436_cancer.py, a436_gtex.py} --stage power|score` (Part A
+reuses `A401_cancer_timekeeping/scripts/a410.py`); output `paper/exploratory/A436_gc_synchronisation/output/`.
