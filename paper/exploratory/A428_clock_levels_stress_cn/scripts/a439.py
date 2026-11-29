@@ -293,7 +293,7 @@ def ratio(num, den, rng):
 
 def stage_score():
     global recs_cancer
-    pw = OUT.parent / "a439" / "power.csv" if args.smoke else OUT / "power.csv"
+    pw = HERE.parent / "output" / "a439" / "power.csv"
     assert pw.exists(), "run --stage power first"
     gate = pd.read_csv(pw).set_index("quantity")
     recs = load(args.smoke, own_blind=set(CONTRASTS))
@@ -328,7 +328,7 @@ def stage_score():
                                ("R_endo", "Delta_endo (D2 patients)", "Delta_mal (D3e patients)", "R_endo (descriptive)")):
         rr, boot = ratio(collect(sets[num], "GC"), collect(sets[den], "GC"), np.random.default_rng([439, 1, len(tag)]))
         ok = bool(gate.loc[f"{tag} half-width", "scored"]) if f"{tag} half-width" in gate.index else False
-        ratios.append(dict(ratio=tag, hypothesis=hyp, power_gate_scored=ok, **rr, holds=bool(ok and rr["upper95"] < HW_MAX) if tag != "R_endo" else np.nan))
+        ratios.append(dict(name=tag, hypothesis=hyp, power_gate_scored=ok, **rr, holds=bool(ok and rr["upper95"] < HW_MAX) if tag != "R_endo" else np.nan))
         pd.DataFrame(dict(draw=range(len(boot)), ratio=boot)).to_csv(OUT / f"bootstrap_{tag}.csv", index=False)
     pd.DataFrame(tests).to_csv(OUT / "tests.csv", index=False)
     pd.DataFrame(ratios).to_csv(OUT / "ratios.csv", index=False)

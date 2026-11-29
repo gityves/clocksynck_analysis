@@ -11138,3 +11138,30 @@ later); 90 % donor-bootstrap intervals (200). Coupling intervals were not writte
 - Not addressed (registered limits): a single kick on the clock's own time scale (mifepristone; protocol metadata),
   several independent non-compositional slow factors.
 <!-- src: paper/exploratory/A438_fetal_composition/output/score/{c,iota,r2,verdicts}.csv, output/power/iota_quantiles.csv -->
+
+## A439 (scored 2026-11-29; BLIND for every neighbour contrast; one scoring run, 3.5 min, after the power note): the lower glucocorticoid-target programme is not specific to cancer cells: tumour fibroblasts lose as much and tumour endothelium most of it; normal epithelium inside the tumour loses less (H439.2, H439.3 FAIL; H439.1 descriptive, DiD +0.196); only NR3C1 leans cancer-cell-specific
+GC score, tumour sample minus adjacent-normal sample of the same cell type (log2, immediate-early adjusted, REML + HKSJ;
+companion q05 / median of 200 random 5-gene scores):
+| contrast | cohorts / patients | a (95 %) | companions q05 / median |
+|---|---|---|---|
+| cancer cells vs adjacent epithelium | 17 / 145 | -0.533 (-0.789 to -0.278) | -0.351 / -0.126 |
+| tumour vs adjacent fibroblasts | 16 / 93 | -0.557 (-0.827 to -0.287) | -0.081 / 0.044 |
+| tumour vs adjacent endothelium | 14 / 101 | -0.373 (-0.560 to -0.187) | -0.184 / -0.043 |
+| normal epithelium of tumour sample vs adjacent | 11 / 108 | -0.151 (-0.260 to -0.042) | -0.065 / 0.014 |
+| DiD cancer cells minus fibroblasts (same patients) | 8 / 40 | +0.196 (-0.219 to 0.610), p 0.85 | q05 -0.398 |
+- **H439.1** (not scored, MDE 0.404): DiD positive; on the same 40 patients fibroblasts -0.668, cancer cells -0.749.
+- **H439.2 FAIL:** R_fib 0.892 (90 % bootstrap 0.430 to 1.876). **H439.3 FAIL:** R_E 0.331 (0.143 to 0.650; upper bound above
+  0.5). R_endo (descriptive) 1.632 (0.419 to 2.294).
+- **Variants:** without DUSP1 cancer cells -0.640, fibroblasts -0.703; A136 set (with KLF15, DDIT4) -0.072 vs -0.637 (the
+  cancer-cell deficit depends on the set; DDIT4 is also hypoxia-induced); per gene, ZBTB16 and FKBP5 fall in both, KLF9 most
+  in cancer cells (DiD -0.672, p 0.051). **NR3C1:** cancer cells -0.749, fibroblasts -0.353, endothelium -0.198, normal
+  epithelium +0.025; DiD -0.577 (-1.174 to 0.020, p 0.028; descriptive). PER1 beside: -0.623, -0.267, +0.143, -0.138.
+- **Per cancer:** colorectal carries most patients (cancer cells -0.91, fibroblasts -0.80); lung cancer cells -0.09 vs
+  fibroblasts -0.61; most other strata 4-8 patients.
+- **Reading (registered branch "reduced across the tumour").** The glucocorticoid-target programme is lower throughout the
+  tumour bed, in stroma as much as in cancer cells, so the A433 wording "cancer cells lose glucocorticoid responsiveness"
+  does not hold as cell-specific: the tumour as a whole shows less glucocorticoid signalling (lower local signal or local
+  inactivation, not decided here). What is more specific to cancer cells is the receptor itself (NR3C1, descriptive) and the
+  depth of the PER1 loss (cancer cells -0.62 vs fibroblasts -0.27 for a similar GC loss). The tumour stroma keeps the
+  patient's time (A427) despite this lower programme, consistent with A436.
+<!-- src: paper/exploratory/A428_clock_levels_stress_cn/output/a439/{tests,ratios,pooled,per_cancer,companions_pooled}.csv -->

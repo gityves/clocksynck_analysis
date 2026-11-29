@@ -20,8 +20,9 @@ limit, or post hoc; **C** descriptive or a lead. Draft for the PI; not reviewed.
    tumour environment (A432 E excluded at 0.40). A lower glucocorticoid-receptor programme accounts for it (A433: share
    0.94 single cell, 1.01 TCGA; NR3C1 -0.75); promoter methylation adds about 15 %, type-specifically (A434). But how much
    a cancer cell responds does not predict how well it couples (A436, MDE 0.111), so "less input" and "less time" are both
-   properties of cancer cells that are not linked patient by patient: an open question, not a mechanism. Whether the
-   neighbours of cancer cells keep the glucocorticoid response is tested in A439.
+   properties of cancer cells that are not linked patient by patient: an open question, not a mechanism. A439: the lower
+   glucocorticoid programme is tumour-wide (fibroblasts lose as much), so it is a property of the tumour bed, not of cancer
+   cells; the stroma keeps time despite it. More cancer-cell-specific: NR3C1 and the depth of the PER1 loss.
 
 **Out of the main text:** proliferation (A424), colder-louder (A426, A427 pooled -0.112), per-cancer cancer-cell coupling
 (A423), PER3 (sampling, A430), methylation two-hit and clock-gain links (A435), glucocorticoid responsiveness as a
@@ -313,7 +314,7 @@ including 3 newly downloaded public sets (A426).
 | PER1 promoter methylation | A434 | Pan-cancer FAIL (0.408, inside companions); UCEC, LUSC, BRCA, PRAD; reversed THCA; expression falls with methylation (-0.202, Holm 0.0065); ~15 % of deficit (B) |
 | Methylation follow-ups | A435 | All null: no 17p two-hit (-0.063), no link to clock gain (-0.080), no GR promoter silencing (0.061), epiTOC2 -0.042 (bounds) |
 | GC responsiveness as a coupling route | A436 | Cancer cells vs own stroma -0.051 / NR3C1 -0.070 (MDE 0.111); GTEx tissues vs donor's other tissues -0.013 / +0.019 (MDE 0.034); across tissues not GC-specific; steroid natural experiment unpowered (22 users) (bounds) |
-| Neighbours keep the GC response? | A439 | Registered 2026-11-29; power stage running |
+| Neighbours keep the GC response? | A439 | No: tumour fibroblasts lose as much (-0.557 vs cancer cells -0.533; R_fib 0.89), endothelium -0.373, normal tumour epithelium less (-0.151); NR3C1 leans cancer-cell-specific (DiD -0.577, descriptive); PER1 loss deeper in cancer cells (-0.62 vs -0.27) (B) |
 
 **Open question for the chapter.** Cancer cells hear less of a systemic timing signal and do not keep the patient's time,
 but the two are not linked between patients (A436). What synchronises the cells that do keep time (stroma; LUAD cancer
