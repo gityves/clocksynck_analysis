@@ -14205,3 +14205,34 @@ mifepristone 24-48 h before termination) is not addressed: it needs protocol met
 lead bounds (A338 / A339, post hoc) exclude only fast kicks. (5) Several independent non-compositional slow factors
 remain possible (A340 limitation 1).
 **Code.** `paper/exploratory/A438_fetal_composition/scripts/{power_a438,score_a438}.py`.
+
+## A439 (2026-11-29, on the user's go-ahead after A436, to close the gap in the chapter's claim "the glucocorticoid signal reaches the tumour, the cancer cells do not respond"; one power stage (companions and design only), then one scoring run; **NOT BLIND**: A433 (cancer cells vs adjacent-normal epithelium: GC score -0.824 z, NR3C1 -0.75), A431 D3 PER1 (tumour vs adjacent fibroblasts -0.219, endothelium -0.044), A432 (PER1 E -0.138), A436; **BLIND**: every glucocorticoid-target or NR3C1 difference of tumour fibroblasts, tumour endothelium or copy-number-normal tumour epithelium against the adjacent-normal sample, and every difference-in-differences): is the lower glucocorticoid response specific to the cancer cells, while their neighbours in the tumour keep it?
+**Data.** The A431 / A432 single-cell pseudobulks (caches `cache_a431`, `cache_a432`): per patient, cancer cells (D2 target),
+adjacent-normal epithelium, tumour and adjacent fibroblasts (D3f), tumour and adjacent endothelium (D3e), copy-number-normal
+epithelium of the tumour sample (A432 E). Cohorts with >= 4 patients for a contrast.
+**Readout, in common units.** dGC = mean over FKBP5, TSC22D3, ZBTB16, KLF9, DUSP1 of the log2 CPM difference (tumour sample
+minus adjacent-normal sample, same cell type); log2 units are used instead of A433's z so that differences of different cell
+types are comparable. Per cohort model dGC = a + b_IEG dIEG + e (A431 immediate-early adjustment), a pooled by REML + HKSJ.
+- Delta_mal = cancer cells minus adjacent-normal epithelium; Delta_fib = tumour minus adjacent fibroblasts; Delta_endo the
+  same for endothelium; Delta_E = copy-number-normal tumour epithelium minus adjacent epithelium.
+- **H439.1 (primary):** DiD = Delta_mal - Delta_fib (patients with all four rows) < 0: one-sided HKSJ p < 0.05 and below the
+  q05 of the same DiD for 200 random 5-gene scores (one gene per GC gene from its expression decile in adjacent epithelium;
+  non-clock, non-immediate-early; seed [439, 0]). Reads: the deficit is specific to cancer cells rather than to the tumour sample.
+- **H439.2 (secondary): fibroblasts keep the response.** R_fib = pooled Delta_fib / pooled Delta_mal on the same patients;
+  holds if the one-sided 95 % upper bound of R_fib < 0.5 (cohort bootstrap of the two pooled estimates, 2,000 draws, seed
+  [439, 1]), i.e. tumour fibroblasts lose less than half of the cancer cells' deficit.
+- **H439.3 (secondary): normal epithelium inside the tumour keeps the response.** R_E = Delta_E / Delta_mal on the A432
+  patients, same rule.
+- Holm does not apply to H439.2-3 (interval rules); H439.1 alone in the primary family.
+**Descriptive.** Delta_endo and R_endo; NR3C1 for all contrasts; each GC gene; without DUSP1; the A436 set; unadjusted for
+the immediate-early score; per cancer; PER1 beside dGC in each contrast (A431 / A432 values reproduced).
+**Power stage (no GC value of the BLIND contrasts).** Patients and cohorts per contrast; MDE of H439.1 = 2.49 x the companion
+SD of the pooled DiD; expected one-sided 95 % half-width of R from the companion SDs and the known Delta_mal (A433 cohorts, log2
+units). H439.1 scored if MDE <= half of |Delta_mal|; H439.2 / H439.3 scored if the expected half-width < 0.5; otherwise
+descriptive.
+**Readings.** H439.1 and H439.2 (and H439.3) hold: the tumour receives the glucocorticoid signal and its stroma (and its normal
+epithelium) respond, while cancer cells respond less, a cell-intrinsic loss of responsiveness (association; receptor level vs
+downstream signalling not separated). H439.1 holds but R_fib is not below 0.5: the response is reduced across the tumour,
+most in cancer cells. H439.1 fails with power: the deficit is not cancer-cell-specific (a tumour-sample or local effect).
+**Code:** `paper/exploratory/A428_clock_levels_stress_cn/scripts/a439.py --stage power|score` (reusing a431 / a432 / a433);
+output `output/a439/`.
