@@ -64,7 +64,7 @@ def R_stat(gain: dict, off: dict) -> tuple[float, dict]:
 
 def companion_points(jobs: int) -> pd.DataFrame:
     """Point log gain and offset of every type for the 100 A429 companion sets of every organ (no bootstrap)."""
-    sets = pd.read_csv(OUT / "a429_sets.csv")
+    sets = pd.read_csv(B.C.SETS)
     st = dict(pb={}, anchors={}, sets={}, donors={}, nbs=0)
     for o in ORGANS:
         pb, comps, anc, rule = B.setup_organ(o)

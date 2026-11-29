@@ -24,7 +24,9 @@ from step0_feasibility import adult, family as fam0, MIN_CELLS
 
 OUT = Path(__file__).resolve().parents[1] / "output"
 SRC = Path(os.environ.get("SCCC_DATA", "/mnt/max8tb/data/CoPhaser_data/cancer_circadian")) / "atlas_inventory"
-ORGANS = ["lung", "kidney", "liver", "heart", "colon"]
+import a429_common as C  # noqa: E402
+
+ORGANS, OUT = C.ORGANS, C.OUT
 MIN_DONORS = 20
 
 # fine type -> list of Census labels merged into it (synonyms only); note on judgement calls
@@ -69,6 +71,14 @@ MERGE = {
         "vascular EC": ["cardiac blood vessel endothelial cell"],
         "neuron": ["neuron", "cardiac neuron"],
     },
+    "breast": {
+        "fibroblast": ["fibroblast", "fibroblast of mammary gland"],
+        "basal-myoepithelial": ["basal-myoepithelial cell of mammary gland", "basal cell"],
+    },
+    "adipose": {},
+    "pancreas": {},
+    "small_intestine": {"goblet": ["goblet cell", "small intestine goblet cell"]},
+    "muscle": {"slow myofibre": ["slow muscle cell", "type I muscle cell"], "fast myofibre": ["fast muscle cell", "type II muscle cell"]},
     "colon": {
         "goblet": ["goblet cell", "intestine goblet cell", "colon goblet cell"],
         "transit amplifying": ["transit amplifying cell", "transit amplifying cell of colon"],
@@ -107,9 +117,16 @@ NOTE = {
     ("colon", "gut absorptive cell"): "absorptive; kept as its own row, pooled with enterocyte / colonocyte only at scoring (H429.2)",
     ("colon", "early colonocyte"): "less differentiated; not merged with colonocyte",
     ("colon", "BEST4+ enterocyte"): "own row",
+    ("breast", "basal cell"): "merged with basal-myoepithelial (mammary basal cells are myoepithelial); ambiguous",
+    ("breast", "fibroblast of mammary gland"): "merged with fibroblast",
+    ("muscle", "type I muscle cell"): "merged with slow muscle cell (synonym)",
+    ("muscle", "type II muscle cell"): "merged with fast muscle cell (synonym)",
+    ("adipose", "preadipocyte"): "adipocyte lineage; parenchyma family kept",
+    ("breast", "leukocyte"): "unspecified immune parent; myeloid family by keyword; own row",
     ("colon", "gastrointestinal tract (lamina propria) macrophage"): "merged with macrophage",
 }
-FAMILY = {"club cell": "parenchyma/epithelial", "mononuclear phagocyte": "myeloid/blood", "kidney interstitial cell": "stromal-vascular",
+FAMILY = {"fibro/adipogenic progenitor cell": "stromal-vascular", "mesenchymal stem cell of adipose tissue": "stromal-vascular",
+          "mesenchymal stem cell": "stromal-vascular", "club cell": "parenchyma/epithelial", "mononuclear phagocyte": "myeloid/blood", "kidney interstitial cell": "stromal-vascular",
           "plasmacytoid dendritic cell": "myeloid/blood", "hepatic pit cell": "lymphocyte"}
 LYMPH_EXTRA = {"hepatic pit cell"}  # liver NK cell of the sinusoid
 
@@ -120,7 +137,8 @@ def fam(c: str) -> str:
 
 def main():
     g = pd.read_parquet(SRC / "census_normal_primary_grouped.parquet")
-    g = g[g.development_stage.map(adult) & g.tissue_general.isin(ORGANS) & (g.cell_type != "unknown")]
+    g = g[g.development_stage.map(adult) & g.tissue_general.isin([C.tissue(o) for o in ORGANS]) & (g.cell_type != "unknown")]
+    g["tissue_general"] = g.tissue_general.map({C.tissue(o): o for o in ORGANS})
     u = g.groupby(["tissue_general", "cell_type", "dataset_id", "donor_id"]).n.sum().reset_index()
     rows = []
     for o in ORGANS:
@@ -149,7 +167,8 @@ def main():
     t.loc[(t.role == "excluded") & (t.family != "lymphocyte") & (t.donors_fine < MIN_DONORS), "note"] = \
         t.note.where(t.note != "", "< 20 donors")
     t = t.sort_values(["organ", "role", "fine_type", "donors_label"], ascending=[True, True, True, False])
-    t.to_csv(OUT / "a429_labels.csv", index=False)
+    OUT.mkdir(parents=True, exist_ok=True)
+    t.to_csv(C.LABELS, index=False)
     s = t[t.enters].groupby(["organ", "role"]).fine_type.nunique().unstack(fill_value=0)
     print(s)
 

@@ -38,13 +38,16 @@ CLOCK = ["ARNTL", "CLOCK", "NPAS2", "PER1", "PER2", "PER3", "CRY1", "CRY2", "NR1
 def gene_list() -> list[str]:
     if PANEL == "a437":
         return pd.read_csv(C.OUT / "a437_panel.csv").gene.tolist()
-    s = pd.read_csv(C.OUT / "a429_sets.csv")
-    g = list(CLOCK)
+    s = pd.read_csv(C.SETS)
+    g = list(CLOCK) + (["NR3C1"] if C.BATCH != "a429" else [])
     seen = set(g)
     for x in s.genes:
         for y in x.split(";"):
             if y not in seen:
                 seen.add(y), g.append(y)
+    nr = C.OUT / f"{C.BATCH}_nr3c1_sets.csv"
+    if nr.exists():
+        g += [y for y in dict.fromkeys(pd.read_csv(nr).gene) if y not in seen and y != "NR3C1"]
     return g
 
 
@@ -118,7 +121,7 @@ def query():
     codes = [p.wait() for p in procs]
     if any(codes):
         raise SystemExit(f"workers failed: {codes}")
-    if PANEL:
+    if PANEL or C.BATCH != "a429":  # chunk-wise pseudobulks (the single merge needs > 30 GB)
         return chunk_pseudobulk()
     genes = gene_list()
     mats, depth, i0s = [], np.zeros(len(req)), []
@@ -139,7 +142,7 @@ def query():
         f"# A429 per-cell counts (cell-type clock map per organ)\n- CELLxGENE Census {C.VERSION} (homo_sapiens, X \"raw\"), "
         f"downloaded {date.today()} via cellxgene_census {cc.__version__}.\n- Query: obs filter tissue_general in {C.ORGANS}, "
         f"is_primary_data, disease == 'normal', adult donors (step 0 rule), Census cell_type in the A429 label table "
-        f"(`paper/exploratory/celltype_organ_atlas/output/a429_labels.csv`, enters), donor's majority assay per organ x dataset, "
+        f"(`{C.LABELS.relative_to(C.HERE.parents[0])}`, enters), donor's majority assay per organ x dataset, "
         f"groups donor x dataset x fine type with >= 50 cells: {len(req)} cells (`cells.parquet`, with all-gene count sum `depth`). "
         f"Reads: contiguous soma_joinid chunks of {CHUNK}, all genes, keeping {len(genes)} genes (14 clock genes + the union of "
         f"the 100 companion sets per organ, `a429_sets.csv`; Census feature_name, BMAL1 -> ARNTL; first occurrence of a symbol).\n"
@@ -172,7 +175,7 @@ def pseudobulk():
         t.to_parquet(C.DEST / f"pseudobulk_{o}.parquet")
         rows.append(t.groupby("compartment").agg(donors=("donor", "nunique"), datasets=("stratum", lambda s: s.str[:8].nunique()),
                                                  cells=("n_cells", "sum")).assign(organ=o).reset_index())
-    pd.concat(rows).to_csv(C.OUT / "a429_pseudobulk_counts.csv", index=False)
+    pd.concat(rows).to_csv(C.OUT / f"{C.BATCH}_pseudobulk_counts.csv", index=False)
     print(pd.concat(rows).to_string())
 
 
@@ -226,9 +229,9 @@ def chunk_pseudobulk():
             "14 clock genes + the union of the 100 companion sets per organ, `a429_sets.csv`")
     (C.DEST / f"PROVENANCE{sfx}.md").write_text(
         f"# A429{sfx} per-cell counts (cell-type clock map per organ)\n- CELLxGENE Census {C.VERSION} (homo_sapiens, X \"raw\"), "
-        f"downloaded {date.today() if PANEL else '2026-11-28/29'} via cellxgene_census {cc.__version__}.\n- Query: obs filter tissue_general in {C.ORGANS}, "
+        f"downloaded {'2026-11-28/29' if C.BATCH == 'a429' and not PANEL else date.today()} via cellxgene_census {cc.__version__}.\n- Query: obs filter tissue_general in {C.ORGANS}, "
         f"is_primary_data, disease == 'normal', adult donors (step 0 rule), Census cell_type in the A429 label table "
-        f"(`paper/exploratory/celltype_organ_atlas/output/a429_labels.csv`, enters), donor's majority assay per organ x dataset, "
+        f"(`{C.LABELS.relative_to(C.HERE.parents[0])}`, enters), donor's majority assay per organ x dataset, "
         f"groups donor x dataset x fine type with >= 50 cells: {len(req)} cells (`cells.parquet`, with all-gene count sum `depth`). "
         f"Reads: contiguous soma_joinid chunks of {CHUNK}, all genes, keeping {len(genes)} genes ({what}; Census "
         f"feature_name, BMAL1 -> ARNTL; first occurrence of a symbol).\n"
@@ -239,7 +242,7 @@ def chunk_pseudobulk():
         f"- Untrusted data: parse only.\n")
     out = pd.concat(rows)
     if not PANEL:
-        out.to_csv(C.OUT / "a429_pseudobulk_counts.csv", index=False)
+        out.to_csv(C.OUT / f"{C.BATCH}_pseudobulk_counts.csv", index=False)
     print(out.to_string(), f"\n{time.time() - t0:.0f}s", flush=True)
 
 

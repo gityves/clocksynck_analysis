@@ -16,11 +16,22 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from step0_feasibility import adult  # noqa: E402
 
-OUT = HERE.parents[0] / "output"
+# Batch (env A429_BATCH): a429 = the five A429 organs; a442 = the A442 replication organs. Organ keys are short names;
+# TISSUE maps them to Census tissue_general.
+BATCH = os.environ.get("A429_BATCH", "a429")
+BATCHES = {"a429": ["lung", "kidney", "liver", "heart", "colon"],
+           "a442": ["breast", "adipose", "pancreas", "small_intestine", "muscle"]}
+TISSUE = {"adipose": "adipose tissue", "small_intestine": "small intestine", "muscle": "musculature"}
+OUT = HERE.parents[0] / "output" / ("" if BATCH == "a429" else BATCH)
 DATA = Path(os.environ.get("SCCC_DATA", "/mnt/max8tb/data/CoPhaser_data/cancer_circadian"))
-DEST = DATA / "cells" / "a429_celltype_map"
+DEST = DATA / "cells" / f"{BATCH}_celltype_map"
 VERSION = "2025-11-08"
-ORGANS = ["lung", "kidney", "liver", "heart", "colon"]
+ORGANS = BATCHES[BATCH]
+LABELS, SETS = OUT / f"{BATCH}_labels.csv", OUT / f"{BATCH}_sets.csv"
+
+
+def tissue(o: str) -> str:
+    return TISSUE.get(o, o)
 MIN_CELLS = 50
 ALIAS = {"BMAL1": "ARNTL", "CHRONO": "CIART", "C1ORF51": "CIART"}
 
@@ -34,7 +45,7 @@ def request(refresh: bool = False) -> pd.DataFrame:
     census = cc.open_soma(census_version=VERSION)
     try:
         obs = census["census_data"]["homo_sapiens"].obs.read(
-            value_filter=f"tissue_general in {ORGANS} and is_primary_data == True and disease == 'normal'",
+            value_filter=f"tissue_general in {[tissue(o) for o in ORGANS]} and is_primary_data == True and disease == 'normal'",
             column_names=["soma_joinid", "dataset_id", "donor_id", "tissue_general", "cell_type", "development_stage",
                           "assay", "suspension_type"]).concat().to_pandas()
     finally:
@@ -42,7 +53,8 @@ def request(refresh: bool = False) -> pd.DataFrame:
     for c in ("dataset_id", "donor_id", "tissue_general", "cell_type", "development_stage", "assay", "suspension_type"):
         obs[c] = obs[c].astype(str)
     obs = obs[obs.development_stage.map(adult)]
-    lab = pd.read_csv(OUT / "a429_labels.csv")
+    obs["tissue_general"] = obs.tissue_general.map({tissue(o): o for o in ORGANS})
+    lab = pd.read_csv(LABELS)
     lab = lab[lab.enters][["organ", "census_cell_type", "fine_type", "role"]]
     m = obs.merge(lab, left_on=["tissue_general", "cell_type"], right_on=["organ", "census_cell_type"])
     n = m.groupby(["organ", "dataset_id", "donor_id", "assay"]).size().reset_index(name="n").sort_values(["n", "assay"])

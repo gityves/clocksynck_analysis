@@ -22,6 +22,7 @@ Outputs (`../output/`): power_types.csv, power_pairs.csv, power_gates.csv (power
 """
 import argparse
 import os
+import sys
 import time
 import warnings
 from itertools import combinations
@@ -39,9 +40,12 @@ from clocksync._core import host as A
 from clocksync.dataset import _centred
 
 HERE = Path(__file__).resolve()
-OUT = Path(os.environ.get("A429_OUT", HERE.parents[1] / "output"))
-DATA = Path(os.environ.get("SCCC_DATA", "/mnt/max8tb/data/CoPhaser_data/cancer_circadian")) / "cells" / "a429_celltype_map"
-ORGANS = ["lung", "kidney", "liver", "heart", "colon"]
+sys.path.insert(0, str(HERE.parent))
+import a429_common as C  # noqa: E402
+
+OUT = Path(os.environ.get("A429_OUT", C.OUT))
+DATA = C.DEST
+ORGANS = C.ORGANS
 MIN_DONORS, N_BOOT, N_SETS_BOOT, Z90 = 10, 30, 25, 1.645
 LIVER_ZONES = ["hepatocyte CL", "hepatocyte MZ", "hepatocyte PP"]
 COLON_PROLIF = ["crypt stem", "transit amplifying"]
@@ -51,7 +55,7 @@ G = {}
 
 
 def labels() -> pd.DataFrame:
-    t = pd.read_csv(OUT / "a429_labels.csv")
+    t = pd.read_csv(C.LABELS)
     return t[t.enters].drop_duplicates(["organ", "fine_type"])[["organ", "fine_type", "family", "role"]]
 
 
@@ -166,7 +170,7 @@ def task(args):
 
 def power(jobs: int):
     t0 = time.time()
-    sets = pd.read_csv(OUT / "a429_sets.csv")
+    sets = pd.read_csv(C.SETS)
     st = dict(pb={}, anchors={}, sets={}, donors={}, nbs=N_SETS_BOOT)
     info = {}
     for o in ORGANS:
@@ -242,7 +246,7 @@ def power(jobs: int):
 
 def score(jobs: int):
     """The 14 clock genes of every organ: gate, fit (200 bootstraps), H429.1 / H429.2 against the companions' band."""
-    sets = pd.read_csv(OUT / "a429_sets.csv")
+    sets = pd.read_csv(C.SETS)
     types, tests = [], []
     for o in ORGANS:
         pb, comps, anc, rule = setup_organ(o)
