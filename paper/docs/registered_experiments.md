@@ -14435,3 +14435,12 @@ would. Rounding to integer counts adds counting noise at low counts. The edit ke
 **Power (stage `power`, before any of these coherences).** Counts per question; for Q1 and Q3 the A441 simulation (uniform-phase clock, D-psi1 size from A440 psi of colon cancer cells, and s = 0.75) at the real designs; a question with pass rate < 0.8 is reported descriptively.
 **Readings (fixed now).** Q1 PASS: "the colon exception is a loss in the cancer cells: their tissue of origin keeps a coherent clock in the same data". Q1 normal also incoherent: "colon epithelium shows no between-patient coherence in these data; the exception is not specific to cancer". Q3 PASS: "colon tumours of the CIN (or MSI) route lose clock coherence more"; otherwise not decided. Never "colon cancer cells have no clock" (A441 limit 1).
 **Code.** `paper/exploratory/A401_cancer_timekeeping/scripts/a445.py` (single cell); bulk Q3 in `paper/exploratory/A428_clock_levels_stress_cn/scripts/a444.py --part colon`.
+**A445 power note (2026-11-29, before any coherence of these units; `A401.../output/a445/power/`, `A428.../output/a445/power/`).**
+Counts: colon cancer cells 71 (8 cohorts); adjacent-normal colon epithelium 61 (5 cohorts); paired 34; copy-number-normal
+tumour epithelium 33; Pelka MMR labels for 26 frame patients (MMRp 16, MMRd 10; on disk, GSE178341 metatables); TCGA
+COAD/READ CIN 328, MSI 63 (purity ESTIMATE: no LUMP for READ). Q2 halves: GSE178341 26, rest 45; one colorectal cohort
+outside the frame (GSE166555, 11 patients, no stromal anchor). Power (200 replicates; "scored" read as pass >= 0.8 at
+both registered scenarios, D-psi1 and s = 0.75): Q1 joint 0.51 / 0.26 (normal alone 0.895 / 0.54; paired 0.55 / 0.325;
+type I paired 0.09, the swap null is not exactly exchangeable); Q3 single cell 0.095 / 0.045 (arms < 20); Q3 bulk 0.855 /
+0.535 (two-sided, lower of the two directions). **No question is scored: Q1, Q2 and Q3 are descriptive** (fails
+uninformative). Code deviation: bulk Q3 in `A428_clock_levels_stress_cn/scripts/a445_bulk.py` (not `a444.py --part colon`).
