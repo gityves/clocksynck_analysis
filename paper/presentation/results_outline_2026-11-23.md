@@ -180,6 +180,7 @@ and it closes the post-mortem objection before the GTEx results of section 3.
 |---|---|---|
 | 2.1 Where the fetal clock-shaped state is | **revised** from `results.md` R4 panel A (below) | `figures/development/` |
 | 2.2 Is it a clock? Only the adrenal holds | **new** (below) | `figures/fetal_clock/` |
+| 2.2b A clock-shaped covariance is not yet a clock: the shape test (methods aside) | **new** (below; user, 2026-11-29) | `figures/fetal_geometry_scheme/` |
 | 2.3 Liver and lung: not current glucocorticoid activity under another name | **new** (below) | `figures/fetal_signal/` |
 
 ## 2.1 Before birth, some organs share a clock-shaped state between individuals; others, at adult power, do not
@@ -264,6 +265,49 @@ post hoc (A338 threshold, A339 lifetime; the minimum-period companion of A339 no
 `exploratory/A243_fetal_organs_pooled/output/l1.csv`; `exploratory/A269_fetal_organs_drive/output/{l1,feasibility_passrates}.csv`;
 `exploratory/A340_fetal_geometry/output/score/verdicts.csv`; `presentation/output/fetal_clock/lead_bounds.csv`;
 `docs/results_preliminary.md` A266, A269, A328, A338, A339, A340.
+
+## 2.2b A clock-shaped covariance is not yet a clock: one slow factor passes the covariance test, the shape test separates it
+
+**Bullets**
+1. The clock genes' gene x gene covariance says whether individuals vary *through* the clock plane (in-phase genes
+   together, antiphase genes opposite). It does not say how they spread *within* it.
+2. One slow factor, a single number per individual times one fixed direction of the clock state, with no time of day,
+   gives a heatmap with the same checkerboard: a clock's covariance is the sum of two such lines 6 h apart (cos(a - b) =
+   cos a cos b + sin a sin b), and one line keeps half of it.
+3. With the human clock genes the half kept can be most of it: their peak times fall into two antiphase groups. In
+   simulation, a line along that axis matches the clock's correlation heatmap (similarity 0.891) better than a real
+   clock sampled 08-18 h (0.855), and reaches a signed coherence of 0.717 (real clock 0.989; fetal values 0.58-0.59).
+4. What separates them is the spread within the plane: a clock sampled across the day fills two dimensions, one
+   factor one (elongation 0.144 vs 0.896-0.972). This is the shape test of 2.2: the fetal states are not one line.
+
+**Figure:** `figures/fetal_geometry_scheme/fetal_geometry_scheme.png` (`scripts/fetal_geometry_scheme.py`; half).
+Columns: no clock, daily clock sampled across the whole day, the same clock at 08-18 h, one slow factor (direction
+6 h). Top: gene x gene covariance of the 14 clock genes ordered by peak time (covariance test: fails / passes / passes /
+passes). Bottom: the same simulated individuals in the clock plane (shape test: round / round / arc / line).
+
+**Tags:** post hoc methods aside (2026-11-29), simulation only, not registered; no data. The registered fetal readout is
+A340 (2.2 panel B).
+
+**Caveats (speaker notes)**
+- Numbers: 200 simulated cohorts of 40 individuals per scenario, gene noise SD 0.5 x the median clock-gene amplitude,
+  GTEx waveform; medians. Parameters chosen for the display; the values move with them.
+- Heatmap similarity = Pearson correlation between the upper triangles of a cohort's Spearman gene x gene correlation
+  matrix and the clock's noise-free one: the comparison behind correlation-heatmap methods such as the clock
+  correlation distance (Shilts, Chen & Hughey 2018, PeerJ; check the paper's exact statistic before citing). Not their
+  implementation.
+- The line's direction matters: along the dominant axis (6-9 h) it mimics the clock; perpendicular to it (3 h)
+  similarity 0.258 and C 0.071. A real slow input need not lie on the dominant axis; the point is that it can.
+- Elongation iota = (l1 - l2) / (l1 + l2) of the in-plane covariance (A340's statistic without its counting-noise
+  terms). With no clock the cloud is elongated too (0.587): noise through the unequal gene weights of the projection.
+  Hence A340's references are noise-matched to each fetal unit, and the shape test is read only after the covariance
+  test passes.
+- Several independent slow factors can fill the plane without a daily rhythm (A340 limitation 1): the shape test
+  excludes one factor, not several.
+- Why it matters beyond the fetus: a heatmap of clock-gene correlations is widely read as "clock intact". It is
+  necessary, not sufficient; rank 2 in the clock plane is the extra condition.
+
+**Source:** `presentation/output/fetal_geometry_scheme/scenarios.csv` (`scripts/fetal_geometry_scheme.py`);
+`docs/results_preliminary.md` A243, A328, A340 (fetal values).
 
 ## 2.3 The fetal liver and lung covariation is not current glucocorticoid activity under another name
 
