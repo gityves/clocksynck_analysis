@@ -469,6 +469,9 @@ def stage_score(args):
     assert pw.exists(), "run the power stage first"
     dec = pd.read_csv(pw).set_index("question")
     scored = {q: bool(dec.scored.get(q, False)) for q in ("Q1", "Q3-sc")}
+    if not any(scored.values()) and not args.descriptive:
+        raise SystemExit("no question is scored by the power stage; --descriptive runs the score stage as descriptive")
+    status = {q: "scored" if v else "descriptive" for q, v in scored.items()}
     n_perm = 200 if args.check else N_PERM_SCORE
     t0 = time.time()
     D = load_designs()
@@ -490,7 +493,7 @@ def stage_score(args):
     pr = Paired(un, uc)
     cn_, cc_ = un.counts(BASE.genes)[pr.in_], uc.counts(BASE.genes)[pr.ic]
     obs, pp = pr.test(cn_, un.depth[pr.in_], cc_, uc.depth[pr.ic], 1000, np.random.default_rng([SEED, 51]))
-    q1 = dict(question="Q1", scored=scored["Q1"], n_normal=un.n, n_cancer=uc.n, n_paired=pr.n, C_normal=arrays["normal"]["C"],
+    q1 = dict(question="Q1", status=status["Q1"], scored=scored["Q1"], n_normal=un.n, n_cancer=uc.n, n_paired=pr.n, C_normal=arrays["normal"]["C"],
               p_normal=rows[1]["p"], normal_clock_specific=rows[1]["clock_specific"], diff_paired=obs, p_paired=pp,
               pass_Q1=bool(rows[1]["pass"] and pp < 0.05),
               C_normal_paired_rows=signed_coherence(pr.u.R @ np.log((cn_ + .5) / un.depth[pr.in_, None]), BASE),
@@ -518,7 +521,7 @@ def stage_score(args):
     nul = ta.null(x14, n_perm, np.random.default_rng([SEED, 54]))
     qa = pooled_q95({k: ta.companions(k, np.random.default_rng([SEED, 55, j])) for j, k in enumerate(("matched", "responsive"), 1)})
     d_obs = c1 - c0
-    q3 = dict(question="Q3-sc", scored=scored["Q3-sc"], n_MMRd=int((1 - lab).sum()), n_MMRp=int(lab.sum()), C_MMRd=c0, C_MMRp=c1, delta=d_obs,
+    q3 = dict(question="Q3-sc", status=status["Q3-sc"], scored=scored["Q3-sc"], n_MMRd=int((1 - lab).sum()), n_MMRp=int(lab.sum()), C_MMRd=c0, C_MMRp=c1, delta=d_obs,
               p_shuffle=float((1 + np.sum(np.abs(nul) >= abs(d_obs))) / (1 + len(nul))),
               matched_q95_abs_delta=qa["matched"]["delta_abs"], responsive_q95_abs_delta=qa["responsive"]["delta_abs"],
               above_both=bool(abs(d_obs) > qa["matched"]["delta_abs"] and abs(d_obs) > qa["responsive"]["delta_abs"]))
@@ -538,6 +541,7 @@ def main():
     ap.add_argument("--stage", choices=("power", "score"), required=True)
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--smoke", action="store_true", help="4 replicates, output/a445/power_smoke")
+    ap.add_argument("--descriptive", action="store_true", help="score stage: run although the power stage scored no question (status = descriptive)")
     ap.add_argument("--check", action="store_true", help="score code check: clock genes scrambled, 200 permutations")
     args = ap.parse_args()
     args.jobs = min(args.jobs, 6)

@@ -11279,3 +11279,22 @@ own unaligned clock-shaped scatter; not separated). What it shows: cancer-cell c
 than fibroblast coherence (0.76 vs 0.53 retained), and about 0.10 of the cancer-cell C goes with the host. It does not show
 directly that the cancer-cell clock shape is off the patient's time; that rests on A440 (|z|^2 near 0).
 <!-- src: paper/exploratory/A401_cancer_timekeeping/output/a441/resid/{tests,per_cancer,dropped}.csv -->
+
+## A445 (scored 2026-11-29 as DESCRIPTIVE (no question met power, power note); BLIND for every coherence of these units; one run per part after a scrambled code check): in the same colon frames, normal colon epithelium is coherent (C 0.743) and copy-number-normal tumour epithelium too (0.632), while the cancer cells are not (0.016); the paired difference does not reach p < 0.05; MSI and CIN tumours do not differ
+| unit / contrast | n | C or Delta | p | matched / responsive q95 |
+|---|---|---|---|---|
+| colon cancer cells (A441 frame) | 71 | 0.016 | 0.30 | 0.258 / 0.322 |
+| adjacent-normal colon epithelium | 61 | 0.743 | 0.0002 | 0.329 / 0.335 |
+| copy-number-normal tumour epithelium | 33 | 0.632 | 0.004 | 0.394 / 0.418 |
+| Q1 paired, C_normal - C_cancer (0.622 vs 0.015) | 34 | 0.607 | 0.071 (swap; type I 0.09) | - |
+| Q2 GSE178341 half / rest / GSE166555 (outside frame) | 26 / 45 / 11 | -0.087 / 0.076 / 0.258 | 0.42 / 0.31 / 0.12 | 0.284 / 0.292 / 0.373 (matched) |
+| Q3 single cell, MMRp - MMRd (-0.336 vs 0.112) | 16 / 10 | -0.448 | 0.38 | abs q95 0.709 / 0.767 |
+| Q3 bulk TCGA, CIN - MSI (0.568 vs 0.689) | 328 / 63 | -0.121 | 0.42 | abs q95 0.597 / 0.399 |
+**Reading (descriptive).** The colon exception replicates in both cohort halves and is not a property of colon epithelium
+in these data: adjacent-normal and copy-number-normal tumour epithelium of the same cohorts carry a coherent clock, the
+cancer cells none. The within-patient contrast is large (0.61) but undecided at 34 patients (p 0.071, liberal null; joint
+power 0.51). Mismatch-repair route does not explain it (single cell underpowered; bulk CIN and MSI tumours both coherent,
+C 0.57 / 0.69, mostly stromal signal in bulk). The 11-patient cohort outside the frame is weakly positive (0.258, inside
+companions). Wording: "in colon, the loss of between-patient clock coherence is seen in the cancer cells and not in
+normal or copy-number-normal epithelium of the same tumours (descriptive)"; never "colon cancer cells have no clock".
+<!-- src: paper/exploratory/A401_cancer_timekeeping/output/a445/score/{units,q1,q2,q3_sc}.csv; paper/exploratory/A428_clock_levels_stress_cn/output/a445/score/q3_bulk.csv -->

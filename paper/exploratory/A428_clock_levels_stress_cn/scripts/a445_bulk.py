@@ -125,6 +125,8 @@ def stage_score(args):
     pw = OUT / "power" / "decision.csv"
     assert pw.exists(), "run the power stage first"
     scored = bool(pd.read_csv(pw).set_index("question").scored.get("Q3-bulk", False))
+    if not scored and not args.descriptive:
+        raise SystemExit("Q3-bulk is not scored by the power stage; --descriptive runs it as descriptive")
     n_perm = 200 if args.check else Q.N_PERM_SCORE
     t0 = time.time()
     G = build()
@@ -136,7 +138,7 @@ def stage_score(args):
     nul = ta.null(x14, n_perm, np.random.default_rng([Q.SEED, 71]))
     qa = Q.pooled_q95({k: ta.companions(k, np.random.default_rng([Q.SEED, 70, j])) for j, k in enumerate(("matched", "responsive"), 1)})
     d = c1 - c0
-    r = dict(question="Q3-bulk", scored=scored, n_MSI=int((1 - ta.lab).sum()), n_CIN=int(ta.lab.sum()), C_MSI=c0, C_CIN=c1, delta=d,
+    r = dict(question="Q3-bulk", status="scored" if scored else "descriptive", scored=scored, n_MSI=int((1 - ta.lab).sum()), n_CIN=int(ta.lab.sum()), C_MSI=c0, C_CIN=c1, delta=d,
              p_shuffle=float((1 + np.sum(np.abs(nul) >= abs(d))) / (1 + len(nul))), null_sd=float(nul.std()),
              matched_q95_abs_delta=qa["matched"]["delta_abs"], responsive_q95_abs_delta=qa["responsive"]["delta_abs"],
              matched_q95_C_MSI=qa["matched"]["c0"], matched_q95_C_CIN=qa["matched"]["c1"],
@@ -153,6 +155,7 @@ def main():
     ap.add_argument("--stage", choices=("power", "score"), required=True)
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--descriptive", action="store_true", help="run although the power stage did not score Q3-bulk (status = descriptive)")
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args()
     args.jobs = min(args.jobs, 6)
