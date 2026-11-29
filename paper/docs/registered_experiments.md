@@ -14254,3 +14254,14 @@ output `output/a439/`.
   iota 0.414 / 0.555 / 0.677 reproduce A328 part a, A243 and A340. Code check (clock genes permuted): iota inside the
   no-clock range in all three readouts.
 - Scored as registered.
+
+### A439 power note (2026-11-29, before any score; `a439.py --stage power`, 3 min, peak 16 GB; `output/a439/{power,counts}.csv`; companions and Delta_mal only)
+Counts (cohorts >= 4 patients): D2 17 cohorts / 145 patients, D3f 16 / 93, D3e 14 / 101, E 11 / 108; DiD (D2 and D3f) 8 / 40;
+E and D2 10 / 76; D3e and D2 8 / 41. Delta_mal (log2, IEG-adjusted, NOT BLIND) -0.533 (-0.789 to -0.278), unadjusted -0.894.
+- **H439.1 not scored:** DiD companion SD 0.162 (median -0.117) on 40 patients, MDE 0.404 > |Delta_mal| / 2 = 0.267; reported
+  descriptively.
+- **H439.2 scored:** R_fib on the DiD patients (Delta_mal there -0.749), expected half-width 0.247 < 0.5.
+- **H439.3 scored:** R_E on E and D2 (76 patients; Delta_mal there -0.552), expected half-width 0.266 < 0.5.
+Fixed now: numerator and denominator of each ratio on the same patients (cohorts with >= 4 such patients); R_endo on D3e and
+D2. Companion medians are not 0 (a general expression shift between the compared samples); the DiD and the ratios are
+reported beside their companion values.
