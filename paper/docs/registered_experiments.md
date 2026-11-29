@@ -14425,6 +14425,15 @@ would. Rounding to integer counts adds counting noise at low counts. The edit ke
 **Readings (fixed now).** H444.1 PASS: "tumours whose cells have divided more express a less coherent clock" (bulk; cancer cells and stroma not separated: limit 1). H444.2 / H444.3 PASS: the same within cancer cells, for copy-number evolution / for proliferation rate. FAIL with power: "division history (or copy-number evolution, proliferation) does not erode clock organisation at the size tested". A positive Delta from lower amplitude alone counts (C is a coherence); amplitude and noise are not separated.
 **Limits.** (1) Bulk C mixes cancer and stromal clocks; purity is a covariate but the cancer-cell share of C is not isolated. (2) epiTOC2 is a bulk, purity-sensitive estimate. (3) The c_HIGH / c_LOW split is a copy-number proxy; it is not epiTOC2. (4) Median splits halve n; C differences are noisy.
 **Code.** `paper/exploratory/A428_clock_levels_stress_cn/scripts/a444.py` (Part A); `paper/exploratory/A401_cancer_timekeeping/scripts/a444_sc.py` (Part B).
+**A444 power note (2026-11-29, before any group coherence; `A428.../output/a444/power/`, `A401.../output/a444/power/`).**
+Part A: 12 projects, 4,849 tumours (KICH < 40 per group excluded); pooled companion Delta q95 0.097 matched / 0.098
+responsive; pass 1.00 at the registered scenario (mean Delta 0.467), type I 0.05: **H444.1 scored.** Part B1: 14 cancers,
+424 split patients; companion q95 0.109 / 0.130; pass 0.565, type I 0.115 (the half-swap null is liberal: c_HIGH halves
+are 2-3x deeper than c_LOW): **H444.2 descriptive.** B2: per-cell S / G2M scores are not cached (re-reading every raw
+source would be needed): **H444.3 not run.** Choices left open: strata = sequencing plate, falling back to tissue source
+site then "other" below 20 tumours (no "collapsed plate" rule exists in the A138 builder); epiTOC2 and LUMP recomputed
+from raw methylation with the A435 formulas (`cache_a444`); per-group C by `development.adjust` + `coherence` within each
+group (identical to the `l1_test` statistic; the per-group permutation p is not used by the decision).
 
 ## A445 (2026-11-29, user: "Okay let's try to solve these two points", after A441 (post hoc per-cancer: colon cancer cells C 0.016, 71 patients, matched q95 0.226; per-cancer power against the drifted-clock scenario 0.68); staged: power, then one scoring run; **NOT BLIND**: A441 per-cancer C (all cancers), A431 / A432 (clock-gene levels of colon cancer cells vs adjacent-normal epithelium: design 34 patients, 4 cohorts), A427 subtype contrast tables (COAD MSI vs CIN, gain only), A440 Part B COAD (c_HIGH / c_LOW z2, psi); **BLIND**: the coherence C of adjacent-normal or tumour-sample normal colon epithelium, of colon cancer cells by mismatch-repair status, and of TCGA / CPTAC colon tumours split by MSI): why do colon cancer cells show no coherent clock?
 **Status.** The colon exception was found post hoc (per-cancer row after the pooled A441 test), and colon alone had 0.68 power: the first question is whether it is real.
