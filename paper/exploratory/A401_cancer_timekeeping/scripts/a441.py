@@ -103,7 +103,8 @@ class Unit:
         self.base = np.argsort(codes, kind="stable")
         Z = pd.get_dummies(pd.Series(self.stratum), drop_first=True).to_numpy(float).reshape(self.n, -1)
         if extra is not None:
-            Z = np.column_stack([Z, extra - extra.mean()])
+            extra = np.asarray(extra, float).reshape(self.n, -1)
+            Z = np.column_stack([Z, extra - extra.mean(0)])
         Z = Z[:, np.ptp(Z, 0) > 0] if Z.size else Z
         M = np.column_stack([np.ones(self.n), Z])
         self.k = M.shape[1]
@@ -311,14 +312,15 @@ def stage_power(args):
 
 # ---- score (written, not run) ------------------------------------------------------------------------------------------
 
-def unit_arrays(u: Unit, wf, k: int, n_perm: int, logo: bool = True) -> dict:
+def unit_arrays(u: Unit, wf, k: int, n_perm: int, logo: bool = True, seed=None) -> dict:
     """Observed C, within-stratum permutation null, companion C of both families and the leave-one-gene-out range
     of one unit; seeds [441, k, 0 / 1 / 2] as `development.l1_test`."""
+    seed = seed or [SEED, k]
     y = u.adjusted(u.counts(wf.genes))
     C = signed_coherence(y, wf)
-    d = dict(C=C, null=u.perm_null(y, wf, n_perm, np.random.default_rng([SEED, k, 0])), n=u.n)
+    d = dict(C=C, null=u.perm_null(y, wf, n_perm, np.random.default_rng([*seed, 0])), n=u.n)
     for j, kind in enumerate(("matched", "responsive"), 1):
-        d[kind] = u.companions(wf, kind, np.random.default_rng([SEED, k, j]))
+        d[kind] = u.companions(wf, kind, np.random.default_rng([*seed, j]))
     if logo:
         lo = {g: signed_coherence(u.adjusted(u.counts(wf.drop([g]).genes)), wf.drop([g])) for g in wf.genes}
         d["logo_min"], d["logo_max"], d["logo_min_gene"] = min(lo.values()), max(lo.values()), min(lo, key=lo.get)
@@ -409,9 +411,113 @@ def stage_score(args):
     log(f"done {(time.time() - t0) / 60:.1f} min")
 
 
+# ---- resid: post hoc check, host state appended to the covariates ------------------------------------------------------------
+
+def load_anchors(args) -> pd.DataFrame:
+    """Stromal anchor rows (14 clock genes) of every cancer's patients, cached in output/a441/cache[_smoke]/anchors.parquet."""
+    cache = OUT / ("cache_smoke" if args.smoke else "cache")
+    f = cache / "anchors.parquet"
+    if f.exists():
+        return pd.read_parquet(f)
+    frames, donors, _ = U.pool_sources(args, cache)
+    from joblib.externals.loky import get_reusable_executor
+    get_reusable_executor().shutdown(wait=True)
+    cancer_of = donors.set_index("donor").cancer
+    A = pd.concat([x[x.compartment.isin(U.ANCH)][META + list(BASE.genes)] for x in frames.values()], ignore_index=True)
+    A["cancer"] = A.donor.map(cancer_of)
+    A = A[A.cancer.notna()].reset_index(drop=True)
+    A.to_parquet(f)
+    return A
+
+
+def host_states(A: pd.DataFrame, c: str) -> dict:
+    """Host posterior means (complex f, `Dataset.host`) of cancer c: {'full': all anchor classes with >= 5 patients (the A401
+    host, for cancer cells), 'loo': without fibroblasts (for tumour fibroblasts)}; None where < 2 classes."""
+    Gc = A[A.cancer == c]
+    classes = [a for a in U.ANCH if Gc[Gc.compartment == a].donor.nunique() >= 5]
+    out = {}
+    if len(classes) < 2:
+        return out
+    tab = Gc[Gc.compartment.isin(classes)][META + list(BASE.genes)].reset_index(drop=True)
+    import clocksync as cs
+    ds = cs.Dataset(tab, anchors=classes, waveform=BASE, mixed_strata=True)
+    out["full"] = ds.host()
+    loo = [a for a in classes if a != FIB]
+    if FIB in classes and len(loo) >= 2:
+        out["loo"] = ds.host(anchors=loo)
+    elif FIB not in classes:
+        out["loo"] = out["full"]  # fibroblasts were not an anchor: the host is already free of them
+    return out
+
+
+def stage_resid(args):
+    out = OUT / ("resid_check" if args.check else "resid")
+    out.mkdir(parents=True, exist_ok=True)
+    global N_PERM_SCORE
+    if args.check:
+        N_PERM_SCORE = 200
+    t0 = time.time()
+    units, _ = load_units(args)
+    A = load_anchors(args)
+    allc = sorted(units)
+    if args.check:
+        units = {c: {k: scramble(g, i) for k, g in f.items()} for i, (c, f) in enumerate(units.items())}
+    P = pd.read_csv(OUT / "power" / "patients.csv")
+    sc = pd.read_csv(OUT / "score" / "per_cancer.csv")
+    sc = sc[(sc.readout.astype(str) == "14") & (sc.covariate == "plain")].set_index(["unit", "cancer"])
+    st = pd.read_csv(OUT / "score" / "tests.csv")
+    st = st[(st.readout.astype(str) == "14") & (st.covariate == "plain")].set_index("unit")
+    res, drop = {}, []
+    for c in sorted(set(P[P.enters_cancer_cells | P.enters_fibroblast].cancer)):
+        hs = host_states(A, c)
+        for name, key, flag, hk in (("cancer_cells", "mal", "enters_cancer_cells", "full"), ("fibroblast", "fib", "enters_fibroblast", "loo")):
+            if not P.set_index("cancer").loc[c, flag] or key not in units[c]:
+                continue
+            G = units[c][key]
+            h = hs.get(hk)
+            keep = G.donor.isin(h.index) if h is not None else pd.Series(False, index=G.index)
+            drop.append(dict(unit=name, cancer=c, n=len(G), with_host=int(keep.sum()), dropped=int((~keep).sum())))
+            if keep.sum() < 8:
+                continue
+            G = G[keep].reset_index(drop=True)
+            f = h.loc[G.donor, ["x", "y"]].to_numpy(float)
+            k = allc.index(c)
+            res[(name, "resid", c)] = unit_arrays(Unit(G, extra=f), BASE, k, N_PERM_SCORE, logo=False, seed=[SEED, 9, k])
+            res[(name, "same", c)] = unit_arrays(Unit(G), BASE, k, N_PERM_SCORE, logo=False, seed=[SEED, 10, k])
+            log(f"{name} {c}: n={len(G)} C_resid={res[(name, 'resid', c)]['C']:.3f} C_same={res[(name, 'same', c)]['C']:.3f} "
+                f"({(time.time() - t0) / 60:.1f} min)")
+    D = pd.DataFrame(drop)
+    D.to_csv(out / "dropped.csv", index=False)
+    rows, per = [], []
+    for name in ("cancer_cells", "fibroblast"):
+        cl = sorted(c for (n_, v_, c) in res if (n_, v_) == (name, "resid"))
+        if not cl:
+            continue
+        r = pooled_test({c: res[(name, "resid", c)] for c in cl}, cl)
+        s_ = pooled_test({c: res[(name, "same", c)] for c in cl}, cl)
+        rows.append(dict(unit=name, covariate="host (Re f, Im f)", **r, C_over_C_same=r["C"] / s_["C"], C_score=st.loc[name, "C"],
+                         C_over_C_score=r["C"] / st.loc[name, "C"]))
+        rows.append(dict(unit=name, covariate="stratum only, same patients", **s_))
+        for c in cl:
+            a, b = res[(name, "resid", c)], res[(name, "same", c)]
+            per.append(dict(unit=name, cancer=c, n=a["n"], n_dropped=int(D[(D.unit == name) & (D.cancer == c)].dropped.iloc[0]),
+                            C_resid=a["C"], p_resid=pval(a["C"], a["null"]), matched_q95=np.quantile(a["matched"], .95),
+                            matched_pct=100 * np.mean(a["matched"] < a["C"]), responsive_q95=np.quantile(a["responsive"], .95),
+                            responsive_pct=100 * np.mean(a["responsive"] < a["C"]), C_same=b["C"], p_same=pval(b["C"], b["null"]),
+                            C_score=sc.loc[(name, c), "C"] if (name, c) in sc.index else np.nan))
+    T, Pc = pd.DataFrame(rows), pd.DataFrame(per)
+    Pc["C_resid_over_C_same"] = Pc.C_resid / Pc.C_same
+    Pc["C_resid_over_C_score"] = Pc.C_resid / Pc.C_score
+    T.to_csv(out / "tests.csv", index=False)
+    Pc.to_csv(out / "per_cancer.csv", index=False)
+    pd.set_option("display.width", 250, "display.max_columns", 40)
+    log("dropped\n" + D.to_string(index=False) + "\ntests\n" + T.round(4).to_string(index=False) + "\nper cancer\n" + Pc.round(3).to_string(index=False))
+    log(f"done {(time.time() - t0) / 60:.1f} min")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--stage", choices=("power", "score"), required=True)
+    ap.add_argument("--stage", choices=("power", "score", "resid"), required=True)
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--genome-jobs", type=int, default=2)
     ap.add_argument("--smoke", action="store_true", help="2 GEO + 1 Census source, 4 replicates")
@@ -421,7 +527,7 @@ def main():
     args = ap.parse_args()
     limit_threads(1)
     OUT.mkdir(parents=True, exist_ok=True)
-    (stage_power if args.stage == "power" else stage_score)(args)
+    {"power": stage_power, "score": stage_score, "resid": stage_resid}[args.stage](args)
 
 
 if __name__ == "__main__":

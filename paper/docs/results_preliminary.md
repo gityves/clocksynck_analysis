@@ -11265,3 +11265,17 @@ fibroblasts, pooled and per cancer, with companion q95, and the retained share C
 their own time: cancer-cell C largely retained, fibroblast C strongly reduced (their shape is the patient's time). Two
 covariates cost little; a fibroblast C that is not reduced would mean the host leaves aligned shape behind and the check
 is not informative.
+**A441 post hoc check, result (7.2 min; `output/a441/resid/`).** Host-residual coherence, pooled:
+| unit | patients | C, strata only (same patients) | C, host removed | retained | companion q95 (matched / responsive), host removed |
+|---|---|---|---|---|---|
+| cancer cells (16 cancers) | 631 | 0.432 | 0.329 | 0.76 | 0.017 / 0.052 |
+| tumour fibroblasts (12 cancers) | 382 | 0.775 | 0.414 | 0.53 | 0.086 / 0.147 |
+Fibroblasts lose patients without a leave-one-out host (488 -> 382; HNSC lost). Per cancer, cancer cells retain 0.53
+(KIRC) to 1.0 (LIHC) (BLCA undefined, C near 0); fibroblasts range from -0.41 (BRCA) and 0.17-0.32 (LUSC, lung_mixed,
+THCA) to 0.91-0.94 (COAD, LUAD, ESCA). **Reading.** By the criterion fixed before running, the check is only partly
+informative: removing the host halves the fibroblast coherence rather than removing it, so the host leaves clock-shaped
+variance behind (a noisy host from 2-3 classes removes only part of the aligned signal, and fibroblasts also carry their
+own unaligned clock-shaped scatter; not separated). What it shows: cancer-cell coherence is less tied to the patient's host
+than fibroblast coherence (0.76 vs 0.53 retained), and about 0.10 of the cancer-cell C goes with the host. It does not show
+directly that the cancer-cell clock shape is off the patient's time; that rests on A440 (|z|^2 near 0).
+<!-- src: paper/exploratory/A401_cancer_timekeeping/output/a441/resid/{tests,per_cancer,dropped}.csv -->
