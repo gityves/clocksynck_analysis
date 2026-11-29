@@ -14405,3 +14405,12 @@ at s = 0.5 all <= 0.17. **H441.1 is not scored** (0.515 < 0.8): it is reported d
 Choices left open by the registration: psi of cancer cells = mean of the A440 c_HIGH / c_LOW psi (LUSC: median of the
 others, 1.65); D-psi clock radius sqrt(2 psi), i.e. total in-plane variance 2 psi (the unaligned scatter of clocksync's
 model), not psi; simulated passes use the real-data companion q95.
+**A441 amendment (2026-11-29, user: "Yes change it"; written after the power note and before any coherence of the units;
+the decision rule changes because of the power result, so it is labelled as such).** H441.1 is decided against scenario
+D-psi, the alternative the question names ("the loud unaligned scatter of cancer cells is a drifted clock"), instead of
+s = 0.5. The D-psi simulation is rerun with the literal registered size: a uniform-phase clock of total in-plane variance
+psi (radius sqrt(psi); same seeds stream with a new scenario index, 200 replicates, same thresholds). **H441.1 is scored if
+the pooled pass rate at that size is >= 0.8**; otherwise it stays descriptive. Statistic, companions and readings are
+unchanged, except the FAIL reading: "the loud unaligned clock-gene variation of cancer cells is not mainly a drifted clock
+(pooled power >= 0.8 against that); a clock weaker than about 3/4 of adult amplitude is not excluded (pooled pass 0.99 at
+0.75, 0.515 at 0.5)".
