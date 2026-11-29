@@ -11256,3 +11256,12 @@ Limits: the |z|^2 of A440 was fitted on the c_HIGH / c_LOW halves, not on these 
 aligned to the patient is not measured here (a host-residual coherence would; post hoc); within-tumour desynchrony between
 cells is invisible; C is a coherence, so "half of fibroblasts" is not an amplitude ratio.
 <!-- src: paper/exploratory/A401_cancer_timekeeping/output/a441/{power/decision.csv,power/power_dpsi1.csv,score/tests.csv,score/per_cancer.csv,score/c_ratio.csv,score/geometry.csv} -->
+**A441 post hoc check (defined 2026-11-29 after the A441 score, before it is run; user: "Yes go ahead").** How much of the
+cancer-cell coherence is aligned to the patient's time? Per cancer, the A401 host of the cancer's frame (`cs.Dataset`,
+same stromal anchors, 14 genes; for tumour fibroblasts the leave-one-out host without fibroblasts) gives each patient's
+host posterior mean f (complex); Re f and Im f are appended to the `adjust` covariates of `l1_test` (companions under the
+same adjustment, 10,000 permutations, seeds as A441 with a new stream). Reported: host-residual C of cancer cells and
+fibroblasts, pooled and per cancer, with companion q95, and the retained share C_resid / C. Expected if cancer cells keep
+their own time: cancer-cell C largely retained, fibroblast C strongly reduced (their shape is the patient's time). Two
+covariates cost little; a fibroblast C that is not reduced would mean the host leaves aligned shape behind and the check
+is not informative.
