@@ -14236,3 +14236,21 @@ downstream signalling not separated). H439.1 holds but R_fib is not below 0.5: t
 most in cancer cells. H439.1 fails with power: the deficit is not cancer-cell-specific (a tumour-sample or local effect).
 **Code:** `paper/exploratory/A428_clock_levels_stress_cn/scripts/a439.py --stage power|score` (reusing a431 / a432 / a433);
 output `output/a439/`.
+
+### A438 power note (2026-11-29; `A438_fetal_composition/scripts/power_a438.py`, `output/power/{c_passrates,iota_decisions,composition_summary}.csv`; no adjusted fetal C or iota computed)
+- Composition: every registered class kept in every unit (all markers kept except CD68 in the Cardoso liver, mean count
+  < 5). The 3 primary components carry 0.794 (del Valle, C design), 0.717 (pooled liver), 0.784 (del Valle, iota
+  design) and 0.732 (Cardoso liver) of the class-score variance; the 3 / 5 genome components 0.41-0.56 / 0.52-0.64.
+- C power (3 standard-normal columns appended, 200 adult subsamples, 500 permutations), pass rate at 0.75 of the adult
+  clock: `dv:all` 0.995, `dv:core` 0.995, `liver:all` 0.995 (at 0.5: 0.645, 0.835, 0.345; shuffled 0.075, 0.085,
+  0.030): **all three decidable**.
+- iota power under the augmented Z (adjusted fetal per-gene residual variance, median: del Valle 0.067, liver 0.142),
+  q95(daily) / q05(line) at 0.75: del Valle 14 genes 0.396 / 0.972, core 0.461 / 0.902, liver 14 genes 0.530 / 0.946:
+  **separated, decidable**; liver core 0.590 / 0.480 not decidable (not scored, as in A340).
+- Implementation choices fixed before scoring: composition columns are built per readout (the pooled A243 liver and
+  the Cardoso liver are different units); genome components rank genes by variance after residualisation on the readout
+  covariates, using genes present in every cohort; the iota sensitivities (s1-s3) are placed against the primary
+  references (approximate, flagged in the table). Reproduction guard (unadjusted path): C 0.592 / 0.803 / 0.583 and
+  iota 0.414 / 0.555 / 0.677 reproduce A328 part a, A243 and A340. Code check (clock genes permuted): iota inside the
+  no-clock range in all three readouts.
+- Scored as registered.
