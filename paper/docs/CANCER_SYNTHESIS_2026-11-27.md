@@ -322,6 +322,7 @@ cells) is not decided: glucocorticoid responsiveness relative to the same person
 signal cannot be tested with relative scores.
 
 | Purity paradox: stromal vs immune split; single-cell decomposition | A440 | Bulk gain follows neither stromal (0.018, H440.1 FAIL; scenario slope 0.147) nor immune fraction (TCGA, CPTAC-3); cancer cells outside LUAD loud but unaligned (z^2 ~ 0, psi 2-6x fibroblasts) (B / C) |
+| Cancer cells alone: is their clock-gene variation clock-shaped? | A441 | Yes: pooled coherence 0.432 (16 cancers, 631 patients; companions q95 0.03; fibroblasts 0.806), robust to stromal ambient RNA; 8 / 16 cancers on their own (post hoc), none in COAD. With A440: cancer cells keep a clock of their own, off the patient's time |
 
 **Tension to state in the chapter (A424, A138, A440).** Bulk clock gain does not follow tumour composition, yet single cells
 locate the aligned signal in the stroma. Open: weakly aligned cancer-cell signal summed in bulk, or a tumour-normal shared

@@ -49,7 +49,7 @@ N_REP = 200
 N_PERM_SCORE = 10_000
 N_PERM_SIM = 500  # permutations per simulated replicate (p resolution 1/501; the registration fixes none for the power stage)
 SCALES = (0.0, 0.25, 0.5, 0.75, 1.0)
-SCENARIOS = [("s", s) for s in SCALES] + [("Dpsi", np.nan)]
+SCENARIOS = [("s", s) for s in SCALES] + [("Dpsi", np.nan), ("Dpsi1", np.nan)]  # Dpsi1: A441 amendment, total variance psi
 AMBIENT = ["COL1A1", "COL1A2", "COL3A1", "DCN", "PECAM1", "VWF", "PTPRC"]
 log = U.log
 
@@ -161,7 +161,7 @@ def simulate_counts(u: Unit, scenario, scale, psi, rng, wf=BASE) -> np.ndarray:
     idx = np.empty_like(pos)
     idx[u.base] = pos
     perm = np.round(frac[idx, np.arange(G)] * u.depth[:, None])
-    r = np.sqrt(2 * psi) if scenario == "Dpsi" else scale
+    r = np.sqrt(2 * psi) if scenario == "Dpsi" else np.sqrt(psi) if scenario == "Dpsi1" else scale
     if r == 0:
         return perm
     phi = rng.uniform(0, 2 * np.pi, u.n)
@@ -229,7 +229,7 @@ def stage_power(args):
         fcancers = [c for c in fcancers if c in args.only]
     # companions on the real data (non-clock genes only)
     crow, comp = [], {}
-    for name, key, cl in (("cancer_cells", "mal", cancers), ("fibroblast", "fib", fcancers)):
+    for name, key, cl in () if args.scenario else (("cancer_cells", "mal", cancers), ("fibroblast", "fib", fcancers)):
         w = np.array([units[c][key].donor.nunique() for c in cl], float)
         per = {kind: [] for kind in ("matched", "responsive")}
         for c in cl:
@@ -246,8 +246,13 @@ def stage_power(args):
                              q05=np.quantile(pv, .05), q95=np.quantile(pv, .95), max=pv.max()))
             comp[(name, kind)] = float(np.quantile(pv, .95))
         log(f"companions {name}: {len(cl)} cancers, {(time.time() - t0) / 60:.1f} min")
-    Cm = pd.DataFrame(crow)
-    Cm.to_csv(out / "companions.csv", index=False)
+    if args.scenario:  # amendment rerun: thresholds of the registered power run (companions.csv, same seeds)
+        Cm = pd.read_csv(out / "companions.csv")
+        comp = {(u, f): float(Cm[(Cm.unit == u) & (Cm.cancer == "pooled") & (Cm.family == f)].q95.iloc[0])
+                for u in ("cancer_cells", "fibroblast") for f in ("matched", "responsive")}
+    else:
+        Cm = pd.DataFrame(crow)
+        Cm.to_csv(out / "companions.csv", index=False)
     log("companions\n" + Cm[Cm.cancer == "pooled"].round(4).to_string(index=False))
     q95 = {c: dict(matched=float(Cm[(Cm.unit == "cancer_cells") & (Cm.cancer == c) & (Cm.family == "matched")].q95.iloc[0]),
                    responsive=float(Cm[(Cm.unit == "cancer_cells") & (Cm.cancer == c) & (Cm.family == "responsive")].q95.iloc[0]))
@@ -265,7 +270,8 @@ def stage_power(args):
     _S.update(cancers=cancers, units=uu, psi=psi, q95=q95, w=np.array([uu[c].n for c in cancers], float),
               pq95=dict(matched=comp[("cancer_cells", "matched")], responsive=comp[("cancer_cells", "responsive")]))
     n_rep = 4 if args.smoke else N_REP
-    tasks = [(si, r) for r in range(n_rep) for si in range(len(SCENARIOS))]
+    keep = [i for i, (a, _) in enumerate(SCENARIOS) if (a == args.scenario if args.scenario else a != "Dpsi1")]
+    tasks = [(si, r) for r in range(n_rep) for si in keep]
     res = []
     with Pool(args.jobs) as pool:
         for i, r in enumerate(pool.imap_unordered(sim_task, tasks, chunksize=1)):
@@ -274,11 +280,21 @@ def stage_power(args):
                 log(f"simulations {i + 1}/{len(tasks)} ({(time.time() - t0) / 60:.1f} min)")
     R = pd.DataFrame(res)
     R["pass"] = (R.p < 0.05) & R.above_q95
-    R["scenario"] = np.where(R.scenario == "s", "s=" + R.scale.astype(str), "D-psi")
-    R.to_csv(out / "replicates.csv", index=False)
+    R["scenario"] = np.where(R.scenario == "s", "s=" + R.scale.astype(str), R.scenario.replace({"Dpsi": "D-psi", "Dpsi1": "D-psi1"}))
+    R.to_csv(out / ("replicates_dpsi1.csv" if args.scenario else "replicates.csv"), index=False)
     Pw = R.groupby(["cancer", "scenario"]).agg(n_rep=("rep", "size"), mean_C=("C", "mean"), p_lt_05=("p", lambda x: (x < .05).mean()),
                                               above_q95=("above_q95", "mean"), pass_rate=("pass", "mean")).reset_index()
     Pw["n_patients"] = Pw.cancer.map({**{c: uu[c].n for c in cancers}, "pooled": int(_S["w"].sum())})
+    if args.scenario:
+        Pw.to_csv(out / "power_dpsi1.csv", index=False)
+        D = pd.read_csv(out / "decision.csv")
+        D["pooled_pass_dpsi1"] = float(Pw[Pw.cancer == "pooled"].pass_rate.iloc[0])
+        D["h441_1_scored_s0_5_rule"] = D.h441_1_scored
+        D["h441_1_scored"] = bool(D.pooled_pass_dpsi1.iloc[0] >= 0.8)
+        D.to_csv(out / "decision.csv", index=False)
+        log("power dpsi1\n" + Pw.round(3).to_string(index=False) + "\n" + D.T.to_string())
+        log(f"done {(time.time() - t0) / 60:.1f} min")
+        return
     Pw.to_csv(out / "power.csv", index=False)
     pool_ = Pw[Pw.cancer == "pooled"].set_index("scenario")
     at = pool_.loc["s=0.5", "pass_rate"]
@@ -321,12 +337,26 @@ def pooled_test(arr: dict, cancers: list[str]) -> dict:
     return row
 
 
+def scramble(G: pd.DataFrame, seed: int) -> pd.DataFrame:
+    """Code check: every clock gene permuted independently across patients within stratum (no real clock structure left)."""
+    G = G.copy()
+    rng = np.random.default_rng([SEED, 8, seed])
+    for _, ix in G.groupby("stratum").indices.items():
+        for g in BASE.genes:
+            G.iloc[ix, G.columns.get_loc(g)] = G[g].to_numpy()[rng.permutation(ix)]
+    return G
+
+
 def stage_score(args):
-    out = OUT / "score"
+    out = OUT / ("score_check" if args.check else "score")
     out.mkdir(parents=True, exist_ok=True)
     pw = pd.read_csv(OUT / "power" / "decision.csv")
     scored = bool(pw.h441_1_scored.iloc[0])
     units, _ = load_units(args)
+    if args.check:  # clock genes scrambled before any statistic; few permutations
+        global N_PERM_SCORE
+        N_PERM_SCORE = 200
+        units = {c: {k: scramble(g, i) for k, g in f.items()} for i, (c, f) in enumerate(units.items())}
     P = pd.read_csv(OUT / "power" / "patients.csv")
     allc = sorted(units)
     t0 = time.time()
@@ -343,7 +373,7 @@ def stage_score(args):
                 amb = np.log((G[[g for g in AMBIENT if g in G]].sum(axis=1).to_numpy(float) + 0.5) / G.depth.to_numpy(float))
                 res[(name, "14", "ambient", c)] = unit_arrays(Unit(G, extra=amb), BASE, allc.index(c), N_PERM_SCORE, logo=False)
     rows, per = [], []
-    for (name, rd, cov, _c) in sorted({k[:3] for k in res}):
+    for (name, rd, cov) in sorted({k[:3] for k in res}):
         cl = sorted(c for (n_, r_, v_, c) in res if (n_, r_, v_) == (name, rd, cov))
         arr = {c: res[(name, rd, cov, c)] for c in cl}
         hyp = {"cancer_cells": "H441.1" if scored else "descriptive (power)", "fibroblast": "H441.0"}[name] if (rd, cov) == ("14", "plain") else \
@@ -370,7 +400,7 @@ def stage_score(args):
         for c in sorted(P[P.enters_cancer_cells].cancer):
             u = Unit(units[c]["mal"])
             Z = pd.get_dummies(pd.Series(u.stratum), drop_first=True).to_numpy(float).reshape(u.n, -1)
-            g.append(dict(cancer=c, n=u.n, iota=iota(u.counts(BASE.genes), u.depth, Z, BASE, u.stratum)))
+            g.append(dict(cancer=c, n=u.n, iota=iota(u.counts(BASE.genes), u.depth, Z, BASE, u.G.donor.str.split("|").str[0].to_numpy())))
         pd.DataFrame(g).to_csv(out / "geometry.csv", index=False)
     except Exception as e:  # noqa: BLE001
         log(f"geometry not computed: {type(e).__name__}: {e}")
@@ -385,6 +415,8 @@ def main():
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--genome-jobs", type=int, default=2)
     ap.add_argument("--smoke", action="store_true", help="2 GEO + 1 Census source, 4 replicates")
+    ap.add_argument("--scenario", default=None, help="power stage: run only this scenario (Dpsi1, A441 amendment)")
+    ap.add_argument("--check", action="store_true", help="score code check: clock genes scrambled, 200 permutations")
     ap.add_argument("--only", nargs="*", default=None, help="restrict to these cancers (smoke test)")
     args = ap.parse_args()
     limit_threads(1)

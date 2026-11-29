@@ -11237,3 +11237,22 @@ Whether their unaligned variation is a drifted clock or non-clock variation is n
   `$SCCC_DATA/cells/a429_celltype_map/PROVENANCE_a437.md`, manifest sha256 ea07429d...). First h1h2 run failed on a
   table-assembly bug after the clock fits (fixed, smoke-tested, rerun unchanged otherwise).
 <!-- src: paper/exploratory/celltype_organ_atlas/output/{a437_types.csv,a437_tests.csv,a437_detuning.csv,a437_mouse.csv,a437_mouse_compartments.csv,a437_gc_types.csv,a437_gc_tests.csv} -->
+
+## A441 (scored 2026-11-29 under the pre-score amendment (decided against the drifted-clock scenario, pooled power 1.0 at in-plane variance psi; 0.515 at half adult amplitude); BLIND for every coherence of the units; one scoring run, 8.8 min, after a code check on scrambled clock genes): cancer cells' clock genes covary between patients with the clock's own phase relations (H441.1 PASS), at about half the coherence of tumour fibroblasts
+| test | cancers / patients | C | p (10,000 perm.) | matched q95 | responsive q95 | holds |
+|---|---|---|---|---|---|---|
+| H441.1 cancer cells, 14 genes | 16 / 631 | 0.432 | 0.0001 (floor) | 0.029 | 0.031 | yes |
+| H441.0 tumour fibroblasts (control), 14 genes | 13 / 488 | 0.806 | 0.0001 | 0.071 | 0.097 | yes |
+- **Descriptive:** core loop, cancer cells 0.583 (fibroblasts 0.857), above both companion q95. Stromal-ambient covariate:
+  cancer cells 0.417 (q95 0.042 / 0.036). Per cancer (post hoc after the pooled test), 8 of 16 have p < 0.05 and C above
+  both q95: ESCA 0.812, lung_mixed 0.744, LUAD 0.730 (aligned, A440), LIHC 0.667, CESC 0.657, KIRC 0.556, LUSC 0.512, STAD
+  0.461; near 0 in COAD 0.016 (71 patients), BLCA -0.070, HNSC 0.101; BRCA 0.271, OV 0.275, PRAD 0.272 inside companions.
+  C_cancer / C_fibroblast 0.02 (COAD) to 0.89 (ESCA). Fibroblasts 0.65-0.91 in all 13 cancers. iota 0.39-0.88 (no
+  reference; permuted genes reach 0.56-0.93 in A340, so not read).
+**Reading (registered, PASS).** Between patients, cancer cells' clock genes keep the clock's internal phase relations,
+beyond matched and responsive genes and not explained by stromal ambient RNA. With |z|^2 near 0 against the patient's host
+outside LUAD (A440 Part B), this reads as cancer cells keeping a clock of their own that has lost the patient's time.
+Limits: the |z|^2 of A440 was fitted on the c_HIGH / c_LOW halves, not on these pseudobulks, so the share of C that is
+aligned to the patient is not measured here (a host-residual coherence would; post hoc); within-tumour desynchrony between
+cells is invisible; C is a coherence, so "half of fibroblasts" is not an amplitude ratio.
+<!-- src: paper/exploratory/A401_cancer_timekeeping/output/a441/{power/decision.csv,power/power_dpsi1.csv,score/tests.csv,score/per_cancer.csv,score/c_ratio.csv,score/geometry.csv} -->
