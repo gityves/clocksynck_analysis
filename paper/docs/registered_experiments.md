@@ -13928,3 +13928,44 @@ common to the three contrasts.
 epithelium; with H432.2 holding, the effect is specific to epithelium (tumour environment) rather than shared handling. E
 excluded at the 0.40 size: the D2 deficit is cancer-cell-intrinsic after all and D1 was imprecise.
 **Code:** `paper/exploratory/A428_clock_levels_stress_cn/scripts/a432.py` (reusing a431.py); output `output/a432/`.
+
+## A433 (2026-11-29, on the user's go-ahead after A428-A432 (PER1 lower in tumours, carried mainly by cancer cells, beyond the immediate-early stress score, cis copy number and daytime sampling); one scoring run; **NOT BLIND**: A428 / A430 / A431 / A432 PER1 and RORA differences, A402b D2 (stromal glucocorticoid state follows the clock phase), A410 (lineage scores), A411; **BLIND**: every glucocorticoid-, MYC-, hypoxia-, lineage- or proliferation-score difference between the compartments compared and every PER1 adjustment by them): do cancer cells lose PER1 because they lose glucocorticoid responsiveness?
+**Hypothesis.** PER1 is the clock gene most directly induced by glucocorticoids (GRE) and cAMP / CREB; surgery falls near the
+morning cortisol peak. Cancer cells with blunted glucocorticoid-receptor signalling would read low on PER1 and, in general, be
+less responsive to systemic timing cues (A427 P3: cancer cells barely couple pan-cancer).
+**Scores** (mean within-cohort / within-project z of log2 expression; PER1 never inside a score): glucocorticoid targets GC =
+FKBP5, TSC22D3, ZBTB16, KLF9, DUSP1 (sensitivity without DUSP1, which is also immediate-early); MSigDB Hallmark MYC targets V1,
+Hallmark hypoxia, Hallmark G2M (clock genes removed); lineage retention as A410.
+**Designs.** A431 D2 (copy-number-called cancer cells vs adjacent-normal epithelium; 145 patients, 17 cohorts; primary),
+A431 D1 (vs normal epithelium of the same tumour sample; 72 / 10), and the A428 TCGA pairs (619 pairs, 13 projects).
+**Model** per cohort / project: Delta_PER1 = a + b_IEG dIEG + b_S dS + e for each score S; pooled by random effects (REML, HKSJ).
+Explained share = b_S mean(dS) / (unadjusted Delta_PER1 after IEG). Companions: 200 random 5-gene scores (non-clock,
+non-immediate-early genes drawn from the expression deciles of the GC genes; seed [433, 0]) in place of GC.
+- **H433.1 (primary, D2):** b_GC > 0 (PER1 tracks the glucocorticoid score across patients; one-sided HKSJ p < 0.05) and above
+  the companion q95 of b.
+- **H433.2 (primary, D2):** dGC < 0 pooled (cancer cells have a lower glucocorticoid-target score) and below the companion q05;
+  the GC-explained share of the PER1 deficit reported (>= 0.5 read as "largely explained").
+- **H433.3 (secondary):** H433.1 and H433.2 in the TCGA pairs. Holm over H433.1-H433.2 (primary family) and over H433.3's two
+  parts (secondary family).
+**Descriptive.** D1; MYC, hypoxia, G2M and lineage scores each alone and jointly with GC (explained shares); controls:
+ARNTL, CLOCK, CRY1, NR1D2 (not glucocorticoid targets) on dGC; RORA on all scores; per cancer.
+**Readings.** H433.1 and H433.2 hold with a share >= 0.5: the PER1 deficit of cancer cells reads as lost glucocorticoid
+responsiveness, a cell-level counterpart of their weak coupling to the patient's time. Hold with a small share: responsiveness
+contributes but does not explain the deficit. Fail with power (companion SD reported): not glucocorticoid responsiveness.
+Association only; a deficit of GR itself (NR3C1 level) is reported beside.
+**Code:** `paper/exploratory/A428_clock_levels_stress_cn/scripts/a433.py`; output `output/a433/`.
+
+## A434 (2026-11-29, on the user's go-ahead for the TCGA methylation download; staged: download (open-access TCGA HumanMethylation450 beta values per project, `$SCCC_DATA/tcga_methylation/` with PROVENANCE.md), power (counts, probe annotation, companion CpG sets; no PER1 / RORA methylation value), then one scoring run; **NOT BLIND**: A428 / A430 expression deficits; literature reports of PER promoter hypermethylation; **BLIND**: every methylation value of PER1 / RORA promoter probes in these data): is the tumour PER1 deficit promoter hypermethylation?
+**Data.** TCGA HM450 beta values of the 13 A428 projects; tumour and own solid-tissue-normal samples. Promoter probes of a gene =
+Illumina manifest TSS1500, TSS200, 5'UTR and 1st exon CpGs; per sample the gene's promoter methylation = mean M-value of its
+promoter probes (probes with > 20 % missing or on SNPs / cross-reactive lists excluded, list fixed before scoring).
+**Statistics.**
+- **H434.1 (primary, PER1):** paired tumour - normal promoter methylation difference > 0, pooled over projects (REML, HKSJ),
+  and above the q95 of companion genes (200 genes matched on normal-tissue promoter methylation decile and probe count).
+- **H434.2 (primary, PER1):** within tumours, the slope of PER1 expression on promoter methylation < 0 (pooled over projects),
+  and in the A428 pairs the PER1 adjusted deficit shrinks when the paired methylation difference is added (share reported;
+  pairs with expression and methylation). Holm over H434.1-H434.2.
+**Descriptive.** RORA, PER2, PER3, CRY2, TEF the same; per project; probe-level plots of the PER1 promoter.
+**Readings.** Both hold: PER1 is silenced by promoter hypermethylation in tumours, a durable cell-intrinsic route. H434.1 fails
+with power: hypermethylation is not the general route (it may still act in single projects; reported).
+**Code:** `paper/exploratory/A428_clock_levels_stress_cn/scripts/a434.py` (+ download script); output `output/a434/`.
