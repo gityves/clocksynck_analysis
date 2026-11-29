@@ -343,7 +343,7 @@ organisation) scored 2026-11-29 (row 4.5). Numbers from `results_preliminary.md`
 | 1.2 | Pairing strength differs by cancer type, not inherited from the tissue of origin | A427 I^2 0.60; H427.1/2 | B |
 | 1.3 | The tumour stroma carries the patient's time in every cancer resolved, fibroblasts most faithfully | A427 z 3.00 (2.16-3.84); A387 fibroblast peak -0.07 h, loudness 0.69 | A |
 | 1.4 | Cancer cells do not keep the patient's time, except in lung adenocarcinoma | A427 purified 0.34, I^2 0; A423 label audit; LUAD 0.56, z 2.33 | A overall; B LUAD |
-| 1.5 | Cancer cells keep a coherent clock of their own | A441 C 0.432 (631 patients; companion q95 0.03; fibroblasts 0.806), robust to stromal ambient RNA; aligned to the patient only in LUAD (A440) | A (shape); "off the patient's time" rests on A440 (A441 host-residual check partly informative: 0.76 vs fibroblasts 0.53 retained) |
+| 1.5 | Cancer-cell clock genes covary between patients with the clock's phase relations (clock-consistent covariation), largely independent of the patient's time | A441 C 0.432 (631 patients; companion q95 0.03; fibroblasts 0.806), robust to stromal ambient RNA; aligned to the patient only in LUAD (A440). A446: running clock vs one clock-shaped axis not decidable (iota 0.552, above the uniform-phase range, inside the one-axis range; descriptive) | A (covariation); "a running clock of their own" not shown (A446); "off the patient's time" rests on A440 (host-residual check partly informative: 0.76 vs fibroblasts 0.53 retained) |
 | 1.6 | Cancer cells are loud but unaligned | A440 Part B: z^2 ~ 0, psi 2-6x fibroblasts | C |
 | 1.7 | Colon exception: no coherent cancer-cell clock while normal and copy-number-normal epithelium of the same tumours keep one | A445: 0.016 vs 0.743 / 0.632; paired p 0.071; not mismatch repair | C |
 
@@ -409,7 +409,18 @@ organisation) scored 2026-11-29 (row 4.5). Numbers from `results_preliminary.md`
 
 ### 9.9 Framing sentence (revised draft for the PI; supersedes §6.4)
 "Across 19 cancer types, about 14,000 bulk tumours and 660 patients at single-cell resolution, tumours keep their
-patient's circadian time through the stroma; cancer cells run a coherent clock of their own, aligned with the patient
-only in lung adenocarcinoma; and no clock readout informs outcome beyond proliferation."
+patient's circadian time through the stroma; cancer cells keep clock-consistent covariation of their clock genes but
+not the patient's time (except in lung adenocarcinoma); and no clock readout informs outcome beyond proliferation."
 The core of the chapter is 1.1, 1.3, 1.4 and 1.5; the PER1 thread (2.2, 2.3) is a robust observation with an open
 mechanism; sections 9.4 and 9.7 bound what the clock does not do; 9.8 corrects the literature.
+
+### 9.10 Literature check (2026-11-29; `paper/docs/literature/tumour_clock_novelty_2026-11-29.md`, key DOIs resolved)
+No paper found showing (a) stroma keeping the patient's time while cancer cells do not (Shilts 2018 speculates; Broadberry
+2018 measures tumour epithelium without stroma) or (c) a tumour-wide, stroma-included loss of the glucocorticoid response
+(Shen 2020: bulk dexamethasone-responsive genes down, no cell types). (b) Cancer cells desynchronised from the patient:
+bulk only (COFE 2025, PLoS Biol; Vasilyev 2026 bioRxiv TimeTeller, not peer reviewed), without cell-type separation or a
+per-patient host. Closest single-cell work scores gene sets per cell type (Qin 2026, Int J Surg), no phase or host.
+Colon: Chun 2022 (Sci Adv) matched normal / tumour colon organoids, tumour organoids arrhythmic or low amplitude and
+clock-gene correlations lost in the same patients' tumours: consistent with A445. Opposite direction to note: Damato
+2025 (Cancer Cell), glioblastoma clocks entrain to the host through glucocorticoids. No paper links mitotic age to clock
+coherence. The search could not read several full texts; "first" claims stay "to our knowledge".

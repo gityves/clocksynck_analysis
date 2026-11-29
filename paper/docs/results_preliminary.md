@@ -11311,3 +11311,15 @@ coherence-generating amplitude in the high-division half; power 1.00). Bulk C mi
 and the single-cell copy-number proxy is underpowered. With A435 (gain) this closes division history as a route to clock
 loss in these data: neither alignment nor organisation follows it.
 <!-- src: paper/exploratory/A428_clock_levels_stress_cn/output/a444/score/{tests,pooled_group,per_project_delta_14,per_project_delta_core}.csv; paper/exploratory/A401_cancer_timekeeping/output/a444/score/{tests,per_cancer}.csv -->
+
+## A446 (power 2026-11-29; NOT DECIDABLE, so H446.1 is not scored; the statistic was already seen in A441): at these designs a uniform-phase clock and a one-axis factor give overlapping iota; descriptively, the cancer cells' iota is more elongated than a uniform-phase clock and inside the one-axis range
+Pooled references (16 cancers, 631 patients, 1,000 draws; `output/a446/power/references.csv`), clock of in-plane variance
+psi: uniform-phase clock (R) q05 / q50 / q95 0.415 / 0.467 / 0.515; one axis (L) 0.418 / 0.524 / 0.630; no clock (N)
+0.592 / 0.637 / 0.676. Decidable needed q95(R) < q05(L): 0.515 vs 0.418, not met (also not at 0.75 of adult amplitude:
+0.609 vs 0.506). Observed pooled iota 0.552 (patient-weighted mean of the A441 per-cancer values, reproduced exactly).
+**Reading (descriptive).** The design cannot separate a running clock at spread phases from one clock-shaped axis. The
+observed value lies above the uniform-phase range and inside the one-axis range, below pure noise: if anything it leans
+to clustered phases or a clock plus one factor, not to a clock seen uniformly round the day. A441 therefore shows
+clock-consistent covariation of cancer-cell clock genes between patients; "a running clock of their own" is not shown.
+(L) scaling: added states projected on one direction and rescaled by sqrt(2) to keep the added variance (registration).
+<!-- src: paper/exploratory/A401_cancer_timekeeping/output/a446/power/{decision,references,reproduction}.csv -->
