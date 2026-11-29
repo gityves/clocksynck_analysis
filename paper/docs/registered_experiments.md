@@ -14140,3 +14140,19 @@ sharing statistic carries time as well as hormone state (GC targets are rhythmic
 only in part.
 **Code:** `paper/exploratory/celltype_organ_atlas/scripts/{a429_census.py --panel a437, a437.py --part h1h2|mouse|gc}`;
 output `paper/exploratory/celltype_organ_atlas/output/a437_*.csv`.
+
+### A436 power note (2026-11-29, before any score; `a436_cancer.py --stage power` 15 min, peak 25 GB; `a436_gtex.py --stage power` 82 min, peak 3 GB; `A436_gc_synchronisation/output/{power,counts,companion_pools,gtex_power,gtex_counts,gtex_gate,gtex_companion_pools}.csv`; shuffles of x only, no x-y statistic)
+- **Part A (cancer):** 574 patients with y, 573 with x; 560 in 47 of 53 cohorts enter the slope (5 cohorts with < 4 patients,
+  one single-patient cohort without x); no cohort lacks genome-wide stroma. Null SD 0.0445 (x1) and 0.0446 (x2): **MDE 0.111
+  for both, H436.1 and H436.2 are scored.** A136-set sensitivity in 497 patients (cohorts lacking KLF15 / DDIT4 drop out).
+  Relative score construction (fixed now): each gene z-scored within cohort separately in the malignant and the stromal
+  pseudobulk, stromal z subtracted gene by gene, mean over genes. x companions: malignant expression deciles of 10,858 eligible
+  genes (pools 1,084-1,085).
+- **Part B (GTEx):** 38 tissues (all pass the gate, p 0.001 floor), 244 fast donors, 5,104 donor-tissue units; excluded for
+  < 40 donors: kidney medulla, minor salivary gland, ovary, pancreas, stomach subsites, uterus, vagina. Null SD 0.0138 (x1),
+  0.0140 (x2): **MDE 0.034, H436.3 and H436.4 are scored.**
+- **Changes fixed before scoring.** (1) GTEx x companions: the decile rule puts every target in the top decile (log2 CPM
+  5.6-14.4, 2,858 genes), too loose a match; each target's pool becomes the 1,000 eligible genes nearest in mean log2 CPM
+  (target excluded). (2) In Part B x is relative within donor, so units within a donor are dependent and the within-tissue
+  permutation can be anti-conservative: H436.3 / H436.4 also require the donor-block bootstrap one-sided 95 % lower bound > 0.
+  (3) Given MDE 0.034, a Part B slope that passes but is < 0.05 is reported as "detectable but small".
