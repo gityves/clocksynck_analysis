@@ -664,3 +664,20 @@ volume with the same fluctuation cloud, plus an intensive-care copy (radius shri
 weeks in mouse aorta (A201) and human muscle (A257 / A335); aortic classes of different loudness re-align alike, as a
 drive difference predicts; amplitude recovers faster than linear (self-sustained cells). Supplement or Discussion
 sentence; ties the model to the inertia slide (4.2). In-house jet-lag data left out (few mice sequenced; user).
+
+## 14. Fine-type clock maps (decision with the user, 2026-11-29; recorded 2026-11-30 after A437, A442, A443)
+
+- **Main figures: no fine-type clock faces.** Per-type offsets are not separable from random gene sets (A437 H437.1:
+  2 of 81; A442 post hoc: 2 of 58), and a 1 h single-type offset is detected in 1 % of spike-ins (A443).
+- **Main text: one common-phase panel**, ten organs (A429 + A442): spread of type offsets for the clock genes against
+  random gene sets (A437; tighter than companions, never wider). Class-level gain and coupling order beside it (A442
+  post hoc families; timed mouse A273).
+- **No population panel:** NR3C1 ordering and louder-leads did not replicate (A442 H442.1, H442.2 FAIL); they stay post
+  hoc observations of the A429 organs.
+- **Supplement: descriptive fine-type map**, all types (no selection), grey companion bands for phase and gain, 90 %
+  bootstrap intervals, types inside their bands faded. Caption with the A443 resolution ("a single type shifted by 1 h
+  is detected in 1 % of spike-ins, 2 h in 33 %, 3 h in 54 %") and "consistent with", never "shows". The timed mouse
+  panel (A273, C-DC and R-DC on the 1:1 line) beside it: offsets of 0.5-2 h exist where time is known.
+- Drafted panel by panel with the user (paper-figures skill).
+- **Brain (correction of the health list, 2026-11-30):** brain's lower coupling is not clock-specific (A263, erratum to
+  A142): "brain is less coupled to the body's shared state", not a health finding about the clock.

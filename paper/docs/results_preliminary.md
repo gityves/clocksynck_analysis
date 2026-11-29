@@ -11397,3 +11397,20 @@ clock-consistent covariation of cancer-cell clock genes between patients; "a run
 cancer cells' own covariation" holds (rho_cancer > rho_fib, b_cancer > 0), but every interval includes 0 and the
 companions reach the observed values. The purity tension (A424 / A440) stays open.
 <!-- src: paper/exploratory/A428_clock_levels_stress_cn/output/a448/{estimates,companions,merged,bulk_tcga,bulk_cptac}.csv -->
+**A442 post hoc (2026-11-30, after the score; descriptive, no test; `scripts/a442_posthoc.py`).** Ten-organ summaries.
+- Per type, new organs (A437 H437.1 rule applied descriptively): 20 of 58 intervals exclude 0, 2 also outside the
+  companion band (breast luminal epithelial cell +1.85 h; muscle lymphocytes +4.30 h at coupling 0.10, not readable).
+  Over the ten organs 43 of 139 and 4 of 139. Circular SD of type offsets per organ 0.38 (pancreas) to 1.59 h (small
+  intestine).
+- Families, median over types (ten organs): coupling stromal-vascular 0.69, parenchyma / epithelial 0.54, myeloid 0.33,
+  lymphocyte pool 0.10; log gain +0.22, +0.09, -0.19, -1.13. The lymphocyte pool has the lowest family gain in all 9
+  organs with one; stromal-vascular the highest family coupling in 7 of 10. Same order as timed mouse coupling (A273).
+  In A437 random genes also gave lymphocytes low gains, so the human gains are in part generic shared variation.
+- Lymphocyte share of pseudobulk RNA, median over donors (dissociated samples, an upper bound for tissue): heart 0.4 %,
+  colon 0.9 %, kidney 1.4 %, breast 2.0 %, liver 2.4 %, adipose 3.5 %, lung 7.4 %, small intestine 38 %
+  (immune-enriched datasets; q90 1.0 in liver, colon, small intestine), pancreas and muscle 0; RNA share about half the
+  cell share. Myeloid RNA share lung 41 %, adipose 12 %, others <= 3.3 %. At log gain -1.13 a lymphocyte share w lowers
+  bulk amplitude by about 0.7 w: <= about 2 % in most organs. Reading: bulk organ amplitude and phase are set by the
+  non-immune cells, which share one phase; composition matters only in lymphoid organs, blood and heavily infiltrated
+  tissue.
+<!-- src: paper/exploratory/celltype_organ_atlas/output/a442/{a442_posthoc_types.csv,a442_posthoc_families.csv,a442_posthoc_rna_share.csv} -->
