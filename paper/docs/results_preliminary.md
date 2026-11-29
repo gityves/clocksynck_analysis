@@ -11031,3 +11031,22 @@ A435 H435.4 (CIMP) is conditional on H434.1 and is therefore descriptive.
   the per-organ maps descriptively, with the clock's own bootstrap intervals and the companions' band beside them.
 - Code: `a429_census.py` (query, `chunkpb`), `a429.py --stage power` (6 workers).
 <!-- src: paper/exploratory/celltype_organ_atlas/output/{a429_pseudobulk_counts,power_gates,power_pairs,power_types}.csv -->
+
+## A435 (scored 2026-11-29; BLIND for every methylation value of the listed genes; one scoring run, 2 min): none of the methylation follow-ups holds: no two-hit silencing of PER1 at 17p13, no clock-specific link of PER1 methylation or division history to the tumour's gain on the patient's time, no glucocorticoid-receptor promoter silencing
+| test | estimate (95 %) | companion threshold | Holm p | holds |
+|---|---|---|---|---|
+| H435.1 PER1 methylation, copy loss vs neutral (13 projects) | -0.063 (-0.201 to 0.074) | q95 0.121 (282 17p genes) | 0.83 | no |
+| H435.2 gain contribution on PER1 methylation difference (9 cancers, 278 pairs) | -0.080 (-0.151 to 0.075) | q05 -0.102 | 0.092 | no |
+| H435.3 NR3C1 + GC-target promoter composite, tumour - normal (11 projects) | 0.061 (-0.066 to 0.189) | q95 0.329 | 0.28 | no |
+| H435.5 gain contribution on epiTOC2 (9 cancers, 405 pairs) | -0.042 (-0.102 to 0.016) | q05 -0.119 | 0.28 | no |
+- **Descriptive:** NR3C1 promoter +0.165 (-0.056 to 0.386), ZBTB16 +0.393 (nominal; inside companions), FKBP5, TSC22D3, KLF9,
+  DUSP1 not higher. Per-pair NR3C1 methylation difference against the glucocorticoid-score difference -0.183 (-0.278 to
+  -0.087; 318 pairs), against PER1 -0.011. CIMP-low tumours: PER1 +0.376 (-0.078 to 0.830), inside companions (q95 0.694).
+  PER1 methylation correlates with epiTOC2 (Spearman 0.197) and CIMP count (0.189). Prognosis: PER1 methylation HR 0.990
+  (0.929 to 1.056) with proliferation and purity (4,495 tumours, 985 deaths). LUMP purity reproduces A424 (proliferation slope
+  -0.084) and A428 (PER1 pure-tumour deficit -0.849); the LUMP scaling constant (0.85) is not verified against the source.
+**Reading.** PER1 is not a two-hit tumour suppressor at 17p13 in these data; its methylation is a type-specific silencing
+route that tracks CIMP and division history but not the tumour's clock gain; the lower glucocorticoid-receptor programme of
+cancer cells (A433) has no detectable promoter-methylation route (NR3C1 methylation tracks the programme weakly, descriptive).
+Division history, like the G2M snapshot (A424), does not erode clock gain clock-specifically.
+<!-- src: paper/exploratory/A428_clock_levels_stress_cn/output/a435/{tests,per_project,desc_h435_3_genes,desc_h435_3_slopes,desc_h435_4_cimp,desc_per1_vs_epitoc2_cimp,desc_lump,cox}.csv -->
