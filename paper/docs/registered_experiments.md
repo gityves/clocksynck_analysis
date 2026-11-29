@@ -14366,3 +14366,34 @@ statistic decides.
 **Code.** `paper/exploratory/celltype_organ_atlas/scripts/` with `A429_BATCH=a442` (`a429_labels.py`, `a429_common.py`,
 `a429_subsample.py`, `a429_sets.py`, `a429_census.py`, `a429.py`), scoring `a442.py`; outputs
 `paper/exploratory/celltype_organ_atlas/output/a442/`.
+
+## A443 (2026-11-29, on the user's go-ahead for a spike-in calibration of the fine-type map ("Yes go ahead"), to state a measured resolution in the descriptive supplementary map; a calibration, no biological hypothesis; **NOT BLIND**: A429 / A437 fine-type values and companion bands (the spike-in sets each type to a known value, so the observed values only define where the spike starts); **BLIND**: none needed (the truth is injected)): what offset and what gain difference of a single fine type would the A437 criterion detect at the A429 donor counts?
+
+**Design.** A429 organs, design, anchors, waveform and A437 companion bands unchanged. For one type k of one organ at a
+time, its rows are edited in count space so that its clock-plane state is moved by a known amount and nothing else:
+per row r, beta_r (the A429 projection, `clocksync._core.plane`, the type's gene weights) is split into the type x stratum
+mean and the deviation d_r; the edited deviation d'_r is d_r rotated by theta (phase spike) or scaled by e^s (gain spike);
+the counts become counts x exp(Xc (d'_r - d_r)) (Xc the centred waveform design, so the projection moves by exactly
+d'_r - d_r), rounded to integers. Phase spikes: theta = (target - observed A437 offset of k), target in {1, 2, 3} h with the
+sign alternating over types (order of `a437_types.csv`); gain spikes: s = (target - observed log gain), target log gain
++/-0.5 (alternating). Refit with `Dataset.fit` (gate not re-run), 100 donor bootstraps (seed 443), and the A437 rule: phase
+detected when the 90 % interval of the offset excludes 0 and the offset lies outside the type's companion [q05, q95]; gain
+detected when the 90 % interval of log gain excludes 0 and the value lies outside the companions' log-gain [q05, q95].
+All 81 types with an offset; 4 spikes per type (3 phase targets, 1 gain target).
+
+**Readouts (V443).** (V443.1) Detection rate per phase target (all types; per organ; by donor tercile); the minimum
+detectable offset (MDO) = smallest target with detection >= 0.8, per organ, and the donor count at which a 1 h offset
+reaches 0.8 (logistic fit of detection on log donors). (V443.2) Recovery: slope of estimated on injected offset (through
+the observed start) and median |error|, to check the readout is unbiased for single types (as A273 did for pairs).
+(V443.3) Gain: detection rate of a log gain of +/-0.5 and recovery slope. The CI-only detection rate is reported beside
+the A437 rule.
+**Readings.** These numbers are the resolution stated in the caption of the descriptive supplementary map (user decision
+2026-11-29: fine-type clock faces only as a descriptive supplementary figure with companion bands). If 1 h offsets are
+rarely detected, the absence of resolved per-type offsets in A429 / A437 is a power limit at these donor counts, consistent
+with the timed mouse colon differences (median 0.63 h, A273); it says nothing on whether the human offsets exist. If 1 h
+offsets are mostly detected, the A437 null result bounds per-type offsets below about 1 h. A recovery slope far from 1
+means single-type offsets are biased (towards 0 below 1) and the map's angles are read as such.
+**Limits.** The spike moves one type at a time, so the host (mean over types) moves by 1 / K of the spike, as a real offset
+would. Rounding to integer counts adds counting noise at low counts. The edit keeps every non-clock property of the type
+(depth, composition, shared donor variation), so the companion band is that of the real type.
+**Code.** `paper/exploratory/celltype_organ_atlas/scripts/a443.py`; output `paper/exploratory/celltype_organ_atlas/output/a443_*.csv`.
