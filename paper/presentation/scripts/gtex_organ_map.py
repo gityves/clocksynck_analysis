@@ -5,11 +5,13 @@ tissues; later peaks clockwise, as CHIRAL Fig. 1B; the clocksync offset, > 0 adv
 A. Timed reference, truth (i): per-tissue cosinor of the 14 clock genes on the recorded time of death of all fast deaths
    (Hardy 1-2, whole day), rank-1 complex SVD.
 B. clocksync on the 111 fast deaths who died 08-18 h, times hidden (A123, waveform cross-fitted outside the window).
-C. CHIRAL (pychiral) on the same donors, per-donor phases combined across tissues, then cosinor + SVD as A.
-In B and C the reference (grey ring) is A and a thin line joins each tissue to it.
+C. CHIRAL (pychiral) on the same donors, per-donor phases combined across tissues, then cosinor + SVD as A, drawn in
+   its best direction (an orderer's cycle has no fixed direction; reflecting a centred map negates its offsets, A123b).
+In B and C the reference (grey ring) is A and a thin line joins each tissue to it; under each face, the circular
+correlation of the tissue offsets with A, in the method's best direction (A123b posthoc_reflect.csv).
 
 Data: exploratory/A123_working_hours/output/organ_map.csv (per-tissue aggregates; A123 registered, H123.1-2 scored
-2026-10-24) and tests.csv (the statistics in the titles). 40 tissues; Whole Blood has no truth (ii) but has truth (i).
+2026-10-24) and a123b/posthoc_reflect.csv (circular r, best direction, post hoc scoring 2026-11-17). 40 tissues; Whole Blood has no truth (ii) but has truth (i).
 
 Output: paper/presentation/figures/gtex_organ_map/gtex_organ_map.{svg,png} (wide slide figure).
 
@@ -58,13 +60,15 @@ def face(ax, rmax, label_h=-5.0, labelled=RINGS):
                     ha="center", va="center", fontsize=9, color=MUTED)
     ax.annotate("radius: relative amplitude", (0, -0.12 * rmax), ha="center", va="top", fontsize=9, color=MUTED)
     ax.set_xlim(-1.25 * rmax, 1.25 * rmax)
-    ax.set_ylim(-0.3 * rmax, 1.2 * rmax)
+    ax.set_ylim(-0.42 * rmax, 1.2 * rmax)
     ax.set_aspect("equal")
     ax.axis("off")
 
 
-def panel(ax, m, est, ref, title, rmax):
+def panel(ax, m, est, ref, title, rmax, r=None):
     face(ax, rmax)
+    if r is not None:
+        ax.annotate(f"circular r with timed: {r:.2f}", (0, -0.27 * rmax), ha="center", va="top", fontsize=11, color=INK)
     p = xy(m[f"{est}_offset_h"], m[f"{est}_log2_amp"])
     col = [COLOR[gtex_system(t)] for t in m.index]
     if ref is not None:
@@ -80,17 +84,19 @@ def main():
     pf.use_style("slide")
     OUT.mkdir(parents=True, exist_ok=True)
     m = pd.read_csv(SRC / "organ_map.csv", index_col="tissue").dropna(subset=["est_offset_h", "chiral_offset_h", "truth_i_offset_h"])
-    tests = pd.read_csv(SRC / "tests.csv").set_index(["method", "truth"])
+    refl = pd.read_csv(SRC / "a123b/posthoc_reflect.csv").set_index(["method", "design"])
+    r = {k: float(refl.loc[(k, "W"), "circ_r"]) for k in ("clocksync", "chiral")}
+    if r["chiral"] < 0:  # best direction: reflect the centred CHIRAL map
+        m["chiral_offset_h"] = -m["chiral_offset_h"]
     rmax = 1.05 * float(2 ** m[["est_log2_amp", "chiral_log2_amp", "truth_i_log2_amp"]].max().max())
     lay = pf.Layout.slide("ABC;LLL", kind="wide", row_heights=[1, 0.1])
     panel(lay.axes["A"], m, "truth_i", None, "timed, full day", rmax)
-    panel(lay.axes["B"], m, "est", "truth_i", "clocksync, hospital hours", rmax)
-    panel(lay.axes["C"], m, "chiral", "truth_i", "CHIRAL, hospital hours", rmax)
+    panel(lay.axes["B"], m, "est", "truth_i", "clocksync, hospital hours", rmax, abs(r["clocksync"]))
+    panel(lay.axes["C"], m, "chiral", "truth_i", "CHIRAL, hospital hours", rmax, abs(r["chiral"]))
     legend_row(lay.axes["L"])
     fig = lay.finalize()
     print(f"{len(m)} tissues; rmax {rmax:.2f}")
-    print(tests.loc[[("clocksync", "truth_i"), ("chiral", "truth_i")], ["circ_corr_offset", "median_abs_offset_err_h",
-                                                                       "pearson_log2_amp"]].round(3).to_string())
+    print({k: round(v, 3) for k, v in r.items()})
     print(pf.collisions(fig))
     pf.save(fig, OUT / "gtex_organ_map")
 

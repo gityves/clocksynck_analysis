@@ -36,7 +36,10 @@ died outside 08-18 h only (disjoint from the test set).
 
 **Figure:** `figures/gtex_organ_map/gtex_organ_map.png` (`scripts/gtex_organ_map.py`), the CHIRAL-paper organ map
 (angle: tissue offset, radius: relative amplitude, upper half of the clock face, -6 to +6 h) for A. the timed truth (i),
-B. clocksync and C. CHIRAL, both untimed on the 08-18 h donors; in B and C each tissue is joined to its truth (grey).
+B. clocksync and C. CHIRAL, both untimed on the 08-18 h donors; in B and C each tissue is joined to its truth (grey),
+and the circular r of the tissue offsets with A is written under the face (0.95 vs 0.17; each method in its best
+direction, CHIRAL drawn reflected; user, 2026-11-30). Amplitudes agree for both (Pearson log2 0.976 vs 0.928): the
+edge is in the phase offsets.
 To add if wanted: the split-half agreement (estimate halves vs truth (iii) halves).
 
 **Speaker notes**

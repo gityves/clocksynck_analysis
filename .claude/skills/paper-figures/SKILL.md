@@ -120,6 +120,9 @@ figure, then apply it to the figure at hand.
 - Untimed orderers (CHIRAL, CoFE, CYCLOPS) fix neither the direction nor the origin of their cycle: compare methods
   after the best reflection and rotation of each method's estimates onto the truth, applied to every method alike,
   never by a gene-order direction rule (user, 2026-11-17).
+- Method comparisons on an organ clock face (offsets spanning a few hours, so r is well defined): write each estimate's
+  circular r with the timed map under its face, in the method's best direction, and draw the orderer in that direction
+  too (user, 2026-11-30, GTEx organ map).
 - A median over tissues hides the tissues a method misses: next to it, show the share of tissues off by > 2 h
   (GTEx sweep, 2026-11-16).
 
