@@ -11467,3 +11467,25 @@ calibrated on 2,000 swap draws (V451 pass rates 0.032-0.047, all six family x re
   is not addressed.
 - Code: `exploratory/A347_inflamed_skin/scripts/a451.py`.
 <!-- src: paper/exploratory/A347_inflamed_skin/output/a451/{power.csv,score/{families,per_series,paired,hypotheses}.csv} -->
+
+## A449 (scored 2026-11-30; NOT BLIND for the 14-gene and core values, BLIND for every other drop and every paired difference; one scoring run, 200 min, after the power stage (all five readouts reproduced, all 364 drops)): PER1, PER2 and NR1D1 carry part of the person-volume leverage in sheep and mouse (H449.4, H449.5 PASS); for the baboon own-noise slopes and kappa the core-loop shift is not decided between precision and the removed genes (H449.1-3 FAIL)
+
+Effect magnitude (larger = stronger original reading): 1 - b_t (A395, A407), 1 - kappa (A412), the leverage (A385b, A406).
+| readout | 14 genes | core | reliability-predicted core | median random drop | trio pct (all 364) | paired 14 - core (90 %) | p_pair | p (2 min) | Holm | H449 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A395 b_t | 0.781 | 0.705 | 0.765 | 0.767 | 16.2 | 0.063 (-0.120 to 0.227) | 0.260 | 0.324 | 0.324 | FAIL |
+| A407 b_t, baboon waveform | 0.774 | 0.540 | 0.759 | 0.745 | 2.7 | 0.212 (-0.067 to 0.428) | 0.096 | 0.055 | 0.165 | FAIL |
+| A412 kappa | 1.054 | 0.764 | 1.033 | 1.017 | 3.6 | 0.176 (-0.082 to 0.459) | 0.104 | 0.071 | 0.165 | FAIL |
+| A385b sheep leverage D1 | 0.558 | 0.316 | 0.547 | 0.536 | 5.5 | 0.222 (0.124 to 0.337) | 0.001 | 0.002 | 0.010 | **PASS** |
+| A406 mouse leverage E V2 | 0.601 | 0.263 | 0.589 | 0.573 | 0.3 | 0.276 (-0.162 to 0.914) | 0.152 | 0.005 | 0.022 | **PASS** |
+- Unadjusted A336 readings: trio percentile < 10 in A407, A412, A385b, A406; paired interval excludes 0 only in A385b. Similar-precision subset (77 drops): trio at 49, 13, 16, 26 and 1.3 %.
+- Every core value is far below what the reliability loss predicts (s = 0.980) and below the median random drop: losing three genes in general costs little; losing these three costs more.
+- **Reading (registered).** A385b, A406 PASS: "the 14-gene value depends on PER1, PER2 and NR1D1 beyond what losing three genes does": the sheep and mouse person leverages are carried in part by the trio (sheep: drop null and paired interval; mouse: drop null only, 0.3 %). A395, A407, A412 FAIL: "not decided: precision or the removed genes"; the 14-gene values stay the stated values with the core loop beside. A407 and A412 lean towards the trio (2.7 and 3.6 %), not beyond Holm. Class R.
+- Code: `exploratory/A449_core_drop_nulls/scripts/a449.py`.
+<!-- src: paper/exploratory/A449_core_drop_nulls/output/{tests.csv,drops_a395.csv,drops_a407.csv,drops_a412.csv,drops_a385b.csv,drops_a406.csv} -->
+
+## A452 (power 2026-11-30; NOT DECIDABLE, H452.1 not scored; the DiD was already seen in A447): no calibrated test of the adjacent-tissue DiD has power at 43 patients
+- Calibration (2,000 simulated draws per null scenario): the cohort-stratified bootstrap is liberal (rejection 0.087 with equal clocks at s = 0.75, 0.072 with unequal pairs, 0.051 without clock); the A447 swap null more so (0.148 / 0.108 / 0.081). A calibrated swap test needs alpha* = 0.012, and then power is 0.122 even when cancer cells carry no clock at all (bootstrap: 0.196). The simulated DiD SD is 0.52-0.59 under the nulls, against the observed 0.360.
+- Companions (200 sets of non-clock genes, the same genes in the four units, power stage): matched q95 0.834, responsive 0.729. The seen DiD (0.360) sits inside both bands (descriptive comparison of a seen value).
+- **Reading (registered: not decidable).** T49 stays descriptive (supplement): in these 43 patients a coherence DiD between patients cannot separate a cancer-specific epithelial loss from noise; random gene sets give DiDs as large. Class R.
+<!-- src: paper/exploratory/A401_cancer_timekeeping/output/a452/power/{calibration,power,decision,companions}.csv -->
