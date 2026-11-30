@@ -155,6 +155,11 @@ lifespan list, and takes in the results since 2026-11-26. Numbers below were che
 Variant without brain death (if Q41's reading is kept): "Time moves only in psoriatic lesions, which run about 1 h
 behind uninvolved skin."
 
+Tumour sentence, variant B (2026-11-30, after A447; only if test T1 of `prompts/tumour_transition_2026-11-30.md`
+holds at a common host spread): "Tumours keep the organ's cellular order of timekeeping, except most cancer
+cells." (12 words for 13: Summary 148 words). Either variant is followed in the text by the spread across cancer types and
+the lung adenocarcinoma exception (user, 2026-11-30: do not compress the cancer types).
+
 Version 1 (same day) differed in three places: "differ in how strongly" (no "mainly"), "1–1.5 h", and "cancer cells
 keep coordinated clock genes but not that time".
 
@@ -178,6 +183,13 @@ intensive care and tumour stroma as inward arrows; psoriasis and brain death as 
   14 cancers on 14 genes, 2 of 14 on the core loop): "across cancer types", not "in every cancer type". Cancer cells keep
   clock-consistent covariation (A441 H441.1, C 0.432 against 0.806 in fibroblasts) but not the patient's time (A427 P3,
   0.34, I^2 0: a bound); lung adenocarcinoma is an exploratory exception (subgroup chosen after A401), text only.
+  **Added 2026-11-30 (A447).** The tumour chapter opens with the transition from the healthy organ: tumours keep the
+  healthy family order of timekeeping (median coupling to the host, healthy A442 vs tumour A447: stromal-vascular 0.69
+  vs 0.57-0.62, myeloid 0.33 vs 0.33, lymphocytes 0.10 vs 0.02-0.13) and only the parenchyma falls (0.54 vs cancer cells
+  0.16); in the same 43 patients adjacent epithelium coherence 0.754 -> cancer cells 0.311, fibroblasts 0.840 -> 0.757
+  (H447.3, descriptive). Descriptive until compared at a common host spread. The text does not compress the cancer
+  types: cancer-cell coherence beyond companions in 8 of 16 cancers (C 0.02-0.81), coupling 0.00-0.39, and in lung
+  adenocarcinoma the cancer cells track the tumour's host time (A423 c 0.56, A447 C 0.73; exploratory subgroup).
 - **Oscillator sentence (plan §13, user 2026-11-28).** Timed baboon: clock b_t 0.226, below all 109 rhythmic-output
   companion sets (median 0.729; A395 / A407); within organs, intensive care: kappa -0.054 (-0.141 to 0.245; A412).
   "Mainly": both hold on 14 genes; on the core loop the slopes are intermediate (b_t 0.30-0.46, kappa 0.24) and not
@@ -185,10 +197,12 @@ intensive care and tumour stroma as inward arrows; psoriasis and brain death as 
   The model frame was written after the slopes were seen (exploratory); its three tests are registered and blind.
 - **"Clock-carrying cells"**, because lymphocytes carry no readable clock (A281, A287, A321).
 - **Psoriasis: "about 1 h" (core loop).** A183's blind cohort: -1.45 h on 14 genes, -1.00 h on the core loop (at the
-  line); the paired 14-minus-core difference -0.45 h (-1.14 to -0.06) excludes 0, so part of the 14-gene delay belongs
-  to PER1, PER2 and NR1D1. Pooled series (A347): -1.51 / -0.96 h, q < 0.001 against matched genes, 9 of 9 series
-  negative on the core loop; but the nine series include the discovery set, and the A308 rule was chosen after A183's
-  miss. "Replicated" (A183), "already in pre-mRNA" (A345) and "more than atopic lesions" (A347 H347.3) move to the text.
+  line); the paired 14-minus-core difference -0.45 h (-1.14 to -0.06) excludes 0 in that cohort. Pooled series (A347):
+  -1.51 / -0.96 h, q < 0.001 against matched genes, 9 of 9 series negative on the core loop; the nine series include
+  the discovery set, and the A308 rule was chosen after A183's miss. **Held out (A451, 2026-11-30, blind on the core
+  loop):** six series never used for discovery, -0.907 h, p 0.002, q matched 0.005, 5 of 6 series negative (H451.1
+  PASS); 14 minus core -0.02 h (-0.57 to +0.77), so A183's trio share is not reproduced. "About 1 h" now stands on
+  discovery, held-out and blind series. "Replicated" (A183), "already in pre-mRNA" (A345) and "more than atopic lesions" (A347 H347.3) move to the text.
 - **Brain death** leaves the closing position (Q41) and joins the "time moves" sentence: organs keep a shared clock
   (A317 H317.2 FAIL) in a changed arrangement (H317.1 PASS, D_rho 0.621 beyond all companions), at the volume of
   equally ventilated donors with a living brain (A315; A335 equivalence). It holds on the core loop (A336 part 4), after
