@@ -11495,3 +11495,20 @@ Effect magnitude (larger = stronger original reading): 1 - b_t (A395, A407), 1 -
 - Every LUAD patient of LuCA, GSE131907, GSE148071 and the other pool cohorts is seen (A401-A447). Five Kim (GSE131907) and nine Wu (GSE148071) patients enter the pool twice (lung_mixed and LuCA LUAD; generic ids missed by the A401 de-duplication): the A401-A447 lung counts (82 LUAD, 35 lung_mixed) include these duplicates.
 - Public LUAD sets not on disk (Laughney GSE123902, Bischoff, Maynard, Zilionis GSE127465, Lambrechts) overlap LuCA in part; no download (user: keep lung descriptive).
 <!-- src: paper/exploratory/A401_cancer_timekeeping/output/t3_luad_inventory/{patients,datasets}.csv (gitignored output; script scripts/t3_luad_inventory.py) -->
+
+## A453 (scored 2026-11-30; NOT BLIND as a function of seen couplings (never computed), BLIND for intervals and companions; one scoring run, 11 min, after the power note (power 1.00) and a scrambled code check): at a common host spread the parenchyma falls from healthy organ to tumour relative to the other families, but random gene sets fall as much (H453.1 FAIL: M -0.346 at the companion median -0.356, q05 -0.594); the myeloid and lymphocyte families' stability is not decidable (H453.2 not scored)
+
+Four organ pairs (breast BRCA, colon COAD, lung LUAD / LUSC / lung_mixed, pancreas PAAD; kidney and liver have no tumour stromal family); coupling at a common spread c* (stromal family of each fit at c0 0.65), 14 genes, 200 bootstraps per fit, 100 index-paired matched companion sets.
+| family change (tumour - healthy) | Delta | 90 % | core loop |
+|---|---|---|---|
+| parenchyma -> cancer cells | -0.423 | -0.479 to -0.268 | -0.423 |
+| myeloid | -0.167 | -0.247 to +0.053 | -0.076 |
+| lymphocytes | -0.065 | -0.262 to -0.022 | -0.308 |
+| stromal-vascular (reference) | 0.000 | | |
+| **M = Delta_par - (Delta_mye + Delta_lym) / 3** | **-0.346** | **-0.391 to -0.202** | -0.295 |
+- **H453.1 FAIL.** M is below 0, but random gene sets give the same contrast: companion M median -0.356, q05 -0.594 (M at about the 50th percentile). Every family's companion values: Delta_par -0.263, Delta_mye +0.145, Delta_lym +0.099 (medians, power note).
+- **H453.2 not scored** (margins 0.22 / 0.19 above 0.15). Descriptive: the myeloid interval includes 0; the lymphocyte interval is just below 0.
+- Per pair, Delta_par: COAD -0.76 (healthy colon parenchyma c* 0.76 -> cancer cells 0.003), PAAD -0.49, BRCA -0.38, LUSC -0.27, lung_mixed -0.05, **LUAD +0.12** (healthy lung parenchyma 0.38 -> 0.50).
+- **Reading (registered).** FAIL with power: "the parenchymal fall is not shown beyond random genes at a common spread"; Figure 5 panel A stays descriptive. In plain terms: relative to their own stroma, cancer cells share less of the host's state than healthy parenchyma does, on the clock genes and on any expression-matched gene set alike. The loss is a loss of shared variation with the tumour's stroma in general, not a clock-specific one at this scale (consistent with A440 / A441: cancer cells' clock genes stay coherent between patients but unaligned). Lung adenocarcinoma is again the exception (descriptive; class E, T3). The stromal family is the reference of the scale, so "stroma keeps its level" is an assumption, not a result. Class R.
+- Code: `exploratory/A401_cancer_timekeeping/scripts/a453.py`.
+<!-- src: paper/exploratory/A401_cancer_timekeeping/output/a453/score/{tests,families,pairs,descriptive}.csv; power/{power,decision,companions}.csv -->
