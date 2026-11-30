@@ -11479,7 +11479,7 @@ Effect magnitude (larger = stronger original reading): 1 - b_t (A395, A407), 1 -
 | A385b sheep leverage D1 | 0.558 | 0.316 | 0.547 | 0.536 | 5.5 | 0.222 (0.124 to 0.337) | 0.001 | 0.002 | 0.010 | **PASS** |
 | A406 mouse leverage E V2 | 0.601 | 0.263 | 0.589 | 0.573 | 0.3 | 0.276 (-0.162 to 0.914) | 0.152 | 0.005 | 0.022 | **PASS** |
 - Unadjusted A336 readings: trio percentile < 10 in A407, A412, A385b, A406; paired interval excludes 0 only in A385b. Similar-precision subset (77 drops): trio at 49, 13, 16, 26 and 1.3 %.
-- Every core value is far below what the reliability loss predicts (s = 0.980) and below the median random drop: losing three genes in general costs little; losing these three costs more.
+- Every core value is below what the reliability loss predicts (s = 0.980) and below the median random drop (A395 by 0.06; the others by 0.22-0.33): losing three genes in general costs little.
 - **Reading (registered).** A385b, A406 PASS: "the 14-gene value depends on PER1, PER2 and NR1D1 beyond what losing three genes does": the sheep and mouse person leverages are carried in part by the trio (sheep: drop null and paired interval; mouse: drop null only, 0.3 %). A395, A407, A412 FAIL: "not decided: precision or the removed genes"; the 14-gene values stay the stated values with the core loop beside. A407 and A412 lean towards the trio (2.7 and 3.6 %), not beyond Holm. Class R.
 - Code: `exploratory/A449_core_drop_nulls/scripts/a449.py`.
 <!-- src: paper/exploratory/A449_core_drop_nulls/output/{tests.csv,drops_a395.csv,drops_a407.csv,drops_a412.csv,drops_a385b.csv,drops_a406.csv} -->
