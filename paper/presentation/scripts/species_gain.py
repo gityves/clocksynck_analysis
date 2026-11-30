@@ -3,7 +3,8 @@
 Organ clock gain (relative amplitude on each species' own host, A383 fits) compared across species, organs matched by
 the A384 organ map (human GTEx fast deaths; baboon, Mure 2018, euthanised; sheep, slaughter).
 A. baboon against sheep (20 organs). B. human against baboon (17 organs). Dots coloured by organ system (baboon code);
-dashed: identity. Gains relative to each species' geometric mean over its organs, log axes.
+dashed: identity. In B, testis (quietest in both, included in the
+correlation) is drawn off scale at the lower-left corner so that it does not set the axis range. Gains relative to each species' geometric mean over its organs, log axes.
 C. Spearman rank correlation of organ gains per species pair and their mean T (bars), with the 95th percentile of 200
 expression-matched gene sets where computed (baboon-sheep and T; tick). H384.1 (T beyond matched genes) PASS; H384.2
 (baboon-sheep) reported only (power 0.75 < 0.8).
@@ -32,12 +33,22 @@ NAME = {"STF": "stomach", "OMF": "visceral fat", "WAS": "subcut. fat", "ADC": "a
         "DUO": "duodenum", "ILE": "ileum", "CEC": "caecum", "SPL": "spleen", "BOM": "bone marrow", "MEL": "lymph node"}
 
 
-def scatter(ax, g, a, b, label_a, label_b):
+def scatter(ax, g, a, b, label_a, label_b, offscale=()):
+    """Organ gains of species a (y) against b (x). Organs in `offscale` (baboon codes) stay in the statistic but are drawn
+    as an open marker at the lower-left corner so that they do not set the axis range (user, 2026-11-30: testis)."""
     x = g.dropna(subset=[f"log_gain_{a}", f"log_gain_{b}"])
+    on = ~x.baboon.isin(offscale)
     ga, gb = np.exp(x[f"log_gain_{a}"]), np.exp(x[f"log_gain_{b}"])
-    lim = (0.8 * min(ga.min(), gb.min()), 1.25 * max(ga.max(), gb.max()))
+    lim = (0.8 * min(ga[on].min(), gb[on].min()), 1.25 * max(ga[on].max(), gb[on].max()))
     ax.plot(lim, lim, color=pf.GREY, lw=0.8, ls="--", zorder=1)
-    ax.scatter(gb, ga, s=36, c=[COLOR[baboon_system(c)] for c in x.baboon], edgecolor="white", lw=0.4, zorder=3)
+    ax.scatter(gb[on], ga[on], s=36, c=[COLOR[baboon_system(c)] for c in x.baboon[on]], edgecolor="white", lw=0.4,
+               zorder=3)
+    for r, ya, xb in zip(x[~on].itertuples(), ga[~on], gb[~on]):
+        p = (lim[0] * 1.06, lim[0] * 1.06)
+        ax.scatter(*p, s=40, marker="<", facecolor="white", edgecolor=COLOR[baboon_system(r.baboon)], lw=1.2,
+                   zorder=3, clip_on=False)
+        ax.annotate(f"{NAME[r.baboon]}, quietest in both, off scale\n({b} {xb:.2f}, {a} {ya:.2f})", p, xytext=(8, 0),
+                    textcoords="offset points", va="center", fontsize=8.5, color=INK)
     ax.set_xscale("log")
     ax.set_yscale("log")
     ax.set_xlim(lim)
@@ -49,7 +60,7 @@ def scatter(ax, g, a, b, label_a, label_b):
     ax.set_xlabel(f"organ gain, {label_b} [fold]")
     ax.set_ylabel(f"organ gain, {label_a} [fold]")
     ax.set_aspect("equal")
-    return np.asarray(gb), np.asarray(ga), [NAME[c] for c in x.baboon]
+    return np.asarray(gb[on]), np.asarray(ga[on]), [NAME[c] for c in x.baboon[on]]
 
 
 def bars(ax, t):
@@ -81,7 +92,7 @@ def main():
     t = pd.to_numeric(t, errors="coerce")
     lay = pf.Layout.slide("ABC", kind="wide", col_ratios=[1, 1, 0.8])
     pa = scatter(lay.axes["A"], g, "baboon", "sheep", "baboon", "sheep")
-    pb = scatter(lay.axes["B"], g, "human", "baboon", "human", "baboon")
+    pb = scatter(lay.axes["B"], g, "human", "baboon", "human", "baboon", offscale=("TES",))
     bars(lay.axes["C"], t)
     legend_in(lay.axes["A"], fontsize=8.5, loc="upper left")
     fig = lay.finalize()

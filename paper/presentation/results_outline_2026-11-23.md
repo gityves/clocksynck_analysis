@@ -657,7 +657,8 @@ post hoc display (same-class rows chosen post hoc).
 
 **Figure:** `figures/species_gain/species_gain.png` (`scripts/species_gain.py`; wide). A. baboon against sheep organ
 gain, B. human against baboon (log axes, each species centred on its geometric mean over its mapped organs; dashed:
-identity; organ-system colours). C. Spearman rank agreement per species pair and their mean (bars; organ counts above),
+identity; organ-system colours; in B testis, quietest in both and included in the correlation, is drawn off scale
+so that it does not set the axis range). C. Spearman rank agreement per species pair and their mean (bars; organ counts above),
 with the 95th percentile of 200 matched gene sets where computed (light tick).
 
 **Tags:** A384 registered, blind for every cross-species correlation and companion statistic; H384.2 (baboon-sheep)
