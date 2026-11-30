@@ -11530,3 +11530,23 @@ Four organ pairs (breast BRCA, colon COAD, lung LUAD / LUSC / lung_mixed, pancre
 - **L0:** the lung's distinctiveness is an effect, not a sample size. A294b: own term 3.90 (2nd of 27; median 1.89) and log own / matched 1.54 (2nd; median 0.97) with lung n 179, 9th of 27; across tissues n correlates negatively with the own term (Spearman -0.45) and not with the log ratio (-0.07). Lung also leads the A317 leave-one-out influence (0.21) and the A332 D2 shift (-1.58 h, unadjusted interval -3.11 to -0.14, whole blood similar); A437 / A447 / fetal rows are not resolvable from stored outputs. Composition remains the main alternative (myeloid RNA share 41 %).
 - **L3 (not testable):** no local source has >= 8 adult donors with lung plus two other organs in structural cell types (Tabula Sapiens full release: 24 donors, 4 with lung; immune-ageing atlas: 19 donors, immune cells only; fetal atlas: 11 donors, prenatal). No matrix downloaded.
 <!-- src: paper/exploratory/lung_local_input/output/{l0_table.csv,l0_a294_n_correlation.csv,l3_inventory/donors.csv,l3_tabula/donors.csv} -->
+
+## A450 (scored 2026-11-30; BLIND for every rematched statistic, NOT BLIND for the originals; one scoring run per design after the power note, the pre-score amendment (cell-level balance gate) and a scrambled check of all eight designs; 3.7 h): with RIN (and T2D for age) balanced, every chronic-disease and age verdict stands except obesity in the metabolic organs (A164 H164.2), whose equivalence is no longer decidable and which now leans towards lower coupling
+Rematched sets: |RIN SMD| over matched cells <= 0.093 (A381 metabolic 0.109, borderline); cases kept 0.52-0.93. Decision rule as registered (stands / not decidable at the rematched n / changes).
+| design | readout | original | rematched | decision |
+|---|---|---|---|---|
+| A164 H164.1 T2D | pooled module d* (+-0.15) | 0.019 (-0.021 to 0.060) | 0.025 (-0.021 to 0.072) | stands |
+| **A164 H164.2 obesity** | pooled module d* (+-0.15) | 0.004 (-0.081 to 0.089) | **-0.122 (-0.209 to -0.036)** | **not decidable at the rematched n** |
+| A231 H231.1 age | pooled d* (+-0.15) | 0.003 (-0.027 to 0.033) | 0.018 (-0.019 to 0.056) | stands; H231.2 / H231.3 no PASS, as originally |
+| A233 H233.c.1 (5 conditions) | body-wide d* (+-0.15) | -0.017 to 0.010 | -0.014 to 0.026, all intervals inside | stands; H233.c.2 / c.3 no PASS, as originally (lowest Holm p 0.108) |
+| A373 H373.2 age, 14 genes | Q (+-0.21) | 0.075 (-0.010 to 0.159) | 0.062 (-0.047 to 0.163) | stands (core loop descriptive: -0.014, -0.080 to 0.150) |
+| A373 part 3 | Q (+-0.21) | 0.058 (-0.072 to 0.150) | -0.082 (-0.181 to 0.067) | stands |
+| A379 H379.2 (7 conditions) | upper 90 % < 0.621 | upper 0.22-0.53 | upper 0.08-0.60 (T2D 0.597) | stands; H379.1 no PASS, as originally |
+| A380 (7 conditions) | detection upper bound | 0.4-0.8 h | 0.2-1.1 h (obesity 1.1, depression 0.9, T2D 0.9) | the claim takes the rematched bounds |
+| A381 metabolic | detection | no PASS, bound 1.0 h | no PASS, bound 0.9 h | stands (balance borderline) |
+| A382 H382.2 (5 passing conditions) | Q (+-0.21) | inside | inside (IHD -0.031, -0.157 to 0.003) | stands |
+| A382 COPD / depression | Q (+-0.21) | not equivalent (-0.085; -0.133) | not equivalent (-0.091; -0.049) | unchanged (not decidable); depression's lean shrinks |
+- **Obesity (A164).** The rematched estimate is inside the margin but its interval crosses -0.15 and excludes 0: once RIN is balanced, obese donors' metabolic organs couple less (d* -0.12) where the unbalanced design showed none. Not decidable at this n; not a registered loss.
+- **Reading (registered).** The chronic-disease and age verdicts survive RIN balance, the A380 hour bounds become 0.2-1.1 h, and "obesity leaves the metabolic organs coupled" no longer holds as an equivalence. Class R for every contrast.
+- Code: `exploratory/ledger_gaps/scripts/a450_rematch.py` (designs' own scripts, RIN options default-off).
+<!-- src: paper/exploratory/ledger_gaps/output/a450/{score_a164,score_a231,score_a233,score_a373,score_a373out,score_a379,score_a380,score_a382,power_balance,calipers}.csv -->
