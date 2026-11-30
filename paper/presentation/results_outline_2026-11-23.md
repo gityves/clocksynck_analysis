@@ -398,6 +398,7 @@ maternal or ACTH signal remains open. No sampling times: these are shared states
 |---|---|---|
 | 3.1 Organs share one time and differ in volume, about threefold (GTEx fast deaths, whole day) | **new** (below) | `figures/reference_map/` |
 | 3.1b Whole blood is the exception; testis and brain, as quiet, keep time | **new** (below) | `figures/blood_exception/` |
+| 3.2a / 3.2b Cell types of each organ, one by one: none resolved from random genes (descriptive) | **new** (below; user, 2026-11-30) | `figures/celltype_organs/` |
 | 3.2 Inside tissues: cell classes run at the organ's time with their own loudness; lymphocytes do not share it | **revised** from `results.md` R2.3 (below) | `figures/celltypes_health/` |
 | 3.3 Organs differ in loudness: not their cells, not post-mortem attenuation | **new** (below; composition figure to backup) | `figures/organ_gain/` |
 | 3.4a Louder organs are more coupled (human, baboon) | **revised** from `results.md` R2.1 (below) | `figures/organs_health/` |
@@ -486,6 +487,38 @@ after regressing out composition scores (open bars; blood-cell markers: neutroph
 
 **Source:** `exploratory/blood_composition_posthoc/output/{blood_composition,blood_composition_low_gain}.csv`; `docs/results_preliminary.md`, post hoc
 entry "GTEx Whole Blood has no core-clock time signal" (2026-11-03); `presentation/output/organs/couplings.csv` (gain).
+
+## 3.2a / 3.2b Cell types of each organ sit near the organ's time; one by one, almost none is resolved from random genes
+
+**Bullets**
+1. Ten organs, 139 fine cell types with >= 20 donors (lung, heart, colon, kidney, liver: 81 types; breast, small
+   intestine, adipose, muscle, pancreas: 58). Peak times mostly within about 2 h of the organ's host.
+2. 43 types have an interval excluding 0, but random gene sets on the same donors reach offsets of the same size:
+   4 types lie beyond their own random-gene range (kidney connecting tubule, colon absorptive, breast luminal
+   epithelium, muscle lymphocytes), about the 7 expected by chance (A437 H437.1: 2 of 81; A442 post hoc: 2 of 58).
+3. A power limit, not evidence of synchrony: at these donor counts (median 41) a single type shifted by 1 h is detected
+   in 1 % of spike-ins, by 2 h in 33 %, by 3 h in 54 % (A443). Pooling over types and organs is what resolves
+   anything (3.2).
+
+**Figure:** `figures/celltype_organs/celltype_organs_{a,b}.png` (`scripts/celltype_organs.py`; wide, one per slide).
+Per organ, each type's peak time relative to the organ's host [h] (+ = later), point and 90 % donor-bootstrap interval,
+coloured by family; grey bar behind each type: 5-95 % of 100 expression-matched gene sets for that type; star: beyond
+it.
+
+**Tags:** A429 / A437 registered (types descriptive, gates not met; H437.1 companions blind); A442 types post hoc
+companions (descriptive); A443 calibration.
+
+**Caveats (speaker notes)**
+- Random-gene bands are wide (median half-width about 2.3-2.5 h) and differ by type and organ: same-person structure
+  that every gene set carries (pair-phase rule).
+- Breast: 17 of 21 intervals exclude 0 and the stroma and luminal epithelium seem to split by about 4 h; only the
+  luminal epithelium clears its random-gene band. The split is not a clock statement.
+- Single-type lead or lag claims are withdrawn (A437 registered reading).
+- Muscle lymphocytes: interval -8.6 to -1.4 h; lymphocytes carry no readable clock (3.2), so this offset is not read.
+
+**Source:** `exploratory/celltype_organ_atlas/output/{a437_types,a443_summary}.csv`,
+`exploratory/celltype_organ_atlas/output/a442/{a442_posthoc_types,a442_labels}.csv`; `docs/results_preliminary.md`
+A429, A437, A442, A443.
 
 ## 3.2 Inside tissues: every resident class runs at the organ's time with its own loudness; lymphocytes do not share it
 
