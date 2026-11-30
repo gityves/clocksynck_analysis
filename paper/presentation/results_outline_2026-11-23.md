@@ -233,8 +233,9 @@ A244, A309, A328.
    (0.42) it is not significant (A266, A269).
 2. The fetal states are not one slow factor moving fetuses along a line (A340 H340.1, pass in the adrenal on 14 genes
    and the core loop, and in liver), but more elongated than a daily clock sampled in hospital hours.
-3. No fast pulsatile drive: the pre-mRNA lead stays below what an input every 6 h or faster gives (3.09 h at a 1 h mRNA
-   lifetime), in the adrenal core loop (upper bound 0.98 h; input slower than 24 h) and liver (1.08 h; 22 h) (post hoc).
+3. No fast pulsatile drive, if fetal clock mRNAs have the adult half-life: the pre-mRNA lead stays below what an input
+   every 6 h or faster gives (3.09 h at a 1 h mRNA lifetime), in the adrenal core loop (upper bound 0.98 h; input
+   slower than 24 h) and liver (1.08 h; 22 h) (post hoc; user, 2026-11-30: say the assumption on the slide).
 
 **Figure:** `figures/fetal_clock/fetal_clock.png` (`scripts/fetal_clock.py`; wide). A. C, 14 genes (black) and core loop
 alone (blue), filled when clock-specific; lines across each bar: matched (light grey) and stress-responsive (dark grey)
@@ -256,7 +257,9 @@ post hoc (A338 threshold, A339 lifetime; the minimum-period companion of A339 no
   glucocorticoid-target direction (adrenal 32 and 88 deg; descriptive).
 - The matched estimator reads leads about 2-fold low (A337): minimum periods may be overestimated up to 2-fold (adrenal
   core and liver still about 11 and 10 h; adrenal 14 genes not excluded). Conditional on fetal clock-mRNA lifetimes near
-  the adult 1-2 h. The damping test (A339) was uninformative.
+  the adult 1-2 h, which is the assumption to state aloud: the lifetime was fixed after the leads were seen (A339), and
+  A339's own registered test of a fast component failed ("not excluded"), so without the adult lifetime the record says
+  fast pulses are not excluded.
 - The lead does not separate a running loop from a daily drive: the running postnatal liver is unresolved too (A328
   part b, A338).
 
