@@ -398,7 +398,7 @@ maternal or ACTH signal remains open. No sampling times: these are shared states
 |---|---|---|
 | 3.1 Organs share one time and differ in volume, about threefold (GTEx fast deaths, whole day) | **new** (below) | `figures/reference_map/` |
 | 3.1b Whole blood is the exception; testis and brain, as quiet, keep time | **new** (below) | `figures/blood_exception/` |
-| 3.2a / 3.2b Cell types of each organ, one by one: none resolved from random genes (descriptive) | **new** (below; user, 2026-11-30) | `figures/celltype_organs/` |
+| 3.2a / 3.2b Cell types of each organ, one by one: none resolved from random genes (descriptive) | **new** (below; user, 2026-11-30) | `figures/celltype_faces/` (forest version `figures/celltype_organs/` in backup) |
 | 3.2 Inside tissues: cell classes run at the organ's time with their own loudness; lymphocytes do not share it | **revised** from `results.md` R2.3 (below) | `figures/celltypes_health/` |
 | 3.3 Organs differ in loudness: not their cells, not post-mortem attenuation | **new** (below; composition figure to backup) | `figures/organ_gain/` |
 | 3.4a Louder organs are more coupled (human, baboon) | **revised** from `results.md` R2.1 (below) | `figures/organs_health/` |
@@ -500,10 +500,12 @@ entry "GTEx Whole Blood has no core-clock time signal" (2026-11-03); `presentati
    in 1 % of spike-ins, by 2 h in 33 %, by 3 h in 54 % (A443). Pooling over types and organs is what resolves
    anything (3.2).
 
-**Figure:** `figures/celltype_organs/celltype_organs_{a,b}.png` (`scripts/celltype_organs.py`; wide, one per slide).
-Per organ, each type's peak time relative to the organ's host [h] (+ = later), point and 90 % donor-bootstrap interval,
-coloured by family; grey bar behind each type: 5-95 % of 100 expression-matched gene sets for that type; star: beyond
-it.
+**Figure:** `figures/celltype_faces/celltype_faces_{a,b}.png` (`scripts/celltype_faces.py`; wide, one per slide; user,
+2026-11-30: clock faces as the organ map). Per organ, a half clock face: angle = each type's peak time relative to the
+organ's host (+ = later, clockwise), radius = relative amplitude (gain); arcs and radial bars: 90 % donor-bootstrap
+intervals; colours: families; grey wedge: typical reach of random gene sets in that organ (median of the types'
+5-95 % companion ranges); ringed and labelled: type beyond its own companion range. Backup with every type named:
+`figures/celltype_organs/celltype_organs_{a,b}.png` (`scripts/celltype_organs.py`, forest plot, per-type bands).
 
 **Tags:** A429 / A437 registered (types descriptive, gates not met; H437.1 companions blind); A442 types post hoc
 companions (descriptive); A443 calibration.
