@@ -11,6 +11,9 @@ B. Elongation of the fetal clock-plane states, iota (0: a circle, the states spr
    for the three scored units (adrenal: whole adrenal, del Valle). References from the power stage, noise-matched to each unit at 0.75 of the adult clock:
    blue band, a daily clock sampled in hospital hours (08-18 h, 5-95 %); grey band, no clock (genes permuted, 5-95 %);
    dark line, a single slow factor (5th percentile of the line reference; above it = compatible with one line).
+   Beside each unit (open marker): the same after regressing out cell composition (A438 primary adjustment, 3 leading
+   components of the marker-class scores; BLIND, H438.2), with its references re-drawn under the same adjustment
+   (user, 2026-11-30).
 C. Pre-mRNA lead over mRNA [h] (unspliced over spliced clock-plane state, matched estimator, point and 90 % bootstrap
    interval; A328 part b, BLIND), for the same units and the running postnatal liver clock (grey; 12 libraries). A
    first-order filter (mRNA follows pre-mRNA with lifetime tau) driven at period T gives the lead
@@ -25,6 +28,7 @@ A340 registered, BLIND. Aggregates only.
 Data: exploratory/A328_fetal_running_loop/output/score_a/l1.csv; exploratory/A244_fetal_adrenal_classes/output/{l1,verdicts_a244}.csv;
 exploratory/A266_fetal_adrenal_drive/output/l1.csv; exploratory/A243_fetal_organs_pooled/output/l1.csv;
 exploratory/A269_fetal_organs_drive/output/l1.csv; exploratory/A340_fetal_geometry/output/score/verdicts.csv;
+exploratory/A438_fetal_composition/output/score/iota.csv;
 exploratory/A328_fetal_running_loop/output/score_b/verdicts.csv.
 Output: presentation/figures/fetal_clock/fetal_clock.{svg,png} (wide); presentation/output/fetal_clock/lead_bounds.csv.
 
@@ -94,12 +98,17 @@ def panel_b(ax):
     v = pd.read_csv(EXP / "A340_fetal_geometry/output/score/verdicts.csv")
     lab = {("delvalle", "all"): "adrenal,\n14 genes", ("delvalle", "core"): "adrenal,\ncore loop",
            ("liver", "all"): "liver,\n14 genes"}
+    adj = pd.read_csv(EXP / "A438_fetal_composition/output/score/iota.csv").query("variant == 'primary'")
+    adj = adj.set_index(["unit", "waveform"])
     for i, r in enumerate(v.itertuples()):
-        ax.fill_between([i - 0.32, i + 0.32], r.daily_q05, r.daily_q95, color=CORE, alpha=0.18, lw=0, zorder=1)
-        ax.fill_between([i - 0.32, i + 0.32], r.noclock_q05, r.noclock_q95, color=NOCLOCK, alpha=0.8, lw=0, zorder=0)
-        ax.plot([i - 0.32, i + 0.32], [r.line_q05] * 2, color="#555555", lw=2, zorder=2)
-        ax.plot([i, i], [r.iota_lo, r.iota_hi], color=INK, lw=1.8, zorder=3)
-        ax.scatter([i], [r.iota], s=46, color=INK, zorder=4)
+        a = adj.loc[(r.unit, r.waveform)]
+        for x, q, filled in ((i - 0.2, r, True), (i + 0.2, a, False)):
+            ax.fill_between([x - 0.17, x + 0.17], q.daily_q05, q.daily_q95, color=CORE, alpha=0.18, lw=0, zorder=1)
+            ax.fill_between([x - 0.17, x + 0.17], q.noclock_q05, q.noclock_q95, color=NOCLOCK, alpha=0.8, lw=0, zorder=0)
+            ax.plot([x - 0.17, x + 0.17], [q.line_q05] * 2, color="#555555", lw=2, zorder=2)
+            ax.plot([x, x], [q.iota_lo, q.iota_hi], color=INK, lw=1.8, zorder=3)
+            ax.scatter([x], [q.iota], s=46, facecolor=INK if filled else "white", edgecolor=INK, lw=1.6, zorder=4)
+    v = v.merge(adj[["iota", "iota_lo", "iota_hi"]].add_suffix("_adj").reset_index(), on=["unit", "waveform"])
     ax.set_xticks(range(len(v)), [lab[u, w] for u, w in zip(v.unit, v.waveform)])
     ax.tick_params(axis="x", length=0)
     ax.set_xlim(-0.6, len(v) - 0.4)
@@ -163,6 +172,7 @@ def main():
          Line2D([], [], color=MATCHED, lw=2.2, label="matched genes, 95th pct"),
          Line2D([], [], color=RESPONSIVE, lw=2.2, path_effects=EDGE, label="stress-responsive genes, 95th pct"),
          Line2D([], [], ls="", marker="o", ms=7, color=INK, label="fetal states, 90 % CI"),
+         Line2D([], [], ls="", marker="o", ms=7, mfc="white", mec=INK, mew=1.6, label="after composition"),
          Patch(facecolor=CORE, alpha=0.18, lw=0, label="daily clock, hospital hours"),
          Patch(facecolor=NOCLOCK, alpha=0.8, lw=0, label="no clock"),
          Line2D([], [], color="#555555", lw=2, label="one slow factor (lower bound)"),
@@ -173,7 +183,7 @@ def main():
                       columnspacing=1.0)
     fig = lay.finalize()
     print(d.round(3).to_string(index=False))
-    print(v[["unit", "waveform", "iota", "iota_lo", "iota_hi", "line_q05", "daily_q05", "daily_q95", "noclock_q05",
+    print(v[["unit", "waveform", "iota", "iota_lo", "iota_hi", "iota_adj", "iota_lo_adj", "iota_hi_adj", "line_q05", "daily_q05", "daily_q95", "noclock_q05",
              "noclock_q95", "holm", "H340_1"]].round(3).to_string(index=False))
     print(t.round(2).to_string(index=False))
     print(pf.collisions(fig))

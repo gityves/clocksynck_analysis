@@ -183,17 +183,19 @@ and it closes the post-mortem objection before the GTEx results of section 3.
 | 2.2b A clock-shaped covariance is not yet a clock: the shape test (methods aside) | **new** (below; user, 2026-11-29) | `figures/fetal_geometry_scheme/` |
 | 2.3 Liver and lung: not current glucocorticoid activity under another name | **new** (below) | `figures/fetal_signal/` |
 
-## 2.1 Before birth, some organs share a clock-shaped state between individuals; others, at adult power, do not
+## 2.1 Before birth, some organs share a clock-shaped state between individuals; others do not, down to the size each design can see
 
 **Bullets**
 1. Human fetus: a clock-shaped covariation of the 14 clock genes between individuals in the adrenal cortex (C 0.61, 34
-   fetuses), liver (0.58, 35) and lung (0.53, 38), above expression-matched and stress-responsive gene sets, at about
-   two thirds of the adult value at the same design (0.85, 0.86, 0.84) (A243, A244). Whether it is a clock is tested
-   on the next slide (only the adrenal holds).
+   fetuses), liver (0.58, 35) and lung (0.53, 38), above expression-matched and stress-responsive gene sets, between
+   half and three quarters of the adult value at the same design (0.85, 0.86, 0.84) (A243, A244). Liver passes only
+   pooled over cohorts (not before 12 wpc) and is not separated from composition under the broader models (A438).
+   Whether it is a clock is tested on the next slide (only the adrenal holds).
 2. The adrenal replicates blind in a new laboratory before 12 weeks: whole adrenal, del Valle 2023, C 0.59, p 0.002, 32
    fetuses at 7-11.5 wpc (A328 part a, H328.1 pass).
-3. None in the heart (0.03, 72 fetuses), kidney (0.02, 53) or adrenal medulla (-0.05, 30), where an adult-size clock
-   gives 0.80-0.90 and passes in 100 % of subsamples; none in the brain (-0.17, 20; A239).
+3. None in the heart (0.03, 72 fetuses), kidney (0.02, 53) or adrenal medulla (-0.05, 30), nor in the brain (-0.17,
+   20; A239). What each negative excludes: heart, a clock down to half the adult size (passes in 80 % of subsamples);
+   kidney and medulla, three quarters or more (99.5 %, 91 %; half size 25 %, 34 %); brain, only a full-size clock.
 4. Late mouse embryo (E15-E18.75, A309): hepatocytes replicate (0.64); ventricular cardiomyocytes (0.24) and nephron
    progenitors do not covary.
 
@@ -208,7 +210,7 @@ fetal results. Aggregates only.
 
 **Caveats (speaker notes)**
 - No sampling times: C reads a shared state between individuals, not a rhythm.
-- "Two thirds of adult": C is not linear in amplitude, a rough reading.
+- "Between half and three quarters of adult" (A242 / A243 wording): C is not linear in amplitude, a rough reading.
 - Brain: the negative excludes only a full-size clock (adult pass rate 0.95 at full size, 0.365 at three quarters; A240).
   Hindbrain at 4-8 wpc: C 0.41, unadjusted p 0.040, Holm 0.278, not clock-specific (A237 H237.3: suggestive, not
   established).
@@ -233,18 +235,23 @@ A244, A309, A328.
    (0.42) it is not significant (A266, A269).
 2. The fetal states are not one slow factor moving fetuses along a line (A340 H340.1, pass in the adrenal on 14 genes
    and the core loop, and in liver), but more elongated than a daily clock sampled in hospital hours.
-3. No fast pulsatile drive, if fetal clock mRNAs have the adult half-life: the pre-mRNA lead stays below what an input
+3. Not cell composition (A438, blind): the adrenal keeps C (14 genes 0.584, core loop 0.806, clock-specific under every
+   composition model) and stays off the one-factor line; after composition its states are rounder (14 genes iota 0.414
+   to 0.083, core 0.555 to 0.472), the extra elongation went with composition (post hoc reading). Liver stays elongated
+   (0.684) and its C passes the primary adjustment only narrowly (0.426 vs responsive q95 0.412; every sensitivity fails).
+4. No fast pulsatile drive, if fetal clock mRNAs have the adult half-life: the pre-mRNA lead stays below what an input
    every 6 h or faster gives (3.09 h at a 1 h mRNA lifetime), in the adrenal core loop (upper bound 0.98 h; input
    slower than 24 h) and liver (1.08 h; 22 h) (post hoc; user, 2026-11-30: say the assumption on the slide).
 
 **Figure:** `figures/fetal_clock/fetal_clock.png` (`scripts/fetal_clock.py`; wide). A. C, 14 genes (black) and core loop
 alone (blue), filled when clock-specific; lines across each bar: matched (light grey) and stress-responsive (dark grey)
 95th percentiles. B. elongation of the fetal states (0 circle, 1 line), 90 % interval, against a daily clock sampled in
-hospital hours (blue band), no clock (grey band) and the lower bound of one slow factor (dark line). C. pre-mRNA lead
+hospital hours (blue band), no clock (grey band) and the lower bound of one slow factor (dark line); beside each unit,
+open marker: the same after regressing out cell composition, references re-drawn (A438). C. pre-mRNA lead
 over mRNA [h], 90 % interval, with the running postnatal liver (grey); dashed: expected lead for a daily input; red
 band: input period <= 6 h.
 
-**Tags:** A328 part a, A340 registered, blind; A266, A269 registered, not blind for the earlier fetal results; panel C
+**Tags:** A328 part a, A340, A438 registered, blind (A438 elongation shift post hoc reading); A266, A269 registered, not blind for the earlier fetal results; panel C
 post hoc (A338 threshold, A339 lifetime; the minimum-period companion of A339 not blind).
 
 **Caveats (speaker notes)**
@@ -253,6 +260,7 @@ post hoc (A338 threshold, A339 lifetime; the minimum-period companion of A339 no
   one not (0.63) (A266). Liver is a specificity problem, lung a small core loop.
 - The two adrenal datasets disagree on the core loop (whole adrenal 0.80, cortex cells 0.42); cause open (whole tissue vs
   cortex cells, one cohort of 32 vs several smaller).
+- Composition was scored in the whole adrenal (del Valle) and liver only, not in the single-cell cortex, lung or heart.
 - Liver states lie inside the no-clock elongation range (0.42-0.74) with their main axis 8 deg from the
   glucocorticoid-target direction (adrenal 32 and 88 deg; descriptive).
 - The matched estimator reads leads about 2-fold low (A337): minimum periods may be overestimated up to 2-fold (adrenal
@@ -266,7 +274,8 @@ post hoc (A338 threshold, A339 lifetime; the minimum-period companion of A339 no
 **Source:** `exploratory/A328_fetal_running_loop/output/{score_a/l1,score_b/verdicts}.csv`;
 `exploratory/A244_fetal_adrenal_classes/output/{l1,verdicts_a244}.csv`; `exploratory/A266_fetal_adrenal_drive/output/{l1,feasibility_passrates}.csv`;
 `exploratory/A243_fetal_organs_pooled/output/l1.csv`; `exploratory/A269_fetal_organs_drive/output/{l1,feasibility_passrates}.csv`;
-`exploratory/A340_fetal_geometry/output/score/verdicts.csv`; `presentation/output/fetal_clock/lead_bounds.csv`;
+`exploratory/A340_fetal_geometry/output/score/verdicts.csv`; `exploratory/A438_fetal_composition/output/score/{c,iota}.csv`;
+`presentation/output/fetal_clock/lead_bounds.csv`;
 `docs/results_preliminary.md` A266, A269, A328, A338, A339, A340.
 
 ## 2.2b A clock-shaped covariance is not yet a clock: one slow factor passes the covariance test, the shape test separates it
@@ -343,10 +352,12 @@ rule.
 ## Section 2 conclusion
 
 Before birth, a clock-like organisation is established in one organ, the adrenal: its core loop covaries between
-fetuses on its own, replicated blind before 12 weeks, and its states turn in two dimensions rather than along a line.
-In liver and lung the 14 clock genes covary in the clock's pattern, but the signal sits in, or cannot be separated
-from, signal-responsive genes, consistent with a systemic input; glucocorticoids are a candidate, not shown. Heart,
-kidney, adrenal medulla and brain show none at adult power. Whether the adrenal clock runs on its own or follows a daily
+fetuses on its own, replicated blind before 12 weeks, not explained by cell composition, and its states turn in two
+dimensions rather than along a line. Lung carries the signal layer in the clock's pattern (PER1, PER2, NR1D1 keep the
+phase pattern with the core genes and follow glucocorticoid activity, A307), consistent with a systemic input;
+glucocorticoids are a candidate, not shown. Liver covaries, but whether in the clock's pattern is not resolved (phase
+pattern not clock-specific, A307; not separated from composition, A438). Heart (down to half the adult size), kidney
+and adrenal medulla (three quarters) and brain (full size) show none. Whether the adrenal clock runs on its own or follows a daily
 maternal or ACTH signal remains open. No sampling times: these are shared states, not rhythms.
 
 ---
