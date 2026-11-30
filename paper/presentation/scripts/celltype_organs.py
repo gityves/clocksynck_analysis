@@ -1,6 +1,6 @@
 """Slide figures (results, organisation in health, 3.2a / 3.2b): cell types of each organ on the organ's time, one by one.
 
-Per organ (one panel), every fine cell type with >= 20 donors: peak time of its clock genes relative to the organ's
+Per organ (one panel), every fine cell type scored in A429 / A442 (most with >= 20 donors; 7 types with 9-19): peak time of its clock genes relative to the organ's
 host [h] (+ = later; the clocksync offset, > 0 advanced, drawn negated), point and 90 % donor-bootstrap interval. Types
 grouped and coloured by family (stromal-vascular, parenchyma / epithelial, myeloid / blood, lymphocyte pool).
 Grey bar behind each type: what random gene sets reach for that type (5-95 % of 100 expression-matched companion sets,
@@ -64,7 +64,9 @@ def load() -> pd.DataFrame:
     b = pd.read_csv(SRC / "a442/a442_posthoc_types.csv")
     lab = pd.read_csv(SRC / "a442/a442_labels.csv").query("enters").drop_duplicates(["organ", "fine_type"])
     b = b.merge(lab[["organ", "fine_type", "family"]], left_on=["organ", "type"], right_on=["organ", "fine_type"])
-    cols = ["organ", "type", "family", "offset_h", "offset_lo", "offset_hi", "companion_q05", "companion_q95",
+    n = pd.read_csv(SRC / "a442/a442_types.csv")[["organ", "type", "n"]].rename(columns={"n": "donors"})
+    b = b.merge(n, on=["organ", "type"])
+    cols = ["organ", "type", "family", "donors", "offset_h", "offset_lo", "offset_hi", "companion_q05", "companion_q95",
             "ci_excludes_0", "beyond_companions"]
     d = pd.concat([a[cols], b[cols]], ignore_index=True)
     # peak time = negated clocksync offset (interval and companion range swap ends)

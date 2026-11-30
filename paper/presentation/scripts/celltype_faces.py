@@ -5,8 +5,9 @@ relative to the organ's host [h] (+ = later, clockwise; the clocksync offset, > 
 relative amplitude (gain, linear). Bars: 90 % donor-bootstrap intervals (200 draws) of the peak time (arc) and of the
 gain (radial). Colours: cell families (stromal-vascular, parenchyma / epithelium, myeloid, lymphocytes).
 Grey wedge: typical reach of random gene sets in that organ (median over the organ's types of the 5-95 % range of 100
-expression-matched companion sets per type). Black ring and label: type beyond its own companion range (per-type test;
-its own range can be narrower than the organ's typical one).
+expression-matched companion sets per type). Black ring: type beyond its own companion range (per-type test; its own
+range can be narrower than the organ's typical one). Labels: ringed types and one or two landmark types per organ
+(ANCHORS); types below 20 donors carry their donor count.
 A. A429 / A437 organs (lung, heart, colon, kidney, liver; companions registered in A437, H437.1: 2 of 81 beyond).
 B. A442 organs (breast, small intestine, adipose, muscle, pancreas; companions post hoc, 2 of 58 beyond).
 
@@ -34,6 +35,13 @@ SRC = PAPER / "exploratory/celltype_organ_atlas/output"
 OUT = PAPER / "presentation" / "figures" / "celltype_faces"
 TAB_OUT = PAPER / "presentation" / "output" / "celltype_faces"
 RMAX = 2.8
+ANCHORS = {  # landmark types labelled per organ (one stromal, one parenchymal; user, 2026-11-30), plus Kupffer cells
+    "lung": ("fibroblast", "AT2"), "heart": ("fibroblast", "ventricular myocyte"), "colon": ("fibroblast", "colonocyte"),
+    "kidney": ("endothelial cell", "proximal tubule"), "liver": ("hepatocyte MZ", "Kupffer cell"),
+    "breast": ("fibroblast",), "small_intestine": ("fibroblast", "enterocyte"),
+    "adipose": ("endothelial cell", "adipocyte"), "muscle": ("fibroblast", "fast myofibre"),
+    "pancreas": ("pancreatic stellate cell", "pancreatic acinar cell"),
+}
 
 
 def wrap(h):
@@ -58,6 +66,19 @@ def xy(peak_h, r):
     return np.asarray(r) * np.sin(th), np.asarray(r) * np.cos(th)
 
 
+def callouts(ax, lab: pd.DataFrame):
+    """Labels in a column on each side of the face (left: earlier peaks), stacked top-down, joined by leader lines."""
+    lab = lab.assign(px=xy(lab.peak, lab.gain)[0], py=xy(lab.peak, lab.gain)[1])
+    for side, part in ((-1, lab[lab.peak < 0]), (1, lab[lab.peak >= 0])):
+        part = part.sort_values("py", ascending=False)
+        for i, r in enumerate(part.itertuples()):
+            tx, ty = side * 1.02 * RMAX, (0.95 - 0.2 * i) * RMAX
+            text = f"{r.label} ({r.donors} donors)" if r.donors < 20 else r.label
+            ax.annotate(text, (r.px, r.py), xytext=(tx, ty), ha="right" if side < 0 else "left", va="center",
+                        fontsize=9.5, color="#222222", zorder=5, annotation_clip=False,
+                        arrowprops=dict(arrowstyle="-", color="#555555", lw=0.6, shrinkA=2, shrinkB=4))
+
+
 def panel(ax, x: pd.DataFrame, organ: str):
     face(ax, RMAX, label_h=5.0, labelled=(1.0, 2.0))
     lo, hi = x.band_lo.median(), x.band_hi.median()
@@ -70,12 +91,11 @@ def panel(ax, x: pd.DataFrame, organ: str):
         ax.plot(*xy(u, np.full_like(u, r.gain)), color=c, lw=0.9, alpha=0.45, zorder=2)
     px, py = xy(x.peak, x.gain)
     ax.scatter(px, py, s=36, c=[FAMILY[f] for f in x.family], edgecolor="white", lw=0.4, zorder=3)
-    for r in x[x.beyond_companions].itertuples():
-        p = xy(r.peak, r.gain)
-        ax.scatter(*p, s=90, facecolor="none", edgecolor="#222222", lw=1.1, zorder=4)
-        ax.annotate(r.label, p, xytext=(14 if r.peak > 0 else -14, 16), textcoords="offset points",
-                    ha="left" if r.peak > 0 else "right", fontsize=10, color="#222222",
-                    arrowprops=dict(arrowstyle="-", color="#222222", lw=0.6, shrinkA=1, shrinkB=5))
+    ring = x[x.beyond_companions]
+    rx, ry = xy(ring.peak, ring.gain)
+    ax.scatter(rx, ry, s=90, facecolor="none", edgecolor="#222222", lw=1.1, zorder=4)
+    lab = x[x.beyond_companions | x.type.isin(ANCHORS.get(organ, ()))]
+    callouts(ax, lab)
     ax.set_title(ORGAN_LABEL.get(organ, organ), fontsize=12, color="#222222")
 
 

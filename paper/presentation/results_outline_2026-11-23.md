@@ -491,8 +491,9 @@ entry "GTEx Whole Blood has no core-clock time signal" (2026-11-03); `presentati
 ## 3.2a / 3.2b Cell types of each organ sit near the organ's time; one by one, almost none is resolved from random genes
 
 **Bullets**
-1. Ten organs, 139 fine cell types with >= 20 donors (lung, heart, colon, kidney, liver: 81 types; breast, small
-   intestine, adipose, muscle, pancreas: 58). Peak times mostly within about 2 h of the organ's host.
+1. Ten organs, 139 fine cell types (lung, heart, colon, kidney, liver: 81 types; breast, small intestine, adipose,
+   muscle, pancreas: 58), most with >= 20 donors; seven with 9-19 (liver Kupffer cells 18, pericentral sinusoidal
+   endothelium 9: their wide intervals are small numbers, not biology). Peak times mostly within about 2 h of the organ's host.
 2. 43 types have an interval excluding 0, but random gene sets on the same donors reach offsets of the same size:
    4 types lie beyond their own random-gene range (kidney connecting tubule, colon absorptive, breast luminal
    epithelium, muscle lymphocytes), about the 7 expected by chance (A437 H437.1: 2 of 81; A442 post hoc: 2 of 58).
