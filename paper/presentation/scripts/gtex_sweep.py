@@ -8,16 +8,20 @@ per-tissue cosinor of the clock genes on the recorded time of death of all fast 
 An untimed method fixes neither the direction of its cycle nor its origin, so every method (clocksync and the timed
 oracle included) is scored after the best alignment of its offsets to the truth, per draw: reflection and rotation
 (0.1 h grid) minimising the median |offset error| over tissues (user, 2026-11-17: the fair comparison).
-Rows, per draw: median over tissues of |offset error|; share of tissues whose offset is off by > 2 h (a median over
+Rows, per draw: circular correlation (Jammalamadaka-SenGupta) of the tissue offsets with the truth, in the method's
+best direction, i.e. |r| (reflecting the estimates flips its sign, a rotation leaves it unchanged; user, 2026-11-30:
+shows how poorly the orderers recover the offsets in hospital hours); median over tissues of |offset error|; share of tissues whose offset is off by > 2 h (a median over
 tissues hides them); median over tissues of |log2 amplitude error|. Plotted: median over draws (line, dot) and
 interquartile range over draws (band).
 Methods: clocksync (untimed); CHIRAL, CoFE on the clock genes, CYCLOPS 2.0 on the clock genes as both expression and
 seeds (untimed orderers); timed oracle (cosinor on the drawn donors' recorded times).
 
-Output: paper/presentation/figures/gtex_sweep/gtex_sweep.{svg,png} (wide slide figure).
+Output: paper/presentation/figures/gtex_sweep/gtex_sweep.{svg,png} (wide slide figure); per-draw scores in
+paper/presentation/output/gtex_sweep_per_draw.csv.
 
     python scripts/gtex_sweep.py
 """
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -28,8 +32,12 @@ from matplotlib.lines import Line2D
 import paperfig as pf
 
 PAPER = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(PAPER))
+from common.benchmark.evaluate import circ_corr  # noqa: E402
+
 SRC = PAPER / "results/figure_1/output/method/gtex_benchmark_40/tissues.csv"
 OUT = Path(__file__).resolve().parents[1] / "figures" / "gtex_sweep"
+OUT_DATA = Path(__file__).resolve().parents[1] / "output" / "gtex_sweep_per_draw.csv"
 INK = "#222222"
 TAB = sns.color_palette().as_hex()
 METHODS = {  # key: (label, colour, line style)
@@ -41,7 +49,7 @@ METHODS = {  # key: (label, colour, line style)
 }
 DESIGNS = {"full": "full day", "window": "hospital hours"}
 MISS_H = 2.0
-METRICS = {"offset": "offset\nerror [h]", "miss": f"tissues off\nby > {MISS_H:g} h [%]", "amp": "amplitude\nerror [|log2|]"}
+METRICS = {"r": "offset\ncircular r", "offset": "offset\nerror [h]", "miss": f"tissues off\nby > {MISS_H:g} h [%]", "amp": "amplitude\nerror [|log2|]"}
 
 
 def wrap(h):
@@ -59,20 +67,23 @@ def aligned_errors(g: pd.DataFrame) -> pd.Series:
 def per_draw(t: pd.DataFrame) -> pd.DataFrame:
     t = t.dropna(subset=["offset_h_true"])
     err = t.groupby(["method", "design", "n", "draw"], group_keys=False).apply(aligned_errors).abs()
+    r = t.groupby(["method", "design", "n", "draw"]).apply(lambda g: abs(circ_corr(g.offset_h, g.offset_h_true)))
     t = t.assign(offset=err, miss=100 * (err > MISS_H), amp=t.log2_amp_err.abs())
-    return t.groupby(["method", "design", "n", "draw"]).agg(offset=("offset", "median"), miss=("miss", "mean"),
-                                                            amp=("amp", "median")).reset_index()
+    out = t.groupby(["method", "design", "n", "draw"]).agg(offset=("offset", "median"), miss=("miss", "mean"),
+                                                           amp=("amp", "median"))
+    return out.assign(r=r).reset_index()
 
 
 def main():
     pf.use_style("slide")
     OUT.mkdir(parents=True, exist_ok=True)
     d = per_draw(pd.read_csv(SRC))
+    d.to_csv(OUT_DATA, index=False)
     present = [m for m in METHODS if m in set(d.method)]
     g = d.groupby(["method", "design", "n"])[list(METRICS)]
     med, lo, hi = g.median(), g.quantile(0.25), g.quantile(0.75)
-    lay = pf.Layout.slide("AB;CD;EF;LL", kind="wide", row_heights=[1, 1, 1, 0.12], align="all")
-    grid = dict(zip(((r, c) for r in METRICS for c in DESIGNS), "ABCDEF"))
+    lay = pf.Layout.slide("AB;CD;EF;GH;LL", kind="wide", row_heights=[1, 1, 1, 1, 0.14], align="all")
+    grid = dict(zip(((r, c) for r in METRICS for c in DESIGNS), "ABCDEFGH"))
     for (metric, design), key in grid.items():
         ax = lay.axes[key]
         for m in present:
@@ -85,16 +96,16 @@ def main():
         ax.set_xscale("log", base=2)
         ax.set_xticks([10, 20, 40, 80], ["10", "20", "40", "80"])
         ax.minorticks_off()
-        ax.set_ylim(0, None)
+        ax.set_ylim(0, 1.05 if metric == "r" else None)
         if design == "full":
             ax.set_ylabel(METRICS[metric])
-        if metric == "offset":
+        if metric == "r":
             ax.set_title(DESIGNS[design], fontsize=13, color=INK)
         if metric == "amp":
             ax.set_xlabel("donors")
         else:
             ax.tick_params(labelbottom=False)
-    for left, right in ("AB", "CD", "EF"):
+    for left, right in ("AB", "CD", "EF", "GH"):
         lay.axes[right].sharey(lay.axes[left])
     h = [Line2D([], [], color=METHODS[m][1], ls=METHODS[m][2], lw=2, label=METHODS[m][0]) for m in present]
     L = lay.axes["L"]
