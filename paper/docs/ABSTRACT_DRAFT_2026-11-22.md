@@ -187,8 +187,12 @@ intensive care and tumour stroma as inward arrows; psoriasis and brain death as 
   post hoc origin (A132b), alias with procurement and donor management (A136 not decidable), covariates regressed not
   balanced, no organ-level arrows (A332 D2, A335).
 - **Before birth.** "A clock-like organisation" of the adrenal: blind replication (A328 part a: C 0.592 on 14 genes,
-  0.803 on the core loop, beyond both companion families), not one slow factor (A340), not composition (A438), hourly
-  pulses excluded on the core loop by the A338 threshold fixed before scoring with A339's lifetime. Q43 still open.
+  0.803 on the core loop, beyond both companion families), not one slow factor (A340), not composition (A438); all three
+  registered and blind. Not claimed: "hourly pulses excluded". The registered tests leave a fast input open (A338's
+  calibration gives no lower bound on the timescale; A339 H339.1-2 FAIL, "a fast component is not excluded"). The lead
+  bound read with a 1 h mRNA lifetime disfavours hourly pulses, but that lifetime was registered after the leads were
+  seen (A339: "seen 2026-11-22, post hoc"): exploratory, Discussion at most. Liver is not robust to the broader
+  composition models (A438): lung, not liver, carries the "signal layer" wording. Q43 still open.
 - **Ageing in the Summary** states the CHIRAL correction (A373: old / young amplitude 1.038, 0.995-1.083): PI decision.
 - **Moved to the text:** baboon-sheep ranking (A384), atopic lesions (A347), chronic lesions (A254), lung
   adenocarcinoma, the intensive-care order limit (A349; the text must state it wherever intensive care is "on time").
