@@ -179,6 +179,7 @@ and it closes the post-mortem objection before the GTEx results of section 3.
 | slide | status | figure |
 |---|---|---|
 | 2.1 Where the fetal clock-shaped state is | **revised** from `results.md` R4 panel A (below) | `figures/development/` |
+| 2.1b Inside the adrenal: detected in the cortex, not in the medulla | **new** (below; user, 2026-11-30) | `figures/fetal_adrenal_regions/` |
 | 2.2 Is it a clock? Only the adrenal holds | **new** (below) | `figures/fetal_clock/` |
 | 2.2b A clock-shaped covariance is not yet a clock: the shape test (methods aside) | **new** (below; user, 2026-11-29) | `figures/fetal_geometry_scheme/` |
 | 2.3 Liver and lung: not current glucocorticoid activity under another name | **new** (below) | `figures/fetal_signal/` |
@@ -225,6 +226,35 @@ fetal results. Aggregates only.
 `exploratory/A239_fetal_brain/output/{l1,verdicts}.csv`; `exploratory/A240_fetal_amplitude/output/curve_array.csv`;
 `exploratory/A309_mouse_embryo_organs/output/{l1,power_passrates}.csv`; `docs/results_preliminary.md` A237-A240, A243,
 A244, A309, A328.
+
+## 2.1b Inside the fetal adrenal, the clock-shaped state is detected in the cortex, not in the medulla
+
+**Bullets**
+1. Cortex cells (34 fetuses): C 0.61, above both companion families (A244 H244.1 pass); close to what a clock of three
+   quarters of the adult size gives at this design (0.71).
+2. Medulla cells (30 fetuses): C -0.05. A clock of three quarters of the adult size or more is excluded (it passes in
+   91 % of subsamples, adult size 100 %); half size is not (34 %).
+3. Stroma (33 fetuses): C 0.32, not significant (p 0.08), exactly what a half-size clock gives (0.33); three quarters
+   or more unlikely (passes in 98.5 %). Not resolved.
+
+**Figure:** `figures/fetal_adrenal_regions/fetal_adrenal_regions.png` (`scripts/fetal_adrenal_regions.py`; half).
+Bars: measured C per adrenal class, filled when clock-specific; lines across each bar: matched (light grey) and
+stress-responsive (dark grey) 95th percentiles; open markers: median C of the adult adrenal clock subsampled to the same
+design at adult size (diamond), three quarters (square) and half (circle).
+
+**Tags:** A244 registered, data partly seen (same fetuses as A242); stroma descriptive. Aggregates only.
+
+**Caveats (speaker notes)**
+- Not "the clock runs only in the cortex": no sampling times, so C is a shared state between fetuses, not a running
+  clock; and a half-size state in medulla or stroma is not excluded.
+- The cortex's own core loop is not significant in single cells (0.42, A266), whereas the whole adrenal's is (0.80,
+  del Valle, A328); the fetal adrenal is mostly cortex, so they are probably the same signal, but the difference is not
+  explained (2.2).
+- What the medulla shows is informative: at this design an adult-size clock gives 0.80 and always passes.
+- Zones within the cortex (fetal, transitional, definitive) are not analysed (would need registration; power doubtful).
+
+**Source:** `exploratory/A244_fetal_adrenal_classes/output/{l1,verdicts_a244,feasibility_passrates}.csv`;
+`docs/results_preliminary.md` A244.
 
 ## 2.2 Only the fetal adrenal carries a clock-like organisation
 
