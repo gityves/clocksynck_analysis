@@ -12,8 +12,8 @@ B. log own noise against log squared gain, one dot per organ (organ-system colou
 C. b_t of the clock (baboon-fitted waveform, 0.226, 90 % interval) against the b_t of 109 companion sets of rhythmic
    output genes of the same organs, matched to the clock genes on peak phase and expression, each read with its own
    waveform (dots; >= 15 passing organs); 0 of 109 as low.
-D. phase scatter around clock time [h] against gain, log axes; line: OLS slope (-0.75); -1 expected for a constant
-   own term.
+The same in hours (not drawn; user, 2026-11-30, redundant with B): phase scatter around clock time against gain, OLS
+   slope -0.75 (-1 for a constant own term; b_t - 1 = -0.78 predicted), printed below.
 
 Status: A395 registered, BLIND for every timed psi and slope (H395.1 pass: b_t interval excludes 1); A407 registered,
 BLIND for every companion b_t (H407.1 pass: clock below the companion q05). Core loop: b_t 0.30 (A395) / 0.46 (A407,
@@ -101,23 +101,6 @@ def companions(ax, comp, clock):
     ax.set_xlabel("growth of own noise\nwith gain (slope)")
 
 
-def scatter_hours(ax, o, slope):
-    ax.scatter(o.amp_corr, o.scatter_corr_h, s=34, c=[COLOR[baboon_system(c)] for c in o.index], edgecolor="white",
-               lw=0.4, zorder=3)
-    x, y = np.log(o.amp_corr), np.log(o.scatter_corr_h)
-    xs = np.linspace(x.min(), x.max(), 50)
-    ax.plot(np.exp(xs), np.exp(y.mean() + slope * (xs - x.mean())), color=INK, lw=1.8, label=f"clock genes ({slope:.2f})")
-    ax.plot(np.exp(xs), np.exp(y.mean() - (xs - x.mean())), color=MUTED, lw=1.0, label="constant own noise (-1)")
-    ax.set_xscale("log")
-    ax.set_yscale("log")
-    ax.set_xticks([1, 2, 4], ["1", "2", "4"])
-    ax.set_yticks([1, 2, 4], ["1", "2", "4"])
-    ax.minorticks_off()
-    ax.set_xlabel("gain, |a|")
-    ax.set_ylabel("phase scatter around\nclock time [h]")
-    ax.legend(loc="lower left", fontsize=8.5, frameon=False, handlelength=1.6)
-
-
 def main():
     pf.use_style("slide")
     OUT.mkdir(parents=True, exist_ok=True)
@@ -128,11 +111,10 @@ def main():
     assert abs(b - t.loc[("14 genes", "b_t corrected"), "value"]) < 1e-6
     comp = pd.read_csv(SRC / "a407/companions_unread.csv").query("used >= 15").b_t
     clock = pd.read_csv(SRC / "a407/tests_clock.csv").query("readout == '14 genes' and slope == 'b_t corrected'").iloc[0]
-    lay = pf.Layout.slide("ABCD", kind="wide", col_ratios=[1.1, 1, 0.9, 1])
+    lay = pf.Layout.slide("ABC", kind="wide", col_ratios=[1.1, 1, 0.9])
     schematic(lay.axes["A"], o)
     own_noise(lay.axes["B"], o, b)
     companions(lay.axes["C"], comp, clock)
-    scatter_hours(lay.axes["D"], o, s)
     fig = lay.finalize()
     print(f"organs {len(o)}; b_t {b:.3f}; scatter slope {s:.3f}; companions {len(comp)}, q05/med/q95 "
           f"{comp.quantile(0.05):.3f} / {comp.median():.3f} / {comp.quantile(0.95):.3f}; at or below clock "
