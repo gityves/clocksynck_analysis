@@ -122,7 +122,8 @@ figure, then apply it to the figure at hand.
   never by a gene-order direction rule (user, 2026-11-17).
 - Method comparisons on an organ clock face (offsets spanning a few hours, so r is well defined): write each estimate's
   circular r with the timed map under its face, in the method's best direction, and draw the orderer in that direction
-  too (user, 2026-11-30, GTEx organ map).
+  too (user, 2026-11-30, GTEx organ map). In method benchmarks of organ offsets (GTEx sweep), circular r replaces the
+  median offset error (it separates methods that place organs in the wrong order); the share off by > 2 h keeps hours.
 - A median over tissues hides the tissues a method misses: next to it, show the share of tissues off by > 2 h
   (GTEx sweep, 2026-11-16).
 

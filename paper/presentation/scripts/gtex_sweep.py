@@ -10,7 +10,8 @@ oracle included) is scored after the best alignment of its offsets to the truth,
 (0.1 h grid) minimising the median |offset error| over tissues (user, 2026-11-17: the fair comparison).
 Rows, per draw: circular correlation (Jammalamadaka-SenGupta) of the tissue offsets with the truth, in the method's
 best direction, i.e. |r| (reflecting the estimates flips its sign, a rotation leaves it unchanged; user, 2026-11-30:
-shows how poorly the orderers recover the offsets in hospital hours); median over tissues of |offset error|; share of tissues whose offset is off by > 2 h (a median over
+shows how poorly the orderers recover the offsets in hospital hours; it replaces the median |offset error| row, still
+computed and saved); share of tissues whose offset is off by > 2 h (a median over
 tissues hides them); median over tissues of |log2 amplitude error|. Plotted: median over draws (line, dot) and
 interquartile range over draws (band).
 Methods: clocksync (untimed); CHIRAL, CoFE on the clock genes, CYCLOPS 2.0 on the clock genes as both expression and
@@ -49,7 +50,7 @@ METHODS = {  # key: (label, colour, line style)
 }
 DESIGNS = {"full": "full day", "window": "hospital hours"}
 MISS_H = 2.0
-METRICS = {"r": "offset\ncircular r", "offset": "offset\nerror [h]", "miss": f"tissues off\nby > {MISS_H:g} h [%]", "amp": "amplitude\nerror [|log2|]"}
+METRICS = {"r": "offset\ncircular r", "miss": f"tissues off\nby > {MISS_H:g} h [%]", "amp": "amplitude\nerror [|log2|]"}
 
 
 def wrap(h):
@@ -82,8 +83,8 @@ def main():
     present = [m for m in METHODS if m in set(d.method)]
     g = d.groupby(["method", "design", "n"])[list(METRICS)]
     med, lo, hi = g.median(), g.quantile(0.25), g.quantile(0.75)
-    lay = pf.Layout.slide("AB;CD;EF;GH;LL", kind="wide", row_heights=[1, 1, 1, 1, 0.14], align="all")
-    grid = dict(zip(((r, c) for r in METRICS for c in DESIGNS), "ABCDEFGH"))
+    lay = pf.Layout.slide("AB;CD;EF;LL", kind="wide", row_heights=[1, 1, 1, 0.12], align="all")
+    grid = dict(zip(((r, c) for r in METRICS for c in DESIGNS), "ABCDEF"))
     for (metric, design), key in grid.items():
         ax = lay.axes[key]
         for m in present:
@@ -105,7 +106,7 @@ def main():
             ax.set_xlabel("donors")
         else:
             ax.tick_params(labelbottom=False)
-    for left, right in ("AB", "CD", "EF", "GH"):
+    for left, right in ("AB", "CD", "EF"):
         lay.axes[right].sharey(lay.axes[left])
     h = [Line2D([], [], color=METHODS[m][1], ls=METHODS[m][2], lw=2, label=METHODS[m][0]) for m in present]
     L = lay.axes["L"]
