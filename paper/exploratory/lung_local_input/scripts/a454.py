@@ -400,17 +400,100 @@ def stage_score(args):
         + "\nsensitivity\n" + pd.DataFrame(sens).round(4).to_string(index=False) + f"\nerrors {len(errs)}")
 
 
+# ---- pre-score amendment: H454.2 within death type, unmatched donors -----------------------------------------------------------
+
+def setup_l2(check=False):
+    """Per arm: all its donors with >= 2 periphery tissues, its own tissues with >= MIN_DONORS donors, matched sets."""
+    pb, donors = load()
+    wf = cs.gtex()
+    tab, sets = {}, {}
+    for i, (k, h) in enumerate(ARMS.items()):
+        members = list(donors.index[donors.hardy.isin(h)])
+        n = pb[pb.donor.isin(members)].groupby("compartment").donor.nunique()
+        tab[k] = arm_table(pb, members, sorted(n.index[n >= MIN_DONORS]))
+        sets[k] = pseudo_waveforms(log_mean(tab[k]), 10 if check else N_SETS, np.random.default_rng([SEED, i, 1]), wf, kind="matched")
+    keep = sorted(set(wf.genes) | {g for v in sets.values() for w in v for g in w.genes} | {g for g in GR + IEG + MACRO if g in pb.columns})
+    tab = {k: v[META + keep].copy() for k, v in tab.items()}
+    if check:
+        tab = {k: scramble(v, list(wf.genes), i) for i, (k, v) in enumerate(tab.items())}
+    return tab, wf, sets
+
+
+def stage_l2(args, score: bool):
+    out = OUT / (("l2_score_check" if args.check else "l2_score") if score else "l2_power")
+    out.mkdir(parents=True, exist_ok=True)
+    tab, wf, sets = setup_l2(check=args.check)
+    S.update(tab=tab, scores={k: scores(v) for k, v in tab.items()})
+    n = pd.DataFrame({k: tab[k].groupby("compartment").donor.nunique() for k in ARMS})
+    t0 = time.time()
+    if not score:
+        n.rename_axis("tissue").to_csv(out / "counts.csv")
+        with Pool(args.jobs) as pool:
+            rho = [r for rr in run(pool, rho_task, [(k, f"set{j}", w, LUNG) for k in ARMS for j, w in enumerate(sets[k])]) for r in rr]
+        R = pd.DataFrame(rho)
+        R.to_csv(out / "companion_rho_lung.csv", index=False)
+        band = R.dropna(subset=["rho"]).groupby(["arm", "score"]).rho.describe(percentiles=[.05, .5, .95])
+        band.to_csv(out / "companion_rho_band.csv")
+        dec = pd.DataFrame([dict(lung_fast=int(n.loc[LUNG, "fast"]), lung_vent=int(n.loc[LUNG, "vent"]),
+                                 tissues_fast=int(n.fast.notna().sum()), tissues_vent=int(n.vent.notna().sum()),
+                                 H2_scored=bool(n.loc[LUNG, "fast"] >= 60), errors=int(R.get("error", pd.Series(dtype=str)).notna().sum()))])
+        dec.to_csv(out / "decision.csv", index=False)
+        log("counts\n" + n.to_string() + "\ndecision\n" + dec.T.to_string() + "\nlung companion rho\n" + band.round(3).to_string()
+            + f"\n({(time.time() - t0) / 60:.1f} min)")
+        return
+    pw = OUT / "l2_power"
+    dec = pd.read_csv(pw / "decision.csv").iloc[0]
+    if not args.check and not bool(dec.H2_scored):
+        sys.exit("fewer than 60 fast-arm lung donors: not scored (registered)")
+    if args.check:
+        with Pool(args.jobs) as pool:
+            C = pd.DataFrame([r for rr in run(pool, rho_task, [(k, f"set{j}", w, LUNG) for k in ARMS for j, w in enumerate(sets[k])]) for r in rr])
+    else:
+        C = pd.read_csv(pw / "companion_rho_lung.csv")
+    C = C.dropna(subset=["rho"])
+    tasks = [(k, "clock", wf, t) for k in ARMS for t in sorted(tab[k].compartment.unique())]
+    tasks += [(k, "clock_noPER12", wf.drop(["PER1", "PER2"]), LUNG) for k in ARMS]
+    with Pool(args.jobs) as pool:
+        R = pd.DataFrame([r for rr in run(pool, rho_task, tasks) for r in rr])
+    R.to_csv(out / "rho_tissues.csv", index=False)
+    rows = []
+    for k in ARMS:
+        for s_ in ("GR", "IEG"):
+            r = R[(R.arm == k) & (R.score == s_) & (R.label == "clock")].dropna(subset=["rho"])
+            lung = float(r[r.tissue == LUNG].rho.iloc[0])
+            c = C[(C.arm == k) & (C.score == s_)].rho.to_numpy()
+            rows.append(dict(arm=k, score=s_, lung_rho=lung, n_lung=int(r[r.tissue == LUNG].n.iloc[0]),
+                             tissue_median_rho=float(r.rho.median()), lung_rank=int(r.rho.rank(ascending=False)[r.tissue == LUNG].iloc[0]),
+                             n_tissues=len(r), companion_median=float(np.median(c)), companion_q95=float(np.quantile(c, .95)),
+                             n_sets=len(c), p_companion=float((1 + np.sum(c >= lung)) / (1 + len(c))),
+                             lung_rho_noPER12=float(R[(R.arm == k) & (R.score == s_) & (R.label == "clock_noPER12")].rho.iloc[0])))
+    H2 = pd.DataFrame(rows)
+    f = H2.index[H2.arm == "fast"]
+    p = H2.loc[f, "p_companion"].to_numpy()
+    o = np.argsort(p)
+    holm = np.empty(len(p))
+    holm[o] = np.maximum.accumulate(np.minimum(1, p[o] * (len(p) - np.arange(len(p)))))
+    H2.loc[f, "p_holm"] = holm
+    H2["PASS"] = (H2.arm == "fast") & (H2.lung_rho > H2.companion_q95) & (H2.lung_rho > H2.tissue_median_rho) & (H2.p_holm < 0.05)
+    H2.to_csv(out / "h2.csv", index=False)
+    pd.set_option("display.width", 220)
+    log("h2\n" + H2.round(4).to_string(index=False) + f"\nerrors {int(R.get('error', pd.Series(dtype=str)).notna().sum())} ({(time.time() - t0) / 60:.1f} min)")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--stage", choices=("power", "score"), required=True)
+    ap.add_argument("--stage", choices=("power", "score", "l2power", "l2score"), required=True)
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--go", action="store_true")
     a = ap.parse_args()
-    if a.stage == "score" and not (a.check or a.go):
+    if a.stage in ("score", "l2score") and not (a.check or a.go):
         sys.exit("score needs --check or --go")
     limit_threads(1)
-    {"power": stage_power, "score": stage_score}[a.stage](a)
+    if a.stage.startswith("l2"):
+        stage_l2(a, score=a.stage == "l2score")
+    else:
+        {"power": stage_power, "score": stage_score}[a.stage](a)
 
 
 if __name__ == "__main__":
