@@ -11489,3 +11489,9 @@ Effect magnitude (larger = stronger original reading): 1 - b_t (A395, A407), 1 -
 - Companions (200 sets of non-clock genes, the same genes in the four units, power stage): matched q95 0.834, responsive 0.729. The seen DiD (0.360) sits inside both bands (descriptive comparison of a seen value).
 - **Reading (registered: not decidable).** T49 stays descriptive (supplement): in these 43 patients a coherence DiD between patients cannot separate a cancer-specific epithelial loss from noise; random gene sets give DiDs as large. Class R.
 <!-- src: paper/exploratory/A401_cancer_timekeeping/output/a452/power/{calibration,power,decision,companions}.csv -->
+
+## T3 inventory (2026-11-30; prompt `prompts/tumour_transition_2026-11-30.md` T3; counts and labels only, no clock value; not registered): too few unseen lung adenocarcinoma patients on disk; the LUAD exception stays descriptive (class E, user decision 2026-11-30)
+- Unseen patients meeting the strict rule (>= 50 malignant cells, >= 50 stromal-vascular cells in the tumour sample, all 14 clock genes): 18 lung cancer patients, of which 10 LUAD-labelled (HLCA tumour donors 3, Qian 2020 5, GSE333596 2), against the 25 patients of A423's c_HIGH 0.560 (z 2.33). By counts alone 24 unseen lung patients (11 LUAD, 11 NSCLC unspecified, 2 LUSC).
+- Every LUAD patient of LuCA, GSE131907, GSE148071 and the other pool cohorts is seen (A401-A447). Five Kim (GSE131907) and nine Wu (GSE148071) patients enter the pool twice (lung_mixed and LuCA LUAD; generic ids missed by the A401 de-duplication): the A401-A447 lung counts (82 LUAD, 35 lung_mixed) include these duplicates.
+- Public LUAD sets not on disk (Laughney GSE123902, Bischoff, Maynard, Zilionis GSE127465, Lambrechts) overlap LuCA in part; no download (user: keep lung descriptive).
+<!-- src: paper/exploratory/A401_cancer_timekeeping/output/t3_luad_inventory/{patients,datasets}.csv (gitignored output; script scripts/t3_luad_inventory.py) -->
