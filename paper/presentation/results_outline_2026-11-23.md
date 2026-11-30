@@ -403,7 +403,8 @@ maternal or ACTH signal remains open. No sampling times: these are shared states
 | 3.3 Organs differ in loudness: not their cells, not ischaemic time or RNA integrity | **new** (below; composition figure to backup) | `figures/organ_gain/` |
 | 3.3b Organ loudness is in part a conserved organ property (baboon, sheep, human) | **new** (below; user, 2026-11-30) | `figures/species_gain/` |
 | 3.4a Louder organs follow the body's time more closely, in four mammals | **revised 2026-11-30** (below) | `figures/organs_species/` |
-| 3.4b Because each organ's departure has a fixed size, not a fixed angle | **new** (below) | `figures/organs_departure/` |
+| 3.4b With known times, an organ's own clock noise does not grow with its volume (baboon) | **rebuilt 2026-11-30** (below) | `figures/organs_timed/` (former `figures/organs_departure/` to backup) |
+| 3.4c Frame: organs as damped oscillators driven by the body's rhythm | **new, to build** | - |
 | 3.5 Persons differ in a body-wide expression scale; in deaths the clock follows it most reliably | **revised 2026-11-24** (below) | `figures/person_loudness/` |
 | 3.6 Age and sex change neither the organisation nor the loudness of the core clock | **revised** from `results.md` R2.4, timing panel replaced by A373 (below) | `figures/ageing_sex/` |
 
@@ -705,7 +706,47 @@ R); A394 registered, blind for the mouse rho (class C). A291 registered (H291.1 
 `exploratory/A394_mouse_organisation/output/tests_a394.csv`; `exploratory/A291_attenuation/output/tests.csv`;
 `docs/results_preliminary.md` A291, A383, A394.
 
-## 3.4b Why: each organ's departure from the body's clock state has a fixed size, not a fixed angle, so a louder organ stays closer to the body's time
+## 3.4b With known times, an organ's own clock noise does not grow with its volume, unlike its rhythmic outputs
+
+**Bullets**
+1. Baboon, 12 animals sampled around the clock, 33 organs: an organ's own clock noise (its scatter around clock time
+   beyond counting noise) barely grows with its squared gain: slope 0.22 (90 % -0.01 to 0.42; 1 = grows in
+   proportion) (A395, blind, H395.1 pass).
+2. So a loud organ scatters less around clock time, almost as 1 / gain: slope -0.75 (-0.94 to -0.55; -1 for a constant
+   own noise). Pancreas (gain 4.8) scatters about 1.1 h, kidney medulla (gain 1.0) about 3.7 h, with the same own noise.
+3. Clock-specific: rhythmic output genes of the same organs, matched on peak phase and expression, amplify their own
+   noise with their gain (slope median 0.73); none of 109 sets is as low as the clock (A407, blind, H407.1 pass).
+4. Coupling rises with gain (3.4a) because the organ's own fluctuation is about the same size in every organ: the
+   gain applies to the body's time, the own noise is added after it.
+
+**Figure:** `figures/organs_timed/organs_timed.png` (`scripts/organs_timed.py`; wide). A. schematic to scale: kidney
+medulla and pancreas, same own noise (disc), different gain (radius), measured phase scatter (wedge). B. log own noise
+against log squared gain per organ, OLS line (0.22) and references 0 and 1. C. clock slope (baboon-fitted waveform,
+0.226, 90 % interval) against 109 rhythmic-output companion sets. D. phase scatter [h] against gain, slope -0.75 and the
+-1 reference. Organ-system colours.
+
+**Tags:** A395 registered, blind for every timed psi and slope; A407 registered, blind for every companion slope.
+Core loop: 0.30 (A395) / 0.46 (A407), not decided (no gene-drop null; ledger gap 2).
+
+**Caveats (speaker notes)**
+- 12 animals, one per time point, captivity; mouse intermediate, not replicated (A397, A425).
+- Untimed, the same slope is far below 1 for random gene sets too (A383: an estimator property), which is why the timed
+  baboon is the evidence; the GTEx untimed version (D vs S, slope 0.07 descriptive, 0.22 registered) is in backup.
+- Own noise covers local fluctuation and local cues alike; the design does not separate them.
+- Panel B uses the GTEx waveform (0.219), panel C the baboon-fitted one (0.226): same organs, both registered.
+
+**Source:** `exploratory/A395_baboon_timed_gain/output/{organs_14_genes,tests}.csv`;
+`exploratory/A395_baboon_timed_gain/output/a407/{tests,tests_clock,companions_unread}.csv`; `docs/results_preliminary.md`
+A383, A395, A407.
+
+## 3.4b-backup (former 3.4b) GTEx untimed departure: kept for questions, not on the main slide
+
+Superseded on the main slide by the timed baboon (A383: the untimed slope is an estimator property). Corrections if
+shown: registered slope 0.22 (H294b.2), not the descriptive 0.07; "phase share 0.49" is the raw tangential fraction,
+not A311's statistic; the 0.945 agreement with A259 is computed in `presentation/output/organs_departure/summary.csv`
+(post hoc, between estimators on the same donors).
+
+### (former text) Why: each organ's departure from the body's clock state has a fixed size, not a fixed angle, so a louder organ stays closer to the body's time
 
 **Bullets**
 1. A tissue's own departure from the body's clock state (D) barely grows with its shared variation S (slope of log D on
