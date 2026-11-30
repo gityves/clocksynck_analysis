@@ -49,10 +49,47 @@ def protected() -> pd.DataFrame:
     return ph.join(c)
 
 
+# ---- RIN rematching (A450; off by default, the original runs are unchanged) -----------------------------------------------
+# `RIN_MATCH` = None (off) or dict(calipers={design name or "*": caliper}, rin={(donor, tissue): SMRIN}, t2d_exact=bool). While on,
+# `make_plan` adds the tissue's sample RIN as column `rin` to the donor table (donors without RIN are dropped and counted in the
+# matching rows as `n_case_no_rin` / `n_control_no_rin`: pool members only) and passes `rin_caliper` / `exact_t2d` to the design's matching function. The matching functions
+# take the same two optional arguments directly (donor-level callers: `q` needs a `rin` column).
+RIN_MATCH = None
+
+
+class rin_matching:
+    """Context manager: `with rin_matching({"age": 0.5}, rin_table, t2d_exact=True): ...` (all designs: key "*")."""
+
+    def __init__(self, calipers, rin, t2d_exact=False):
+        self.cfg = dict(calipers=dict(calipers), rin=rin, t2d_exact=t2d_exact)
+
+    def __enter__(self):
+        global RIN_MATCH
+        self.prev, RIN_MATCH = RIN_MATCH, self.cfg
+        return self
+
+    def __exit__(self, *exc):
+        global RIN_MATCH
+        RIN_MATCH = self.prev
+
+
+def _t2d_class(q: pd.DataFrame) -> pd.Series:
+    """T2D status with unknown as its own class (-1)."""
+    return pd.to_numeric(q["t2d"], errors="coerce").fillna(-1)
+
+
 # ---- matching ----------------------------------------------------------------------------------------------------------
-def match_pairs(q: pd.DataFrame, cas: pd.Series, con: pd.Series) -> list:
+def match_pairs(q: pd.DataFrame, cas: pd.Series, con: pd.Series, rin_caliper: float | None = None,
+                exact_t2d: bool = False) -> list:
     """1:1 sets [case, control]: exact on sex and Hardy class, nearest ischaemic time (missing = median). The smaller arm is
-    processed first, fewest candidates first (ties by id); each takes the closest unused member of the other arm."""
+    processed first, fewest candidates first (ties by id); each takes the closest unused member of the other arm.
+    A450 options (default off): `rin_caliper` keeps a candidate only if |RIN difference| <= caliper (column `rin` of `q`; donors
+    without RIN are dropped) and sorts by nearest RIN before the id tie-break; `exact_t2d` also requires the same T2D class
+    (unknown = own class)."""
+    if rin_caliper is not None:
+        q = q.dropna(subset=["rin"])
+        cas, con = cas.reindex(q.index).fillna(False).astype(bool), con.reindex(q.index).fillna(False).astype(bool)
+    t2d = _t2d_class(q) if exact_t2d else None
     q = q.assign(ischaemic_h=q.ischaemic_h.fillna(q.ischaemic_h.median()))
     a, b = sorted(q.index[cas]), sorted(q.index[con])
     case_first = len(a) <= len(b)
@@ -61,7 +98,13 @@ def match_pairs(q: pd.DataFrame, cas: pd.Series, con: pd.Series) -> list:
     for x in first:
         r = q.loc[x]
         m = [y for y in other if q.male[y] == r.male and q.hardy[y] == r.hardy]
-        cand[x] = sorted(m, key=lambda y: (abs(q.ischaemic_h[y] - r.ischaemic_h), y))
+        if t2d is not None:
+            m = [y for y in m if t2d[y] == t2d[x]]
+        if rin_caliper is not None:
+            m = [y for y in m if abs(q.rin[y] - r.rin) <= rin_caliper]
+            cand[x] = sorted(m, key=lambda y: (abs(q.ischaemic_h[y] - r.ischaemic_h), abs(q.rin[y] - r.rin), y))
+        else:
+            cand[x] = sorted(m, key=lambda y: (abs(q.ischaemic_h[y] - r.ischaemic_h), y))
     used, sets = set(), []
     for x in sorted(first, key=lambda x: (len(cand[x]), x)):
         y = next((z for z in cand[x] if z not in used), None)
@@ -71,18 +114,28 @@ def match_pairs(q: pd.DataFrame, cas: pd.Series, con: pd.Series) -> list:
     return sets
 
 
-def match_ratio(q: pd.DataFrame, cas: pd.Series, con: pd.Series, ratio: int = 3, caliper: float = 5.0) -> list:
+def match_ratio(q: pd.DataFrame, cas: pd.Series, con: pd.Series, ratio: int = 3, caliper: float = 5.0,
+                rin_caliper: float | None = None, exact_t2d: bool = False) -> list:
     """A164 rule (`compute_a164.match`): up to `ratio` controls per case without replacement, exact on sex and Hardy
-    class, age caliper, nearest age then ischaemic time, controls assigned in rounds (fewest candidates first)."""
-    q = q.dropna(subset=["age", "ischaemic_h"])
+    class, age caliper, nearest age then ischaemic time, controls assigned in rounds (fewest candidates first).
+    A450 option (default off): `rin_caliper` keeps a candidate only if |RIN difference| <= caliper (column `rin` of `q`; donors
+    without RIN are dropped) and sorts nearest age, nearest RIN, nearest ischaemic time, id. `exact_t2d` is accepted for a
+    common signature and ignored (no T2D matching in the ratio designs)."""
+    q = q.dropna(subset=["age", "ischaemic_h"] + (["rin"] if rin_caliper is not None else []))
     cases, ctrls = sorted(q.index[cas.reindex(q.index).fillna(False)]), q.index[con.reindex(q.index).fillna(False)]
     cand = {}
     for c in cases:
         r = q.loc[c]
         m = ctrls[(q.loc[ctrls, "male"].to_numpy() == r.male) & (q.loc[ctrls, "hardy"].to_numpy() == r.hardy)
                   & (np.abs(q.loc[ctrls, "age"].to_numpy() - r.age) <= caliper)]
+        if rin_caliper is not None:
+            m = m[np.abs(q.loc[m, "rin"].to_numpy() - r.rin) <= rin_caliper]
         da, di = np.abs(q.loc[m, "age"].to_numpy() - r.age), np.abs(q.loc[m, "ischaemic_h"].to_numpy() - r.ischaemic_h)
-        o = np.lexsort((np.array(m, dtype=str), di, da)) if len(m) else []
+        if rin_caliper is not None:
+            dr = np.abs(q.loc[m, "rin"].to_numpy() - r.rin)
+            o = np.lexsort((np.array(m, dtype=str), di, dr, da)) if len(m) else []
+        else:
+            o = np.lexsort((np.array(m, dtype=str), di, da)) if len(m) else []
         cand[c] = list(np.asarray(m)[o])
     used, got = set(), {c: [] for c in cases}
     for _ in range(ratio):
@@ -123,17 +176,25 @@ def make_plan(design: Design, q: pd.DataFrame, pb: pd.DataFrame, cohort: str, ti
         if tissues and t not in tissues:
             continue
         qt = q.loc[q.index.isin(set(pb.donor[pb.compartment == t]))]
+        kw, n_no_rin = {}, {}
+        cal = None if RIN_MATCH is None else RIN_MATCH["calipers"].get(design.name, RIN_MATCH["calipers"].get("*"))
+        if cal is not None:
+            qt = qt.assign(rin=[RIN_MATCH["rin"].get((d, t), np.nan) for d in qt.index])
+            c0, k0 = design.pools(qt)
+            n_no_rin = dict(n_case_no_rin=int((c0 & qt.rin.isna()).sum()), n_control_no_rin=int((k0 & qt.rin.isna()).sum()))
+            qt = qt.dropna(subset=["rin"])
+            kw = dict(rin_caliper=cal, exact_t2d=RIN_MATCH["t2d_exact"])
         cas, con = design.pools(qt)
         n1, n0 = int(cas.sum()), int(con.sum())
         if min(n1, n0) < max(min_arm, 1):
             if n1 + n0:
                 rows.append(dict(cohort=cohort, design=design.name, tissue=t, n_case_pool=n1, n_control_pool=n0,
-                                 n_sets=0, n_controls_used=0, eligible=False))
+                                 n_sets=0, n_controls_used=0, eligible=False, **n_no_rin))
             continue
-        sets = design.match(qt, cas, con)
+        sets = design.match(qt, cas, con, **kw)
         ok = len(sets) >= min_cases
         rows.append(dict(cohort=cohort, design=design.name, tissue=t, n_case_pool=n1, n_control_pool=n0, n_sets=len(sets),
-                         n_controls_used=sum(len(s) - 1 for s in sets), eligible=ok))
+                         n_controls_used=sum(len(s) - 1 for s in sets), eligible=ok, **n_no_rin))
         brows += smd_rows(design, q, qt, cas, con, sets, t, cohort)
         if ok:
             plan[t] = sets

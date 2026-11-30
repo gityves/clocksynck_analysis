@@ -40,6 +40,8 @@ RATIO = {"t2d": 3, "obese": 1}
 OUT = HERE.parent / "output"
 PRIMARY = ("t2d", "obese")
 SENS = ("t2d_bmi", "t2d_nosteroid", "obese_nosteroid")
+FAMILY = {"t2d": "t2d", "obese": "obese", "t2d_bmi": "t2d", "t2d_nosteroid": "t2d", "obese_nosteroid": "obese"}
+RIN = None  # A450: {(donor, tissue): SMRIN}, set by the caller together with `--rin-calipers` (default off)
 
 
 def say(*a):
@@ -67,10 +69,12 @@ def pools(q: pd.DataFrame, design: str):
     return cas, con, RATIO[base], (3.0 if design == "t2d_bmi" else None)
 
 
-def match(q: pd.DataFrame, design: str):
+def match(q: pd.DataFrame, design: str, rin_caliper: float | None = None):
     """Sets [case, controls...]: exact on sex and Hardy class, age caliper 5 y, nearest age then ischaemic time, bmi
     caliper for t2d_bmi; up to `ratio` controls per case, without replacement, assigned in rounds (round r gives every
-    case, fewest candidates first, its r-th control). Returns (sets, n_cases_in_pool, n_controls_in_pool)."""
+    case, fewest candidates first, its r-th control). Returns (sets, n_cases_in_pool, n_controls_in_pool).
+    A450 option (default off): `rin_caliper` keeps a control only if |RIN difference| <= caliper (column `rin` of `q`; donors
+    without RIN are dropped by the caller) and sorts nearest age, nearest RIN, nearest ischaemic time, id."""
     cas, con, ratio, bcal = pools(q, design)
     cases, ctrls = sorted(q.index[cas]), q.index[con]
     cand = {}
@@ -80,8 +84,14 @@ def match(q: pd.DataFrame, design: str):
                   & (np.abs(q.loc[ctrls, "age"].to_numpy() - r.age) <= 5)]
         if bcal is not None:
             m = m[np.abs(q.loc[m, "bmi"].to_numpy() - r.bmi) <= bcal]
+        if rin_caliper is not None:
+            m = m[np.abs(q.loc[m, "rin"].to_numpy() - r.rin) <= rin_caliper]
         da, di = np.abs(q.loc[m, "age"].to_numpy() - r.age), np.abs(q.loc[m, "ischaemic_h"].to_numpy() - r.ischaemic_h)
-        o = np.lexsort((np.array(m, dtype=str), di, da)) if len(m) else []
+        if rin_caliper is not None:
+            dr = np.abs(q.loc[m, "rin"].to_numpy() - r.rin)
+            o = np.lexsort((np.array(m, dtype=str), di, dr, da)) if len(m) else []
+        else:
+            o = np.lexsort((np.array(m, dtype=str), di, da)) if len(m) else []
         cand[c] = list(np.asarray(m)[o])
     order = sorted(cases, key=lambda c: (len(cand[c]), c))
     used, got = set(), {c: [] for c in cases}
@@ -104,12 +114,20 @@ def smd(a, b) -> float:
     return float((a.mean() - b.mean()) / s) if s > 0 else 0.0
 
 
-def plan_of(q: pd.DataFrame, tissue_donors: dict, design: str, min_cases: int):
-    """Per tissue matched sets (donors with data in the tissue), the matching and balance rows."""
+def plan_of(q: pd.DataFrame, tissue_donors: dict, design: str, min_cases: int, rin: dict | None = None,
+            rin_caliper: float | None = None):
+    """Per tissue matched sets (donors with data in the tissue), the matching and balance rows.
+    A450 (default off): `rin` {(donor, tissue): SMRIN} and `rin_caliper`; donors without RIN in the tissue are dropped (`n_case_no_rin`, `n_control_no_rin`: pool members)."""
     plan, mrows, brows = {}, [], []
     for t in TISS:
         qt = q.loc[q.index.isin(tissue_donors[t])]
-        sets, ncase, nctrl = match(qt, design)
+        n_no_rin = {}
+        if rin_caliper is not None:
+            qt = qt.assign(rin=[rin.get((d, t), np.nan) for d in qt.index])
+            c0, k0, *_ = pools(qt, design)
+            n_no_rin = dict(n_case_no_rin=int((c0 & qt.rin.isna()).sum()), n_control_no_rin=int((k0 & qt.rin.isna()).sum()))
+            qt = qt.dropna(subset=["rin"])
+        sets, ncase, nctrl = match(qt, design, rin_caliper)
         cas = [s[0] for s in sets]
         ctr = [x for s in sets for x in s[1:]]
         elig = len(cas) >= min_cases
@@ -243,13 +261,19 @@ def main(argv=None):
     ap = cli.parser(__doc__)
     ap.add_argument("--n-perm", type=int, default=None)
     ap.add_argument("--n-boot", type=int, default=None)
+    ap.add_argument("--stage", choices=("all", "power"), default="all", help="power: stop after a164_power.csv (A450)")
+    ap.add_argument("--rin-calipers", default=None, help="A450 rematching, e.g. t2d=0.5,obese=0.5 (needs `RIN`); default off")
+    ap.add_argument("--out-dir", default=None, help="output directory (default ../output)")
     args = ap.parse_args(argv)
+    cal = dict(kv.split("=") for kv in args.rin_calipers.split(",")) if args.rin_calipers else {}
+    cal = {k: float(v) for k, v in cal.items()}
     run = cli.setup(args)
     quick = run["quick"]
     n_perm = args.n_perm or (20 if quick else 2000)
     n_boot = args.n_boot or (10 if quick else 500)
     min_cases = 3 if quick else 10
-    out = OUT / "subsample" if quick else OUT
+    out = Path(args.out_dir) if args.out_dir else OUT
+    out = out / "subsample" if quick else out
     (out / "draws").mkdir(parents=True, exist_ok=True)
     warnings.filterwarnings("ignore", message="below the paper settings")
     ph = K.protected()
@@ -266,7 +290,7 @@ def main(argv=None):
         pbs[c] = pb
         dss[c] = cs.Dataset(pb, anchors=[a for a in S.TISSUES if a in set(pb.compartment)], name=f"gtex_{c}")
         for dsg in PRIMARY + SENS:
-            plans[c, dsg], m, b = plan_of(q, td, dsg, min_cases)
+            plans[c, dsg], m, b = plan_of(q, td, dsg, min_cases, RIN if cal else None, cal.get(FAMILY[dsg]))
             mrows += [dict(cohort=c, **r) for r in m]
             brows += [dict(cohort=c, **r) for r in b]
     M, B = pd.DataFrame(mrows), pd.DataFrame(brows)
@@ -309,6 +333,8 @@ def main(argv=None):
     Pw = pd.DataFrame(prow)
     Pw.to_csv(out / "a164_power.csv", index=False)
     say("power written\n", Pw[Pw.statistic == "module"].round(4).drop(columns="weights").to_string(index=False))
+    if args.stage == "power":
+        return
 
     # ---- observed estimates and tests ------------------------------------------------------------------------------------
     def observed(c, dsg):
