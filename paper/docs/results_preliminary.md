@@ -11442,3 +11442,28 @@ to the patient, myeloid cells partly, lymphocytes not; cancer cells keep clock-c
 the cancers but little of the patient's time. Whether the cancer-cell deficit varies by organ is not resolved (H447.2),
 and in the 43 patients with adjacent tissue the epithelium loses far more than the fibroblasts (descriptive).
 <!-- src: paper/exploratory/A401_cancer_timekeeping/output/a447/score/{tests,h2,h3,matrix}.csv; score_check/tests.csv -->
+
+## A451 (scored 2026-11-30; BLIND for every core-loop value of these series, NOT BLIND on 14 genes (A54); one scoring run, 54 s, after the power note (core MDE 0.7495 h)): the psoriatic delay holds on the core loop in the six A54 held-out series, never used for discovery: -0.91 h, p 0.002, beyond every companion family (H451.1 PASS)
+
+Six gated held-out series, 129 pairs, lesional minus non-lesional (negative = delay), A347 statistic; companions
+calibrated on 2,000 swap draws (V451 pass rates 0.032-0.047, all six family x readout cells calibrated).
+
+| | 14 genes | core loop |
+|---|---|---|
+| pooled offset (one-sided swap p) | -0.925 h (0.004) | **-0.907 h (0.002)** |
+| q matched / narrow responsive / broad responsive | 0.051 / 0.023 / 0.033 | **0.005** / 0.002 / 0.010 |
+| series negative | 4 of 6 | 5 of 6 |
+
+- Per series, core: GSE137218 -2.87 h, GSE193128 -1.53, GSE283313 -0.75, GSE153007 -0.36, GSE69967 -0.26, GSE13355
+  +0.25 h (58 pairs; +0.29 h on 14 genes in A54).
+- D451, 14 minus core (shared patient bootstraps): -0.02 h (90 % -0.57 to +0.77). The interval includes 0, so by the
+  gene-drop rule there is no sign that PER1, PER2 and NR1D1 carry part of the delay in these series (A183's
+  -0.45 h, -1.14 to -0.06, is not reproduced).
+- The 14-gene value with the A347 weights (-0.925 h) is close to A54's (-0.932 h, stored weights; the data path
+  reproduces it exactly in the power stage). On 14 genes the matched q sits at the line (0.051).
+- **Reading (registered).** PASS: "the psoriatic delay holds on the core loop in independent series". Claim 4.5 can
+  cite A451 for independence: discovery (A347, nine series) -0.96 h, held out (A451, six series) -0.91 h, blind cohort
+  (A183, GSE154200) -1.00 h, all on the core loop. Class R: the 14-gene values of these series were known. Composition
+  is not addressed.
+- Code: `exploratory/A347_inflamed_skin/scripts/a451.py`.
+<!-- src: paper/exploratory/A347_inflamed_skin/output/a451/{power.csv,score/{families,per_series,paired,hypotheses}.csv} -->
