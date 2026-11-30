@@ -499,9 +499,13 @@ entry "GTEx Whole Blood has no core-clock time signal" (2026-11-03); `presentati
    breast, heart and anterior eye; Q p 0.025). Mural cells lean later than fibroblasts (0.54 h, interval including 0),
    not between them as in mouse. Not shown clock-specific by the registered rule (A389 H389.1 fail); on standardised
    offsets beyond 93.5-98 % of matched gene sets (A389 note 2, post hoc).
-3. Lymphocytes do not share the tissue's clock state (pairwise, beyond matched and stress-responsive genes, A272-A288;
-   coupling median 0.13 in the atlas fits). Whether they keep a clock of their own is open: the own-clock test would
-   only see one about as loud as the fibroblasts'.
+3. Lymphocytes do not share the tissue's clock state: the stromal-vascular minus lymphocyte contrast holds beyond
+   matched and stress-responsive genes, replicated in blind atlases and in living tissue (A272, A274, A280, A282,
+   A283); their coupling to the host sits at the random-gene median (0.069 vs 0.071, A150). They do share the
+   glucocorticoid and immediate-early state (A275): they read the body's signals, not its clock time.
+4. Whether they keep a weak clock of their own is open: none is readable, also on the core loop (A321, blind), but the
+   designs only see one above about 0.7 of the fibroblasts' (A326); a mouse-colon-sized T-cell clock (0.25) would be
+   invisible. Say "no readable clock", never "no clock".
 
 **Figure:** `figures/celltypes_health/celltypes_health.png` (`scripts/celltypes_health.py`; wide, two panels). A. gain
 relative to endothelium per class: atlases (dots), pooled 14 genes (black, 95 %), pooled core loop (open blue; mural
