@@ -140,25 +140,28 @@ cancer result); a Cell Press transfer keeps Cell Genomics open.
 The agreed version above has 251 words; a Cell Summary allows 150. The proposal states one message instead of a
 lifespan list, and takes in the results since 2026-11-26. Numbers below were checked against the output CSVs named.
 
-### Summary (150 words)
+### Summary (149 words; version 2, after the claims ledger `PAPER_BUILD_2026-11-30.md` section A4)
 
 > Misalignment between organ clocks may contribute to disease but has never been measured within the same people.
 > Reading each tissue against the person's other tissues needs no sampling times. Across [N] donors, organs and their
 > clock-carrying cells share one body time but express it at different volumes. In four mammals, louder organs follow
-> it more closely. Organs behave as damped oscillators that differ in how strongly the body drives them, not in their
-> own noise. Disease mostly changes volume, not time: intensive care and tumour stroma lower it; metabolic disease and
-> ageing, predicted from mice to desynchronise organs, change neither detectably. Time moves in psoriatic lesions
-> (1–1.5 h behind uninvolved skin) and in brain-dead organ donors, whose organs share a clock in a new order. Tumour
-> stroma keeps the patient's time; cancer cells keep coordinated clock genes but not that time. Before birth, the
-> adrenal already carries a clock-like organisation.
+> it more closely. Organs behave as damped oscillators that differ mainly in how strongly the body drives them, not in
+> their own noise. Disease mostly changes volume, not time: intensive care and tumour stroma lower it; metabolic
+> disease and ageing, predicted from mice to desynchronise organs, change neither detectably. Time moves in psoriatic
+> lesions (about 1 h behind uninvolved skin) and in brain-dead organ donors, whose organs share a clock in a new order.
+> Tumour stroma keeps the patient's time; cancer cells' coordinated clock genes do not. Before birth, the adrenal
+> already carries a clock-like organisation.
 
-Variant without brain death (if Q41's reading is kept): "Time moves only in psoriatic lesions, which run 1–1.5 h
+Variant without brain death (if Q41's reading is kept): "Time moves only in psoriatic lesions, which run about 1 h
 behind uninvolved skin."
+
+Version 1 (same day) differed in three places: "differ in how strongly" (no "mainly"), "1–1.5 h", and "cancer cells
+keep coordinated clock genes but not that time".
 
 ### Highlights (85 characters or fewer)
 
 1. Untimed human tissue reveals each organ's circadian time and volume
-2. Organ clocks differ in how strongly the body drives them, not in their own noise
+2. Organ clocks differ mainly in how strongly the body drives them, not in their noise
 3. Disease mostly changes clock volume, not time; psoriatic lesions run late
 4. Tumour stroma keeps the patient's circadian time; cancer cells do not
 
@@ -169,16 +172,23 @@ intensive care and tumour stroma as inward arrows; psoriasis and brain death as 
 
 - **Removed: "proliferating tumours quieten".** A304r does not replicate in CPTAC (H304r.1 FAIL, power 0.97); A424 is not
   clock-specific per tumour (cancer synthesis §0).
-- **Tumours.** The stroma keeps the patient's time across 14 cancer types (A427 P2, pooled z 3.00, 2.16-3.84); cancer
-  cells keep clock-consistent covariation (A441 H441.1, C 0.432 against 0.806 in fibroblasts) but not the patient's time
-  (A427 P3, 0.34, I^2 0; lung adenocarcinoma the exception, in the text).
+- **Tumours.** The patient's time rests on A387: tumour fibroblasts coupled to the patient's normal stroma (core c 0.40,
+  beyond matched genes), in phase (-0.07 h, -0.77 to 0.63), at 0.69 of its loudness; pooled over cohorts. Within
+  tumours the stroma shares one clock state across cancer types (A427 P2, pooled z 3.00, 2.16-3.84; individually 10 of
+  14 cancers on 14 genes, 2 of 14 on the core loop): "across cancer types", not "in every cancer type". Cancer cells keep
+  clock-consistent covariation (A441 H441.1, C 0.432 against 0.806 in fibroblasts) but not the patient's time (A427 P3,
+  0.34, I^2 0: a bound); lung adenocarcinoma is an exploratory exception (subgroup chosen after A401), text only.
 - **Oscillator sentence (plan §13, user 2026-11-28).** Timed baboon: clock b_t 0.226, below all 109 rhythmic-output
   companion sets (median 0.729; A395 / A407); within organs, intensive care: kappa -0.054 (-0.141 to 0.245; A412).
-  Deliberately not under "four mammals": mouse is intermediate (A397, A425).
+  "Mainly": both hold on 14 genes; on the core loop the slopes are intermediate (b_t 0.30-0.46, kappa 0.24) and not
+  decided (no gene-drop null registered). Deliberately not under "four mammals": mouse is intermediate (A397, A425).
+  The model frame was written after the slopes were seen (exploratory); its three tests are registered and blind.
 - **"Clock-carrying cells"**, because lymphocytes carry no readable clock (A281, A287, A321).
-- **Psoriasis** rests on the pooled series (A347: -1.51 h on 14 genes, -0.96 h on the core loop, q < 0.001 against
-  matched genes on both; 9 of 9 series negative on the core loop, scored blind); "replicated" (A183) and "more than
-  atopic lesions" (A347 H347.3) move to the text.
+- **Psoriasis: "about 1 h" (core loop).** A183's blind cohort: -1.45 h on 14 genes, -1.00 h on the core loop (at the
+  line); the paired 14-minus-core difference -0.45 h (-1.14 to -0.06) excludes 0, so part of the 14-gene delay belongs
+  to PER1, PER2 and NR1D1. Pooled series (A347): -1.51 / -0.96 h, q < 0.001 against matched genes, 9 of 9 series
+  negative on the core loop; but the nine series include the discovery set, and the A308 rule was chosen after A183's
+  miss. "Replicated" (A183), "already in pre-mRNA" (A345) and "more than atopic lesions" (A347 H347.3) move to the text.
 - **Brain death** leaves the closing position (Q41) and joins the "time moves" sentence: organs keep a shared clock
   (A317 H317.2 FAIL) in a changed arrangement (H317.1 PASS, D_rho 0.621 beyond all companions), at the volume of
   equally ventilated donors with a living brain (A315; A335 equivalence). It holds on the core loop (A336 part 4), after
@@ -193,7 +203,11 @@ intensive care and tumour stroma as inward arrows; psoriasis and brain death as 
   bound read with a 1 h mRNA lifetime disfavours hourly pulses, but that lifetime was registered after the leads were
   seen (A339: "seen 2026-11-22, post hoc"): exploratory, Discussion at most. Liver is not robust to the broader
   composition models (A438): lung, not liver, carries the "signal layer" wording. Q43 still open.
-- **Ageing in the Summary** states the CHIRAL correction (A373: old / young amplitude 1.038, 0.995-1.083): PI decision.
+- **Ageing in the Summary** states the CHIRAL correction: clock amplitude old / young 1.038 (0.995-1.083) once death
+  type is matched, and no fall pooled either (A373); outputs 1.030 (A373 part 3). CHIRAL's rhythmic-gene count
+  difference shrinks by about 70 % under death-type matching, a registered test that failed narrowly (archive A101b:
+  +0.50, -0.01 to 0.85); "WP0 item 5, unregistered" in the plan is wrong. RIN is matched in none of these designs
+  (ledger gap 1). PI decision.
 - **Moved to the text:** baboon-sheep ranking (A384), atopic lesions (A347), chronic lesions (A254), lung
   adenocarcinoma, the intensive-care order limit (A349; the text must state it wherever intensive care is "on time").
 - **Volume range.** Organ gains span about threefold across the 25 peripheral tissues without whole blood and testis,
