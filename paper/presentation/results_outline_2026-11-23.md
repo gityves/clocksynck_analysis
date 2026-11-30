@@ -706,36 +706,36 @@ R); A394 registered, blind for the mouse rho (class C). A291 registered (H291.1 
 `exploratory/A394_mouse_organisation/output/tests_a394.csv`; `exploratory/A291_attenuation/output/tests.csv`;
 `docs/results_preliminary.md` A291, A383, A394.
 
-## 3.4b With known times, an organ's own clock noise does not grow with its volume, unlike its rhythmic outputs
+## 3.4b With known times, a loud organ scatters less around clock time, because its own clock noise does not grow with its volume
 
 **Bullets**
-1. Baboon, 12 animals sampled around the clock, 33 organs: an organ's own clock noise (its scatter around clock time
-   beyond counting noise) barely grows with its squared gain: slope 0.22 (90 % -0.01 to 0.42; 1 = grows in
+1. Baboon, 12 animals sampled around the clock, 33 organs: phase scatter around clock time falls almost as 1 / gain
+   (slope -0.75, 90 % -0.94 to -0.55; -1 for a constant own noise, 0 if the own noise grew with the gain). Pancreas
+   (gain 4.8) scatters about 1.1 h, kidney medulla (gain 1.0) about 3.7 h, with the same own noise.
+2. Equivalently, the organ's own clock noise barely grows with its squared gain: slope 0.22 (-0.01 to 0.42; 1 = in
    proportion) (A395, blind, H395.1 pass).
-2. So a loud organ scatters less around clock time, almost as 1 / gain: slope -0.75 (-0.94 to -0.55; -1 for a constant
-   own noise). Pancreas (gain 4.8) scatters about 1.1 h, kidney medulla (gain 1.0) about 3.7 h, with the same own noise.
-3. Clock-specific: rhythmic output genes of the same organs, matched on peak phase and expression, amplify their own
-   noise with their gain (slope median 0.73); none of 109 sets is as low as the clock (A407, blind, H407.1 pass).
+3. Clock-specific: rhythmic output genes of the same organs, matched on peak phase and expression, scatter almost as
+   much when loud (slope median -0.33; 1.8 % of 109 sets as steep as the clock); on the registered own-noise slope none
+   of 109 is as low (A407, blind, H407.1 pass).
 4. Coupling rises with gain (3.4a) because the organ's own fluctuation is about the same size in every organ: the
    gain applies to the body's time, the own noise is added after it.
 
-**Figure:** `figures/organs_timed/organs_timed.png` (`scripts/organs_timed.py`; wide). A. schematic to scale: kidney
-medulla and pancreas, same own noise (disc), different gain (radius), measured phase scatter (wedge). B. log own noise
-against log squared gain per organ, OLS line (0.22) and references 0 and 1. C. clock slope (baboon-fitted waveform,
-0.226, 90 % interval) against 109 rhythmic-output companion sets. Organ-system colours. The phase-scatter panel (hours
-against gain, slope -0.75) was dropped as redundant with B (user, 2026-11-30): scatter ~ gain^(b_t - 1).
+**Figure:** `figures/organs_timed/organs_timed.png` (`scripts/organs_timed.py`; wide; user, 2026-11-30: hours rather
+than noise units). A. schematic to scale: kidney medulla and pancreas, same own noise (disc), different gain (radius),
+measured phase scatter (wedge). B. phase scatter around clock time [h] against gain per organ, OLS line (-0.75) and
+references -1 and 0. C. the same slope for the clock (baboon-fitted waveform, 90 % interval) against 109 rhythmic-output
+companion sets. Organ-system colours.
 
-**Tags:** A395 registered, blind for every timed psi and slope; A407 registered, blind for every companion slope.
-Core loop: 0.30 (A395) / 0.46 (A407), not decided (no gene-drop null; ledger gap 2).
+**Tags:** A395 registered, blind for every timed psi and slope; A407 registered, blind for every companion slope (the
+registered test H407.1 is on the own-noise slope b_t; the scatter slope is its reported companion readout).
+Core loop: b_t 0.30 (A395) / 0.46 (A407), not decided (no gene-drop null; ledger gap 2).
 
 **Caveats (speaker notes)**
 - 12 animals, one per time point, captivity; mouse intermediate, not replicated (A397, A425).
-- Untimed, the same slope is far below 1 for random gene sets too (A383: an estimator property), which is why the timed
-  baboon is the evidence; the GTEx untimed version (D vs S, slope 0.07 descriptive, 0.22 registered) is in backup.
+- Untimed, the own-noise slope is far below 1 for random gene sets too (A383: an estimator property), which is why the
+  timed baboon is the evidence; the GTEx untimed version (D vs S, slope 0.07 descriptive, 0.22 registered) is in backup.
 - Own noise covers local fluctuation and local cues alike; the design does not separate them.
-- In hours: phase scatter falls with gain with slope -0.75 (-0.94 to -0.55; -1 for a constant own noise), as b_t - 1
-  predicts (-0.78); the schematic shows it for two organs.
-- Panel B uses the GTEx waveform (0.219), panel C the baboon-fitted one (0.226): same organs, both registered.
+- Scatter ~ gain^(b_t - 1): b_t 0.22 predicts -0.78, -0.75 measured; the own-noise panel was dropped as redundant.
 
 **Source:** `exploratory/A395_baboon_timed_gain/output/{organs_14_genes,tests}.csv`;
 `exploratory/A395_baboon_timed_gain/output/a407/{tests,tests_clock,companions_unread}.csv`; `docs/results_preliminary.md`
