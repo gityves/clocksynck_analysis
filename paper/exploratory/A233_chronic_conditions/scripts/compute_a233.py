@@ -93,7 +93,7 @@ def power(args, out, quick, cohorts):
 
 
 def score(args, out, quick, cohorts):
-    n_pseudo = 5 if quick else 50
+    n_pseudo = args.n_pseudo or (5 if quick else 50)
     rows, tt, comps = [], [], []
     keep = {}
     for name in args.conditions:
@@ -171,6 +171,7 @@ def main(argv=None):
     ap.add_argument("--stage", choices=("power", "score"), required=True)
     ap.add_argument("--n-perm", type=int, default=None)
     ap.add_argument("--n-boot", type=int, default=None)
+    ap.add_argument("--n-pseudo", type=int, default=None, help="pseudo-clock sets of the score stage (default 50; code checks)")
     ap.add_argument("--tissues", nargs="*", default=None, help="restrict to these tissues (check)")
     ap.add_argument("--conditions", nargs="*", default=list(COLUMN), choices=list(COLUMN))
     ap.add_argument("--placebo", action="store_true", help="score stage code test on random within-set labels")

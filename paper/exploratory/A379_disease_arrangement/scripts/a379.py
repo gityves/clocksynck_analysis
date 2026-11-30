@@ -35,6 +35,7 @@ from clocksync.config import limit_threads  # noqa: E402
 
 OUT = HERE.parents[1] / "output"
 N_DRAWS, N_PERM, SEED = 20, 2000, 379
+N_COMP, N_NOISE = 200, 200  # companion sets and noise draws of the score stage (reduced only in code checks)
 CONDITIONS = ("t2d", "obese", "htn", "ihd", "copd", "depression", "smoking")
 BRAIN_DEATH = 0.621  # A317 D_rho
 
@@ -134,9 +135,9 @@ def score():
     t0 = time.time()
     T = H.Tissues(200, 0)
     T.build_states(np.random.default_rng(1), 0, real=True)
-    A.RS.add_sets(T, 200, 0)
+    A.RS.add_sets(T, N_COMP, 0)
     Z, M = raw(T, "clock", 0, T.R)
-    sets_kz = {(kind, k): raw(T, kind, k, T.R) for kind in ("pseudo", "resp") for k in range(200)}
+    sets_kz = {(kind, k): raw(T, kind, k, T.R) for kind in ("pseudo", "resp") for k in range(N_COMP)}
     q = covariates(T)
     fast = T.group_donors("fast")
     print(f"states, sets and covariates ({time.time() - t0:.0f}s)", flush=True)
@@ -166,7 +167,7 @@ def score():
         rng3 = np.random.default_rng([SEED, i, 3])
         n = min(len(cases), len(ref) // 2)
         noise = []
-        for _ in range(200):
+        for _ in range(N_NOISE):
             p = rng3.permutation(ref)
             noise.append(rho(Z, M, p[n:], p[:n], mask))
         rows.append(dict(condition=c, cases=len(cases), reference=len(ref), pairs=int(mask.sum()),

@@ -9,7 +9,7 @@ class), then each design's own power stage and, separately, its own score stage 
                                      balance, cases kept -> output/a450/power_balance.csv, calipers.csv
                   --design a164 | a231 | a233 | a373 | a373out | a379 | a380 | a382 | all : each design's power stage on the
                                      rematched sets (needs calipers.csv) -> output/a450/raw/<design>/, power_<design>.csv
-  --stage score   each design's registered score stage on the rematched sets -> output/a450/raw/<design>/ and
+  --stage score   --check | --go; each design's registered score stage on the rematched sets -> output/a450/raw/<design>/ and
                   score_<design>.csv (original and rematched side by side, A450 decision rule). NOT RUN before the power
                   note is dated.
 
@@ -166,12 +166,20 @@ def cell_smd(D: Data, tsets: dict, var: str) -> float:
     return RB.smd(a, b)
 
 
-def gate_of(bal: pd.DataFrame, cohorts_expected):
-    """True if every expected cohort is present and its donor |SMD| of every variable is <= 0.1."""
+def gate_of(bal: pd.DataFrame, cohorts_expected, cell: dict | None = None):
+    """True if every expected cohort is present and its |SMD| of every variable is <= 0.1: donor-level SMD (the registered gate,
+    used for the caliper fallback as run) or, with `cell` ({(cohort, variable): cell SMD}), the matched-cell SMD (A450 amendment)."""
     d = bal[(bal.level == "donor") & bal.cohort.isin(COHORT)]
     if set(d.cohort) != set(cohorts_expected):
         return False
+    if cell is not None:
+        return bool(all(abs(cell[(c, v)]) <= GATE for c, v in zip(d.cohort, d.variable)))
     return bool((d.smd.abs() <= GATE).all())
+
+
+def cell_label(max_abs_cell: float, ok: bool) -> str:
+    """Contrast label under the cell-level gate: "" (balanced), "borderline" (0.1 < max |cell SMD| <= 0.12), else not balanced."""
+    return "" if ok else ("borderline" if max_abs_cell <= 0.12 else "RIN not balanced")
 
 
 def stage_balance(D: Data):
@@ -184,12 +192,15 @@ def stage_balance(D: Data):
         for cal in CALS:
             r = rematch(D, fam, name, cal)
             bal = balance_of(D, fam, name, r)
-            att[cal] = (r, bal, gate_of(bal, [c for c in COHORT if orig["byc"].get(c)]))
-            say(f"  caliper {cal}: kept {r['n_sets']}, gate {att[cal][2]}")
-            if att[cal][2]:
+            exp = [c for c in COHORT if orig["byc"].get(c)]
+            cells = {(c, v): cell_smd(D, r["byc"][c], v) for c in exp if c in r["byc"] for v in set(bal.variable)}
+            ok_d = gate_of(bal, exp)  # donor-level gate: drives the caliper fallback as run (calipers kept)
+            att[cal] = (r, bal, ok_d, gate_of(bal, exp, cells) if len(cells) == len(set(bal.variable)) * len(exp) else False, cells)
+            say(f"  caliper {cal}: kept {r['n_sets']}, donor gate {ok_d}, cell gate {att[cal][3]}")
+            if ok_d:
                 break
         final = list(att)[-1]
-        for cal, (r, bal, ok) in att.items():
+        for cal, (r, bal, ok, okc, cells) in att.items():
             piv = bal[bal.level == "donor"].set_index(["cohort", "variable"])
             for coh in list(COHORT) + ["pooled"]:
                 for var in sorted(set(bal.variable)):
@@ -209,17 +220,18 @@ def stage_balance(D: Data):
                                     case_sets_original=no, case_sets_kept=nk,
                                     kept_fraction=nk / no if no else np.nan, flag_lt_50pct=bool(no and nk / no < 0.5),
                                     n_cases_no_rin=r["no_rin"]["cases"], n_controls_no_rin=r["no_rin"]["controls"],
-                                    contrast_gate_pass=ok))
-        r, bal, ok = att[final]
-        cal_rows.append(dict(design=fam, contrast=name, caliper=final, gate_pass=ok,
-                             label="" if ok else "RIN not balanced",
+                                    contrast_gate_pass_donor=ok, contrast_gate_pass_cell=okc))
+        r, bal, ok, okc, cells = att[final]
+        mx = max(abs(v) for v in cells.values()) if cells else np.nan
+        cal_rows.append(dict(design=fam, contrast=name, caliper=final, gate_pass=okc, gate_pass_donor=ok,
+                             max_abs_cell_smd=mx, label=cell_label(mx, okc),
                              kept_fraction=n_total(r) / n_total(orig) if n_total(orig) else np.nan))
     tab = pd.DataFrame(out)
     tab.to_csv(OUT / "power_balance.csv", index=False)
     pd.DataFrame(cal_rows).to_csv(OUT / "calipers.csv", index=False)
     pd.set_option("display.width", 250, "display.max_rows", 500)
     say("calipers\n" + pd.DataFrame(cal_rows).round(3).to_string(index=False))
-    say("balance (final caliper, donor level)\n" + tab[tab.final].round(3).to_string(index=False))
+    say("balance (final caliper)\n" + tab[tab.final].round(3).to_string(index=False))
 
 
 def stage_check(D: Data):
@@ -268,34 +280,85 @@ def limit_threads_cap(mods, n):
         m.limit_threads = lambda k, _o=orig: _o(min(k, n))
 
 
-def run_design(D: Data | None, design: str, stage: str, jobs: int):
+# ---- code check on scrambled clock genes (score stage, no real value) -----------------------------------------------------------
+CHECK_SIZES = dict(n_perm=20, n_boot=10, n_pseudo=3, a373_boot=20, a379_draws=4, a379_perm=50, a379_comp=10, a380_boot=20,
+                   a380_draw=20, a380_perm=50, a380_comp=10, a382_boot=20)
+POWER_FILES = {"a373": ("power.csv", "companions.csv", "null.csv"), "a373out": ("out_power.csv", "out_companions.csv", "out_null.csv"),
+               "a382": ("power.csv", "companions.csv", "null.csv")}
+
+
+def install_scramble():
+    """Every clock gene (the 14 of `clocksync.gtex()`) permuted across rows within tissue, independently per gene, in every
+    table loaded through `common.gtex.load` and in the A109 `Tissues` rows (A379 / A380): same depth, no clock signal."""
+    import zlib
+    import _helpers as H
+    from common import gtex
+    clock = set(RB.ML.cs.gtex().genes)
+    orig_load, orig_init = gtex.load, H.Tissues.__init__
+
+    def perm(v, key):
+        return np.random.default_rng(zlib.crc32(key.encode())).permutation(v)
+
+    def load(*a, **k):
+        pb, don = orig_load(*a, **k)
+        groups = pb.groupby("compartment").indices
+        for j, c in enumerate(list(pb.columns)):
+            if c in clock:
+                v = pb.iloc[:, j].to_numpy().copy()
+                for t, idx in groups.items():
+                    v[idx] = perm(v[idx], f"{t}|{c}|{len(idx)}")
+                pb.isetitem(j, v)
+        return pb, don
+
+    def init(self, *a, **k):
+        orig_init(self, *a, **k)
+        for t, x in self.rows.items():
+            for c in x.columns:
+                if c in clock:
+                    x[c] = perm(x[c].to_numpy(), f"{t}|{c}|{len(x)}")
+
+    gtex.load, H.Tissues.__init__ = load, init
+
+
+def run_design(D: Data | None, design: str, stage: str, jobs: int, check: bool = False):
     cal = calipers_of(design)
-    raw = RAW / design
+    raw = RAW / (design + "_check" if check else design)
     raw.mkdir(parents=True, exist_ok=True)
-    say(f"{design} {stage}: calipers {cal} -> {raw}")
+    say(f"{design} {stage}{' CHECK (scrambled clock genes)' if check else ''}: calipers {cal} -> {raw}")
     rin = D.rin if D else RB.rin_table().to_dict()
     argv_stage = ["--stage", stage]
+    CS = CHECK_SIZES
+    if check:
+        install_scramble()
+        for f in POWER_FILES.get(design, ()):
+            (raw / f).write_bytes((RAW / design / f).read_bytes())  # the real power-stage nulls / companions are read, not recomputed
     if design == "a164":
         A164.RIN = rin
         A164.main(["--stage", "power" if stage == "power" else "all", "--jobs", str(jobs),
-                   "--rin-calipers", ",".join(f"{k}={v}" for k, v in cal.items()), "--out-dir", str(raw)])
+                   "--rin-calipers", ",".join(f"{k}={v}" for k, v in cal.items()), "--out-dir", str(raw)]
+                  + (["--n-perm", str(CS["n_perm"]), "--n-boot", str(CS["n_boot"])] if check else []))
         return
     if design in ("a231", "a233"):
         mod = C231 if design == "a231" else C233
         mod.OUT = raw
         with ML.rin_matching(cal, rin, t2d_exact=(design == "a231")):
-            mod.main(argv_stage + ["--jobs", str(jobs)])
+            mod.main(argv_stage + ["--jobs", str(jobs)] + (["--n-perm", str(CS["n_perm"]), "--n-boot", str(CS["n_boot"]),
+                                                           "--n-pseudo", str(CS["n_pseudo"])] if check else []))
         return
     sys.argv = ["x"] + argv_stage
     if design in ("a373", "a373out"):
         import a373_age_loudness as P
         import a373_outputs as O
         P.OUT = O.OUT = raw
+        if check:
+            P.N_BOOT = O.N_BOOT = CS["a373_boot"]
         limit_threads_cap([P, O], jobs)
         with ML.rin_matching(cal, rin, t2d_exact=True):
             (P if design == "a373" else O).main()
     elif design == "a382":
         a382.OUT = raw
+        if check:
+            a382.N_BOOT = CS["a382_boot"]
         limit_threads_cap([a382], jobs)
         with ML.rin_matching(cal, rin):
             a382.main()
@@ -330,10 +393,14 @@ def run_design(D: Data | None, design: str, stage: str, jobs: int):
         D379.covariates, D379.matched_sets = covariates, matched_sets
         if design == "a379":
             D379.OUT = raw
+            if check:
+                D379.N_DRAWS, D379.N_PERM, D379.N_COMP, D379.N_NOISE = CS["a379_draws"], CS["a379_perm"], CS["a379_comp"], 20
             limit_threads_cap([D379], jobs)
             D379.main()
         else:
             D380.metabolic_sets, D380.OUT = metabolic_sets, raw
+            if check:
+                D380.N_BOOT, D380.N_DRAW, D380.N_PERM, D380.N_COMP = CS["a380_boot"], CS["a380_draw"], CS["a380_perm"], CS["a380_comp"]
             limit_threads_cap([D380], jobs)
             D380.main()
 
@@ -402,8 +469,8 @@ def detect_decision(orig_pass, rem_pass):
     return "changes (rematched PASS, original failed)" if rem_pass else "changes (rematched no PASS, original PASS)"
 
 
-def collect_score(design: str):
-    raw, rows = RAW / design, []
+def collect_score(design: str, check: bool = False):
+    raw, rows = RAW / (design + "_check" if check else design), []
     O = lambda *p: pd.read_csv(EXP.joinpath(*p))  # noqa: E731
     R = lambda p: pd.read_csv(raw / p)  # noqa: E731
     cal = calipers_of(design)
@@ -518,6 +585,12 @@ def collect_score(design: str):
                              pass_rematched=bool(b.H382_1), decision=detect_decision(a.H382_1, b.H382_1)))
     t = pd.DataFrame(rows)
     t.insert(0, "run", design)
+    if check:  # scrambled clock genes: only the shape of the table is a result
+        t.insert(1, "CHECK", "scrambled clock genes, reduced sizes: no real value")
+        (OUT / "score_check").mkdir(exist_ok=True)
+        t.to_csv(OUT / "score_check" / f"score_{design}.csv", index=False)
+        say(f"score_check/score_{design}.csv: {len(t)} rows, columns ok; decisions {dict(t.decision.value_counts())}")
+        return
     t.to_csv(OUT / f"score_{design}.csv", index=False)
     pd.set_option("display.width", 250, "display.max_rows", 300, "display.max_columns", 40)
     say(f"score_{design}.csv\n" + t.round(4).to_string(index=False))
@@ -529,7 +602,11 @@ def main():
     ap.add_argument("--stage", choices=("check", "power", "score"), required=True)
     ap.add_argument("--design", default="all", help="balance | a164 | a231 | a233 | a373 | a373out | a379 | a380 | a382 | all")
     ap.add_argument("--jobs", type=int, default=6)
+    ap.add_argument("--check", action="store_true", help="score stage: code check on scrambled clock genes (reduced sizes, *_check)")
+    ap.add_argument("--go", action="store_true", help="score stage: the one registered scoring run (real values)")
     a = ap.parse_args()
+    if a.stage == "score" and not (a.check or a.go):
+        ap.error("--stage score needs --check (scrambled code check) or --go (the registered scoring run)")
     t0 = time.time()
     OUT.mkdir(parents=True, exist_ok=True)
     if a.stage == "check":
@@ -539,8 +616,8 @@ def main():
     else:
         designs = list(RUNS) if a.design == "all" else [a.design]
         for d in designs:
-            run_design(None, d, a.stage, a.jobs)
-            (collect_power if a.stage == "power" else collect_score)(d)
+            run_design(None, d, a.stage, a.jobs, check=a.check)
+            collect_power(d) if a.stage == "power" else collect_score(d, check=a.check)
     say(f"done in {time.time() - t0:.0f} s")
 
 

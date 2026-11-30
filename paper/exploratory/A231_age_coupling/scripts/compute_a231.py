@@ -194,7 +194,7 @@ def power(args, out, quick):
 
 
 def score(args, out, quick):
-    n_pseudo = 5 if quick else 50
+    n_pseudo = args.n_pseudo or (5 if quick else 50)
     cohorts = ML.load_cohorts(args.subsample, args.seed)
     res = readouts(args, out, quick, cohorts, "", args.placebo, True)
     plans, obs, nulls, sel, T, P, Q = (res[k] for k in ("plans", "obs", "nulls", "sel", "T", "P", "Q"))
@@ -276,6 +276,7 @@ def main(argv=None):
     ap.add_argument("--stage", choices=("power", "score"), required=True)
     ap.add_argument("--n-perm", type=int, default=None)
     ap.add_argument("--n-boot", type=int, default=None)
+    ap.add_argument("--n-pseudo", type=int, default=None, help="pseudo-clock sets of the score stage (default 50; code checks)")
     ap.add_argument("--tissues", nargs="*", default=None, help="restrict to these tissues (check)")
     ap.add_argument("--placebo", action="store_true", help="score stage code test on random within-set labels")
     args = ap.parse_args(argv)

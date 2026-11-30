@@ -42,6 +42,7 @@ from common import gtex  # noqa: E402
 OUT = HERE.parents[1] / "output"
 CONDITIONS = ("t2d", "obese", "htn", "ihd", "copd", "depression", "smoking")
 N_SETS, N_PERM, SEED, MARGIN = 200, 1000, 382, 0.21
+N_BOOT = 2000  # matched-set bootstrap of the score stage (reduced only in code checks)
 
 
 def design(c):
@@ -223,7 +224,7 @@ def score():
         q14, qc = Q_of(st["14 genes"], base), Q_of(st["core"], base)
         rng = np.random.default_rng([SEED, i, 3])
         bt = []
-        for _ in range(2000):
+        for _ in range(N_BOOT):
             ab = {}
             for k, s in arms.items():
                 j = rng.integers(0, len(s.n), len(s.n))

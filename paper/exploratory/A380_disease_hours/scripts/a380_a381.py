@@ -37,6 +37,7 @@ OUT = HERE.parents[1] / "output"
 W = 2 * np.pi / 24
 GRID = np.round(np.arange(0.0, 6.001, 0.1), 2)
 N_BOOT, N_DRAW, N_PERM, SEED = 500, 500, 2000, 380
+N_COMP = 200  # companion sets of A381 in the score stage (reduced only in code checks)
 PAIRS = np.array(H.PAIRS)
 
 
@@ -127,7 +128,7 @@ def score():
     t0 = time.time()
     T = H.Tissues(200, 0)
     T.build_states(np.random.default_rng(1), 0, real=True)
-    D.A.RS.add_sets(T, 200, 0)
+    D.A.RS.add_sets(T, N_COMP, 0)
     Z, M = raw(T, "clock", 0, T.R)
     q = D.covariates(T)
     print(f"states, sets and covariates ({time.time() - t0:.0f}s)", flush=True)
@@ -158,7 +159,7 @@ def score():
             cq = {}
             for kind in ("pseudo", "resp"):
                 v = []
-                for j in range(200):
+                for j in range(N_COMP):
                     Zk, Mk = raw(T, kind, j, T.R)
                     v.append(float(ST.fisher_lee(phases(Zk, Mk, ctl, mask), phases(Zk, Mk, cases, mask))))
                     comp.append(dict(family=kind, set=j, r=v[-1]))
