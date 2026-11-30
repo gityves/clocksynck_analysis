@@ -402,7 +402,7 @@ maternal or ACTH signal remains open. No sampling times: these are shared states
 | 3.2 Inside tissues: cell classes run at the organ's time with their own loudness; lymphocytes do not share it | **revised** from `results.md` R2.3 (below) | `figures/celltypes_health/` |
 | 3.3 Organs differ in loudness: not their cells, not ischaemic time or RNA integrity | **new** (below; composition figure to backup) | `figures/organ_gain/` |
 | 3.3b Organ loudness is in part a conserved organ property (baboon, sheep, human) | **new** (below; user, 2026-11-30) | `figures/species_gain/` |
-| 3.4a Louder organs are more coupled (human, baboon) | **revised** from `results.md` R2.1 (below) | `figures/organs_health/` |
+| 3.4a Louder organs follow the body's time more closely, in four mammals | **revised 2026-11-30** (below) | `figures/organs_species/` |
 | 3.4b Because each organ's departure has a fixed size, not a fixed angle | **new** (below) | `figures/organs_departure/` |
 | 3.5 Persons differ in a body-wide expression scale; in deaths the clock follows it most reliably | **revised 2026-11-24** (below) | `figures/person_loudness/` |
 | 3.6 Age and sex change neither the organisation nor the loudness of the core clock | **revised** from `results.md` R2.4, timing panel replaced by A373 (below) | `figures/ageing_sex/` |
@@ -674,28 +674,36 @@ reported only (power 0.75 < 0.8). Organ examples descriptive.
 **Source:** `exploratory/A383_species_organisation/output/{gains_a384,tests_a384}.csv`; `docs/results_preliminary.md`
 A383 / A384.
 
-## 3.4a Louder organs are more coupled to the body's clock state, in human and baboon
+## 3.4a Louder organs follow the body's time more closely, in four mammals, beyond random genes
 
 **Bullets**
-1. Across 27 GTEx peripheral tissues, coupling rises with the amplitude a tissue shares with the body (Spearman rho
-   +0.734). Organs differ 9.2-fold in that amplitude (S spans 85-fold: 0.12, whole blood, to 10.3). Not measurement: a
-   perfectly locked tissue would read 0.97 at every tissue's real design (A291).
-2. The same holds in the baboon, where each animal's time is known, brain included: coupling rises with each tissue's
-   rhythm amplitude (Spearman 0.82 over 57 tissues; periphery 0.77, brain 0.74), and weakly rhythmic brain regions fall
-   near the peripheral curve (A289: median residual -0.001 on its line). Human brain couples at 0.406 against 0.679 in the periphery.
+1. Human (GTEx, 27 peripheral tissues): coupling rises with the amplitude a tissue shares with the body; at a constant
+   own departure this is what coupling means (grey curve), and a louder organ sits closer to the body's time (right
+   axis: 1.1 h of phase scatter at coupling 0.85, about 3 h at 0.45). Not measurement: a perfectly locked tissue reads
+   0.97 at every tissue's real design (A291).
+2. The rule holds in four mammals beyond expression-matched and stress-responsive gene sets: human rho 0.745 (26
+   organs), sheep 0.629 (35), baboon 0.503 (35; at the stress-responsive line, 0.502), mouse 0.477 (16).
 
-**Figure:** `figures/organs_health/organs_health.png` (`scripts/organs_health.py`; half). A. human: coupling against the
-shared amplitude a = sqrt(S), one dot per tissue; grey: a^2 / (a^2 + D) = S / (S + D) at the median D (1.89), the definition of coupling at a
-constant departure, not a fit (explained in 3.4b). B. baboon: amplitude against known time (A36 timed gain, estimated
-without the host) against coupling, 35 peripheral tissues and 22 brain regions; grey: the same curve, a^2 / (a^2 + D),
-D fitted on the peripheral tissues (2.30; one parameter; amplitude units differ from A). Right axes: the phase SD a coupling implies,
-(24 / 2 pi) sqrt((1 - c) / (2 c)) hours (isotropic departure, small angle, as 3.4b panel C; approximate beyond about
-3 h): coupling 0.8 is about 1.3 h, 0.5 about 2.7 h.
+**Figure:** `figures/organs_species/organs_species.png` (`scripts/organs_species.py`; half). A. human: coupling against
+the shared amplitude sqrt(S), one dot per tissue; grey: S / (S + D) at the median D (1.89), the definition of coupling at
+a constant departure, not a fit; right axis: implied phase SD. B. per species, Spearman rho of own amplitude with
+coupling (dot) against the 95th percentiles of 200 matched (light) and 200 stress-responsive (dark) gene sets.
+Former human + timed-baboon figure: backup `figures/organs_health/`.
 
-**Tags:** A104 registered (H104.1, rho < 0, not supported; the positive relation is post hoc, made registered by A144
-and A271 Part B). A291 registered (H291.1 pass). A289 H289.3 registered (fail: brain on the line, the outcome shown);
-panel B display post hoc (the fitted curve replaces A289's peripheral line; on it the brain's median residual is
-+0.08, periphery +0.04, descriptive; A289's registered residual, -0.001, is on its linear line).
+**Tags:** A383 registered, blind for every companion statistic (human, baboon, sheep rho known from A104 / A271: class
+R); A394 registered, blind for the mouse rho (class C). A291 registered (H291.1 pass). A104's registered direction
+(rho < 0) failed; the positive relation was registered later (A144, A271, A383).
+
+**Caveats (speaker notes)**
+- Human rho: 0.745 on the A383 setup, 0.734 on the A104 table of panel A.
+- Baboon at the stress-responsive line: there the rule is not separated from stress-responsive genes by a margin.
+- Brain: lower coupling to the body's shared state is not clock-specific (A263, every gene set drops) and not the
+  blood-brain barrier (A289). Say "the brain is less coupled to the body's shared state".
+- Gains span about threefold over 25 solid tissues (3.1); blood and testis lie below.
+
+**Source:** `exploratory/A294_floor/output/tissues.csv`; `exploratory/A383_species_organisation/output/tests_a383.csv`;
+`exploratory/A394_mouse_organisation/output/tests_a394.csv`; `exploratory/A291_attenuation/output/tests.csv`;
+`docs/results_preliminary.md` A291, A383, A394.
 
 ## 3.4b Why: each organ's departure from the body's clock state has a fixed size, not a fixed angle, so a louder organ stays closer to the body's time
 
