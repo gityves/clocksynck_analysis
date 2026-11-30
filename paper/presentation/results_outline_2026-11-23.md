@@ -396,7 +396,7 @@ maternal or ACTH signal remains open. No sampling times: these are shared states
 
 | slide | status | figure |
 |---|---|---|
-| 3.1 The reference organisation: GTEx fast deaths, whole day | **new** (below) | `figures/reference_map/` |
+| 3.1 Organs share one time and differ in volume, about threefold (GTEx fast deaths, whole day) | **new** (below) | `figures/reference_map/` |
 | 3.1b Whole blood is the exception; testis and brain, as quiet, keep time | **new** (below) | `figures/blood_exception/` |
 | 3.2 Inside tissues: cell classes run at the organ's time with their own loudness; lymphocytes do not share it | **revised** from `results.md` R2.3 (below) | `figures/celltypes_health/` |
 | 3.3 Organs differ in loudness: not their cells, not post-mortem attenuation | **new** (below; composition figure to backup) | `figures/organ_gain/` |
@@ -408,14 +408,15 @@ maternal or ACTH signal remains open. No sampling times: these are shared states
 CHIRAL concordance (A123) is slide 1.1. The ventilated and brain-dead rows of `results.md` R3.1 go to sections 4 and 7
 (`figures/holds_organisation/`, unchanged).
 
-## 3.1 The reference organisation: each organ keeps its place on the body's time, and organs differ mostly in loudness
+## 3.1 Organs share one time and differ in volume, about threefold
 
 **Bullets**
 1. Most peripheral organs peak up to about 1.5 h before the person's body time, with gains of about 1.2 to 2.3; a
    few peak clearly earlier: adrenal −4.86 h (95 % −5.57 to −4.23), lung −2.88 h, unexposed skin −2.19 h.
 2. Brain regions read on the body's host peak later (+0.97 to +2.58 h) and are quieter (gain 0.40 to 0.57).
-3. Gains span 0.26 (whole blood) to 2.28 (gastro-oesophageal junction); testis 0.38. Loudness, not timing, is where
-   organs differ most (sections 3.4 onwards).
+3. Across the 25 solid peripheral tissues, gain spans about threefold (0.76 sun-exposed skin to 2.28
+   gastro-oesophageal junction). Whole blood (0.26) and testis (0.38) are quieter still; blood is the exception of
+   3.1b. Loudness, not timing, is where organs differ most (sections 3.4 onwards).
 
 **Figure:** `figures/reference_map/reference_map.png` (`scripts/reference_map.py`; half). Clock face of slide 1.1: angle =
 peak time of the tissue's clock genes relative to the person's body time (0 h; later peaks clockwise, as CHIRAL
@@ -435,6 +436,11 @@ tissues chosen for the deck).
 - Whole blood has no readable core clock (post hoc entry 2026-11-03): its phase interval spans 1.09 to 3.72 h.
 - The brain is read on a host built from peripheral tissues: its offset is relative to the periphery, and its low gain
   partly reflects that reference (R2.1, A289).
+- The brain's lower coupling is not specific to the clock genes: expression-matched and stress-responsive gene sets
+  drop as much or more (A263, human, baboon and sheep all fail H263.1-3). It is a statement about the shared state, not
+  a weaker brain clock; the clock genes are among the programmes the brain shares most with the body.
+- "Threefold": 3.0 on this fit (`couplings.csv`, 25 tissues); 3.10 on the A294 shared variance of the same tissues
+  (paper ledger row 2.1). Say "about threefold".
 - Fast deaths are the reference because their body clock reads the hour of death (R 0.63, slide 4.3).
 
 **Source:** `presentation/output/organs/couplings.csv` (A263 R2 fit with donor bootstrap, `scripts/organs_compute.py`).
