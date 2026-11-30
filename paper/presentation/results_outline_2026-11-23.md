@@ -511,7 +511,8 @@ companions (descriptive); A443 calibration.
 **Caveats (speaker notes)**
 - Random-gene bands are wide (median half-width about 2.3-2.5 h) and differ by type and organ: same-person structure
   that every gene set carries (pair-phase rule).
-- Breast: 17 of 21 intervals exclude 0 and the stroma and luminal epithelium seem to split by about 4 h; only the
+- Breast: 17 of 21 intervals exclude 0 and stroma and luminal epithelium seem to split (vascular smooth muscle +2.76 h,
+  luminal epithelium -1.85 h, 4.6 h apart); only the
   luminal epithelium clears its random-gene band. The split is not a clock statement.
 - Single-type lead or lag claims are withdrawn (A437 registered reading).
 - Muscle lymphocytes: interval -8.6 to -1.4 h; lymphocytes carry no readable clock (3.2), so this offset is not read.
