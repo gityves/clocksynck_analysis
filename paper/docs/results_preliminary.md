@@ -11414,3 +11414,31 @@ companions reach the observed values. The purity tension (A424 / A440) stays ope
   non-immune cells, which share one phase; composition matters only in lymphoid organs, blood and heavily infiltrated
   tissue.
 <!-- src: paper/exploratory/celltype_organ_atlas/output/a442/{a442_posthoc_types.csv,a442_posthoc_families.csv,a442_posthoc_rna_share.csv} -->
+
+## A447 (scored 2026-11-30; BLIND for every new compartment; one scoring run, 24 min, after a scrambled code check (all pooled C null-like)): a cancer x cell-type map of timekeeping: the stromal-vascular compartment (fibroblasts, endothelium, mural cells) carries a coherent clock that keeps the patient's time in nearly every cancer; myeloid cells are intermediate; lymphocytes carry none; cancer cells carry clock-consistent covariation in half the cancers and little of the patient's time
+Pooled within-compartment coherence C (14 genes; 10,000 permutations; companion q95 matched / responsive) and median
+coupling c to the tumour-stroma host across cancers (anchors on their leave-one-out host):
+| compartment | cancers / patients | C | p | q95 | per-cancer passes | median c | status |
+|---|---|---|---|---|---|---|---|
+| fibroblast (A441 unit) | 13 / 488 | 0.806 | 0.0001 | 0.076 / 0.091 | 13 / 13 | 0.571 | - |
+| endothelium | 14 / 520 | 0.696 | 0.0001 | 0.084 / 0.076 | 13 / 14 | 0.604 | **H447.1 PASS** |
+| mural | 13 / 284 | 0.685 | 0.0001 | 0.094 / 0.073 | 12 / 13 | 0.624 | descriptive (power 0.675) |
+| myeloid | 16 / 541 | 0.277 | 0.0001 | 0.048 / 0.117 | 6 / 16 | 0.334 | descriptive (power 0.770) |
+| cancer cells (A441 unit) | 16 / 631 | 0.432 | 0.0001 | 0.039 / 0.079 | 8 / 16 | 0.162 | - |
+| T / NK | 14 / 514 | 0.071 | 0.008 | 0.059 / 0.081 | 0 / 14 | 0.133 | **H447.1 FAIL** (power 0.98) |
+| B / plasma | 14 / 421 | 0.029 | 0.054 | 0.047 / 0.086 | 1 / 14 | 0.023 | descriptive (power 0.215) |
+Core loop: endothelium 0.771, mural 0.812, myeloid 0.373, T / NK 0.092 (inside companions), B / plasma 0.063.
+- **H447.2 (descriptive):** cancer-cell deficit D_k = C_fib - C_cancer over 13 cancers, mean 0.361 (SD 0.183); Q 20.7
+  (df 12, p 0.054), I^2 0.42; companion Q q95 165.6 / 211.3: no heterogeneity beyond what random gene sets show.
+- **H447.3 (descriptive; 43 patients, 9 cohorts, mostly COAD / LUAD; swap null liberal, type I 0.15):** adjacent
+  epithelium 0.754 -> cancer cells 0.311 (loss 0.443); adjacent fibroblasts 0.840 -> tumour fibroblasts 0.757 (loss
+  0.083); DiD 0.360, swap p 0.023 (not interpretable as a test at this type I).
+- Per-cancer matrix (C and c for 7 compartments x 16 cancers): `output/a447/score/matrix.csv` (the map figure).
+**Reading (registered).** H447.1 endothelium PASS: "the whole stromal-vascular compartment of tumours carries
+clock-shaped covariation" (mural descriptive but 0.685 with 12 / 13 cancers); T / NK FAIL with power: "no clock-shaped
+covariation in tumour T / NK cells at the size tested", in line with lymphocytes elsewhere (A281, A287). The
+organisation of a tumour's timekeeping is the same in every cancer type: stroma and vessels keep a coherent clock aligned
+to the patient, myeloid cells partly, lymphocytes not; cancer cells keep clock-consistent covariation in about half of
+the cancers but little of the patient's time. Whether the cancer-cell deficit varies by organ is not resolved (H447.2),
+and in the 43 patients with adjacent tissue the epithelium loses far more than the fibroblasts (descriptive).
+<!-- src: paper/exploratory/A401_cancer_timekeeping/output/a447/score/{tests,h2,h3,matrix}.csv; score_check/tests.csv -->

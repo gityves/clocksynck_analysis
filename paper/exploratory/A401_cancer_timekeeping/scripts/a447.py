@@ -634,77 +634,105 @@ def stage_power(args):
 # ---- score (written, NOT run) ---------------------------------------------------------------------------------------------------
 
 def scramble(G: pd.DataFrame, seed: int) -> pd.DataFrame:
+    """Code check: every clock gene permuted independently across patients within stratum."""
     return P.scramble(G, seed)
 
 
 def coupling_table(units, c, key, A):
-    """Descriptive coupling c, |z|^2, psi of compartment `key` of cancer c to the tumour-stroma host (anchors: tumour fibroblast,
-    endothelial, mural with >= 5 patients; an anchor compartment is read on its leave-one-out host)."""
+    """Descriptive coupling c, |z|^2 (z2), psi of compartment `key` of cancer c to the tumour-stroma host (anchors: tumour fibroblast,
+    endothelial, mural with >= 5 patients). An anchor compartment is read on its leave-one-out host (the other classes)."""
     import clocksync as cs
     Gc = A[A.cancer == c]
     classes = [a for a in U.ANCH if Gc[Gc.compartment == a].donor.nunique() >= 5]
-    if len(classes) < 2:
-        return None
-    tgt = units[c][key]
-    t = pd.concat([Gc[Gc.compartment.isin(classes)][META + list(BASE.genes)], tgt[META + list(BASE.genes)].assign(compartment=KEYS[key])], ignore_index=True)
-    if key in ("fib", "endo", "mural"):
-        t = t[~((t.compartment == KEYS[key]) & t.duplicated(["donor", "compartment"]))]
     anchors = [a for a in classes if a != KEYS[key]]
     if len(anchors) < 2:
         return None
+    cols = META + list(BASE.genes)
+    tgt = units[c][key][cols].copy()
+    tgt["compartment"] = KEYS[key]
+    t = pd.concat([Gc[Gc.compartment.isin(anchors)][cols], tgt], ignore_index=True)
     ds = cs.Dataset(t, anchors=anchors, waveform=BASE, mixed_strata=True)
-    return ds.fit(n_boot=0, gate=False, targets=[KEYS[key]]).table
+    r = ds.fit(n_boot=0, gate=False, targets=[KEYS[key]]).table.loc[KEYS[key]]
+    return dict(host="loo" if KEYS[key] in U.ANCH else "full", host_classes="+".join(a.split(":")[1] for a in anchors),
+                n_coupled=int(r.n), coupling=float(r.coupling), z2=float(r.z2), psi=float(r.psi), z2_debiased=float(r.z2_debiased),
+                rel_amplitude=float(r.rel_amplitude), host_n=int(r.host_n))
+
+
+def _coupling_task(t):
+    units, c, k, A = t
+    limit_threads(1)
+    warnings.filterwarnings("ignore")
+    try:
+        return c, k, coupling_table(units, c, k, A)
+    except Exception as e:  # noqa: BLE001
+        return c, k, dict(error=f"{type(e).__name__}: {e}"[:200])
 
 
 def stage_score(args):
-    """H447.1 / .2 / .3 as registered, the descriptive cancer x compartment matrix. Reads `output/a447/power/decision.csv`."""
+    """H447.1 (scored: endothelial, T_NK; the others descriptive), H447.2 and H447.3 (descriptive), the cancer x compartment matrix.
+    Writes tests.csv, matrix.csv (long), h2.csv, h3.csv (+ per-cancer D, tier-P C) to output/a447/score[_check]/."""
     out = OUT / ("score_check" if args.check else "score")
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     n_perm = 200 if args.check else P.N_PERM_SCORE
-    dec = pd.read_csv(OUT / "power" / "decision.csv").set_index("hypothesis")
-    scored = {h: bool(v) for h, v in dec.scored.items()}
+    dec = pd.read_csv(OUT / "power" / "decision.csv").set_index("hypothesis").scored.astype(bool)
     units, donors = load_units(args)
+    A = P.load_anchors(args)
     if args.check:
         units = {c: {k: scramble(g, i) for k, g in f.items()} for i, (c, f) in enumerate(units.items())}
+        A = scramble(A.reset_index(drop=True), 99)
     N = pd.read_csv(OUT / "power" / "counts.csv")
     N = N[N.tier == "map"]
     allc = sorted(units)
     keys = list(KEYS)
     res = {}
-    for k in KEYS:
-        for c in sorted(N[N[f"enters_{NAME[k]}"]].cancer):
-            res[(k, c)] = P.unit_arrays(Unit(units[c][k]), BASE, allc.index(c) * 10 + keys.index(k), n_perm, logo=False, seed=[SEED, allc.index(c), keys.index(k)])
-            log(f"{NAME[k]} {c} C={res[(k, c)]['C']:.3f} ({(time.time() - t0) / 60:.1f} min)")
-    rows, per = [], []
-    for k in KEYS:
-        cl = sorted(c for (kk, c) in res if kk == k)
-        if not cl:
-            continue
-        arr = {c: res[(k, c)] for c in cl}
-        r = P.pooled_test(arr, cl)
-        r["hypothesis"] = f"H447.1 {NAME[k]}" if k in H1 else ("H441.0 (A441)" if k == "fib" else "A441 (cancer cells)")
-        r["scored"] = scored.get(f"H447.1 {NAME[k]}", None)
-        rows.append(dict(unit=NAME[k], **r))
-        for c in cl:
-            a = arr[c]
-            per.append(dict(unit=NAME[k], cancer=c, n=a["n"], C=a["C"], p=pval(a["C"], a["null"]),
-                            matched_q95=np.quantile(a["matched"], .95), responsive_q95=np.quantile(a["responsive"], .95)))
+    for rd, wf in (("14", BASE), ("core", CORE)):
+        for k in KEYS:
+            for c in sorted(N[N[f"enters_{NAME[k]}"]].cancer):
+                res[(rd, k, c)] = P.unit_arrays(Unit(units[c][k]), wf, allc.index(c) * 10 + keys.index(k), n_perm, logo=False,
+                                                seed=[SEED, allc.index(c), keys.index(k)])
+                log(f"{rd} {NAME[k]} {c} C={res[(rd, k, c)]['C']:.3f} ({(time.time() - t0) / 60:.1f} min)")
+    # pooled tests (tests.csv)
+    rows = []
+    for rd in ("14", "core"):
+        h1 = []
+        for k in KEYS:
+            cl = sorted(c for (r_, kk, c) in res if r_ == rd and kk == k)
+            r = P.pooled_test({c: res[(rd, k, c)] for c in cl}, cl)
+            lab = f"H447.1 {NAME[k]}" if k in H1 else {"fib": "H441.0 (A441 unit)", "cancer": "H441.1 (A441 unit)"}[k]
+            r.update(unit=NAME[k], readout=rd, hypothesis=lab, status=("scored" if dec.get(lab, False) else "descriptive"))
+            rows.append(r)
+            if k in H1:
+                h1.append(len(rows) - 1)
+        order = sorted(h1, key=lambda i: rows[i]["p"])  # Holm over the five H447.1 compartments
+        stop = False
+        for j, i in enumerate(order):
+            stop = stop or rows[i]["p"] >= 0.05 / (5 - j)
+            rows[i]["holm_pass"] = bool((not stop) and rows[i]["clock_specific"])
     T = pd.DataFrame(rows)
-    h1 = T[T.hypothesis.str.startswith("H447.1")].copy()
-    order = h1.sort_values("p")
-    m = len(order)
-    holm, stop = {}, False
-    for i, (_, r) in enumerate(order.iterrows()):
-        stop = stop or r.p >= 0.05 / (m - i)
-        holm[r.unit] = bool((not stop) and r.clock_specific)
-    T["holm_pass"] = T.unit.map(holm)
-    T.to_csv(out / "tests_h1.csv", index=False)
-    Pc = pd.DataFrame(per)
-    Pc.to_csv(out / "per_cancer_C.csv", index=False)
-    # H447.2: D_k = C_fib - C_cancer with patient-bootstrap variances and the companion Q
-    both = sorted(set(Pc[Pc.unit == "cancer_cells"].cancer) & set(Pc[Pc.unit == "fibroblast"].cancer))
-    brow, ds = [], {}
+    T.to_csv(out / "tests.csv", index=False)
+    # coupling to the tumour-stroma host (descriptive; anchors on their leave-one-out host), 14 genes
+    tasks = [(units, c, k, A) for k in KEYS for c in sorted(N[N[f"enters_{NAME[k]}"]].cancer)]
+    cpl = {}
+    with Pool(min(args.jobs, 6)) as pool:
+        for c, k, r in pool.imap_unordered(_coupling_task, tasks, chunksize=1):
+            cpl[(c, k)] = r
+    # matrix.csv (long): per cancer x compartment x readout
+    mrows = []
+    for (rd, k, c), a in res.items():
+        r = dict(cancer=c, unit=NAME[k], readout=rd, n=a["n"], C=a["C"], p=pval(a["C"], a["null"]),
+                 matched_q95=np.quantile(a["matched"], .95), matched_pct=100 * np.mean(a["matched"] < a["C"]),
+                 responsive_q95=np.quantile(a["responsive"], .95), responsive_pct=100 * np.mean(a["responsive"] < a["C"]))
+        r["clock_specific"] = bool(a["C"] > r["matched_q95"] and a["C"] > r["responsive_q95"])
+        cp = cpl.get((c, k)) if rd == "14" else None
+        if cp:
+            r.update(cp)
+        mrows.append(r)
+    M = pd.DataFrame(mrows)
+    M.to_csv(out / "matrix.csv", index=False)
+    # H447.2 (descriptive): D_k = C_fib - C_cancer, patient-bootstrap SE (200), Q, I^2, companion Q q95
+    both = sorted(set(N[N.enters_cancer_cells & N.enters_fibroblast].cancer))
+    brow = []
     for c in both:
         uc, uf = Unit(units[c]["cancer"]), Unit(units[c]["fib"])
         yc, yf = uc.adjusted(uc.counts(BASE.genes)), uf.adjusted(uf.counts(BASE.genes))
@@ -718,48 +746,39 @@ def stage_score(args):
             rc = np.concatenate([ic[ids[i]] for i in smp if ids[i] in ic])
             rf = np.concatenate([jf[ids[i]] for i in smp if ids[i] in jf])
             Db.append(signed_coherence(yf[rf], BASE) - signed_coherence(yc[rc], BASE))
-        d = res[("fib", c)]["C"] - res[("cancer", c)]["C"]
-        ds[c] = (d, float(np.std(Db, ddof=1)))
-        brow.append(dict(cancer=c, D=d, se=ds[c][1], C_fib=res[("fib", c)]["C"], C_cancer=res[("cancer", c)]["C"]))
+        brow.append(dict(cancer=c, C_fib=res[("14", "fib", c)]["C"], C_cancer=res[("14", "cancer", c)]["C"],
+                         D=res[("14", "fib", c)]["C"] - res[("14", "cancer", c)]["C"], se=float(np.std(Db, ddof=1))))
     Dt = pd.DataFrame(brow)
     Dt.to_csv(out / "h2_D_per_cancer.csv", index=False)
-    Q, p, i2 = cochran(Dt.D.to_numpy(), Dt.se.to_numpy())
+    Q, p2, i2 = cochran(Dt.D.to_numpy(), Dt.se.to_numpy())
     qj = {}
     for kind in ("matched", "responsive"):
-        Dm = np.array([res[("fib", c)][kind] - res[("cancer", c)][kind] for c in both]).T
+        Dm = np.array([res[("14", "fib", c)][kind] - res[("14", "cancer", c)][kind] for c in both]).T
         qj[kind] = float(np.quantile([cochran(dj, Dt.se.to_numpy())[0] for dj in Dm], .95))
-    h2 = dict(hypothesis="H447.2", n_cancers=len(both), Q=Q, p=p, I2=i2, q95_matched=qj["matched"], q95_responsive=qj["responsive"],
-              passed=bool(p < .05 and Q > qj["matched"] and Q > qj["responsive"]), scored=scored.get("H447.2"))
-    pd.DataFrame([h2]).to_csv(out / "tests_h2.csv", index=False)
-    # H447.3: patients with all four units
-    units_ = {}
+    pd.DataFrame([dict(hypothesis="H447.2", status="scored" if dec.get("H447.2", False) else "descriptive", n_cancers=len(both), Q=Q,
+                       df=len(both) - 1, p=p2, I2=i2, q95_matched=qj["matched"], q95_responsive=qj["responsive"],
+                       above_both_q95=bool(Q > qj["matched"] and Q > qj["responsive"]), mean_D=float(Dt.D.mean()),
+                       sd_D=float(Dt.D.std(ddof=1)))]).to_csv(out / "h2.csv", index=False)
+    # H447.3 (descriptive): patients with all four units
     adj = adjacent_frames(units, donors)
     can = pd.concat([f["cancer"] for f in units.values() if "cancer" in f])
     fib = pd.concat([f["fib"] for f in units.values() if "fib" in f])
     allfour = sorted(set(adj[ADJ[0]].donor) & set(adj[ADJ[1]].donor) & set(can.donor) & set(fib.donor))
-    q = Quad(adj[ADJ[0]][adj[ADJ[0]].donor.isin(allfour)], adj[ADJ[1]][adj[ADJ[1]].donor.isin(allfour)], can[can.donor.isin(allfour)], fib[fib.donor.isin(allfour)])
+    q = Quad(adj[ADJ[0]][adj[ADJ[0]].donor.isin(allfour)], adj[ADJ[1]][adj[ADJ[1]].donor.isin(allfour)],
+             can[can.donor.isin(allfour)], fib[fib.donor.isin(allfour)])
+    if args.check:
+        q.units = [Unit(scramble(u.G, 50 + i)) for i, u in enumerate(q.units)]
     cnt = [u.counts(BASE.genes) for u in q.units]
     dep = [u.depth for u in q.units]
     obs, p3 = q.test(cnt, dep, 1000, np.random.default_rng([SEED, 61]))
-    per3 = []
-    for nm, i in (("adjacent_epithelium", 0), ("adjacent_fibroblast", 1), ("cancer_cells", 2), ("tumour_fibroblast", 3)):
-        per3.append(dict(unit=nm, n=q.n, C=signed_coherence(q.R @ np.log((cnt[i] + 0.5) / dep[i][:, None]), BASE)))
-    pd.DataFrame(per3).to_csv(out / "tierP_C.csv", index=False)
-    pd.DataFrame([dict(hypothesis="H447.3", n_patients=q.n, DiD=obs, p=p3, passed=bool(p3 < .05 and obs > 0), scored=scored.get("H447.3"))]).to_csv(out / "tests_h3.csv", index=False)
-    # descriptive coupling to the tumour-stroma host
-    try:
-        A = P.load_anchors(args)
-        crow = []
-        for k in KEYS:
-            for c in sorted(set(Pc[Pc.unit == NAME[k]].cancer)):
-                t = coupling_table(units, c, k, A)
-                if t is not None:
-                    crow.append(dict(unit=NAME[k], cancer=c, **t.iloc[0].to_dict()))
-        pd.DataFrame(crow).to_csv(out / "coupling_descriptive.csv", index=False)
-    except Exception as e:  # noqa: BLE001
-        log(f"coupling not computed: {type(e).__name__}: {e}")
-    log("tests H447.1\n" + T.round(4).to_string(index=False) + "\nH447.2\n" + pd.DataFrame([h2]).round(4).to_string(index=False)
-        + f"\nH447.3 DiD={obs:.4f} p={p3:.4f} n={q.n}")
+    Cs = [signed_coherence(q.R @ np.log((cnt[i] + 0.5) / dep[i][:, None]), BASE) for i in range(4)]
+    pd.DataFrame([dict(hypothesis="H447.3", status="scored" if dec.get("H447.3", False) else "descriptive", n_patients=q.n,
+                       n_cohorts=len(set(q.cohort)), C_adjacent_epithelium=Cs[0], C_adjacent_fibroblast=Cs[1], C_cancer_cells=Cs[2],
+                       C_tumour_fibroblast=Cs[3], epithelial_loss=Cs[0] - Cs[2], fibroblast_loss=Cs[1] - Cs[3], DiD=obs, p_swap=p3)]
+                 ).to_csv(out / "h3.csv", index=False)
+    pd.set_option("display.width", 250, "display.max_columns", 40)
+    log("tests\n" + T.round(4).to_string(index=False) + "\nh2\n" + pd.read_csv(out / "h2.csv").round(4).T.to_string()
+        + "\nh3\n" + pd.read_csv(out / "h3.csv").round(4).T.to_string())
     log(f"done {(time.time() - t0) / 60:.1f} min")
 
 
