@@ -400,7 +400,8 @@ maternal or ACTH signal remains open. No sampling times: these are shared states
 | 3.1b Whole blood is the exception; testis and brain, as quiet, keep time | **new** (below) | `figures/blood_exception/` |
 | 3.2a / 3.2b Cell types of each organ, one by one: none resolved from random genes (descriptive) | **new** (below; user, 2026-11-30) | `figures/celltype_faces/` (forest version `figures/celltype_organs/` in backup) |
 | 3.2 Inside tissues: cell classes run at the organ's time with their own loudness; lymphocytes do not share it | **revised** from `results.md` R2.3 (below) | `figures/celltypes_health/` |
-| 3.3 Organs differ in loudness: not their cells, not post-mortem attenuation | **new** (below; composition figure to backup) | `figures/organ_gain/` |
+| 3.3 Organs differ in loudness: not their cells, not ischaemic time or RNA integrity | **new** (below; composition figure to backup) | `figures/organ_gain/` |
+| 3.3b Organ loudness is in part a conserved organ property (baboon, sheep, human) | **new** (below; user, 2026-11-30) | `figures/species_gain/` |
 | 3.4a Louder organs are more coupled (human, baboon) | **revised** from `results.md` R2.1 (below) | `figures/organs_health/` |
 | 3.4b Because each organ's departure has a fixed size, not a fixed angle | **new** (below) | `figures/organs_departure/` |
 | 3.5 Persons differ in a body-wide expression scale; in deaths the clock follows it most reliably | **revised 2026-11-24** (below) | `figures/person_loudness/` |
@@ -596,7 +597,7 @@ on the core loop; A281 registered; A321 blind for the atlases; A326 registered, 
 `exploratory/A294_lymphocyte_hormonal/output/pairs.csv`; `exploratory/L1_lymphocyte_power/output/design_power.csv`,
 `scout/output/ratios_vs_fibroblast.csv`; `docs/results_preliminary.md` A293, A321, A326, A350, A389, A389 note 2.
 
-## 3.3 Organs differ in loudness, and the difference is neither their cells nor post-mortem attenuation
+## 3.3 Organs differ in loudness; neither their cells nor ischaemic time or RNA integrity explain it
 
 **Bullets**
 1. Organs made mostly of one cell class differ in gain: squamous epithelium 2.6-fold (oesophagus mucosa over sun-exposed
@@ -607,8 +608,9 @@ on the core loop; A281 registered; A321 blind for the atlases; A326 registered, 
 3. Not post-mortem attenuation: within each tissue, donors with 6.7 h longer ischaemia have the same gain (1.01-fold,
    90 % 0.98 to 1.04), donors with higher RIN too (0.99-fold, 0.96 to 1.03); ischaemia and RIN could produce at most
    about 4 % of the organ spread (A356, registered, blind, H356.1-2 FAIL as the artefact needs them to pass).
-4. On top of its cells, each organ scales how loudly it expresses the body's time. Reproduction of the human organ
-   ratios in living tissue is not shown (A355).
+4. What remains is an organ-level factor, inferred by elimination (a GTEx-specific technical factor would look the
+   same); the species comparison of 3.3b shows it is at least in part an organ property. Reproduction of the human
+   organ ratios in living tissue is not shown (A355).
 
 **Figure:** `figures/organ_gain/organ_gain.png` (`scripts/organ_gain.py`; wide). A. tissues made mostly of one class:
 gain per tissue, highest over lowest. B. eight tissues: gain predicted from composition and class gains against
@@ -630,6 +632,8 @@ post hoc display (same-class rows chosen post hoc).
   squamous oesophagus opposite to GTEx (mucosal biopsies against full-thickness stomach); skin near 1; the pooled test
   fails. In the timed baboon, organ amplitudes span 2.8-fold (10th-90th percentile, descriptive).
 - Not tested: agonal state and autolysis (fast deaths only).
+- What sets organ gain is open: composition (A323), ischaemia / RIN (A356), drive coherence (A358) and reception (A359)
+  are null or not decidable (ledger gap 4).
 - Loudness is per-cell amplitude times synchrony among the cells; bulk and pseudobulk cannot separate the two, and
   public 10x data cannot either (A334: the split fails a controlled dephasing; the dispersion is not clock-specific in
   the aorta). Either way it is a property of the organ.
@@ -640,6 +644,34 @@ post hoc display (same-class rows chosen post hoc).
 `exploratory/A356_gain_attenuation/output/{score_tissues,score_pooled,score_across,score_descriptive}.csv`;
 `exploratory/A355_living_gain_ratios/output/{score_pairs,score_pooled}.csv`; `presentation/output/organs/couplings.csv`;
 `presentation/output/organs_composition/rows.csv`; `docs/results_preliminary.md` A295, A299, A323, A355, A356.
+
+## 3.3b Organ loudness is in part a conserved organ property: a primate and a ruminant rank their organs alike
+
+**Bullets**
+1. Baboon (Mure 2018) and sheep, sampled right after a rapid death and processed outside GTEx, rank the clock gain of
+   20 shared organs alike: Spearman 0.653 (p 0.001), above expression-matched gene sets (q95 0.284).
+2. Over the three species pairs the mean agreement is 0.386 (p 0.006), beyond 98 % of 200 matched gene sets (H384.1
+   pass). Fat depots and aorta are loud in both animals; visceral fat ranks high in all three species.
+3. Human against the animals is weak: baboon 0.375 (17 organs, p 0.07), sheep 0.132 (13 organs, p 0.33). A
+   GTEx-specific component of the human organ gains is not excluded.
+
+**Figure:** `figures/species_gain/species_gain.png` (`scripts/species_gain.py`; wide). A. baboon against sheep organ
+gain, B. human against baboon (log axes, each species centred on its geometric mean over its mapped organs; dashed:
+identity; organ-system colours). C. Spearman rank agreement per species pair and their mean (bars; organ counts above),
+with the 95th percentile of 200 matched gene sets where computed (light tick).
+
+**Tags:** A384 registered, blind for every cross-species correlation and companion statistic; H384.2 (baboon-sheep)
+reported only (power 0.75 < 0.8). Organ examples descriptive.
+
+**Caveats (speaker notes)**
+- Baboons (euthanised at each time point) and sheep (slaughter) are not living donors: no agonal course and minutes of
+  ischaemia, but acute handling stress is not excluded (user wording, 2026-11-26).
+- The sheep gut ranks low, unlike human and baboon (ruminant digestion; stomach / abomasum mapping approximate).
+- Specific gain ratios still differ between species (A378); what is shared is the rank order, in part.
+- Human-animal disagreement is not separated from GTEx deaths, the organ map and the small human-sheep overlap (13).
+
+**Source:** `exploratory/A383_species_organisation/output/{gains_a384,tests_a384}.csv`; `docs/results_preliminary.md`
+A383 / A384.
 
 ## 3.4a Louder organs are more coupled to the body's clock state, in human and baboon
 
