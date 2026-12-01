@@ -9,16 +9,17 @@ B. Fingerprint plane, both axes log: own noise psi against shared rhythm (gain^2
    predicts across organs (drive 0, damping 0.5, readout scale 1: dilution, per-cell amplitude, fewer clock cells).
    Black: the clock's fitted slope, b_t (registered, H395.1).
 C. The slope with its 90 % interval: clock genes across baboon organs (baboon-fitted waveform, as the companions are
-   read), against 109 sets of rhythmic output genes of the same organs (dots; >= 15 passing organs). Variant `_icu`
-   adds the same fingerprint within organs across a condition: intensive care against fast deaths, kappa (matched
-   design, 14 genes).
+   read), against 109 sets of rhythmic output genes of the same organs (dots; >= 15 passing organs); and the same
+   fingerprint within organs across a condition, intensive care against fast deaths, kappa (matched design, 14 genes):
+   the cleaner drive test, since each organ's own damping, noise and readout scale cancel (METHOD 3b; user,
+   2026-12-01: on this slide, not only in systemic states).
 
 Status: the frame is class E (fingerprint ladder written after the slopes; ledger 3.4). Tests: A395 H395.1 PASS (b_t
 interval excludes 1; registered value 0.219 on the GTEx waveform), A407 H407.1 PASS (clock below the companion q05),
 both C; A412 kappa (C, 14 genes). Core loop not decided (b_t 0.30-0.46, kappa 0.236).
 Data: exploratory/A395_baboon_timed_gain/output/{organs_14_genes,tests}.csv; .../a407/{tests_clock,companions_unread}.csv;
 exploratory/A412_icu_own_noise/output/score_kappa.csv.
-Output: presentation/figures/oscillator_frame/oscillator_frame{,_icu}.{svg,png} (wide).
+Output: presentation/figures/oscillator_frame/oscillator_frame.{svg,png} (wide).
 
     python scripts/oscillator_frame.py
 """
@@ -113,14 +114,13 @@ def main():
           f"({clock.lo90:.3f}-{clock.hi90:.3f}); companions {len(comp)}, q05/median/q95 {comp.quantile(0.05):.3f} / "
           f"{comp.median():.3f} / {comp.quantile(0.95):.3f}, at or below clock {(comp <= clock.value).mean():.3f}; "
           f"ICU kappa {icu.value:.3f} ({icu.lo90:.3f}-{icu.hi90:.3f})")
-    for name, extra in (("oscillator_frame", None), ("oscillator_frame_icu", icu)):
-        lay = pf.Layout.slide("ABC", kind="wide", col_ratios=[0.9, 1, 1])
-        frame(lay.axes["A"])
-        plane(lay.axes["B"], o, b)
-        slopes(lay.axes["C"], comp, clock, extra)
-        fig = lay.finalize()
-        print(name, pf.collisions(fig))
-        pf.save(fig, OUT / name)
+    lay = pf.Layout.slide("ABC", kind="wide", col_ratios=[0.9, 1, 1])
+    frame(lay.axes["A"])
+    plane(lay.axes["B"], o, b)
+    slopes(lay.axes["C"], comp, clock, icu)
+    fig = lay.finalize()
+    print(pf.collisions(fig))
+    pf.save(fig, OUT / "oscillator_frame")
 
 
 if __name__ == "__main__":
