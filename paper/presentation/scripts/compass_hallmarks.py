@@ -44,7 +44,8 @@ losses; steady: diabetes, ageing, lesions outside skin (4.3 C / R, 4.4 C, 4.6 C)
 
 Status: schematic, no data (2026-12-01; user framing: internal desynchrony manifests in several ways, the phase shift
 of mouse work being one of them; PI to confirm the wording). Sizes are illustrative and contradict no ledger row.
-Output: presentation/figures/compass_scheme/compass_hallmarks{,_examples}.svg, and a .png preview when rsvg-convert is
+Output: presentation/figures/compass_scheme/compass_hallmarks{,_examples,_examples_wide}.svg (wide: slide width, larger
+example labels, for the synthesis slide), and a .png preview when rsvg-convert is
 found (on PATH or in $RSVG; ImageMagick's internal renderer ignores opacity, so it is not used).
 
     python scripts/compass_hallmarks.py
@@ -278,7 +279,25 @@ def with_radius(r, draw, *args):
         R = saved
 
 
-def build(examples):
+WIDE_W, WIDE_SX, WIDE_EXAMPLE = 1950, 1.65, 30  # slide-width variant: canvas, horizontal spread, example font [px]
+WIDE_SHIFT, WIDE_GATE_X = 60, 150  # wide: hexagon moved right of centre to balance the gate column; gate x [px]
+
+
+def build(examples, wide=False):
+    """wide: the same height spread to a 16:9 slide width (compasses moved apart horizontally, plane re-centred),
+    with larger example labels (user, 2026-12-01)."""
+    global W, CX, EXAMPLE, GATE_X
+    saved = W, CX, EXAMPLE, GATE_X
+    cx0 = CX
+    if wide:
+        W, CX, EXAMPLE, GATE_X = WIDE_W, WIDE_W / 2 + WIDE_SHIFT, WIDE_EXAMPLE, WIDE_GATE_X
+    try:
+        return _build(examples, (lambda x: CX + (x - cx0) * WIDE_SX) if wide else (lambda x: x))
+    finally:
+        W, CX, EXAMPLE, GATE_X = saved
+
+
+def _build(examples, sx):
     # crop to the content: from just above the top titles to just below the bottom compasses (or their examples)
     y0 = at(11)[1] - R - 22 - TITLE - 12
     y1 = at(5)[1] + R + (32 + EXAMPLE if examples else 12)
@@ -288,6 +307,7 @@ def build(examples):
          f'<rect y="{y0:.0f}" width="{W}" height="{h:.0f}" fill="white"/>']
     s += plane()
     for key, (cx, cy), draw, title, readout, example in COMPASSES:
+        cx = sx(cx)
         s.append(text(cx, cy - R - 22, title, TITLE, INK, weight="bold"))
         s += with_face(TINT if key in COUPLING else "white", draw, cx, cy)
         if examples:
@@ -300,7 +320,7 @@ def build(examples):
     s.append(text(gx, gy + R_GATE + 32, "no: unpatterned", EXAMPLE, INK))
     if examples:
         for k, line in enumerate(("fetal heart;", "lymphocytes")):
-            s.append(text(gx, gy + R_GATE + 60 + 32 * k, line, EXAMPLE, REF, style="italic"))
+            s.append(text(gx, gy + R_GATE + 32 + EXAMPLE * 1.4 * (k + 1), line, EXAMPLE, REF, style="italic"))
     for j, (col, lab) in enumerate(((REF, "reference"), (NEW, "condition"))):
         x, y = 30, at(7)[1] + R - 50 - 34 * (1 - j)  # near the bottom of the 7 o'clock compass
         s.append(f'<circle cx="{x}" cy="{y - 8}" r="9" fill="{col}"/>')
@@ -312,9 +332,10 @@ def build(examples):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     rsvg = os.environ.get("RSVG") or shutil.which("rsvg-convert")
-    for name, examples in (("compass_hallmarks", False), ("compass_hallmarks_examples", True)):
+    for name, examples, wide in (("compass_hallmarks", False, False), ("compass_hallmarks_examples", True, False),
+                                 ("compass_hallmarks_examples_wide", True, True)):
         svg = OUT / f"{name}.svg"
-        svg.write_text(build(examples))
+        svg.write_text(build(examples, wide))
         if rsvg:
             subprocess.run([rsvg, "-z", "1.2", "-o", str(OUT / f"{name}.png"), str(svg)], check=True)
         print(svg)
