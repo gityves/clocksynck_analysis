@@ -6,18 +6,20 @@ blind). Coupling at a common host spread, c* (each fit's stromal-vascular family
 reference and sits at 0.65 by construction), 14 genes. Healthy organs: A429 / A442 cell-type atlases; tumours: A447
 (16 cancers; four organ pairs have a tumour stromal family: breast BRCA, colon COAD, lung LUAD / LUSC / mixed, pancreas
 PAAD).
-A-C. Per family, c* in the healthy organ (left) and the tumour (right), one line per organ -> cancer pair; dotted line:
+A-B. Per family, c* in the healthy organ (left) and the tumour (right), one line per organ -> cancer pair; dotted line:
      the stromal reference (0.65). Lung pairs dashed: provisional until the duplicated-patient rerun (gap 12).
-     A parenchyma -> cancer cells; B myeloid; C lymphocytes (missing where a fit has no such family).
-D. Family change, tumour minus healthy (Delta, pooled over pairs; 90 % bootstrap interval), and the registered contrast
-   M = Delta_par - (Delta_mye + Delta_lym) / 3, with the expression-matched companion sets' median (dark grey tick) and
-   5th percentile (light grey tick): M sits at the companions' median, so H453.1 FAILS (with power 1.00).
-Families coloured as cell families (paper-figures skill: parenchyma purple, myeloid orange, lymphocyte cyan).
+     A parenchyma -> cancer cells; B myeloid. Lymphocytes are not drawn: they carry no readable clock in health
+     (A281, A321), so their coupling is uninformative (user, 2026-12-01).
+D. Family change, tumour minus healthy (Delta, pooled over pairs; 90 % bootstrap interval) for cancer cells and myeloid
+   (descriptive), and the registered contrast M = Delta_par - (Delta_mye + Delta_lym) / 3 (its lymphocyte term is
+   -0.02); grey dots: the same readouts on 100 expression-matched gene sets (power note). M sits at the companions'
+   median, so H453.1 FAILS (with power 1.00); cancer cells alone sit at the companions' 16th percentile (descriptive).
+Families coloured as cell families (paper-figures skill: parenchyma purple, myeloid orange).
 
 Status: A453 H453.1 FAIL with power; H453.2 not scored (myeloid and lymphocyte stability not decidable). Descriptive
 reading: cancer cells share less of the tumour's state on any gene set. LUAD the exception (parenchyma 0.38 -> 0.50;
 class E). Lung numbers provisional (gap 12).
-Data: exploratory/A401_cancer_timekeeping/output/a453/score/{descriptive,families,tests}.csv.
+Data: exploratory/A401_cancer_timekeeping/output/a453/score/{descriptive,families,tests}.csv; .../a453/power/companions.csv.
 Output: presentation/figures/tumour_transition/tumour_transition.{svg,png} (wide).
 
     python scripts/tumour_transition.py
@@ -34,7 +36,9 @@ PAPER = Path(__file__).resolve().parents[2]
 SRC = PAPER / "exploratory/A401_cancer_timekeeping/output/a453/score"
 OUT = PAPER / "presentation" / "figures" / "tumour_transition"
 TAB = sns.color_palette().as_hex()
-FAM = {"par": ("parenchyma →\ncancer cells", TAB[4]), "mye": ("myeloid", TAB[1]), "lym": ("lymphocytes", TAB[9])}
+FAM = {"par": ("parenchyma \u2192\ncancer cells", TAB[4]), "mye": ("myeloid", TAB[1])}
+# lymphocytes left out (user, 2026-12-01): no readable clock in health (A281, A321; a failed gate is uninformative), so
+# their coupling is not drawn; the registered M still contains their term (Delta_lym / 3 = -0.02).
 PAIRS = [("breast", "BRCA"), ("colon", "COAD"), ("pancreas", "PAAD"), ("lung", "LUAD"), ("lung", "LUSC"),
          ("lung", "lung_mixed")]
 NAME = {"lung_mixed": "lung, mixed"}
@@ -67,31 +71,34 @@ def main():
     d = pd.read_csv(SRC / "descriptive.csv")
     f = pd.read_csv(SRC / "families.csv").query("family != 'SV'").set_index("family")
     t = pd.read_csv(SRC / "tests.csv").query("hypothesis == 'H453.1'").iloc[0]
-    lay = pf.Layout.slide("ABCD", kind="wide", height=95, col_ratios=[1.1, 0.8, 0.8, 1.3])
-    for k, fam in zip("ABC", FAM):
+    comp = pd.read_csv(SRC.parent / "power/companions.csv")
+    lay = pf.Layout.slide("ABD", kind="wide", height=95, col_ratios=[1.1, 0.8, 1.4])
+    for k, fam in zip("AB", FAM):
         slope(lay.axes[k], d, fam, label=(k == "A"))
     lay.axes["A"].set_ylabel("coupling to the host\nat a common spread")
     lay.axes["A"].text(-0.15, C0 + 0.02, "stroma", fontsize=8, color=GREY, va="bottom")
     ax = lay.axes["D"]
-    short = {"par": "cancer cells", "mye": "myeloid", "lym": "lymphocytes"}
-    rows = [(f.loc[k, "Delta"], f.loc[k, "lo90"], f.loc[k, "hi90"], FAM[k][1], short[k]) for k in FAM]
-    rows.append((t.value, t.lo90, t.hi90, INK, "contrast M"))
+    rows = [(f.loc["par", "Delta"], f.loc["par", "lo90"], f.loc["par", "hi90"], FAM["par"][1], "cancer cells",
+             comp.Delta_par),
+            (f.loc["mye", "Delta"], f.loc["mye", "lo90"], f.loc["mye", "hi90"], FAM["mye"][1], "myeloid", comp.Delta_mye),
+            (t.value, t.lo90, t.hi90, INK, "contrast M\n(registered)", comp.M)]
     ys = np.arange(len(rows))[::-1]
-    for y, (v, lo, hi, col, _) in zip(ys, rows):
+    rng = np.random.default_rng(0)
+    for y, (v, lo, hi, col, _, cs) in zip(ys, rows):
+        ax.scatter(cs, y - 0.28 + rng.uniform(-0.1, 0.1, len(cs)), s=8, color="#BBBBBB", zorder=1)
         ax.plot([lo, hi], [y, y], color=col, lw=1.8)
         ax.scatter([v], [y], s=50, color=col, zorder=3, marker="D" if col == INK else "o")
-    ym = ys[-1]
-    ax.plot([t.companion_q05] * 2, [ym - 0.25, ym + 0.25], color="#BBBBBB", lw=3, solid_capstyle="butt", zorder=1)
-    ax.plot([t.companion_median] * 2, [ym - 0.35, ym + 0.35], color=GREY, lw=3, solid_capstyle="butt", zorder=1)
-    ax.text(t.companion_median, ym - 0.45, "random genes", fontsize=8, color=GREY, ha="center", va="top")
+        print(f"{rows[list(ys).index(y)][4].split(chr(10))[0]}: clock {v:.3f}; companions median {cs.median():.3f}, "
+              f"share at or below the clock {(cs <= v).mean():.2f}")
+    ax.text(0.02, 0.02, "grey: 100 expression-matched gene sets", transform=ax.transAxes, fontsize=8, color=GREY)
     ax.axvline(0, color=pf.GREY, lw=0.8)
     ax.set_yticks(ys, [r[4] for r in rows])
     ax.tick_params(axis="y", length=0)
-    ax.set_xlim(-0.7, 0.25)
-    ax.set_ylim(ym - 1.0, ys[0] + 0.6)
+    ax.set_xlim(-0.75, 0.6)
+    ax.set_ylim(ys[-1] - 0.8, ys[0] + 0.5)
     ax.set_xlabel("change, tumour minus healthy")
     fig = lay.finalize()
-    print(f"Delta par {f.loc['par', 'Delta']:.3f}, mye {f.loc['mye', 'Delta']:.3f}, lym {f.loc['lym', 'Delta']:.3f}; "
+    print(f"Delta par {f.loc['par', 'Delta']:.3f}, mye {f.loc['mye', 'Delta']:.3f}; "
           f"M {t.value:.3f} ({t.lo90:.3f} to {t.hi90:.3f}); companions median {t.companion_median:.3f}, q05 "
           f"{t.companion_q05:.3f}")
     print(pf.collisions(fig))
