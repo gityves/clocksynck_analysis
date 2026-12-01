@@ -34,7 +34,7 @@ case $1 in
     run a441_power 30 $S/a441.py --stage power --jobs 6
     run a441_power_dpsi1 30 $S/a441.py --stage power --scenario Dpsi1 --jobs 6
     run a441_score 30 $S/a441.py --stage score
-    run a441_resid 30 $S/a441.py --stage resid
+    run a441_resid 30 $S/a441.py --stage resid --jobs 1 --genome-jobs 1  # default killed for memory (34.5 GB) beside A401 score
     run a446_power 30 $S/a446.py --stage power --jobs 6
     run a447_power 30 $S/a447.py --stage power --jobs 6 --genome-jobs 2
     run a447_score 30 $S/a447.py --stage score --jobs 6 --genome-jobs 2
