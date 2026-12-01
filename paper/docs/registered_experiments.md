@@ -14588,3 +14588,80 @@ Per drop, the statistic is recomputed on the 11 remaining genes with the readout
 **A454 pre-score amendment (2026-11-30, user: "Go with a", after power note part 1; no H454.2 value, no lung residual or score relation and no ventilator-arm clock value has been computed).** H454.1 and the two sensitivities are withdrawn (not decidable). **H454.2 is run within each death type on unmatched donors**: fast arm = all Hardy 1-2 donors with >= 2 periphery tissues (A294b's donor set; tissues with >= 40 donors), ventilator arm = all Hardy 0 donors likewise, each arm with its own tissue set, host and 100 matched pseudo-clock sets (seed [454, arm, 1]); no comparison between arms. Statistic, companions, pass rule (fast arm decides; Holm over GR and IEG at 0.05; lung rho above the companion q95 and above the tissue median) and the PER1 / PER2-free descriptive readout as registered. Power stage: counts and the lung companion rho band per arm; H454.2 scored if >= 60 fast-arm lung donors. Code: `a454.py --stage l2power` / `--stage l2score --check | --go`; outputs `output/a454/l2_power/`, `l2_score[_check]/`.
 **A450 power note and pre-score amendment (2026-11-30, user: "Go for a"; power stage of all eight designs done, `exploratory/ledger_gaps/output/a450/`; no rematched contrast statistic computed).** Rematching (code default-off; `--stage check` reproduces all 46 original counts and the step-1 SMDs to 1e-16). Balance: the registered donor-level SMD (over the union of distinct donors in matched sets) leaves residual RIN SMD up to 0.33 and passes in 6 of 19 contrasts; for age the donor-level T2D SMD is +0.19 to +0.56 although T2D is matched exactly in every pair (cell-level SMD 0). **Amendment: the balance gate is computed over matched cells (donor x tissue sample pairs, the units the contrasts use), |SMD| <= 0.1 for RIN (and T2D for age); the donor-level SMD is reported beside it.** At the final calipers the cell-level RIN SMD is <= 0.093 in every contrast except A381 metabolic (0.109, labelled "borderline"); T2D cell SMD 0. Calipers as run (0.5 first, 0.25 fallback where the donor-level gate failed) are kept; no contrast keeps < 50 % of cases (min 0.52, A382 obese fast). Power at the rematched sets (original in brackets): every original decidability verdict holds; null SDs +10-30 %; A164 pooled module MDE t2d 0.090 (0.083), obese 0.158 (0.130), module-minus-companion t2d vent now unpowered; A231 pooled d* MDE 0.040 (0.037); A233 0.029-0.053 (0.028-0.048); A373 half-width 0.093 (0.077), part 3 0.117 (0.103; 30 tissues vs 33); A379 MDE 0.28-0.53, all decidable; A380 bounds 0.4-1.3 h; A382 half-width 0.060-0.103 (0.050-0.087). Deviations: A164 sensitivity designs not rematched; age and part 3 gated separately; tie-break keeps each design's primary ordering key and inserts nearest RIN next. Code: `matched_label.py` and `compute_a164.py` (RIN options default-off), `ledger_gaps/scripts/a450_rematch.py`.
 **A454 L2 power note (2026-11-30; `output/a454/l2_power/`, 2 min).** Fast arm: 27 tissues, lung 179 donors; ventilator arm: 30 tissues, lung 234. Lung companion rho (100 matched sets, residual size vs score): fast GR median 0.009, q95 0.148; fast IEG -0.013, q95 0.165; ventilator GR q95 0.098, IEG q95 0.076. Companion rho SD 0.08-0.09: a lung rho of about 0.3 clears q95 with power about 0.98 (normal approximation). **H454.2 scored (>= 60 fast-arm lung donors).**
+
+## A455 (2026-12-01, user: "register Step 1 as written", prompt `prompts/lung_dedup_obesity_2026-12-01.md` Part 2 Step 1, claims ledger row 4.3; staged: power (reproduction, centred bootstrap noise, companion sets, branch power, timing; no rematched z2, psi or offset ratio printed or written), then one scoring run after a scrambled-input code check; **NOT BLIND** (class R): A164 and A450 obesity d* per tissue, original and rematched, with `c_control` / `c_case` of `a164_tissues.csv`, module and module-minus-companion values; Step 0 of the prompt (2026-12-01, `ledger_gaps/output/obesity_step0/`: leave-one-organ-out and kept / dropped aggregates; the lean rests mostly on fast-death skeletal muscle and is not module-specific, module minus companion -0.077, -0.221 to 0.066); A235 on the original sets (module offset fast +0.20 h, vent +0.07 h; module log z2 ratio -0.101 fast, -0.127 vent, descriptive, no null); the A380 rematched obesity bound (1.1 h); **BLIND**: every log z2 ratio, log psi ratio and offset of the rematched sets (never computed: A450 reran A164's code, which stores d* only), every companion-set, bootstrap and gene-drop value): is the lower coupling of obese donors' metabolic organs a loss of drive, more own noise, or a phase offset?
+
+**Why.** A450 (RIN balanced) moved the A164 obesity equivalence to -0.122 (-0.209 to -0.036): not decidable, leaning towards
+lower coupling. Coupling c = S / (S + 2 psi) falls when the shared gain S falls (the organ is driven less), when the own term
+psi rises (the organ follows less faithfully), or, in this project's sense of internal desynchrony, when the metabolic organs
+run at another phase than the person's other organs. In mice a high-fat diet damps the liver and adipose clocks (Kohsaka et
+al. 2007, from memory; to be checked before citing), which predicts a drive or amplitude change, not an offset. A drive
+verdict would join intensive care (A412) and tumour stroma as a volume or coupling change without a time change.
+**Note on the offset branch.** `Dataset.contrast` reads each arm's loading z on the shared host: an offset common to all cases
+rotates z and leaves the coupling unchanged (offsets varying between cases would appear as own noise). The offset branch asks
+whether the metabolic organs run at another phase, not whether an offset explains the coupling loss. The A380 statistic is an
+organ scatter from pair phases, not a mean offset; the mean offset of the module against the host (the person's other organs)
+is A235's readout and is used here, with A380's rematched bound reported beside it.
+**Data and sets.** The A450 rematched A164 obesity design exactly: GTEx ventilated (Hardy 0) and fast (Hardy 1-2) cohorts;
+BMI >= 30 against 18.5-25, T2D excluded, 1:1, exact sex and Hardy class, age caliper 5 y, RIN caliper 0.25 (A450
+`calipers.csv`), `compute_a164.plan_of`. Eligible tissues (>= 10 matched cases): vent subcutaneous and visceral adipose,
+pancreas, skeletal muscle; fast subcutaneous and visceral adipose, skeletal muscle (liver ineligible in both after the
+rematch); companions tibial nerve and the two skins. Host: A164 anchors, `Dataset.contrast` per tissue on the set's donors,
+an anchor target read on its leave-one-out host.
+**Readouts per tissue (case minus control; 14 genes, GTEx waveform).** dz = log z2_case - log z2_control (`log_z2_ratio`;
+both arms on one host, so this is the change of the shared rhythm at a common host spread, S0 = z2 V0); dpsi = log psi_case -
+log psi_control (`log_psi_ratio`); doff = `offset_diff_h` (h, > 0 advanced). Per cohort: module value = mean over eligible
+module tissues; companion-organ value = mean over eligible companion tissues; Delta = module - companion organs. Pooled =
+inverse-variance over cohorts with the bootstrap SE of the same quantity (A164 `pool`).
+**Resamples.** 500 matched-set bootstraps per cohort (A164 `boot_chunk`: cases resampled jointly over tissues with their
+sets, host refitted on each replicate; seed `seed_of("A455", cohort)`); module, companion organs, every readout and both gene
+sets (14 genes, core loop) are evaluated on the same replicates. 90 % intervals: 5th-95th percentiles of the draws.
+**Gene-set companions.** 100 expression-matched pseudo-clock sets per cohort (A208 `pseudo_sets`, as A164 / A235), whole
+pipeline on the same matched sets; pooled module dz, dpsi and doff with the clock's cohort weights.
+**Beyond companions (readout X, pooled, 14 genes):** (i) the 90 % interval of Delta_X excludes 0 in the branch's direction,
+and (ii) the pooled module X lies beyond the companion sets (dz below their 5th percentile; dpsi above their 95th; |doff|
+above the 95th percentile of their |doff|).
+**Margins (power stage, fixed before scoring).** m_z and m_psi = 2.93 x bootstrap SE of pooled Delta_z and Delta_psi (80 %
+power to show equivalence when the truth is 0; A453 rule), rounded up to 0.01.
+**H455 (14 genes, pooled).**
+- **drive** if Delta_z is beyond companions (falls) and the 90 % interval of Delta_psi lies within +-m_psi;
+- **own noise** if Delta_psi is beyond companions (rises) and the 90 % interval of Delta_z lies within +-m_z;
+- **offset** if doff is beyond companions (either sign);
+- otherwise **not decidable**. Offset can co-occur with drive or own noise (both stated). If Delta_z and Delta_psi both lie
+  within their margins, "neither gain nor own noise changes beyond its margin" is stated (an equivalence, not a branch).
+Per organ and per cohort: descriptive.
+**Power stage (`--stage power`).**
+(a) Reproduction: the per-tissue d* of the rematched sets on this code path equal A450's `raw/a164/a164_tissues.csv`
+(|difference| < 1e-9), checked without writing any ratio.
+(b) Noise: bootstrap draws of every readout, centred on their own mean (observed values neither printed nor written).
+(c) Truths at the rematched design. Drive D: dz_k = logit(c*_k - 0.122) - logit(c*_k) in every module tissue, psi
+unchanged, companions 0, with c*_k = S0_control / (S0_control + 2 psi_control) the control arm's coupling at the common
+spread (control arm only; -0.122 is the A450 pooled d*). Own noise N: dpsi_k = -(the same). Offset O: doff_k = 1 h in every
+module tissue (near the A380 rematched bound; 2 h descriptive). Truth 0: no change. Replicate = truth + centred draw (joint
+over readouts, tissues and cohorts); the gene-set criterion puts the clock baseline at the companion median (a generic
+shift cancels, as A412); interval = estimate +- 1.645 x bootstrap SE.
+(d) A branch is decidable if its power under its own truth is >= 0.8 and the other readout's margin is below the size of
+the alternative (drive: m_psi < mean module |dpsi_k| under N; own noise: m_z < mean module |dz_k| under D), so that "inside
+its margin" excludes the other cause explaining the loss. Reported beside: each branch's rate under truth 0 and under the
+other truths.
+(e) **Stop:** if no branch is decidable, H455 is not scored and the power note is reported.
+(f) Timing of the bootstrap, companion and gene-drop stages; gene-drop subset rule below.
+(g) Before scoring: code check on scrambled inputs (each clock gene's values permuted across donors within compartment;
+score code path with 5 bootstraps, 3 companion sets, 3 drops), which prints no observed value.
+**Core loop (descriptive) and gene-drop null.** The same readouts on the core loop (PER1, PER2, NR1D1 dropped) on the same
+bootstraps. Gene-drop null (A336 / A449 form): pooled Delta_z, Delta_psi and Delta_off on all 364 three-gene drops (point
+estimates on the same sets; if the timing projects more than 4 h at 6 workers, 100 random drops, seed 336, plus the trio).
+A 14-to-core change is attributed to PER1, PER2 and NR1D1 only if the trio drop lies at or below the 10th percentile of the
+drops in effect magnitude (-Delta_z for drive, Delta_psi for own noise, |Delta_off| for offset) or the paired 14-minus-core
+difference on the shared bootstraps excludes 0 (90 %); otherwise "not decided: precision or the removed genes". The
+reliability-predicted core value (A449, s = sqrt(rel(0.714) / rel(0.765))) is reported beside it.
+**Readings (fixed now).** Drive: obese donors' metabolic organs take up less of the body's time signal while their own clock
+noise is unchanged, as in intensive care (A412) and tumour stroma; a population uptake loss, not a phase change. Own noise:
+the organs follow the shared time less faithfully at an unchanged gain. Offset: the metabolic organs run at another phase
+than the person's other organs (internal desynchrony), against A235 on the original sets (no shift beyond +-1 h). Not
+decidable: the A450 lean stays a lean (row 4.3 unchanged).
+**Limits.** Rematched n (15-42 sets per tissue); Step 0 found the lean mostly in fast-death skeletal muscle and not
+module-specific, so criterion (i) may fail even if the decomposition is clear; deaths; BMI as the obesity proxy; liver
+absent; T2D excluded by design.
+**Code.** `paper/exploratory/ledger_gaps/scripts/a455.py --stage power|check|score`; outputs
+`paper/exploratory/ledger_gaps/output/a455/`. Aggregates only (GTEx controlled access).
