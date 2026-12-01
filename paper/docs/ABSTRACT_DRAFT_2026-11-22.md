@@ -146,8 +146,8 @@ lifespan list, and takes in the results since 2026-11-26. Numbers below were che
 > Reading each tissue against the person's other tissues needs no sampling times. Across [N] donors, organs and their
 > clock-carrying cells share one body time but express it at different volumes. In four mammals, louder organs follow
 > it more closely. Organs behave as damped oscillators that differ mainly in how strongly the body drives them, not in
-> their own noise. Disease mostly changes volume, not time: intensive care and tumour stroma lower it; metabolic
-> disease and ageing, predicted from mice to desynchronise organs, change neither detectably. Time moves in psoriatic
+> their own noise. Disease mostly changes volume, not time: intensive care and tumour stroma lower it; diabetes
+> and ageing, predicted from mice to desynchronise organs, change neither detectably. Time moves in psoriatic
 > lesions (about 1 h behind uninvolved skin) and in brain-dead organ donors, whose organs share a clock in a new order.
 > Tumour stroma keeps the patient's time; cancer cells' coordinated clock genes do not. Before birth, the adrenal
 > already carries a clock-like organisation.
@@ -155,10 +155,14 @@ lifespan list, and takes in the results since 2026-11-26. Numbers below were che
 Variant without brain death (if Q41's reading is kept): "Time moves only in psoriatic lesions, which run about 1 h
 behind uninvolved skin."
 
-Tumour sentence, variant B (2026-11-30, after A447; only if test T1 of `prompts/tumour_transition_2026-11-30.md`
-holds at a common host spread): "Tumours keep the organ's cellular order of timekeeping, except most cancer
-cells." (12 words for 13: Summary 148 words). Either variant is followed in the text by the spread across cancer types and
-the lung adenocarcinoma exception (user, 2026-11-30: do not compress the cancer types).
+Version 3 (2026-12-01), 148 words: "metabolic disease" -> "diabetes". Once RIN is balanced (A450), obese donors'
+metabolic organs lean towards lower coupling (d* -0.122, -0.209 to -0.036; equivalence not decidable). T2D and age
+still stand.
+
+Tumour sentence, variant B: dropped. A453 H453.1 failed with power: the cancer cells' fall at a common spread is matched
+by random gene sets. The current sentence stays, and the text must not call the loss clock-specific. It is followed in
+the text by the spread across cancer types and the lung adenocarcinoma exception (user, 2026-11-30: do not compress the
+cancer types).
 
 Version 1 (same day) differed in three places: "differ in how strongly" (no "mainly"), "1–1.5 h", and "cancer cells
 keep coordinated clock genes but not that time".
