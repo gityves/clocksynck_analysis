@@ -40,7 +40,9 @@ coupling lean (4.3) is not split into shared rhythm and own noise, so it is not 
 2026-12-01); detached is labelled as a general loss of the shared state, clock included (5.0, A453; D6);
 shifted: psoriatic lesions (4.5, R); reordered: brain death (4.2, R, origin E); unpatterned: the fetal heart (A243, half the adult
 size excluded; the adrenal, lung and liver pass, 6.1 / 6.2) and lymphocytes (2.2), states with no clock to read, not
-losses; steady: diabetes, ageing, lesions outside skin (4.3 C / R, 4.4 C, 4.6 C).
+losses; steady: chronic disease, 7 conditions (T2D, obesity, hypertension, ischaemic heart disease, COPD,
+depression, smoking: coupling, A233; volume loss > 10 % excluded in five, A382), ageing, lesions outside skin (4.3 C / R,
+4.4 C, 4.6 C; user 2026-12-01: steady is the commonest outcome of disease).
 
 Status: schematic, no data (2026-12-01; user framing: internal desynchrony manifests in several ways, the phase shift
 of mouse work being one of them; PI to confirm the wording). Sizes are illustrative and contradict no ledger row.
@@ -220,7 +222,7 @@ COMPASSES = [
     ("detached", at(11), c_detached, "detached", "no drive", "cancer cells: shared state\nlost, clock included"),
     ("noisier", at(1), c_noisier, "noisier", "own noise \u2191", "not seen at our limits"),
     ("shifted", at(3), c_shifted, "shifted", "phase", "psoriatic lesions"),
-    ("steady", at(5), c_steady, "steady", "no change", "diabetes, ageing"),
+    ("steady", at(5), c_steady, "steady", "no change", "chronic disease\n(7 conditions); ageing"),
     ("reordered", at(7), c_reordered, "reordered", "organ order", "brain death"),
     ("quieter", at(9), c_quieter, "quieter", "drive \u2193", "intensive care;\ntumour stroma"),
 ]

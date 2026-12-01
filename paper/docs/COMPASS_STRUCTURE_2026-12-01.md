@@ -468,3 +468,15 @@ the tumour figure.
    - brain death in the Summary (item 1);
    - the ageing sentence and the CHIRAL correction (item 2, PI);
    - Q43, the fetal wording (item 5, PI).
+10. **"Quieter" is not the commonest outcome of disease (user, 2026-12-01; for the PI).**
+   - Quieter: intensive care (a state that flattens the body's cues), tumour stroma, chronic lesions (at the line), the
+     12 h behavioural shift and mouse conflicting feeding: none is a chronic disease of an organ.
+   - Steady: T2D, obesity (coupling lean, not decidable after the RIN rematch), hypertension, ischaemic heart disease,
+     COPD, depression, smoking (coupling within +-0.05, A233; a volume loss beyond 10 % excluded in five, A382), ageing
+     (A373), liver fibrosis (A167), normal stroma in single-cell disease cohorts (A165, A180), lesions outside skin (A254).
+   - So the Summary ("Disease mostly changes volume, not time") and the chosen title ("... fall quiet, rarely out of step,
+     in disease") overstate quieter. Proposed: "Chronic disease leaves organ clocks steady; they fall quiet where the
+     body's drive is lost (intensive care) or the tissue is remodelled (tumour stroma, lesions), and rarely shift
+     (psoriatic lesions)." The contrast with the mouse prediction (metabolic disease and ageing desynchronise organs)
+     becomes the hook. Title and Summary not changed: user and PI to decide.
+   - Applied in the talk: the compass "steady" example reads "chronic disease (7 conditions); ageing".
