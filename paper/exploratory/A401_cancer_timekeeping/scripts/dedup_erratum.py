@@ -8,10 +8,11 @@
             deduplication (`a401.origin_key`)                                -> output/dedup_erratum/identity_{pairs,summary}.csv
   pool      the A401 pool rebuilt with the fixed deduplication (`a401.pool_sources`), compared with the pre-erratum pool:
             the only difference must be the removed copies                   -> output/dedup_erratum/pool/{dedup,pool_diff}.csv
+  compare   old (snapshot) against new (rerun) values of every table of the rerun chain -> output/dedup_erratum/compare.csv
   usage     which output tables name a removed copy: the pre-erratum snapshot (A401-A453) and the A401-family outputs that are
             not rerun (A402-A426, A444, A445, A436 cancer)                    -> usage.csv
 
-    python dedup_erratum.py --stage identity|pool|usage [--snapshot DIR]       (pool: paper/common/run.sh, ~30 min)
+    python dedup_erratum.py --stage identity|pool|usage|compare [--snapshot DIR]       (pool: paper/common/run.sh, ~30 min)
 """
 from __future__ import annotations
 
@@ -103,6 +104,74 @@ def stage_pool(args):
     U.log("\n" + diff[["donor", "source", "cancer", "change", "by_erratum"]].to_string(index=False))
 
 
+# (amendment, table relative to its root, key columns); roots: 'a401' = A401 output, 'a427' / 'a448' = their own output folders
+TABLES = [
+    ("A401", "power/counts.csv", ["cancer"]),
+    ("A401", "power/decidability.csv", ["readout"]),
+    ("A401", "score/per_cancer.csv", ["cancer", "readout"]),
+    ("A401", "score/h401.csv", ["readout", "set", "hypothesis"]),
+    ("A423", "a423/score/per_cancer.csv", ["cancer", "readout", "target"]),
+    ("A423", "a423/score/h423.csv", ["hypothesis", "readout"]),
+    ("A440", "a440/decomposition.csv", ["cancer", "compartment"]),
+    ("A441", "a441/power/decision.csv", None),
+    ("A441", "a441/score/tests.csv", ["hypothesis", "unit", "readout", "covariate"]),
+    ("A441", "a441/score/per_cancer.csv", ["unit", "readout", "covariate", "cancer"]),
+    ("A441", "a441/resid/tests.csv", ["unit", "covariate"]),
+    ("A446", "a446/power/decision.csv", ["radius"]),
+    ("A447", "a447/power/decision.csv", ["hypothesis"]),
+    ("A447", "a447/score/tests.csv", ["hypothesis", "unit", "readout"]),
+    ("A447", "a447/score/matrix.csv", ["cancer", "unit", "readout"]),
+    ("A447", "a447/score/h2.csv", ["hypothesis"]),
+    ("A447", "a447/score/h3.csv", ["hypothesis"]),
+    ("A448", "a448:estimates.csv", ["estimate", "bulk", "single_cell"]),
+    ("A448", "a448:companions.csv", ["family", "bulk", "single_cell"]),
+    ("A453", "a453/power/decision.csv", ["hypothesis"]),
+    ("A453", "a453/score/tests.csv", ["hypothesis", "statistic", "readout"]),
+    ("A453", "a453/score/families.csv", ["family", "readout"]),
+    ("A453", "a453/score/pairs.csv", ["cancer", "organ", "readout"]),
+    ("A427", "a427:h427.csv", ["hypothesis"]),
+    ("A427", "a427:per_readout.csv", ["readout"]),
+    ("A427", "a427:per_cancer.csv", ["readout", "cancer"]),
+]
+
+
+def table_paths(rel, snapshot):
+    snap = Path(snapshot)
+    if rel.startswith("a427:"):
+        return snap / "A427_cancer_meta" / "output" / rel[5:], U.EXP / "A427_cancer_meta" / "output" / rel[5:]
+    if rel.startswith("a448:"):
+        sub = Path("A428_clock_levels_stress_cn") / "output" / "a448" / rel[5:]
+        return snap / sub, U.EXP / sub
+    return snap / "A401_cancer_timekeeping" / rel, U.OUT / rel
+
+
+def stage_compare(args):
+    """Old (snapshot) against new (rerun) values of every table of the rerun chain, long form: one row per key x column."""
+    rows = []
+    for amd, rel, keys in TABLES:
+        po, pn = table_paths(rel, args.snapshot)
+        if not (po.exists() and pn.exists()):
+            U.log(f"missing: {rel} (old {po.exists()}, new {pn.exists()})")
+            continue
+        o, n = pd.read_csv(po), pd.read_csv(pn)
+        keys = keys or [o.columns[0]]
+        for t in (o, n):
+            t[keys] = t[keys].astype(str)
+        m = o.merge(n, on=keys, how="outer", suffixes=("_old", "_new"), indicator=True)
+        for col in [c for c in o.columns if c in n.columns and c not in keys]:
+            for _, r in m.iterrows():
+                a, b = r[f"{col}_old"], r[f"{col}_new"]
+                num = isinstance(a, (int, float, np.number)) and isinstance(b, (int, float, np.number))
+                same = (pd.isna(a) and pd.isna(b)) or (np.isclose(a, b, rtol=0, atol=1e-9) if num else str(a) == str(b))
+                rows.append(dict(amendment=amd, table=rel, key="|".join(str(r[k]) for k in keys), column=col, old=a, new=b,
+                                 delta=b - a if num else np.nan, changed=not same, presence=r["_merge"]))
+    C = pd.DataFrame(rows)
+    C.to_csv(OUT / "compare.csv", index=False)
+    ch = C[C.changed]
+    U.log(f"compare: {len(C)} values, {len(ch)} changed; per table:\n"
+          + C.groupby("table").changed.agg(["size", "sum"]).to_string())
+
+
 def stage_usage(args):
     """Output tables of the pre-erratum snapshot that name a removed copy (by donor string)."""
     rem = pd.read_csv(OUT / "pool" / "dedup.csv")
@@ -132,11 +201,11 @@ def stage_usage(args):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", choices=("identity", "pool", "usage"), required=True)
+    ap.add_argument("--stage", choices=("identity", "pool", "usage", "compare"), required=True)
     ap.add_argument("--snapshot", default=str(SNAP))
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--genome-jobs", type=int, default=2)
     ap.add_argument("--smoke", action="store_true")
     a = ap.parse_args()
     U.limit_threads(4)
-    {"identity": stage_identity, "pool": stage_pool, "usage": stage_usage}[a.stage](a)
+    {"identity": stage_identity, "pool": stage_pool, "usage": stage_usage, "compare": stage_compare}[a.stage](a)
