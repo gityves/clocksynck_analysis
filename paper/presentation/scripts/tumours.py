@@ -18,7 +18,8 @@ A. Coupling c of each tumour compartment; light ticks: matched-set q95 (none for
    on the pooled host (colorectal, lung, liver, prostate; A387 note 1, post hoc implementation, descriptive).
 B. Peak time of each tumour compartment minus its normal counterpart [h] (+ = tumour later); dashed: the registered
    +-1.5 h bound of "keeps the patient's time".
-C. Loudness ratio, tumour / normal counterpart (log axis).
+C. Volume ratio, tumour / normal counterpart (log axis, cut at 1/4; clipped intervals end in an arrow; user,
+   2026-12-01: "volume" as on the compass).
 
 Status: A138 H138.4 pass (core loop at the line, A336); A304 H304.1 gain pass, departure fail (powered); A387 G387 pass,
 H387.3 fibroblasts pass on both readouts, endothelium pass on 14 genes and fail on the core loop, H387.4 fibroblasts pass;
@@ -132,20 +133,27 @@ def phase(ax, t):
     ax.set_xlabel("peak time, tumour minus\nnormal counterpart [h]")
 
 
-def loudness(ax, t):
+VOL_MIN, VOL_MAX = 0.25, 1.3  # cut at 1/4 so the fibroblasts' one-third loss reads (user, 2026-12-01)
+
+
+def volume(ax, t):
+    """Volume ratio, tumour / normal counterpart; an interval running past 1/4 is clipped and ends in an arrow."""
     for i, k in enumerate(COMP):
         for dy, rd, open_ in ROWS:
             r = t[(t.kind == k) & (t.readout == rd)].iloc[0]
-            ax.plot(np.exp([r.log_amp_lo90, r.log_amp_hi90]), [i + dy] * 2, color=MUTED, lw=1.4, zorder=2)
+            lo, hi = np.exp([r.log_amp_lo90, r.log_amp_hi90])
+            ax.plot([max(lo, VOL_MIN), hi], [i + dy] * 2, color=MUTED, lw=1.4, zorder=2)
+            if lo < VOL_MIN:
+                ax.scatter([VOL_MIN], [i + dy], marker="<", s=30, color=MUTED, zorder=2, clip_on=False)
             ax.scatter([np.exp(r.log_amp_ratio)], [i + dy], s=40, facecolor="white" if open_ else CS, edgecolor=CS,
                        lw=1.3, zorder=3)
     ax.axvline(1, color=MATCHED, lw=0.8, zorder=0)
     ax.set_xscale("log")
-    ax.set_xlim(0.12, 1.6)
-    ax.set_xticks([0.125, 0.25, 0.5, 1], ["1/8", "1/4", "1/2", "1"])
+    ax.set_xlim(VOL_MIN, VOL_MAX)
+    ax.set_xticks([1 / 4, 1 / 3, 1 / 2, 2 / 3, 1], ["1/4", "1/3", "1/2", "2/3", "1"])
     ax.minorticks_off()
     sc_axis(ax, t, False)
-    ax.set_xlabel("loudness, tumour / normal\ncounterpart [ratio]")
+    ax.set_xlabel("volume, tumour / normal\ncounterpart [ratio]")
 
 
 def proliferation(ax):
@@ -191,7 +199,7 @@ def main():
     st = sc_rows()
     pc = coupling(lay.axes["A"], st)
     phase(lay.axes["B"], st)
-    loudness(lay.axes["C"], st)
+    volume(lay.axes["C"], st)
     h = [Line2D([], [], ls="", marker="o", ms=7, color=CS, label="clock genes"),
          Line2D([], [], ls="", marker="o", ms=7, mfc="white", mec=CS, mew=1.3, label="core loop"),
          Line2D([], [], color=MUTED, lw=1.4, label="90 % interval"),
