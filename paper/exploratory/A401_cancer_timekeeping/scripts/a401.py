@@ -830,6 +830,7 @@ def stage_score(args):
 
 def pool_sources(args, out):
     """Sources, deduplication and genome-wide frames of the power stage (same code path; writes excluded / dropped / dedup)."""
+    Path(out).mkdir(parents=True, exist_ok=True)
     frames, dons, dropped = {}, [], []
     # (a) A388 cohorts
     f388, d388, drec, dr = build_a388(args)

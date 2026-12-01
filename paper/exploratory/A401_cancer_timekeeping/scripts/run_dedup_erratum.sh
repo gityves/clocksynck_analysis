@@ -4,13 +4,16 @@
 #   lane a: A401 power -> A401 score -> A423 score (needs A401 score/per_cancer.csv) -> A427 meta
 #   lane b: A423 power -> A440 sc -> A441 power (+ Dpsi1) -> score -> resid -> A446 power -> A447 power -> score -> A448
 #           -> A453 power -> score
-# A423 score (lane a) waits for A423 power (lane b).        usage: run_dedup_erratum.sh a|b
+# A423 score (lane a) waits for A423 power (lane b).        usage: run_dedup_erratum.sh a|b [first step to run, e.g. a440_sc]
 set -eu
 cd "$(dirname "$0")/../../../.."
 S=paper/exploratory/A401_cancer_timekeeping/scripts
 L=paper/results/logs
-run() {  # log name, cap GB, script, args
+FROM=${2:-}
+run() {  # log name, cap GB, script, args (steps before FROM are skipped)
   local name=$1 cap=$2; shift 2
+  [ "$name" = "$FROM" ] && FROM=
+  [ -n "$FROM" ] && return 0
   RUN_CAP_GB=$cap RUN_LOG_NAME=erratum_$name paper/common/run.sh "$@"
 }
 wait_for() {  # file
@@ -25,7 +28,7 @@ case $1 in
     run a427 10 paper/exploratory/A427_cancer_meta/scripts/a427.py
     ;;
   b)
-    run a423_power 30 $S/a423.py --stage power --jobs 2 --genome-jobs 2
+    run a423_power 30 $S/a423.py --stage power --jobs 1 --genome-jobs 1  # jobs 2 killed for memory (32.9 GB) beside A401 power; seeds are per task
     touch $L/erratum_a423_power.done
     run a440_sc 30 $S/a440_sc.py --jobs 4
     run a441_power 30 $S/a441.py --stage power --jobs 6
