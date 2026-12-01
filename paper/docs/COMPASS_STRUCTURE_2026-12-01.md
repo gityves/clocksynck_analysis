@@ -86,28 +86,34 @@ noise 2ψ. Coupling c = |z|²V / (|z|²V + 2ψ) falls towards the top left (METH
 > keeps the patient's time; cancer cells' coordinated clock genes do not. Before birth, the adrenal already carries a
 > clock-like organisation.
 
-**Compass-first** (umbrella wording; 150 words):
-> Internal desynchrony may contribute to disease. It could shift organ clocks, quieten them or make them noisy; none has
-> been measured within the same people. Reading each tissue against the person's others needs no sampling times. Across
-> [N] donors, organs and their clock-carrying cells share one body time at different volumes. In four mammals, louder
-> organs follow it more closely; organs behave as damped oscillators differing mainly in how strongly the body drives
-> them, not in their own noise. Disease mostly changes volume, not time: intensive care and tumour stroma lower it;
-> diabetes and ageing, predicted from mice to shift organs, change neither detectably. Time moves in psoriatic lesions
-> (about 1 h behind uninvolved skin) and brain-dead organ donors, whose organs share a clock in a new order. Tumour
-> stroma keeps the patient's time; cancer cells' coordinated clock genes do not. Before birth, the adrenal already
-> carries a clock-like organisation.
+**Compass-first** (umbrella wording; 148 words; redrafted 2026-12-01 to match title 4, lifespan order):
+> Internal desynchrony may contribute to disease. Clocks could shift, quieten or grow noisy; none has been measured
+> within the same people. Reading each tissue against the person's others needs no sampling times. Across [N] donors,
+> organs and their clock-carrying cells share one body time at different volumes. In four mammals, louder organs
+> follow it more closely; organs behave as damped oscillators that differ mainly in drive, not own noise. Before birth,
+> the adrenal and lung already carry the clock's pattern, below adult size; the heart does not. Disease mostly changes
+> volume, not time: intensive care and tumour stroma lower it; diabetes and ageing, predicted from mice to shift
+> organs, change neither detectably. Time moves in psoriatic lesions (about 1 h behind uninvolved skin) and brain-dead
+> donors, whose organs share a clock in a new order. Tumour stroma keeps the patient's time; cancer cells' coordinated
+> clock genes do not.
 
 **Changes against version 3.**
 - The first two sentences are new.
-- Four tightenings make room for them; no claim changes:
+- The before-birth sentence moves after the healthy baseline (lifespan order, as the title) and names the lung (6.2,
+  R) and the negative heart (A243, R: a clock of half the adult size excluded). The liver is left out: not robust
+  (6.2). "Below adult size": C at half to three quarters of the adult's (A242, A243). "The clock's pattern", not
+  "oscillation" (Q43; the timescale bound is E).
+- Tightenings to make room; no claim changes:
   - "the person's other tissues" becomes "the person's others";
   - "share one body time but express it at different volumes" becomes "share one body time at different volumes";
-  - the four-mammal sentence and the oscillator sentence are joined ("differing mainly in");
-  - "and in brain-dead" becomes "and brain-dead".
+  - the four-mammal and oscillator sentences are joined; "how strongly the body drives them, not in their own noise"
+    becomes "mainly in drive, not own noise" ("drive" is the body's drive on the organ, as in the Introduction);
+  - "and in brain-dead organ donors" becomes "and brain-dead donors".
 - Under the umbrella, "predicted from mice to desynchronise organs" becomes "predicted from mice to shift organs". Mice
   predict a phase shift, and every manifestation is now a form of desynchrony.
+- "Quieten" stays British in the draft; Cell copy-edits to US spelling.
 
-**Phase-only wording** (149 words), if the PI keeps the 2026-10-30 ruling:
+**Phase-only wording** (150 words), if the PI keeps the 2026-10-30 ruling:
 - The first two sentences read: "Misaligned organ clocks (internal desynchrony) may contribute to disease; clocks could
   also quieten or grow noisy. None has been measured within the same people."
 - "desynchronise" stays as in version 3.
