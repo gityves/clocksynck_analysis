@@ -227,8 +227,14 @@ The in-organ test of the model (3.3, intensive care) is drawn in Figure 5C, wher
 | D | the fetal lung carries the signal layer; the liver is not robust | pattern | 6.2 (R) | `fetal_signal.py` | supplement |
 | E | inside the adrenal: detected in the cortex, not in the medulla | pattern | descriptive (not an A2 row) | `fetal_adrenal_regions.py` | supplement |
 
-Fetal samples carry no sampling times and no body time is estimable (A241), so only the gate is read: pattern present or unpatterned. The fetal size (C at half to three quarters of the adult's) is not the volume axis: C mixes amplitude with the phase spread between fetuses, and A240 leaves both open, so the adrenal is not placed under "quieter". Whether the adrenal's pattern is intrinsic or driven by hormones (A266: the single-cell cortex core loop alone, 0.417, is not significant) does not change its place: either way the clock genes covary in the clock's pattern. Only the pattern is shown, not a 24 h period. Two points stay open: autonomy against a
-maternal drive, and hourly pulses (not excluded; the reading that disfavours them is E). Q43 fixes the wording.
+Fetal samples carry no sampling times and no body time is estimable (A241), so only the gate is read: pattern present or unpatterned. The fetal size (C at half to three quarters of the adult's) is not the volume axis: C mixes amplitude with the phase spread between fetuses, and A240 leaves both open, so the adrenal is not placed under "quieter". Whether the adrenal's pattern is intrinsic or driven by hormones (A266: the single-cell cortex core loop alone, 0.417, is not significant) does not change its place: either way the clock genes covary in the clock's pattern. The pattern is measured directly; its timescale only under an assumption. If fetal clock mRNAs
+live about as long as adult ones (about 1 h, the A339 literature lifetime), the pre-mRNA-to-mRNA lead bounds the input's
+period from below (A338): liver at least about 22 h, adrenal core loop at least about 24 h, adrenal 14 genes at least
+about 7 h; at least about 10, 11 and 3.6 h if the estimator under-reads the lead about 2-fold, as on Greenwell. So
+hourly pulses are excluded in liver and the adrenal core loop, conditional on the lifetime; class E, because the 1 h
+lifetime was registered after the leads were seen and A339's own test failed (ledger A3). A slower-than-6 h input is
+what the paper can say, conditionally; a 24 h period is not shown. Open: autonomy against a maternal drive. Q43 fixes
+the wording.
 
 ### Figure 5. Systemic states
 
@@ -340,7 +346,7 @@ Every A2 row has a place, and none is dropped.
 | 5.3b | the stromal-vascular, myeloid, lymphocyte organisation in every cancer type | C / D | pattern per compartment | Fig 7B | coherence is not alignment |
 | 5.4 | no readout predicts outcome beyond proliferation | bound | outside the compass (outcome) | S | none |
 | 5.5 | PER1 lower in every cancer type, in the cancer cells | C / R | outside the compass (mean level of one gene) | S | the glucocorticoid deficit depends on the gene set |
-| 6.1 | the fetal adrenal carries a clock-like organisation | C / R | pattern | Fig 4B, B2, C | hourly pulses not excluded |
+| 6.1 | the fetal adrenal carries a clock-like organisation | C / R | pattern | Fig 4B, B2, C | hourly pulses excluded only if fetal clock-mRNA lifetimes are adult-like (about 1 h; E) |
 | 6.2 | the fetal lung carries the signal layer; the liver is not robust (its source A243 also gives the unpatterned heart and kidney) | R | pattern / unpatterned | Fig 4B, D (S) | "between half and three quarters of the adult size" |
 
 Two A2 rows sit outside the compass: 5.4 (outcome) and 5.5 (the level of one gene). They stay in the supplement under
