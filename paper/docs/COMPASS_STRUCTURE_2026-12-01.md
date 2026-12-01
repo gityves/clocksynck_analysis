@@ -1,4 +1,4 @@
-# Compass structure (2026-12-01): a paper built on the hallmarks of internal desynchrony
+# Compass structure (2026-12-01): a paper built on the manifestations of internal desynchrony
 
 Prompt: `prompts/compass_structure_2026-12-01.md`. This is a draft for the user and the PI; nothing in it is agreed. Part A
 of the ledger, the abstract draft, RP and RE are unchanged, and every change to them is proposed here instead.
@@ -19,13 +19,13 @@ Sources:
   phase shift of mouse work is one of them.
 - This document uses the user's wording. The Summary and the titles are also given in the phase-only wording (D1).
 
-## 1. Figure 1: the hallmarks compass
+## 1. Figure 1: the manifestations compass
 
 **Files and status.**
-- Script: `presentation/scripts/compass_hallmarks.py`, written as plain SVG.
+- Script: `presentation/scripts/compass_manifestations.py`, written as plain SVG.
 - Outputs, in `presentation/figures/compass_scheme/`:
   - `compass_hallmarks.{svg,png}`, the clean version;
-  - `compass_hallmarks_examples.{svg,png}`, with one example per hallmark, for discussion.
+  - `compass_hallmarks_examples.{svg,png}`, with one example per manifestation, for discussion.
 - It replaces the row drawn by `compass_scheme.py`, which was refined and kept as a superseded draft.
 - It is the ring version the prompt asked for as `compass_ring.py`, under another name.
 - The context grid of prompt task 1, step 3, is not drawn (D8).
@@ -38,7 +38,7 @@ Sources:
 Grey is the reference and blue is the condition. The centre plane holds the magnitudes: shared rhythm |z|²V against own
 noise 2ψ. Coupling c = |z|²V / (|z|²V + 2ψ) falls towards the top left (METHOD 3b). Phase is read on the compass faces.
 
-| hallmark | what moves | readout | the paper's example (ledger row, class) |
+| manifestation | what moves | readout | the paper's example (ledger row, class) |
 |---|---|---|---|
 | unpatterned (entry question) | the clock genes do not covary in the clock's phase relations: there is no clock to read | the gate fails; coherence C stays within companions the fetal heart, C 0.032 across 72 fetuses, a clock of half the adult size excluded (A243, R; kidney C 0.017, three quarters excluded; brain at its null before birth, above it from infancy, A239, descriptive), against the adrenal, lung and liver, which pass (6.1, 6.2). Lymphocytes, own clock below about 0.7 of the fibroblasts' not excluded (2.2, C / R). Both are states with no clock to read, not losses; a negative cannot tell no clock from phases alike in every fetus (A237 limits) |
 | quieter | shared rhythm falls; own noise stays | z2 falls at the same ψ | intensive care: shared rhythm about 1.9-fold lower, own noise unchanged (3.3, C, 14 genes; 4.1, R). Tumour fibroblasts: 0.685 of normal stroma's volume (5.1, C; not split into shared rhythm and own noise) |
@@ -49,12 +49,12 @@ noise 2ψ. Coupling c = |z|²V / (|z|²V + 2ψ) falls towards the top left (METH
 | reordered | organs keep a shared clock in a changed order | organ-pair arrangement D_rho | brain death (4.2, R; origin E) |
 | dispersed (not drawn, user 2026-12-01) | the cells of one tissue disagree in phase | not read at the pseudobulk | Discussion (weak point 3; A408) |
 
-**Proposed legend.** "Hallmarks of internal desynchrony.
+**Proposed legend.** "Manifestations of internal desynchrony.
 - Each compass reads one compartment against the body's time (north), across persons. The needle's direction is the
   compartment's phase, its length is its volume, and the fan is its spread across persons. Grey, reference; blue,
   condition.
 - The centre holds magnitudes: shared rhythm against own noise. Coupling falls towards the top left.
-- Direction is read on the compass faces, where the shifted and reordered hallmarks act.
+- Direction is read on the compass faces, where the shifted and reordered manifestations act.
 - Top left: is there a clock to read? When the clock genes do not covary in the clock's pattern (unpatterned), nothing
   further is read. This is not a loss of coupling."
 
@@ -68,7 +68,7 @@ noise 2ψ. Coupling c = |z|²V / (|z|²V + 2ψ) falls towards the top left (METH
 
 | # | title | it commits the paper to | risk |
 |---|---|---|---|
-| 1 | Hallmarks of internal circadian desynchrony in human organs | the umbrella wording, with the compass as the paper's concept | needs D1. "Hallmarks" invites the cancer analogy, so a reviewer asks whether the set is complete and whether its members are independent (weak points 2 and 9) |
+| 1 | Manifestations of internal circadian desynchrony in human organs | the umbrella wording, with the compass as the paper's concept | needs D1. A reviewer may ask whether the set is complete (weak point 2); manifestations are alternatives, not stages (weak point 9), so no claim that a tissue shows them all |
 | 2 | Disease quietens human organ clocks but rarely shifts them | the main message, true under either wording | "rarely" rests on two contexts against the steady and quieter rows; "quietens" holds for intensive care and tumour stroma, not for every disease |
 | 3 | Organ clocks fall out of step in several ways, read within the same people | the concept and the method's edge, without the term | the weakest hook; "several ways" needs Figure 1 to land |
 
@@ -104,7 +104,7 @@ noise 2ψ. Coupling c = |z|²V / (|z|²V + 2ψ) falls towards the top left (METH
   - the four-mammal sentence and the oscillator sentence are joined ("differing mainly in");
   - "and in brain-dead" becomes "and brain-dead".
 - Under the umbrella, "predicted from mice to desynchronise organs" becomes "predicted from mice to shift organs". Mice
-  predict a phase shift, and every hallmark is now a form of desynchrony.
+  predict a phase shift, and every manifestation is now a form of desynchrony.
 
 **Phase-only wording** (149 words), if the PI keeps the 2026-10-30 ruling:
 - The first two sentences read: "Misaligned organ clocks (internal desynchrony) may contribute to disease; clocks could
@@ -124,7 +124,7 @@ noise 2ψ. Coupling c = |z|²V / (|z|²V + 2ψ) falls towards the top left (METH
    - A compartment read against the body's time has a phase, a volume and a fidelity across persons, and organs have an
      order among themselves.
    - A tissue can therefore fall out of step by being shifted, reordered, quieter, noisier or detached (Figure 1).
-   - The hallmarks point to different causes: a local cue, a lost drive, or a damaged or competing clock.
+   - The manifestations point to different causes: a local cue, a lost drive, or a damaged or competing clock.
    - A synchrony score that correlates organs reads volume as much as time, because coupling follows volume (3.1;
      ch1 row 10).
 3. **None of these has been read within the same people.**
@@ -137,7 +137,7 @@ noise 2ψ. Coupling c = |z|²V / (|z|²V + 2ψ) falls towards the top left (METH
 4. **Reading each tissue against the same person's other tissues.**
    - Shared offsets cancel, so no sample needs a time.
    - A model-free gate first asks whether there is a clock to read.
-   - Each hallmark has its own readout (section 1).
+   - Each manifestation has its own readout (section 1).
    - The readings match known times (1.1, 1.4) and see a person's clock state, not their genome (1.2).
 5. **What the compass shows, context by context.**
    - Health: one body time at threefold different volumes. Louder organs follow it more closely, and organs behave as
@@ -150,11 +150,11 @@ noise 2ψ. Coupling c = |z|²V / (|z|²V + 2ψ) falls towards the top left (METH
    - A shift, the form that mouse work made the default, is rare in human disease: one local lesion (4.5).
    - The commonest change is quieter. In intensive care it is a lost drive with the clock's own noise intact (3.3).
    - Chronic disease leaves the drives aligned, so time holds (abstract outline, item 6).
-   - Separate hallmarks call for separate readouts in clinical studies.
+   - Separate manifestations call for separate readouts in clinical studies.
 
 ## 4. Sections and figures, by context
 
-| section | contexts | hallmarks read | figures |
+| section | contexts | manifestations read | figures |
 |---|---|---|---|
 | 1. Compass and method | none | all (scheme); the method's validation on phase | 1, S1 |
 | 2. Healthy baseline | GTEx fast deaths, four mammals, cell atlases | the reference on every axis: pattern, phase, volume, coupling | 2, 3 |
@@ -166,16 +166,16 @@ noise 2ψ. Coupling c = |z|²V / (|z|²V + 2ψ) falls towards the top left (METH
 
 The tables below give, for each figure:
 - what each panel shows;
-- the hallmark or axis it speaks to;
+- the manifestation or axis it speaks to;
 - the ledger row and class;
 - the existing presentation script that draws it, if any (`presentation/scripts/`);
 - main figure or supplement.
 
 ### Figure 1. The compass and how it is read
 
-| panel | shows | hallmark / axis | ledger (class) | script | level |
+| panel | shows | manifestation / axis | ledger (class) | script | level |
 |---|---|---|---|---|---|
-| A | the hallmarks compass (clean) | all | none (scheme; examples in section 1) | `compass_hallmarks.py` | main |
+| A | the manifestations compass (clean) | all | none (scheme; examples in section 1) | `compass_hallmarks.py` | main |
 | B | reading a tissue against the same person's other tissues: clock plane, host, \|z\|, arg z, c = z2 / (z2 + 2ψ) | readouts | METHOD 2-3 | `projection.py`, `fit.py`, `outputs.py` (slides M1, M4); reduce to one panel | main |
 | C | the gate: is there a clock to read? | unpatterned | ch1 rows 6-7 (C) | `gate.py` | main (small) |
 | D | in hospital hours the orderers lose the GTEx organ map; clocksync keeps it (0.945 against -0.417 to -0.165); over the whole day the clock-gene orderers nearly match it | phase (method) | 1.1 (R) | `gtex_organ_map.py`, `gtex_sweep.py` | main |
@@ -192,7 +192,7 @@ Figure S1 holds the rest of the method:
 
 ### Figure 2. The healthy reference: one body time, many volumes
 
-| panel | shows | hallmark / axis | ledger (class) | script | level |
+| panel | shows | manifestation / axis | ledger (class) | script | level |
 |---|---|---|---|---|---|
 | A | the organ map over the whole day, read untimed (the reference for Figure 5) | phase | 1.1, whole day (R) | `reference_map.py` | main |
 | B | the clock-carrying cell types of an organ keep its time within about an hour (spread 0.8-1.6 h) | phase | 2.3 (R) | `celltype_faces.py`, `celltype_organs.py` | main |
@@ -207,7 +207,7 @@ Supplement:
 
 ### Figure 3. Coupling in health: louder organs follow the body's time more closely
 
-| panel | shows | hallmark / axis | ledger (class) | script | level |
+| panel | shows | manifestation / axis | ledger (class) | script | level |
 |---|---|---|---|---|---|
 | A | coupling against volume in four mammals, beyond random genes (rho 0.745 human, 0.503 baboon, 0.629 sheep, 0.477 mouse) | coupling, volume | 3.1 (R; mouse C) | `organs_species.py` | main |
 | B | each organ's departure from the body's time has a nearly fixed size | coupling | basis of 3.4 (descriptive) | `organs_departure.py` | supplement |
@@ -218,7 +218,7 @@ The in-organ test of the model (3.3, intensive care) is drawn in Figure 5C, wher
 
 ### Figure 4. Before birth: some organs carry the clock's pattern, others are unpatterned
 
-| panel | shows | hallmark / axis | ledger (class) | script | level |
+| panel | shows | manifestation / axis | ledger (class) | script | level |
 |---|---|---|---|---|---|
 | A | what the coherence test checks | pattern | none (scheme) | `fetal_geometry_scheme.py` | main (small) |
 | B | organ by organ: adrenal, lung and liver carry the pattern, at half to three quarters of the adult size; heart, kidney and brain are unpatterned at designs where adult tissue passes (heart C 0.032, half the adult size excluded) | pattern / unpatterned | 6.1 (C), 6.2 (R), A243 (R), A239 (R; brain trajectory descriptive) | `development.py` | main |
@@ -238,7 +238,7 @@ the wording.
 
 ### Figure 5. Systemic states
 
-| panel | shows | hallmark / axis | ledger (class) | script | level |
+| panel | shows | manifestation / axis | ledger (class) | script | level |
 |---|---|---|---|---|---|
 | A | conflicting drives: after a 12 h behavioural shift, the muscle clock turns about 4 h (core loop) and keeps 0.38-0.56 of its excursion, while its outputs follow behaviour | shifted and quieter, in living people (the positive control for shifted) | 3.5 (R) | `nightshift.py` | main |
 | B | intensive care lowers clock volume, clock-specifically | quieter | 4.1 (R) | `icu_amplitude.py` | main |
@@ -258,7 +258,7 @@ Supplement:
 
 ### Figure 6. Local lesions
 
-| panel | shows | hallmark / axis | ledger (class) | script | level |
+| panel | shows | manifestation / axis | ledger (class) | script | level |
 |---|---|---|---|---|---|
 | A | psoriatic lesions run about 1 h behind the same person's uninvolved skin on the core loop: discovery (-0.96 h), held-out series (-0.907 h, p 0.002, 5 of 6 negative) and a blind cohort (-1.00 h) | shifted | 4.5 (R; the A308 rule E) | none (new) | main |
 | B | more than atopic lesions (-1.25 h on 14 genes, -0.75 h on the core loop) | shifted (specificity) | 4.5 (R) | none | main |
@@ -275,7 +275,7 @@ Option: the figure is small; it could join Figure 5 as "disease in the body and 
 
 ### Figure 7. Tumours: every axis in one tissue
 
-| panel | shows | hallmark / axis | ledger (class) | script | level |
+| panel | shows | manifestation / axis | ledger (class) | script | level |
 |---|---|---|---|---|---|
 | A | transition: a tumour keeps the healthy organ's family order of coupling except the parenchyma (0.54 healthy against 0.16 in cancer cells); at a common spread that fall is matched by random genes (A453) | detached, not clock-specific | 5.0 (D) | none (new) | main, descriptive |
 | B | inside tumours, stromal-vascular cells carry a coherent clock in nearly every cancer (fibroblasts 0.806, 13 of 13); myeloid cells partly (0.277); T/NK and B cells none | pattern per compartment (unpatterned lymphocytes as in health) | 5.3b (C / D) | `tumours.py`, slide 6.1b, to rebuild on A447 | main |
@@ -310,7 +310,7 @@ Two things block this figure:
 - **Why disease quietens rather than shifts.**
   - Chronic disease leaves the drives aligned (4.3, 4.4).
   - Time moves where drives conflict (3.5) or a local cue acts (4.5).
-  - Each hallmark predicts a mechanism: a lost drive gives quieter, a local cue gives shifted, and a damaged clock gives
+  - Each manifestation predicts a mechanism: a lost drive gives quieter, a local cue gives shifted, and a damaged clock gives
     noisier. Noisier was not seen in the contexts tested.
 - **Limits**: post-mortem organs, one brain-death resource, reanalysis only (weak points 1 and 7).
 
@@ -367,7 +367,7 @@ the tumour figure.
    - Gap: in intensive care only a single-organ shift of about 6-7 h is detectable (ch5 row 3), so write "no large
      disruption".
    - Status: answered for the method. Brain death's single resource stays open (gap 4).
-2. **The hallmark set was drawn after the results, and several items are E.**
+2. **The manifestation set was drawn after the results, and several items are E.**
    - Problem: the compass is a frame, like the oscillator frame (3.4, E).
    - E items:
      - brain death's origin (4.2);
@@ -417,13 +417,13 @@ the tumour figure.
      agreed claim was "loudness, not time".
    - Answer: keep "shifted" as the classical form and say so, or use the phase-only wording.
    - Status: PI (D1).
-9. **Hallmarks are neither exclusive nor stages.**
+9. **Manifestations are neither exclusive nor stages.**
    - One context can show several:
      - the night shift is shifted and quieter (3.5);
      - tumour fibroblasts are quieter and in phase (5.1);
      - brain death is reordered at unchanged volume (4.2);
      - cancer cells keep the pattern and lose coupling (5.3).
-   - Answer: Figure 1 shows one hallmark per compass for clarity, and the context figures read every axis.
+   - Answer: Figure 1 shows one manifestation per compass for clarity, and the context figures read every axis.
    - Status: answered by design. Say it in the legend.
 10. **Coupling contrasts need a common host spread.**
     - Problem: the plane's positions are schematic, and coupling scales with host spread (CLAUDE.md; ch1 row 9, A258).
@@ -437,17 +437,18 @@ the tumour figure.
 
 1. **Wording (PI).** "Internal desynchrony" as an umbrella (user, 2026-12-01) or phase only (PI, 2026-10-30). The
    Summary and the titles exist in both.
-2. **The concept's name.** "Hallmarks", as in Figure 1 now, against "compass" or "dimensions of internal order".
+2. **The concept's name.** "Manifestations", as in Figure 1 now, against "compass" or "dimensions of internal order".
    User, 2026-12-01: drop "hallmarks". The hallmarks of cancer are acquired together by every tumour; desynchrony
    shows as one manifestation or another, so the analogy points the wrong way. Proposed: "manifestations" (or
-   "faces") of internal desynchrony, the user's own wording; title 1 to be reworded accordingly.
+   "faces") of internal desynchrony, the user's own wording. **Decided (user, 2026-12-01): "manifestations"**; title 1,
+   the Figure 1 legend and this document reworded.
 3. **Title and Summary.** One of the three titles; compass-first Summary or version 3.
 4. **Paper order (ledger A8, item 3).** Three candidates:
    - by context with the compass (this plan, with before birth third);
    - the lifespan order agreed on 2026-11-22;
    - concept-first.
 5. **Noisier.** Three options:
-   - keep it as a hallmark not seen at our limits;
+   - keep it as a manifestation not seen at our limits;
    - merge it into "detached";
    - register the obesity split first.
 6. **Figure 1.** Clean variant in the paper; the examples variant for talks. In the examples variant:
