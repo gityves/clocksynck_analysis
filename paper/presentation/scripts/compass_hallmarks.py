@@ -302,7 +302,8 @@ def build(examples, wide=False):
 def _build(examples, sx):
     # crop to the content: from just above the top titles to just below the bottom compasses (or their examples)
     y0 = at(11)[1] - R - 22 - TITLE - 12
-    y1 = at(5)[1] + R + (32 + EXAMPLE if examples else 12)
+    bottom = max(e.count("\n") + 1 for _, (_, cy), *_, e in COMPASSES if abs(cy - at(5)[1]) < 1)
+    y1 = at(5)[1] + R + (32 + EXAMPLE + EXAMPLE * 1.25 * (bottom - 1) + 6 if examples else 12)
     h = y1 - y0
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{h:.0f}" viewBox="0 {y0:.0f} {W} {h:.0f}">',
          f'<defs>{marker("arrow", NEW)}{marker("arrowink", INK)}</defs>',
