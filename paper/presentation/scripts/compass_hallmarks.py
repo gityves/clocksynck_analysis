@@ -37,8 +37,9 @@ detached: cancer cells, z2 0.000-0.064 against matched 0.11-0.26 and psi 1.7-6.9
 cancers (part B T32, D), coherence C 0.432 (5.3, R), lung adenocarcinoma the exception (E), head and neck and cervical
 cancer not fitting (T32), the loss not clock-specific (5.0, A453); noisier: obesity, a coupling lean only (4.3), not yet
 split into shared rhythm and own noise, so the label is provisional (`docs/COMPASS_STRUCTURE_2026-12-01.md`, D6);
-shifted: psoriatic lesions (4.5, R); reordered: brain death (4.2, R, origin E); unpatterned: lymphocytes (2.2, a healthy
-state, not a disease); steady: diabetes, ageing, lesions outside skin (4.3 C / R, 4.4 C, 4.6 C).
+shifted: psoriatic lesions (4.5, R); reordered: brain death (4.2, R, origin E); unpatterned: the fetal heart (A243, half the adult
+size excluded; the adrenal, lung and liver pass, 6.1 / 6.2) and lymphocytes (2.2), states with no clock to read, not
+losses; steady: diabetes, ageing, lesions outside skin (4.3 C / R, 4.4 C, 4.6 C).
 
 Status: schematic, no data (2026-12-01; user framing: internal desynchrony manifests in several ways, the phase shift
 of mouse work being one of them; PI to confirm the wording). Sizes are illustrative and contradict no ledger row.
@@ -297,7 +298,8 @@ def build(examples):
     s += with_radius(R_GATE, c_unpatterned, gx, gy)
     s.append(text(gx, gy + R_GATE + 32, "no: unpatterned", EXAMPLE, INK))
     if examples:
-        s.append(text(gx, gy + R_GATE + 60, "lymphocytes", EXAMPLE, REF, style="italic"))
+        for k, line in enumerate(("fetal heart;", "lymphocytes")):
+            s.append(text(gx, gy + R_GATE + 60 + 32 * k, line, EXAMPLE, REF, style="italic"))
     for j, (col, lab) in enumerate(((REF, "reference"), (NEW, "condition"))):
         x, y = 30, at(7)[1] + R - 50 - 34 * (1 - j)  # near the bottom of the 7 o'clock compass
         s.append(f'<circle cx="{x}" cy="{y - 8}" r="9" fill="{col}"/>')

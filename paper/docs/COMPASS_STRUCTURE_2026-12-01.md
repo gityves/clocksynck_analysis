@@ -40,7 +40,7 @@ noise 2ψ. Coupling c = |z|²V / (|z|²V + 2ψ) falls towards the top left (METH
 
 | hallmark | what moves | readout | the paper's example (ledger row, class) |
 |---|---|---|---|
-| unpatterned (entry question) | the clock genes do not covary in the clock's phase relations: there is no clock to read | the gate fails; coherence C stays within companions | lymphocytes, a healthy state, not a loss (2.2, C / R) |
+| unpatterned (entry question) | the clock genes do not covary in the clock's phase relations: there is no clock to read | the gate fails; coherence C stays within companions the fetal heart, C 0.032 across 72 fetuses, a clock of half the adult size excluded (A243, R; kidney C 0.017, three quarters excluded; brain at its null before birth, above it from infancy, A239, descriptive), against the adrenal, lung and liver, which pass (6.1, 6.2). Lymphocytes, own clock below about 0.7 of the fibroblasts' not excluded (2.2, C / R). Both are states with no clock to read, not losses; a negative cannot tell no clock from phases alike in every fetus (A237 limits) |
 | quieter | shared rhythm falls; own noise stays | z2 falls at the same ψ | intensive care: shared rhythm about 1.9-fold lower, own noise unchanged (3.3, C, 14 genes; 4.1, R). Tumour fibroblasts: 0.685 of normal stroma's volume (5.1, C; not split into shared rhythm and own noise) |
 | noisier | own noise rises; shared rhythm stays | ψ rises at the same z2 | none in the ledger. Obesity's coupling lean (4.3, not decidable) is not yet split into shared rhythm and own noise (`prompts/lung_dedup_obesity_2026-12-01.md`, part 2) |
 | detached | the shared rhythm is lost; the clock genes stay coherent between persons | z2 near 0, ψ large, C beyond companions | cancer cells: C 0.432, against 0.806 in fibroblasts (5.3, R). In four cancers, z2 0.000-0.064 against matched 0.105-0.259, and ψ 1.7-6.9 times their fibroblasts' (T32, D). Head and neck and cervical cancers do not fit (T32). The loss is not clock-specific (5.0, A453). Lung adenocarcinoma is the exception (5.3, E) |
@@ -216,17 +216,18 @@ Supplement:
 
 The in-organ test of the model (3.3, intensive care) is drawn in Figure 5C, where its context sits.
 
-### Figure 4. Before birth: the clock's pattern without a body time
+### Figure 4. Before birth: some organs carry the clock's pattern, others are unpatterned
 
 | panel | shows | hallmark / axis | ledger (class) | script | level |
 |---|---|---|---|---|---|
 | A | what the coherence test checks | pattern | none (scheme) | `fetal_geometry_scheme.py` | main (small) |
-| B | the fetal adrenal's clock genes, core loop included, covary between fetuses in the clock's pattern, replicated blind (C 0.592; core loop 0.803) | pattern | 6.1 (C) | `development.py`, `fetal_clock.py` | main |
+| B | organ by organ: adrenal, lung and liver carry the pattern, at half to three quarters of the adult size; heart, kidney and brain are unpatterned at designs where adult tissue passes (heart C 0.032, half the adult size excluded) | pattern / unpatterned | 6.1 (C), 6.2 (R), A243 (R), A239 (R; brain trajectory descriptive) | `development.py` | main |
+| B2 | the fetal adrenal's clock genes, core loop included, covary between fetuses in the clock's pattern, replicated blind (C 0.592; core loop 0.803) | pattern | 6.1 (C) | `fetal_clock.py` | main |
 | C | not one slow factor (two dimensions), not composition | pattern | 6.1 (C) | `fetal_clock.py` | main |
 | D | the fetal lung carries the signal layer; the liver is not robust | pattern | 6.2 (R) | `fetal_signal.py` | supplement |
 | E | inside the adrenal: detected in the cortex, not in the medulla | pattern | descriptive (not an A2 row) | `fetal_adrenal_regions.py` | supplement |
 
-Fetal samples carry no sampling times, so only the pattern axis is read. Two points stay open: autonomy against a
+Fetal samples carry no sampling times and no body time is estimable (A241), so only the gate is read: pattern present or unpatterned. The fetal size (C at half to three quarters of the adult's) is not the volume axis: C mixes amplitude with the phase spread between fetuses, and A240 leaves both open, so the adrenal is not placed under "quieter". Whether the adrenal's pattern is intrinsic or driven by hormones (A266: the single-cell cortex core loop alone, 0.417, is not significant) does not change its place: either way the clock genes covary in the clock's pattern. Only the pattern is shown, not a 24 h period. Two points stay open: autonomy against a
 maternal drive, and hourly pulses (not excluded; the reading that disfavours them is E). Q43 fixes the wording.
 
 ### Figure 5. Systemic states
@@ -339,8 +340,8 @@ Every A2 row has a place, and none is dropped.
 | 5.3b | the stromal-vascular, myeloid, lymphocyte organisation in every cancer type | C / D | pattern per compartment | Fig 7B | coherence is not alignment |
 | 5.4 | no readout predicts outcome beyond proliferation | bound | outside the compass (outcome) | S | none |
 | 5.5 | PER1 lower in every cancer type, in the cancer cells | C / R | outside the compass (mean level of one gene) | S | the glucocorticoid deficit depends on the gene set |
-| 6.1 | the fetal adrenal carries a clock-like organisation | C / R | pattern | Fig 4B-C | hourly pulses not excluded |
-| 6.2 | the fetal lung carries the signal layer; the liver is not robust | R | pattern | Fig 4D (S) | "between half and three quarters of the adult size" |
+| 6.1 | the fetal adrenal carries a clock-like organisation | C / R | pattern | Fig 4B, B2, C | hourly pulses not excluded |
+| 6.2 | the fetal lung carries the signal layer; the liver is not robust (its source A243 also gives the unpatterned heart and kidney) | R | pattern / unpatterned | Fig 4B, D (S) | "between half and three quarters of the adult size" |
 
 Two A2 rows sit outside the compass: 5.4 (outcome) and 5.5 (the level of one gene). They stay in the supplement under
 the tumour figure.
