@@ -8,7 +8,8 @@
             deduplication (`a401.origin_key`)                                -> output/dedup_erratum/identity_{pairs,summary}.csv
   pool      the A401 pool rebuilt with the fixed deduplication (`a401.pool_sources`), compared with the pre-erratum pool:
             the only difference must be the removed copies                   -> output/dedup_erratum/pool/{dedup,pool_diff}.csv
-  usage     which outputs of A401-A453 (pre-erratum snapshot) list a removed copy, and in which unit -> usage.csv
+  usage     which output tables name a removed copy: the pre-erratum snapshot (A401-A453) and the A401-family outputs that are
+            not rerun (A402-A426, A444, A445, A436 cancer)                    -> usage.csv
 
     python dedup_erratum.py --stage identity|pool|usage [--snapshot DIR]       (pool: paper/common/run.sh, ~30 min)
 """
@@ -106,9 +107,15 @@ def stage_usage(args):
     """Output tables of the pre-erratum snapshot that name a removed copy (by donor string)."""
     rem = pd.read_csv(OUT / "pool" / "dedup.csv")
     rem = rem[rem.reason.astype(str).str.startswith("re-published")]
-    keys = set(rem.removed)
+    keys = set(rem.removed) | {d.split("|", 1)[1] for d in rem.removed}  # donor strings and their study-unique patient ids
     rows = []
-    for f in sorted(Path(args.snapshot).rglob("*.csv*")):
+    snap = Path(args.snapshot)
+    moved = {p.name for p in (snap / "A401_cancer_timekeeping").iterdir()}
+    files = [(snap, f) for f in sorted(snap.rglob("*.csv*"))]
+    files += [(U.OUT.parents[1], f) for d in sorted(U.OUT.iterdir()) if d.is_dir() and d.name not in moved | {"dedup_erratum", "cache"}
+              for f in sorted(d.rglob("*.csv*"))]  # the other A401-family outputs (A402-A426, A444, A445), not rerun
+    files += [(U.EXP, f) for f in sorted((U.EXP / "A436_gc_synchronisation" / "output").rglob("*.csv*"))]
+    for root, f in files:
         try:
             t = pd.read_csv(f, low_memory=False)
         except Exception:  # noqa: BLE001
@@ -117,7 +124,7 @@ def stage_usage(args):
             if t[col].dtype == object:
                 hit = t[col].astype(str).isin(keys)
                 if hit.any():
-                    rows.append(dict(file=str(f.relative_to(args.snapshot)), column=col, rows=int(hit.sum()),
+                    rows.append(dict(file=str(f.relative_to(root)), snapshot=root == snap, column=col, rows=int(hit.sum()),
                                      copies=int(t.loc[hit, col].nunique())))
     pd.DataFrame(rows).to_csv(OUT / "usage.csv", index=False)
     U.log("\n" + pd.DataFrame(rows).to_string(index=False))
