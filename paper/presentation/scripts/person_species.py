@@ -2,8 +2,8 @@
 organs, in human deaths and in two other mammals; each dataset read against its own random genes.
 
 Leverage: correlation of the clock-plane radii of two halves of a person's (animal's) tissues after the phase harmonics
-are removed (`clocksync.elasticity.radius_covariance`). One row per dataset; filled: 14 clock genes, open: core loop
-(11 genes, without PER1, PER2, NR1D1); ticks: 95th percentiles of the expression-matched (light grey) and
+are removed (`clocksync.elasticity.radius_covariance`). One pair of bars per dataset (user, 2026-12-01): dark blue,
+14 clock genes; light blue, core loop (11 genes, without PER1, PER2, NR1D1); ticks: 95th percentiles of the expression-matched (light grey) and
 stress-responsive (dark grey) gene sets of that dataset and readout. Datasets:
 - human, fast deaths (GTEx, 244 donors; A336 part 2, registered, core loop blind);
 - human, violent instantaneous deaths (GTEx Hardy 1, 34 donors; A367, registered; core loop only scored against
@@ -33,7 +33,7 @@ import paperfig as pf
 PAPER = Path(__file__).resolve().parents[2]
 EXP = PAPER / "exploratory"
 OUT = PAPER / "presentation" / "figures" / "person_species"
-BLUE, INK, LIGHT, DARK = "#1F77B4", "#222222", "#BBBBBB", "#6E6E6E"
+BLUE, PALE, INK, LIGHT, DARK = "#1F77B4", "#9ECAE1", "#222222", "#BBBBBB", "#6E6E6E"  # 14 genes, core loop
 
 
 def rows():
@@ -65,25 +65,25 @@ def main():
     ax = lay.axes["A"]
     ys = np.arange(len(rs))[::-1] * 1.0
     for y, (lab, d) in zip(ys, rs):
-        for dy, rd, open_ in ((0.17, "14 genes", False), (-0.17, "core", True)):
+        for dy, rd, col in ((0.19, "14 genes", BLUE), (-0.19, "core", PALE)):
             if d[rd] is None:
                 continue
             lev, mq, rq = d[rd]
+            ax.barh(y + dy, lev, height=0.36, color=col, zorder=2)
             for q, c in ((mq, LIGHT), (rq, DARK)):
-                ax.plot([q, q], [y + dy - 0.12, y + dy + 0.12], color=c, lw=2.5, solid_capstyle="butt", zorder=1)
-            ax.scatter([lev], [y + dy], s=55, facecolor="white" if open_ else BLUE, edgecolor=BLUE, lw=1.5, zorder=3)
+                ax.plot([q, q], [y + dy - 0.2, y + dy + 0.2], color=c, lw=2.5, solid_capstyle="butt", zorder=3)
             print(f"{lab.splitlines()[0]}, {rd}: {lev:.3f} (matched q95 {mq:.3f}, responsive q95 {rq:.3f})")
     ax.axvline(0, color=pf.GREY, lw=0.8, zorder=0)
     ax.set_yticks(ys, [r[0] for r in rs])
     ax.tick_params(axis="y", length=0)
-    ax.set_xlim(-0.05, 1.0)
+    ax.set_xlim(0, 1.0)
     ax.set_ylim(ys[-1] - 0.55, ys[0] + 0.55)
     ax.set_xlabel("leverage: how reliably a person's\norgans share their clock volume")
-    ax.legend(handles=[Line2D([], [], ls="", marker="o", ms=7, color=BLUE, label="14 clock genes"),
-                       Line2D([], [], ls="", marker="o", ms=7, mfc="white", mec=BLUE, label="core loop"),
+    ax.legend(handles=[Line2D([], [], ls="", marker="s", ms=8, color=BLUE, label="14 clock genes"),
+                       Line2D([], [], ls="", marker="s", ms=8, color=PALE, label="core loop"),
                        Line2D([], [], color=LIGHT, lw=2.5, label="matched genes, 95th pct"),
                        Line2D([], [], color=DARK, lw=2.5, label="stress-responsive, 95th pct")],
-              loc="upper left", frameon=False, fontsize=8)
+              loc="lower right", frameon=False, fontsize=8)
     fig = lay.finalize()
     print(pf.collisions(fig))
     pf.save(fig, OUT / "person_species")
