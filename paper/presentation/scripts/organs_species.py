@@ -60,8 +60,8 @@ def panel_b(ax, d):
     ax.set_xlim(0, 1)
     ax.set_ylim(-0.6, len(d) - 0.4)
     ax.set_xlabel("louder organs more coupled\n(Spearman rho)")
-    ax.plot([], [], color=MATCHED, lw=2.4, label="matched genes, 95th pct")
-    ax.plot([], [], color=RESPONSIVE, lw=2.4, label="stress-responsive genes, 95th pct")
+    ax.plot([], [], color=MATCHED, lw=2.4, label="random genes")
+    ax.plot([], [], color=RESPONSIVE, lw=2.4, label="stress-responsive")
     ax.legend(loc="lower right", fontsize=8.5, frameon=False, handlelength=1.2)
 
 
@@ -70,7 +70,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     t = pd.read_csv(EXP / "A294_floor/output/tissues.csv", index_col="tissue")
     d = species_table()
-    lay = pf.Layout.slide("AxB", kind="half", col_ratios=[1, 0.13, 0.9], blank=("x",))
+    lay = pf.Layout.slide("AxB", kind="half", width=260, height=105, col_ratios=[1, 0.13, 0.9], blank=("x",))  # user, 2026-12-01: wider, lower
     coupling_curve(lay.axes["A"], t)
     legend_in(lay.axes["A"], fontsize=7.5, loc="upper left")
     lay.axes["A"].set_title("human", fontsize=13, color=INK)
