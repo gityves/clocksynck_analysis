@@ -525,10 +525,12 @@ def stage_score(args):
     st = load_state(check=args.check)
     st["check"] = args.check
     _S.update(st)
+    fits = [f for f in FITS if f["kind"] == "healthy" or t_dsets(f["unit"], BASE)]  # a tumour unit with no compartment is skipped (power stage)
+    log("fits without any compartment (skipped): " + str([f["unit"] for f in FITS if f not in fits]))
     CF = pd.read_csv(OUT / "power" / "companions_fits.csv")
     CM = pd.read_csv(OUT / "power" / "companions.csv")
     # ---- point fits (14 genes and core loop)
-    res = run_pool(point_task, [(f["i"], w) for f in FITS for w in ("14", "core")], args.jobs, "point fits", t0)
+    res = run_pool(point_task, [(f["i"], w) for f in fits for w in ("14", "core")], args.jobs, "point fits", t0)
     pts = {(fi, w): tab for fi, w, tab in res}
     if args.check:  # the tumour point fit of the package route equals a447.coupling_table on the same (scrambled) frames
         c = "BRCA"
@@ -540,7 +542,7 @@ def stage_score(args):
         assert abs(mine - ref["coupling"]) < 1e-6
     # ---- bootstraps
     step = 5 if args.check else 10
-    tasks = [(f["i"], b, min(b + step, nb)) for f in FITS for b in range(0, nb, step)]
+    tasks = [(f["i"], b, min(b + step, nb)) for f in fits for b in range(0, nb, step)]
     res = run_pool(boot_task, tasks, args.jobs, "bootstrap chunks", t0)
     boots = {}
     for fi, fr in res:
@@ -550,7 +552,7 @@ def stage_score(args):
     # ---- families / contrasts
     def frames(wname):
         H, T, F = {}, {}, {}
-        for f in FITS:
+        for f in fits:
             tab = pts[(f["i"], wname)].set_index("comp")
             fam = fam_dict(f, tab.index)
             fr = family_frame(tab[["coupling"]].T.rename(index={"coupling": 0}), fam)
@@ -561,7 +563,7 @@ def stage_score(args):
     Hc, Tc, Fc = frames("core")
     pt14, ptc = contrast(H14, T14).iloc[0], contrast(Hc, Tc).iloc[0]
     HB, TB = {}, {}
-    for f in FITS:
+    for f in fits:
         fam = fam_dict(f, boots[f["i"]].columns)
         (HB if f["kind"] == "healthy" else TB)[f["unit"]] = family_frame(boots[f["i"]], fam)
     BB = contrast(HB, TB)
@@ -588,6 +590,9 @@ def stage_score(args):
     # ---- pairs (per cancer-organ pair, point values, 14 genes and core loop)
     prow = []
     for c, o in PAIRS.items():
+        if c not in T14:
+            prow.append(dict(cancer=c, organ=o, readout="14"))
+            continue
         for wname, (H, T) in (("14", (H14, T14)), ("core", (Hc, Tc))):
             d = (T[c] - H[o]).iloc[0]
             prow.append(dict(cancer=c, organ=o, readout=wname, Delta_par=d.par, Delta_mye=d.mye, Delta_lym=d.lym, Delta_SV=d.SV,
@@ -597,7 +602,7 @@ def stage_score(args):
     # ---- descriptive: z2 relative to the stromal family, psi relative to the companions' median of the same compartment
     cmed = CF.groupby(["fit", "comp"]).psi.median()
     drows = []
-    for f in FITS:
+    for f in fits:
         tab, fam, fr = F14[f["unit"]]
         t = tab.copy()
         t["fam"] = pd.Series(fam)

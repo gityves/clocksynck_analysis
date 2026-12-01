@@ -40,6 +40,7 @@ case $1 in
     run a447_score 30 $S/a447.py --stage score --jobs 6 --genome-jobs 2
     run a448 30 paper/exploratory/A428_clock_levels_stress_cn/scripts/a448.py --jobs 6
     run a453_power 30 $S/a453.py --stage power --jobs 6
+    run a453_check 30 $S/a453.py --stage score --check --jobs 6  # LUSC (7 patients) has no compartment after the erratum: score skips it
     run a453_score 30 $S/a453.py --stage score --go --jobs 6
     ;;
 esac
