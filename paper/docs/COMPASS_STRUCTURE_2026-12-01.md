@@ -115,7 +115,7 @@ noise 2ψ. Coupling c = |z|²V / (|z|²V + 2ψ) falls towards the top left (METH
 
 **Phase-only wording** (150 words), if the PI keeps the 2026-10-30 ruling:
 - The first two sentences read: "Misaligned organ clocks (internal desynchrony) may contribute to disease; clocks could
-  also quieten or grow noisy. None has been measured within the same people."
+  quieten or grow noisy. None has been measured within the same people."
 - "desynchronise" stays as in version 3.
 
 ## 3. Introduction outline
