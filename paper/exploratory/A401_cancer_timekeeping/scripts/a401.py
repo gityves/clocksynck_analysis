@@ -8,8 +8,9 @@ score stage; every dataset that is fitted or gated contains the tumour STROMAL a
     >= 50 cells): (a) the A388 cohorts (`a388.cohort_table`, `min_anchor=1`, its deduplication), (b) the GEO builds
     `$SCCC_DATA/geo_tumour_a401/` (count units), (c) the CELLxGENE builds `$SCCC_DATA/cellxgene_tumour_a401/`
     (donor x compartment pseudobulks of the primary organ for matched cancers). A patient's samples are pooled.
-  2 deduplication across sources by normalised patient id within a cancer family (priority A388 > GEO > Census) and by
-    source batch (Global Atlas pal_2021 = Pal on disk)                                          -> dedup.csv, excluded.csv
+  2 deduplication across sources (priority A388 > GEO > Census): re-published patients by origin key (`origin_key`: LuCA
+    Kim / Wu, HTAN MSK RU samples; erratum 2026-12-01), the normalised patient id within a cancer family, and the source
+    batch (Global Atlas pal_2021 = Pal on disk)                                                 -> dedup.csv, excluded.csv
   3 counts per cancer and source                                                               -> counts.csv, counts_source.csv
     matched cancers (>= 5 patients, TCGA code) and the exact one-sided critical Spearman rho   -> matched.csv
   4 P401 per cancer (anchors only): host-only gate (1,000 permutations, seed 401); leave-one-out coupling of each
@@ -85,6 +86,12 @@ A388_CANCER = {"breast": "BRCA", "colorectal": "COAD", "liver": "LIHC", "prostat
                "head and neck": "HNSC", "kidney": "kidney_unspecified", "cancer (unspecified)": "unspecified",
                "ampullary": "ampullary", "skin": "SKCM"}
 GENERIC_ID = re.compile(r"^(p|pt|patient|case|sample|s|n|t|pat|donor)?\d{1,3}[a-z]?$")
+# Census datasets that re-publish patients of another pool source under another id (erratum 2026-12-01: genome-wide expression
+# identity in scripts/dedup_identity.py). LuCA donor ids are "<study>_<patient id of that study>"; the HTAN MSK Treg data name
+# each sample after the RU patient id of the Chan 2021 data (dbGaP phs002371 for both).
+LUCA = "thesinglecelllungc_1e6a6ef9"
+LUCA_STUDIES = {"Kim_Lee_2020": "GSE131907", "Wu_Zhou_2021": "GSE148071"}
+RU_SAMPLES = {"transcriptionalcon_d41f45c1": "combinedsamples_576f193c"}
 
 
 def log(*a):
@@ -97,6 +104,42 @@ def norm_id(x):
 
 def family(c):
     return FAMILY.get(c, c)
+
+
+def origin_key(source, pid, sample_name=""):
+    """(source, normalised id) of a patient's first publication: a re-published patient maps onto the pool source that carries
+    it under its own id, every other patient onto itself."""
+    pid = str(pid)
+    if source == LUCA:
+        for study, src in LUCA_STUDIES.items():
+            if pid.startswith(study + "_"):
+                return src, norm_id(pid[len(study) + 1:])
+    if source in RU_SAMPLES:
+        m = re.match(r"(?i)(?:ru)?(\d{3,4})", str(sample_name))
+        if m:
+            return RU_SAMPLES[source], "ru" + m.group(1)
+    return source, norm_id(pid)
+
+
+def dedup(donors):
+    """One record per patient across sources. `donors`: donor, source, priority, family, id, nid (and sample_name if known).
+    A patient is the same (1) when two sources share its origin key (re-publication; generic ids included, the key names the
+    study) or (2) when two sources share its normalised id within a cancer family (ids of >= 5 characters, not generic).
+    Priority A388 > GEO > Census, then donor name. Returns (removed donors, records)."""
+    sample = donors.sample_name if "sample_name" in donors else pd.Series("", index=donors.index)
+    d = donors.assign(okey=[origin_key(s, i, n) for s, i, n in zip(donors.source, donors.id, sample.fillna(""))])
+    d = d.sort_values(["priority", "donor"])
+    drop, rec = set(), []
+    for key, why in (("okey", "re-published patient (origin key {})"), (["family", "nid"], "same normalised patient id in another source")):
+        for k, g in d[~d.donor.isin(drop)].groupby(key, sort=False):
+            if len(g) < 2 or (key != "okey" and (GENERIC_ID.match(k[1]) or len(k[1]) < 5)):
+                continue
+            for _, r in g.iloc[1:].iterrows():
+                if r.source == g.iloc[0].source:
+                    continue
+                drop.add(r.donor)
+                rec.append(dict(removed=r.donor, kept=g.iloc[0].donor, cancer=r.family, reason=why.format("|".join(k))))
+    return drop, rec
 
 
 def census_cancer(disease):
@@ -854,17 +897,18 @@ def pool_sources(args, out):
         if d in pal:
             drop.add(d)
             rec.append(dict(removed=d, kept="", cancer="BRCA", reason="Global Atlas donor from Pal / Wu 2021 (src_batch): on-disk copy kept"))
-    # the same, for a patient present in more than one source
+    # the same, for a patient present in more than one source (re-published under another id, or the same id)
     ok = donors[~donors.donor.isin(drop)]
-    for (fam, nid), g in ok.groupby(["family", "nid"]):
-        if len(g) < 2 or GENERIC_ID.match(nid) or len(nid) < 5:
-            continue
-        g = g.sort_values(["priority", "donor"])
-        for _, r in g.iloc[1:].iterrows():
-            if r.source == g.iloc[0].source:
-                continue
-            drop.add(r.donor)
-            rec.append(dict(removed=r.donor, kept=g.iloc[0].donor, cancer=fam, reason="same normalised patient id in another source"))
+    names = {}
+    for s in ok.source.unique():
+        f = CEN / f"{s}_donors.csv"
+        if s in RU_SAMPLES and f.exists():
+            t = pd.read_csv(f, usecols=["donor", "src_sample_name"])
+            names.update(zip(t.donor, t.src_sample_name.astype(str)))
+    dd, rr = dedup(ok.assign(sample_name=ok.donor.map(names).fillna("")))
+    drop |= dd
+    rec += rr
+    ok = ok[~ok.donor.isin(dd)]
     generic = ok[ok.duplicated(["family", "nid"], keep=False) & ok.nid.map(lambda x: bool(GENERIC_ID.match(x)) or len(x) < 5)]
     rec.append(dict(removed="", kept="", cancer="", reason=f"{generic.donor.nunique()} donors share a generic id (e.g. 'P1') with another source "
                                                         f"of the same cancer family: not treated as overlap (not checkable by id)"))
