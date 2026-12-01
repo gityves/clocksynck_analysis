@@ -59,6 +59,7 @@ def frame(ax):
     ax.text(0.3, 0.3, "own noise ~ σ² / λ", ha="left", va="center", fontsize=10, color=INK)
     ax.set_xlim(0, 4.8)
     ax.set_ylim(0, 5.6)
+    ax.set_aspect("equal", adjustable="datalim")
     ax.axis("off")
 
 

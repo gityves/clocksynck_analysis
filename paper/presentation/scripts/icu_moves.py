@@ -1,6 +1,7 @@
 """Slide figure (systemic states, intensive care): each organ's clock moves left on the fingerprint plane, its shared
 rhythm falls while its own noise stays: a lost drive (noise units, as the health slide `oscillator_frame.py`).
 
+S. The frame, as on the health slide (`oscillator_frame.frame`; user, 2026-12-01: keep the small scheme here).
 A. Per tissue (12 GTEx body tissues; organ-system colours), the move from fast deaths (origin, grey) to ventilated
    donors with a living brain, matched design, 14 genes: x = change in log shared rhythm S = z2 V (ventilated minus
    fast), y = change in log own noise psi beyond the expression-matched companions (clock minus the median of 200
@@ -78,7 +79,8 @@ def main():
     clock = pd.read_csv(osc.SRC / "a407/tests_clock.csv").query(
         "readout == '14 genes' and waveform == 'baboon-fitted' and slope == 'b_t corrected'").iloc[0]
     icu = pd.Series({"value": k.kappa, "lo90": k.lo90, "hi90": k.hi90})
-    lay = pf.Layout.slide("AB", kind="wide", col_ratios=[1.5, 1])
+    lay = pf.Layout.slide("SAB", kind="wide", col_ratios=[0.75, 1.3, 1])
+    osc.frame(lay.axes["S"])
     mx, my = moves(lay.axes["A"], t)
     osc.slopes(lay.axes["B"], comp, clock, icu)
     fig = lay.finalize()
