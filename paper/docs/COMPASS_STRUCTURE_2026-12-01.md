@@ -71,6 +71,7 @@ noise 2ψ. Coupling c = |z|²V / (|z|²V + 2ψ) falls towards the top left (METH
 | 1 | Manifestations of internal circadian desynchrony in human organs | the umbrella wording, with the compass as the paper's concept | needs D1. A reviewer may ask whether the set is complete (weak point 2); manifestations are alternatives, not stages (weak point 9), so no claim that a tissue shows them all |
 | 2 | Disease quietens human organ clocks but rarely shifts them | the main message, true under either wording | "rarely" rests on two contexts against the steady and quieter rows; "quietens" holds for intensive care and tumour stroma, not for every disease |
 | 3 | Organ clocks fall out of step in several ways, read within the same people | the concept and the method's edge, without the term | the weakest hook; "several ways" needs Figure 1 to land |
+| 4 (**chosen, user 2026-12-01**) | Human organ clocks take shape before birth and fall quiet, rarely out of step, in disease | the lifespan (before birth to disease) and the main message; true under either wording ("out of step" = phase, without the term) | "take shape" holds for adrenal, lung and liver, not heart, kidney or brain (the Summary names the organs); it claims a pattern, not an oscillation, so it does not depend on Q43; "fall quiet" holds for intensive care and tumour stroma, not every disease |
 
 ### Summary
 
@@ -442,7 +443,7 @@ the tumour figure.
    shows as one manifestation or another, so the analogy points the wrong way. Proposed: "manifestations" (or
    "faces") of internal desynchrony, the user's own wording. **Decided (user, 2026-12-01): "manifestations"**; title 1,
    the Figure 1 legend and this document reworded.
-3. **Title and Summary.** One of the three titles; compass-first Summary or version 3.
+3. **Title and Summary.** Title decided (user, 2026-12-01): option 4. Summary: compass-first or version 3.
 4. **Paper order (ledger A8, item 3).** Three candidates:
    - by context with the compass (this plan, with before birth third);
    - the lifespan order agreed on 2026-11-22;
