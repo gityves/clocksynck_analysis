@@ -11550,3 +11550,41 @@ Rematched sets: |RIN SMD| over matched cells <= 0.093 (A381 metabolic 0.109, bor
 - **Reading (registered).** The chronic-disease and age verdicts survive RIN balance, the A380 hour bounds become 0.2-1.1 h, and "obesity leaves the metabolic organs coupled" no longer holds as an equivalence. Class R for every contrast.
 - Code: `exploratory/ledger_gaps/scripts/a450_rematch.py` (designs' own scripts, RIN options default-off).
 <!-- src: paper/exploratory/ledger_gaps/output/a450/{score_a164,score_a231,score_a233,score_a373,score_a373out,score_a379,score_a380,score_a382,power_balance,calipers}.csv -->
+
+## Erratum (2026-12-01) to A401-A453 (ledger gap 12; prompt `prompts/lung_dedup_obesity_2026-12-01.md` Part 1; not a new hypothesis, NOT BLIND: every statistic was seen; rerun with the fixed de-duplication, same seeds and settings): 21 lung patients entered the A401 pool twice; without them no registered verdict changes, LUSC (7 patients) leaves the per-cancer analyses, and the lung adenocarcinoma exception stands at the same size
+- **Duplicates (21, not 14).** 5 Kim (GSE131907, A388 lung_mixed) re-published in LuCA as LUAD; 9 Wu (GSE148071, GEO lung_mixed) re-published in LuCA (7 as LUSC, P9 and P28 as LUAD); 7 MSK patients in two Census datasets of the same dbGaP study (phs002371; HTAN HTA8_1002/1005/1007/1009/1016/1019/1023 = RU1057/1134/1137/1170/675/682/1262, linked by `src_sample_name`), both LUAD. LuCA and HTAN ids differ from the original ids, so the A401 id rule (normalised id within a family, generic or short ids skipped) never matched them.
+- **Expression identity (pre-erratum A441 cache, genome-wide log CPM, centred).** All 21 pairs are mutual cross-source nearest neighbours in the cancer-cell compartment (r 0.627-0.998; 16 of 21 above the within-source 99th percentile of best r, 0.937) and 20 in fibroblasts (r 0.733-0.999; 9 above q99 0.942; LuCA re-annotates fibroblasts, Kim / Wu medians 0.88 / 0.91); the next-best cross-source match of any copy is at most 0.769. No mutual pair without a shared origin is above q99 (largest 0.873).
+- **Fix.** `a401.origin_key` maps LuCA Kim / Wu ids to their GEO study and HTAN HTA8 samples to their RU id; `a401.dedup` keeps one record per origin with A388 > GEO > Census priority before the id rule (test: `paper/common/tests/test_a401_dedup.py`). Pool 663 -> 642 patients; the only difference is the 21 copies (`pool_diff.csv`). `a426_data.py` keeps its own copy of the id rule for the non-lung R1-R4 sources (unchanged).
+- **Counts.** LUAD 82 -> 68 (fibroblasts 64 -> 51, endothelium 70 -> 60), LUSC 14 -> 7, lung_mixed 35 unchanged. LUSC now falls below the 10-patient floor of A441 / A447 / A453 and leaves them (A401 keeps its per-cancer row: c 0.37, 90 % 0.00-1.00 on 7 patients).
+
+| statistic | before | after |
+|---|---|---|
+| A441 H441.1 cancer cells C (PASS) | 0.432 (16 cancers, 631 patients; q95 0.029 / 0.031) | 0.424 (15, 603; q95 0.015 / 0.051) |
+| A441 H441.0 fibroblasts C (PASS) | 0.806 (13, 488) | 0.807 (12, 462) |
+| A441 core: cancer cells / fibroblasts | 0.583 / 0.857 | 0.574 / 0.861 |
+| A441 ambient-adjusted cancer cells | 0.417 | 0.409 |
+| A441 host-residual check, retained: cancer cells / fibroblasts | 0.762 / 0.534 | 0.778 / 0.528 |
+| A446 psi: uniform q95 / one-axis q05 (not decidable) | 0.515 / 0.418 | 0.511 / 0.405 |
+| A446 observed iota (patient-weighted) | 0.552 | 0.542 |
+| A447 C, 14 genes: endothelium / mural / myeloid / T-NK / B-plasma | 0.696 / 0.685 / 0.277 / 0.071 / 0.029 | 0.695 / 0.685 / 0.265 / 0.072 / 0.006 |
+| A447 core: endothelium / mural | 0.771 / 0.812 | 0.774 / 0.811 |
+| A447 cancers beyond companions: cancer cells / myeloid / fibroblasts | 8 / 16 / 6 / 16 / 13 / 13 | 7 / 15 / 5 / 15 / 12 / 12 (LUSC left each) |
+| A447 median c over cancers: fibroblasts / cancer cells / T-NK | 0.571 / 0.162 / 0.133 | 0.596 / 0.171 / 0.165 |
+| A447 H447.2 | Q 20.7 (df 12, p 0.054), I^2 0.42, q95 165.6, mean D 0.361 | Q 19.6 (df 11, p 0.051), I^2 0.44, q95 145.8, mean D 0.374 |
+| A447 H447.3 (43 patients) | unchanged | |
+| A453 H453.1 M (FAIL) | -0.346 (-0.391 to -0.202); companions median -0.356, q05 -0.594 | -0.337 (-0.409 to -0.218); -0.353, -0.595 |
+| A453 parenchyma Delta / myeloid / lymphocytes | -0.423 / -0.167 / -0.065 | -0.398 / -0.126 / -0.056 |
+| A453 H453.2 myeloid margin (not scored) | 0.22 | 0.23 |
+| A423 H423.2 (PASS) | 0.432 vs 0.172, Stouffer 2.57, Holm 0.030 | 0.430 vs 0.180, Stouffer 2.52, Holm 0.020 |
+| A423 H423.1 (PASS) | Holm 0.030 | Holm 0.020 |
+| A427 P2 stroma pooled z | 3.00 (2.16-3.84; PI 0.56-5.45; 14 cancers; 10 beyond) | 2.93 (2.02-3.85; PI 0.26-5.60; 13; 9 beyond) |
+| A427 P2 core | 1.38 (0.76-2.00) | 1.42 (0.76-2.08) |
+| A427 P3 cancer cells pooled z | 0.34 (-0.19 to 0.88), I^2 0 | 0.34 (-0.19 to 0.87), I^2 0 |
+| A448 rho (TCGA bulk, cancer cells) | 0.307 (-0.233 to 0.679), 15 types | 0.323 (-0.203 to 0.705), 14 types |
+| A401 H401.1 / H401.2 (14 genes) | unchanged (rho 0.024 / 0.659) | |
+
+- **LUAD exception, restated from the rerun.** A423 c_HIGH 0.560 -> **0.555** (z 2.33 -> 2.25, 90 % 0.31-0.69; the same 25 patients: no copy was in the c_HIGH split); A427 P3 LUAD z 2.25, Holm within readout 0.14 -> 0.17; A447 C 0.730 -> **0.732**, c 0.290 -> **0.282** (68 patients); A401 c 0.290 -> 0.282 (0.14-0.43); A440 z2 0.757 -> 0.724 against a matched median 0.288 -> **0.391** (the gap to matched sets narrows); A453 LUAD pair Delta_par +0.121 -> **+0.120** (healthy lung parenchyma 0.38 -> 0.50). lung_mixed rows are identical. A388 D388.1 (0.657) is not part of the pool and is unaffected.
+- **Verdicts.** No registered verdict changes: H401.1-2, H423.1-2, H427.x, H441.0-1, H447.1 (scored list and every pass), H453.1 (FAIL with power) keep their outcome; A446 stays not decidable; A452 was power only (not rerun). Per-cancer descriptive rows change where LUSC left (above) and LUAD myeloid core becomes beyond companions.
+- **Not rerun, affected.** A403-A426: A403's LUAD unit holds 14 copies (5 Kim, Wu P9 / P28, 7 HTA8) beside their originals; the A426 blind replication took 7 LuCA Wu LUSC copies as R1 candidates (5 eligible units: P1, P4, P18, P25, P41) whose GEO originals sat in A403's lung_mixed unit, so A426 was not fully independent of A403 for those patients. A427 P5 reads A403c (not rerun). These need their own check before any A403 / A426 number is cited.
+- Code: `exploratory/A401_cancer_timekeeping/scripts/{a401.py (origin_key, dedup), dedup_erratum.py, run_dedup_erratum.sh}`; A453 score skips fits without a compartment (LUSC), as its power stage does. Pre-erratum outputs: `$SCCC_DATA/_snapshots/a401_pre_dedup_2026-12-01/`.
+<!-- src: paper/exploratory/A401_cancer_timekeeping/output/dedup_erratum/{identity_pairs,identity_summary,usage,compare,headline}.csv, pool/{dedup,pool_diff}.csv; reruns in output/{power,score,a423,a440,a441,a446,a447,a453}, A427_cancer_meta/output, A428_clock_levels_stress_cn/output/a448 -->
