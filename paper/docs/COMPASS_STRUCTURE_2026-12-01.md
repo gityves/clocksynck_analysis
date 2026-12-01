@@ -438,6 +438,9 @@ the tumour figure.
 1. **Wording (PI).** "Internal desynchrony" as an umbrella (user, 2026-12-01) or phase only (PI, 2026-10-30). The
    Summary and the titles exist in both.
 2. **The concept's name.** "Hallmarks", as in Figure 1 now, against "compass" or "dimensions of internal order".
+   User, 2026-12-01: drop "hallmarks". The hallmarks of cancer are acquired together by every tumour; desynchrony
+   shows as one manifestation or another, so the analogy points the wrong way. Proposed: "manifestations" (or
+   "faces") of internal desynchrony, the user's own wording; title 1 to be reworded accordingly.
 3. **Title and Summary.** One of the three titles; compass-first Summary or version 3.
 4. **Paper order (ledger A8, item 3).** Three candidates:
    - by context with the compass (this plan, with before birth third);
