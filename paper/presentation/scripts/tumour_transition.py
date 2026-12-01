@@ -90,7 +90,11 @@ def main():
         ax.scatter([v], [y], s=50, color=col, zorder=3, marker="D" if col == INK else "o")
         print(f"{rows[list(ys).index(y)][4].split(chr(10))[0]}: clock {v:.3f}; companions median {cs.median():.3f}, "
               f"share at or below the clock {(cs <= v).mean():.2f}")
-    ax.text(0.02, 0.02, "grey: 100 expression-matched gene sets", transform=ax.transAxes, fontsize=8, color=GREY)
+    from matplotlib.lines import Line2D
+    ax.legend(handles=[Line2D([], [], ls="", marker="o", ms=6, color=FAM["par"][1], label="cancer cells"),
+                       Line2D([], [], ls="", marker="o", ms=6, color=FAM["mye"][1], label="myeloid"),
+                       Line2D([], [], ls="", marker="o", ms=4, color="#BBBBBB", label="random genes (100 sets)")],
+              loc="upper right", frameon=False, fontsize=8, handletextpad=0.2, borderaxespad=0.2)
     ax.axvline(0, color=pf.GREY, lw=0.8)
     ax.set_yticks(ys, [r[4] for r in rows])
     ax.tick_params(axis="y", length=0)
