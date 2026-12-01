@@ -121,7 +121,7 @@ def stage_usage(args):
         except Exception:  # noqa: BLE001
             continue
         for col in t.columns:
-            if t[col].dtype == object:
+            if not pd.api.types.is_numeric_dtype(t[col]):
                 hit = t[col].astype(str).isin(keys)
                 if hit.any():
                     rows.append(dict(file=str(f.relative_to(root)), snapshot=root == snap, column=col, rows=int(hit.sum()),
