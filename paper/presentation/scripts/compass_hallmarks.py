@@ -35,8 +35,9 @@ Examples (variant `_examples`), each a row of the claims ledger (`docs/PAPER_BUI
 quieter: intensive care, drive 1.9-fold lower with own noise unchanged (A2 3.3, C; 4.1, R), tumour stroma (5.1, C);
 detached: cancer cells, z2 0.000-0.064 against matched 0.11-0.26 and psi 1.7-6.9 times their fibroblasts in four
 cancers (part B T32, D), coherence C 0.432 (5.3, R), lung adenocarcinoma the exception (E), head and neck and cervical
-cancer not fitting (T32), the loss not clock-specific (5.0, A453); noisier: obesity, a coupling lean only (4.3), not yet
-split into shared rhythm and own noise, so the label is provisional (`docs/COMPASS_STRUCTURE_2026-12-01.md`, D6);
+cancer not fitting (T32), the loss not clock-specific (5.0, A453); noisier: no example; the obesity
+coupling lean (4.3) is not split into shared rhythm and own noise, so it is not drawn ("not seen at our limits"; D6 applied
+2026-12-01); detached is labelled as a general loss of the shared state, clock included (5.0, A453; D6);
 shifted: psoriatic lesions (4.5, R); reordered: brain death (4.2, R, origin E); unpatterned: the fetal heart (A243, half the adult
 size excluded; the adrenal, lung and liver pass, 6.1 / 6.2) and lymphocytes (2.2), states with no clock to read, not
 losses; steady: diabetes, ageing, lesions outside skin (4.3 C / R, 4.4 C, 4.6 C).
@@ -215,8 +216,8 @@ def at(hour):
 
 # key, centre, draw, title, readout (docstring only), example
 COMPASSES = [
-    ("detached", at(11), c_detached, "detached", "no drive", "cancer cells\n(not lung adenocarcinoma)"),
-    ("noisier", at(1), c_noisier, "noisier", "own noise \u2191", "obesity (lean only)"),
+    ("detached", at(11), c_detached, "detached", "no drive", "cancer cells: shared state\nlost, clock included"),
+    ("noisier", at(1), c_noisier, "noisier", "own noise \u2191", "not seen at our limits"),
     ("shifted", at(3), c_shifted, "shifted", "phase", "psoriatic lesions"),
     ("steady", at(5), c_steady, "steady", "no change", "diabetes, ageing"),
     ("reordered", at(7), c_reordered, "reordered", "organ order", "brain death"),

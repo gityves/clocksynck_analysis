@@ -58,7 +58,7 @@ noise 2ψ. Coupling c = |z|²V / (|z|²V + 2ψ) falls towards the top left (METH
 - Top left: is there a clock to read? When the clock genes do not covary in the clock's pattern (unpatterned), nothing
   further is read. This is not a loss of coupling."
 
-**Two label fixes, proposed and not applied (D6).**
+**Two label fixes (D6), applied 2026-12-01 (user): noisier reads "not seen at our limits"; detached reads "cancer cells: shared state lost, clock included".**
 - The examples variant lists obesity under "noisier", although its lean is not split into shared rhythm and own noise.
 - It lists cancer cells under "detached" without saying that their loss is not clock-specific.
 
