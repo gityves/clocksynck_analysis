@@ -90,6 +90,27 @@ Ornstein-Uhlenbeck fluctuation of variance sigma^2 / (2 lambda). K does not ente
 | damping lambda | 1 / lambda | 1 / lambda | 0.5 |
 | a readout scale on the whole state (dilution, per-cell amplitude, fewer clock cells) | scale | scale^2 | 1 |
 
+**What the slope identifies (2026-12-01).** With k, l, r, g the logs of K, lambda, the readout scale s and sigma, and
+detuning small: log gain^2 = X = 2k - 2l + 2r (parts A = 2k, B = -2l, C = 2r) and log psi = 2g - l + 2r = 0 A + 1/2 B +
+1 C + 2g. Hence, with no assumption on how the sources covary across organs (or conditions):
+
+  b = 0 s_K + 1/2 s_lambda + 1 s_s + beta_sigma,  s_j = cov(part_j, X) / var(X) (s_K + s_lambda + s_s = 1),
+  beta_sigma = cov(2g, X) / var(X).
+
+- Independent sources, sigma fixed: the s_j are the shares of the gain variance, b = (V_l / 2 + V_r) / (V_k + V_l + V_r),
+  and b is a mixture on the ladder (damping alone 0.5 whatever lambda's value; detuning only raises it, to
+  (1 + detuning^2 / lambda^2) / 2). At b = 0.22: drive carries 56 % (drive + damping) to 78 % (drive + readout scale)
+  of the gain variance; the interval (-0.01 to 0.42) excludes pure damping and pure readout scale, not a large damping
+  share.
+- Correlated K and lambda: the s_j are covariance shares, not bounded in [0, 1]; K proportional to lambda leaves gain
+  unchanged.
+- beta_sigma is the assumption: if louder organs carry less local noise (beta_sigma < 0), damping can read as drive
+  (damping alone with beta_sigma -0.28 gives 0.22); if noise arrives with the drive (sigma^2 proportional to K^2),
+  drive reads as a readout scale (b = 1). Between organs, "mostly drive" therefore assumes sigma does not fall with
+  volume. Within an organ across a condition (kappa, A412) the organ's own lambda, sigma and s cancel, and only a
+  condition changing several of them in compensation remains: the cleaner drive test. Re-alignment times (about
+  1 / lambda) against volume would measure s_lambda directly (A201: aortic classes re-align alike, descriptive).
+
 **Measured.** Clock across baboon organs, timed: b_t 0.23 (A395, A407), below every rhythmic output set (0.49-0.99, which
 read as a readout scale); within human organs, intensive care: kappa -0.05 (A412); not cell sampling (A408); in the
 hepatocyte Bmal1 KO liver under ad libitum feeding the fluctuation stays (A417, descriptive); conflicting feeding: kappa
