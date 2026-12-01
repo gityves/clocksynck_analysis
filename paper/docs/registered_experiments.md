@@ -14665,3 +14665,4 @@ module-specific, so criterion (i) may fail even if the decomposition is clear; d
 absent; T2D excluded by design.
 **Code.** `paper/exploratory/ledger_gaps/scripts/a455.py --stage power|check|score`; outputs
 `paper/exploratory/ledger_gaps/output/a455/`. Aggregates only (GTEx controlled access).
+**A455 power note (2026-12-01; `ledger_gaps/output/a455/power/`; no rematched ratio computed for display).** A450 d* reproduced (8e-17). Branch power under the registered truths: drive 0.00 (Delta_z SE 0.41 against a 0.61 fall; companion module dz q05 -1.59), own noise 0.79 (and m_z 1.22 exceeds the 0.61 drive size), offset 0.00 at 1 h (0.006 at 2 h; companion |doff| q95 3.4 h). No branch decidable: H455 is not scored (registered stop). Details in RP.

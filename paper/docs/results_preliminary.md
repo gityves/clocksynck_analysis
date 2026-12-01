@@ -11588,3 +11588,19 @@ Rematched sets: |RIN SMD| over matched cells <= 0.093 (A381 metabolic 0.109, bor
 - **Not rerun, affected.** A403-A426: A403's LUAD unit holds 14 copies (5 Kim, Wu P9 / P28, 7 HTA8) beside their originals; the A426 blind replication took 7 LuCA Wu LUSC copies as R1 candidates (5 eligible units: P1, P4, P18, P25, P41) whose GEO originals sat in A403's lung_mixed unit, so A426 was not fully independent of A403 for those patients. A427 P5 reads A403c (not rerun). These need their own check before any A403 / A426 number is cited.
 - Code: `exploratory/A401_cancer_timekeeping/scripts/{a401.py (origin_key, dedup), dedup_erratum.py, run_dedup_erratum.sh}`; A453 score skips fits without a compartment (LUSC), as its power stage does. Pre-erratum outputs: `$SCCC_DATA/_snapshots/a401_pre_dedup_2026-12-01/`.
 <!-- src: paper/exploratory/A401_cancer_timekeeping/output/dedup_erratum/{identity_pairs,identity_summary,usage,compare,headline}.csv, pool/{dedup,pool_diff}.csv; reruns in output/{power,score,a423,a440,a441,a446,a447,a453}, A427_cancer_meta/output, A428_clock_levels_stress_cn/output/a448 -->
+
+## A455 power note (2026-12-01; one run, 11 min; reproduction, centred bootstrap noise, 100 companion sets per cohort, branch power; no rematched z2, psi or offset ratio printed or written): NOT DECIDABLE, H455 not scored (registered stop); the obesity coupling lean cannot be split into drive, own noise or offset at the rematched n
+- Reproduction: the A450 rematched per-tissue d* are reproduced exactly (max |difference| 8e-17, 13 tissues: vent 4 module + 3 companion, fast 3 + 3).
+- Truths at the design (the size of the A450 lean, d* -0.122, in every module tissue): drive needs a module log z2 fall of 0.61 (pooled; per tissue 0.49-0.93, control coupling at the common spread 0.22-0.83); own noise the same rise of log psi (0.64 pooled).
+- Noise (500 bootstraps, pooled): SE of module-minus-companion Delta_z 0.41, Delta_psi 0.18, Delta_off 0.57 h; margins m_z 1.22, m_psi 0.54.
+- Companion pseudo-clock sets (pooled module, 75 of 100 sets valid in both cohorts): dz median -0.15, 5th percentile -1.59; dpsi median -0.09, 95th percentile 0.17; |doff| 95th percentile 3.4 h.
+
+| branch | power under its truth | other margin vs alternative | rate under no change | decidable |
+|---|---|---|---|---|
+| drive (log z2 -0.61) | 0.00 | m_psi 0.54 < 0.64 | 0.000 | no (power) |
+| own noise (log psi +0.64) | 0.79 | m_z 1.22 > 0.61 | 0.008 | no (power 0.79 < 0.8; the gain margin would not exclude drive) |
+| offset (1 h; 2 h) | 0.00; 0.006 | | 0.000 | no |
+
+- **Reading (registered stop).** At 15-42 matched sets per tissue the gain readout is far noisier than the change that would explain the coupling lean, and random gene sets move module gain by more than that change; the offset readout cannot separate even a 2 h module offset from companion sets. The obesity coupling lean of A450 stays a lean (ledger row 4.3 unchanged): neither a loss of drive, more own noise nor a phase offset can be shown or excluded at this n. Class R. A235 (original sets, no shift beyond +-1 h) stands as the offset statement.
+- Code: `exploratory/ledger_gaps/scripts/a455.py --stage power`; check and score stages written, not run.
+<!-- src: paper/exploratory/ledger_gaps/output/a455/power/{power,power_truths,margins,companions,truths,timing}.csv -->
