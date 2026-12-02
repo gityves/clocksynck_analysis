@@ -14738,3 +14738,56 @@ deaths.
 **Code.** `paper/exploratory/A456_braindeath_line/scripts/score_a456.py --stage line|power|check|score`; outputs
 `paper/exploratory/A456_braindeath_line/output/`. Aggregates only (GTEx controlled access).
 **A456 stage 1 note (2026-12-02; `A456_braindeath_line/output/line_*.csv`).** V1 FAIL (0.265 of the excess anisotropy removed; threshold 0.5), V2 PASS (R^2 0.0003, q95 0.025): H456 is not scored (registered stop); stages power, check and score not implemented. The out-of-plane factor (PER1, CIART up; DBP, PER3, NR1D2 down) is real but carries a quarter of the line; the rest is inside the clock plane. Cause-of-death category left out of V3 (column empty). Details in RP.
+
+## A457 (2026-12-02, user: "yes, draft the amendment", after A456 stage 1 and the post hoc ventilation-time check; staged: power (simulated phases at the real design; no observed host phase combined with the ventilation time), then one scoring run after a scrambled-input code check; **NOT BLIND**: A314 (alignment to the hour of death lost in both Hardy 0 cohorts), A317, A456 stage 1; the post hoc checks of 2026-12-02 (scratch scripts, aggregates): host-TOD R of Hardy 0 donors by ventilation time (15 tissues, both cohorts: < 24 h 0.32, n 21; 24-72 h 0.18; 72-168 h 0.13; > 168 h 0.17), organ-donor host-TOD R 0.17 (12 tissues), host elongation per cohort; the coverage check (organ donors: 426 / 427 with the onset interval, equal to the ventilation time in 99 %; interval mod 24 h spread over the day, circular R 0.095; post-mortem 25 / 84, fast deaths onset = death); **BLIND**: every alignment of a host phase with the time since intubation or with the clock time of intubation, in any group, band or period): are the organ clocks of brain-dead donors reset by the clinical event that brought them into intensive care, and running since then?
+
+**Why.** In ventilated donors the organs keep a shared clock state (A317 H317.2) that has lost the hour of death (A314),
+also perpendicular to the host's line (post hoc, 2026-12-02), and alignment does not return with more days in intensive
+care although organ clocks re-align within one to two weeks (lambda about 0.1 / day, METHOD 3b). Intensive-care cues are
+mostly constant (infusions, ventilation, feeding) or timed by the clinical course (injury or arrest, intubation, stress
+surge, brain-death declaration, donor-management boluses), not by the wall clock. A strong (type 0) reset at such an event
+sets every clock to a fixed phase whatever the hour; the organs then run from there, so at death their phase reflects the
+time elapsed since the event, not the hour.
+
+**Models (phase phi of the donor's host at death; t the hour of death; Delta the time on the ventilator, h; W = 2 pi / 24).**
+- wall: phi - W t constant (still entrained to the external day; already known to be weak, R 0.17);
+- **reset (primary):** phi - W Delta constant (reset at intubation, free-running at about 24 h since);
+- frozen (descriptive): phi - W (t - Delta) constant (the clock state held since intubation).
+Alignment R = |mean exp(i (phi - model angle))|: phase locking up to a constant, as A314.
+
+**Data.** GTEx organ donors (Hardy 0, COHORT "Organ Donor (OPO)"), donors with >= 2 of the 12 A317 tissues and a recorded
+hour of death and ventilation time. Delta = DTHVNTD in hours (DTHVNTDU "hour"); sensitivity: the immediate-cause onset
+interval DTHCODD. Host: posterior means of the clocksync host of the 12 tissues (all anchors, `Dataset.fit(...).host`) fitted
+on these donors only; phase direction as the GTEx waveform (clock time increases with phase, checked on fast deaths by
+A27 D5b: mirrored R 0.27 vs 0.68). Post-mortem cases are not tested (25 intervals, 28 % rounded to whole days); fast
+deaths have no separate onset.
+
+**H457 (reset).** PASS if (i) R_reset lies above the 95th percentile of 2000 permutations of Delta among the donors (hour
+of death kept: the wall component and the host are unchanged) and (ii) the 90 % paired donor-bootstrap interval of
+R_reset - R_wall (2000 resamples, host not refitted) lies above 0.
+**Descriptive.** R_frozen with the same null; R_reset by ventilation band (< 48 h, 48-96 h, > 96 h; the reset reading
+predicts alignment fading with Delta as free-running periods differ between persons); R_reset with DTHCODD; a period scan
+R(phi - 2 pi Delta / tau) for tau 20-28 h in 0.25 h steps, its maximum against the permutation null of the maximum (scan
+included), reported as descriptive whatever its value.
+
+**Power stage (fixed before scoring).** Simulated phases at the real design (the donors' Delta and t): phi_i = W Delta_i +
+e_i with von Mises noise set to true R_reset 0.15, 0.20, 0.30, 0.40, plus a wall component of R 0.17 (as observed) mixed
+in by drawing each donor's phase from the reset or the wall model with the probability that reproduces both; 1000
+replicates. Decidable if power >= 0.8 at true R_reset 0.30 (about half the fast-death alignment of the host to the hour,
+0.64). Type I under reset 0 with the wall component reported beside. **Stop:** not decidable -> not scored. Code check on
+scrambled inputs (the host phases replaced by a permutation over donors), printing no observed value.
+
+**Readings (fixed now).**
+- PASS: the organ clocks of brain-dead donors run from a reset at the clinical event that brought them into intensive care;
+  the body's shared clock state is timed by the clinical course, which is why it does not track the hospital day.
+- FAIL, decidable: no reset at intubation is detected; the shared state is timed by another event (brain-death
+  declaration and donor management are not recorded) or by no single event.
+- frozen above its null (descriptive): the clock state held since intubation, consistent with the clock-shaped line of
+  A456 (clocks held near a common state).
+
+**Limits.** Intubation stands for the clinical event (in organ donors the onset interval equals the ventilation time);
+"actual death" for organ donors may be declaration or cross-clamp, hours apart, which blurs both t and Delta; the reset
+need not be type 0 (a weak reset mixes wall and reset); brain-death declaration time not recorded; aggregates only (GTEx
+controlled access).
+**Code.** `paper/exploratory/A457_reset_intubation/scripts/score_a457.py --stage power|check|score`; outputs
+`paper/exploratory/A457_reset_intubation/output/`.
