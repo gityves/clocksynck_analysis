@@ -14737,3 +14737,4 @@ deaths.
 
 **Code.** `paper/exploratory/A456_braindeath_line/scripts/score_a456.py --stage line|power|check|score`; outputs
 `paper/exploratory/A456_braindeath_line/output/`. Aggregates only (GTEx controlled access).
+**A456 stage 1 note (2026-12-02; `A456_braindeath_line/output/line_*.csv`).** V1 FAIL (0.265 of the excess anisotropy removed; threshold 0.5), V2 PASS (R^2 0.0003, q95 0.025): H456 is not scored (registered stop); stages power, check and score not implemented. The out-of-plane factor (PER1, CIART up; DBP, PER3, NR1D2 down) is real but carries a quarter of the line; the rest is inside the clock plane. Cause-of-death category left out of V3 (column empty). Details in RP.

@@ -11604,3 +11604,25 @@ Rematched sets: |RIN SMD| over matched cells <= 0.093 (A381 metabolic 0.109, bor
 - **Reading (registered stop).** At 15-42 matched sets per tissue the gain readout is far noisier than the change that would explain the coupling lean, and random gene sets move module gain by more than that change; the offset readout cannot separate even a 2 h module offset from companion sets. The obesity coupling lean of A450 stays a lean (ledger row 4.3 unchanged): neither a loss of drive, more own noise nor a phase offset can be shown or excluded at this n. Class R. A235 (original sets, no shift beyond +-1 h) stands as the offset statement.
 - Code: `exploratory/ledger_gaps/scripts/a455.py --stage power`; check and score stages written, not run.
 <!-- src: paper/exploratory/ledger_gaps/output/a455/power/{power,power_truths,margins,companions,truths,timing}.csv -->
+
+## A456 stage 1 (run 2026-12-02; BLIND for every line statistic; one run, 11 s): the line of the Hardy 0 host is not an out-of-plane shared factor (V1 FAIL, 0.26 of the excess anisotropy removed, registered threshold 0.5): H456 is not scored (registered stop); the line is mostly clock-shaped, inside the clock plane
+
+- **Line score.** First principal component of the donor-mean out-of-plane residuals of 367 Hardy 0 donors (>= 4 of the 12
+  A317 tissues): 0.42 of their variance. Loadings: PER1 +0.69, CIART +0.43, PER2 +0.12; DBP -0.45, PER3 -0.22, NR1D2 -0.20
+  (`line_loadings.csv`). Hardy 0 donors sit a median 0.51 above fast deaths on it (fast-death SD 0.48).
+- **V1 FAIL.** Regressing the Hardy 0 host states on the score removes 0.265 of the excess anisotropy (minor / major 0.303
+  -> 0.339) and 0.20 of the host variance.
+- **V2 PASS.** Fast deaths: R^2 of the score on the hour of death 0.0003 (permutation q95 0.025).
+- **V3 (descriptive).** Covariates explain 0.028 of the score (356 donors): log ventilation time partial R^2 0.011 (sign
+  -), age 0.007, ischaemic time 0.004, sex 0.004, RIN 0.001, sepsis, long-term steroids and cohort (organ donor vs
+  post-mortem) 0.000. Deviation: the cause-of-death category (DTHCAT, also DTHCLS, DTHTYP) is empty in this phenotype table
+  and was left out.
+- **Reading (registered).** The elongation of the ventilated host is not the shared out-of-plane programme of these donors.
+  That programme exists (PER1 and CIART up, DBP, PER3 and NR1D2 down: the shape of an acute PER1 induction with a fall of
+  the D-box outputs, i.e. an agonal or stress response; shifted in all Hardy 0 donors and equal in organ donors and
+  post-mortem cases), but it carries only a quarter of the anisotropy. The rest of the line lies inside the clock plane: a
+  clock-shaped displacement, as clocks held near a common phase with varying amplitude would give. The A456 design cannot
+  separate such a line from a clock change, so A317 stands as registered, with the caveat that the brain-death organ
+  donors' host is the more elongated (minor / major 0.35 vs 0.47; post hoc, 2026-12-02).
+- Code: `exploratory/A456_braindeath_line/scripts/score_a456.py --stage line`.
+<!-- src: paper/exploratory/A456_braindeath_line/output/{line_validity,line_covariates,line_loadings}.csv -->
