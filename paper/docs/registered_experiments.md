@@ -14666,3 +14666,74 @@ absent; T2D excluded by design.
 **Code.** `paper/exploratory/ledger_gaps/scripts/a455.py --stage power|check|score`; outputs
 `paper/exploratory/ledger_gaps/output/a455/`. Aggregates only (GTEx controlled access).
 **A455 power note (2026-12-01; `ledger_gaps/output/a455/power/`; no rematched ratio computed for display).** A450 d* reproduced (8e-17). Branch power under the registered truths: drive 0.00 (Delta_z SE 0.41 against a 0.61 fall; companion module dz q05 -1.59), own noise 0.79 (and m_z 1.22 exceeds the 0.61 drive size), offset 0.00 at 1 h (0.006 at 2 h; companion |doff| q95 3.4 h). No branch decidable: H455 is not scored (registered stop). Details in RP.
+
+## A456 (2026-12-02, user: "yes, draft the amendment", after the post hoc finding that the host of Hardy 0 donors is elongated along one direction; staged: line score and validity, then power, then one scoring run after a scrambled-input code check; **NOT BLIND**: A132, A293 Part 1, A314, A315, A317 (H317.1 D_rho 0.621, H317.2, sensitivities, post hoc leave-one-tissue-out), A318; the post hoc checks of 2026-12-02 (scratch scripts, aggregates, not in RP): host minor/major variance ratio on the 12 non-brain `v2_gtex` tissues 0.73 fast deaths, 0.47 ventilated post-mortem, 0.35 organ donors; host-TOD R 0.62 / 0.16 / 0.17; TOD R^2 on the host's minor axis 0.485 / 0.036 / 0.022; on the 15 tissues, Hardy 0 pooled: minor/major 0.32 (posterior) and 0.43 (unshrunk), axial bunching 0.34 / 0.27, major axis at 64 deg, GC-score direction 80 deg, removing the GC score moves minor/major 0.31 -> 0.35; host vs CHIRAL DIP R 0.58; **BLIND**: every line score below, its validity and covariate statistics, every D_rho or rho by line tertile or after line removal, and every companion value of them): is the brain-death rearrangement of the organ order a change of the clocks, or a large shared non-clock displacement ("line") that masks an unchanged order?
+
+**Why.** The ventilated host is a clock state plus a line: a displacement along one fixed direction of the clock plane,
+with about 1.1 (ventilated, living brain) and 1.9 (organ donors) times the clock's variance per axis, against about 0.4 in
+fast deaths (post hoc, above). The alignment to the hour of death is lost also on the axis perpendicular to the line, so
+A314 is not a line artefact. A317's readout (pair phases between tissues from the raw tissue states) uses no host, but a
+shared line enters every tissue-pair cross-covariance: when it dominates and tissues read it with a common gene pattern,
+pair phases move towards the line's own pair phases. The line is larger in brain death, so the A317 rearrangement could be
+the line, not a new clock order. Companions do not exclude this (the line is inside the clock genes). Two readings:
+- **drive (A317 reading):** brain-dead organs keep their clocks and lock to another shared drive; the rearrangement is
+  present whatever the donor's line displacement and survives removing the line;
+- **line:** the relative clock phases are unchanged; donors far along the line lose the fast-death order, donors near the
+  normal state keep it, and removing the line restores it.
+
+**Data and design.** A317 exactly: A109 `Tissues(200, seed 0)` states (14 genes, GTEx waveform), its tissues, pair mask
+(65 pairs), fast deaths as the reference, ventilated post-mortem (COHORT "Postmortem", Hardy 0, 79 donors) and organ donors
+(COHORT "Organ Donor (OPO)", Hardy 0), organ donors drawn to the post-mortem n (20 draws, seed as A317), Fisher-Lee rho of
+pair phases against fast deaths (`B.phase`, `ST.fisher_lee`); 200 matched and 200 responsive sets as A317.
+
+**Stage 1: line score (no group label, no pair phase).**
+- Out-of-plane residual of every donor x tissue row: e = P y - X_c beta (14 centred log fractions minus their clock-plane
+  fit, with the row's own projector), centred within tissue over the donors of that tissue. Under the waveform model the
+  clock leaves no shared out-of-plane residual, so a shared out-of-plane factor is non-clock.
+- Donor residual: mean of e over the donor's tissues (donors with >= 4 tissues).
+- Line score s_d: score on the first principal component of the donor residuals of all Hardy 0 donors (both cohorts,
+  labels unused); fast deaths are scored on the same component. Displacement u_d = s_d - median s over fast deaths (the
+  normal state); line magnitude |u_d|.
+- **V1 (the score is the line):** regress the Hardy 0 host states (A317 tissues, all Hardy 0 donors, posterior means) on
+  s_d; share of the excess anisotropy removed = 1 - (l_max - l_min)_resid / (l_max - l_min)_raw (eigenvalues of the state
+  covariance) >= 0.5.
+- **V2 (the score is not clock):** in fast deaths, R^2 of s_d on cos / sin of the hour of death below the 95th percentile of
+  1000 permutations of the hour.
+- **V3 (descriptive, what the line is):** partial R^2 of s_d in Hardy 0 donors on log ventilation time (DTHVNTD in hours),
+  ischaemic time (TRISCHD), the donor's median RIN, age, sex, cause-of-death category (DTHCAT), documented sepsis (MHSEPSIS),
+  long-term steroids (MHSTRDLT) and cohort; aggregates only.
+- **Stop:** if V1 or V2 fails, H456 is not scored. A V1 failure means the line is (nearly) clock-shaped, i.e. inside the
+  clock plane, as clocks held at a common phase with varying amplitude would be; it is reported as such and needs another
+  design.
+
+**Stage 2: power (no observed tertile or removed D_rho).** Label-permutation null SD of each statistic below at its real
+design (tertile draws; removed states), MDE = (1.645 + 0.84) x SD. A hypothesis is decidable if its MDE <= 0.621 (the A317
+effect). Code check on scrambled clock genes (each gene permuted across donors within tissue), printing no observed value.
+
+**H456.1 (rearrangement without the line).** Organ donors in the lowest tertile of |u_d| (drawn to the post-mortem n, 20
+draws): D_rho_low = rho(post-mortem) - median rho(low-tertile draws). **PASS** (drive reading) if D_rho_low lies above the
+95th percentile of the matched and of the responsive sets (same statistic) and its label-permutation p < 0.05 (post-mortem
+vs low-tertile labels, 1000 permutations). Beside it (descriptive, with p): the trend rho(lowest tertile) - rho(highest
+tertile) within organ donors, null = s_d permuted among organ donors (1000); the line reading predicts it positive.
+
+**H456.2 (rearrangement after removing the line).** In every tissue, each Hardy 0 row's state is replaced by its residual
+from a complex least-squares fit on s_d with an intercept (fit over all Hardy 0 donors of that tissue; fast deaths are not
+adjusted). D_rho_removed as A317 on the adjusted states. **PASS** (drive reading) if D_rho_removed lies above the 95th
+percentile of the matched and responsive sets processed the same way (each set's states adjusted on the same s_d) and its
+label-permutation p < 0.05. Beside it (descriptive): rho(post-mortem) and rho(organ donors) after removal, and the same
+removal on the post-mortem arrangement (is "kept" still kept?).
+
+**Readings (fixed now).**
+- H456.1 and H456.2 PASS: the rearrangement is not the line; the A317 reading (brain death changes the clock order) stands.
+- Both FAIL, decidable, with D_rho_low and D_rho_removed inside the companion range: the brain-death rearrangement is not
+  shown to be a clock change; A317 is restated as "the organ order is masked by a shared non-clock displacement in organ
+  donors", and the "lost central drive" framing is withdrawn from the slides and the text.
+- Mixed, or not decidable: not decided; A317 is quoted with this caveat.
+
+**Limits.** The line score assumes the line is a single factor with out-of-plane gene components; GTEx waveform deviations
+(tissue-specific acrophases) can leave clock-dependent residuals (V2 guards against this in fast deaths only); tertiles
+halve the information of A317; the line's cause is not identified by V3 (no donor-management drug variables in GTEx);
+deaths.
+
+**Code.** `paper/exploratory/A456_braindeath_line/scripts/score_a456.py --stage line|power|check|score`; outputs
+`paper/exploratory/A456_braindeath_line/output/`. Aggregates only (GTEx controlled access).
