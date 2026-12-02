@@ -14791,3 +14791,4 @@ need not be type 0 (a weak reset mixes wall and reset); brain-death declaration 
 controlled access).
 **Code.** `paper/exploratory/A457_reset_intubation/scripts/score_a457.py --stage power|check|score`; outputs
 `paper/exploratory/A457_reset_intubation/output/`.
+**A457 power note (2026-12-02; `A457_reset_intubation/output/power.csv`).** 298 organ donors. H457 power 0.648 at true R_reset 0.30 (threshold 0.8; 0.975 at 0.40; type I 0.000); criterion (i) alone 1.00 from 0.20, criterion (ii) the bottleneck. Not decidable: not scored (registered stop). Details in RP.

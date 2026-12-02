@@ -11626,3 +11626,19 @@ Rematched sets: |RIN SMD| over matched cells <= 0.093 (A381 metabolic 0.109, bor
   donors' host is the more elongated (minor / major 0.35 vs 0.47; post hoc, 2026-12-02).
 - Code: `exploratory/A456_braindeath_line/scripts/score_a456.py --stage line`.
 <!-- src: paper/exploratory/A456_braindeath_line/output/{line_validity,line_covariates,line_loadings}.csv -->
+
+## A457 power stage (run 2026-12-02; simulated phases only, no observed host phase; one run, 8 min): H457 not decidable (power 0.65 at true R_reset 0.30, registered threshold 0.8): not scored (registered stop)
+
+- Design: 298 organ donors (Hardy 0, OPO, >= 2 of the 12 A317 tissues, hour of death and ventilation time); ventilation
+  time quartiles 51 / 79 / 123 h; ventilation time mod 24 h spread over the day (R 0.093); wall and reset angles nearly
+  unrelated (R 0.12).
+- Pass rate of H457 (1000 replicates; wall component R 0.17 mixed in): 0.000 at R_reset 0 (type I), 0.022 at 0.15, 0.127
+  at 0.20, **0.648 at 0.30**, 0.975 at 0.40. Criterion (i) alone (R_reset above the permutation q95, mean 0.100) passes
+  in 0.92 at 0.15 and 1.00 from 0.20; criterion (ii) (reset beats wall, 90 % paired lower bound > 0) is the bottleneck,
+  since the reset must exceed the wall alignment (0.17) by about 0.15.
+- Frozen model above its null (descriptive): 0.05 at R_reset 0 (nominal), 0.21 at 0.30.
+- Reading: with about 300 donors a reset alignment of half the fast-death size is detected against its permutation null
+  but not separated from the residual wall alignment at the registered power. Not scored. A revision (registered before
+  any observed phase) could drop or relax criterion (ii); that is a new amendment.
+- Code: `exploratory/A457_reset_intubation/scripts/score_a457.py --stage power`.
+<!-- src: paper/exploratory/A457_reset_intubation/output/{power,design}.csv -->
