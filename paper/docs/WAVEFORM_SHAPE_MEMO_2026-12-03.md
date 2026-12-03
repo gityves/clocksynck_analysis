@@ -4,6 +4,12 @@ Brief: `prompts/waveform_shape_2026-12-03.md`. Synthetic feasibility checks only
 data. Real data enter only as shipped aggregates (GTEx tissue waveforms) and existing A459 outputs (per-tissue z, w and
 benchmark bias). Scripts and outputs: `exploratory/waveform_shape_memo_2026-12-03/{scripts,output}`.
 
+> **Erratum (2026-12-03, after A461 and A462).** Proposal 1 failed its validation on GTEx (A461): E4 and its off-plane
+> block flag most real tissues, elliptic or not (flag rate 0.66 in conformal tissues, AUC 0.53), because real tissues
+> depart from the template off the clock plane almost everywhere. The synthetic power in §2 does not transfer; E4 is not
+> a shape flag. The bracket (§3) stays the only tool. The Q4 donor-subset candidate (§5) is rejected (A462): the
+> brain-late gap persists on shared donors and sits in clocksync's free-host reading.
+
 ## Bottom line
 - **Keep the fixed waveform and stop trying to estimate the shape.** On a hospital-hours arc a compartment's conformal
   loading z and anti-conformal part w are separated only by the arc's curvature. Any estimator that frees the shape pays

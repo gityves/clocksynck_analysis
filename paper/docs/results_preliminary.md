@@ -11863,3 +11863,43 @@ non-reference tissues of |error| against the timed SVD truth, mean over 10 draws
   offsets degrade on a short arc) do not depend on these choices; the size of the offset loss might.
 - Code: `exploratory/A458_onestep_likelihood/scripts/score_a458.py --stage score`.
 <!-- src: paper/exploratory/A458_onestep_likelihood/output/{paired,tissues,host}.csv -->
+
+## A461 (scored 2026-12-03; BLIND for every E4 or off-plane statistic on GTEx except one: a timing smoke test printed E4 p 0.005 for thyroid in window draw 0 before the registered run (1 of about 370 tissue-draws; changes nothing); code check: clocksync unit tests (off-plane false flags <= 0.075 at n 40, power > 0.8 for the frontal-cortex profile at n 80) passed; one scoring run, 7 min, after a first launch that failed on argument parsing): E4 does not flag the elliptic GTEx tissues selectively; it flags most real tissues, elliptic or not (V461.1 FAIL, V461.2 FAIL)
+
+GTEx fast deaths, benchmark window draws (08-18 h, n 80, 10 draws), global waveform; 38 tissues with >= 20 donors in a
+draw tested (18 of the 20 A459 conformal tissues), every tissue with >= 5 donors in the hosts.
+
+| test | AUC elliptic 8 vs other 30 (null q95) | mean flag rate, conformal tissues (threshold 0.10) | verdict |
+|---|---|---|---|
+| E4 (V461.1) | 0.529 (0.683) | 0.661 | FAIL (a) and (b) |
+| off-plane block (V461.2) | 0.406 (0.681) | 0.789 | FAIL (a) and (b) |
+
+- Flag rates: E4 0.65 in the elliptic tissues, 0.66 in the conformal ones (thyroid, liver, both skins, oesophagus
+  muscularis 1.00). Median off-plane fraction 0.180 in conformal tissues, 0.209 in elliptic ones.
+- Descriptive: the bound 2.1 x off-plane fraction x 0.78 rad covers A459's per-tissue window bias in 0.811 of 37 tissues
+  (testis and whole blood not covered).
+- **Reading (registered: FAIL (b), and (a)).** Real tissues' 14-gene co-variation with the host departs from the template
+  off the clock plane almost everywhere, including tissues whose timed clock state is exactly circular (e_c 0). At n
+  about 50 these harmless departures are detected; the in-plane departure that biases offsets is not what the test
+  sees. The synthetic check (memo §2) missed this because its tissues differed from the template only by their GTEx
+  profile. E4 is not adopted as a shape flag; a flag says nothing about whether an offset is biased. The bracket (A460)
+  stays the only tool, and the first applications (lesions, cancer cells) are not registered.
+- Code: `exploratory/A461_shape_flag/scripts/a461.py`; clocksync `gene_loadings(block="off_plane")`.
+<!-- src: paper/exploratory/A461_shape_flag/output/{tissues,tests}.csv -->
+
+## A462 (scored 2026-12-03; BLIND for every subset and rerun statistic; code check: S on a toy table with a planted 0.6 h gap read 0.600 h; registered reproduction S_ALL 0.455 h vs A459 +0.592 h at n 40, whole day: within 0.15 h, passed; one scoring run, 14 min): the brain-late gap is not a donor-subset artefact of the truth; on shared donors it persists (window S_SUB 0.693 h, brain-specific by the registered rule; whole day 0.379 h, not decided)
+
+| design | S_ALL (h) | S_SUB (h) | D = S_ALL - S_SUB (90 %) | donors ALL / SUB | verdict |
+|---|---|---|---|---|---|
+| whole day | 0.455 | 0.379 | +0.076 (-0.178, 0.318) | 244 / 212 | not decided |
+| window | 0.445 | 0.693 | -0.248 (-0.493, 0.019) | 111 / 95 | brain-specific |
+
+- n 40, 10 draws per arm and design; truth (timed, global waveform) and clocksync draws (every tissue an anchor,
+  cross-fitted waveform) both restricted to each arm's donors. 212 of 244 fast deaths have a brain sample, so the subset
+  hypothesis could only ever explain a small gap; it explains none.
+- **Reading (registered).** Not the truth's donor subset. In the benchmark's free host (all 40 tissues anchors) clocksync
+  reads brain regions about 0.4-0.7 h later, relative to the other tissues, than their own timed estimand. Registered
+  follow-up: whether the paper's anchored-host brain and CNS results (different hosts) carry it, before any claim is
+  touched. This is a gap between two readings of the same tissue, not a brain-periphery difference.
+- Code: `exploratory/A462_brain_subset/scripts/a462.py`.
+<!-- src: paper/exploratory/A462_brain_subset/output/{draws,summary}.csv -->
