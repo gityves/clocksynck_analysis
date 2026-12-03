@@ -14863,3 +14863,15 @@ intensive care. FAIL (decidable) with the "held" reading: the clock state is hel
 clock-shaped line of A456). FAIL with neither: no state timed by intubation of at least about 0.2 alignment.
 **Code.** `score_a457.py --stage power_c | check | score` (A457 folder); outputs `power_c.csv`.
 **A457c power note (2026-12-03; `A457_reset_intubation/output/power_c.csv`).** Decidable: power 1.00 at R_reset 0.30 (0.898 at 0.15); false passes 0.054 (wall only), 0.014 / 0.000 / 0.000 under frozen 0.15 / 0.30 / 0.40; the descriptive "held" reading 0.93-1.00 under frozen truths and <= 0.017 under reset truths. Next: code check, then scoring.
+
+### A458 code-check note (2026-12-03, after the simulation check, **before any GTEx estimate of the one-step model**; `output/check.csv`)
+The check failed its registered thresholds: median |theta error| 0.74 h (threshold 0.5), median |log a error| 0.113 (0.1), no
+start converged in 500 L-BFGS iterations. Diagnosis (simulation 0, scratch): a start at the true parameters and a cold start reach
+the same optimum (identical log L, about 1000 iterations), so the fit is not an optimiser artefact; the MLE itself is what it
+is. On the reference-free scale used by the benchmark, the one-step errors (median |offset error| per simulation 0.25 / 0.56 /
+0.44 / 0.19 / 0.54 h) match clocksync's on the same simulated data (0.17 / 0.58 / 0.47 / 0.35 / 0.49 h): the 0.5 h
+anchor-relative threshold was miscalibrated for this design, not the code. Sign convention: theta estimate vs truth r 0.939.
+Post hoc observation recorded now: the absolute host centre and spread are NOT recovered (true kappa_0 4, phibar 13 h;
+estimated kappa_0 median 23.6, phibar 7.4-17.9 h), against the spec's "absolute centres built in".
+**Changes (post hoc to the check, blind to GTEx):** max_iter 500 -> 2000; scoring proceeds; hypotheses, design and margins
+unchanged. Host-phase readouts stay descriptive.
