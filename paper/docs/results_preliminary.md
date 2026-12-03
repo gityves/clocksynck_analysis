@@ -11722,3 +11722,28 @@ GTEx fast deaths, 40 tissues, global GTEx waveform; beta = mu + z e^{iWt} + w e^
   should simulate it (planted w at the GTEx values) before the method is changed.
 - Code: `exploratory/A459_waveform_ellipse/scripts/a459.py --stage timed`.
 <!-- src: paper/exploratory/A459_waveform_ellipse/output/timed/{tissues,bias,tests}.csv -->
+
+## A460 stage 1 (scored 2026-12-03; BLIND for every untimed anti-conformal coefficient; synthetic check (planted r at an 08-18 h design: median |error| 0.05 with donor amplitude spread, 0.09 without), then one run, 3 min): the untimed general map tracks the timed GTEx ellipses over the whole day (complex r 0.78) but only at 0.48 under hospital hours: V460.1 FAIL (threshold 0.5, above its permutation null)
+
+GTEx fast deaths, 40 tissues; host on the other 39 tissues; truth = A459 timed r = w/z.
+
+| design | complex r (null q95, p) | slope | offset error, elliptic 8: general / conformal (h) | others: general / conformal (h) | median rho_hat / timed |
+|---|---|---|---|---|---|
+| window (08-18 h) | **0.477** (0.282, 0.001) | 0.35+0.45i (abs 0.57) | 0.326 / 0.387 | 0.357 / 0.346 | 0.456 / 0.780 |
+| full day | 0.780 (0.281, < 0.001) | 0.68+0.14i | 0.282 / 0.417 | 0.179 / 0.225 | 0.206 / 0.113 |
+
+- **V460.1 FAIL (registered gate), narrowly.** Under hospital hours the untimed shape estimate carries real
+  information (p 0.001) but is attenuated (|slope| 0.57) and noisy (r 0.48 vs 0.5 required). Brain and muscle shapes are
+  recovered (e.g. muscle 0.310 vs timed 0.317, caudate 0.441 vs 0.402); whole blood (0.420 vs 0.731), spinal cord
+  (0.029 vs 0.505) and cerebellar hemisphere (0.533 vs 0.136) are not.
+- **V460.2 (descriptive).** The ellipse-robust offset (arg a) is closer to the timed estimand than the conformal one in
+  the elliptic tissues (window 0.326 vs 0.387 h; full 0.282 vs 0.417 h) and no worse elsewhere (+0.011 h window).
+- **V460.3.** The untimed rho_hat does not track the timed one per tissue (r -0.10 window) and is smaller in the window
+  (median 0.456 vs 0.780): the estimated host is rounder than the sampled hours.
+- **Consequence (registered).** Stage 2 (psoriasis) and stage 3 (cancer) run checks 2 (alternative-waveform stress
+  test) and 3 (tipping point) only; the general-map readout is not used for a verdict. Post hoc note: the general
+  map is informative over the whole day, so it is usable on around-the-clock designs. Its tipping-point inputs must use
+  the timed rho, since rho_hat underestimates the anisotropy of hospital-hours hosts (a bias calculation with rho_hat
+  would be anti-conservative).
+- Code: `exploratory/A460_shape_robustness/scripts/a460.py --stage gtex`.
+<!-- src: paper/exploratory/A460_shape_robustness/output/gtex/{tests,tissues}.csv -->
