@@ -14792,3 +14792,20 @@ controlled access).
 **Code.** `paper/exploratory/A457_reset_intubation/scripts/score_a457.py --stage power|check|score`; outputs
 `paper/exploratory/A457_reset_intubation/output/`.
 **A457 power note (2026-12-02; `A457_reset_intubation/output/power.csv`).** 298 organ donors. H457 power 0.648 at true R_reset 0.30 (threshold 0.8; 0.975 at 0.40; type I 0.000); criterion (i) alone 1.00 from 0.20, criterion (ii) the bottleneck. Not decidable: not scored (registered stop). Details in RP.
+
+## A457b (2026-12-03, user: "yes", revision of A457 chosen **after the A457 power stage** (simulated phases only; no observed host phase combined with the ventilation time has been computed); staged: power, then a scrambled-input code check, then one scoring run; blindness as A457): is there a component of the organ donors' shared clock state timed by intubation?
+
+**Change from A457.** Data, host, models, statistic R and the permutation null are those of A457. Criterion (ii) (the reset
+beats the residual wall alignment) is dropped from the verdict, because at 298 donors it has power 0.65 at a reset
+alignment of 0.30 (A457 power note); it is reported descriptively (paired difference and its 90 % interval). A pass
+therefore says that a reset component exists, not that it dominates the wall component (a weak reset leaves both).
+**H457b.** PASS if R_reset lies above the 95th percentile of 2000 permutations of the ventilation time among donors (hour of
+death kept).
+**Power stage (fixed now).** As A457 (A = 0.8 noise, wall component R 0.17 mixed in, 1000 replicates, true R_reset 0,
+0.15, 0.20, 0.30, 0.40), plus a false-pass check under a frozen truth (R_frozen 0.30, wall 0.17, no reset). Decidable if
+power >= 0.8 at true R_reset 0.30 and the pass rate under truth 0 (wall only) and under the frozen truth is <= 0.075.
+**Stop:** not decidable -> not scored.
+**Readings.** PASS: part of the brain-dead donors' shared clock state is timed by the event that brought them into
+intensive care (a reset at intubation, running since); with the descriptive reset-minus-wall difference stating whether
+it dominates. FAIL (decidable): no reset at intubation of at least about 0.2 alignment; descriptive models as A457.
+**Code.** `score_a457.py --stage power_b | check | score` (A457 folder); outputs `power_b.csv`.
