@@ -11782,5 +11782,11 @@ the mouse, global acrophases, shape-normalised), non-lesional skin with the glob
   shape is a mixture weighted by clock loudness and blood's clock is quiet, so a blood-dominated lesion shape would
   need a large, loud infiltrate. Measuring the lesion's own amplitude profile untimed (per-gene loadings on the paired
   non-lesional state, pooled over the 465 pairs) would decide between the two; not registered.
+- **User decision (2026-12-03, after the result; overrides the registered FRAGILE reading).** Claim 4.5 is NOT
+  downgraded. (1) Brain and testis have a different clock organisation and are not plausible models of a skin lesion's
+  amplitude profile; every peripheral profile (and the mouse) keeps the core delay. (2) The 14-gene delay is robust to
+  every alternative. (3) Standing caveat: a core-loop miss is uninformative (lost precision, or the glucocorticoid-
+  responsive trio). Kept for the record: whole blood also removes the core delay (-0.111 h); the paper states the delay
+  as robust to the amplitude profiles of human peripheral tissues.
 - Code: `exploratory/A460_shape_robustness/scripts/a460.py --stage psoriasis`.
 <!-- src: paper/exploratory/A460_shape_robustness/output/psoriasis/{stress,verdict,tipping,tipping_core,tipping_14}.csv -->
