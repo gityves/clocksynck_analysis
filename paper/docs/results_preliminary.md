@@ -11786,7 +11786,8 @@ the mouse, global acrophases, shape-normalised), non-lesional skin with the glob
   downgraded. (1) Brain and testis have a different clock organisation and are not plausible models of a skin lesion's
   amplitude profile; every peripheral profile (and the mouse) keeps the core delay. (2) The 14-gene delay is robust to
   every alternative. (3) Standing caveat: a core-loop miss is uninformative (lost precision, or the glucocorticoid-
-  responsive trio). Kept for the record: whole blood also removes the core delay (-0.111 h); the paper states the delay
-  as robust to the amplitude profiles of human peripheral tissues.
+  responsive trio). Whole blood (-0.111 h) is not a plausible alternative either: its GTEx clock profile is not an
+  internal clock (A32 / A35: GTEx blood uninformative, living blood clock weak, ARNTL / RORA compositional). The paper
+  states the delay as robust to the amplitude profiles of human peripheral tissues.
 - Code: `exploratory/A460_shape_robustness/scripts/a460.py --stage psoriasis`.
 <!-- src: paper/exploratory/A460_shape_robustness/output/psoriasis/{stress,verdict,tipping,tipping_core,tipping_14}.csv -->
