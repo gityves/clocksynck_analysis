@@ -14982,3 +14982,30 @@ psoriatic delay. ROBUST but r* within the GTEx range: robust to every observed h
 as extreme as the elliptic tissues remains possible in principle; stated as such. FRAGILE: the delay depends on the
 lesion's waveform shape; claim 4.5 is downgraded until a lesion waveform is measured (timed lesional biopsies).
 **Code.** `a460.py --stage psoriasis`; outputs `output/psoriasis/`.
+
+### A460 stage 3 note (2026-12-03, user: "go ahead with stage 3 on the cancer results"; before any cancer-cell or fibroblast state or coherence is computed under an alternative waveform)
+**Framing (user, 2026-12-03, after stage 2).** The plausible alternative set P is the stage-2 S_amp set without brain
+entries ("Brain - ..." and the "Brain" group), testis, whole blood and the "Blood" group (different clock organisation or
+no readable internal clock, A32 / A35): 45 profiles (44 GTEx + mouse). Those excluded are reported descriptively. The
+14-gene readout decides; the core loop is descriptive (a core miss is uninformative).
+**Data.** A441 units (cached `output/a441/cache`): cancer cells (16 cancers, 631 patients) and tumour fibroblasts
+(13 cancers, 488 patients), A441 adjustment and patient weights. Observed (NOT BLIND): pooled C 0.432 / 0.806 (14 genes),
+deficit D = 0.374.
+**Check 2 (primary).** For each profile in P (shape-normalised as stage 2, global acrophases), pooled signed coherence C
+of cancer cells and of fibroblasts with that template. D_alt1 = C_fib(global) - C_cancer(alt) (cancer cells alone have
+the other shape); D_alt2 = C_fib(alt) - C_cancer(alt) (shared shape). ROBUST if D_alt1 >= 0.187 (half of D) for >= 90 %
+of P and D_alt2 >= 0.187 for >= 90 % of P; FRAGILE otherwise, listing the profiles. Also reported: H441.1 retained
+(pooled C_cancer(alt) above the global companion q95, matched 0.029 / responsive 0.031; companions are not redrawn
+per profile), the best profile for cancer cells (max C_cancer over P), per cancer the max over P (COAD in particular).
+**Check 3 (tipping point).** Template distortion on the fibroblasts: amplitudes A_g exp(delta_g), delta_g ~ N(0, sigma^2)
+(shape-normalised; 50 draws per sigma, sigma 0 to 1.5 by 0.05, seed [460, 3]); sigma* = smallest sigma at which the
+median pooled C_fib reaches 0.432. Compared with the SD of log(A_alt / A_global) over genes of each P profile and of the
+mouse.
+**Descriptive (coupling, T26).** Per cancer, cancer cells projected with each P profile and regressed (conformal,
+centred within stratum) on the A401 stromal host read with the global waveform (`host_states`, full); locked share
+|z|^2 var(h) / var(beta), patient-weighted over cancers, global vs P; fibroblasts on the leave-one-out host as reference.
+**Readings.** ROBUST: the cancer-cell coherence deficit is not an artefact of a peripheral-tissue-like amplitude profile
+of cancer cells. FRAGILE: the deficit depends on the cancer-cell amplitude profile; T29's "about half the fibroblast
+coherence" is stated with that dependence. sigma* above the SD of every P profile: no observed human peripheral profile
+could create the deficit.
+**Code.** `a460.py --stage cancer`; outputs `output/cancer/`.
