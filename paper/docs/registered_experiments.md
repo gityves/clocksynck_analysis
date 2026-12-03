@@ -14809,3 +14809,4 @@ power >= 0.8 at true R_reset 0.30 and the pass rate under truth 0 (wall only) an
 intensive care (a reset at intubation, running since); with the descriptive reset-minus-wall difference stating whether
 it dominates. FAIL (decidable): no reset at intubation of at least about 0.2 alignment; descriptive models as A457.
 **Code.** `score_a457.py --stage power_b | check | score` (A457 folder); outputs `power_b.csv`.
+**A457b power note (2026-12-03; `A457_reset_intubation/output/power_b.csv`).** Power 1.00 at R_reset 0.30, type I 0.052 (wall only), but 0.185 false passes under the frozen truth (threshold 0.075): not decidable, not scored (registered stop). Details in RP.

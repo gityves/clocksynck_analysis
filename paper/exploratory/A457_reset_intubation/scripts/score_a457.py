@@ -14,11 +14,11 @@ hour of death and ventilation time recorded), simulated phases: each donor's pha
 probability p_r, from the wall model with probability p_w, else uniform, with von Mises noise of mean resultant A = 0.8
 around the model angle; p_r = R_reset / A, p_w = 0.17 / A (the observed wall alignment). True R_reset 0, 0.15, 0.20, 0.30,
 0.40; 1000 replicates each; one set of 2000 permutations and 2000 bootstrap resamples shared by all replicates.
-Decidable if power >= 0.8 at true R_reset 0.30. Stages `check`, `score`: not yet implemented.
+Decidable if power >= 0.8 at true R_reset 0.30. Stage `power_b` (A457b, criterion (i) only): the same simulation plus a\nfrozen truth (R 0.30); decidable if power >= 0.8 at 0.30 and the pass rate under wall-only and frozen truths <= 0.075.\nStages `check`, `score`: not yet implemented.
 Aggregates only (GTEx controlled access).
 
-    python score_a457.py --stage power
-Outputs (`../output/`): power.csv, design.csv.
+    python score_a457.py --stage power | power_b
+Outputs (`../output/`): power.csv, design.csv, power_b.csv.
 """
 import argparse
 import sys
@@ -105,15 +105,50 @@ def stage_power():
     print(p.round(3).to_string(index=False))
 
 
+def stage_power_b():
+    """A457b: criterion (i) only; truths reset (wall 0.17 mixed in) and frozen (R 0.30, wall 0.17, no reset)."""
+    t0 = time.time()
+    t, d = design()
+    n = len(t)
+    rng = np.random.default_rng(SEED + 1)
+    perm = np.array([rng.permutation(n) for _ in range(N_PERM)])
+    kap = kappa_for(A_NOISE)
+    a_wall, a_reset, a_frozen = W * t, W * d, W * (t - d)
+    truths = [("reset", r, a_reset) for r in TRUE_RESET] + [("frozen", 0.30, a_frozen)]
+    rows = []
+    for kind, rr, a_true in truths:
+        p_r, p_w = rr / A_NOISE, R_WALL / A_NOISE
+        hit, rres = [], []
+        for _ in range(N_REP):
+            u = rng.random(n)
+            base = np.where(u < p_r, a_true, np.where(u < p_r + p_w, a_wall, rng.uniform(0, 2 * np.pi, n)))
+            phi = base + rng.vonmises(0.0, kap, n)
+            r_reset = R(phi, a_reset)
+            hit.append(r_reset > np.quantile(R(phi[None, :], a_reset[perm]), 0.95))
+            rres.append(r_reset)
+        rows.append(dict(truth=kind, true_R=rr, p_true=p_r, p_wall=p_w, mean_R_reset=float(np.mean(rres)),
+                         pass_rate=float(np.mean(hit))))
+        print(f"{kind} {rr:.2f}: pass rate {np.mean(hit):.3f} ({time.time() - t0:.0f}s)", flush=True)
+    p = pd.DataFrame(rows)
+    pw = p.query("truth == 'reset' and true_R == 0.30").pass_rate.iloc[0]
+    t1 = max(p.query("truth == 'reset' and true_R == 0.0").pass_rate.iloc[0], p.query("truth == 'frozen'").pass_rate.iloc[0])
+    p["decidable"] = bool(pw >= 0.8 and t1 <= 0.075)
+    p.to_csv(OUT / "power_b.csv", index=False)
+    print(p.round(3).to_string(index=False))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--stage", choices=["power", "check", "score"], required=True)
+    ap.add_argument("--stage", choices=["power", "power_b", "check", "score"], required=True)
     a = ap.parse_args()
     limit_threads(4)
     OUT.mkdir(parents=True, exist_ok=True)
-    if a.stage != "power":
-        raise SystemExit("only stage 'power' is implemented; check and score follow if H457 is decidable")
-    stage_power()
+    if a.stage == "power":
+        stage_power()
+    elif a.stage == "power_b":
+        stage_power_b()
+    else:
+        raise SystemExit("check and score follow if H457b is decidable")
 
 
 if __name__ == "__main__":

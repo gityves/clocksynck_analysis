@@ -11642,3 +11642,13 @@ Rematched sets: |RIN SMD| over matched cells <= 0.093 (A381 metabolic 0.109, bor
   any observed phase) could drop or relax criterion (ii); that is a new amendment.
 - Code: `exploratory/A457_reset_intubation/scripts/score_a457.py --stage power`.
 <!-- src: paper/exploratory/A457_reset_intubation/output/{power,design}.csv -->
+
+## A457b power stage (run 2026-12-03; simulated phases only; one run, 2.5 min): not decidable: power 1.00 at R_reset 0.30 and type I 0.052 under the wall-only truth, but 0.185 false passes under a frozen truth (threshold 0.075): not scored (registered stop)
+
+- Pass rate (1000 replicates, wall component 0.17 mixed in): reset 0 -> 0.052, 0.15 -> 0.939, 0.20 -> 0.998, 0.30 and
+  0.40 -> 1.000; frozen truth (R 0.30, no reset) -> 0.185 (mean R_reset 0.071).
+- Reading: permuting the ventilation time tests for any dependence of the phase on it, and the frozen model (phase held
+  since intubation, phi - W t + W Delta constant) is such a dependence; criterion (i) alone does not tell a reset from a
+  held state. A revision needs a criterion that separates them (e.g. R_reset above its null and above R_frozen).
+- Code: `exploratory/A457_reset_intubation/scripts/score_a457.py --stage power_b`.
+<!-- src: paper/exploratory/A457_reset_intubation/output/power_b.csv -->
