@@ -11770,8 +11770,8 @@ the mouse, global acrophases, shape-normalised), non-lesional skin with the glob
   genes 0.000 / 0.05.
 - **Descriptive.** Shared reading (lesional and non-lesional skin both with the alternative): delay kept in every case
   (core -0.80 to -1.29 h; 14 genes -1.36 to -1.77 h), as derived (a shared shape cannot remove or create a paired
-  offset beyond pulling it towards 0 / 12 h). Full profiles (acrophases too): core pass 0.79, sign reversed with
-  testis (+1.17 h), whole blood (+0.94 h) and the brain group (+0.33 h); 14 genes 0.98.
+  offset beyond pulling it towards 0 / 12 h). Full profiles (acrophases too): delay p < 0.05 in 0.79 (core), sign reversed with
+  testis (+1.17 h), whole blood (+0.94 h) and the brain group (+0.33 h); 14 genes p < 0.05 in 0.98.
 - Atopic dermatitis (descriptive): global core -0.205 h (p 0.102), 14 genes -0.256 h (p 0.038); re-read medians
   -0.128 / -0.215 h.
 - **Reading (registered: FRAGILE).** The core-loop psoriatic delay depends on the lesion's amplitude profile: it holds
