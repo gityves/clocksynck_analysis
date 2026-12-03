@@ -14875,3 +14875,4 @@ Post hoc observation recorded now: the absolute host centre and spread are NOT r
 estimated kappa_0 median 23.6, phibar 7.4-17.9 h), against the spec's "absolute centres built in".
 **Changes (post hoc to the check, blind to GTEx):** max_iter 500 -> 2000; scoring proceeds; hypotheses, design and margins
 unchanged. Host-phase readouts stay descriptive.
+**A457c scored (2026-12-03; `A457_reset_intubation/output/tests_c.csv`).** H457c FAIL (decidable), no held reading: R_reset 0.010, R_frozen 0.036 (q95 0.10), R_wall 0.179. Details in RP.

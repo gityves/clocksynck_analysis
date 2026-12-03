@@ -11662,3 +11662,22 @@ Rematched sets: |RIN SMD| over matched cells <= 0.093 (A381 metabolic 0.109, bor
 - Next: scrambled-input code check, then the one scoring run.
 - Code: `exploratory/A457_reset_intubation/scripts/score_a457.py --stage power_c`.
 <!-- src: paper/exploratory/A457_reset_intubation/output/power_c.csv -->
+
+## A457c (scored 2026-12-03; BLIND for every intubation-timed alignment; code check on scrambled phases passed, then one scoring run, 19 s): the organ donors' shared clock state is not timed by intubation (H457c FAIL, decidable; neither the reset nor the held reading): R_reset 0.010, R_frozen 0.036 against permutation q95 0.10, while the residual alignment to the hour of death is 0.179
+
+- 298 organ donors, host of the 12 A317 tissues fitted on them.
+- **H457c FAIL.** R_reset 0.010 (q95 0.100, p 0.978); R_frozen 0.036 (q95 0.101, p 0.701): no "held" reading either.
+  Reset minus wall -0.169 (90 % -0.212 to -0.050): the phase is closer to the hour of death than to the time since
+  intubation.
+- **Descriptive.** Ventilation bands (< 48 h, n 59; 48-96 h, 129; > 96 h, 110): R_reset 0.085 / 0.082 / 0.039, R_frozen
+  0.053 / 0.071 / 0.043, all below their nulls; R_wall 0.19 / 0.15 / 0.21. Onset interval (DTHCODD) instead of the
+  ventilation time: R_reset 0.013, R_frozen 0.032, same verdict. Period scan 20-28 h: maximum 0.072 at 20.75 h, below its
+  null maximum (q95 0.131, p 0.75).
+- **Reading (registered: FAIL with neither reading).** No clock state timed by intubation, whether reset or held, at an
+  alignment of about 0.15 or more (power 0.90 at 0.15). The intensive-care loss of the external day is therefore not
+  explained by a reset at entry into intensive care. What remains is a weak residual alignment to the hour of death
+  (0.18 here; A314 / A27: Hardy 0 pooled 0.142, p 0.0005), so the organ donors' shared state keeps a little of the wall
+  clock, not of the clinical course as measured by intubation. Untested candidates: a reset at the brain-death
+  declaration or by donor management (times not recorded), or a shared state with no single timing event.
+- Code: `exploratory/A457_reset_intubation/scripts/score_a457.py --stage check | score`.
+<!-- src: paper/exploratory/A457_reset_intubation/output/{tests_c,tau_scan_c}.csv -->
