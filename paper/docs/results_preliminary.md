@@ -11854,5 +11854,12 @@ non-reference tissues of |error| against the timed SVD truth, mean over 10 draws
   costs about 0.36 h of offset accuracy under hospital hours and three orders of magnitude in runtime. Its built-in
   absolute centre does not materialise. Post hoc: the amplitude gain (proper NB noise at low counts) is worth carrying
   into the two-step projection weights rather than adopting the joint fit.
+- **Implementation note (2026-12-03, user-supplied JAX version of spec §6 compared, not run).** Same likelihood family.
+  A458 (torch) differs by: a per-donor host amplitude r_i (spec; absent in the JAX version, which fits a_k for every
+  compartment with host amplitude 1); per-gene dispersion alpha_g (spec; JAX: one alpha); s_ik free (JAX: centred within
+  compartment, which removes the s / m redundancy); a missing-pseudobulk mask (JAX assumes every donor in every
+  compartment); one shared 96-point grid with the delta sum as a circular convolution (JAX: 72 x 24 grids); 4 starts on
+  phibar with theta = 0 (JAX: 3 starts, random theta). The structural results (the absolute arc is absorbed by m_kg;
+  offsets degrade on a short arc) do not depend on these choices; the size of the offset loss might.
 - Code: `exploratory/A458_onestep_likelihood/scripts/score_a458.py --stage score`.
 <!-- src: paper/exploratory/A458_onestep_likelihood/output/{paired,tissues,host}.csv -->
