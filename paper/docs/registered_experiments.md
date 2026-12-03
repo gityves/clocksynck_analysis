@@ -14913,3 +14913,44 @@ conditioning against the host minor/major ratio, type I of the LR test of w_k = 
 benchmark draws, paired against clocksync as A458 (window n 80 primary, offset margin 0.25 h). Thresholds fixed in the
 dated note.
 **Code.** `paper/exploratory/A459_waveform_ellipse/scripts/a459.py --stage timed`; outputs `output/timed/`.
+
+## A460 (2026-12-03, user: "yes go ahead", after A459 part 1 and the question whether a wrong relative amplitude could overturn the single-cell / lesion results (psoriasis, cancer); staged: stage 1 GTEx validation (gating), then stage 2 psoriasis, stage 3 cancer coherence, each with its details fixed in a dated note before any of its data are read under the new estimators; **NOT BLIND**: A459 part 1 (timed w/z per tissue, e_c, rho_window), every registered psoriasis offset (A54, A183, A308, A345, A347, A451) and cancer coherence / coupling (A387, A388, A423, A427, A441, A447, A452); **BLIND**: every untimed anti-conformal coefficient, every general-map offset or locked share, every alternative-waveform re-reading and every tipping-point simulation): can a compartment-specific waveform shape (wrong relative amplitudes) produce the psoriatic delay or the cancer-cell timekeeping deficit?
+
+**Rationale (derived 2026-12-03, A459).** With beta_k = z_k f + w_k conj(f), a shape shared by two compartments adds a real
+term to their cross-moment (pair phases pulled to 0 / 12 h; no offset created). A differential shape Delta r = w_k/z_k -
+w_l/z_l biases the offset by up to |Delta r| |rho| rad, rho = conj(mean h^2) / mean |h|^2 of the centred host. Conformal
+coupling of a locked compartment is capped at 1 / (1 + e^2); own scatter is inflated by at most e^2 S.
+
+**Estimator (general map, untimed).** Target beta_k regressed on the host h (complex least squares, intercept):
+beta_k = mu + a h + b conj(h). r_hat = b / a (shape relative to the host), arg a = ellipse-robust offset, locked share of
+the general map = var(a h + b conj h) / var(beta_k) against the conformal share var(z_hat h) / var(beta_k).
+rho_hat from the host with the posterior covariance S removed: mean h^2 - mean(S_xx - S_yy + 2i S_xy) over
+mean |h|^2 - mean tr S.
+
+**Stage 1 (GTEx validation; gate).** Fast deaths, the 40 A459 tissues; window design (deaths 08-18 h) primary, full day
+secondary. For each target tissue: host = `Dataset.host` with every other tissue as anchor (target left out), global
+waveform; general map as above. Truth: A459 timed r = w/z (`A459.../timed/tissues.csv`). The host is itself a linear
+map of clock time (h ~ f + b_h conj f), which shifts every r_hat by the same -b_h to first order, so both are centred
+over tissues.
+- **V460.1 (gate).** Window: complex correlation |sum conj(r_c) r_hat_c| / sqrt(sum |r_c|^2 sum |r_hat_c|^2) between
+  centred timed r and centred r_hat over the 40 tissues >= 0.5 AND above the 95th percentile of 2000 permutations of
+  tissue labels. FAIL: the untimed shape estimate is uninformative at hospital-hours designs; stage 2 runs only checks 2
+  (alternative-waveform stress test) and 3 (tipping point), not the general-map readout.
+- **V460.2 (descriptive).** Offsets against `gtex_benchmark_40/truth_model.csv` (centred over tissues): median |error| of
+  arg a versus arg z_hat (conformal) over the 8 A459 tissues with q < 0.05 and over the others. Decides whether the
+  ellipse-robust offset is reported as primary or as a sensitivity in stage 2 (primary only if its median error is
+  lower in the elliptic tissues and not more than 0.1 h higher in the others).
+- **V460.3 (descriptive).** |rho_hat| against the timed rho_window per tissue (A459).
+**Stage 2 (psoriasis, outline).** The paired lesional / uninvolved series of A347 (+ A451 held-out, A183 blind cohort),
+core loop and 14 genes: (1) general-map regression of lesion on uninvolved skin (paired, untimed): Delta r_hat, its
+implied offset bias |Delta r| |rho_hat|, and the ellipse-robust delay, against companions given the same freedom;
+(2) stress test: lesions re-read with each of the 57 GTEx tissue waveforms and the mouse waveform (Deota, A400c Mf),
+each shape-normalised (complex scale removed by least squares against the global loadings), uninvolved skin read with
+the global waveform; (3) tipping point: smallest planted Delta r producing the observed pooled delay from a null at each
+series' design. Verdict rules fixed in the stage-2 note.
+**Stage 3 (cancer, outline).** A452 tier-P design (adjacent epithelium -> cancer cells vs adjacent -> tumour fibroblasts)
+and A441 cancer-cell coherence: general-map locked share against conformal share (does the deficit sit in an
+anti-conformal, coupled-but-reshaped component?), stress test as stage 2, tipping point (e needed to bring a
+fibroblast-like coherence to the cancer-cell value, with the out-of-plane loss of a gene-level amplitude mismatch
+simulated, not only the ellipse). Rules in the stage-3 note.
+**Code.** `paper/exploratory/A460_shape_robustness/scripts/a460.py --stage gtex | psoriasis | cancer`.
