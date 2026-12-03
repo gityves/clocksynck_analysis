@@ -11681,3 +11681,40 @@ Rematched sets: |RIN SMD| over matched cells <= 0.093 (A381 metabolic 0.109, bor
   declaration or by donor management (times not recorded), or a shared state with no single timing event.
 - Code: `exploratory/A457_reset_intubation/scripts/score_a457.py --stage check | score`.
 <!-- src: paper/exploratory/A457_reset_intubation/output/{tests_c,tau_scan_c}.csv -->
+
+## A459 part 1 (scored 2026-12-03; BLIND for every anti-conformal loading, ellipticity and predicted bias; synthetic check (planted z, w; window prediction exact; F-test type I 0.058), then one scoring run, 26 s): the fixed waveform makes brain, testis and skeletal-muscle clock states elliptic, not peripheral organs; the ellipse predicts clocksync's hospital-hours gain bias (H459.2 PASS) but not its offset bias (H459.1 FAIL, r of the wrong sign)
+
+GTEx fast deaths, 40 tissues, global GTEx waveform; beta = mu + z e^{iWt} + w e^{-iWt} on the time of death.
+- **Ellipticity.** Median noise-corrected e_c 0.094; w != 0 at BH q < 0.05 in 8 of 40 tissues: testis 0.599, brain
+  (hippocampus 0.396, caudate 0.373, frontal cortex 0.338, nucleus accumbens 0.332, cortex 0.301, putamen 0.298) and
+  skeletal muscle 0.295 (q 0.008; the benchmark's reference tissue). Also high but not significant: whole blood 0.565,
+  spinal cord 0.429, amygdala 0.341 (q 0.065). Peripheral organs (adipose, arteries, heart, liver, kidney, skin, lung,
+  thyroid, nerve, oesophagus, colon sigmoid, breast, prostate, stomach, pituitary): e_c 0.00-0.10, upper 90 % bounds
+  0.17-0.32 (0.78 stomach, 42 donors). The tissue's own GTEx waveform gives e_c 0.00-0.17 (median 0.00, sanity floor).
+- **Predicted vs observed hospital-hours bias** (clocksync cached benchmark runs, 08-18 h, against `truth_model`,
+  39 non-reference tissues, 10,000 permutations of w/z among tissues):
+
+| n | design | r offset (p) | r log2 gain (p) | SD observed / predicted offset (h) | SD observed / predicted log2 gain |
+|---|---|---|---|---|---|
+| 80 | window | **-0.260 (0.936)** | **0.423 (0.003)** | 0.726 / 0.428 | 0.192 / 0.225 |
+| 40 | window | -0.302 (0.960) | 0.175 (0.143) | 0.808 / 0.428 | 0.188 / 0.225 |
+| 80 | full | -0.740 (1.000) | -0.050 (0.334) | 0.482 / 0.083 | 0.153 / 0.029 |
+| 40 | full | -0.420 (0.997) | 0.059 (0.166) | 0.451 / 0.083 | 0.160 / 0.029 |
+
+- **H459.1 FAIL; H459.2 PASS** (r 0.423, 18 % of the across-tissue variance of the window gain bias at n 80).
+- **Reading.** No registered reading fits exactly (median e_c 0.094 lies between the 0.05 and 0.10 thresholds;
+  H459.1 fails). Stated: the fixed relative amplitudes are adequate for most peripheral organs. Brain regions, testis,
+  muscle (and probably blood) depart enough (|w|/|z| 0.3-0.6; offset bias up to that many radians, about 1.1-2.3 h
+  at the worst window position) to matter when they are read under hospital hours. The ellipse explains part of the
+  gain bias under hospital hours. The offset bias is anti-correlated with the prediction, most strongly over the whole
+  day, where the predicted bias is small (SD 0.08 h) and the observed one is not (0.48 h). So clocksync's per-tissue
+  offset error against its own timed estimand has a source this first-order model misses.
+- **Post hoc (exploratory, not a test).** The host's own ellipse (precision-weighted mean w/z, |b| 0.033) does not
+  explain it: the host-corrected prediction still gives r -0.23 (window) and -0.63 (full) at n 80. Candidates not
+  examined: radial (donor-amplitude) host spread (it enters as z + w e^{-2i phi0}, opposite to the tangential term),
+  and the host being estimated from the elliptic tissues themselves beyond first order.
+- **Consequence for part 2.** A general compartment map is worth its cost for brain, testis and muscle compartments
+  (and single-cell / cross-species readings, A400c). The offset anomaly must be understood first: part 2's power stage
+  should simulate it (planted w at the GTEx values) before the method is changed.
+- Code: `exploratory/A459_waveform_ellipse/scripts/a459.py --stage timed`.
+<!-- src: paper/exploratory/A459_waveform_ellipse/output/timed/{tissues,bias,tests}.csv -->
