@@ -109,7 +109,7 @@ Divide phase readings by kappa (0.76-0.85, design-dependent; to be measured per 
 | 2.3 cell types within about an hour | spread 0.8-1.6 h | about 0.9-2.1 h | "within one to two hours" |
 | 4.5 psoriatic delay | core -0.96 h, 14 genes -1.51 h | larger if the paired readout is compressed alike | conservative; check the paired design under T1 or T2 |
 | 4.3, 4.6 phase bounds | 0.2-1.1 h; MDE 0.69 h | about 0.25-1.45 h; 0.8-0.9 h | state bounds in clock-time units |
-| 4.2 brain death, reordered | D_rho | a larger common line in ventilated donors (A456) compresses their pair phases more | possible artefact: T2 per group, registered, before the claim stands |
+| 4.2 brain death, reordered | D_rho | checked (§7): the common component is smallest in organ donors, and removing it does not restore the order | not affected |
 | 2.1, 3.1, 3.3, 4.1 volume and coupling | \|z\|, z2, psi | whole day: volumes recovered (slope 0.99); 08-18 h: about 15 % compressed | small; the common component also adds to shared rhythm in quiet compartments, a point for T2 |
 
 ## 6. Next
@@ -117,3 +117,66 @@ Divide phase readings by kappa (0.76-0.85, design-dependent; to be measured per 
 2. Build T2 (fast solver, block terms) and calibrate it in simulation before any real-data use.
 3. Register the brain-death check (D_rho with the common component removed), a follow-up to A456.
 4. Ledger wording for 1.4 and 2.3 once kappa is registered.
+
+## 7. Follow-up (2026-12-03, user: "My original question was about the method"): brain death, and cell-type readings without a timed check
+
+**Brain death is not affected** (`braindeath_common.py`; A317 inputs, 12 body tissues).
+- Common share of the pair covariance (median over draws): organ donors 0.136, ventilated post-mortem donors 0.242 (trace
+  0.211 vs 0.648). The common component is smallest in organ donors, not largest.
+- Arrangement rho against fast deaths, raw / with the common term removed: organ donors 0.057 / 0.052; post-mortem
+  0.678 / 0.748. Removing the component does not restore the order.
+- A component of the organ-donor size added to the fast-death arrangement, at the organ-donor design, leaves rho at a
+  median 0.871 (5-95 %: 0.606-0.937; 0.815 without it).
+- The reordered reading does not come from this mechanism.
+
+**What a wrong waveform does to cell-type readings.** Synthetic test (`sim_capture.py`): a target whose 14-gene loadings
+are a GTEx tissue profile, or the global waveform with random amplitude (log SD 0.3, 0.6) or acrophase (SD 1, 2 h)
+noise. Its template-free volume is held fixed. The comparison is with the correct-shape target, at n 40 and 80, at target
+coupling 0.6 and 0.3.
+
+| reading | whole day | 08-18 h |
+|---|---|---|
+| coupling (difference) | -0.086 to +0.037 | -0.088 to +0.047 |
+| own noise psi (ratio) | 0.96-1.46 (the ellipse goes into psi) | 0.97-1.16 |
+| volume z2 (ratio) | 0.73-1.24 | 0.73-1.38 |
+
+- **Coupling is preserved.**
+- **Volume moves either way.** The template's genes fall in two antiphase clusters (about 9 h and 21 h), so a shape
+  with more amplitude on the well-represented genes reads louder. "The template only deflates" is wrong.
+- **The capture share measures the departure, not its effect.** The share q = 1 - off-plane fraction^2 is recovered
+  untimed: median absolute error 0.005-0.006 in simulation; on GTEx, untimed against timed r 0.83 under 08-18 h (median
+  absolute difference 0.04); peripheral tissues median 0.97, brain regions down to 0.67 (`gtex_capture.csv`). But q
+  does not predict the sign of the volume error.
+
+**Method improvement: the template-free volume** (`Dataset.template_free`, clocksync d4c574d).
+- **What it reads.** The noise-corrected clock-gene variance explained by the host, over all 14 genes. It uses no
+  template amplitude or acrophase.
+- **Simulation** (`sim_free_volume.py`, ratio to the correct shape):
+
+| design and shapes | template-free volume | z2 |
+|---|---|---|
+| whole day, amplitude / acrophase / tissue profiles | 0.999-1.012 / 0.972-0.992 / 0.978-1.002 | 0.797-0.943 / 0.845-0.895 / 0.818-1.141 |
+| 08-18 h, amplitude changes | 0.955-1.050 | 0.847-1.005 |
+| 08-18 h, tissue profiles | 0.731-1.126 | 0.741-1.396 |
+| 08-18 h, acrophase changes | 0.827-0.943 | 0.823-0.961 |
+
+- **Precision.** Median robust CV 0.10-0.11 against 0.14-0.23 over the whole day; 0.19-0.25 against 0.21-0.30 under
+  08-18 h.
+- **GTEx whole day, against a timed volume from all 14 genes:** r 0.980 against 0.967 for z2; median absolute log2
+  difference 0.244 against 0.304 (`gtex_free_volume.py`).
+- **What it fixes.** Over a whole day it removes the template from the volume reading. Under hospital hours it removes
+  the relative-amplitude part, which was the open question for cell types, and halves the extremes.
+- **What remains.** Acrophase changes still move any volume read under hospital hours: a gene peaking at the edge of
+  the sampled hours is not seen. That is a design limit.
+- **Offsets.** Under hospital hours they stay template-dependent (bracket). Cell types sharing a shape cancel in their
+  relative offsets.
+
+**Consequences for the compass (proposed).**
+- Volume or own-noise differences of 2-fold or more cannot come from the template:
+  - lymphocytes;
+  - cancer cells' z2 near 0;
+  - psi 1.7-6.9 times the fibroblasts' (T32).
+- A difference of about 30 % between compartments of different classes is within the template's range, so read it with
+  `template_free` before it is a claim. Between compartments of one class (tumour against normal fibroblasts, 0.685) the
+  shape is shared and the relative volume is not moved.
+- Coupling claims are unaffected.

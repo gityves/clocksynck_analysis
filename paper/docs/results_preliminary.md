@@ -11936,3 +11936,28 @@ Proposal and tables: `docs/READOUT_CONSISTENCY_2026-12-03.md`.
   - Tests T1 (kappa per design), T2 (rotation test) and T3 (host invariance) are proposed in the document.
 - Code: `exploratory/readout_consistency_2026-12-03/scripts/{host_blocks_gtex,compression_iv_gtex,nonclock_adjust_gtex,common_factor_gtex,common_factor_import,sim_common_factor,summaries}.py`.
 <!-- src: paper/exploratory/readout_consistency_2026-12-03/output/{compression_iv,host_blocks_summary,nonclock_adjust_summary,summaries,common_factor_summary,common_factor_boot,common_factor_import,sim_common_factor}.csv -->
+
+## Readout consistency, follow-up (run 2026-12-03; EXPLORATORY, NOT REGISTERED, user-authorised GTEx tests and simulations): brain death not affected by the common component; template mismatch leaves coupling, moves volume either way; a template-free volume (clocksync `Dataset.template_free`) removes the relative-amplitude effect
+
+Details and tables: `docs/READOUT_CONSISTENCY_2026-12-03.md` §7.
+- **Brain death (A317 inputs).** Common share of the pair covariance: organ donors 0.136, post-mortem donors 0.242.
+  - Arrangement rho, raw / common term removed: organ donors 0.057 / 0.052; post-mortem 0.678 / 0.748.
+  - A common component of the organ-donor size on the fast arrangement leaves rho at a median 0.871 (5-95 %:
+    0.606-0.937).
+  - The A317 reordering is not this mechanism.
+- **Template mismatch (simulation, GTEx tissue profiles and random amplitude or acrophase noise; template-free volume
+  held fixed).**
+  - Coupling moves -0.088 to +0.047.
+  - psi 0.96-1.46 (whole day) and 0.97-1.16 (08-18 h).
+  - z2 0.73-1.24 and 0.73-1.38, in either direction.
+- **Capture share q.** Recovered untimed: median absolute error 0.005-0.006 in simulation. GTEx untimed vs timed r 0.825
+  under 08-18 h (0.557 over the whole day, where the statistic uses one host axis); median absolute difference
+  0.033-0.039.
+- **Template-free volume.**
+  - Whole day, ratio to the correct shape 0.972-1.012 for every shape (z2 0.797-1.141), with lower noise.
+  - 08-18 h: relative-amplitude changes 0.955-1.050 (z2 0.847-1.005); tissue profiles 0.731-1.126 (z2 0.741-1.396);
+    acrophase changes 0.827-0.943 (design limit).
+  - GTEx whole day against the timed 14-gene volume: r 0.980 vs 0.967; median absolute log2 difference 0.244 vs 0.304.
+- clocksync: `Dataset.template_free` (d4c574d), with tests.
+- Code: `exploratory/readout_consistency_2026-12-03/scripts/{braindeath_common,sim_capture,gtex_capture,sim_free_volume,gtex_free_volume}.py`.
+<!-- src: paper/exploratory/readout_consistency_2026-12-03/output/{method_answer_summary,braindeath_groups,braindeath_sim,sim_capture,gtex_capture,sim_free_volume,gtex_free_volume}.csv -->
