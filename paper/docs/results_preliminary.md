@@ -11652,3 +11652,13 @@ Rematched sets: |RIN SMD| over matched cells <= 0.093 (A381 metabolic 0.109, bor
   held state. A revision needs a criterion that separates them (e.g. R_reset above its null and above R_frozen).
 - Code: `exploratory/A457_reset_intubation/scripts/score_a457.py --stage power_b`.
 <!-- src: paper/exploratory/A457_reset_intubation/output/power_b.csv -->
+
+## A457c power stage (run 2026-12-03; simulated phases only; one run, 7 min): decidable: power 1.00 at R_reset 0.30 (0.90 at 0.15), false passes 0.054 (wall only) and <= 0.014 under every frozen truth
+
+- Pass rate (1000 replicates, wall component 0.17): reset 0 -> 0.054, 0.15 -> 0.898, 0.20 -> 0.994, 0.30 and 0.40 ->
+  1.000; frozen 0.15 / 0.30 / 0.40 -> 0.014 / 0.000 / 0.000.
+- Descriptive "held" reading: 0.046 under wall only, 0.93-1.00 under frozen truths, <= 0.017 under reset truths: the two
+  models are separated in both directions.
+- Next: scrambled-input code check, then the one scoring run.
+- Code: `exploratory/A457_reset_intubation/scripts/score_a457.py --stage power_c`.
+<!-- src: paper/exploratory/A457_reset_intubation/output/power_c.csv -->

@@ -14862,3 +14862,4 @@ truth. Decidable if power >= 0.8 at true R_reset 0.30 and the pass rate under tr
 intensive care. FAIL (decidable) with the "held" reading: the clock state is held since intubation (consistent with the
 clock-shaped line of A456). FAIL with neither: no state timed by intubation of at least about 0.2 alignment.
 **Code.** `score_a457.py --stage power_c | check | score` (A457 folder); outputs `power_c.csv`.
+**A457c power note (2026-12-03; `A457_reset_intubation/output/power_c.csv`).** Decidable: power 1.00 at R_reset 0.30 (0.898 at 0.15); false passes 0.054 (wall only), 0.014 / 0.000 / 0.000 under frozen 0.15 / 0.30 / 0.40; the descriptive "held" reading 0.93-1.00 under frozen truths and <= 0.017 under reset truths. Next: code check, then scoring.

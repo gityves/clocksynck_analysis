@@ -14,11 +14,11 @@ hour of death and ventilation time recorded), simulated phases: each donor's pha
 probability p_r, from the wall model with probability p_w, else uniform, with von Mises noise of mean resultant A = 0.8
 around the model angle; p_r = R_reset / A, p_w = 0.17 / A (the observed wall alignment). True R_reset 0, 0.15, 0.20, 0.30,
 0.40; 1000 replicates each; one set of 2000 permutations and 2000 bootstrap resamples shared by all replicates.
-Decidable if power >= 0.8 at true R_reset 0.30. Stage `power_b` (A457b, criterion (i) only): the same simulation plus a\nfrozen truth (R 0.30); decidable if power >= 0.8 at 0.30 and the pass rate under wall-only and frozen truths <= 0.075.\nStages `check`, `score`: not yet implemented.
+Decidable if power >= 0.8 at true R_reset 0.30. Stage `power_b` (A457b, criterion (i) only): the same simulation plus a\nfrozen truth (R 0.30); decidable if power >= 0.8 at 0.30 and the pass rate under wall-only and frozen truths <= 0.075.\nStage `power_c` (A457c: (i) and R_reset > R_frozen; frozen\ntruths 0.15 / 0.30 / 0.40; all false-pass rates <= 0.075). Stages `check`, `score`: not yet implemented.
 Aggregates only (GTEx controlled access).
 
-    python score_a457.py --stage power | power_b
-Outputs (`../output/`): power.csv, design.csv, power_b.csv.
+    python score_a457.py --stage power | power_b | power_c
+Outputs (`../output/`): power.csv, design.csv, power_b.csv, power_c.csv.
 """
 import argparse
 import sys
@@ -137,9 +137,44 @@ def stage_power_b():
     print(p.round(3).to_string(index=False))
 
 
+def stage_power_c():
+    """A457c: (i) R_reset above its Delta-permutation q95 and (ii') R_reset > R_frozen; descriptive "held" reading."""
+    t0 = time.time()
+    t, d = design()
+    n = len(t)
+    rng = np.random.default_rng(SEED + 2)
+    perm = np.array([rng.permutation(n) for _ in range(N_PERM)])
+    kap = kappa_for(A_NOISE)
+    a_wall, a_reset, a_frozen = W * t, W * d, W * (t - d)
+    a_frozen_perm = W * (t[None, :] - d[perm])
+    truths = [("reset", r, a_reset) for r in TRUE_RESET] + [("frozen", r, a_frozen) for r in (0.15, 0.30, 0.40)]
+    rows = []
+    for kind, rr, a_true in truths:
+        p_r, p_w = rr / A_NOISE, R_WALL / A_NOISE
+        out = []
+        for _ in range(N_REP):
+            u = rng.random(n)
+            base = np.where(u < p_r, a_true, np.where(u < p_r + p_w, a_wall, rng.uniform(0, 2 * np.pi, n)))
+            phi = base + rng.vonmises(0.0, kap, n)
+            r_res, r_fro = R(phi, a_reset), R(phi, a_frozen)
+            q_res = np.quantile(R(phi[None, :], a_reset[perm]), 0.95)
+            q_fro = np.quantile(R(phi[None, :], a_frozen_perm), 0.95)
+            out.append(((r_res > q_res) and (r_res > r_fro), (r_fro > q_fro) and (r_fro > r_res), r_res, r_fro))
+        o = np.array(out, float)
+        rows.append(dict(truth=kind, true_R=rr, p_true=p_r, p_wall=p_w, mean_R_reset=o[:, 2].mean(),
+                         mean_R_frozen=o[:, 3].mean(), pass_rate=o[:, 0].mean(), held_reading_rate=o[:, 1].mean()))
+        print(f"{kind} {rr:.2f}: pass {o[:, 0].mean():.3f}, held {o[:, 1].mean():.3f} ({time.time() - t0:.0f}s)", flush=True)
+    p = pd.DataFrame(rows)
+    pw = p.query("truth == 'reset' and true_R == 0.30").pass_rate.iloc[0]
+    t1 = max(p.query("truth == 'reset' and true_R == 0.0").pass_rate.iloc[0], p.query("truth == 'frozen'").pass_rate.max())
+    p["decidable"] = bool(pw >= 0.8 and t1 <= 0.075)
+    p.to_csv(OUT / "power_c.csv", index=False)
+    print(p.round(3).to_string(index=False))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--stage", choices=["power", "power_b", "check", "score"], required=True)
+    ap.add_argument("--stage", choices=["power", "power_b", "power_c", "check", "score"], required=True)
     a = ap.parse_args()
     limit_threads(4)
     OUT.mkdir(parents=True, exist_ok=True)
@@ -147,6 +182,8 @@ def main():
         stage_power()
     elif a.stage == "power_b":
         stage_power_b()
+    elif a.stage == "power_c":
+        stage_power_c()
     else:
         raise SystemExit("check and score follow if H457b is decidable")
 
