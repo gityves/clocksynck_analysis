@@ -14876,3 +14876,40 @@ estimated kappa_0 median 23.6, phibar 7.4-17.9 h), against the spec's "absolute 
 **Changes (post hoc to the check, blind to GTEx):** max_iter 500 -> 2000; scoring proceeds; hypotheses, design and margins
 unchanged. Host-phase readouts stay descriptive.
 **A457c scored (2026-12-03; `A457_reset_intubation/output/tests_c.csv`).** H457c FAIL (decidable), no held reading: R_reset 0.010, R_frozen 0.036 (q95 0.10), R_wall 0.179. Details in RP.
+
+## A459 (2026-12-03, user: "yes, register A459 and start with the timed check", after the question whether the fixed relative amplitudes of the waveform can be avoided or tested (mouse ellipse, A400c); staged: part 1 timed check (one run), part 2 general compartment map (power stage, then one scoring run; its details fixed in a dated note after part 1, before any part 2 fit); **NOT BLIND**: A400c (mouse, human waveform: ellipticity 0.125 core, 0.173 on 14 genes; mouse waveform 0.055), A139 (acrophase refit fails at 08-18 h, n 80), the figure 1 benchmarks' summaries and per-tissue clocksync errors against the SVD truth (`gtex_benchmark{,_40}/{summary,tissues}.csv`, shown in presentation R1.2), `truth_model.csv` (conformal timed loadings z); **BLIND**: every anti-conformal timed loading w, ellipticity, F-test, predicted bias, and every per-tissue error against `truth_model`): does the fixed waveform make GTEx tissue clock states elliptic, and does that ellipticity explain clocksync's per-tissue error under hospital hours?
+
+**Rationale.** If a compartment's gene loadings differ from the waveform (relative amplitudes or acrophases), its projected
+state is a general linear map of the clock state: in complex notation beta = mu + z f + w conj(f) (w = 0: circle). A
+conformal fit on a host f with centred values h over the sampled donors returns z_hat = z + w rho, with
+rho = conj(mean h^2) / mean |h|^2 (|rho| <= 1; rho -> 0 over the whole day, -> -e^{-2i phi0} on a narrow arc at phi0).
+Offset bias up to |w|/|z| rad, gain bias up to +-|w|/|z|, window-dependent.
+
+**Part 1 data.** GTEx fast deaths (Hardy 1-2), the 40 tissues of `gtex_benchmark_40` (>= 20 fast deaths 08-18 h); clock-plane
+states beta from `clocksync.Dataset(...).data` with the global GTEx waveform (as `model_truth` of the benchmark).
+**Estimands (per tissue).** Real lstsq of beta on [1, cos Wt, sin Wt] (t = time of death); C = c_cos, S = c_sin as complex
+numbers; z = (C - iS)/2, w = (C + iS)/2. Ellipticity e = |w|/|z|, noise-corrected e_c = sqrt(max(0, |w|^2 - tr cov w))/|z|
+(OLS covariance); 90 % donor-bootstrap interval (500). Test of w = 0: F-test of the unconstrained against the conformal model
+(both coordinates pooled, equal variance; 2 and 2n - 6 df), BH over the 40 tissues.
+**Predicted window bias.** rho_k from the hours of the tissue's fast deaths in 08-18 h (h = e^{iWt} centred); predicted
+offset bias arg(1 + rho_k w_k / z_k)/W and log2 gain bias log2|1 + rho_k w_k / z_k|, both centred over tissues.
+**Observed window bias.** clocksync's cached benchmark runs (`gtex_benchmark_40/runs/clocksync_n{80,40}_window_*.pkl`):
+per draw, estimates and `truth_model` centred over the tissues of the draw; per tissue, mean error over the 10 draws.
+**H459.1 (primary).** n 80 window, 39 non-reference tissues: Pearson r between predicted and observed offset bias > 0,
+one-sided p < 0.05 against 10,000 permutations of w_k/z_k among tissues (rho_k kept). **H459.2:** the same for the log2
+gain bias. Secondary, descriptive: n 40; the full design (rho from all fast deaths' hours; fast deaths are not uniform
+over the day); variance of observed bias explained.
+**Descriptive.** e and e_c per tissue, number with BH q < 0.05, median e_c; e_c with the tissue's own GTEx waveform
+(`cs.gtex(tissue)`; fitted on the same deaths, conformal by construction: a sanity floor, not a test).
+**Readings.** Median e_c >= 0.10 and H459.1 PASS: the waveform mismatch biases hospital-hours offsets measurably in GTEx;
+part 2 proceeds. Median e_c < 0.05: the fixed relative amplitudes are adequate for human bulk tissues; part 2 is still run
+for the single-cell / cross-species cases (A400c) but its GTEx gain is expected to be small. H459.1 FAIL with e_c >= 0.10:
+ellipticity exists but other errors dominate the window bias (host estimation, radial spread).
+
+**Part 2 (outline).** Compartment map Z_k general (z_k, w_k) in the factor model, anchors conformal (the gauge); z and w are
+separable without times when the host has spread both along the arc (identifies z - w e^{-2i phi0}) and across it
+(donor amplitude spread; z + w e^{-2i phi0}). Stages: (a) simulations at the benchmark design with planted w (power,
+conditioning against the host minor/major ratio, type I of the LR test of w_k = 0 by parametric bootstrap); (b) the
+benchmark draws, paired against clocksync as A458 (window n 80 primary, offset margin 0.25 h). Thresholds fixed in the
+dated note.
+**Code.** `paper/exploratory/A459_waveform_ellipse/scripts/a459.py --stage timed`; outputs `output/timed/`.
