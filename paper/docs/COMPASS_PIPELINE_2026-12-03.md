@@ -1,0 +1,64 @@
+# The compass pipeline (`clocksync.compass`), first version (2026-12-03)
+
+**Status.** Software, not a result. Built on the user's decisions of 2026-12-03 (unified pipeline). Software checks on
+already-scored public data only (`exploratory/compass_2026-12-03/`); no paper number is re-read here. Porting the
+paper's results through the pipeline is the next step, done with the user, and its flag audit is to be registered
+first.
+
+## What a user calls
+`cs.compass(data, donor, compartment, *, samples, donors, layer, gene_ids, values, lengths, species, stratum, tissue,
+anchors, sampling, groups, levels, pairs, controls, covariates, adjust, reference, margins, per_donor, mode, seed,
+n_jobs, out_dir)` returns a `Compass` with `pattern`, `shared`, `reading`, `comparison`, `arrangement`, `pairs`,
+`donors`, `flags`, `limits`, `summary()` and `to_dir()`. Supported inputs are listed in the clocksync README.
+
+## Stages and the statistic behind each
+
+| stage | verdict | statistic | when negative |
+|---|---|---|---|
+| 1 pattern | clock-shaped / not detected | signed coherence C, per-gene permutations within strata (the L1 test) | smallest clock detected in >= 80 % of injections (global units + brain cortex / lung / liver) |
+| 1b shared state | two-dimensional / undecided | iota from anchor cross pseudo-covariances (own and counting noise drop out); reference: a clock at the declared design | undecided is stated as a limit |
+| 2 shared time | gate passes / fails | `Dataset.gate` | smallest shared clock the gate detects; nothing further is read |
+| 3 reading | coupling, amplitude, offset, psi, template-free volume, capture | `Dataset.fit`, `Dataset.template_free` | flags: boundary, loading below noise, capture < 0.8, no pattern |
+| 4 comparison | detached / quieter / noisier / shifted (and their opposites), steady, undecided | `Dataset.contrast` (arm host prior, host gate per arm), Holm over the four axes, companions on the same permutations, TOST within margins | excluded regions per axis |
+| 4 arrangement | reordered / kept or undecided / not testable | circular correlation of arm offsets against label permutations; not testable when the reference compartments share one phase (spread < 1 h, the pair-phase rule) | |
+| 4 robustness | robust to shape / fragile | every call re-read with plausible GTEx shapes (A460 set minus brain, testis, blood; k-medoids in fast mode) | fragile calls flagged |
+| 4 channels | flags | host anisotropy per arm (bound on an offset bias: 0.30 x the anisotropy difference, A459 upper peripheral ellipticity), spread ratio for psi calls, template-free amplitude ratio against the template's | |
+| 5 donors | phase, amplitude per donor | declared-window centre (radius from the tangential spread, side from mid-window) | flag: window-dependent; gauge of the reference anchor |
+
+Defaults: margins d* +-0.10, amplitude ratio 0.8-1.25, offset +-1 h; covariates matched 1:1 within stratum when the
+standardised difference (numbers) or total-variation distance (categories) exceeds 0.25, the pooled estimates kept.
+
+## Units of the bounds
+1 global unit is the clock-plane amplitude of the global GTEx waveform (its tissues' mean lam is 1). Tissue sizes are
+the norms of the tissue waveforms' log amplitudes over the global one (`reference_sizes`): brain cortex 0.51, lung
+1.06, liver 1.80, whole blood 0.20. (The index entry `lam_ref` is a projected radius that includes noise, not a size.)
+
+## Anchors
+`anchors="auto"` reproduces the paper's primary rule for a new dataset: families (mapping, Cell Ontology label, name,
+markers), then the A17 selection on the shipped learning table (17 studies, 13 tissue groups). Leaving the target's
+own study out, it reproduces the frozen paper anchors in 68 of 70 targets (islets: endothelial and stellate differ).
+For a paper dataset whose study is in the table, the selection includes that study and can differ (heart DCM:
+endothelial in place of neuron); the migration will use the frozen table.
+
+## Mouse waveform (shipped, not a default)
+Fitted on Deota 2023 (ad libitum, 382 samples), Wolff 2023 (180) and Manella 2021 controls (72), group = study x tissue.
+Leave-one-study-out fits differ from it by 0.07-0.28 h in median acrophase (SD of log amplitude ratio 0.04-0.13);
+the human GTEx waveform differs by 0.77 h (0.36). Zhang 2014 (downloaded, `zhang2014/PROVENANCE.md`) is kept for the
+organ-size table and a held-out check. Using it as the mouse default needs a registered validation.
+Source: `exploratory/compass_2026-12-03/output/mouse_waveform/loso.csv`.
+
+## Software checks (fast mode; `exploratory/compass_2026-12-03/output/<name>/`)
+| example | configuration | check |
+|---|---|---|
+| tpm | GSE233242 TPM matrix + sample sheet, transcript lengths, pairs tumour / normal, per-donor time | per-donor phase vs recorded resection hour: Spearman 0.585, median error 1.28 h (V25.5 arc order: 0.558, 1.12 h) |
+| arrays | GSE205155 Agilent log2 probes + sample sheet, pairs dermis / epidermis, stratum subject | paired offset -1.52 h (paper's untimed reading -1.58 h, ledger 1.4) |
+| table | heart DCM pseudobulk + donor table, companions, covariate matching | every stage runs: 7 of 9 compartments patterned, gate passes, age unbalanced (0.46) so 36 matched donors; no call in fast mode; arrangement kept (rho 0.90, p 0.96) |
+| cells | GSE144735 h5ad (27,414 cells), author labels joined with sample type | cells path: 82 pseudobulks from 6 patients; gate fails, excluded a shared clock >= 1.5 global units |
+
+## Known limits of this version
+- Real-shape null at the user's design (layer 3 of the robustness plan) is not implemented; the bracket and the
+  channel flags stand in for it.
+- The shape bracket changes the template of every compartment, not only the target's (A460 changed the target's).
+- Cell Ontology route uses labels (CELLxGENE `cell_type`), not the ontology graph.
+- Per-donor phases are in the reference anchor's gauge; mouse data use the human waveform by default.
+- Gene-set companions (genome-wide) and the PER1 / trio drop with its null are not yet in the pipeline.
