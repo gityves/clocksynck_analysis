@@ -11686,11 +11686,15 @@ Rematched sets: |RIN SMD| over matched cells <= 0.093 (A381 metabolic 0.109, bor
 
 GTEx fast deaths, 40 tissues, global GTEx waveform; beta = mu + z e^{iWt} + w e^{-iWt} on the time of death.
 - **Ellipticity.** Median noise-corrected e_c 0.094; w != 0 at BH q < 0.05 in 8 of 40 tissues: testis 0.599, brain
-  (hippocampus 0.396, caudate 0.373, frontal cortex 0.338, nucleus accumbens 0.332, cortex 0.301, putamen 0.298) and
+  (hippocampus 0.396, caudate 0.373, nucleus accumbens 0.332, frontal cortex 0.338, cortex 0.301, putamen 0.298) and
   skeletal muscle 0.295 (q 0.008; the benchmark's reference tissue). Also high but not significant: whole blood 0.565,
-  spinal cord 0.429, amygdala 0.341 (q 0.065). Peripheral organs (adipose, arteries, heart, liver, kidney, skin, lung,
-  thyroid, nerve, oesophagus, colon sigmoid, breast, prostate, stomach, pituitary): e_c 0.00-0.10, upper 90 % bounds
-  0.17-0.32 (0.78 stomach, 42 donors). The tissue's own GTEx waveform gives e_c 0.00-0.17 (median 0.00, sanity floor).
+  spinal cord 0.429, amygdala 0.341 (q 0.065). e_c <= 0.10 in 20 tissues (subcutaneous and visceral adipose, aorta, both
+  heart samples, liver, kidney, both skin sites, lung, thyroid, tibial nerve, oesophagus junction and muscularis, colon
+  sigmoid, breast, prostate, stomach, pituitary, cerebellar hemisphere); 0.10-0.27, none at q < 0.05: tibial artery 0.102,
+  cerebellum 0.123, oesophagus mucosa 0.169, adrenal 0.177, coronary artery 0.228, substantia nigra 0.244, hypothalamus
+  0.247, transverse colon 0.250, anterior cingulate 0.269. Upper 90 % bounds
+  of the peripheral organs 0.17-0.34 (kidney 0.50, 41 donors; stomach 0.78, 42 donors). The tissue's own GTEx waveform
+  gives e_c 0.00-0.17 (median 0.00, sanity floor).
 - **Predicted vs observed hospital-hours bias** (clocksync cached benchmark runs, 08-18 h, against `truth_model`,
   39 non-reference tissues, 10,000 permutations of w/z among tissues):
 
