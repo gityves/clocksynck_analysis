@@ -11808,7 +11808,7 @@ unchanged). Neither changes the verdict.
 
 - **Best case for cancer cells:** lung profile, C 0.489 (fibroblasts 0.807). The excluded profiles (descriptive) also
   keep the deficit: whole blood 0.488 / testis 0.491 for cancer cells, D_alt1 >= 0.317, D_alt2 >= 0.260; brain
-  profiles lower both units.
+  profiles lower fibroblast C (0.710-0.758) and leave cancer cells at 0.342-0.436.
 - **Per cancer (max over P):** the near-zero cancers stay low: COAD 0.016 -> at most 0.183 (lung profile), BLCA
   -0.070 -> 0.188, HNSC 0.101 -> 0.270; coherent cancers stay coherent (ESCA 0.812 -> 0.876, LUAD 0.732 -> 0.775).
 - **Tipping point (check 3):** fibroblast C under random template amplitude distortions (50 draws per sigma) stays
