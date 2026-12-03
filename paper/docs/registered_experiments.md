@@ -14954,3 +14954,31 @@ anti-conformal, coupled-but-reshaped component?), stress test as stage 2, tippin
 fibroblast-like coherence to the cancer-cell value, with the out-of-plane loss of a gene-level amplitude mismatch
 simulated, not only the ellipse). Rules in the stage-3 note.
 **Code.** `paper/exploratory/A460_shape_robustness/scripts/a460.py --stage gtex | psoriasis | cancer`.
+
+### A460 stage 2 note (2026-12-03, after stage 1 (V460.1 FAIL, so no general-map verdict), before any psoriasis state is read under an alternative waveform or a planted shape)
+**Data.** A347 psoriasis: the 9 gated discovery series (465 pairs), A347 loaders and weights (1/se^2 on the global
+waveform, fixed across alternatives); readouts core loop (decides) and 14 genes. A347 atopic dermatitis (8 series):
+descriptive comparison. Observed (NOT BLIND): core -0.958 h, 14 genes -1.507 h (A347 `families.csv`).
+**Check 2, stress test.** Alternatives S_amp (primary): relative amplitudes of each of the 58 non-global entries of the
+GTEx clock file (tissues and organ groups) and of the mouse (A400c `c_waveforms.csv`: GTEx amplitudes x
+exp(log_rel_amp_mouse_minus_gtex)), the global acrophases kept: the user's question is relative amplitude. Each
+alternative is shape-normalised on the readout's genes (complex loadings u' divided by the least-squares scalar c of u'
+on the global u). Lesional states are projected with the alternative, non-lesional states with the global waveform, each
+with the A347 projector rule (gene weights from the pair's pooled median counts). Statistic: A347 pooled offset and its
+one-sided swap p (2000 swaps, stream [460, 2]). Each alternative's implied ellipticity e_alt = |w|/|z| of the 2 x 2 map of
+its loadings on the global plane (unweighted least squares). Descriptive: S_full (amplitudes and acrophases of each
+GTEx entry, shape-normalised) and the shared reading (both levels with the alternative).
+**Verdict (core).** ROBUST if in >= 90 % of S_amp the delay keeps p < 0.05 and offset <= -0.479 h (half the observed);
+FRAGILE if > 10 % fail either condition, listing which; reported for 14 genes too.
+**Check 3, tipping point.** Synthetic lesions built from the real non-lesional states of each pair: beta* = beta_nl +
+r conj(beta_nl) (same r in every series: one lesion shape in the waveform's absolute frame); the pooled offset of beta*
+against beta_nl (A347 weights, `ccorr` normalisation) on a grid |r| 0-1 (step 0.01) x arg r (72 steps). r* = smallest
+|r| whose worst orientation reaches the observed delay (core -0.958 h; 14 genes -1.507 h). Also the analytic r* =
+sin(|delay| W) / |rho| at the timed GTEx window |rho| 0.78 and at the bound 1, since stage 1 showed that the data-based
+anisotropy understates rho. Comparison: share of the 40 A459 tissues with e_c >= r*, and of the S_amp alternatives with
+e_alt >= r*.
+**Readings.** ROBUST and r* above every GTEx e_c (0.60): a wrong relative amplitude cannot plausibly produce the
+psoriatic delay. ROBUST but r* within the GTEx range: robust to every observed human tissue shape, though a lesion shape
+as extreme as the elliptic tissues remains possible in principle; stated as such. FRAGILE: the delay depends on the
+lesion's waveform shape; claim 4.5 is downgraded until a lesion waveform is measured (timed lesional biopsies).
+**Code.** `a460.py --stage psoriasis`; outputs `output/psoriasis/`.
