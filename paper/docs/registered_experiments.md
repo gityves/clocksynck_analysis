@@ -14810,3 +14810,37 @@ intensive care (a reset at intubation, running since); with the descriptive rese
 it dominates. FAIL (decidable): no reset at intubation of at least about 0.2 alignment; descriptive models as A457.
 **Code.** `score_a457.py --stage power_b | check | score` (A457 folder); outputs `power_b.csv`.
 **A457b power note (2026-12-03; `A457_reset_intubation/output/power_b.csv`).** Power 1.00 at R_reset 0.30, type I 0.052 (wall only), but 0.185 false passes under the frozen truth (threshold 0.075): not decidable, not scored (registered stop). Details in RP.
+
+## A458 (2026-12-03, user: "Can you test the performance of the alternative in GTEX around the hospital hours?", spec `docs/alternative_method/clocksync_spec.pdf` §6; written before scoring; staged: code check on simulations from the model, then one scoring run; **NOT BLIND**: every row of the figure 1 benchmark (`results/figure_1/output/method/gtex_benchmark/summary.csv`: clocksync window n 80 median |log2 amplitude error| 0.182, |offset error| 0.30 h; timed oracle window 0.281 / 0.69 h; CHIRAL 0.150 / 0.42 h); **BLIND**: every estimate of the one-step model on GTEx): does the one-step NB likelihood with a latent host phase recover tissue relative amplitudes and phase offsets from hospital-hours deaths as well as the two-step clocksync?
+
+**Model (spec §6, fixed now).** log mu_ikg = log N_ik + s_ik + m_kg + A_g a_k r_i cos(phi_i + theta_k + delta_ik - psi_g),
+X_ikg ~ NB(mu, alpha_g). A_g, psi_g: the benchmark's cross-fitted GTEx waveform of the draw (as clocksync's runs). Host phase
+phi_i ~ vM(phibar, kappa_0) and own deviation delta_ik ~ vM(0, kappa_k), both on the same 96-point grid (0.25 h), so the inner
+sum over delta is a circular convolution and the marginal likelihood is exact on the grid. Free: a_k (log), theta_k, kappa_k
+(log), kappa_0 (log), phibar, r_i (log, mean 0), s_ik, m_kg, alpha_g (log). Anchor: Muscle - Skeletal (a = 1, theta = 0), as
+the benchmark's reference. Fit: L-BFGS on log L (float64), at most 500 iterations; start a_k = 1, theta_k = 0, kappa_k = 4,
+kappa_0 = 1, m_kg and s_ik from per-sample log fractions; four starts of phibar (0, 6, 12, 18 h), the highest log L kept.
+Estimands: relative amplitude a_k and offset theta_k (h; positive = the tissue's clock reads later, the benchmark's
+convention), both reference-free over tissues (`evaluate.tissue_errors`). Descriptive: kappa_k (and R_k = I1/I0), posterior
+mean host phase per donor (aggregates only: median error after the best rotation, no reflection), runtime, convergence.
+
+**Design.** The figure 1 benchmark exactly (`compute_gtex_benchmark.py`): eight tissues, fast deaths, the same donor draws
+(seeds), n 10 / 20 / 40 / 80, 10 draws per n, designs `window` (08-18 h, primary) and `full` (secondary); truth = rank-1
+complex SVD of timed cosinors on all fast deaths (`truth.csv`). Clocksync's errors are recomputed from its cached runs for
+paired comparisons.
+
+**H458.1 (primary, window, n 80).** Per draw, the median over the seven non-reference tissues of |offset error| (and of
+|log2 amplitude error|), one-step minus clocksync; mean over the 10 draws with a draw-bootstrap 95 % interval (2000
+resamples). Offset: BETTER if the upper bound < 0; NON-INFERIOR if the upper bound < 0.25 h; WORSE if the lower bound > 0;
+otherwise inconclusive. Amplitude: same with margin 0.05 log2.
+**H458.2 (secondary).** The same contrast at n 10, 20, 40 (window) and at every n of the full design; failure rate (as the
+benchmark: |log2 error| > 0.5 or |offset error| > 2 h). Descriptive, no multiplicity claim.
+**Code check (before scoring).** Data simulated from the model at the window design (n 80, eight tissues, GTEx waveform,
+planted offsets and gains, kappa_0 so that phases span about 10 h): recovery of theta_k within 0.5 h and log a_k within 0.1
+in the median over 5 simulations; the sign convention checked against `csvd_tissues` on the simulated times. Fail ->
+fix and note here before scoring.
+**Readings.** BETTER / NON-INFERIOR on both: the one-step model is a valid alternative for hospital-hours data (it could
+replace Step 1-2 for the tissue estimands; runtime decides). WORSE: the two-step projection + EM stays the estimator. The
+spec states that both "should agree on GTEx": agreement is read from the per-tissue estimates (Pearson of offsets, log2
+amplitudes, one-step vs clocksync, descriptive).
+**Code.** `paper/exploratory/A458_onestep_likelihood/scripts/{onestep.py,score_a458.py}`; outputs in `output/`.
