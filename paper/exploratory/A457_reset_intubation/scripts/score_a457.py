@@ -14,11 +14,11 @@ hour of death and ventilation time recorded), simulated phases: each donor's pha
 probability p_r, from the wall model with probability p_w, else uniform, with von Mises noise of mean resultant A = 0.8
 around the model angle; p_r = R_reset / A, p_w = 0.17 / A (the observed wall alignment). True R_reset 0, 0.15, 0.20, 0.30,
 0.40; 1000 replicates each; one set of 2000 permutations and 2000 bootstrap resamples shared by all replicates.
-Decidable if power >= 0.8 at true R_reset 0.30. Stage `power_b` (A457b, criterion (i) only): the same simulation plus a\nfrozen truth (R 0.30); decidable if power >= 0.8 at 0.30 and the pass rate under wall-only and frozen truths <= 0.075.\nStage `power_c` (A457c: (i) and R_reset > R_frozen; frozen\ntruths 0.15 / 0.30 / 0.40; all false-pass rates <= 0.075). Stages `check`, `score`: not yet implemented.
+Decidable if power >= 0.8 at true R_reset 0.30. Stage `power_b` (A457b, criterion (i) only): the same simulation plus a\nfrozen truth (R 0.30); decidable if power >= 0.8 at 0.30 and the pass rate under wall-only and frozen truths <= 0.075.\nStage `power_c` (A457c: (i) and R_reset > R_frozen; frozen\ntruths 0.15 / 0.30 / 0.40; all false-pass rates <= 0.075). Stage `check`: host phases permuted over donors through the\nscoring path, no value printed. Stage `score` (A457c): primary, ventilation bands (< 48, 48-96, > 96 h), onset-interval\nsensitivity, period scan (20-28 h, max against 500 permutations).
 Aggregates only (GTEx controlled access).
 
-    python score_a457.py --stage power | power_b | power_c
-Outputs (`../output/`): power.csv, design.csv, power_b.csv, power_c.csv.
+    python score_a457.py --stage power | power_b | power_c | check | score
+Outputs (`../output/`): power.csv, design.csv, power_b.csv, power_c.csv, tests_c.csv, tau_scan_c.csv.
 """
 import argparse
 import sys
@@ -172,6 +172,88 @@ def stage_power_c():
     print(p.round(3).to_string(index=False))
 
 
+def organ_donor_host():
+    """Host phases of the organ donors (12 A317 tissues, all anchors, fitted on these donors only), with t, Delta and
+    the onset interval DTHCODD, aligned by donor (memory only)."""
+    import clocksync as cs
+    T = H.Tissues(0, 0)
+    ph = gtex.phenotypes(["COHORT", "DTHVNTD", "DTHVNTDU", "DTHCODD", "DTHCODDU"]).reindex(T.donors)
+    hour = lambda v, u: pd.to_numeric(ph[v].where(ph[u].astype(str).str.lower().str.startswith("hour")),  # noqa: E731
+                                      errors="coerce").to_numpy(float)
+    vh, ch = hour("DTHVNTD", "DTHVNTDU"), hour("DTHCODD", "DTHCODDU")
+    idx = np.flatnonzero((T.hardy == 0) & (ph.COHORT.to_numpy() == OPO) & np.isfinite(T.tod) & np.isfinite(vh))
+    rows = []
+    for tis in H.BODY:
+        x, r = T.rows[tis], T.R[tis]
+        m = np.flatnonzero(r[idx] >= 0)
+        dd = x.iloc[r[idx][m]].copy()
+        dd.insert(0, "compartment", tis)
+        dd.insert(0, "donor", T.donors[idx][m])
+        rows.append(dd)
+    pb = pd.concat(rows, ignore_index=True)
+    host = cs.Dataset(pb, anchors=list(H.BODY), name="organ_donors").fit(n_boot=0, gate=False, targets=[H.BODY[0]]).host
+    ids = pd.Index(T.donors[idx])
+    keep = ids.isin(host.index)
+    f = host.loc[ids[keep], ["x", "y"]].to_numpy(float)
+    return np.angle(f[:, 0] + 1j * f[:, 1]), T.tod[idx][keep], vh[idx][keep], ch[idx][keep]
+
+
+def score_core(phi, t, d, rng):
+    """H457c statistics and the descriptive readouts on phases phi (returns one dict of aggregates)."""
+    n = len(phi)
+    a_wall, a_reset, a_frozen = W * t, W * d, W * (t - d)
+    perm = np.array([rng.permutation(n) for _ in range(N_PERM)])
+    r_wall, r_res, r_fro = R(phi, a_wall), R(phi, a_reset), R(phi, a_frozen)
+    null_res = R(phi[None, :], a_reset[perm])
+    null_fro = R(phi[None, :], W * (t[None, :] - d[perm]))
+    q_res, q_fro = np.quantile(null_res, 0.95), np.quantile(null_fro, 0.95)
+    boot = rng.integers(0, n, (N_BOOT, n))
+    diff = R(phi[boot], a_reset[boot]) - R(phi[boot], a_wall[boot])
+    out = dict(n=n, R_wall=r_wall, R_reset=r_res, R_frozen=r_fro, reset_perm_q95=q_res, frozen_perm_q95=q_fro,
+               p_reset=(1 + np.sum(null_res >= r_res)) / (1 + N_PERM), p_frozen=(1 + np.sum(null_fro >= r_fro)) / (1 + N_PERM),
+               H457c_pass=bool(r_res > q_res and r_res > r_fro), held_reading=bool(r_fro > q_fro and r_fro > r_res),
+               reset_minus_wall=r_res - r_wall, rmw_lo90=np.quantile(diff, 0.05), rmw_hi90=np.quantile(diff, 0.95))
+    taus = np.arange(20, 28.001, 0.25)
+    scan = np.array([R(phi, 2 * np.pi * d / tau) for tau in taus])
+    null_max = np.array([max(R(phi, 2 * np.pi * d[pp] / tau) for tau in taus) for pp in perm[:500]])
+    out.update(scan_best_tau=float(taus[np.argmax(scan)]), scan_max_R=float(scan.max()),
+               scan_max_null_q95=float(np.quantile(null_max, 0.95)),
+               scan_p=float((1 + np.sum(null_max >= scan.max())) / (1 + len(null_max))))
+    return out, taus, scan
+
+
+def stage_check():
+    """Scrambled input: the host phases permuted over donors go through the scoring path; no value is printed."""
+    phi, t, d, c = organ_donor_host()
+    rng = np.random.default_rng(SEED + 99)
+    out, _, _ = score_core(rng.permutation(phi), t, d, rng)
+    ok = all(np.isfinite(v) for v in out.values() if isinstance(v, float))
+    print(f"check: {len(phi)} donors, {len(out)} statistics, all finite: {ok}; no value printed")
+
+
+def stage_score():
+    t0 = time.time()
+    phi, t, d, c = organ_donor_host()
+    rng = np.random.default_rng(SEED + 3)
+    main_, taus, scan = score_core(phi, t, d, rng)
+    rows = [dict(analysis="primary (ventilation time)", **main_)]
+    for lo, hi in ((0, 48), (48, 96), (96, np.inf)):
+        m = (d >= lo) & (d < hi)
+        o, _, _ = score_core(phi[m], t[m], d[m], rng) if m.sum() >= 20 else (dict(n=int(m.sum())), None, None)
+        rows.append(dict(analysis=f"band {lo}-{hi} h", **o))
+    mc = np.isfinite(c)
+    o, _, _ = score_core(phi[mc], t[mc], c[mc], rng)
+    rows.append(dict(analysis="sensitivity: onset interval (DTHCODD)", **o))
+    res = pd.DataFrame(rows)
+    res.to_csv(OUT / "tests_c.csv", index=False)
+    pd.DataFrame(dict(tau_h=taus, R=scan)).to_csv(OUT / "tau_scan_c.csv", index=False)
+    cols = ["analysis", "n", "R_wall", "R_reset", "R_frozen", "reset_perm_q95", "frozen_perm_q95", "p_reset", "p_frozen",
+            "H457c_pass", "held_reading", "reset_minus_wall", "rmw_lo90", "rmw_hi90"]
+    print(res[cols].round(3).to_string(index=False))
+    print(res[["analysis", "scan_best_tau", "scan_max_R", "scan_max_null_q95", "scan_p"]].round(3).to_string(index=False))
+    print(f"done ({time.time() - t0:.0f}s)")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--stage", choices=["power", "power_b", "power_c", "check", "score"], required=True)
@@ -184,8 +266,10 @@ def main():
         stage_power_b()
     elif a.stage == "power_c":
         stage_power_c()
+    elif a.stage == "check":
+        stage_check()
     else:
-        raise SystemExit("check and score follow if H457b is decidable")
+        stage_score()
 
 
 if __name__ == "__main__":
