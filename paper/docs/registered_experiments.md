@@ -15009,3 +15009,56 @@ of cancer cells. FRAGILE: the deficit depends on the cancer-cell amplitude profi
 coherence" is stated with that dependence. sigma* above the SD of every P profile: no observed human peripheral profile
 could create the deficit.
 **Code.** `a460.py --stage cancer`; outputs `output/cancer/`.
+
+## A461 (2026-12-03, user: "yes go ahead", after the waveform-shape memo `docs/WAVEFORM_SHAPE_MEMO_2026-12-03.md`; staged: code (off-plane option) with a synthetic check, then one scoring run; **NOT BLIND**: A459 timed shapes (e_c, q per tissue), A139 (E4 false flags 0.06 in simulation), the memo's synthetic power tables; **BLIND**: every E4 or off-plane statistic computed on GTEx): does E4 flag, without times and at hospital hours, the GTEx tissues whose clock states are elliptic under the fixed waveform, and only those?
+
+**Rationale.** Under hospital hours a shape-free estimator pays >= 1/(1-|rho|^2) on offsets (memo §1), so the waveform
+stays fixed and a calibrated flag decides where the A460 bracket is needed. In synthetic 08-18 h data E4 had false flags
+0.02-0.09 and power 0.84-1.00 at n 80 for brain-, testis-, muscle- and adrenal-like profiles (memo §2).
+**Data and design.** GTEx fast deaths, the 40 tissues of `gtex_benchmark_40`, global GTEx waveform; the benchmark's
+window draws (deaths 08-18 h, n 80, 10 draws, its seeds). Per draw and tissue k: E4 (`Dataset.gene_loadings(k)`, host of
+all other tissues, n_perm 200) and its off-plane block (new option, below), each giving p; the off-plane fraction
+(noise-corrected) for the bound. Only aggregates are written (per tissue: flag rate over draws, median p, median
+off-plane fraction).
+**Truth (A459, timed).** Elliptic set = the 8 tissues with q_F < 0.05; conformal set = the 20 tissues with e_c <= 0.10.
+**V461.1 (primary, E4).** (a) Discrimination: AUC of the per-tissue flag rate (share of draws with p < 0.05), elliptic 8
+vs the other 32, >= 0.75 and above the q95 of 2000 permutations of the tissue labels; (b) calibration: mean flag rate over
+the 20 conformal tissues <= 0.10. PASS = (a) and (b).
+**V461.2 (secondary).** The same for the off-plane block. Descriptive: per-tissue flag rates of both; coverage of
+clocksync's per-tissue window offset error (A459 `bias.csv`, n 80) by the bound 2.1 x off-plane fraction x 0.78 rad;
+whole blood and testis reported separately.
+**Readings (fixed now).** PASS: E4 is adopted as clocksync's shape flag for offset claims under hospital hours, followed
+by the A460 bracket for flagged compartments; first applications (psoriatic lesions on paired skin, cancer cells on the
+stromal host) registered separately. FAIL (a): E4 lacks the power at GTEx designs; the bracket stays the only tool. FAIL
+(b): E4 over-flags real tissues (shared non-clock structure); it is not adopted without a companion calibration.
+**What a flag does not mean.** A flag says the fixed template does not describe the compartment's 14-gene co-variation
+with the host; it does not say an offset is wrong. The offset error it can cause is <= e |rho| rad: small whenever the
+host covers the day (GTEx deaths, |rho| about 0.1) and up to about 0.5-1 h for brain-, testis- or muscle-like shapes
+under 08-18 h. A claim is downgraded only if the A460 bracket moves it, never on a flag alone. A flag in brain, testis
+or muscle is expected (A459) and is the validation, not a finding.
+**Code.** Off-plane block as `gene_loadings(..., block="off_plane")` in clocksync (11 off-plane coordinates on the
+host's major axis, Hotelling T^2, F(11, n-12); exact null), with a unit test on synthetic data (false flags <= 0.075 at
+n 40 over 200 replicates; power > 0.8 for the frontal-cortex profile at n 80) before scoring. Scoring:
+`exploratory/A461_shape_flag/scripts/a461.py`; outputs `output/`.
+
+## A462 (2026-12-03, user: "yes go ahead", after the memo's Q4 section; staged: one scoring run after a synthetic code check; **NOT BLIND**: the A459 benchmark bias by organ group (brain regions minus other tissues +0.57 / +0.59 h whole day, +0.70 / +0.72 h window, n 80 / 40; `waveform_shape_memo_2026-12-03/output/q4_observed_groups.csv`), the memo's synthetic replication (-0.12 +- 0.13 h); **BLIND**: every truth or clocksync estimate on the brain-donor subset and every rerun of the all-donor arm with this code): is the brain-late gap between clocksync and the timed truth a donor-subset artefact of the truth?
+
+**Rationale.** The gap is between two readings of the same tissue (clocksync's centred offset minus the timed
+`truth_model` offset), so a true brain-body phase difference, present in both, cannot create it. The timed truth of
+brain regions is fitted on the donors with brain collected, that of other tissues on all donors; a subset-specific
+offset between internal and recorded time is removed by centring over tissues only when all tissues share donors.
+**Design.** GTEx fast deaths, the 40 tissues of `gtex_benchmark_40`, the benchmark's clocksync fit (every tissue an
+anchor, cross-fitted waveform, n_boot 0), n 40, designs full and window, 10 draws each. Two arms with identical code:
+ALL (every fast death) and SUB (fast deaths with >= 1 brain-region sample); in each arm the truth (`model_truth`, global
+waveform, timed) and the draws use that arm's donors only. Statistic per draw: S = mean centred offset error (clocksync
+minus truth) over brain regions minus over the other tissues; per arm the mean over draws; D = S_ALL - S_SUB with a
+draw-bootstrap 90 % interval (2000).
+**H462.** Subset artefact if |S_SUB| < 0.2 h AND D > 0.3 h with the interval excluding 0. Brain-specific (within
+clocksync's free host) if S_SUB >= 0.4 h. Otherwise not decided. Code check first: S_ALL must reproduce the A459 value
+(+0.59 whole day at n 40) within 0.15 h, else stop and note.
+**Readings (fixed now).** Subset artefact: clocksync's brain offsets are not biased; the A459 gap and its anti-correlation
+come from the truth; the benchmark truth is recomputed on shared donors for later uses. Brain-specific: clocksync's
+free-host brain offsets carry about S_SUB; a follow-up checks whether the paper's anchored-host brain and CNS results
+(different hosts) are affected before any claim is touched. Not decided: the gap stays an open caveat on brain offsets in
+the benchmark only.
+**Code.** `exploratory/A462_brain_subset/scripts/a462.py`; outputs `output/` (aggregates only).
