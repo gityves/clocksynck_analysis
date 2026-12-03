@@ -9,6 +9,9 @@ benchmark bias). Scripts and outputs: `exploratory/waveform_shape_memo_2026-12-0
 > depart from the template off the clock plane almost everywhere. The synthetic power in §2 does not transfer; E4 is not
 > a shape flag. The bracket (§3) stays the only tool. The Q4 donor-subset candidate (§5) is rejected (A462): the
 > brain-late gap persists on shared donors and sits in clocksync's free-host reading.
+> **Q4 explained (2026-12-03, exploratory, `READOUT_CONSISTENCY_2026-12-03.md`):** untimed offsets are compressed
+> towards the body's time (kappa 0.85 whole day, 0.76 under 08-18 h, after removing truth-noise dilution) on every
+> host. The brain gap and the A459 anti-correlation are this compression, plus noise in the timed truth.
 
 ## Bottom line
 - **Keep the fixed waveform and stop trying to estimate the shape.** On a hospital-hours arc a compartment's conformal

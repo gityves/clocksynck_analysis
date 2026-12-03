@@ -11903,3 +11903,36 @@ draw tested (18 of the 20 A459 conformal tissues), every tissue with >= 5 donors
   touched. This is a gap between two readings of the same tissue, not a brain-periphery difference.
 - Code: `exploratory/A462_brain_subset/scripts/a462.py`.
 <!-- src: paper/exploratory/A462_brain_subset/output/{draws,summary}.csv -->
+
+## Readout consistency (run 2026-12-03; EXPLORATORY, NOT REGISTERED: GTEx tests without registration authorised by the user on 2026-12-03; post hoc to A459, A461, A462; aggregates only): untimed GTEx offsets are compressed towards the body's time against clock-time offsets (kappa 0.85 whole day, 0.76 under 08-18 h); this explains A459's anti-correlation and A462's brain gap; a shared non-rotating in-plane component is the best candidate mechanism
+
+Proposal and tables: `docs/READOUT_CONSISTENCY_2026-12-03.md`.
+- **Compression.** The paper's peripheral host, 40 tissues, each against its own timed estimand.
+  - kappa = cov(untimed, timed half B) / cov(timed half A, timed half B), 200 splits: whole day 0.852 (5-95 % over
+    splits 0.778-0.948); 08-18 h donors against the whole-day truth 0.762 (0.691-0.857).
+  - Naive slopes of error on truth are more negative (-0.18; -0.44), because they are diluted by truth noise.
+- **Not host, not ischaemia or RIN, not ellipses.**
+  - Free / peripheral / brain host: naive slope -0.170 / -0.183 / -0.116 over the whole day; brain gap +0.42 / +0.44 /
+    +0.33 h.
+  - Adjusting for ischaemic time and RIN leaves slopes at -0.165 to -0.209.
+  - clocksync on synthetic data with the A459 ellipses and no common component: +0.04 +- 0.11 (whole day), +0.10 +- 0.13
+    (window).
+- **Brain gap.** Timed brain minus other tissues is -3.16 h, so a 15 % compression predicts +0.47 h against the observed
+  +0.44 h. Truth noise in that contrast is +-0.33 h (90 %). A462's "brain-specific" reading is superseded: the gap is not
+  brain-specific.
+- **Volumes.** Whole day: slope on timed 0.99, median abs log2 error 0.082. 08-18 h: 0.85, 0.285.
+- **Mechanism (candidate).**
+  - Pair cross-covariances carry a common term (a line along the 4.9 h / 16.9 h axis; trace 0.33, 90 % bootstrap
+    0.24-0.42). Fitting it removes the whole-day compression (slope -0.011).
+  - In simulation, a line of that size reproduces the compression (-0.20 / -0.23) and the brain gap (+0.68 / +0.89 h).
+  - But the common-term model absorbs about 0.21 of spurious common variance from shapes shared within the brain block,
+    and overcorrects (+0.22). It does not remove the window compression when the line is imported (-0.445 to -0.327).
+  - So it is not a correction yet; the block-term variant is untested (fit too slow).
+- **Consequence (proposed, not applied).**
+  - Untimed phase readings are lower bounds on clock-time offsets by about 15-25 %. Ledger 1.4 agrees (-1.58 vs -1.98 h,
+    0.80).
+  - Wording candidates: 2.3 "within one to two hours"; 1.4 "about 20 % smaller", not "equal".
+  - Brain death (4.2) needs the common component removed per group before the reordered reading stands.
+  - Tests T1 (kappa per design), T2 (rotation test) and T3 (host invariance) are proposed in the document.
+- Code: `exploratory/readout_consistency_2026-12-03/scripts/{host_blocks_gtex,compression_iv_gtex,nonclock_adjust_gtex,common_factor_gtex,common_factor_import,sim_common_factor,summaries}.py`.
+<!-- src: paper/exploratory/readout_consistency_2026-12-03/output/{compression_iv,host_blocks_summary,nonclock_adjust_summary,summaries,common_factor_summary,common_factor_boot,common_factor_import,sim_common_factor}.csv -->
