@@ -11747,3 +11747,40 @@ GTEx fast deaths, 40 tissues; host on the other 39 tissues; truth = A459 timed r
   would be anti-conservative).
 - Code: `exploratory/A460_shape_robustness/scripts/a460.py --stage gtex`.
 <!-- src: paper/exploratory/A460_shape_robustness/output/gtex/{tests,tissues}.csv -->
+
+## A460 stage 2 (scored 2026-12-03; BLIND for every re-reading and planted shape; reference row reproduces A347 exactly (core -0.958 h, 14 genes -1.507 h); one run): the psoriatic delay survives every peripheral-tissue amplitude profile but not a brain, whole-blood or testis profile on the core loop: core FRAGILE by the registered rule (0.78 of alternatives pass), 14 genes ROBUST (1.00)
+
+A347 psoriasis, 9 series, 465 pairs; lesions re-read with 59 alternative relative-amplitude profiles (58 GTEx entries and
+the mouse, global acrophases, shape-normalised), non-lesional skin with the global waveform.
+
+| readout | pass (p < 0.05 and offset <= half observed) | median offset (h) | weakest | e_alt median / max |
+|---|---|---|---|---|
+| core | **0.78 (46 / 59), FRAGILE** | -0.870 | whole blood -0.111 (p 0.355) | 0.078 / 0.420 |
+| 14 genes | **1.00, ROBUST** | -1.475 | -0.786 | 0.060 / 0.266 |
+
+- **Core failures (13):** whole blood, the 'Brain' / 'Blood' organ groups and nine brain regions (frontal cortex -0.140,
+  nucleus accumbens -0.205, hypothalamus -0.277, ...), testis -0.302. With the 'Brain' and 'Blood' groups removed as
+  duplicates of their members (post hoc), 11 of 57 fail (pass 0.81): same verdict.
+- **Every non-neural, non-blood, non-testis profile keeps the delay on the core loop:** -0.65 to -1.14 h, all p <= 0.001
+  (both skin sites -0.78 / -0.87 h, colon -1.14 h, liver -0.90 h, mouse -0.855 h). The offset falls with the profile's
+  implied ellipticity (Spearman 0.67 between e_alt and offset); the failures have e_alt 0.17-0.42.
+- **Tipping point (check 3).** Smallest lesion shape |r| producing the observed delay from no delay, worst orientation, on
+  the real non-lesional states: core 0.42, 14 genes 0.90. Analytic at the timed GTEx window anisotropy (|rho| 0.78): core
+  0.32, 14 genes 0.49. Share of the 40 A459 tissues with e_c at least r*: core 0.075 (data) / 0.20 (analytic); 14
+  genes 0.000 / 0.05.
+- **Descriptive.** Shared reading (lesional and non-lesional skin both with the alternative): delay kept in every case
+  (core -0.80 to -1.29 h; 14 genes -1.36 to -1.77 h), as derived (a shared shape cannot remove or create a paired
+  offset beyond pulling it towards 0 / 12 h). Full profiles (acrophases too): core pass 0.79, sign reversed with
+  testis (+1.17 h), whole blood (+0.94 h) and the brain group (+0.33 h); 14 genes 0.98.
+- Atopic dermatitis (descriptive): global core -0.205 h (p 0.102), 14 genes -0.256 h (p 0.038); re-read medians
+  -0.128 / -0.215 h.
+- **Reading (registered: FRAGILE).** The core-loop psoriatic delay depends on the lesion's amplitude profile: it holds
+  for any profile in the range of human peripheral tissues and of the mouse, and is lost if the lesion's clock-gene
+  amplitudes were as different from the GTEx average as those of brain, blood or testis (implied ellipticity >= about
+  0.2-0.3). By the registered reading claim 4.5 is downgraded until a lesion waveform is measured; the 14-gene delay is
+  robust. Post hoc remark: a blood-like shift is not biologically absurd for an infiltrated lesion, but the bulk
+  shape is a mixture weighted by clock loudness and blood's clock is quiet, so a blood-dominated lesion shape would
+  need a large, loud infiltrate. Measuring the lesion's own amplitude profile untimed (per-gene loadings on the paired
+  non-lesional state, pooled over the 465 pairs) would decide between the two; not registered.
+- Code: `exploratory/A460_shape_robustness/scripts/a460.py --stage psoriasis`.
+<!-- src: paper/exploratory/A460_shape_robustness/output/psoriasis/{stress,verdict,tipping,tipping_core,tipping_14}.csv -->

@@ -2,6 +2,7 @@
 deficit? Stage 1: does the untimed general map recover the timed GTEx ellipses (A459)?
 
     a460.py --stage gtex
+    a460.py --stage psoriasis   stage 2: A347 lesions re-read with alternative relative amplitudes; tipping point
 
 General map: a target's clock-plane state on the host, beta = mu + a h + b conj(h) (complex least squares); r_hat = b / a is
 its shape relative to the host, arg a an offset robust to that shape. Host: `Dataset.host` on every other tissue.
@@ -127,12 +128,158 @@ def gtex_stage():
                 "off_err_conformal_h", "elliptic_A459"]].round(3).to_string())
 
 
+# ---- stage 2: psoriasis (A347 series) ------------------------------------------------------------------------------
+
+N_SWAP2 = 2000
+
+
+def normalised(wf, amp, psi, name):
+    """Waveform with loadings amp e^{i psi} divided by their least-squares complex scale on `wf` (shape only)."""
+    from clocksync.waveform import Waveform
+
+    u, v = wf.amp * np.exp(1j * wf.psi), np.asarray(amp) * np.exp(1j * np.asarray(psi))
+    v = v / (np.vdot(u, v) / np.vdot(u, u))
+    return Waveform(tuple(wf.genes), np.abs(v), np.angle(v), None, None, name)
+
+
+def ellipticity(wf, alt) -> float:
+    """|w| / |z| of the 2 x 2 map of `alt`'s loadings on `wf`'s clock plane (unweighted least squares)."""
+    M = np.linalg.lstsq(wf.X, alt.X, rcond=None)[0]
+    z = complex(M[0, 0] + M[1, 1], M[1, 0] - M[0, 1]) / 2
+    w = complex(M[0, 0] - M[1, 1], M[1, 0] + M[0, 1]) / 2
+    return abs(w) / abs(z)
+
+
+def alternatives(base):
+    """{name: (S_amp waveform, S_full waveform or None)} on `base`'s genes."""
+    import json
+
+    from clocksync.waveform import GTEX_NPZ
+
+    z = np.load(GTEX_NPZ, allow_pickle=False)
+    keys = [v["key"] for v in json.loads(str(z["index"])).values() if v["key"] != "global"]
+    out = {}
+    for k in keys:
+        t = cs.gtex(k).subset(list(base.genes))
+        out[k] = (normalised(base, t.amp, base.psi, k), normalised(base, t.amp, t.psi, k))
+    m = pd.read_csv(ROOT / "paper/exploratory/A400_mouse_person/output/c_waveforms.csv").set_index("gene")
+    amp = base.amp * np.exp(m.log_rel_amp_mouse_minus_gtex.reindex(list(base.genes)).to_numpy())
+    out["mouse (A400c)"] = (normalised(base, amp, base.psi, "mouse"), None)
+    return out
+
+
+def diff_pairs(case, ref, counts, wf_case, wf_ref):
+    """Centred complex states, lesions read with `wf_case`, non-lesional skin with `wf_ref` (A347 projector rule)."""
+    from clocksync import paired as P
+
+    g = list(wf_ref.genes)
+    pooled = pd.concat([case[g], ref[g]])
+    dc, dr = (case.depth.to_numpy(float), ref.depth.to_numpy(float)) if counts else (None, None)
+    ba, va = P.states(case, P.projector(pooled, wf_case, counts), wf_case, depth=dc)
+    bb, vb = P.states(ref, P.projector(pooled, wf_ref, counts), wf_ref, depth=dr)
+    ba, bb = ba - ba.mean(0), bb - bb.mean(0)
+    return ba[:, 0] + 1j * ba[:, 1], va, bb[:, 0] + 1j * bb[:, 1], vb
+
+
+def psoriasis_stage():
+    sys.path[:0] = [str(ROOT / "paper/exploratory/A347_inflamed_skin/scripts"), str(ROOT / "paper/exploratory/A336_two_readouts/scripts")]
+    import a336_common as C
+    import a347 as A
+    from clocksync import stats as ST
+
+    out = OUT / "psoriasis"
+    out.mkdir(parents=True, exist_ok=True)
+    b = A.builder()
+    wf14 = cs.gtex()
+    readouts = {"core": C.core(wf14), "14": wf14}
+    observed = {"core": -0.958, "14": -1.507}
+    timed = pd.read_csv(A459, index_col=0)
+    rows, tip_rows = [], []
+    for d, dis in enumerate(A.DISEASES):
+        data = A.pairs_all(dis, b)
+        sizes = {k: len(v[0]) for k, v in data.items()}
+        rng = np.random.default_rng([460, 2, d])
+        F = {k: rng.random((N_SWAP2, m)) < 0.5 for k, m in sizes.items()}
+        Fid = {k: np.zeros((1, m), bool) for k, m in sizes.items()}
+        for ro, base in readouts.items():
+            w = A.weights_of(data, base, d, ro, 1000)  # A347's weights (same seeds)
+
+            def score(pr):
+                o = A.offsets(pr, w, Fid)[0]
+                return o, ST.perm_p(A.offsets(pr, w, F), o, "less", tie=0.0)
+
+            o, p = score({k: diff_pairs(*data[k], base, base) for k in data})
+            rows.append(dict(disease=dis, readout=ro, alternative="global (A347)", set="reference", e_alt=0.0, offset_h=o, p_delay=p))
+            for name, (wa, wfull) in alternatives(base).items():
+                e = ellipticity(base, wa)
+                o, p = score({k: diff_pairs(*data[k], wa, base) for k in data})
+                rows.append(dict(disease=dis, readout=ro, alternative=name, set="S_amp", e_alt=e, offset_h=o, p_delay=p))
+                if dis == "psoriasis":
+                    o, p = score({k: diff_pairs(*data[k], wa, wa) for k in data})
+                    rows.append(dict(disease=dis, readout=ro, alternative=name, set="shared_amp", e_alt=e, offset_h=o, p_delay=p))
+                    if wfull is not None:
+                        o, p = score({k: diff_pairs(*data[k], wfull, base) for k in data})
+                        rows.append(dict(disease=dis, readout=ro, alternative=name, set="S_full", e_alt=ellipticity(base, wfull),
+                                         offset_h=o, p_delay=p))
+            print(dis, ro, "stress done", flush=True)
+            if dis != "psoriasis":
+                continue
+            # check 3: synthetic lesions beta* = beta_nl + r conj(beta_nl), worst orientation
+            nl = {k: diff_pairs(*data[k], base, base)[2:] for k in data}
+            mags, angs = np.round(np.arange(0, 1.0001, 0.01), 2), np.arange(72) * 2 * np.pi / 72
+            worst = []
+            for m in mags:
+                offs = []
+                for a in angs:
+                    r = m * np.exp(1j * a)
+                    zsum = 0
+                    for k, (bn, vn) in nl.items():
+                        bs = bn + r * np.conj(bn)
+                        zsum += w[k] * A.ccorr_draws(bs, vn * (1 + m ** 2), bn, vn, np.zeros((1, len(bn)), bool))[0]
+                    offs.append(np.angle(zsum) * 24 / (2 * np.pi))
+                offs = np.array(offs)
+                worst.append(dict(readout=ro, r_abs=m, worst_offset_h=offs.min(), worst_arg_h=angs[offs.argmin()] / W,
+                                  mean_abs_offset_h=np.abs(offs).mean()))
+            Wt = pd.DataFrame(worst)
+            hit = Wt[Wt.worst_offset_h <= observed[ro]]
+            r_star = float(hit.r_abs.min()) if len(hit) else np.nan
+            S_amp = pd.DataFrame([r for r in rows if r["disease"] == dis and r["readout"] == ro and r["set"] == "S_amp"])
+            rho_nl = np.average([abs(np.conj((bn ** 2).mean()) / (np.abs(bn) ** 2 - vn).mean()) for bn, vn in nl.values()],
+                                weights=[sizes[k] for k in nl])
+            tip_rows.append(dict(readout=ro, observed_h=observed[ro], r_star_data=r_star, rho_nl_data=rho_nl,
+                                 r_star_rho078=np.sin(abs(observed[ro]) * W) / 0.78, r_star_rho1=np.sin(abs(observed[ro]) * W),
+                                 share_gtex_ec_ge_rstar=float((timed.e_c >= r_star).mean()) if np.isfinite(r_star) else 0.0,
+                                 share_gtex_ec_ge_rstar078=float((timed.e_c >= np.sin(abs(observed[ro]) * W) / 0.78).mean()),
+                                 share_alt_e_ge_rstar=float((S_amp.e_alt >= r_star).mean()) if np.isfinite(r_star) else 0.0))
+            Wt.to_csv(out / f"tipping_{ro}.csv", index=False)
+    R = pd.DataFrame(rows)
+    R.to_csv(out / "stress.csv", index=False)
+    T = pd.DataFrame(tip_rows)
+    T.to_csv(out / "tipping.csv", index=False)
+    verdict = []
+    for (dis, ro), g in R[R.set == "S_amp"].groupby(["disease", "readout"]):
+        ok = (g.p_delay < 0.05) & (g.offset_h <= observed[ro] / 2)
+        verdict.append(dict(disease=dis, readout=ro, n_alt=len(g), share_pass=ok.mean(),
+                            verdict=("ROBUST" if ok.mean() >= 0.9 else "FRAGILE") if dis == "psoriasis" else "descriptive",
+                            failing=";".join(g.alternative[~ok]), median_offset_h=g.offset_h.median(), min_delay_h=g.offset_h.max(),
+                            median_e_alt=g.e_alt.median(), max_e_alt=g.e_alt.max()))
+    V = pd.DataFrame(verdict)
+    V.to_csv(out / "verdict.csv", index=False)
+    pd.set_option("display.width", 250)
+    print(R[R.alternative == "global (A347)"].round(3).to_string(index=False))
+    print(V.round(3).to_string(index=False))
+    print(T.round(3).to_string(index=False))
+    for s in ("S_full", "shared_amp"):
+        g = R[R.set == s].groupby("readout")
+        print(s, g.offset_h.agg(["median", "min", "max"]).round(3).to_dict("index"), g.p_delay.apply(lambda p: (p < 0.05).mean()).round(3).to_dict())
+
+
 def main():
     ap = cli.parser(__doc__)
-    ap.add_argument("--stage", choices=("gtex",), required=True)
+    ap.add_argument("--stage", choices=("gtex", "psoriasis"), required=True)
     args = ap.parse_args()
     cli.setup(args)
-    gtex_stage()
+    gtex_stage() if args.stage == "gtex" else psoriasis_stage()
 
 
 if __name__ == "__main__":
