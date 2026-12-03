@@ -11824,3 +11824,35 @@ unchanged). Neither changes the verdict.
   results.
 - Code: `exploratory/A460_shape_robustness/scripts/a460.py --stage cancer`.
 <!-- src: paper/exploratory/A460_shape_robustness/output/cancer/{stress,verdict,per_cancer,tipping,tipping_summary,locked_pooled}.csv -->
+
+## A458 (scored 2026-12-03; BLIND for every one-step estimate on GTEx; code check note in the registry; one run, 112 min, 80 fits, 4 workers): the one-step NB grid likelihood (spec §6) is WORSE than clocksync for tissue offsets under hospital hours (H458.1 offset: +0.358 h, 0.279 to 0.443) but BETTER for relative amplitudes (-0.066 log2, -0.084 to -0.046)
+
+Figure 1 benchmark draws (8 tissues, fast deaths), paired against clocksync's cached runs; per draw the median over the 7
+non-reference tissues of |error| against the timed SVD truth, mean over 10 draws, draw-bootstrap 95 % interval.
+
+| design | n | offset, one-step / clocksync (h) | difference (95 %) | verdict | log2 amplitude, one-step / clocksync | difference (95 %) | verdict |
+|---|---|---|---|---|---|---|---|
+| window | 80 | 0.644 / 0.285 | **+0.358 (0.279, 0.443)** | **WORSE** | 0.116 / 0.182 | **-0.066 (-0.084, -0.046)** | **BETTER** |
+| window | 40 | 0.622 / 0.334 | +0.289 (0.147, 0.424) | worse | 0.132 / 0.215 | -0.082 (-0.139, -0.021) | better |
+| window | 20 | 0.630 / 0.409 | +0.221 (0.113, 0.325) | worse | 0.224 / 0.247 | -0.023 (-0.099, 0.062) | inconclusive |
+| window | 10 | 0.811 / 0.563 | +0.249 (0.050, 0.429) | worse | 0.317 / 0.250 | +0.068 (-0.015, 0.168) | inconclusive |
+| full | 80 | 0.276 / 0.183 | +0.093 (0.053, 0.135) | non-inferior | 0.114 / 0.196 | -0.082 (-0.118, -0.047) | better |
+| full | 40 | 0.366 / 0.262 | +0.104 (-0.003, 0.217) | non-inferior | 0.142 / 0.168 | -0.026 (-0.057, 0.008) | non-inferior |
+| full | 20 / 10 | 0.497 / 0.366; 0.797 / 0.663 | +0.131; +0.134 | inconclusive | 0.149 / 0.192; 0.210 / 0.331 | -0.043; -0.121 | non-inferior |
+
+- **H458.1 (window, n 80): offset WORSE, amplitude BETTER.** Failure rate 0.014 vs 0.000. The offset loss is carried by
+  a few tissues (median |offset error| per tissue, window n 80: lung 1.65 vs 0.55 h, sun-protected skin 1.02 vs 0.56,
+  thyroid 0.68 vs 0.15; tibial nerve better 0.08 vs 0.30).
+- **Agreement (descriptive):** per-tissue estimates of the two methods correlate (window n 80: offsets r 0.951, log2
+  amplitudes 0.820; full day 0.969 / 0.881).
+- **Host phase (descriptive, aggregates):** median donor-time error after the best rotation 1.59 h (window n 80) and
+  2.70 h (full day n 80); fitted kappa_0 0.7-1.9. As in the code check, the absolute arc is not recovered.
+- **Cost:** median 10-14 min per fit at n 80 (4 starts) against seconds for clocksync; 8 of 80 fits reached the 2000-
+  iteration cap (none in the primary cell).
+- **Reading (registered: WORSE on offset, BETTER on amplitude).** The two-step projection + EM stays the estimator for
+  offsets, which carry most of the paper's claims. The one-step model's amplitude gain is real but small (0.07 log2), and
+  costs about 0.36 h of offset accuracy under hospital hours and three orders of magnitude in runtime. Its built-in
+  absolute centre does not materialise. Post hoc: the amplitude gain (proper NB noise at low counts) is worth carrying
+  into the two-step projection weights rather than adopting the joint fit.
+- Code: `exploratory/A458_onestep_likelihood/scripts/score_a458.py --stage score`.
+<!-- src: paper/exploratory/A458_onestep_likelihood/output/{paired,tissues,host}.csv -->
