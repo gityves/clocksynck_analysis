@@ -274,12 +274,134 @@ def psoriasis_stage():
         print(s, g.offset_h.agg(["median", "min", "max"]).round(3).to_dict("index"), g.p_delay.apply(lambda p: (p < 0.05).mean()).round(3).to_dict())
 
 
+# ---- stage 3: cancer cells (A441 units) ----------------------------------------------------------------------------
+
+EXCLUDED = ("Testis", "Whole Blood", "Blood")  # with every "Brain" entry: not plausible alternatives (user, 2026-12-03)
+
+
+def plausible(name: str) -> bool:
+    return not (name.startswith("Brain") or name in EXCLUDED)
+
+
+def cancer_stage():
+    from types import SimpleNamespace
+
+    sys.path[:0] = [str(ROOT / "paper/exploratory/A401_cancer_timekeeping/scripts")]
+    import a441 as A
+    from clocksync.decompose import signed_coherence
+    from clocksync.waveform import Waveform
+
+    out = OUT / "cancer"
+    out.mkdir(parents=True, exist_ok=True)
+    units, _ = A.load_units(SimpleNamespace(smoke=False))
+    P = pd.read_csv(A.OUT / "power" / "patients.csv")
+    cl = {"mal": sorted(P[P.enters_cancer_cells].cancer), "fib": sorted(P[P.enters_fibroblast].cancer)}
+    U = {k: {c: A.Unit(units[c][k]) for c in cl[k]} for k in cl}
+    Y = {k: {c: u.adjusted(u.counts(A.BASE.genes)) for c, u in U[k].items()} for k in U}
+
+    def pooled_C(k, wf, cancers=None):
+        cs_ = cancers or cl[k]
+        v = np.array([signed_coherence(Y[k][c] if wf.genes == A.BASE.genes else U[k][c].adjusted(U[k][c].counts(wf.genes)), wf)
+                      for c in cs_])
+        n = np.array([U[k][c].n for c in cs_], float)
+        return float((v * n).sum() / n.sum()), dict(zip(cs_, v))
+
+    base = A.BASE
+    alts = alternatives(base)
+    C_fib0, _ = pooled_C("fib", base)
+    C_mal0, per0 = pooled_C("mal", base)
+    rows, per_rows = [], []
+    rows.append(dict(alternative="global (A441)", plausible=True, e_alt=0.0, sd_log_amp=0.0, C_cancer=C_mal0, C_fib=C_fib0))
+    for name, (wa, _) in alts.items():
+        cm, pm = pooled_C("mal", wa)
+        cf, _ = pooled_C("fib", wa)
+        sd = float(np.std(np.log(wa.amp / base.amp)))
+        rows.append(dict(alternative=name, plausible=plausible(name) or name.startswith("mouse"), e_alt=ellipticity(base, wa),
+                         sd_log_amp=sd, C_cancer=cm, C_fib=cf))
+        per_rows += [dict(alternative=name, cancer=c, C_cancer=v, C_cancer_global=per0[c]) for c, v in pm.items()]
+    R = pd.DataFrame(rows)
+    R["D_alt1"] = C_fib0 - R.C_cancer
+    R["D_alt2"] = R.C_fib - R.C_cancer
+    R.to_csv(out / "stress.csv", index=False)
+    pd.DataFrame(per_rows).to_csv(out / "per_cancer.csv", index=False)
+    half = (C_fib0 - C_mal0) / 2
+    Pl = R[(R.alternative != "global (A441)") & R.plausible]
+    ok1, ok2 = (Pl.D_alt1 >= half), (Pl.D_alt2 >= half)
+    verdict = dict(n_plausible=len(Pl), deficit=C_fib0 - C_mal0, half=half, share_D1=ok1.mean(), share_D2=ok2.mean(),
+                   verdict="ROBUST" if ok1.mean() >= 0.9 and ok2.mean() >= 0.9 else "FRAGILE",
+                   failing=";".join(sorted(set(Pl.alternative[~ok1 | ~ok2]))),
+                   max_C_cancer=Pl.C_cancer.max(), best_profile=Pl.alternative[Pl.C_cancer.idxmax()],
+                   min_C_cancer=Pl.C_cancer.min(), H441_1_kept_share=float((Pl.C_cancer > 0.031).mean()))
+    pd.DataFrame([verdict]).to_csv(out / "verdict.csv", index=False)
+
+    # check 3: template distortion on the fibroblasts
+    rng = np.random.default_rng([460, 3])
+    tip = []
+    for sigma in np.round(np.arange(0, 1.5001, 0.05), 2):
+        vals = []
+        for _ in range(50 if sigma > 0 else 1):
+            amp = base.amp * np.exp(rng.normal(0, sigma, len(base.amp)))
+            wf = normalised(base, amp, base.psi, f"s{sigma}")
+            vals.append(pooled_C("fib", Waveform(base.genes, wf.amp, wf.psi, None, None, wf.name))[0])
+        tip.append(dict(sigma=sigma, median_C_fib=float(np.median(vals)), q10=float(np.quantile(vals, 0.1)),
+                        q90=float(np.quantile(vals, 0.9))))
+    Tp = pd.DataFrame(tip)
+    Tp.to_csv(out / "tipping.csv", index=False)
+    hit = Tp[Tp.median_C_fib <= C_mal0]
+    sigma_star = float(hit.sigma.min()) if len(hit) else np.nan
+    pd.DataFrame([dict(sigma_star=sigma_star, C_target=C_mal0, max_sd_plausible=Pl.sd_log_amp.max(),
+                       median_sd_plausible=Pl.sd_log_amp.median(),
+                       sd_mouse=float(R.loc[R.alternative.str.startswith("mouse"), "sd_log_amp"].iloc[0]),
+                       share_plausible_sd_ge_star=float((Pl.sd_log_amp >= sigma_star).mean()) if np.isfinite(sigma_star) else 0.0)]
+                 ).to_csv(out / "tipping_summary.csv", index=False)
+
+    # descriptive: locked share of cancer cells on the stromal host, cancer cells read with each plausible profile
+    import clocksync as cs_mod
+
+    anchors = A.load_anchors(SimpleNamespace(smoke=False))
+    lock = []
+    for c in cl["mal"]:
+        H = A.host_states(anchors, c).get("full")
+        if H is None:
+            continue
+        G = units[c]["mal"]
+        for name, wf in [("global (A441)", base)] + [(n, w[0]) for n, w in alts.items()]:
+            tab = G[A.META + list(base.genes)].copy()
+            tab2 = pd.concat([tab, tab.assign(compartment="dummy")], ignore_index=True)  # Dataset needs two compartments
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")
+                d = cs_mod.Dataset(tab2, anchors=sorted(tab2.compartment.unique()), waveform=wf, mixed_strata=True).data
+            m = np.asarray(d.compartment) != "dummy"
+            b = pd.Series(d.beta[m, 0] + 1j * d.beta[m, 1], index=np.asarray(d.resection)[m])
+            st = G.set_index("donor").stratum.astype(str)
+            k = b.index.intersection(H.index)
+            bb, hh = pd.Series(b.loc[k]), pd.Series((H.x + 1j * H.y).loc[k])
+            g = st.reindex(k).to_numpy()
+            bb = bb - bb.groupby(g).transform("mean")
+            hh = hh - hh.groupby(g).transform("mean")
+            z = np.vdot(hh, bb) / np.vdot(hh, hh)
+            lock.append(dict(cancer=c, alternative=name, n=len(k),
+                             locked_share=float(abs(z) ** 2 * np.mean(abs(hh) ** 2) / np.mean(abs(bb) ** 2))))
+    L = pd.DataFrame(lock)
+    L.to_csv(out / "locked.csv", index=False)
+    Lp = L.groupby("alternative").apply(lambda g: np.average(g.locked_share, weights=g.n)).rename("locked_share").reset_index()
+    Lp["plausible"] = Lp.alternative.map(lambda n: plausible(n) or n.startswith("mouse") or n.startswith("global"))
+    Lp.to_csv(out / "locked_pooled.csv", index=False)
+
+    pd.set_option("display.width", 250)
+    print(R.sort_values("C_cancer").round(3).to_string(index=False))
+    print(pd.DataFrame([verdict]).round(3).T.to_string())
+    print(Tp.round(3).to_string(index=False))
+    print(pd.read_csv(out / "tipping_summary.csv").round(3).to_string(index=False))
+    print(Lp.sort_values("locked_share").round(3).to_string(index=False))
+
+
 def main():
     ap = cli.parser(__doc__)
-    ap.add_argument("--stage", choices=("gtex", "psoriasis"), required=True)
+    ap.add_argument("--stage", choices=("gtex", "psoriasis", "cancer"), required=True)
     args = ap.parse_args()
     cli.setup(args)
-    gtex_stage() if args.stage == "gtex" else psoriasis_stage()
+    {"gtex": gtex_stage, "psoriasis": psoriasis_stage, "cancer": cancer_stage}[args.stage]()
 
 
 if __name__ == "__main__":

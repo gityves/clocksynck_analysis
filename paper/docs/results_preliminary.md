@@ -11791,3 +11791,36 @@ the mouse, global acrophases, shape-normalised), non-lesional skin with the glob
   states the delay as robust to the amplitude profiles of human peripheral tissues.
 - Code: `exploratory/A460_shape_robustness/scripts/a460.py --stage psoriasis`.
 <!-- src: paper/exploratory/A460_shape_robustness/output/psoriasis/{stress,verdict,tipping,tipping_core,tipping_14}.csv -->
+
+## A460 stage 3 (scored 2026-12-03; BLIND for every coherence under an alternative template, the tipping curve and the locked shares; one run, about 10 min): the cancer-cell coherence deficit is ROBUST to the cancer cells' amplitude profile; no plausible profile brings cancer cells near fibroblasts, and a random amplitude distortion of SD 1.5 (log) cannot pull fibroblasts down to the cancer-cell value
+
+**Inputs and corrections to the stage-3 note.** The A441 cache holds the lung-deduplicated units (LEDGER_PATCH
+2026-12-01): the reference row reproduces the corrected values exactly, cancer cells C 0.424 (603 patients, 15 cancers)
+and fibroblasts 0.807 (462, 12); deficit 0.384, half 0.192 (the note quoted the pre-patch 0.432 / 0.806 / 0.374 /
+0.187). The plausible set P has 42 profiles (41 GTEx + mouse), not 45 (miscount in the note; the exclusion rule is
+unchanged). Neither changes the verdict.
+
+| readout (14 genes) | plausible profiles | result |
+|---|---|---|
+| D_alt1 = C_fib(global) - C_cancer(alt) >= 0.192 | 42 / 42 (min 0.318) | ROBUST |
+| D_alt2 = C_fib(alt) - C_cancer(alt) >= 0.192 | 42 / 42 (min 0.332) | ROBUST |
+| H441.1 kept (C_cancer > responsive q95) | 42 / 42 (C_cancer 0.362-0.489) | kept |
+
+- **Best case for cancer cells:** lung profile, C 0.489 (fibroblasts 0.807). The excluded profiles (descriptive) also
+  keep the deficit: whole blood 0.488 / testis 0.491 for cancer cells, D_alt1 >= 0.317, D_alt2 >= 0.260; brain
+  profiles lower both units.
+- **Per cancer (max over P):** the near-zero cancers stay low: COAD 0.016 -> at most 0.183 (lung profile), BLCA
+  -0.070 -> 0.188, HNSC 0.101 -> 0.270; coherent cancers stay coherent (ESCA 0.812 -> 0.876, LUAD 0.732 -> 0.775).
+- **Tipping point (check 3):** fibroblast C under random template amplitude distortions (50 draws per sigma) stays
+  at a median of 0.69-0.81 up to sigma 1.5 (log scale); it never reaches 0.424: sigma* > 1.5, against an SD of
+  log(A_alt / A_global) of at most 0.428 among the plausible profiles (median 0.170; mouse 0.323).
+- **Descriptive (coupling, T26):** locked share of cancer cells on the stromal host, patient-weighted over cancers,
+  0.124-0.138 across every profile (global 0.135): reading cancer cells with another amplitude profile does not
+  reveal a hidden alignment to the patient.
+- **Reading (registered: ROBUST).** The cancer-cell coherence deficit (T29) and the absent alignment to the patient
+  (T26) are not artefacts of a cancer-cell amplitude profile that differs from the GTEx average. C is insensitive to
+  template amplitudes (it depends mostly on the acrophase relations), so the deficit would need the cancer cells' gene
+  phase relations to differ, which is what C measures. The relative-amplitude assumption does not threaten the cancer
+  results.
+- Code: `exploratory/A460_shape_robustness/scripts/a460.py --stage cancer`.
+<!-- src: paper/exploratory/A460_shape_robustness/output/cancer/{stress,verdict,per_cancer,tipping,tipping_summary,locked_pooled}.csv -->
