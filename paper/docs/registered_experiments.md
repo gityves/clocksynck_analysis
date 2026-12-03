@@ -14844,3 +14844,21 @@ replace Step 1-2 for the tissue estimands; runtime decides). WORSE: the two-step
 spec states that both "should agree on GTEx": agreement is read from the per-tissue estimates (Pearson of offsets, log2
 amplitudes, one-step vs clocksync, descriptive).
 **Code.** `paper/exploratory/A458_onestep_likelihood/scripts/{onestep.py,score_a458.py}`; outputs in `output/`.
+
+## A457c (2026-12-03, user: "yes", second revision of A457, chosen **after the A457 and A457b power stages** (simulated phases only; no observed host phase combined with the ventilation time has been computed); staged: power, then a scrambled-input code check, then one scoring run; blindness as A457): is the organ donors' shared clock state reset at intubation (running since), as opposed to held since intubation?
+
+**Change from A457b.** The A457b criterion (R_reset above its permutation null) also passes when the phase is held since
+intubation (frozen model: 0.185 false passes at R_frozen 0.30), because both models make the phase depend on the
+ventilation time, with opposite slopes. A457c adds a point comparison that separates them.
+**H457c.** PASS (reset) if (i) R_reset lies above the 95th percentile of 2000 permutations of the ventilation time among
+donors (hour of death kept) and (ii') R_reset > R_frozen.
+**Symmetric descriptive reading.** "Held since intubation" if R_frozen lies above its own permutation q95 and R_frozen >
+R_reset (reported, not a registered verdict). Reset minus wall difference with its 90 % paired interval, reported.
+**Power stage (fixed now).** As A457b (A = 0.8, wall 0.17 mixed in, 1000 replicates; true R_reset 0, 0.15, 0.20, 0.30,
+0.40; frozen truths R_frozen 0.15, 0.30, 0.40 with no reset); also the rate of the descriptive "held" reading under each
+truth. Decidable if power >= 0.8 at true R_reset 0.30 and the pass rate under truth 0 and under every frozen truth is
+<= 0.075. **Stop:** not decidable -> not scored.
+**Readings.** PASS: part of the brain-dead donors' shared clock state runs from a reset at the event that brought them into
+intensive care. FAIL (decidable) with the "held" reading: the clock state is held since intubation (consistent with the
+clock-shaped line of A456). FAIL with neither: no state timed by intubation of at least about 0.2 alignment.
+**Code.** `score_a457.py --stage power_c | check | score` (A457 folder); outputs `power_c.csv`.
