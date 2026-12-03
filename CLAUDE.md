@@ -6,7 +6,9 @@
   compartment). Each compartment is read against the clock state it shares with the same donor's other
   compartments: coupling c, relative amplitude |z| and phase offset arg z. No sample is assigned a time; constant
   offsets cancel, so hospital-hours samples work. A model-free gate checks that shared covariance is clock-shaped;
-  the host is anchored on compartments learned to carry it (stromal-vascular, neurons in CNS).
+  the host is anchored on compartments learned to carry it (A17, frozen in `paper/common/anchors_a17.csv`: mostly
+  stromal-vascular outside the CNS, microglia and glia in the CNS; the stromal-vascular / neuron rule is the
+  sensitivity).
 - **Target journal:** Cell; Nature Methods as fallback. Cell's criterion (user, 2026-11-03): results that provide
   significant conceptual advances into, or raise provocative questions and hypotheses regarding, an interesting and
   important biological question. There is no internal "pre-specified disease positive" requirement (superseded). The
