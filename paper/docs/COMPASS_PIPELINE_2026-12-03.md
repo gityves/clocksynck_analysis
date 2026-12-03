@@ -53,6 +53,7 @@ Source: `exploratory/compass_2026-12-03/output/mouse_waveform/loso.csv`.
 | tpm | GSE233242 TPM matrix + sample sheet, transcript lengths, pairs tumour / normal, per-donor time | per-donor phase vs recorded resection hour: Spearman 0.585, median error 1.28 h (V25.5 arc order: 0.558, 1.12 h) |
 | arrays | GSE205155 Agilent log2 probes + sample sheet, pairs dermis / epidermis, stratum subject | paired offset -1.52 h (paper's untimed reading -1.58 h, ledger 1.4) |
 | table | heart DCM pseudobulk + donor table, companions, covariate matching | every stage runs: 7 of 9 compartments patterned, gate passes, age unbalanced (0.46) so 36 matched donors; no call in fast mode; arrangement kept (rho 0.90, p 0.96) |
+| organs | GTEx v10 counts, 12 tissues, fast deaths (no time of death read), sex contrast with age | bulk-organ host (10 peripheral organs; brain cortex and pituitary read on it), 244 donors, iota 0.20 (two-dimensional), brain cortex offset -2.2 h; no sex call; arrangement not testable (reference spread 1.0 h) |
 | cells | GSE144735 h5ad (27,414 cells), author labels joined with sample type | cells path: 82 pseudobulks from 6 patients; gate fails, excluded a shared clock >= 1.5 global units |
 
 ## Known limits of this version
@@ -61,4 +62,5 @@ Source: `exploratory/compass_2026-12-03/output/mouse_waveform/loso.csv`.
 - The shape bracket changes the template of every compartment, not only the target's (A460 changed the target's).
 - Cell Ontology route uses labels (CELLxGENE `cell_type`), not the ontology graph.
 - Per-donor phases are in the reference anchor's gauge; mouse data use the human waveform by default.
-- Gene-set companions (genome-wide) and the PER1 / trio drop with its null are not yet in the pipeline.
+- Gene-set companions (genome-wide) are not yet in the pipeline; the core-loop drop of every call is (its random-drop
+  null runs in paper mode only).

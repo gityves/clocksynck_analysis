@@ -8,6 +8,8 @@ is a result or a re-reading of a registered hypothesis. Public data only; per-do
               (GSE233242 breast)
     arrays    bulk Agilent log2 probes + sample sheet, paired layers (GSE205155 living skin, sampled 08-32 h)
     fpkm      bulk FPKM-derived table of 63 baboon tissues around the clock (pattern, gate, reading only)
+    organs    GTEx v10 counts of 12 tissues (fast deaths; no time of death read), bulk-organ anchors, sex contrast with
+              age matching (CHIRAL age / sex territory, already scored); aggregates only
 
     python examples.py <name> [--mode fast]
 Outputs: ../output/<name>/ (compass `to_dir`) and ../output/<name>/check.txt (what the example verifies).
@@ -102,9 +104,21 @@ def fpkm(mode):
     return res, "baboon FPKM-derived approximate counts (builder), free host, around the clock"
 
 
+def organs(mode):
+    from common.gtex import load as gtex_load
+    tissues = ["Lung", "Liver", "Heart - Left Ventricle", "Skin - Sun Exposed (Lower leg)", "Adipose - Subcutaneous",
+               "Artery - Tibial", "Muscle - Skeletal", "Thyroid", "Esophagus - Mucosa", "Colon - Transverse",
+               "Brain - Cortex", "Pituitary"]
+    pb, donors = gtex_load(tissues=tissues, require_tod=False)
+    donors = donors[["male", "age"]]  # nothing controlled reaches compass
+    res = cs.compass(pb, donors=donors, groups="male", covariates=["age"], sampling="around the clock", mode=mode,
+                     n_jobs=4)
+    return res, "bulk organs: peripheral-organ host, brain and pituitary read on it; sex contrast, age matched"
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("name", choices=["cells", "table", "tpm", "arrays", "fpkm"])
+    ap.add_argument("name", choices=["cells", "table", "tpm", "arrays", "fpkm", "organs"])
     ap.add_argument("--mode", default="fast")
     a = ap.parse_args()
     limit_threads()
