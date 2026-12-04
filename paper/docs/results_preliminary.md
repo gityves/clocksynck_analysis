@@ -11961,3 +11961,27 @@ Details and tables: `docs/READOUT_CONSISTENCY_2026-12-03.md` §7.
 - clocksync: `Dataset.template_free` (d4c574d), with tests.
 - Code: `exploratory/readout_consistency_2026-12-03/scripts/{braindeath_common,sim_capture,gtex_capture,sim_free_volume,gtex_free_volume}.py`.
 <!-- src: paper/exploratory/readout_consistency_2026-12-03/output/{method_answer_summary,braindeath_groups,braindeath_sim,sim_capture,gtex_capture,sim_free_volume,gtex_free_volume}.csv -->
+
+## A463 stage 1 (scored 2026-12-04; BLIND for every cell with gene noise > 0; code check passed (no noise, depth 2e7, n 100, full day: psi ratio 1.03 on 2 draws, 0.97 on 50); one run, 3 min): the Poisson-only V inflates psi and biases c down (H463.1 PASS); the estimated gene-noise term removes most of it but over-corrects at n 40 and at the highest noise (H463.2 FAIL); stage 2 not run
+- **H463.1 PASS.** E0 at gene-noise sd 0.2, depth 2e7 (n and windows pooled): median psi ratio 2.48, median c bias -0.175
+  (thresholds > 1.3 and < -0.03). E0 c bias by gene-noise sd at depth >= 2e6: sd 0.1 -0.03 to -0.07, sd 0.2 -0.14 to
+  -0.22, sd 0.35 -0.32 to -0.43; psi ratio 1.28-1.43, 2.38-2.54, 5.34-5.67.
+- **tau2_k estimator.** Median tau2_hat 0.0100 / 0.0400 / 0.1225 for true 0.01 / 0.04 / 0.1225; 0.000002 with no noise.
+- **H463.2 FAIL.** E1_est, 24 gating cells (noise > 0, depth >= 2e6):
+  - psi ratio 0.655-0.966 (7 cells below 0.8); |c bias| up to 0.072 (10 cells above 0.03). Failures are at n 40
+    (sd 0.2 and 0.35) and at sd 0.35; every sd 0.1 cell and every n 100 cell at sd 0.2 passes (psi 0.86-0.97,
+    c bias 0.006-0.026).
+  - Residual bias is the opposite sign (c too high), 3-10x smaller than E0's; psi boundary rate 0.135-0.32 in the failing
+    cells: low-psi compartments (0.02) under large projected gene noise lose psi to the boundary.
+  - No-noise cells: |psi ratio(E1_est) - psi ratio(E0)| <= 0.060 (pass). Offset RMSE ratio E1_est / E0 <= 1.006 in every
+    cell (pass); E1_est lowers it at sd 0.35 (e.g. depth 2e7, n 40, 08-18 h: 1.367 vs 1.587 h).
+  - E1_fix (tau2 0.05, no hypothesis): over-corrects whenever true tau2 < 0.05 (psi ratio 0 in most cells, c bias up to
+    +0.13) and under-corrects at sd 0.35.
+- **Robustness (report only; sd 0.2, depth 2e6, n 100, 08-18 h).** Shape misfit: tau2_hat 0.042 (true 0.04), E1_est psi
+  0.857, c bias +0.024 (E0 2.49, -0.215). Shared program sd 0.1: tau2_hat 0.052, E1_est psi 0.682, c bias +0.074 (E0
+  2.47, -0.181): non-clock covariation off the plane is read as gene noise.
+- **Reading (registered: FAIL on H463.2 only).** Stage 2 is not run; the estimator is revised in a new amendment. The
+  bias itself is established in simulation: c as shipped contains gene-level noise, more so at high depth. What it
+  means for real data depends on the real tau2 (unmeasured here).
+- Code: `exploratory/A463_projection_overdispersion/scripts/a463_sim.py`.
+<!-- src: paper/exploratory/A463_projection_overdispersion/output/{stage1_summary.csv,stage1_draws.csv.gz} -->
