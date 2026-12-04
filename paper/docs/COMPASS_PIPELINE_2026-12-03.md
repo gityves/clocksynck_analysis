@@ -61,15 +61,39 @@ Source: `exploratory/compass_2026-12-03/output/mouse_waveform/loso.csv`.
   glucocorticoid / immediate-early sets carrying the waveform's amplitudes and phases (`pairwise.companions`, the
   paper's families; 20 per family in fast mode, 200 in paper mode). Stage 1: C against each family's 95th percentile
   per compartment. Stage 2: the gate's pairing z against the sets' (same donors, anchors, permutation seed). Stage 4:
-  |estimate| per axis against each family's 95th percentile; a significant, compartment-specific axis that does not
-  beat both is "moves with gene sets", not a call. Without genome-wide counts no call is made (flag);
+  z = estimate / SD of its label-permutation null, per axis, against each family's 95th percentile of |z| (30
+  permutations per set in fast mode, 100 in paper mode; a set without an estimate counts as z = 0); a significant,
+  compartment-specific axis that does not beat both is "moves with gene sets", undecided (never steady), not a call. Without genome-wide counts no call is made (flag);
   `gene_sets=False` skips the check (flag). Inputs keep every gene by default.
 - **Core-loop check**: the random three-gene drop null is retired (nearly bimodal clock-gene phases: a random drop
   does not perturb the plane like the trio drop). A call lost on the core loop is attributed to PER1/PER2/NR1D1 only
   when the paired 14-gene minus core-loop difference (the same donor bootstraps for both readings, sign of the full
   effect; 50 in fast mode, 500 in paper mode) excludes 0; otherwise "not decided: precision or the removed genes".
   The reliability-predicted shrinkage (Spearman-Brown) is not computed by compass. CLAUDE.md updated.
-- **Gate clock-shape null** (open): the gate's clock-shape p shuffles acrophases across genes. The gene-set reading
+- **Stage-4 gene-set statistic, chosen on simulations** (`exploratory/compass_2026-12-03/scripts/gene_set_rule.py`,
+  output `gene_set_rule/rates.csv`; 30 cohorts per scenario, 120 donors, hospital hours, 20 sets per family). Call
+  rate of the changed compartment, R0 no check / R1 raw |estimate| / R2 standardised |z| (adopted) / R3 signed z:
+
+  | scenario (truth) | axis | R0 | R1 | R2 | R3 |
+  |---|---|---|---|---|---|
+  | amplitude x 0.6 (change) | volume | 0.633 | 0.167 | 0.633 | 0.600 |
+  | amplitude x 0.6 (change) | coupling | 0.567 | 0.567 | 0.467 | 0.400 |
+  | amplitude x 0.8 (change) | volume | 0.167 | 0.033 | 0.167 | 0.167 |
+  | phase 2 h later (change) | offset | 0.667 | 0.000 | 0.667 | 0.667 |
+  | none | noise | 0.100 | 0.000 | 0.033 | 0.000 |
+  | broad non-clock programme (no clock change) | noise | 0.700 | 0.033 | 0.067 | 0.033 |
+  | broad non-clock programme (no clock change) | coupling | 0.600 | 0.600 | 0.367 | 0.267 |
+  | glucocorticoid-like pulse incl. PER1/2, NR1D1 | noise | 0.800 | 0.500 | 0.600 | 0.433 |
+  | glucocorticoid-like pulse incl. PER1/2, NR1D1 | coupling | 0.300 | 0.300 | 0.133 | 0.133 |
+
+  The raw rule (first version) removed most true volume calls and every true shift (sets without a rhythm give
+  offsets anywhere in +-12 h). The standardised rule keeps the power on volume and offset (coupling 0.567 -> 0.467)
+  and removes most false noise calls from a broad programme. Not caught by any gene-set rule: part of the coupling
+  drop from non-clock variance added in one arm (the sets carry no host coupling in either arm) and most of the noise
+  increase from a pulse that also moves PER1, PER2 and NR1D1 (the core-loop check is the route there). An unchanged
+  compartment is called in <= 0.033 of cohorts under every scenario and rule.
+- **Gate clock-shape null**: kept (user, 2026-12-04): the gene sets already test the shared time's specificity at
+  stage 2, so they are not used a second time inside the gate. Previously open: the gate's clock-shape p shuffles acrophases across genes. The gene-set reading
   of stage 2 asks a different question (are the clock genes special among genes with their expression?), so it is
   reported beside the gate, not in its place. Both are to be compared on the paper datasets during the port.
 - **Flags during the port**: every flag raised on a paper dataset is investigated to decide whether the pipeline or
