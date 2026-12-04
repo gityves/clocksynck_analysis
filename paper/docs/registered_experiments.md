@@ -15110,3 +15110,62 @@ Stage 1 FAIL on H463.1: c's gene-noise share is negligible at realistic noise; d
 only: the estimator is revised in a new amendment (not here).
 **Code.** `exploratory/A463_projection_overdispersion/scripts/a463_sim.py` (stage 1); stage 2 script written after stage 1,
 inputs as `figure_1/scripts/method/compute_gtex_benchmark.py`. Outputs `output/` (aggregates only).
+
+## A463b (2026-12-04, user: "yes, draft A463b, maybe first look at which results depends on the coupling to test them", then "yes, commit and build stage A", after A463 stage 1 (H463.1 PASS, H463.2 FAIL) and an inventory of psi-based results (Sonnet agent; numbers cited below checked against results_preliminary.md); staged: stage A measurement (gate), then stage B bracketed re-reading of the exposed claims; **NOT BLIND**: A463 stage 1, every published E0 value cited below; **BLIND**: every gene-noise estimate tau2_k on real data and every re-reading under E1_est): how much of the fitted own noise psi on our real data is off-plane gene-level variation, and which psi- or c-based claims depend on it?
+
+**Rationale.** A463 stage 1: with extra-Poisson gene noise, shipped psi is inflated (ratio 1.28-5.67 for gene-noise sd
+0.1-0.35 at depth >= 2e6) and c biased down (-0.03 to -0.43); the estimated correction E1_est over-corrects at n 40 and at
+sd 0.35. At depth >= 2e6, E0 c bias was <= -0.031 and E1_est c bias >= +0.006 in every cell with gene noise: the truth
+lay between them. A463b therefore uses E0 and E1_est as a **bracket**, not E1_est as a corrected estimate (consistent
+with A463's FAIL reading). Exposure depends on two quantities this stage measures: the share of psi that is projected
+gene noise, and whether that share differs between the groups a claim compares (companion sets cancel it only if their
+tau2 equals the clock genes').
+
+**Readout definitions.** tau2_k as in A463 (off-plane residual, Poisson part removed). Gene-noise share of compartment k:
+g_k = tau2_k tr(L_k L_k') / (2 psi_k(E0)), capped at 1 (fraction of the shipped own noise that is projected off-plane
+variation). Off-plane variation includes biological non-clock covariation (A463 robustness: a shared program inflates
+tau2), so g_k is an upper bound on the technical share and E1_est an upper end of the bracket.
+
+**Stage A (measurement; gate for stage B).** One run, aggregates per compartment only.
+- A1, GTEx bulk: the 27 peripheral tissues of A104 / A294b (fast deaths), plus the A412 tissues split by arm (fast /
+  ventilated) and the A164 tissues split by group (T2D or obese / controls): tau2_k, g_k, median depth.
+- A2, GTEx companions: tau2 of the 100 expression-matched pseudo-clock sets of A294b, per tissue; ratio
+  tau2_clock / median tau2_matched.
+- A3, single cell: the A447 compartments (endothelium, mural, fibroblasts, myeloid, lymphocytes, cancer cells) per
+  cancer, the A440 Part B cancers, and the A453 healthy-atlas parenchyma; tau2_k, g_k, median pseudobulk depth.
+- **Gate.** A claim enters stage B if, in the compartments it reads, median g_k >= 0.2, OR the groups it compares differ
+  in median g_k by >= 0.15, OR (companion-based claims) tau2_clock / tau2_matched is outside [0.67, 1.5]. Otherwise it is
+  recorded as "not exposed (g measured)" and not re-read.
+
+**Stage B (bracketed re-reading; only gated claims, each with its published statistic and companions recomputed under
+E1_est with identical code, seeds and permutations).** Status per claim: **robust** if its registered reading holds
+under both E0 and E1_est; **sensitive** if it fails under E1_est; **bracket not validated** where the compartments' median
+depth is < 2e6 (outside A463's validated range), reported but not read.
+- **B1. Organ departure (A294b H294b.1/H294b.2; COUPLING_SOURCES claim 7).** Published: clock own variance 2.6x matched in
+  all 27 tissues (log ratio 0.969); excess slope on log S 0.223 (0.044-0.332); raw-clock slope 0.072 and D spread 4.6-fold
+  against S 85-fold. Robust if H294b.1 passes again and the excess slope 90 % interval still excludes 1. The raw slope,
+  D spread and implied phase scatter (3.0 h to 1.1 h) are reported under both; "nearly the same size in every organ" is
+  kept only if the raw slope under E1_est is <= 0.3 (fixed now).
+- **B2. Louder organs more coupled (A104 rho 0.745, A291 ceiling 0.966-0.977).** Robust if rho(amplitude, c) >= 0.5 and
+  above the companion q95 under E1_est; the A291 ceiling is recomputed with gene noise at the measured tau2_k (the
+  `simulate.like` ceiling assumed Poisson noise only).
+- **B3. Cancer cells "loud but unaligned" (A440 Part B: psi 3.09 / 1.20 / 2.62 / 2.04 vs fibroblasts 0.45 / 0.70 / 0.89 /
+  0.59) and the A447 compartment order (median c 0.604 endothelium ... 0.162 cancer cells).** Robust if cancer-cell psi
+  exceeds fibroblast psi >= 1.5-fold in >= 3 of 4 cancers and the Spearman correlation of compartment medians of c
+  between E0 and E1_est is >= 0.8.
+- **B4. Healthy parenchyma to cancer cells at a common spread (A453: M -0.346, companion median -0.356).** Re-read with
+  companions under E1_est; the A453 registered reading is applied unchanged.
+- **B5. A388 H388.1 (c 0.146 vs matched q95 0.242) and A423 c_HIGH (0.432 vs matched 0.172).** Re-read against companions
+  under E1_est; registered readings unchanged.
+- Matched same-tissue contrasts (A164, A233, A231, A306, A412, A167) enter only through the gate's between-group clause.
+- Calibration and power results built on `simulate.like` (A154, A162, A163, A258, A209 and the power notes) are
+  self-consistent on the fitted psi and are not re-read; if stage A finds median g >= 0.2, a note records that their
+  "verified" bounds do not cover extra-Poisson noise.
+
+**Readings (fixed now).** Robust: the claim stands as written, with the gene-noise share stated in Methods. Sensitive:
+the claim is downgraded to "not decided: gene-level noise or <claim>" in PAPER_BUILD, and any revision is a new
+amendment. Stage A alone (all claims ungated): the A463 bias is real but small on our data; documented in METHOD.md
+with the measured g. No package default changes under A463b.
+**Code.** clocksync: `plane.gene_noise(counts, depth, L, waveform)` and an `extra_poisson` option ("none" default /
+"estimate") on `Study` and `Dataset`, with a unit test reproducing A463's tau2 recovery; analysis
+`exploratory/A463_projection_overdispersion/scripts/a463b.py --stage A | B`. Outputs aggregates only.
