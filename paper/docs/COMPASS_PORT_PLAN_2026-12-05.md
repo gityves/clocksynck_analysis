@@ -5,6 +5,27 @@ incorporated in the pipeline"). No analysis was run. Claims are the ledger's A2 
 the figure plan of `COMPASS_STRUCTURE_2026-12-01.md`. "Compass now" refers to `cs.compass` as of clocksync f22a1fc
 (memo `COMPASS_PIPELINE_2026-12-03.md`).
 
+## Scope (user, 2026-12-05)
+Compass is a simple, coherent pipeline for future users: it detects the kinds of effects the paper reports, with
+minimal code and little to learn. An addition enters compass only if a user with similar data would want that
+verdict; it runs by default from the design (no new option where the data can decide), and it reports its result and
+its limit in the summary. Analyses that only the paper needs stay as paper scripts calling compass and `Dataset`.
+
+| enters compass | stays a paper script |
+|---|---|
+| A1 core loop beside 14 genes (automatic) | rho across organs and species (3.1) |
+| A2 body-wide verdicts: volume (Q*), drive vs own noise (kappa), reorganization (D_rho / joint distance), offset spread ("one time") | difference of two r's, twin pairs (1.2) |
+| A3 reference group, continuous exposures | psoriasis minus atopic as such (a contrast of two pooled runs, A6) |
+| A4 as the engine of anchor-free pair phases (not a user option) | output-gene rhythms (A11; stays in `Dataset.gene_rhythms`) |
+| A5 sample-level covariates | orderer benchmark, outcome models, PER1, oscillator frame, pre-mRNA, dispersion |
+| A6 `cs.pool` over runs | |
+| A7 detection limits for every verdict | |
+| A8 `times=` validation when sample times are known | |
+| A9 repeated samples of a person (a design, like `pairs`) | |
+| A10 person volume (stage 5) | |
+| A12 single-compartment dimensionality (stage 1) | |
+| A13 paired route: offset against gene sets, limits | |
+
 ## The main gap
 Compass reads and calls **one compartment at a time**. Most systemic claims of the paper are **statistics over the
 compartments**, each compared with the same statistic on the gene sets:
