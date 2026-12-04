@@ -99,6 +99,18 @@ Source: `exploratory/compass_2026-12-03/output/mouse_waveform/loso.csv`.
 - **Flags during the port**: every flag raised on a paper dataset is investigated to decide whether the pipeline or
   the result changes (user); no registered audit before the port.
 
+## Paper claims through compass (2026-12-04; software check, fast mode; `scripts/claims.py`, `output/claims/`)
+One call each, data from the paper's loaders.
+
+| claim | compass | paper |
+|---|---|---|
+| psoriasis A54 discovery (9 series, 465 pairs) | r 0.372 (p 0.002), offset -1.48 h (p 0.002); 9 of 9 gated; r above matched (q95 0.162) and responsive (0.281) sets | r 0.358, offset -1.50 h, pseudo q95 0.154 |
+| psoriasis A54 held-out (129 pairs) | r 0.165 (p 0.108), offset -1.02 h (p 0.008); 6 of 7 gated; r below the gene sets | r 0.156 (p 0.107), offset -0.93 h (p 0.008) |
+| brain death A132b (POST HOC; Hardy 0, 12 body tissues, 380 donors) | gate passes; arrangement not testable: the organs share one phase in the post-mortem arm (spread 0.82 h, the pair-phase rule); one call: lung more coupled and 1.73 h later in organ donors (offset robust to shape and kept on the core loop; coupling not kept on the core loop) | order vs fast deaths rho 0.678 (post-mortem) vs 0.161 (organ donors), p 0.008 |
+
+Differences in design: compass compares the two Hardy 0 arms directly on anchored offsets; A132b compared each arm with
+fast deaths on anchor-free pair phases (65 pairs). The paired route checks r, not the offset, against the gene sets.
+
 ## Known limits of this version
 - Real-shape null at the user's design (layer 3 of the robustness plan) is not implemented; the bracket and the
   channel flags stand in for it.
