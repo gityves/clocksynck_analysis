@@ -111,6 +111,34 @@ One call each, data from the paper's loaders.
 Differences in design: compass compares the two Hardy 0 arms directly on anchored offsets; A132b compared each arm with
 fast deaths on anchor-free pair phases (65 pairs). The paired route checks r, not the offset, against the gene sets.
 
+## Reorganization verdict (simulation, 2026-12-04; not yet in compass)
+User: the brain-death claim is a difference in organisation between arms, testable even when the organs share one phase
+in the reference arm. Simulated cohorts (`scripts/reorganization_rule.py`, output `reorganization_rule/rates.csv`):
+around the clock, three anchors and eight organs within about 1 h, 60 donors per arm (40 / 80 where stated), 20 sets
+per family, 30 cohorts per scenario. Call rates:
+
+| scenario (truth) | per compartment* | joint, permutation (P) | P + gene sets | joint, bootstrap + chi^2 (B) | B + gene sets |
+|---|---|---|---|---|---|
+| none | 0.067 | 0 | 0 | 0.033 | 0 |
+| organs shifted N(0, 0.5 h) (change) | 0.233 | 0.033 | 0.033 | 0.633 | 0.100 |
+| organs shifted N(0, 1 h) (change) | 0.433 | 0.300 | 0.300 | 0.933 | 0.633 |
+| one organ 2 h later (change) | 0.533 | 0.100 | 0.100 | 0.967 | 0.200 |
+| amplitude x 0.6 in the case arm | 0.067 | 0 | 0 | 0.033 | 0 |
+| same, 40 vs 80 donors | 0.067 | 0 | 0 | 0.167 | 0 |
+| broad non-clock programme | 0.067 | 0 | 0 | 0.100 | 0 |
+
+\*Any compartment with an offset p < 0.0125 beating both families' |z| q95 (near compass's Holm over four axes),
+computed from `draws.csv.gz`.
+
+**The arms of this simulation differed in the anchors' mean expression** (simulated separately), and this widens the
+label-permutation null. Check on 12 null cohorts per variant (`scripts/permutation_batch_check.py`, output
+`reorganization_rule/batch_check.csv`): organs, permutation over bootstrap SD 0.98 and mean z^2 1.00 with equal arm
+means; 1.38 and 0.57 with different anchor means (anchors 1.43 and 0.70). Every stage-4 permutation p is therefore
+conservative when arms differ in mean expression; the fix (arm means aligned before shuffling) waits for the user's
+decision. Bootstrap SDs miss the shared host and fall short with 40 donors, so B alone is liberal; with the gene sets
+it stays at 0 under no change, but its calibration then rests on the sets alone (on them the bootstrap SDs give mean
+z^2 2.24 under no change). The rule is chosen after the permutation fix and the noise-model decision (A463b).
+
 ## Known limits of this version
 - Real-shape null at the user's design (layer 3 of the robustness plan) is not implemented; the bracket and the
   channel flags stand in for it.

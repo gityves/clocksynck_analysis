@@ -1,0 +1,97 @@
+# What compass needs to reproduce the paper (2026-12-05)
+
+**Status.** A planning list (user, 2026-12-05: "list what is missing to reproduce the results of the paper and should be
+incorporated in the pipeline"). No analysis was run. Claims are the ledger's A2 rows (`PAPER_BUILD_2026-11-30.md`), in
+the figure plan of `COMPASS_STRUCTURE_2026-12-01.md`. "Compass now" refers to `cs.compass` as of clocksync f22a1fc
+(memo `COMPASS_PIPELINE_2026-12-03.md`).
+
+## The main gap
+Compass reads and calls **one compartment at a time**. Most systemic claims of the paper are **statistics over the
+compartments**, each compared with the same statistic on the gene sets:
+
+| statistic | claim | definition (registration) |
+|---|---|---|
+| Q* | 4.1 | median over tissues of the log ratio of the debiased clock-plane variance, minus the matched sets' median (A315) |
+| kappa | 3.3 | median companion-excess d psi over median d S across tissues (A412) |
+| D_rho | 4.2 | agreement of the pair-phase order with a reference group (fast deaths), post-mortem minus organ donors (A317) |
+| rho | 3.1 | Spearman of own amplitude and coupling across tissues (A383, A394) |
+| spread, R | 2.3 | circular SD of cell-type offsets within an organ; within-organ Spearman of gain on offset (A437) |
+| leverage | 2.4 | correlation of the person's radius between split hosts (A336, `clocksync.elasticity`) |
+
+## Additions (each unlocks several claims)
+
+| id | addition | claims | existing code | size |
+|---|---|---|---|---|
+| A1 | **Two readouts at every stage**: 14 genes and core loop side by side (A336 convention), or any declared gene subset (the fetal "signal layer"); the core loop as primary when registered so (psoriasis) | 2.4, 3.3, 4.2, 4.5, 6.1, 6.2 | waveform subsets; `paired.cohort_states(drop_genes=)` | S |
+| A2 | **Statistics over the compartments**, read on the clock and on every gene set, with label permutations and donor bootstraps: median ratios and their companion excess, slopes (kappa), relations (rho, R), offset spread, D_rho, the joint reorganization distance being calibrated | 2.3, 3.1, 3.3, 4.1, 4.2 | none generic (per-amendment scripts) | M |
+| A3 | **Group designs beyond two arms**: a reference group (fast deaths for the ICU and brain-death contrasts), stages 1-2 per arm against the gene sets (A317 H317.2 excess C), ordered or continuous exposures (ventilation time, age) | 3.3, 4.1, 4.2, 4.4 | `Dataset.covariate` | M |
+| A4 | **Anchor-free pairwise layer**: pair r and pair phases between compartments of the same donors, placebo-calibrated p (A283) | 1.4, 2.2, 4.2 | `clocksync.pairwise` | M |
+| A5 | **Sample-level covariates** (RIN, ischaemic time, composition): compass takes donor columns only, but these vary between a donor's tissues; adjust and balance them | 2.1, 4.2 (A318), 4.3 and 4.4 (ledger gap 1), 6.1 | none | M |
+| A6 | **Pooling over runs** (`cs.pool`): matrix per cohort / cancer / atlas, pooled estimates, I^2, number of runs beyond the gene sets (user, 2026-12-03: pooling rather than cross-dataset contrasts) | 2.2, 2.3, 5.0-5.3b | per-amendment scripts | M |
+| A7 | **Detection limits at the design** for every stage-4 axis, every A2 statistic and the paired offset (MDE by simulation), so every null comes with what it could have seen | 2.2 (A326), 4.1 (A349), 4.2, 4.3 (A380), 4.6 | `simulate.like`, `power.mde` (coupling only) | L |
+| A8 | **Timed mode** (sample times known): untimed offsets and phases against timed ones; timed own noise | 1.1, 1.4, 3.2 | `Dataset.timed`, `timed_loadings`, `timed.agreement`, `cosinor` | M |
+| A9 | **Repeated samples of a person at different hours**: rotation along the predicted chord, turn and excursion, against the gene sets | 1.3, 3.5 | none (A252, A257 scripts) | M-L |
+| A10 | **Person volume**: leverage from split hosts, against the gene sets, with the paired core-loop check | 2.4 | `clocksync.elasticity` | S-M |
+| A11 | **Output genes on the host**: rhythmic outputs and their amplitude contrasts | 3.2, 4.4 (part 3) | `Dataset.gene_rhythms` | M |
+| A12 | **One-compartment geometry**: dimensionality of a single compartment's states (A340; compass's iota needs anchors); bounds in units of the same organ's adult size | 6.1, 6.2 | `stages.iota` (anchors only), `reference_sizes` | S |
+| A13 | **Paired route completions**: the offset against the gene sets (A308 / A451 form), the core-loop offset, the difference between two paired conditions (psoriasis minus atopic), equivalence and MDE of a pooled offset, the difference of two r's (fat-skin minus fat-cell line), twin pairs as units | 1.2, 4.5, 4.6 | `paired` (r against the gene sets only) | S-M |
+
+## Fixes to compass itself, found while porting
+
+| id | fix | status |
+|---|---|---|
+| F1 | Label permutations are too wide when the arms differ in mean expression (memo, section "Reorganization verdict": organ permutation / bootstrap SD 1.38, z^2 0.57 under no change): align each arm's mean per compartment and gene before shuffling | decision pending (change now, or first measure the shift of the p values already read) |
+| F2 | Extra-Poisson gene noise enters psi and biases c down (A463 H463.1 PASS; A463b stage A: 22-74 % of psi in GTEx); the estimated gene-noise term over-corrects at small n (H463.2 FAIL) | the parallel agent's A463b stage B; compass adopts its outcome |
+| F3 | The responsive-family q95 rule is liberal in bulk and tumour designs (A285: placebo rejection 0.076-0.204); compass applies q95 to both families | calibrated rule (placebo, A283 form) to adopt |
+| F4 | The paired core-loop difference is reported without the shrinkage the reliability loss predicts (Spearman-Brown, CLAUDE.md gene-drop rule) | to add |
+| F5 | The shape bracket changes every compartment's template (A460 changed the target's); the real-shape null at the design is missing | known limit (memo) |
+| F6 | Mouse waveform as the default for mouse data; Cell Ontology graph for anchor families | needs a registered validation; open |
+| F7 | The joint reorganization verdict (simulation `reorganization_rule.py`) | waits for F1 and F2, then a rerun |
+
+**Order constraints.** F1 moves every stage-4 p value. F2 moves psi, c, the noise and coupling axes, and every
+simulation compass relies on (stage-1 and gate bounds, the stage-4 gene-set rule, the reorganization rule, A7), all
+generated with Poisson noise so far. Calibrations (A7, F7, a rerun of the stage-4 rule) wait for both; A1-A6, A10 and
+A13 do not depend on the noise model.
+
+## Outside the pipeline (paper analyses that use compass outputs)
+Orderer benchmark (1.1: CHIRAL, CoFE, CYCLOPS); outcome models (5.4); PER1 level (5.5); the oscillator frame (3.4);
+pre-mRNA leads (fetal timescale, A338); single-cell dispersion (A408); method simulations of the Extended Data;
+cancer-cell purification (CNV calls) upstream of compass.
+
+## Claim by claim
+
+| row | claim (short) | compass now | needs |
+|---|---|---|---|
+| 1.1 | orderers lose the organ map in working hours | organ offsets (reading) | A8; benchmark outside |
+| 1.2 | living organs share a state their cell line lacks | paired r against the gene sets | A13 (difference of r's, twins), F3 |
+| 1.3 | the state turns with the hours between biopsies | no | A9 |
+| 1.4 | untimed offsets equal known ones | untimed offsets | A8, A4 |
+| 2.1 | organs at about threefold volumes | relative amplitude per organ | A5 (composition, RIN) |
+| 2.2 | structural cells share the organ's clock; lymphocytes no readable clock | stage 1 C, gene sets, bound | A4 (ranking D), A6 (atlases), A7 (A326 design power) |
+| 2.3 | cell types keep the organ's time within about an hour | offsets per type | A2 (spread, R), A6 |
+| 2.4 | persons differ in a shared clock volume | per-donor amplitude only | A10, A1 |
+| 3.1 | louder organs follow more closely (four species) | c and amplitude per organ | A2 (rho against gene sets); F6 for mouse |
+| 3.2 | with known times, own noise grows far less than volume | no | A8, A11, A2; F2 |
+| 3.3 | ICU: drive falls, own noise unchanged | per-organ psi and z2 ratios | A2 (kappa), A3, A1; F2 (psi-based, A463b stage B) |
+| 3.5 | a 12 h shift turns the muscle clock | no | A9 |
+| 4.1 | ICU lowers clock volume | per-organ volume calls | A2 (Q*), A7 (A349) |
+| 4.2 | brain death: shared clock, changed order | gate, per-organ calls; arrangement "not testable" (2026-12-04) | A3 (fast-death reference, per-arm excess C), A4 (pair phases), A2 (D_rho), A5, A1, A7; F7 |
+| 4.3 | chronic disease moves neither time nor volume | contrast, TOST, donor matching | A5 (RIN), A7 (A380 bounds) |
+| 4.4 | amplitudes do not fall with age | contrast with death-type matching | A11, A3 (continuous age), A5 |
+| 4.5 | psoriatic lesions about 1 h behind | paired offset, 14 genes, reproduced (2026-12-04) | A13 (gene sets on the offset, psoriasis minus atopic), A1 (core primary) |
+| 4.6 | lesions outside skin keep time | paired offset | A13 (equivalence / MDE), A7 |
+| 5.0 | tumour keeps the healthy family order except the parenchyma | per dataset only | A6, common spread across runs (ledger gap 9) |
+| 5.1 | tumour fibroblasts keep the normal stroma's time, quieter | reading with normal-stroma anchors and cohort strata (to verify by port) | A6 (Part 1 complex pooling) |
+| 5.2 | stroma shares one state across cancers | per-cancer gate | A6 (pooled z) |
+| 5.3, 5.3b | cancer cells coherent but not on the patient's time; organisation per cancer | stage 1 C and reading per cancer | A6 (matrix, pooled) |
+| 6.1 | fetal adrenal clock-like organisation | stage 1 C against the gene sets | A1 (core C), A12 (dimensionality), A5 (composition) |
+| 6.2 | fetal lung signal layer; heart and kidney unpatterned | stage 1 C, bound | A1 (gene subsets), A12 (bound in adult-organ units), A5 |
+
+## Proposed order
+0. F1 decision; F2 from the parallel agent.
+1. A1, A2, A3, A5, A13: the systemic-state and lesion figures (3.3, 4.1-4.6) and 3.1, 2.3.
+2. A7 and the true-positive ports (A111, A129 mouse perturbations; A257 night shift; A252 biopsies; A123b timed
+   GTEx), after F1 and F2: every null with its limit, every positive shown detectable.
+3. A6: tumours (5.0-5.3b) and the atlas claims (2.2, 2.3).
+4. A4, A8, A9: the method figure (1.1-1.4, 3.2, 3.5).
+5. A10, A11, A12.
