@@ -11985,3 +11985,29 @@ Details and tables: `docs/READOUT_CONSISTENCY_2026-12-03.md` §7.
   means for real data depends on the real tau2 (unmeasured here).
 - Code: `exploratory/A463_projection_overdispersion/scripts/a463_sim.py`.
 <!-- src: paper/exploratory/A463_projection_overdispersion/output/{stage1_summary.csv,stage1_draws.csv.gz} -->
+
+## A463b stage A (scored 2026-12-04; BLIND for every tau2 and gene-noise share on real data; scrambled code check passed (g near 1 when the clock is destroyed); one run per part, 20-76 s each): gene-level noise is 22-74 % of the fitted own noise psi in GTEx tissues and 0-93 % in single-cell compartments; claims B1-B5 enter stage B; the matched disease contrasts do not
+- **GTEx, 27 tissues of A104 / A294b (A1).** tau2 0.032-0.192 (median 0.126, i.e. gene-noise sd about 0.35, the top of
+  the A463 grid); g 0.219 (sigmoid colon) to 0.741 (whole blood), median 0.420; depth about 4.5e7-7e7 in every tissue.
+  g rises weakly with coupling (Spearman 0.376, p 0.053, descriptive): the most coupled tissues have the smallest psi,
+  so the same gene noise is a larger share of it.
+- **Companions (A2).** tau2_clock / median tau2 of the 100 matched sets: median 0.732 (0.380 testis to 0.972 liver): the
+  clock genes carry somewhat less gene noise than their expression-matched sets, within the gate's [0.67, 1.5].
+- **Matched contrasts (A1).** A412 (fast / ventilated, matched): median g 0.461, Delta g (ventilated - fast) +0.024.
+  A164: median g 0.432; Delta g (case - control) -0.014 (obese), -0.056 (T2D). All below the 0.15 gate.
+- **Single cell (A3).** Median g by family, tumour / healthy: myeloid 0.926 / 0.000, parenchyma (cancer cells) 0.686 /
+  0.386, stromal-vascular 0.459 / 0.238, lymphocytes 0.155 / 0.000. Cancer cells: tau2 0.321, median depth 1.1e7 (all
+  above 2e6). 64 % of single-cell compartments have median depth < 2e6, where tau2 reads 0 more often (the delta-method
+  Poisson term over-states the variance of floored low counts), so g there is a lower bound and stage B's bracket is not
+  validated (as registered).
+- **Gate (registered).** B1 (A294b departure) and B2 (A104 / A291) enter on median g 0.420 >= 0.2 (companion clause not
+  met, ratio 0.732). B3 (A440 / A447) enters on median g 0.545 and a family range of 0.770 (cancer cells - fibroblasts
+  0.140, below 0.15). B4 (A453) enters on cancer cells - healthy parenchyma 0.300 and cancer-cell g 0.686. B5 (A388 /
+  A423) enters on cancer-cell g 0.686. A164 (obese, T2D) and A412: not exposed (g measured).
+- **Reading.** Shipped psi in GTEx is about 40 % gene-level noise, so shipped coupling reads low by a margin of the size
+  A463 simulated (sd 0.35: c bias -0.32 to -0.43). Matched same-tissue contrasts carry the same share in both arms.
+  Comparisons with expression-matched companions are fair or slightly conservative (the companions carry more gene noise
+  than the clock genes). Stage B re-reads B1-B5 with E0 and E1_est (E1_est over-corrects at this noise level in
+  simulation: c bias +0.015 to +0.072).
+- Code: `exploratory/A463_projection_overdispersion/scripts/a463b.py`; clocksync `extra_poisson`, `Dataset.gene_noise` (0a35fcb).
+<!-- src: paper/exploratory/A463_projection_overdispersion/output/stageA_{gtex,a412,a164,sc,gate}.csv -->
