@@ -15062,3 +15062,51 @@ free-host brain offsets carry about S_SUB; a follow-up checks whether the paper'
 (different hosts) are affected before any claim is touched. Not decided: the gap stays an open caveat on brain offsets in
 the benchmark only.
 **Code.** `exploratory/A462_brain_subset/scripts/a462.py`; outputs `output/` (aggregates only).
+
+## A463 (2026-12-04, user: "yes, draft the amendment and simulation check", then "yes, commit and run stage 1", after reading a third-party GTEx re-implementation of clocksync against a one-step NB model (artifact "GTEx CircaSync trial"); staged: stage 1 synthetic (gate), then stage 2 GTEx descriptive; **NOT BLIND**: the artifact's numbers (its own clocksync re-implementation, free host, NB-simulated GTEx design: psi ratio about 1.6-1.8, c bias -0.08 to -0.12, three replicates), the stage-1 code check on the no-noise cell (2 draws: psi ratio 1.03, c bias 0.00); **BLIND**: every stage-1 cell with gene noise > 0, every tau2 estimate and every re-fitted psi / c on real data): does the Poisson-only projection covariance push extra-Poisson gene noise into the own noise psi and bias the coupling c down, and does an estimated gene-noise term in V remove the bias?
+
+**Rationale.** `plane.project` sets V = L diag(1/n) L' (delta-method Poisson variance of log counts); tau2 = 0.05 enters
+only the gene weights. Extra-Poisson gene-level noise (NB overdispersion, per-sample gene noise) of log-scale variance
+tau2 projects to tau2 L L' in the clock plane, which the factor model can only absorb into psi_k. psi then mixes
+compartment clock noise with gene noise; c = |z|^2 V / (|z|^2 V + 2 psi) is biased down, by an amount that depends on
+depth (the Poisson share falls with depth) and on the compartment's overdispersion. This matters for comparisons of c
+between groups that differ in depth or library quality, even at a common host spread. Offsets and amplitudes (z) are
+expected to be little affected; z2 and the phase readouts are not psi-based. Note: `simulate.simulate`'s default gene
+noise (tau, sd 0.05, variance 0.0025) is 20 times below the tau2 the weights assume; power stages built on it carry
+little gene noise. The real-design simulator (`simulate.like`) draws in the clock plane with the fitted psi and is
+self-consistent; it is not changed here.
+
+**Estimators.** E0: V as shipped. E1_est: V + tau2_k L_k L_k', tau2_k per compartment by method of moments from the
+off-plane residual r = Q (y - mean_k y), Q = (I - X~ L_k) P (removes the common shift and the clock plane exactly):
+tau2_k = max(0, (sum ||r||^2 - (N-1)/N sum tr(Q diag(1/n) Q')) / ((N-1) tr(Q Q'))). E1_fix: tau2 = 0.05 for every
+compartment (no hypothesis; reported). Implemented in the analysis script by replacing `Study.V`; no package change
+before stage 1 passes.
+
+**Stage 1 (synthetic; gate).** `simulate.simulate`, global GTEx waveform, 8 compartments (|z| 0.6-1.2, offsets -3 to +3 h,
+psi 0.02 / 0.1 / 0.4, reference k0), joint factor model (`Study.fit`). Grid: gene-noise sd 0 / 0.1 / 0.2 / 0.35,
+depth 2e5 / 2e6 / 2e7, n 40 / 100, window full day / 08-18 h; 50 draws per cell. Truth: psi as set; c_true from the true
+z and the sample variance of the true host. Readouts per cell and estimator (medians over compartments x draws): psi
+ratio, c bias, offset RMSE (h), amplitude |log2| error, boundary rate (psi_hat < 1e-6). Robustness (report only, no
+hypothesis): gene-noise sd 0.2, depth 2e6, n 100, 08-18 h, with a shape misfit (PER3 +2 h, NR1D2 -2 h in every
+compartment) or a shared non-clock program (sd 0.1); off-plane structure inflates tau2_k there (over-correction).
+- **Code check (done):** no noise, depth 2e7, n 100, full day: E0 psi ratio in [0.85, 1.15], else stop.
+- **H463.1 (the bias exists in our package).** E0 at gene-noise sd 0.2, depth 2e7 (both n and windows pooled): median psi
+  ratio > 1.3 AND median c bias < -0.03. Otherwise the bias is small at realistic noise; stage 2 is still run (it
+  measures tau2 on real data), but no package change is proposed unless stage 2 tau2 exceeds the grid's top level.
+- **H463.2 (the fix works).** E1_est in every cell with gene noise > 0 and depth >= 2e6: median psi ratio in [0.8, 1.25]
+  and |median c bias| <= 0.03; at gene noise 0, |psi ratio(E1_est) - psi ratio(E0)| <= 0.1 in every cell; offset RMSE
+  of E1_est <= 1.1 x that of E0 in every cell. Depth 2e5 cells are reported, not gating (Poisson-dominated).
+PASS = H463.1 and H463.2; then stage 2.
+
+**Stage 2 (GTEx, descriptive; after stage 1 PASS).** Fast deaths, the 40 tissues of `gtex_benchmark_40`, global
+waveform, full cohort, the benchmark's free-host joint fit. Per tissue: tau2_k (E1_est), psi and c under E0 and E1_est.
+Reported: distribution of tau2_k (median, range), median Delta c (E1_est - E0) and its range, share of tissues at the psi
+boundary under E1_est, and the rank correlation of c between E0 and E1_est. Aggregates per tissue only (no donor rows).
+**Readings (fixed now).** Stage 1 PASS and stage-2 median Delta c >= 0.05: a separate amendment proposes E1_est as the
+package option (default to be decided with the user), lists every registered result that reads c or psi (coupling at
+d*, cancer coupling and coherence, E5 rho) and fixes how each is re-read; nothing is re-read under this amendment.
+Delta c < 0.05: E1_est is added as an option only; the issue is a documented caveat (c includes gene-level noise).
+Stage 1 FAIL on H463.1: c's gene-noise share is negligible at realistic noise; documented in METHOD.md. FAIL on H463.2
+only: the estimator is revised in a new amendment (not here).
+**Code.** `exploratory/A463_projection_overdispersion/scripts/a463_sim.py` (stage 1); stage 2 script written after stage 1,
+inputs as `figure_1/scripts/method/compute_gtex_benchmark.py`. Outputs `output/` (aggregates only).
