@@ -2,8 +2,8 @@
 
 **Status.** Software, not a result. Built on the user's decisions of 2026-12-03 (unified pipeline). Software checks on
 already-scored public data only (`exploratory/compass_2026-12-03/`); no paper number is re-read here. Porting the
-paper's results through the pipeline is the next step, done with the user, and its flag audit is to be registered
-first.
+paper's results through the pipeline is the next step, done with the user; flags raised there are investigated case by
+case.
 
 ## What a user calls
 `cs.compass(data, donor, compartment, *, samples, donors, layer, gene_ids, values, lengths, species, stratum, tissue,
@@ -56,11 +56,28 @@ Source: `exploratory/compass_2026-12-03/output/mouse_waveform/loso.csv`.
 | organs | GTEx v10 counts, 12 tissues, fast deaths (no time of death read), sex contrast with age | bulk-organ host (10 peripheral organs; brain cortex and pituitary read on it), 244 donors, iota 0.20 (two-dimensional), brain cortex offset -2.2 h; no sex call; arrangement not testable (reference spread 1.0 h) |
 | cells | GSE144735 h5ad (27,414 cells), author labels joined with sample type | cells path: 82 pseudobulks from 6 patients; gate fails, excluded a shared clock >= 1.5 global units |
 
+## Changes of 2026-12-04 (user decisions)
+- **Gene-set companions** (`gene_sets=True`, default): stages 1, 2 and 4 are also read on expression-matched and on
+  glucocorticoid / immediate-early sets carrying the waveform's amplitudes and phases (`pairwise.companions`, the
+  paper's families; 20 per family in fast mode, 200 in paper mode). Stage 1: C against each family's 95th percentile
+  per compartment. Stage 2: the gate's pairing z against the sets' (same donors, anchors, permutation seed). Stage 4:
+  |estimate| per axis against each family's 95th percentile; a significant, compartment-specific axis that does not
+  beat both is "moves with gene sets", not a call. Without genome-wide counts no call is made (flag);
+  `gene_sets=False` skips the check (flag). Inputs keep every gene by default.
+- **Core-loop check**: the random three-gene drop null is retired (nearly bimodal clock-gene phases: a random drop
+  does not perturb the plane like the trio drop). A call lost on the core loop is attributed to PER1/PER2/NR1D1 only
+  when the paired 14-gene minus core-loop difference (the same donor bootstraps for both readings, sign of the full
+  effect; 50 in fast mode, 500 in paper mode) excludes 0; otherwise "not decided: precision or the removed genes".
+  The reliability-predicted shrinkage (Spearman-Brown) is not computed by compass. CLAUDE.md updated.
+- **Gate clock-shape null** (open): the gate's clock-shape p shuffles acrophases across genes. The gene-set reading
+  of stage 2 asks a different question (are the clock genes special among genes with their expression?), so it is
+  reported beside the gate, not in its place. Both are to be compared on the paper datasets during the port.
+- **Flags during the port**: every flag raised on a paper dataset is investigated to decide whether the pipeline or
+  the result changes (user); no registered audit before the port.
+
 ## Known limits of this version
 - Real-shape null at the user's design (layer 3 of the robustness plan) is not implemented; the bracket and the
   channel flags stand in for it.
 - The shape bracket changes the template of every compartment, not only the target's (A460 changed the target's).
 - Cell Ontology route uses labels (CELLxGENE `cell_type`), not the ontology graph.
 - Per-donor phases are in the reference anchor's gauge; mouse data use the human waveform by default.
-- Gene-set companions (genome-wide) are not yet in the pipeline; the core-loop drop of every call is (its random-drop
-  null runs in paper mode only).

@@ -109,7 +109,7 @@ def organs(mode):
     tissues = ["Lung", "Liver", "Heart - Left Ventricle", "Skin - Sun Exposed (Lower leg)", "Adipose - Subcutaneous",
                "Artery - Tibial", "Muscle - Skeletal", "Thyroid", "Esophagus - Mucosa", "Colon - Transverse",
                "Brain - Cortex", "Pituitary"]
-    pb, donors = gtex_load(tissues=tissues, require_tod=False)
+    pb, donors = gtex_load(tissues=tissues, require_tod=False, genes="all")
     donors = donors[["male", "age"]]  # nothing controlled reaches compass
     res = cs.compass(pb, donors=donors, groups="male", covariates=["age"], sampling="around the clock", mode=mode,
                      n_jobs=4)

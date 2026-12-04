@@ -40,10 +40,12 @@
   permutations; check the target class's baseline coupling (and power) before choosing it.
 - **Gene drops (14 genes vs core loop, or any gene subset)** (user, 2026-11-24): fewer genes make a noisier projection,
   and noise alone shrinks an effect. Never say the removed genes "carry" an effect because it shrinks or loses
-  significance once they are dropped. Attribute it to them only when the trio drop sits in the low tail of the null of
-  random drops of the same size (A336 rule) or the paired 14-minus-core difference (shared bootstraps) excludes 0; and
-  compare with the shrinkage the reliability loss predicts (half-host leverages, Spearman-Brown). Otherwise write
-  "not decided: precision or the removed genes". Register the gene-drop null with the test when a core readout is planned.
+  significance once they are dropped. Attribute it to them only when the paired 14-minus-core difference (shared
+  bootstraps) excludes 0, and compare with the shrinkage the reliability loss predicts (half-host leverages,
+  Spearman-Brown). Otherwise write "not decided: precision or the removed genes". Do not use random drops of the same
+  size as the null (user, 2026-12-04): the clock-gene phases are nearly bimodal, so a random drop does not perturb the
+  plane like the real one (the A336 random-drop rule is retired for new tests). Register
+  the paired test when a core readout is planned.
 - **Pair-phase (organ order) tests** (user, 2026-11-24, after A371): random gene sets also give cross-tissue pair phases
   near 0 (a same-person structure every gene set carries), so organs that share one phase cannot show an order beyond
   companions, and a label-permutation test has no power. Before registering, check the reference phase spread of the
