@@ -21,7 +21,11 @@ Each statistic is also compared with 20 expression-matched and 20 responsive gen
 percentile), and with the current per-organ route (any organ's offset Holm-significant).
 
     RUN_CAP_GB=30 paper/common/run.sh reorganization_rule.py --stage sim --reps 30 --jobs 12 [--permutation aligned]
-    python reorganization_rule.py --stage score [--permutation aligned]
+        [--tau 0.35]
+    python reorganization_rule.py --stage score [--permutation aligned] [--tau 0.35]
+--tau: gene-level noise SD across donors (log scale, clock and non-clock genes alike); default 0.05 (`simulate`'s,
+the first runs). Recheck under real gene noise (port plan F7, 2026-12-05): 0.35, the GTEx median (A463b stage A, tau2
+0.126).
 Outputs: ../output/reorganization_rule[_aligned]/{draws.csv.gz, rates.csv}
 """
 
@@ -55,6 +59,25 @@ SCENARIOS = ("null", "scatter05", "scatter1", "shift2", "quiet06", "quiet_uneq",
 N_SETS, SET_PERM, SET_BOOT, CLOCK_PERM, CLOCK_BOOT = 20, 30, 30, 200, 100
 
 
+TAU = 0.05  # set by --tau
+
+
+def genome(t, n=1500, seed=1):
+    """`test_compass._genome` with the gene-level noise SD of the clock genes (TAU) instead of its fixed 0.2, so that the
+    gene sets carry the same noise as the clock."""
+    if TAU == 0.05:
+        return _genome(t, n, seed)  # the first runs, unchanged
+    from clocksync._core.controls import RESPONSIVE_GENES
+    rng = np.random.default_rng(seed)
+    genes = list(WF.genes)
+    lf = np.log(t[genes].to_numpy(float).mean(0) / t.depth.mean())
+    names = list(RESPONSIVE_GENES) + [f"G{i}" for i in range(n - len(RESPONSIVE_GENES))]
+    mu = rng.uniform(lf.min() - 1, lf.max() + 1, len(names))
+    eta = rng.normal(0, TAU, (len(t), len(names)))
+    x = rng.poisson(t.depth.to_numpy()[:, None] * np.exp(mu + eta)).astype(float)
+    return pd.concat([t.reset_index(drop=True), pd.DataFrame(x, columns=names)], axis=1)
+
+
 def cohort(scenario: str, seed: int):
     rng = np.random.default_rng([seed, 3])
     n0, n1 = (40, 80) if scenario == "quiet_uneq" else (60, 60)
@@ -68,12 +91,12 @@ def cohort(scenario: str, seed: int):
         comps = dict(ANCHORS)
         for (k, (m, ph)), dh in zip(ORGANS.items(), s):
             comps[k] = Compartment(a * m * np.exp(-1j * (ph + dh) / HOURS), 0.1, mesor_sd=0)
-        t, _ = simulate(WF, comps, n=n, window_h=(0, 24), seed=seed * 2 + (arm == "case"), depth=2e6)
+        t, _ = simulate(WF, comps, n=n, window_h=(0, 24), seed=seed * 2 + (arm == "case"), depth=2e6, tau=TAU)
         t["resection"] = arm[:2] + t.resection
         arms.append(t.assign(arm=arm))
     t = pd.concat(arms, ignore_index=True)
     donors = t.groupby("resection").arm.first().rename("status").to_frame()
-    t = _genome(t.drop(columns="arm"), seed=seed + 10_000).rename(columns={"resection": "donor"})
+    t = genome(t.drop(columns="arm"), seed=seed + 10_000).rename(columns={"resection": "donor"})
     if scenario == "broad":
         genes = [c for c in t.columns if c not in ("donor", "compartment", "depth") and
                  pd.api.types.is_numeric_dtype(t[c])]
@@ -125,9 +148,9 @@ def replicate(scenario: str, seed: int) -> pd.DataFrame:
     return pd.concat(parts).rename_axis("compartment").reset_index().assign(scenario=scenario, seed=seed)
 
 
-def _replicate(scenario, seed, permutation):
-    global PERMUTATION
-    PERMUTATION = permutation  # workers re-import the module
+def _replicate(scenario, seed, permutation, tau=0.05):
+    global PERMUTATION, TAU
+    PERMUTATION, TAU = permutation, tau  # workers re-import the module
     return replicate(scenario, seed)
 
 
@@ -177,18 +200,21 @@ def main():
     ap.add_argument("--reps", type=int, default=30)
     ap.add_argument("--jobs", type=int, default=12)
     ap.add_argument("--permutation", choices=["plain", "aligned"], default="plain")
+    ap.add_argument("--tau", type=float, default=0.05)
     a = ap.parse_args()
-    global OUT, PERMUTATION
-    PERMUTATION = a.permutation
+    global OUT, PERMUTATION, TAU
+    PERMUTATION, TAU = a.permutation, a.tau
     if a.permutation == "aligned":
         OUT = OUT.with_name(OUT.name + "_aligned")
+    if a.tau != 0.05:
+        OUT = OUT.with_name(OUT.name + f"_tau{a.tau:g}")
     OUT.mkdir(parents=True, exist_ok=True)
     if a.stage == "sim":
         from joblib import Parallel, delayed
         from clocksync.config import limit_threads
         limit_threads(1)
         jobs = [(s, r) for r in range(a.reps) for s in SCENARIOS]
-        parts = Parallel(n_jobs=a.jobs, verbose=5)(delayed(_replicate)(s, r, PERMUTATION) for s, r in jobs)
+        parts = Parallel(n_jobs=a.jobs, verbose=5)(delayed(_replicate)(s, r, PERMUTATION, TAU) for s, r in jobs)
         pd.concat(parts, ignore_index=True).to_csv(OUT / "draws.csv.gz", index=False)
     d = pd.read_csv(OUT / "draws.csv.gz", keep_default_na=False, na_values=[""])
     r = score(d)
