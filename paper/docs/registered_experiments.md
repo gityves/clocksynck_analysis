@@ -15180,3 +15180,16 @@ computed as the presentation script did (sqrt(D / 2S) x 24 / 2 pi, Whole Blood a
 Theil-Sen `slope_log_own_clock_on_log_S` of A294b `tests.csv` (0.072 at E0); if H294b.1 fails under E1_est, H294b.2 is not
 read (as registered in A294b) and B1 is "sensitive". E0 reproduced byte for byte by the stage B wrappers for A294b,
 A271 Part B and A291 (`A463_projection_overdispersion/output/stageB/*/E0/`).
+
+**A463b stage B note 2 (2026-12-05, before any E1_est value on single-cell data; B3-B5 mapping, fixed from the E0
+reproductions only).** Published values are the current (post-erratum) files, which E0 reproduces exactly; the A463b
+text quoted pre-erratum numbers. (1) B3: cancer-cell psi is the A440 c_HIGH half (E0: 3.093 / 1.200 / 2.623 / 2.043 vs
+fibroblasts 0.447 / 0.700 / 0.889 / 0.595 in BRCA, COAD, ESCA, OV); the Spearman is over the 7 A447 compartment medians of
+c, 14-gene readout (E0: mural 0.624, endothelial 0.604, fibroblast 0.596, myeloid 0.334, cancer cells 0.171, T_NK 0.165,
+B_plasma 0.023). (2) B4: A453 E0 M -0.337 (90 % -0.409 to -0.218), companion median -0.353, q05 -0.595; companions are
+recomputed in the run's mode; the power stage is not rerun (its decision file only releases the score stage). (3) B5:
+A388 H388.1 E0 c 0.146 (0.063-0.247) vs matched q95 0.242, companions recomputed in the run's mode; H388.2 is not rerun,
+so H388.1 is read as gate + c against the matched and responsive q95 without Holm. A423 H423.2 E0 weighted c_HIGH 0.430
+vs matched mean 0.180, q95 0.358, Holm 0.020; full score stage rerun in the run's mode. Wrappers:
+`A463_projection_overdispersion/scripts/b_b{3,4,5}.py` with `ep_patch.py` (every `clocksync.Dataset` in a run takes its mode;
+per-process logs in `ep_log/`).
