@@ -15193,3 +15193,65 @@ so H388.1 is read as gate + c against the matched and responsive q95 without Hol
 vs matched mean 0.180, q95 0.358, Holm 0.020; full score stage rerun in the run's mode. Wrappers:
 `A463_projection_overdispersion/scripts/b_b{3,4,5}.py` with `ep_patch.py` (every `clocksync.Dataset` in a run takes its mode;
 per-process logs in `ep_log/`).
+
+## A463c (2026-12-05, user: "yes, draft the companion-calibrated amendment", then, after asking what the random-gene null tests and why it moves so much with the noise model, "yes, rewrite A463c on S"; staged: S-invariance check and scoring in one run per claim and mode, then the E1_cal calibration for B3; **NOT BLIND**: A463 stage 1, A463b stages A and B (every E0 / E1_est coupling, psi and amplitude, clock and companions), the A440 decomposition including its S column (seen while drafting: fibroblast S 2.21 / 3.80 / 2.94 / 1.34 E0 vs 2.35 / 3.56 / 3.37 / 1.07 E1_est; matched median S 0.70 / 0.12 / 0.07 / 0.15 vs 1.30 / 0.09 / 0.08 / 0.22 in BRCA / COAD / ESCA / OV); **BLIND**: S of every companion set in A271 Part B, A388 and A423 under both modes, S of the A271 tissues under E1_est, every E1_cal value): are the claims A463b found sensitive clock-specific on the shared clock variance S, which gene-level noise should not enter?
+
+**Rationale.** The companion null asks whether any expression-matched gene set, read through the clock template in the
+same donors' compartments, shows as much shared structure as the clock genes (death circumstances, ischaemia and
+stress programs are shared by a donor's compartments and enter random genes too); companions are expected to be less
+coupled. Coupling is a ratio, c = S / (S + 2 psi), S = |z|^2 V the variance a compartment shares with its host.
+Gene-by-gene variation independent between compartments enters psi (E0) or V (E1_est) but not the covariance between
+compartments, so S should not depend on where it is booked. For random genes almost all own in-plane variance is
+independent gene variation, so E1_est drives their psi to about 0 (A463b B1: matched own variance 0.709 -> 0.023, clock
+1.893 -> 0.845) and their c towards 1 however small S is (A388 responsive q95 0.891-0.999 under E1_est): under E1_est
+the ratio is degenerate for companions, and A463b's "sensitive" calls on c-vs-companion contrasts (B2, A423 H423.2)
+do not show a weaker clock signal. The clock genes keep a coherent own state after the correction; that remainder is
+what c is meant to measure, and it is the clock-vs-companion contrast on S that tests specificity without the
+denominator. A first A463c draft (noise-matched companions, never committed) is withdrawn: it would select atypically quiet random
+sets, the wrong null.
+**Correction of the A463b stage A reading (fixed now).** "Comparisons with expression-matched companions are fair or
+slightly conservative" holds for own-variance comparisons (B1); for c it does not describe the issue, which is the
+degenerate denominator above, not a tilt.
+
+**Readout.** S = z2 V of the read compartment (`Dataset.fit().table`, column S), clock and every companion set, from
+the same fits as the published statistics (A463b stage B wrappers, identical code, seeds, sets and permutations;
+companion outputs extended to save S, z2, V and psi). Boundary fits (z2 = 0) enter as S = 0.
+- **S-invariance check (per claim, registered test of the explanation).** Median over read compartments of
+  |log(S_E1 / S_E0)| for the clock genes <= 0.2. Companion invariance is reported (median over sets). If the clock check
+  fails, the claim is "not decided" (S is not invariant there, the explanation does not hold) and no S reading is made.
+
+**Claims and criteria (each under E0 and E1_est).**
+- **B2, louder organs more coupled (A271 Part B periphery, 27 tissues).** On S the relation itself is mechanical
+  (A^2 = S + 2 psi), so it is split in two parts that do not divide by psi: (a) clock specificity of the shared part:
+  per tissue, clock S above the matched-family q95 of S; criterion: median over tissues of log(S_clock / median
+  S_matched) > 0 with its 90 % bootstrap-over-tissues interval excluding 0, and >= 14 of 27 tissues above the matched
+  q95; responsive family reported (the stricter reading of A463b's note applies: (a) passes on the matched family and
+  is reported "beyond responsive" only if the same criterion holds there); (b) the scaling that turns S into the c-A
+  relation: own variance near constant while S varies (A294b H294b.2 / raw slope, B1, robust in A463b). B2 robust if
+  (a) passes under both modes; the claim is then written "organs differ in clock-specific shared variance while their
+  own variance is nearly constant (A294b), so louder organs are more coupled". If (a) fails under either mode: as in
+  A463b, "not decided: gene-level noise or louder organs more coupled". The c-vs-companion rho under E1_est is not
+  re-read (degenerate).
+- **A423 H423.2 (LUAD, THCA, KIRC; c_HIGH cancer cells).** Patient-weighted mean S of the c_HIGH half vs the same
+  statistic over the 200 matched sets of A423; one-sided p = share of sets >= clock (as A423 for c); Holm with H423.1
+  (H423.1 p of the same mode). Robust if Holm p < 0.05 under both modes.
+- **A388 H388.1 (new cohorts, 127 patients, 14 genes; consistency check).** Cancer-cell S vs the matched and responsive
+  q95 of S. FAIL expected under both (as on c); a PASS on S is reported as a change of reading and needs a new amendment.
+- **B3 psi half (A440 c_HIGH vs fibroblasts; the only sensitive claim without companions).** E1_cal = V + kappa tau2_k
+  L_k L_k', kappa in (0, 1] set by count-level simulation (`clocksync.simulate`, the A463 stage-1 cohort of 8
+  compartments) at the claim's median n and depth and the read compartments' median tau2 (A463b stage A); 50 draws per
+  kappa on 0.30-1.00 by 0.05; kappa = the value with median c bias closest to 0; accepted if |median c bias| <= 0.02 and
+  median psi ratio in [0.85, 1.15], otherwise E1_cal is not used. Criterion as A463b (ratio >= 1.5 in >= 3 of 4; depth
+  rule unchanged: BRCA and COAD fibroblasts at 1.9e6 reported, not read). Pass: "loud" restored; fail: the claim becomes
+  "cancer cells are unaligned" (coupling half, robust in A463b) without "loud". S of cancer cells vs fibroblasts is
+  reported (descriptive, not blind: seen above).
+
+**Readings (fixed now).** Robust on S: the claim stands; Methods state that clock specificity is shown on the shared
+variance S (not dividing by psi) and that S is invariant to the noise model; c and psi values are given with the
+A463b bracket. Fails on S: the claim is dropped as a clock-specific statement and PAPER_BUILD is updated. If S is
+robust for every claim re-read, the paper's companion rule for c-based contrasts becomes "compare S with companions;
+report c" (new amendment for the Methods text and a `clocksync` companion summary on S). No package default changes.
+**Code.** Analysis `exploratory/A463_projection_overdispersion/scripts/a463c.py --claim b2 | a423 | a388 | b3cal
+--extra-poisson none | estimate`, reusing the A463b stage B wrappers with S, z2, V and psi saved for every companion
+set; B3 calibration from `a463_sim.one` with a kappa argument. Aggregates only. Estimated cost: as A463b stage B
+(A271 about 1.5 h per mode at 6 workers, A423 about 70 min, A388 about 30 min, calibration about 20 min).
