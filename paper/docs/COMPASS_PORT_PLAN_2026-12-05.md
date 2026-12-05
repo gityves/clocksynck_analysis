@@ -126,7 +126,9 @@ already carry); S stays the analysis repo's clock-vs-companion statistic (A463d)
 A7 done (clocksync e3b0ba5 and the refinement commit): detection limits per axis, body statistic, exposure trend and
 paired offset, refined per compartment by planting (calibration in the memo). F5 done: target-only shape bracket,
 real-shape null (paper mode), contamination check at stage 3.
-Open: A11 (stays outside), F6 (needs a registered validation), F7 recheck (only if gene noise enters the simulation);
+F7 rechecked under gene noise 0.35 (memo): calibrated (0-0.067 without reorganization), power at 1 h scatter 0.233
+(0.900 at 0.05). Organ order test chosen by the reference spread (clocksync ba7208c).
+Open: A11 (stays outside), F6 (needs a registered validation);
 then the port of the paper's claims (proposed order, items 1-5).
 
 ## Proposed order

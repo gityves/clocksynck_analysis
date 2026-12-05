@@ -221,6 +221,27 @@ results file: a calibrated restatement of A252 would be its own amendment.
   time (`stages.contamination_reach`; unit test: a T cell made of 20 % soup needs 0.22). Flagged when the share needed
   is within twice the bound.
 
+## Reorganization verdict under real gene noise (F7 recheck, 2026-12-05; `scripts/reorganization_rule.py --permutation aligned --tau 0.35`, `output/reorganization_rule_aligned_tau0.35/rates.csv`)
+Same 30 cohorts per scenario as the aligned run (8 organs within about 1 h, 60 / 60 donors, around the clock, depth
+2e6), with gene-level noise SD 0.35 on every gene (clock and gene sets alike; the GTEx median of A463b, itself an upper
+bound since off-plane variation includes non-clock biology) instead of 0.05. Rate of compass's call (joint distance,
+permutation p, |z| above both families' q95; `P_sets_z`):
+
+| scenario | gene noise 0.05 | gene noise 0.35 |
+|---|---|---|
+| null | 0.000 | 0.033 |
+| scatter05 | 0.333 | 0.033 |
+| scatter1 | 0.900 | 0.233 |
+| shift2 | 0.600 | 0.167 |
+| quiet06 | 0.000 | 0.033 |
+| quiet_uneq | 0.033 | 0.000 |
+| broad | 0.033 | 0.067 |
+
+Calibration holds (0-0.067 without a reorganization), power does not: a 1 h scatter of the organs is found in 0.233
+of cohorts instead of 0.900. Gene-level noise widens every organ's offset. The two runs bracket real data (gene noise
+between 0.05 and at most 0.35); the detection limit compass prints for the joint distance (RMS scatter, h) is the
+design-specific answer, and a "not detected" must be read against it. The per-organ route stays at 0 in both.
+
 ## Known limits of this version
 - The real-shape null has no calibration of its own yet (unit tests only), and is off in fast mode.
 - Detection limits are refined for the per-compartment axes only.
