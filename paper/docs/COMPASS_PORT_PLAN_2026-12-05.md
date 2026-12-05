@@ -61,13 +61,13 @@ compartments**, each compared with the same statistic on the gene sets:
 
 | id | fix | status |
 |---|---|---|
-| F1 | Label permutations are too wide when the arms differ in mean expression (memo, section "Reorganization verdict": organ permutation / bootstrap SD 1.38, z^2 0.57 under no change): align each arm's mean per compartment and gene before shuffling | decision pending (change now, or first measure the shift of the p values already read) |
+| F1 | Label permutations are too wide when the arms differ in mean expression (memo, section "Reorganization verdict": organ permutation / bootstrap SD 1.38, z^2 0.57 under no change): align each arm's mean per compartment and gene before shuffling | done (default; p values moved by a median factor 0.99-1.11, `permutation_shift/pvalues.csv`) |
 | F2 | Extra-Poisson gene noise enters psi and biases c down (A463 H463.1 PASS; A463b stage A: 22-74 % of psi in GTEx); the estimated gene-noise term over-corrects at small n (H463.2 FAIL) | the parallel agent's A463b stage B; compass adopts its outcome |
 | F3 | The responsive-family q95 rule is liberal in bulk and tumour designs (A285: placebo rejection 0.076-0.204); compass applies q95 to both families | calibrated rule (placebo, A283 form) to adopt |
 | F4 | The paired core-loop difference is reported without the shrinkage the reliability loss predicts (Spearman-Brown, CLAUDE.md gene-drop rule) | to add |
 | F5 | The shape bracket changes every compartment's template (A460 changed the target's); the real-shape null at the design is missing | known limit (memo) |
 | F6 | Mouse waveform as the default for mouse data; Cell Ontology graph for anchor families | needs a registered validation; open |
-| F7 | The joint reorganization verdict (simulation `reorganization_rule.py`) | waits for F1 and F2, then a rerun |
+| F7 | The joint reorganization verdict (simulation `reorganization_rule.py`) | aligned rerun launched 2026-12-05; F2 pending |
 
 **Order constraints.** F1 moves every stage-4 p value. F2 moves psi, c, the noise and coupling axes, and every
 simulation compass relies on (stage-1 and gate bounds, the stage-4 gene-set rule, the reorganization rule, A7), all
@@ -107,6 +107,11 @@ cancer-cell purification (CNV calls) upstream of compass.
 | 5.3, 5.3b | cancer cells coherent but not on the patient's time; organisation per cancer | stage 1 C and reading per cancer | A6 (matrix, pooled) |
 | 6.1 | fetal adrenal clock-like organisation | stage 1 C against the gene sets | A1 (core C), A12 (dimensionality), A5 (composition) |
 | 6.2 | fetal lung signal layer; heart and kidney unpatterned | stage 1 C, bound | A1 (gene subsets), A12 (bound in adult-organ units), A5 |
+
+## Status (2026-12-05)
+Done in clocksync 013d837 / bd167ed: A1, A2, A3 (reference group; continuous exposures open), A4 (engine of D_rho),
+A5, A6, A10, A12 (own iota), A13 (offset against gene sets, core-loop offset); F1; multiple-testing tiers. Open: A3
+continuous exposures, A7 (after F2), A8, A9, A11 (stays outside), F2-F6, F7 scoring.
 
 ## Proposed order
 0. F1 decision; F2 from the parallel agent.

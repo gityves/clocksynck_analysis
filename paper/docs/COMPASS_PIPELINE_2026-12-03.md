@@ -106,6 +106,7 @@ One call each, data from the paper's loaders.
 |---|---|---|
 | psoriasis A54 discovery (9 series, 465 pairs) | r 0.372 (p 0.002), offset -1.48 h (p 0.002); 9 of 9 gated; r above matched (q95 0.162) and responsive (0.281) sets | r 0.358, offset -1.50 h, pseudo q95 0.154 |
 | psoriasis A54 held-out (129 pairs) | r 0.165 (p 0.108), offset -1.02 h (p 0.008); 6 of 7 gated; r below the gene sets | r 0.156 (p 0.107), offset -0.93 h (p 0.008) |
+| brain death, A317 form (2026-12-05; `baseline="Fast death"`; Hardy 0 arms vs Hardy 1-2, 12 tissues, 66 pairs) | order vs fast deaths: D_rho +0.608 (rho 0.74 post-mortem vs 0.13 organ donors), p 0.020, |z| 2.45 vs gene sets 2.37 / 2.16: reordered (narrowly beyond the matched sets); baseline spread 1.32 h; joint offsets p 0.074; shared rhythm, own noise, coupling not called | A317: D_rho 0.621 (0.678 vs 0.057), matched q95 0.092, responsive 0.152 |
 | brain death A132b (POST HOC; Hardy 0, 12 body tissues, 380 donors) | gate passes; arrangement not testable: the organs share one phase in the post-mortem arm (spread 0.82 h, the pair-phase rule); one call: lung more coupled and 1.73 h later in organ donors (offset robust to shape and kept on the core loop; coupling not kept on the core loop) | order vs fast deaths rho 0.678 (post-mortem) vs 0.161 (organ donors), p 0.008 |
 
 Differences in design: compass compares the two Hardy 0 arms directly on anchored offsets; A132b compared each arm with
@@ -134,10 +135,26 @@ computed from `draws.csv.gz`.
 label-permutation null. Check on 12 null cohorts per variant (`scripts/permutation_batch_check.py`, output
 `reorganization_rule/batch_check.csv`): organs, permutation over bootstrap SD 0.98 and mean z^2 1.00 with equal arm
 means; 1.38 and 0.57 with different anchor means (anchors 1.43 and 0.70). Every stage-4 permutation p is therefore
-conservative when arms differ in mean expression; the fix (arm means aligned before shuffling) waits for the user's
-decision. Bootstrap SDs miss the shared host and fall short with 40 donors, so B alone is liberal; with the gene sets
+conservative when arms differ in mean expression; the fix (arm means aligned before shuffling) is the compass default since
+2026-12-05 (next section). Bootstrap SDs miss the shared host and fall short with 40 donors, so B alone is liberal; with the gene sets
 it stays at 0 under no change, but its calibration then rests on the sets alone (on them the bootstrap SDs give mean
 z^2 2.24 under no change). The rule is chosen after the permutation fix and the noise-model decision (A463b).
+
+## Changes of 2026-12-05 (clocksync 013d837, bd167ed)
+- **Aligned permutations (F1)** are the default: in permuted fits each donor keeps its true arm's intercept group and
+  stratum centring; observed statistics and bootstraps are unchanged. Shift of the p values already read
+  (`output/permutation_shift/pvalues.csv`, median aligned / plain ratio per axis): GTEx brain death 1.01-1.11, organs
+  1.00-1.02, heart table 0.99-1.08; counts of p < 0.05 unchanged up to one per axis.
+- **New stages and outputs:** core loop beside the 14 genes at every stage (`C_core`, `{col}_core`); per-compartment
+  own iota (stage 1); sample-level covariates (RIN and similar) adjusted per row; statistics over the compartments
+  (`body.csv`: shared rhythm, own noise, coupling, joint offsets, excess over the matched sets, kappa) with gene-set
+  companions; order against a `baseline=` group (D_rho, anchor-free pair phases); person volume (stage 5); paired
+  offset against the gene sets with the core-loop offset; `cs.pool` over runs.
+- **Multiple testing:** statistics over the compartments are the primary family (Holm, `p_holm`); per-compartment calls
+  are exploratory (BH over compartments x axes) unless listed in `declared=` (Holm over the declared set,
+  confirmatory); a floored permutation p is replaced by min(p, normal tail of z).
+- Psoriasis discovery, paired route (`output/claims/psoriasis/pairs.csv`): offset -1.48 h [-1.91, -1.06], |z| 6.85 vs
+  gene sets 1.91 / 1.50: shifted (later); core loop -0.97 h (p 0.005; A347 -0.96 h).
 
 ## Known limits of this version
 - Real-shape null at the user's design (layer 3 of the robustness plan) is not implemented; the bracket and the
