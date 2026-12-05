@@ -31,16 +31,22 @@ from clocksync.config import limit_threads  # noqa: E402
 from common import gtex  # noqa: E402
 
 OUT = HERE.parents[1] / "output"
+EP = "none"  # A463b: Dataset(extra_poisson=...); "none" is the shipped behaviour
+SCRAMBLE = False
 SEED, N_PERM = 291, 10000
 BLOCKS = ("periphery", "brain")
 
 
 def datasets():
     pb, _ = gtex.load(min_donors=A104.MIN_DONORS)
+    if SCRAMBLE:
+        sys.path.insert(0, str(HERE.parents[2] / "A463_projection_overdispersion" / "scripts"))
+        from b12_common import scramble
+        pb = scramble(pb)
     out = {}
     for block in BLOCKS:
         comps = sorted(c for c in pb.compartment.unique() if c.startswith("Brain") == (block == "brain"))
-        out[block] = cs.Dataset(pb[pb.compartment.isin(comps)], anchors=comps, name=f"gtex_{block}")
+        out[block] = cs.Dataset(pb[pb.compartment.isin(comps)], anchors=comps, name=f"gtex_{block}", extra_poisson=EP)
     return out
 
 
@@ -72,7 +78,12 @@ def main():
     ap.add_argument("--n-rep", type=int, default=100)
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--extra-poisson", choices=["none", "estimate"], default="none", help="A463b stage B")
+    ap.add_argument("--out", type=Path, default=None, help="output folder (default ../output, the published one)")
+    ap.add_argument("--scramble", action="store_true", help="A463b code check: permute counts within compartment")
     a = ap.parse_args()
+    global OUT, EP, SCRAMBLE
+    EP, SCRAMBLE, OUT = a.extra_poisson, a.scramble, a.out or OUT
     t0 = time.time()
     dss = datasets()
     limit_threads(1)
@@ -81,7 +92,7 @@ def main():
     rep = {b: A104.rho(t) for b, t in obs.items()}
     print(f"reproduction: periphery rho {rep['periphery']:.3f} (A104 0.734), brain {rep['brain']:.3f} (-0.115) "
           f"{time.time() - t0:.0f}s", flush=True)
-    if round(rep["periphery"], 3) != 0.734 or round(rep["brain"], 3) != -0.115:
+    if EP == "none" and not SCRAMBLE and (round(rep["periphery"], 3) != 0.734 or round(rep["brain"], 3) != -0.115):
         raise SystemExit("A104 not reproduced: stop (registered check)")
     tasks = [(b, k, i) for b in BLOCKS for i, k in enumerate(obs[b].index)]
     if a.check:

@@ -32,6 +32,7 @@ from clocksync.paired import pseudo_waveforms  # noqa: E402
 from common import gtex  # noqa: E402
 
 OUT = HERE.parents[1] / "output"
+EP = "none"  # A463b: Dataset(extra_poisson=...); "none" is the shipped behaviour
 SEED = 294
 META = ["donor", "compartment", "depth"]
 S = {}
@@ -52,7 +53,7 @@ def fit(i):
     pb = S["pb"]
     comps = sorted(pb.compartment.unique())
     try:
-        ds = cs.Dataset(pb[META + list(w.genes)], anchors=comps, waveform=w, name=f"s{i}")
+        ds = cs.Dataset(pb[META + list(w.genes)], anchors=comps, waveform=w, name=f"s{i}", extra_poisson=EP)
         pt = A104.per_tissue(ds)
         pt = pt.assign(set=i, kind=kind, S=pt.z2 * pt.V, own=2 * pt.psi).rename_axis("tissue").reset_index()
         return pt
@@ -65,9 +66,19 @@ def main():
     ap.add_argument("--n-sets", type=int, default=100)
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--extra-poisson", choices=["none", "estimate"], default="none", help="A463b stage B")
+    ap.add_argument("--out", type=Path, default=None, help="output folder (default ../output, the published one)")
+    ap.add_argument("--scramble", action="store_true", help="A463b code check: permute counts within compartment")
     a = ap.parse_args()
+    global OUT, EP
+    EP = a.extra_poisson
+    OUT = a.out or OUT
     t0 = time.time()
     pb = load()
+    if a.scramble:
+        sys.path.insert(0, str(HERE.parents[2] / "A463_projection_overdispersion" / "scripts"))
+        from b12_common import scramble
+        pb = scramble(pb)
     limit_threads(1)
     OUT.mkdir(parents=True, exist_ok=True)
     genes = [c for c in pb.columns if c not in META]
@@ -87,7 +98,7 @@ def main():
     clock = res[res.kind == "clock"].set_index("tissue")
     rep = A104.rho(clock[["own_amplitude", "coupling"]])
     print(f"clock rho {rep:.3f} (A104 0.734); errors {res.get('error', pd.Series(dtype=str)).notna().sum()} {time.time() - t0:.0f}s", flush=True)
-    if round(rep, 3) != 0.734:
+    if EP == "none" and not a.scramble and round(rep, 3) != 0.734:
         raise SystemExit("A104 not reproduced: stop")
     if a.check:
         return

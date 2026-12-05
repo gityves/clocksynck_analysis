@@ -29,6 +29,7 @@ from clocksync.paired import pseudo_waveforms  # noqa: E402
 
 OUT = HERE.parents[1] / "output"
 SEED = 271
+EP = "none"  # A463b: Dataset(extra_poisson=...); "none" is the shipped behaviour
 WF = cs.gtex()
 META = ["donor", "compartment", "depth"]
 S = {}
@@ -52,7 +53,7 @@ def task(i):
         comps = sorted(c for c in pb.compartment.unique() if c.startswith("Brain") == (block == "brain"))
         out = dict(set=i, kind=kind, block=block, genes=";".join(w.genes))
         try:
-            ds = cs.Dataset(pb.loc[pb.compartment.isin(comps), META + list(w.genes)], anchors=comps, waveform=w, name=f"{block}{i}")
+            ds = cs.Dataset(pb.loc[pb.compartment.isin(comps), META + list(w.genes)], anchors=comps, waveform=w, name=f"{block}{i}", extra_poisson=EP)
             pt = A104.per_tissue(ds)
             out.update(tissues=int(pt[["own_amplitude", "coupling"]].notna().all(axis=1).sum()), rho=A104.rho(pt),
                        median_coupling=float(pt.coupling.median()))
@@ -67,11 +68,20 @@ def main():
     ap.add_argument("--n-sets", type=int, default=200)
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--extra-poisson", choices=["none", "estimate"], default="none", help="A463b stage B")
+    ap.add_argument("--out", type=Path, default=None, help="output folder (default ../output, the published one)")
+    ap.add_argument("--scramble", action="store_true", help="A463b code check: permute counts within compartment")
     a = ap.parse_args()
+    global OUT, EP
+    EP, OUT = a.extra_poisson, a.out or OUT
     t0, n = time.time(), (3 if a.check else a.n_sets)
     pb = load()  # before limit_threads: pyarrow with OMP_NUM_THREADS=1 peaks far higher on wide tables
+    if a.scramble:
+        sys.path.insert(0, str(HERE.parents[2] / "A463_projection_overdispersion" / "scripts"))
+        from b12_common import scramble
+        pb = scramble(pb)
     limit_threads(1)
-    OUT.mkdir(exist_ok=True)
+    OUT.mkdir(parents=True, exist_ok=True)
     genes = [c for c in pb.columns if c not in META]
     x = pb[genes].to_numpy(np.float32)
     lm = pd.Series(np.log((x / pb.depth.to_numpy(float)[:, None]).mean(0) + 1e-12), index=genes)[x.mean(0) >= 1]

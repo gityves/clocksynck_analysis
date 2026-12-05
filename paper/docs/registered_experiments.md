@@ -15169,3 +15169,14 @@ with the measured g. No package default changes under A463b.
 **Code.** clocksync: `plane.gene_noise(counts, depth, L, waveform)` and an `extra_poisson` option ("none" default /
 "estimate") on `Study` and `Dataset`, with a unit test reproducing A463's tau2 recovery; analysis
 `exploratory/A463_projection_overdispersion/scripts/a463b.py --stage A | B`. Outputs aggregates only.
+
+**A463b stage B note (2026-12-05, before any E1_est value on real data; mapping of B1 / B2 to code, fixed from the E0
+reproduction only).** (1) B2's "A104 rho 0.745" is a citation slip: the A104 test with companions is A271 Part B (27
+peripheral tissues, rho 0.734, matched q95 0.258, responsive q95 0.453; `A271_responsive_companions/output/a104_tests.csv`);
+0.745 is the A383 human arm (26 tissues). B2 is read on A271 Part B; "above the companion q95" means above BOTH the
+matched and the responsive q95 (the stricter reading). A383's arm is not re-read. (2) B1's implied phase scatter is
+computed as the presentation script did (sqrt(D / 2S) x 24 / 2 pi, Whole Blood and Testis excluded); at E0 its range is
+1.12 h (oesophagus muscularis) to 3.03 h (lung; sun-exposed skin 3.01 h), not "skin". (3) B1's raw slope is the
+Theil-Sen `slope_log_own_clock_on_log_S` of A294b `tests.csv` (0.072 at E0); if H294b.1 fails under E1_est, H294b.2 is not
+read (as registered in A294b) and B1 is "sensitive". E0 reproduced byte for byte by the stage B wrappers for A294b,
+A271 Part B and A291 (`A463_projection_overdispersion/output/stageB/*/E0/`).
