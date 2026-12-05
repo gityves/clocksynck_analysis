@@ -69,7 +69,8 @@ Source: `exploratory/compass_2026-12-03/output/mouse_waveform/loso.csv`.
   does not perturb the plane like the trio drop). A call lost on the core loop is attributed to PER1/PER2/NR1D1 only
   when the paired 14-gene minus core-loop difference (the same donor bootstraps for both readings, sign of the full
   effect; 50 in fast mode, 500 in paper mode) excludes 0; otherwise "not decided: precision or the removed genes".
-  The reliability-predicted shrinkage (Spearman-Brown) is not computed by compass. CLAUDE.md updated.
+  The reliability-predicted shrinkage (Spearman-Brown) is printed beside each core-loop note since 2026-12-05
+  (host reliability from random anchor halvings; needs >= 4 anchors). CLAUDE.md updated.
 - **Stage-4 gene-set statistic, chosen on simulations** (`exploratory/compass_2026-12-03/scripts/gene_set_rule.py`,
   output `gene_set_rule/rates.csv`; 30 cohorts per scenario, 120 donors, hospital hours, 20 sets per family). Call
   rate of the changed compartment, R0 no check / R1 raw |estimate| / R2 standardised |z| (adopted) / R3 signed z:

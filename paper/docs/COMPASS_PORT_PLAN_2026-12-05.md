@@ -63,8 +63,8 @@ compartments**, each compared with the same statistic on the gene sets:
 |---|---|---|
 | F1 | Label permutations are too wide when the arms differ in mean expression (memo, section "Reorganization verdict": organ permutation / bootstrap SD 1.38, z^2 0.57 under no change): align each arm's mean per compartment and gene before shuffling | done (default; p values moved by a median factor 0.99-1.11, `permutation_shift/pvalues.csv`) |
 | F2 | Extra-Poisson gene noise enters psi and biases c down (A463 H463.1 PASS; A463b stage A: 22-74 % of psi in GTEx); the estimated gene-noise term over-corrects at small n (H463.2 FAIL) | the parallel agent's A463b stage B; compass adopts its outcome |
-| F3 | The responsive-family q95 rule is liberal in bulk and tumour designs (A285: placebo rejection 0.076-0.204); compass applies q95 to both families | calibrated rule (placebo, A283 form) to adopt |
-| F4 | The paired core-loop difference is reported without the shrinkage the reliability loss predicts (Spearman-Brown, CLAUDE.md gene-drop rule) | to add |
+| F3 | The responsive-family q95 rule is liberal in bulk and tumour designs (A285: placebo rejection 0.076-0.204); compass applies q95 to both families | paired r: done (f353545); stage 4: conjunction, q95 only removes calls |
+| F4 | The paired core-loop difference is reported without the shrinkage the reliability loss predicts (Spearman-Brown, CLAUDE.md gene-drop rule) | done (f353545; host reliability from anchor halvings, >= 4 anchors) |
 | F5 | The shape bracket changes every compartment's template (A460 changed the target's); the real-shape null at the design is missing | known limit (memo) |
 | F6 | Mouse waveform as the default for mouse data; Cell Ontology graph for anchor families | needs a registered validation; open |
 | F7 | The joint reorganization verdict (simulation `reorganization_rule.py`) | aligned rerun launched 2026-12-05; F2 pending |
@@ -109,9 +109,12 @@ cancer-cell purification (CNV calls) upstream of compass.
 | 6.2 | fetal lung signal layer; heart and kidney unpatterned | stage 1 C, bound | A1 (gene subsets), A12 (bound in adult-organ units), A5 |
 
 ## Status (2026-12-05)
-Done in clocksync 013d837 / bd167ed: A1, A2, A3 (reference group; continuous exposures open), A4 (engine of D_rho),
-A5, A6, A10, A12 (own iota), A13 (offset against gene sets, core-loop offset); F1; multiple-testing tiers. Open: A3
-continuous exposures, A7 (after F2), A8, A9, A11 (stays outside), F2-F6, F7 scoring.
+Done in clocksync 013d837 / bd167ed / f353545: A1, A2, A3 (reference group, `exposure=`), A4 (engine of D_rho), A5,
+A6, A8 (`times=`, stage 6), A10, A12 (own iota), A13 (offset against gene sets, core-loop offset); F1; F3 for paired r
+(`paired(n_cal=)`: standardised excess calibrated on placebo swaps, A283 / A285 percentile form beside it; stage-4
+calls are conjunctions with their own permutation test, so the q95 rule only removes calls there); F4 (precision
+shrinkage beside the core-loop notes); multiple-testing tiers. Open: A7 (after F2), A9, A11 (stays outside), F2 and
+the coupling axis on S (parallel agent, user 2026-12-05), F5, F6, F7 scoring (aligned rerun running).
 
 ## Proposed order
 0. F1 decision; F2 from the parallel agent.
