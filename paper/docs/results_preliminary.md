@@ -12047,3 +12047,38 @@ Details and tables: `docs/READOUT_CONSISTENCY_2026-12-03.md` §7.
   (a new amendment).
 - Code: `exploratory/A463_projection_overdispersion/scripts/{b12_wrap,b_a294_derived,b_b3,b_b4,b_b5,b_b3_depth}.py`.
 <!-- src: paper/exploratory/A463_projection_overdispersion/output/stageB/{b1_a294,b2_a271,b2_a291}/{E0,E1_est}/, B3/summary_*.csv, B3/{none,estimate}/a440/decomposition.csv, B3/a440_depth.csv, B4/{none,estimate}/score/tests.csv, B5/a388/{none,estimate}/h388_1_raw.csv, B5/a423/{none,estimate}/a423/score/h423.csv -->
+
+## A463c (scored 2026-12-05; BLIND for companion S in both modes and every E1_est / E1_cal value; E0 reproduces the A463b stage B files exactly (A271 byte for byte, A388 equal, A423 42 / 42 files < 1e-12); scrambled code checks ran end to end; runs 25-106 min): B2 robust on the shared variance S; A423 H423.2 passes on S under E0 but not E1_est (dropped as clock-specific, as registered); A388 H388.1 FAIL on S under both; B3 "loud" fails under E1_cal; clock S is invariant to the noise model, companion S is not
+- **S-invariance (clock).** Median |log(S_E1_est / S_E0)|: A271 0.028 (27 tissues), A423 0.179 (14 genes; core 0.703, not
+  read), A388 0.053 (14 genes; all four fits 0.301): passes (<= 0.2) on every registered readout. Companions (reported):
+  A271 matched 0.401, responsive 0.174; A423 matched 0.726; A388 0.489-0.497.
+- **B2, A271 Part B periphery: robust.** log(S_clock / median S_matched) median 4.012 (3.731-4.179) E0, 3.959 (3.655-4.117)
+  E1_est; clock S above the matched q95 in 26 / 27 tissues under both. Responsive family: 1.759 (1.516-2.081) / 1.634
+  (1.526-1.903), 19 / 18 tissues above q95: beyond responsive under both. With A294b (B1, robust) the claim reads:
+  organs differ in clock-specific shared variance while their own variance is nearly constant, so louder organs are more
+  coupled.
+- **A423 H423.2 on S: not robust (registered reading: dropped as a clock-specific statement).** Patient-weighted mean S
+  of the c_HIGH half (LUAD, THCA, KIRC; 60 patients), 14 genes: E0 1.962 vs matched mean 0.505, q95 1.359, share of sets
+  >= clock 0.015, p 0.020, Holm (with H423.1 p 0.020) 0.040: passes; E1_est 2.030 vs share 0.145, p 0.149, Holm 0.149:
+  fails. Core (raw, descriptive): p 0.104 / 0.289.
+- **A388 H388.1 on S: FAIL under both (consistent with c).** New cohorts, 14 genes: cancer-cell S 0.562 vs matched q95
+  0.859 (share >= 0.115), responsive q95 2.194 E0; 0.508 vs 2.001 (0.245) and 10.744 E1_est. H388.1b (288 patients):
+  0.373 / 0.375, below both q95 under both.
+- **B3 psi half under E1_cal: fails ("loud" dropped).** Calibration (synthetic, n 50, depth 8.5e6, tau2 0.253, hospital
+  hours, 50 draws): kappa 0.90 accepted (c bias +0.006, psi ratio 1.067; psi at the boundary in 0.20 of compartment
+  fits). Cancer-cell c_HIGH / fibroblast psi ratio BRCA 9.30, COAD 0.52, ESCA 1.47, OV 2.36: 2 / 4 (E0 4 / 4, E1_est
+  2 / 4); fails within the depth-validated cancers too (ESCA). Coupling half unchanged: cancer cells 0.000-0.144, fibroblasts
+  0.648-0.890 under E1_cal. S (descriptive, not blind): cancer cells 0.000-0.315, fibroblasts 1.076-3.583, as under E0 and
+  E1_est. B3 becomes "cancer cells are unaligned with their tumour's stroma" without "loud".
+- **Post hoc (not registered).** The rationale's premise held for the clock genes (S invariant) but not for the companions,
+  whose S distribution widens under E1_est: A423 matched c_HIGH fits (14 genes, 3 cancers x 200 sets) median S 0.21 E0 /
+  0.15 E1_est, q90 1.34 / 2.15, 21 / 600 fits with S > 10 under E1_est (max 1.4e4; none under E0), as in A388 (responsive q95
+  up to 8278 on core). With psi removed, companion fits without a coherent own state become unstable in z2 as well as in c;
+  the A423 E1_est failure comes from that tail. The E1_est companion null is therefore unreliable for S too; the claims
+  that pass under E0 on S and fail only under E1_est (A423 H423.2) remain dropped as registered. Reviving H423.2 needs a
+  companion null that is stable under the correction (new amendment), not a re-reading.
+- **Status of the A463b-exposed claims.** Stand: B1 (A294b departure), B2 (on S, reworded), B3 coupling half ("unaligned"),
+  B4 and A388 (FAIL readings). Dropped as clock-specific: A423 H423.2. Dropped: B3 "loud" (cancer-cell psi excess).
+- Code: `exploratory/A463_projection_overdispersion/scripts/{a463c,a463c_sc,a463c_cal,a463c_b3}.py`; `ep_patch.py`
+  (`A463C_KAPPA`); A271 `score_a271_a104.py --save-tissues` (opt-in; defaults byte-identical).
+<!-- src: paper/exploratory/A463_projection_overdispersion/output/A463c/{b2/b2_{invariance,summary}.csv, a423/a423_{invariance,summary}.csv, a423/{E0,E1_est}/a423/score/matched_*.csv, a388/a388_{invariance,summary}.csv, b3cal/{kappa,decision}.csv, b3/summary{,_reading}.csv} -->

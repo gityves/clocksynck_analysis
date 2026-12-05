@@ -32,6 +32,8 @@ SEED = 271
 EP = "none"  # A463b: Dataset(extra_poisson=...); "none" is the shipped behaviour
 WF = cs.gtex()
 META = ["donor", "compartment", "depth"]
+SAVE = False  # --save-tissues
+TCOLS = ["S", "z2", "V", "psi", "coupling", "own_amplitude", "boundary"]
 S = {}
 
 
@@ -48,19 +50,24 @@ def load():
 def task(i):
     warnings.filterwarnings("ignore")
     kind, w = S["sets"][i]
-    pb, rows = S["pb"], []
+    pb, rows, tis = S["pb"], [], []
     for block in ("periphery", "brain"):
         comps = sorted(c for c in pb.compartment.unique() if c.startswith("Brain") == (block == "brain"))
         out = dict(set=i, kind=kind, block=block, genes=";".join(w.genes))
         try:
             ds = cs.Dataset(pb.loc[pb.compartment.isin(comps), META + list(w.genes)], anchors=comps, waveform=w, name=f"{block}{i}", extra_poisson=EP)
-            pt = A104.per_tissue(ds)
+            if SAVE and block == "periphery":  # same fit as A104.per_tissue, one fit: the full table is kept for the tissue file
+                full = ds.fit(n_boot=0, gate=False).table
+                pt = full[["coupling", "own_amplitude", "z2", "V", "psi", "boundary", "n"]]
+                tis += [dict(set=i, kind=kind, tissue=t, **{c: full.loc[t, c] for c in TCOLS}) for t in full.index]
+            else:
+                pt = A104.per_tissue(ds)
             out.update(tissues=int(pt[["own_amplitude", "coupling"]].notna().all(axis=1).sum()), rho=A104.rho(pt),
                        median_coupling=float(pt.coupling.median()))
         except Exception as e:  # noqa: BLE001
             out["error"] = f"{type(e).__name__}: {e}"[:200]
         rows.append(out)
-    return rows
+    return (rows, tis) if SAVE else rows
 
 
 def main():
@@ -71,9 +78,10 @@ def main():
     ap.add_argument("--extra-poisson", choices=["none", "estimate"], default="none", help="A463b stage B")
     ap.add_argument("--out", type=Path, default=None, help="output folder (default ../output, the published one)")
     ap.add_argument("--scramble", action="store_true", help="A463b code check: permute counts within compartment")
+    ap.add_argument("--save-tissues", action="store_true", help="A463c: also write a104_set_tissues.csv (periphery tissue x set: S, z2, V, psi, coupling, own_amplitude, boundary)")
     a = ap.parse_args()
-    global OUT, EP
-    EP, OUT = a.extra_poisson, a.out or OUT
+    global OUT, EP, SAVE
+    EP, OUT, SAVE = a.extra_poisson, a.out or OUT, a.save_tissues
     t0, n = time.time(), (3 if a.check else a.n_sets)
     pb = load()  # before limit_threads: pyarrow with OMP_NUM_THREADS=1 peaks far higher on wide tables
     if a.scramble:
@@ -94,15 +102,20 @@ def main():
     used = sorted({g for _, w in sets for g in w.genes})
     S.update(sets=sets, pb=pb[META + used].copy())
     del pb
-    rows = []
+    rows, trows = [], []
     with Pool(a.jobs, initializer=limit_threads, initargs=(1,)) as p:
         for k, r in enumerate(p.imap_unordered(task, range(len(sets)))):
+            if SAVE:
+                r, t = r
+                trows += t
             rows += r
             if (k + 1) % 25 == 0 or k + 1 == len(sets):
                 print(f"{k + 1}/{len(sets)} {time.time() - t0:.0f}s", flush=True)
     R = pd.DataFrame(rows).sort_values(["block", "set"])
     sfx = "_check" if a.check else ""
     R.to_csv(OUT / f"a104_sets{sfx}.csv", index=False)
+    if SAVE:
+        pd.DataFrame(trows).sort_values(["set", "tissue"]).to_csv(OUT / f"a104_set_tissues{sfx}.csv", index=False)
     tests = []
     for block, g in R.groupby("block"):
         c = g[g.kind == "clock"].iloc[0]
