@@ -185,9 +185,44 @@ responsive sets (excess t 3.24, p_cal 0.070); A252 used "above the q95" (no resp
 A285 did not restate A252. H252.2 stays clock-specific on both families (p_cal 0.005 each). Not entered in the
 results file: a calibrated restatement of A252 would be its own amendment.
 
+## Gene noise, detection limits, shape and contamination (2026-12-05; clocksync bd1c340, e3b0ba5)
+- **Gene noise (F2, user decision on the A463 handoff, items 1, 3, 4).** The shipped estimator stays; c is attenuated
+  by gene-level noise (a lower bound). Stage 3 gives `gene_noise_share` and `coupling_bracket` (c under
+  `extra_poisson="estimate"`, which over-corrects), and per-compartment specificity from `Dataset.shared_time` against
+  the gene sets; failed or collapsed gene-set fits count as reaching the clock. Coupling axis of the contrasts: d*
+  (user, 2026-12-05); S is the analysis repo's clock-vs-companion statistic (A463c / A463d).
+- **Detection limits (A7).** Each per-compartment axis carries the change detected at 80 %: (threshold + z_0.8) x the
+  permutation-null SD, threshold = max(significance after the tier's correction, gene-set q95), then refined by
+  planting the limit (`power.spike`) and re-reading the null SD, which widens when the arms truly differ. Calibration
+  (`scripts/mde_check.py`, `output/mde_check/rates_analytic.csv` and `rates.csv`; 40 simulated cohorts, 120 donors,
+  hospital hours, a well-coupled organ and a weakly coupled T cell; the limit times m planted in the case arm):
+
+  | target, axis | power at the limit, analytic | refined | no change (m = 0) |
+  |---|---|---|---|
+  | organ, coupling | 0.564 | 0.750 | 0.000 |
+  | organ, amplitude | 0.775 | 0.825 | 0.000 |
+  | organ, own noise | 0.850 | 0.800 | 0.000 |
+  | organ, offset | 0.550 | 0.725 | 0.025 |
+  | T cell, amplitude | 0.575 | 0.750 | 0.025 |
+  | T cell, own noise | 0.900 | 0.925 | 0.025 |
+  | T cell, offset | 0.700 | 0.800 | 0.025 |
+  | T cell, coupling | 0.556 (9 cohorts) | 0.500 (8) | 0.000 |
+
+  The T cell's coupling limit lies beyond its coupling in most cohorts (no detachment detectable; now printed so).
+  Refined limits are close to 80 % but still slightly optimistic for coupling and offset (0.725-0.75, about one SE
+  under). The statistics over the compartments, the exposure trends and the paired offset keep the analytic limit.
+- **Shape (F5).** The bracket reads only the called compartment under each alternative profile
+  (`Dataset(shapes=)`), as A460 did. The real-shape null (`stages.shape_null`; paper mode, 30 data sets) simulates the
+  design with GTEx tissue shapes and no difference between the arms (the arms' host spreads matched as sampling
+  windows) and flags a called axis whose false-call rate exceeds 10 %. Not yet calibrated beyond unit tests.
+- **Contamination (handoff item 5).** For a non-anchor that shares the host's time: an upper bound on the share of its
+  counts from the donor's other compartments (genes it does not express, cross-fitted over donor halves; unit test:
+  0.033 and 0.103 for planted 3 % and 10 %) against the share at which an uncoupled compartment reaches its shared
+  time (`stages.contamination_reach`; unit test: a T cell made of 20 % soup needs 0.22). Flagged when the share needed
+  is within twice the bound.
+
 ## Known limits of this version
-- Real-shape null at the user's design (layer 3 of the robustness plan) is not implemented; the bracket and the
-  channel flags stand in for it.
-- The shape bracket changes the template of every compartment, not only the target's (A460 changed the target's).
+- The real-shape null has no calibration of its own yet (unit tests only), and is off in fast mode.
+- Detection limits are refined for the per-compartment axes only.
 - Cell Ontology route uses labels (CELLxGENE `cell_type`), not the ontology graph.
 - Per-donor phases are in the reference anchor's gauge; mouse data use the human waveform by default.

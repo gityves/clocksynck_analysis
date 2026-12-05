@@ -121,11 +121,13 @@ shipped estimator (E0) stays; c is documented as attenuated by gene-level noise 
 which over-corrects; the pair brackets c); per-compartment specificity through `Dataset.shared_time` against the gene
 sets (stage 3, `reading.shared_time`; without "beyond gene sets" c is a size, not a coupling claim); failed or
 collapsed gene-set fits count as reaching the clock in stages 2-4 and exposure (flag above 5 %). Coupling axis of the
-contrasts left on d* pending the user's decision (proposed: keep it; S = z2 V includes host spread, which the body-wide shared-rhythm statistic and the volume axis
+contrasts kept on d* (user, 2026-12-05: "d* seems to be the right"; S = z2 V includes host spread, which the body-wide shared-rhythm statistic and the volume axis
 already carry); S stays the analysis repo's clock-vs-companion statistic (A463d).
-Open: A7 (unblocked: power on the attenuated scale, `simulate.like` on fitted psi), A11 (stays outside), F5 (with the
-single-cell contamination check, handoff item 5), F6, F7 recheck (E0 kept, so only if gene noise is added to the
-simulation).
+A7 done (clocksync e3b0ba5 and the refinement commit): detection limits per axis, body statistic, exposure trend and
+paired offset, refined per compartment by planting (calibration in the memo). F5 done: target-only shape bracket,
+real-shape null (paper mode), contamination check at stage 3.
+Open: A11 (stays outside), F6 (needs a registered validation), F7 recheck (only if gene noise enters the simulation);
+then the port of the paper's claims (proposed order, items 1-5).
 
 ## Proposed order
 0. F1 decision; F2 from the parallel agent.
