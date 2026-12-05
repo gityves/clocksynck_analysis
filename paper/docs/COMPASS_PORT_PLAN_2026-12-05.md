@@ -67,7 +67,7 @@ compartments**, each compared with the same statistic on the gene sets:
 | F4 | The paired core-loop difference is reported without the shrinkage the reliability loss predicts (Spearman-Brown, CLAUDE.md gene-drop rule) | done (f353545; host reliability from anchor halvings, >= 4 anchors) |
 | F5 | The shape bracket changes every compartment's template (A460 changed the target's); the real-shape null at the design is missing | known limit (memo) |
 | F6 | Mouse waveform as the default for mouse data; Cell Ontology graph for anchor families | needs a registered validation; open |
-| F7 | The joint reorganization verdict (simulation `reorganization_rule.py`) | aligned rerun launched 2026-12-05; F2 pending |
+| F7 | The joint reorganization verdict (simulation `reorganization_rule.py`) | done under Poisson noise (aligned rerun: P + standardised gene sets, 0-0.033 under no change, 0.90 at 1 h scatter; memo); recheck after F2 |
 
 **Order constraints.** F1 moves every stage-4 p value. F2 moves psi, c, the noise and coupling axes, and every
 simulation compass relies on (stage-1 and gate bounds, the stage-4 gene-set rule, the reorganization rule, A7), all
@@ -114,7 +114,7 @@ A6, A8 (`times=`, stage 6), A10, A12 (own iota), A13 (offset against gene sets, 
 (`paired(n_cal=)`: standardised excess calibrated on placebo swaps, A283 / A285 percentile form beside it; stage-4
 calls are conjunctions with their own permutation test, so the q95 rule only removes calls there); F4 (precision
 shrinkage beside the core-loop notes); multiple-testing tiers. Open: A7 (after F2), A9, A11 (stays outside), F2 and
-the coupling axis on S (parallel agent, user 2026-12-05), F5, F6, F7 scoring (aligned rerun running).
+the coupling axis on S (parallel agent, user 2026-12-05), F5, F6, F7 recheck after F2.
 
 ## Proposed order
 0. F1 decision; F2 from the parallel agent.

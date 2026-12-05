@@ -141,6 +141,25 @@ conservative when arms differ in mean expression; the fix (arm means aligned bef
 it stays at 0 under no change, but its calibration then rests on the sets alone (on them the bootstrap SDs give mean
 z^2 2.24 under no change). The rule is chosen after the permutation fix and the noise-model decision (A463b).
 
+**Rerun with aligned permutations (2026-12-05; `--permutation aligned`, output `reorganization_rule_aligned/rates.csv`;
+same cohorts and seeds).** Joint permutation route P (plain -> aligned) and P with the standardised gene sets (P_sets_z,
+the form compass uses for "offsets (joint)"):
+
+| scenario (truth) | P plain | P aligned | P_sets_z aligned |
+|---|---|---|---|
+| none | 0 | 0 | 0 |
+| organs shifted N(0, 0.5 h) (change) | 0.033 | 0.400 | 0.333 |
+| organs shifted N(0, 1 h) (change) | 0.300 | 0.900 | 0.900 |
+| one organ 2 h later (change) | 0.100 | 0.700 | 0.600 |
+| amplitude x 0.6 in the case arm | 0 | 0 | 0 |
+| same, 40 vs 80 donors | 0 | 0.033 | 0.033 |
+| broad non-clock programme | 0 | 0.067 | 0.033 |
+
+The plain permutations' width cost most of the power; aligned, P with the gene sets keeps every no-change scenario at
+<= 0.033 and detects the 1 h scatter in 0.90 of cohorts. The bootstrap route is not needed. Compass's joint offset
+verdict (aligned permutation p, then standardised gene sets) is the rule; still Poisson noise, so it is rechecked
+once F2 (A463b) is adopted.
+
 ## Changes of 2026-12-05 (clocksync 013d837, bd167ed)
 - **Aligned permutations (F1)** are the default: in permuted fits each donor keeps its true arm's intercept group and
   stratum centring; observed statistics and bootstraps are unchanged. Shift of the p values already read
