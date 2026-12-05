@@ -12011,3 +12011,39 @@ Details and tables: `docs/READOUT_CONSISTENCY_2026-12-03.md` §7.
   simulation: c bias +0.015 to +0.072).
 - Code: `exploratory/A463_projection_overdispersion/scripts/a463b.py`; clocksync `extra_poisson`, `Dataset.gene_noise` (0a35fcb).
 <!-- src: paper/exploratory/A463_projection_overdispersion/output/stageA_{gtex,a412,a164,sc,gate}.csv -->
+
+## A463b stage B (scored 2026-12-05; BLIND for every E1_est value; E0 reproduces every published file; scrambled code checks ran end to end; 12-92 min per run): B1 robust; B4 and B5 A388 robust (FAIL readings unchanged); B2, B3 (cancer-cell psi excess) and B5 A423 H423.2 sensitive; the sensitive readings come from companions moving more than the clock genes under E1_est
+- **B1, A294b departure: robust.** H294b.1 passes under both: clock / matched own-variance log ratio 0.969 (0.889-1.077) E0,
+  3.722 (3.313-3.940) E1_est (27 / 27 tissues; 24 above the matched q95 under E1_est, 10 under E0). Excess slope on log S
+  0.223 (0.044-0.332) E0, -0.007 (-0.273-0.270) E1_est: excludes 1 under both (signature "additive" under E1_est).
+  Raw-clock slope 0.072 / 0.021 (<= 0.3: "nearly the same size in every organ" kept). D spread 4.6-fold / 12.9-fold
+  against S 85-fold / 109-fold; implied phase scatter 1.12-3.03 h / 0.68-2.49 h (oesophagus muscularis to lung under both).
+- **B2, louder organs more coupled (A271 Part B / A291): sensitive.** Periphery rho(amplitude, c) 0.734 E0, 0.684 E1_est
+  (>= 0.5), but under E1_est below the matched q95 0.720 (median 0.353, p 0.090) and the responsive q95 0.753 (median 0.516,
+  p 0.189); E0: q95 0.258 / 0.453, p 0.005 / 0.005. A291 H291.1 passes under both (rho(A, c / c_ceil) 0.717 / 0.684, p 1e-4),
+  but the ceiling alone gives rho(A, c_ceil) 0.408 E0 and 0.676 E1_est (median c_ceil 0.972 / 0.980). Brain: -0.115 /
+  0.297, not clock-specific under either.
+- **B3, cancer cells "loud but unaligned" (A440 / A447): sensitive (psi half).** Cancer-cell c_HIGH psi / fibroblast psi
+  >= 1.5 in 4 / 4 cancers E0 (BRCA 6.91, COAD 1.72, ESCA 2.95, OV 3.43), 2 / 4 E1_est (8.01, 0.60, 1.34, 2.27); needed 3.
+  Depth (`output/stageB/B3/a440_depth.csv`, post hoc helper `b_b3_depth.py`): cancer cells (c_HIGH) >= 7.6e6 everywhere; fibroblasts
+  1.95e6 (BRCA) and 1.94e6 (COAD) are just below the validated 2e6, ESCA 4.4e6 and OV 2.1e7 above; the criterion fails
+  however BRCA and COAD are counted (ESCA fails in the validated range). The alignment half holds: c_HIGH coupling
+  0.000 / 0.055 / 0.162 / 0.000 E1_est against fibroblasts 0.884 / 0.818 / 0.732 / 0.665. A447 order: Spearman of the 7
+  compartment medians 0.857 (>= 0.8); E1_est medians fibroblast 0.728, endothelial 0.694, mural 0.666, myeloid 0.463,
+  cancer cells 0.401, T_NK 0.200, B_plasma 0.057 (cancer cells move most, from 0.171).
+- **B4, healthy parenchyma to cancer cells (A453): robust (H453.1 FAIL under both).** M -0.337 (-0.409 to -0.218) E0,
+  -0.211 (-0.334 to -0.098) E1_est; companion median -0.353 / -0.332, q05 -0.595 / -0.596.
+- **B5, A388 H388.1: robust (FAIL under both).** New cohorts, 14 genes: c 0.146 (0.063-0.247) E0, 0.300 (0.158-0.538)
+  E1_est; matched q95 0.242 / 0.667, responsive q95 0.300 / 0.891. Gates unchanged.
+- **B5, A423: H423.1 robust, H423.2 sensitive.** H423.1 delta 0.095 / 0.141, Holm p 0.020 / 0.050 (passes both). H423.2
+  weighted c_HIGH 0.430 vs matched mean 0.180 (p 0.010, Holm 0.020) E0; 0.586 vs 0.290 (p 0.070, Holm 0.070) E1_est.
+  Cancer-cell depth >= 2e6 where stage A measured it (LUAD 5.7e6, KIRC 2.7e7; THCA not measured).
+- **Post hoc reading (not registered).** In every sensitive claim the clock statistic moves in its published direction or
+  barely, while the companion distribution moves more: the matched sets carry more gene noise (stage A ratio 0.732) and
+  E1_est removes nearly all of their own noise (B1: matched own variance 0.709 -> 0.023, clock 1.893 -> 0.845). A463
+  stage 1 shows E1_est over-corrects at this noise level, and validated the bracket for one gene set's c, not for
+  clock-vs-companion contrasts, so E1_est companions are probably inflated. As registered, B2, B3 (psi excess) and
+  H423.2 are "not decided: gene-level noise or <claim>"; separating the two needs a companion-calibrated correction
+  (a new amendment).
+- Code: `exploratory/A463_projection_overdispersion/scripts/{b12_wrap,b_a294_derived,b_b3,b_b4,b_b5,b_b3_depth}.py`.
+<!-- src: paper/exploratory/A463_projection_overdispersion/output/stageB/{b1_a294,b2_a271,b2_a291}/{E0,E1_est}/, B3/summary_*.csv, B3/{none,estimate}/a440/decomposition.csv, B3/a440_depth.csv, B4/{none,estimate}/score/tests.csv, B5/a388/{none,estimate}/h388_1_raw.csv, B5/a423/{none,estimate}/a423/score/h423.csv -->
