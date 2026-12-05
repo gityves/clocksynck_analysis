@@ -113,8 +113,19 @@ Done in clocksync 013d837 / bd167ed / f353545: A1, A2, A3 (reference group, `exp
 A6, A8 (`times=`, stage 6), A9 (`cs.repeated`, clocksync 09edc94), A10, A12 (own iota), A13 (offset against gene sets, core-loop offset); F1; F3 for paired r
 (`paired(n_cal=)`: standardised excess calibrated on placebo swaps, A283 / A285 percentile form beside it; stage-4
 calls are conjunctions with their own permutation test, so the q95 rule only removes calls there); F4 (precision
-shrinkage beside the core-loop notes); multiple-testing tiers. Open: A7 (after F2), A11 (stays outside), F2 and
-the coupling axis on S (parallel agent, user 2026-12-05), F5, F6, F7 recheck after F2.
+shrinkage beside the core-loop notes); multiple-testing tiers.
+
+F2 decided (user, 2026-12-05, on the handoff `prompts/handoff_gene_noise_compass_2026-12-05.md`, items 1, 3, 4): the
+shipped estimator (E0) stays; c is documented as attenuated by gene-level noise (a lower bound); stage 3 reports
+`gene_noise_share` (share of psi, `Dataset.gene_noise`) and `coupling_bracket` (c under `extra_poisson="estimate"`,
+which over-corrects; the pair brackets c); per-compartment specificity through `Dataset.shared_time` against the gene
+sets (stage 3, `reading.shared_time`; without "beyond gene sets" c is a size, not a coupling claim); failed or
+collapsed gene-set fits count as reaching the clock in stages 2-4 and exposure (flag above 5 %). Coupling axis of the
+contrasts left on d* pending the user's decision (proposed: keep it; S = z2 V includes host spread, which the body-wide shared-rhythm statistic and the volume axis
+already carry); S stays the analysis repo's clock-vs-companion statistic (A463d).
+Open: A7 (unblocked: power on the attenuated scale, `simulate.like` on fitted psi), A11 (stays outside), F5 (with the
+single-cell contamination check, handoff item 5), F6, F7 recheck (E0 kept, so only if gene noise is added to the
+simulation).
 
 ## Proposed order
 0. F1 decision; F2 from the parallel agent.
