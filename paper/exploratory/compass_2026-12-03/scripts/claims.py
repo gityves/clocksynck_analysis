@@ -7,6 +7,8 @@ asks whether the pipeline reaches the same reading and what it adds (bounds, gen
                 series (arrays and RNA-seq mixed, all genes), pooled over series. Paper: r 0.358, offset -1.50 h,
                 pseudo-clock q95 0.154 (`figure_5/output/psoriasis/a54_discovery_pooled.csv`).
     heldout     A54 held-out series (paper: r 0.156, swap p 0.107; offset -0.93 h, p 0.004).
+    brain_baseline  A317 form (POST HOC software check): the same two Hardy 0 arms, with fast deaths (Hardy 1-2) as the
+                baseline organ order; paper: D_rho 0.621 (matched q95 0.092, responsive 0.152).
     brain       A132b (POST HOC): GTEx v10, the 12 A92 body tissues, Hardy 0 donors with a time of death (time not
                 read), ventilated post-mortem cases vs brain-dead organ donors (COHORT, controlled: in memory only,
                 aggregates out). Paper: order of pair phases vs fast deaths rho 0.678 vs 0.161, difference p 0.008.
@@ -48,16 +50,27 @@ def brain(mode, jobs):
                       sampling="around the clock", mode=mode, n_jobs=jobs)
 
 
+def brain_baseline(mode, jobs):
+    """A317 form: the two Hardy 0 arms, each against the organ order of fast deaths (Hardy 1-2) as baseline."""
+    from common import gtex
+    pb, donors = gtex.load(tissues=list(BODY), hardy=(0, 1, 2), require_tod=True, genes="all")
+    coh = gtex.phenotypes(["COHORT"]).reindex(donors.index).COHORT  # controlled: in memory only
+    group = coh.where(donors.hardy == 0, "Fast death").to_frame("group")
+    return cs.compass(pb, donors=group, groups="group", levels=("Postmortem", "Organ Donor (OPO)"),
+                      baseline="Fast death", sampling="around the clock", mode=mode, n_jobs=jobs)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("name", choices=["psoriasis", "heldout", "brain"])
+    ap.add_argument("name", choices=["psoriasis", "heldout", "brain", "brain_baseline"])
     ap.add_argument("--mode", default="fast")
     ap.add_argument("--jobs", type=int, default=4)
     a = ap.parse_args()
     limit_threads()
     warnings.simplefilter("ignore")
     t0 = time.time()
-    res = brain(a.mode, a.jobs) if a.name == "brain" else psoriasis(a.name, a.mode, a.jobs)
+    res = (brain(a.mode, a.jobs) if a.name == "brain" else brain_baseline(a.mode, a.jobs) if a.name == "brain_baseline"
+           else psoriasis(a.name, a.mode, a.jobs))
     res.donors = None
     res.to_dir(OUT / a.name)
     print(res.summary())

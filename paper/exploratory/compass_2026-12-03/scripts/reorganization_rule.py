@@ -20,9 +20,9 @@ Statistics per cohort (z_k: organ k's wrapped offset difference over a standardi
 Each statistic is also compared with 20 expression-matched and 20 responsive gene sets (its Q above each family's 95th
 percentile), and with the current per-organ route (any organ's offset Holm-significant).
 
-    RUN_CAP_GB=30 paper/common/run.sh reorganization_rule.py --stage sim --reps 30 --jobs 12
-    python reorganization_rule.py --stage score
-Outputs: ../output/reorganization_rule/{draws.csv.gz, rates.csv}
+    RUN_CAP_GB=30 paper/common/run.sh reorganization_rule.py --stage sim --reps 30 --jobs 12 [--permutation aligned]
+    python reorganization_rule.py --stage score [--permutation aligned]
+Outputs: ../output/reorganization_rule[_aligned]/{draws.csv.gz, rates.csv}
 """
 
 import argparse
@@ -87,13 +87,17 @@ def cohort(scenario: str, seed: int):
     return t, donors
 
 
+PERMUTATION = "plain"  # set by --permutation; "aligned" keeps each donor's true-arm intercept (compass F1, 2026-12-05)
+
+
 def read(t, donors, wf, n_perm, n_boot, seed):
     """Per compartment: wrapped offset difference, permutation SD, bootstrap SD, p; and the permutation p of Q_P."""
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         try:
             c = Dataset(t, anchors=list(ANCHORS), donors=donors, waveform=wf).contrast(
-                "status", levels=("control", "case"), n_perm=n_perm, n_boot=n_boot, seed=seed, host_prior="arm")
+                "status", levels=("control", "case"), n_perm=n_perm, n_boot=n_boot, seed=seed, host_prior="arm",
+                permutation=PERMUTATION)
         except (ValueError, np.linalg.LinAlgError, KeyError):
             return pd.DataFrame(), np.nan
     est = pd.Series(S.wrap(c.table.offset_diff_h.to_numpy(float)), index=c.table.index)
@@ -103,8 +107,9 @@ def read(t, donors, wf, n_perm, n_boot, seed):
     q = float(((est[ok] / psd[ok]) ** 2).sum())
     qn = np.nansum((pd.DataFrame(nd, columns=psd.index)[ok] / psd[ok]) ** 2, axis=1)
     p_q = (1 + np.sum(qn >= q)) / (1 + len(qn))
+    zq = (q - qn.mean()) / qn.std(ddof=1) if qn.std(ddof=1) > 0 else np.nan  # compass's standardised joint distance
     return pd.DataFrame(dict(est=est, psd=psd.reindex(est.index), bse=c.table.se_offset_diff_h.astype(float),
-                             p=c.table.p_offset.astype(float))), p_q
+                             p=c.table.p_offset.astype(float), z_q=zq)), p_q
 
 
 def replicate(scenario: str, seed: int) -> pd.DataFrame:
@@ -118,6 +123,12 @@ def replicate(scenario: str, seed: int) -> pd.DataFrame:
             parts.append(tb.assign(source=f"{kind}_{i}", p_qp=pq))
     print(f"{scenario} seed {seed}: {time.time() - t0:.0f} s", flush=True)
     return pd.concat(parts).rename_axis("compartment").reset_index().assign(scenario=scenario, seed=seed)
+
+
+def _replicate(scenario, seed, permutation):
+    global PERMUTATION
+    PERMUTATION = permutation  # workers re-import the module
+    return replicate(scenario, seed)
 
 
 def holm(p):
@@ -144,13 +155,19 @@ def score(d: pd.DataFrame) -> pd.DataFrame:
         r = dict(scenario=scn, seed=seed, P=clk.p_qp.iloc[0] < 0.05, B=chi2.sf(qb, k) < 0.05,
                  organ=bool((holm(clk.p.fillna(1).to_numpy()) < 0.05).any()))
         r["P_sets"], r["B_sets"] = r["P"], r["B"]
+        r["P_sets_z"] = r["P"] if "z_q" in clk else np.nan
         for kind in ("matched", "responsive"):
             q = np.array([stats(s)[:2] for _, s in g[g.source.str.startswith(kind)].groupby("source")])
             r["P_sets"] &= qp > np.quantile(q[:, 0], 0.95)
             r["B_sets"] &= qb > np.quantile(q[:, 1], 0.95)
+            if "z_q" in clk:
+                zs = g[g.source.str.startswith(kind)].groupby("source").z_q.first().fillna(0.0).to_numpy()
+                r["P_sets_z"] = bool(r["P_sets_z"]) and clk.z_q.iloc[0] > np.quantile(zs, 0.95)
         rows.append(r)
     s = pd.DataFrame(rows)
-    out = s.groupby("scenario")[["organ", "P", "P_sets", "B", "B_sets"]].mean().round(3)
+    cols = ["organ", "P", "P_sets", "B", "B_sets"] + (["P_sets_z"] if s.P_sets_z.notna().all() else [])
+    s[cols] = s[cols].astype(float)
+    out = s.groupby("scenario")[cols].mean().round(3)
     return out.assign(n=s.groupby("scenario").size()).reindex([x for x in SCENARIOS if x in out.index])
 
 
@@ -159,14 +176,19 @@ def main():
     ap.add_argument("--stage", choices=["sim", "score"], required=True)
     ap.add_argument("--reps", type=int, default=30)
     ap.add_argument("--jobs", type=int, default=12)
+    ap.add_argument("--permutation", choices=["plain", "aligned"], default="plain")
     a = ap.parse_args()
+    global OUT, PERMUTATION
+    PERMUTATION = a.permutation
+    if a.permutation == "aligned":
+        OUT = OUT.with_name(OUT.name + "_aligned")
     OUT.mkdir(parents=True, exist_ok=True)
     if a.stage == "sim":
         from joblib import Parallel, delayed
         from clocksync.config import limit_threads
         limit_threads(1)
         jobs = [(s, r) for r in range(a.reps) for s in SCENARIOS]
-        parts = Parallel(n_jobs=a.jobs, verbose=5)(delayed(replicate)(s, r) for s, r in jobs)
+        parts = Parallel(n_jobs=a.jobs, verbose=5)(delayed(_replicate)(s, r, PERMUTATION) for s, r in jobs)
         pd.concat(parts, ignore_index=True).to_csv(OUT / "draws.csv.gz", index=False)
     d = pd.read_csv(OUT / "draws.csv.gz", keep_default_na=False, na_values=[""])
     r = score(d)
