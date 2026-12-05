@@ -176,6 +176,15 @@ once F2 (A463b) is adopted.
 - Psoriasis discovery, paired route (`output/claims/psoriasis/pairs.csv`): offset -1.48 h [-1.91, -1.06], |z| 6.85 vs
   gene sets 1.91 / 1.50: shifted (later); core loop -0.97 h (p 0.005; A347 -0.96 h).
 
+## Repeated samples (`cs.repeated`, 2026-12-05; check `scripts/repeated_a252.py`, output `repeated_a252/pooled.csv`)
+A252 through the public function (its loader, 2000 permutations, 200 sets per family): H252.1 rho 1.265 (null SD
+0.219; A252 1.265, 0.215), H252.2 rho 2.970 (0.241; A252 2.970, 0.237). **Post hoc flag for the user:** on the
+calibrated gene-set test (standardised excess against the same permutations; A285's concern about the responsive
+family in small designs), H252.1 is clock-specific against matched sets (p_cal 0.005) but not shown against
+responsive sets (excess t 3.24, p_cal 0.070); A252 used "above the q95" (no responsive set of 200 reached rho), and
+A285 did not restate A252. H252.2 stays clock-specific on both families (p_cal 0.005 each). Not entered in the
+results file: a calibrated restatement of A252 would be its own amendment.
+
 ## Known limits of this version
 - Real-shape null at the user's design (layer 3 of the robustness plan) is not implemented; the bracket and the
   channel flags stand in for it.

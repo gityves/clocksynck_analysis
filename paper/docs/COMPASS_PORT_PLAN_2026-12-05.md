@@ -110,10 +110,10 @@ cancer-cell purification (CNV calls) upstream of compass.
 
 ## Status (2026-12-05)
 Done in clocksync 013d837 / bd167ed / f353545: A1, A2, A3 (reference group, `exposure=`), A4 (engine of D_rho), A5,
-A6, A8 (`times=`, stage 6), A10, A12 (own iota), A13 (offset against gene sets, core-loop offset); F1; F3 for paired r
+A6, A8 (`times=`, stage 6), A9 (`cs.repeated`, clocksync 09edc94), A10, A12 (own iota), A13 (offset against gene sets, core-loop offset); F1; F3 for paired r
 (`paired(n_cal=)`: standardised excess calibrated on placebo swaps, A283 / A285 percentile form beside it; stage-4
 calls are conjunctions with their own permutation test, so the q95 rule only removes calls there); F4 (precision
-shrinkage beside the core-loop notes); multiple-testing tiers. Open: A7 (after F2), A9, A11 (stays outside), F2 and
+shrinkage beside the core-loop notes); multiple-testing tiers. Open: A7 (after F2), A11 (stays outside), F2 and
 the coupling axis on S (parallel agent, user 2026-12-05), F5, F6, F7 recheck after F2.
 
 ## Proposed order
