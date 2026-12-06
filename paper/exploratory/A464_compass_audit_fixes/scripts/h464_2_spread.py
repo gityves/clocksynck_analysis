@@ -97,7 +97,7 @@ def one(cell, seed, perm, boot=100):
                          S_called=bool(ph[0] < C.ALPHA), S_dir=("louder" if S["estimate"] > 0 else "quieter"),
                          Q=Q["estimate"], Q_p=Q["p"], Q_z=Q["z"], Q_holm=ph[3],
                          Q_called=bool(ph[3] < C.ALPHA and Q["z"] > 0), log_V_ratio=lv, log_z2_ratio=lz,
-                         R_control=info.get("R_control"), R_case=info.get("R_case"), n_kept=info.get("n_kept"),
+                         R_control=info.get("anisotropy_control"), R_case=info.get("anisotropy_case"), n_kept=info.get("n_kept"),
                          matched=matched is not None, n_compartments=len(ks), seconds=time.time() - t0))
     return rows
 
@@ -108,7 +108,7 @@ def rates_table(d):
     r = g.agg(n=("seed", "size"), S_quieter=("S_called", lambda s: np.nan), Q_call=("Q_called", "mean"),
               share_matched=("matched", "mean"), median_log_V_ratio=("log_V_ratio", "median"),
               median_log_z2_ratio=("log_z2_ratio", "median"), median_n_kept=("n_kept", "median"),
-              median_R_control=("R_control", "median"), median_R_case=("R_case", "median"))
+              median_anisotropy_control=("R_control", "median"), median_anisotropy_case=("R_case", "median"))
     for name in ("quieter", "louder"):
         r[f"S_{name}"] = g.apply(lambda x, n=name: float(((x.S_called.astype(bool)) & (x.S_dir == n)).mean()))
     r["S_call"] = g.S_called.mean()
