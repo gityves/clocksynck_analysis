@@ -15367,3 +15367,24 @@ subgroups) are separate amendments.
 `exploratory/A464_compass_audit_fixes/output/`. Estimated cost: stage A no runs beyond the test suite and the profile
 (about 1.5 h on 1 worker); stage B about 6-8 h on 4 workers in total (H464.3 b the largest); stage C about 12
 worker-hours. Long runs through `paper/common/run.sh`, at most 6 workers.
+
+**A464 corrections before scoring (2026-12-07; no stage-B readout of any pass rule seen).**
+- *H464.2 coverage measure.* The registered resultant length R of the arms' host phases does not measure coverage:
+  host states are centred, so a narrow window gives an elongated cloud around 0, not an arc of angles (harness smoke
+  test: R 0.07-0.09 at 08-18 h). Replaced by the anisotropy of each arm's host states (|mean h^2| / mean |h|^2; 0 round
+  the clock, towards 1 for a narrow window, unchanged by a body-wide amplitude loss), matched when the arms differ by
+  more than 2 bootstrap SE (200 donor bootstraps); the wider arm keeps a contiguous stretch in time (angles on a circle
+  fitted to its host states), as many donors as bring its anisotropy to the other arm's. One matched subset
+  (deterministic), not 20 subsamples. A design check of the measure itself (10 cohorts per window scenario, the H464.2
+  design, no statistic of the pass rules computed): matching engaged in 2-3 of 10 unequal-window cohorts and 0 of 10
+  equal-window ones; the arms' anisotropy is noisy at gene noise 0.35 (round the clock 0.31 +- 0.14 vs 08-18 h
+  0.47 +- 0.28 on the deconvolved per-arm host covariance; similar on posterior means). H464.2 runs as registered
+  with this measure; the fallback for S is expected. Output of the check:
+  `exploratory/A464_compass_audit_fixes/output/coverage_design_check.txt`.
+- *H464.3.* The reliability bound is the 5 % quantile over 200 random halvings (each half has n/2 donors, so it is
+  conservative for the full group), not over 200 donor bootstraps: pair phases are computed on a donor set, and a
+  bootstrap's repeated donors collapse. D_rho uses 5 subsamples of the larger arm for the observed value, every
+  permutation and every gene set alike (the registered "one subsample count"); 50 halvings for the observed
+  reliabilities, 10 per permutation.
+- *H464.4.* Stage 1 (no gene sets) first: rules (a) without the "quieter" part, (b) and (c) on the clock statistic;
+  the gene-set part ("quieter" <= 1 of 100) runs only if they pass.
