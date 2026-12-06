@@ -1,0 +1,4 @@
+case,manifestation,call_offset,call_noise,equivalent_offset,p_offset_adj,p_noise_adj,excluded
+"A: offset 0.4 h, |z| 5, sets |z95| 6",steady,moves with gene sets,undecided,True,2.451033090542351e-05,1.0,|d*| > 0.1; amplitude ratio outside 0.8-1.25
+"B: own noise x2, |z| 5, sets |z95| 6",steady,equivalent,moves with gene sets,True,1.0,3.3202377837703125e-06,|d*| > 0.1; amplitude ratio outside 0.8-1.25; |shift| > 1.0 h
+"C: offset 0.4 h, |z| 5, sets |z95| 2",shifted (earlier),up,undecided,True,2.451033090542351e-05,1.0,|d*| > 0.1; amplitude ratio outside 0.8-1.25

@@ -1,0 +1,301 @@
+compartment,manifestation,call_coupling,call_volume,call_noise,call_offset,log_psi_ratio,d_star,log_z2_ratio,scenario,seed
+endothelial cell,undecided,undecided,undecided,undecided,undecided,-0.28040722987131417,0.1700233684590507,0.453820686998877,same020,0
+fibroblast,undecided,undecided,undecided,undecided,undecided,-0.3507626359279129,0.008977311856129766,-0.3137236803116464,same020,0
+organ0,undecided,undecided,undecided,undecided,undecided,-0.3223352174216562,-0.01333982363086153,-0.3976566036625182,same020,0
+organ1,undecided,undecided,undecided,undecided,undecided,0.08772263194554947,-0.03660038295025789,-0.13164573058082846,same020,0
+organ2,undecided,undecided,undecided,undecided,undecided,0.2834561364888657,-0.011987917583029806,0.22325142228203598,same020,0
+organ3,undecided,undecided,undecided,undecided,undecided,0.004446057007139679,0.07442883157368102,0.3034754757282505,same020,0
+organ4,undecided,undecided,undecided,undecided,undecided,0.07971442757410611,-0.04059744296938017,-0.08289204524427086,same020,0
+organ5,undecided,undecided,undecided,undecided,undecided,0.08346080302194661,-0.1883770488260646,-0.6793105806892015,same020,0
+organ6,undecided,undecided,undecided,undecided,undecided,0.19109765619656852,-0.026425234727370017,0.08462024202713007,same020,0
+pericyte,undecided,undecided,undecided,undecided,undecided,0.30450289559402133,0.07943503820793568,0.629941774256291,same020,0
+endothelial cell,undecided,undecided,undecided,undecided,undecided,-0.44139358821447944,0.2141443135392938,0.44161359528229854,same020,1
+fibroblast,undecided,undecided,undecided,undecided,undecided,-0.09713560776406274,0.10443800531714315,0.32385229517552455,same020,1
+organ0,undecided,undecided,undecided,undecided,undecided,-0.021946263672021814,0.03530910544508792,0.15384361112711425,same020,1
+organ1,undecided,undecided,undecided,undecided,undecided,-0.1707978232503119,0.0562820538361436,0.07892982855305783,same020,1
+organ2,undecided,undecided,undecided,undecided,undecided,0.02237578923320397,0.045749335496714894,0.22298102445210524,same020,1
+organ3,undecided,undecided,undecided,undecided,undecided,-0.019697390476014525,0.06631624216509907,0.25567586746343285,same020,1
+organ4,undecided,undecided,undecided,undecided,undecided,0.07034363291507402,0.03427165201967303,0.20761251740697903,same020,1
+organ5,undecided,undecided,undecided,undecided,undecided,-0.2500599433312584,0.06683135761419218,0.01774678281461062,same020,1
+organ6,undecided,undecided,undecided,undecided,undecided,0.09829933528903446,0.2269879018374129,1.053602718343031,same020,1
+pericyte,undecided,undecided,undecided,undecided,undecided,-0.49003326286814103,0.17602835739110073,0.23357896732864858,same020,1
+endothelial cell,undecided,undecided,undecided,undecided,undecided,-0.1476433523014239,-0.16901543786283257,-0.8426375462033183,same020,2
+fibroblast,undecided,undecided,undecided,undecided,undecided,-0.2671919841521814,0.22931611225357534,0.6729926113937889,same020,2
+organ0,undecided,undecided,undecided,undecided,undecided,0.08484150332060997,0.016791361818882466,0.17116204796843934,same020,2
+organ1,undecided,undecided,undecided,undecided,undecided,-0.30701342368914636,0.016386799170600597,-0.23088156915187277,same020,2
+organ2,undecided,undecided,undecided,undecided,undecided,-0.20133984511217382,0.032005462987128086,-0.05606895702979342,same020,2
+organ3,undecided,undecided,undecided,undecided,undecided,0.1199725948423532,-0.0370539939957516,-0.033836121015431174,same020,2
+organ4,undecided,undecided,undecided,undecided,undecided,-0.28137852031648736,0.15054598336087827,0.40400300967719005,same020,2
+organ5,undecided,undecided,undecided,undecided,undecided,0.3593166352701417,-0.09886052215374735,-0.037459090494636346,same020,2
+organ6,undecided,undecided,undecided,undecided,undecided,0.30284941523383346,0.009077153908621183,0.3391623910627044,same020,2
+pericyte,undecided,undecided,undecided,undecided,undecided,-0.09754553284056715,0.2348981600418602,0.9114283419670738,same020,2
+endothelial cell,undecided,undecided,undecided,undecided,undecided,-0.16277683337504625,0.013272534019560578,-0.10870648083287579,same020,3
+fibroblast,undecided,undecided,undecided,undecided,undecided,0.09143019994131382,0.16937068648047787,0.7755052661535056,same020,3
+organ0,undecided,undecided,undecided,undecided,undecided,0.21132051389284467,-0.06546419745487653,-0.09653821685079655,same020,3
+organ1,undecided,undecided,undecided,undecided,undecided,-0.03975727145827671,-0.0020576047845514145,-0.049557546822341016,same020,3
+organ2,undecided,undecided,undecided,undecided,undecided,0.15660952977698578,-0.13073302265022702,-0.40082399202063523,same020,3
+organ3,undecided,undecided,undecided,undecided,undecided,-0.19696624839828142,0.22484107080999055,1.0075487844570425,same020,3
+organ4,undecided,undecided,undecided,undecided,undecided,-0.04803441196018236,0.01667530372201753,0.019380577277945656,same020,3
+organ5,undecided,undecided,undecided,undecided,undecided,-0.093412353166142,-0.0995961287964433,-0.5062677703134253,same020,3
+organ6,undecided,undecided,undecided,undecided,undecided,0.183689811382218,-0.016660765221196472,0.11083317465559431,same020,3
+pericyte,undecided,undecided,undecided,undecided,undecided,0.20452024135995392,-0.22929791006651296,-0.7535967661429668,same020,3
+endothelial cell,undecided,undecided,undecided,undecided,undecided,0.03385927725977039,-0.03293561010339402,-0.09877039211205421,same020,4
+fibroblast,undecided,undecided,undecided,undecided,undecided,-0.29271848123452443,0.12776849447921884,0.23100059710352125,same020,4
+organ0,undecided,undecided,undecided,undecided,undecided,0.09006209695369743,0.06988473322363611,0.4755849381243567,same020,4
+organ1,undecided,undecided,undecided,undecided,undecided,-0.3574657905211576,0.16546741104680282,0.4357064965489564,same020,4
+organ2,undecided,undecided,undecided,undecided,undecided,-0.12259771441508785,0.004486525406552588,-0.10239117620700307,same020,4
+organ3,shifted (earlier),undecided,undecided,undecided,up,0.11055271147656015,-0.031002750254581157,-0.0135013118221055,same020,4
+organ4,undecided,undecided,undecided,undecided,undecided,0.0023620032708162693,-0.015043479424417028,-0.061078743864272506,same020,4
+organ5,undecided,undecided,undecided,undecided,undecided,0.22352448635302394,-0.08317177351868199,-0.11313468447371595,same020,4
+organ6,undecided,undecided,undecided,undecided,undecided,0.006318461312725601,-0.03168153102972038,-0.12062299433953337,same020,4
+pericyte,undecided,undecided,undecided,undecided,undecided,0.0756180389005959,-0.02283306056905149,-0.019218246591966203,same020,4
+endothelial cell,undecided,undecided,undecided,undecided,undecided,-0.2665125005846088,0.10228857895285837,0.20066793954851084,same020,5
+fibroblast,undecided,undecided,undecided,undecided,undecided,0.129306628706069,0.08363458751087205,0.4866540449330224,same020,5
+organ0,undecided,undecided,undecided,undecided,undecided,0.18561679006709997,-0.19345665747132962,-0.9384631457642411,same020,5
+organ1,undecided,undecided,undecided,undecided,undecided,0.24836391292649299,0.00031633919602142013,0.24985973262561392,same020,5
+organ2,undecided,undecided,undecided,undecided,undecided,-0.23617837078335785,0.0872566731929123,0.16431436358362128,same020,5
+organ3,undecided,undecided,undecided,undecided,undecided,0.07880174022176109,0.08625166103076282,0.4333873592482744,same020,5
+organ4,undecided,undecided,undecided,undecided,undecided,0.16408838448263907,-0.023660887574972977,0.06900287912320721,same020,5
+organ5,undecided,undecided,undecided,undecided,undecided,0.022130383670953005,-0.07092271006172673,-0.26204747073232226,same020,5
+organ6,undecided,undecided,undecided,undecided,undecided,0.14966291672199802,-0.08133826637917024,-0.17686307991372305,same020,5
+pericyte,undecided,undecided,undecided,undecided,undecided,-0.2805023834480068,0.040424620560187474,-0.11506529732803081,same020,5
+endothelial cell,undecided,undecided,undecided,undecided,undecided,-0.27592321467678244,-0.16353033209791962,-0.9562862486617311,same020,6
+fibroblast,undecided,undecided,undecided,undecided,undecided,0.07065967152085914,0.06344223561356066,0.3348013154329848,same020,6
+organ0,undecided,undecided,undecided,undecided,undecided,-0.23509024009988178,0.15666060061167528,0.5615491913391418,same020,6
+organ1,undecided,undecided,undecided,undecided,undecided,-0.4215021952210871,0.10863188667598911,0.2712728198347104,same020,6
+organ2,undecided,undecided,undecided,undecided,undecided,-0.37546095748462327,0.008707162978502547,-0.33939694132549947,same020,6
+organ3,undecided,undecided,undecided,undecided,undecided,0.2561134347755645,-0.07964506905794128,-0.12325717959849093,same020,6
+organ4,undecided,undecided,undecided,undecided,undecided,-0.20486566497535402,0.13133080299712918,0.36016729325562824,same020,6
+organ5,undecided,undecided,undecided,undecided,undecided,-0.19597110570705437,0.09335675270035904,0.19087036458244877,same020,6
+organ6,undecided,undecided,undecided,undecided,undecided,-0.036043631827463674,0.03989911300777754,0.13866668344350933,same020,6
+pericyte,undecided,undecided,undecided,undecided,undecided,-0.05464240866743514,0.2729513187831385,1.1538871290575932,same020,6
+endothelial cell,undecided,undecided,undecided,undecided,undecided,-0.19703088051996373,0.10932025144505836,0.3036320943058262,same020,7
+fibroblast,undecided,undecided,undecided,undecided,undecided,-0.028996761614637472,-0.0450959070173228,-0.2707504009345457,same020,7
+organ0,undecided,undecided,undecided,undecided,undecided,0.2090162836292874,-0.0023462086861127107,0.1954086063621633,same020,7
+organ1,undecided,undecided,undecided,undecided,undecided,-0.18736677254920858,0.05751624150628734,0.15367594318674416,same020,7
+organ2,undecided,undecided,undecided,undecided,undecided,-0.33080709174419864,0.23652061048338768,0.6763565020437012,same020,7
+organ3,undecided,undecided,undecided,undecided,undecided,0.3271451567934066,-0.016800083277091094,0.253047897384983,same020,7
+organ4,undecided,undecided,undecided,undecided,undecided,-0.5270610811216772,-0.09695880818319697,-0.9284191777050723,same020,7
+organ5,undecided,undecided,undecided,undecided,undecided,-0.0962513636526638,0.03746401297374519,0.05774711407589713,same020,7
+organ6,undecided,undecided,undecided,undecided,undecided,-0.04746746758650855,-0.06100076199858584,-0.2930111198674289,same020,7
+pericyte,undecided,undecided,undecided,undecided,undecided,-0.1754921247321374,-0.0819946863440649,-0.5762681400775707,same020,7
+endothelial cell,undecided,undecided,undecided,undecided,undecided,-0.026625703552177155,-0.03264380673689293,-0.18059818167119823,same020,8
+fibroblast,undecided,undecided,undecided,undecided,undecided,-0.005493614642222556,-0.022371656228695025,-0.09639551088564291,same020,8
+organ0,undecided,undecided,undecided,undecided,undecided,-0.3980287180323011,-0.03003096138855743,-0.6113620599751467,same020,8
+organ1,undecided,undecided,undecided,undecided,undecided,0.43360386144062923,0.0006546554168647412,0.43878623049767473,same020,8
+organ2,undecided,undecided,undecided,undecided,undecided,0.40945129515863127,-0.10504972435716967,-0.11677243694152567,same020,8
+organ3,undecided,undecided,undecided,undecided,undecided,-0.2983685304312455,0.09314532416804594,0.14625121795753543,same020,8
+organ4,undecided,undecided,undecided,undecided,undecided,0.1861250854269421,-0.000514609714276193,0.1837027525389225,same020,8
+organ5,undecided,undecided,undecided,undecided,undecided,0.13449228929644896,0.21304245142313044,1.1372890996927365,same020,8
+organ6,undecided,undecided,undecided,undecided,undecided,-0.009822156062179354,-0.18612941984994896,-0.7633368933888024,same020,8
+pericyte,undecided,undecided,undecided,undecided,undecided,-0.04305792920723127,0.1721648641412931,0.7433283439699927,same020,8
+endothelial cell,undecided,undecided,undecided,undecided,undecided,0.30199170405264114,-0.27112809419765527,-1.0798579414848664,same020,9
+fibroblast,undecided,undecided,undecided,undecided,undecided,-0.11928363595115136,-0.13209894868580552,-0.6857642289732286,same020,9
+organ0,undecided,undecided,undecided,undecided,undecided,0.27011944303426444,0.14097076390603144,0.9279366953069392,same020,9
+organ1,undecided,undecided,undecided,undecided,undecided,0.1812249802595701,0.20103244278475343,1.359815554398531,same020,9
+organ2,undecided,undecided,undecided,undecided,undecided,0.06842408326411939,0.10715436982175197,0.5129314626124537,same020,9
+organ3,undecided,undecided,undecided,undecided,undecided,-0.2705136958714857,0.20556784411184736,0.564092412711632,same020,9
+organ4,undecided,undecided,undecided,undecided,undecided,-0.17577901174423788,0.32339374526193315,1.2009159945604877,same020,9
+organ5,undecided,undecided,undecided,undecided,undecided,0.28667976890607766,0.09371508397965211,0.6951485517315331,same020,9
+organ6,undecided,undecided,undecided,undecided,undecided,-0.0887237725527136,0.13516037621383115,0.4677543359529387,same020,9
+pericyte,undecided,undecided,undecided,undecided,undecided,0.21802062472364078,0.029451047589732993,0.35366219906704854,same020,9
+endothelial cell,undecided,undecided,undecided,moves with gene sets,undecided,0.5981319748170257,-0.17921679315637934,-0.548953678982772,noisier_case,0
+fibroblast,undecided,undecided,undecided,undecided,undecided,0.4528870247523985,-0.15606882644894038,-0.635664608199325,noisier_case,0
+organ0,undecided,undecided,undecided,undecided,undecided,0.4004097018461978,-0.2344409247438481,-1.2592166731819388,noisier_case,0
+organ1,undecided,undecided,undecided,moves with gene sets,undecided,0.7270615762189363,-0.17292359974959293,-0.3952402470447316,noisier_case,0
+organ2,undecided,undecided,undecided,moves with gene sets,undecided,0.8052565836406975,-0.2827264452666064,-0.9142120909843436,noisier_case,0
+organ3,undecided,moves with gene sets,undecided,moves with gene sets,undecided,0.7653378466586549,-0.384562783578902,-0.9308944802493834,noisier_case,0
+organ4,quieter,moves with gene sets,down,moves with gene sets,undecided,0.8363840764253022,-0.5050790233199839,-1.6078886123336589,noisier_case,0
+organ5,detached,down,undecided,moves with gene sets,undecided,1.102629056257215,-0.5021075448208495,-1.1349005527686455,noisier_case,0
+organ6,undecided,moves with gene sets,undecided,moves with gene sets,undecided,0.9390434152745631,-0.32218873968236283,-0.4491555153080741,noisier_case,0
+pericyte,undecided,undecided,undecided,moves with gene sets,undecided,0.7124216815051401,-0.2577834734625797,-0.3690186183019483,noisier_case,0
+endothelial cell,undecided,undecided,undecided,undecided,undecided,0.4335531447770343,-0.2925387605950468,-1.3783197312439337,noisier_case,1
+fibroblast,undecided,undecided,undecided,moves with gene sets,undecided,0.7755407163901751,-0.3366200941493289,-0.7301426769939889,noisier_case,1
+organ0,undecided,undecided,undecided,undecided,undecided,0.4782529689712509,-0.253418169693596,-1.1965174908469352,noisier_case,1
+organ1,undecided,undecided,undecided,undecided,undecided,0.2840278384872253,-0.24128531496872224,-1.1607903601219989,noisier_case,1
+organ2,undecided,undecided,undecided,undecided,undecided,0.7991804590380982,-0.25732446083927213,-0.6470220388910964,noisier_case,1
+organ3,undecided,undecided,undecided,undecided,undecided,0.5354048404600797,-0.2273373455852022,-0.5316394326983752,noisier_case,1
+organ4,undecided,undecided,undecided,moves with gene sets,undecided,0.9389102340518782,-0.38471359429732466,-1.01771258584766,noisier_case,1
+organ5,undecided,undecided,undecided,undecided,undecided,0.5101948928546937,-0.27755251805245296,-0.7246730584849764,noisier_case,1
+organ6,undecided,undecided,undecided,undecided,undecided,0.6083719731761219,-0.1763076246330151,-0.3540387205779684,noisier_case,1
+pericyte,undecided,undecided,undecided,undecided,undecided,0.33625937359286384,-0.060143090258568926,0.031292401636641196,noisier_case,1
+endothelial cell,quieter,moves with gene sets,down,moves with gene sets,undecided,0.7629900898568129,-0.48180113691200144,-1.7045914714843942,noisier_case,2
+fibroblast,undecided,undecided,undecided,undecided,undecided,0.29605157787107417,-0.18121678127638358,-0.5007692629733627,noisier_case,2
+organ0,undecided,undecided,undecided,moves with gene sets,undecided,0.7666165798477715,-0.16372582021341286,-0.12642570768653486,noisier_case,2
+organ1,undecided,undecided,undecided,moves with gene sets,undecided,0.7878688131191703,-0.17545771586919692,-0.14376962418357528,noisier_case,2
+organ2,undecided,undecided,undecided,undecided,undecided,0.35465203137633694,-0.24019457200828373,-1.0660685810236061,noisier_case,2
+organ3,undecided,undecided,undecided,undecided,undecided,0.6011591447444554,-0.2613871275738776,-0.5916987522441375,noisier_case,2
+organ4,undecided,undecided,undecided,moves with gene sets,undecided,0.6163775027806913,-0.1727044421590809,-0.34052077016222415,noisier_case,2
+organ5,undecided,moves with gene sets,undecided,moves with gene sets,undecided,1.1175626809354262,-0.36933101535198976,-0.5645803019609805,noisier_case,2
+organ6,undecided,undecided,undecided,moves with gene sets,undecided,0.8787902170058727,-0.2676514235777464,-0.3124714308883782,noisier_case,2
+pericyte,undecided,undecided,undecided,moves with gene sets,undecided,0.608606278168533,-0.12186028197378984,-0.005369387199646036,noisier_case,2
+endothelial cell,quieter,moves with gene sets,down,moves with gene sets,undecided,0.6776500600699042,-0.42197645963553093,-2.3954307242637807,noisier_case,3
+fibroblast,undecided,moves with gene sets,undecided,moves with gene sets,undecided,0.9149965515114472,-0.40588491820012884,-1.5868530027091832,noisier_case,3
+organ0,undecided,undecided,undecided,moves with gene sets,undecided,0.9328623506327188,-0.1879984026912004,-0.10880899065587643,noisier_case,3
+organ1,undecided,undecided,undecided,moves with gene sets,undecided,0.8665746092416848,-0.1287368046102323,0.12633379813938647,noisier_case,3
+organ2,undecided,moves with gene sets,undecided,moves with gene sets,undecided,0.9726800846954697,-0.38668928933450514,-1.4689438611514771,noisier_case,3
+organ3,undecided,undecided,undecided,moves with gene sets,undecided,0.6379459734922773,-0.06220109207290729,0.018930006380413523,noisier_case,3
+organ4,undecided,undecided,undecided,undecided,undecided,0.41786842815526215,-0.28445211215459576,-1.0882982438127906,noisier_case,3
+organ5,undecided,undecided,undecided,moves with gene sets,undecided,0.6086975041280082,-0.18936380719855034,-0.21357434871066985,noisier_case,3
+organ6,undecided,undecided,undecided,moves with gene sets,undecided,0.699081136382666,-0.20486197669548156,-0.3971681446553488,noisier_case,3
+pericyte,quieter,moves with gene sets,down,moves with gene sets,undecided,0.933629936554444,-0.5420113428514913,-2.259012019933825,noisier_case,3
+endothelial cell,undecided,moves with gene sets,moves with gene sets,moves with gene sets,undecided,1.0703780418393427,-0.5615650003294432,-1.7445128441418916,noisier_case,4
+fibroblast,undecided,moves with gene sets,undecided,moves with gene sets,undecided,0.7534602456178274,-0.29832710865642886,-2.1633321556249134,noisier_case,4
+organ0,undecided,undecided,undecided,moves with gene sets,undecided,0.8018709417380183,-0.14547363158712023,-0.22863018527651685,noisier_case,4
+organ1,undecided,undecided,undecided,moves with gene sets,undecided,0.7286971101860246,-0.18320116316621687,-0.46619119209994225,noisier_case,4
+organ2,undecided,moves with gene sets,undecided,moves with gene sets,undecided,0.8545821329604517,-0.3816002764495085,-1.4919131859958266,noisier_case,4
+organ3,undecided,moves with gene sets,moves with gene sets,moves with gene sets,undecided,0.752413090742186,-0.5191057351438138,-1.9094127171869015,noisier_case,4
+organ4,undecided,moves with gene sets,undecided,moves with gene sets,undecided,0.6831763262287,-0.2734509484363672,-0.5802099000368367,noisier_case,4
+organ5,undecided,moves with gene sets,undecided,moves with gene sets,undecided,0.8941445444940047,-0.2947948947755262,-0.33822309710285975,noisier_case,4
+organ6,undecided,moves with gene sets,undecided,moves with gene sets,undecided,0.5976843550497248,-0.31297752104062343,-0.7262411614877048,noisier_case,4
+pericyte,undecided,moves with gene sets,undecided,moves with gene sets,undecided,0.8773318768046663,-0.43369555723809783,-1.430370371705676,noisier_case,4
+endothelial cell,undecided,undecided,undecided,moves with gene sets,undecided,0.7375082615696487,-0.1597473511451851,-0.21732218096908526,noisier_case,5
+fibroblast,undecided,undecided,undecided,undecided,undecided,0.5181356298372393,-0.3064975159089389,-0.9053977284253157,noisier_case,5
+organ0,undecided,moves with gene sets,undecided,moves with gene sets,undecided,1.0289068505796262,-0.44258374442456605,-1.3926607974809435,noisier_case,5
+organ1,undecided,moves with gene sets,undecided,moves with gene sets,undecided,1.125510940648093,-0.3223335814301956,-0.8031288059620294,noisier_case,5
+organ2,undecided,undecided,undecided,moves with gene sets,undecided,0.7315492554318185,-0.302812725607432,-0.8235421958858266,noisier_case,5
+organ3,undecided,moves with gene sets,undecided,moves with gene sets,undecided,0.6822145268346815,-0.3183231047288756,-0.7767708971493859,noisier_case,5
+organ4,shifted (earlier),moves with gene sets,moves with gene sets,moves with gene sets,up,0.7037580588551575,-0.4497584694926862,-1.2690584620295036,noisier_case,5
+organ5,quieter,moves with gene sets,down,moves with gene sets,undecided,0.9388347534864687,-0.536973846391735,-1.5963196440091212,noisier_case,5
+organ6,quieter,moves with gene sets,down,moves with gene sets,undecided,0.900950977936915,-0.5121826717461754,-1.6020143649932517,noisier_case,5
+pericyte,undecided,moves with gene sets,undecided,moves with gene sets,undecided,1.0378974718826968,-0.39366456358204455,-0.9846905120779327,noisier_case,5
+endothelial cell,undecided,undecided,undecided,moves with gene sets,undecided,0.6080721924836188,-0.12188134682115347,-0.37748626714473926,noisier_case,6
+fibroblast,undecided,moves with gene sets,undecided,undecided,undecided,0.5727245496668782,-0.3663881791775686,-1.6428734562982543,noisier_case,6
+organ0,undecided,undecided,undecided,moves with gene sets,undecided,0.9046539021861567,-0.2047921540240563,-0.9903269406722823,noisier_case,6
+organ1,undecided,undecided,undecided,undecided,undecided,0.7151700151180529,-0.04744229915915085,0.37501407683153226,noisier_case,6
+organ2,undecided,undecided,undecided,moves with gene sets,undecided,0.8352828529034496,-0.3520710136378096,-1.0532498825279992,noisier_case,6
+organ3,undecided,undecided,undecided,undecided,undecided,0.6145449678737029,-0.3515915367906936,-1.74142279330936,noisier_case,6
+organ4,undecided,undecided,undecided,moves with gene sets,undecided,0.7204993191885423,-0.26184442898867893,-0.8670580912163071,noisier_case,6
+organ5,undecided,undecided,undecided,moves with gene sets,undecided,0.7450866259602437,-0.18258462587483054,-0.11758008363456221,noisier_case,6
+organ6,undecided,undecided,undecided,moves with gene sets,undecided,0.7380666166853821,-0.08265768109740451,0.3609663114047449,noisier_case,6
+pericyte,undecided,undecided,undecided,moves with gene sets,undecided,0.6638158202077098,-0.18069644473538182,-0.37765441681026274,noisier_case,6
+endothelial cell,undecided,moves with gene sets,undecided,moves with gene sets,undecided,0.6756764973170348,-0.28858205640276924,-3.805052070110782,noisier_case,7
+fibroblast,undecided,moves with gene sets,moves with gene sets,moves with gene sets,undecided,0.5773580911028996,-0.308744612606552,-4.652404219661497,noisier_case,7
+organ0,undecided,undecided,undecided,moves with gene sets,undecided,0.7289874283116821,-0.13422162724385966,-0.26123495362985016,noisier_case,7
+organ1,undecided,undecided,undecided,undecided,undecided,0.5381466139146861,-0.15095127881593523,-1.3044479982466686,noisier_case,7
+organ2,undecided,undecided,undecided,moves with gene sets,undecided,0.8831320045435335,-0.23028157661125476,-1.199721204742669,noisier_case,7
+organ3,undecided,undecided,undecided,moves with gene sets,undecided,0.5835224782321753,-0.1903798524727223,-0.47153214399339055,noisier_case,7
+organ4,undecided,moves with gene sets,undecided,moves with gene sets,undecided,0.5904427609483291,-0.343904261223284,-1.2051076721022302,noisier_case,7
+organ5,undecided,moves with gene sets,undecided,moves with gene sets,undecided,0.6132998747274313,-0.360942569727059,-1.244862754900984,noisier_case,7
+organ6,undecided,moves with gene sets,undecided,moves with gene sets,undecided,0.7834096719751342,-0.30206563477658643,-0.6557171548491744,noisier_case,7
+pericyte,undecided,moves with gene sets,moves with gene sets,undecided,undecided,0.43812985320147596,-0.25871924645338396,-1.5278958223678218,noisier_case,7
+endothelial cell,undecided,moves with gene sets,undecided,moves with gene sets,undecided,0.8304380531462824,-0.4381343192277465,-1.9341274623804297,noisier_case,8
+fibroblast,undecided,moves with gene sets,undecided,moves with gene sets,undecided,0.7151484592093211,-0.36881505347831905,-2.2276271095826092,noisier_case,8
+organ0,undecided,undecided,undecided,moves with gene sets,undecided,0.7284594509026302,-0.1393713769499917,-0.312139362160796,noisier_case,8
+organ1,undecided,undecided,undecided,moves with gene sets,undecided,0.728399416793275,-0.17897194478113004,-1.056689169537565,noisier_case,8
+organ2,undecided,undecided,undecided,moves with gene sets,undecided,0.8779251099600898,-0.3507867244422468,-0.9813337897472078,noisier_case,8
+organ3,undecided,undecided,undecided,moves with gene sets,undecided,0.5910775232135496,-0.21428047730032176,-0.6656896652479088,noisier_case,8
+organ4,undecided,undecided,undecided,moves with gene sets,undecided,0.6723295848981717,-0.26157826882940155,-0.8757155066289307,noisier_case,8
+organ5,undecided,undecided,undecided,undecided,undecided,0.5046793398846429,-0.09691055015740219,0.04229807183596581,noisier_case,8
+organ6,undecided,undecided,undecided,undecided,undecided,0.46087008812943786,-0.4233714986320736,-1.4031330841098133,noisier_case,8
+pericyte,undecided,undecided,undecided,moves with gene sets,undecided,0.831814278224903,-0.19028049430222746,-0.27430167475932465,noisier_case,8
+endothelial cell,undecided,moves with gene sets,undecided,moves with gene sets,undecided,0.7792264343805458,-0.37862981423699926,-2.013438984807689,noisier_case,9
+fibroblast,quieter,moves with gene sets,down,moves with gene sets,undecided,0.7022044357685092,-0.3889983569676953,-2.106710710143805,noisier_case,9
+organ0,undecided,undecided,undecided,moves with gene sets,undecided,0.9879047864731358,-0.230089184546623,-1.0291801282896562,noisier_case,9
+organ1,undecided,undecided,undecided,moves with gene sets,undecided,1.0674359920928074,-0.03818162407305059,0.7592192852627154,noisier_case,9
+organ2,undecided,undecided,undecided,moves with gene sets,undecided,0.8147303911412873,-0.11445706365714281,0.3145107155680456,noisier_case,9
+organ3,undecided,undecided,undecided,moves with gene sets,undecided,0.7695362281254489,-0.21988499050504845,-0.23811320521499182,noisier_case,9
+organ4,undecided,undecided,undecided,moves with gene sets,undecided,0.6081818138492887,0.0879557220935277,1.008286689665588,noisier_case,9
+organ5,undecided,undecided,undecided,moves with gene sets,undecided,0.8017215662890739,-0.20629092946341332,-0.4307856694307756,noisier_case,9
+organ6,undecided,undecided,undecided,undecided,undecided,0.5797435358732504,-0.32242943074172714,-0.8647412398022215,noisier_case,9
+pericyte,undecided,moves with gene sets,undecided,moves with gene sets,undecided,0.7134507611345078,-0.27335683290871005,-3.3756545823134383,noisier_case,9
+endothelial cell,undecided,undecided,undecided,undecided,undecided,0.3384541227494676,0.15097005397882451,1.004846517666788,shallow_case,0
+fibroblast,undecided,undecided,undecided,moves with gene sets,moves with gene sets,-0.8196433825527459,-0.22077669964773025,-1.9443520036171322,shallow_case,0
+organ0,undecided,moves with gene sets,undecided,moves with gene sets,undecided,-0.8610443328530994,0.42233574661813,0.9984354070858437,shallow_case,0
+organ1,undecided,undecided,undecided,undecided,undecided,-0.05474107739259965,-0.2077119939877373,,shallow_case,0
+organ2,undecided,undecided,undecided,undecided,undecided,0.18508989988073352,0.15361322084615042,0.8854116258425456,shallow_case,0
+organ3,undecided,moves with gene sets,undecided,moves with gene sets,undecided,-1.850660169377864,0.38058085424716814,0.057247611076158916,shallow_case,0
+organ4,undecided,undecided,undecided,undecided,undecided,0.06187519980986203,0.19645467111808934,0.8940813354363814,shallow_case,0
+organ5,undecided,undecided,undecided,undecided,moves with gene sets,0.4547286914037996,-0.07667472420831073,0.1471262326897278,shallow_case,0
+organ6,undecided,moves with gene sets,moves with gene sets,moves with gene sets,undecided,-1.0920466985219732,0.46014712861858015,1.4184945865226017,shallow_case,0
+pericyte,undecided,undecided,undecided,undecided,undecided,0.5924376275797196,0.08775700519041174,0.9485388833980097,shallow_case,0
+endothelial cell,undecided,undecided,undecided,undecided,undecided,-0.3981652020235193,0.21153303150967806,0.4805950805915016,shallow_case,1
+fibroblast,undecided,undecided,undecided,undecided,undecided,0.11862583769700862,0.22959645109026722,1.0544470517485884,shallow_case,1
+organ0,undecided,undecided,undecided,moves with gene sets,undecided,-0.7413372151704877,0.23292985505048547,0.31979575501605173,shallow_case,1
+organ1,undecided,undecided,undecided,moves with gene sets,undecided,-0.9355248508843156,0.3065849758418676,0.3492640701378237,shallow_case,1
+organ2,undecided,undecided,undecided,undecided,undecided,-0.5252194444530275,0.3394745474639867,0.8943407760716312,shallow_case,1
+organ3,undecided,undecided,undecided,moves with gene sets,undecided,-1.2435157480081163,0.42496731855422415,0.5977355654828772,shallow_case,1
+organ4,undecided,undecided,undecided,undecided,undecided,-0.3971863710869869,0.010571165764293233,-0.35435118950053446,shallow_case,1
+organ5,undecided,undecided,undecided,undecided,undecided,-0.26853423585889447,0.23175016434078533,0.6848408416698135,shallow_case,1
+organ6,undecided,undecided,undecided,undecided,undecided,-0.14579360019687448,0.2308663797406249,0.8577144958529183,shallow_case,1
+pericyte,undecided,undecided,undecided,undecided,undecided,-0.5339763881803474,0.04394091602938466,-0.3488075521764211,shallow_case,1
+endothelial cell,undecided,undecided,undecided,undecided,undecided,-0.5323644648134533,0.29670473085571536,0.7146801691119313,shallow_case,2
+fibroblast,undecided,undecided,undecided,undecided,undecided,-0.5535451719043193,0.18813049719717945,0.2555846951814539,shallow_case,2
+organ0,undecided,undecided,undecided,undecided,undecided,-0.23532958774479443,0.07020099618849676,0.15978126189378747,shallow_case,2
+organ1,undecided,undecided,undecided,moves with gene sets,undecided,-1.5058022292449993,0.04216567726401832,-1.301384175069045,shallow_case,2
+organ2,undecided,undecided,undecided,undecided,undecided,-0.16967349752905783,0.19333402818104328,0.655941547179854,shallow_case,2
+organ3,undecided,undecided,undecided,moves with gene sets,undecided,-1.1232785539443273,0.3462580032805782,0.32254806572976275,shallow_case,2
+organ4,undecided,moves with gene sets,undecided,moves with gene sets,undecided,-1.2707900621456787,0.6174110739628993,1.6165312621961099,shallow_case,2
+organ5,undecided,undecided,undecided,undecided,undecided,0.1722668674027091,0.07546491754090767,0.47895902981146,shallow_case,2
+organ6,undecided,undecided,undecided,undecided,undecided,0.44519768546719435,0.132140854352936,0.9769566281146123,shallow_case,2
+pericyte,undecided,undecided,undecided,undecided,undecided,-0.5020568559168802,0.281980453415942,0.7730056602656508,shallow_case,2
+endothelial cell,undecided,undecided,undecided,undecided,undecided,-0.7780651611626476,0.377749568221999,0.8169770575237343,shallow_case,3
+fibroblast,undecided,undecided,undecided,undecided,undecided,-0.3437344770556661,0.06851265928303257,-0.0644557235478052,shallow_case,3
+organ0,undecided,undecided,undecided,undecided,undecided,0.34456935082198487,-0.0020687767231266085,0.33487222482417545,shallow_case,3
+organ1,undecided,undecided,undecided,moves with gene sets,undecided,-1.395875731908979,0.17035893368603622,-0.6309084698827936,shallow_case,3
+organ2,undecided,undecided,undecided,undecided,undecided,-0.5141085354161997,0.039345725789446895,-0.35236364011576743,shallow_case,3
+organ3,undecided,undecided,undecided,undecided,undecided,-0.39647670572898136,0.26706675235280375,1.0135812283791517,shallow_case,3
+organ4,undecided,undecided,undecided,undecided,undecided,-0.22508167963444164,0.06597636391469192,0.0436570833794571,shallow_case,3
+organ5,undecided,undecided,undecided,undecided,undecided,-0.22009952326978494,0.06580063173487422,0.04611575319621552,shallow_case,3
+organ6,undecided,moves with gene sets,undecided,moves with gene sets,undecided,-1.4529671341420014,0.5107550581670803,0.8812759001222658,shallow_case,3
+pericyte,undecided,undecided,undecided,undecided,undecided,0.11756944274482535,-0.018048349726961677,0.04475363716008588,shallow_case,3
+endothelial cell,undecided,undecided,undecided,moves with gene sets,undecided,-1.5337696862533154,0.3101607359840445,-0.1528341154166908,shallow_case,4
+fibroblast,undecided,undecided,undecided,undecided,undecided,-0.414119933706895,0.21030993987048635,0.45341577043289155,shallow_case,4
+organ0,undecided,moves with gene sets,undecided,moves with gene sets,undecided,-2.2617345839252136,0.48985242730053835,-0.07217122872230158,shallow_case,4
+organ1,undecided,moves with gene sets,undecided,moves with gene sets,undecided,-1.5154458552484433,0.5212913201934856,0.8159887386170903,shallow_case,4
+organ2,undecided,undecided,undecided,undecided,undecided,-0.7823062628790319,0.24934913196176495,0.251559069504028,shallow_case,4
+organ3,undecided,undecided,undecided,undecided,undecided,0.5703388055970782,-0.18278238687865256,-0.1973901182716985,shallow_case,4
+organ4,undecided,undecided,undecided,undecided,undecided,-0.5362592493398071,0.2566080560116362,0.5149120167703494,shallow_case,4
+organ5,undecided,undecided,undecided,undecided,undecided,0.04931107396381919,0.03470955306500756,0.1882641818613276,shallow_case,4
+organ6,undecided,undecided,undecided,undecided,undecided,-0.44020566869803757,-0.10755015920751071,-0.881622776576019,shallow_case,4
+pericyte,undecided,undecided,undecided,undecided,undecided,-0.5635001989843721,0.255068760838955,0.47991754451707147,shallow_case,4
+endothelial cell,undecided,undecided,undecided,undecided,undecided,0.14870630774996296,0.2886282636887655,1.614834963596477,shallow_case,5
+fibroblast,undecided,undecided,undecided,undecided,undecided,-0.3711934963629085,0.022521541580268534,-0.279320507769928,shallow_case,5
+organ0,undecided,undecided,undecided,undecided,undecided,0.348525428192976,-0.09302082368789999,-0.09231538630838398,shallow_case,5
+organ1,undecided,undecided,undecided,undecided,undecided,-0.005818572328872864,-0.052674642945061134,-0.2725594915289082,shallow_case,5
+organ2,undecided,undecided,undecided,undecided,undecided,-0.46015790169457105,0.041460671278124084,-0.2680185312243289,shallow_case,5
+organ3,undecided,undecided,undecided,undecided,undecided,-0.06339629742667487,0.0003122858550956842,-0.062083140021347065,shallow_case,5
+organ4,undecided,undecided,undecided,undecided,undecided,-0.8931930183859502,-0.05183013519175178,-1.101411750028337,shallow_case,5
+organ5,undecided,undecided,undecided,undecided,undecided,-0.6407723584726166,0.10164800976855504,-0.21741911750102197,shallow_case,5
+organ6,undecided,undecided,undecided,undecided,undecided,-0.6009456593043667,0.08553113020971936,-0.2510793236372916,shallow_case,5
+pericyte,undecided,undecided,undecided,undecided,undecided,-0.08557570464720261,0.028586500093992717,0.03726977810429781,shallow_case,5
+endothelial cell,undecided,undecided,undecided,moves with gene sets,undecided,-0.9900997608466844,-0.05466720279753576,-1.416811863698917,shallow_case,6
+fibroblast,undecided,undecided,undecided,undecided,undecided,0.27502897211473826,-0.14250774575827144,-0.49296377968298183,shallow_case,6
+organ0,undecided,undecided,undecided,undecided,undecided,0.16281005503157236,-0.15386442850270107,,shallow_case,6
+organ1,undecided,undecided,undecided,undecided,undecided,0.25586840582714987,0.09487308428197086,0.9023671308271937,shallow_case,6
+organ2,undecided,undecided,undecided,undecided,undecided,-0.1576504209944599,0.0954581916626221,0.23675641571132172,shallow_case,6
+organ3,undecided,undecided,undecided,undecided,undecided,-0.25532970588018755,0.22046771983161773,0.6797455200447424,shallow_case,6
+organ4,undecided,undecided,undecided,undecided,undecided,-0.4852778724025721,0.17798087823391673,0.3320391545230384,shallow_case,6
+organ5,undecided,undecided,undecided,undecided,undecided,-0.0982525645985026,0.280665994846861,1.074027250600523,shallow_case,6
+organ6,undecided,undecided,undecided,undecided,undecided,0.30508416926042997,-0.08047678461218277,-0.11260466364159015,shallow_case,6
+pericyte,undecided,undecided,undecided,undecided,undecided,-0.4699971558881566,0.41572749280563265,1.5440516796929675,shallow_case,6
+endothelial cell,undecided,undecided,undecided,undecided,undecided,-0.5251977866627547,0.16345116334604093,0.2581296355446069,shallow_case,7
+fibroblast,undecided,undecided,undecided,undecided,undecided,-0.4161136610023672,0.14688414534437055,0.1847557940546341,shallow_case,7
+organ0,undecided,undecided,undecided,moves with gene sets,undecided,-1.7005981765048443,0.25669166687039374,-0.5210008267693854,shallow_case,7
+organ1,undecided,moves with gene sets,undecided,undecided,undecided,-0.6355514119333006,0.38066644252996584,1.142985232486052,shallow_case,7
+organ2,undecided,moves with gene sets,undecided,moves with gene sets,undecided,-1.9928085971599532,0.6185893407583138,1.0630115826339728,shallow_case,7
+organ3,undecided,undecided,undecided,undecided,undecided,0.17648726154194175,0.2208345563450399,1.0806517923553667,shallow_case,7
+organ4,undecided,undecided,undecided,undecided,undecided,-0.3588293498399424,0.15073386364079694,0.24995243339804996,shallow_case,7
+organ5,undecided,undecided,undecided,undecided,undecided,-0.41214380654388555,0.21955409435924345,0.48132687672170643,shallow_case,7
+organ6,undecided,undecided,undecided,undecided,undecided,-0.2857329753477482,0.30105266625564164,1.1037064577626496,shallow_case,7
+pericyte,undecided,moves with gene sets,undecided,moves with gene sets,undecided,-1.2445316704069112,0.5319248033956574,1.3121187065340174,shallow_case,7
+endothelial cell,undecided,undecided,undecided,undecided,undecided,-0.11997457337565706,0.20316740952785772,0.9625360275998363,shallow_case,8
+fibroblast,undecided,undecided,undecided,moves with gene sets,undecided,-2.508507720458787,0.3403338627170635,-1.0749943239930884,shallow_case,8
+organ0,undecided,moves with gene sets,undecided,moves with gene sets,undecided,-1.5286353676385693,0.5678360084927089,1.1606671049169552,shallow_case,8
+organ1,undecided,moves with gene sets,moves with gene sets,moves with gene sets,undecided,-2.0831436818258617,0.7956846793425107,2.321340855070763,shallow_case,8
+organ2,undecided,undecided,undecided,undecided,undecided,-0.21241879759587187,0.14875699307742224,0.4130527261631696,shallow_case,8
+organ3,undecided,undecided,undecided,undecided,undecided,-0.6686851178592295,0.17591422413480035,0.12349740392421474,shallow_case,8
+organ4,undecided,moves with gene sets,undecided,moves with gene sets,undecided,-1.1193641230021836,0.5106617858478755,1.135685963727775,shallow_case,8
+organ5,undecided,undecided,undecided,undecided,undecided,0.09771883439170824,0.38177075110942993,1.8860807113294569,shallow_case,8
+organ6,undecided,undecided,undecided,undecided,undecided,-0.24457952405625583,-0.12608455471489627,-0.7582141444608173,shallow_case,8
+pericyte,undecided,undecided,undecided,undecided,undecided,0.14147646968482883,0.3420965533312348,1.669278022835532,shallow_case,8
+endothelial cell,undecided,undecided,undecided,undecided,undecided,-0.24534476098108596,0.30075660577396146,1.142113040594952,shallow_case,9
+fibroblast,undecided,moves with gene sets,undecided,moves with gene sets,undecided,-1.8146727000699912,0.5047814625910672,0.6091626830028993,shallow_case,9
+organ0,undecided,undecided,undecided,undecided,undecided,-0.10840665328098716,0.09025651982015848,0.31000422181824694,shallow_case,9
+organ1,undecided,undecided,undecided,undecided,undecided,-0.3604553543733157,0.2151322057996144,0.9199195777618152,shallow_case,9
+organ2,undecided,undecided,undecided,undecided,undecided,-0.04907466134548398,-0.10859468798517968,-0.5824365676812523,shallow_case,9
+organ3,undecided,undecided,undecided,undecided,undecided,-0.32921409708149607,-0.08322532474323202,-0.6912608975323522,shallow_case,9
+organ4,undecided,undecided,undecided,undecided,undecided,-0.08864092680480916,0.25682807520480494,1.0524925551432553,shallow_case,9
+organ5,undecided,undecided,undecided,undecided,undecided,0.051043699960288916,0.14448839783891787,0.6691816286141732,shallow_case,9
+organ6,undecided,undecided,undecided,undecided,undecided,-0.008623225302202296,0.14502029926982224,0.5839230123338987,shallow_case,9
+pericyte,undecided,undecided,undecided,moves with gene sets,undecided,-0.7745577453031947,-0.07119751939567914,-1.1131732238554797,shallow_case,9

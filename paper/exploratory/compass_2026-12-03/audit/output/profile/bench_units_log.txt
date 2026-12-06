@@ -1,0 +1,15 @@
+                                              unit   seconds  n
+                           draw gene sets (2 x 20)  0.092564  1
+                             dataset_build (clock)  0.028661  1
+                      dataset_build (one gene set)  0.027332  1
+                        gate fixed cost (n_perm 0)  0.300853  1
+                              gate per permutation  0.253201 20
+                  gate: factor fit for lr (unused)  0.120947  1
+contrast fixed cost (n_perm 0, arm gates included)  5.921204  1
+                          contrast per permutation  0.624320 20
+                      gene-set contrast fixed cost 15.256331  1
+                 gene-set contrast per permutation  0.601845 20
+         pattern per permutation (30 compartments)  0.024187 10
+                            shared_time fixed cost  0.118709  1
+                       shared_time per permutation  0.004777 20
+bench exit 0

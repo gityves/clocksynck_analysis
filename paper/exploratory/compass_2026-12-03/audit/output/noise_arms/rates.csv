@@ -1,0 +1,23 @@
+scenario,statistic,verdict,share
+noisier_case,coupling (d*),moves with gene sets: not called,0.9
+noisier_case,coupling (d*),not significant after Holm over the body-wide statistics,0.1
+noisier_case,offsets (joint),not detected,1.0
+noisier_case,own noise,moves with gene sets: not called,1.0
+noisier_case,shared rhythm,undecided,0.7
+noisier_case,shared rhythm,moves with gene sets: not called,0.2
+noisier_case,shared rhythm,not significant after Holm over the body-wide statistics,0.1
+same020,coupling (d*),undecided,1.0
+same020,offsets (joint),not detected,0.9
+same020,offsets (joint),not significant after Holm over the body-wide statistics,0.1
+same020,own noise,steady (within margins),0.9
+same020,own noise,not significant after Holm over the body-wide statistics,0.1
+same020,shared rhythm,undecided,1.0
+shallow_case,coupling (d*),moves with gene sets: not called,0.5
+shallow_case,coupling (d*),undecided,0.4
+shallow_case,coupling (d*),not significant after Holm over the body-wide statistics,0.1
+shallow_case,offsets (joint),not detected,0.9
+shallow_case,offsets (joint),moves with gene sets: not called,0.1
+shallow_case,own noise,moves with gene sets: not called,0.6
+shallow_case,own noise,steady (within margins),0.3
+shallow_case,own noise,not significant after Holm over the body-wide statistics,0.1
+shallow_case,shared rhythm,undecided,1.0

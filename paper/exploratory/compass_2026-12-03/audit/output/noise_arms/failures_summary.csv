@@ -1,0 +1,35 @@
+scenario,any_failed,call,count,axis,cohorts,matched_failed,responsive_failed
+noisier_case,False,undecided,38,coupling,6,0,0
+noisier_case,False,moves with gene sets,21,coupling,6,0,0
+noisier_case,False,down,1,coupling,6,0,0
+noisier_case,True,undecided,25,coupling,4,3,1
+noisier_case,True,moves with gene sets,15,coupling,4,3,1
+same020,False,undecided,100,coupling,10,0,0
+shallow_case,False,undecided,10,coupling,1,0,0
+shallow_case,True,undecided,76,coupling,9,18,24
+shallow_case,True,moves with gene sets,14,coupling,9,18,24
+noisier_case,False,undecided,52,volume,6,0,0
+noisier_case,False,down,7,volume,6,0,0
+noisier_case,False,moves with gene sets,1,volume,6,0,0
+noisier_case,True,undecided,36,volume,4,3,1
+noisier_case,True,moves with gene sets,4,volume,4,3,1
+same020,False,undecided,100,volume,10,0,0
+shallow_case,False,undecided,10,volume,1,0,0
+shallow_case,True,undecided,88,volume,9,18,24
+shallow_case,True,moves with gene sets,2,volume,9,18,24
+noisier_case,False,moves with gene sets,50,noise,6,0,0
+noisier_case,False,undecided,10,noise,6,0,0
+noisier_case,True,moves with gene sets,27,noise,4,3,1
+noisier_case,True,undecided,13,noise,4,3,1
+same020,False,undecided,100,noise,10,0,0
+shallow_case,False,undecided,10,noise,1,0,0
+shallow_case,True,undecided,65,noise,9,18,24
+shallow_case,True,moves with gene sets,25,noise,9,18,24
+noisier_case,False,undecided,59,offset,6,0,0
+noisier_case,False,up,1,offset,6,0,0
+noisier_case,True,undecided,40,offset,4,3,1
+same020,False,undecided,99,offset,10,0,0
+same020,False,up,1,offset,10,0,0
+shallow_case,False,undecided,10,offset,1,0,0
+shallow_case,True,undecided,88,offset,9,18,24
+shallow_case,True,moves with gene sets,2,offset,9,18,24

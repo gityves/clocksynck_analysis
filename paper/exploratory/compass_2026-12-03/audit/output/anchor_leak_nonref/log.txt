@@ -1,0 +1,26 @@
+        scenario               role     axis  median_estimate  raw_p05  bh_p05   n
+quiet05_pericyte     changed anchor coupling        -0.284259    0.800   0.350  20
+quiet05_pericyte     changed anchor    noise        -0.268565    0.250   0.000  20
+quiet05_pericyte     changed anchor   offset         0.008963    0.100   0.000  20
+quiet05_pericyte     changed anchor   volume        -1.430854    1.000   0.750  20
+quiet05_pericyte organs (unchanged) coupling         0.028225    0.110   0.010 100
+quiet05_pericyte organs (unchanged)    noise         0.010398    0.080   0.000 100
+quiet05_pericyte organs (unchanged)   offset        -0.000117    0.020   0.000 100
+quiet05_pericyte organs (unchanged)   volume         0.210913    0.130   0.040 100
+quiet05_pericyte      other anchors coupling         0.021052    0.075   0.000  40
+quiet05_pericyte      other anchors    noise         0.245445    0.175   0.025  40
+quiet05_pericyte      other anchors   offset         0.068896    0.050   0.000  40
+quiet05_pericyte      other anchors   volume         0.303167    0.350   0.075  40
+ shift3_pericyte     changed anchor coupling        -0.022859    0.000   0.000  20
+ shift3_pericyte     changed anchor    noise         0.101503    0.050   0.000  20
+ shift3_pericyte     changed anchor   offset        -3.016547    1.000   1.000  20
+ shift3_pericyte     changed anchor   volume         0.093412    0.000   0.000  20
+ shift3_pericyte organs (unchanged) coupling         0.006426    0.080   0.010 100
+ shift3_pericyte organs (unchanged)    noise        -0.016346    0.020   0.000 100
+ shift3_pericyte organs (unchanged)   offset         0.482882    0.280   0.020 100
+ shift3_pericyte organs (unchanged)   volume        -0.000835    0.050   0.010 100
+ shift3_pericyte      other anchors coupling        -0.001990    0.025   0.000  40
+ shift3_pericyte      other anchors    noise        -0.007089    0.025   0.000  40
+ shift3_pericyte      other anchors   offset         0.848754    0.500   0.350  40
+ shift3_pericyte      other anchors   volume        -0.024598    0.025   0.000  40
+exit 0

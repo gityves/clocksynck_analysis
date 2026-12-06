@@ -131,6 +131,28 @@ F7 rechecked under gene noise 0.35 (memo): calibrated (0-0.067 without reorganiz
 Open: A11 (stays outside), F6 (needs a registered validation);
 then the port of the paper's claims (proposed order, items 1-5).
 
+## Audit decisions (user, 2026-12-06)
+On `reviews/COMPASS_AUDIT_2026-12-06.md` (clocksync `ba7208c`). Numbers-changing items are tested under A464 before they
+become defaults; the paper's claims are ported only after A464.
+| audit item | decision |
+|---|---|
+| 1 anchor leak | Anchor-stability guard: if an anchor is called on any axis, re-read with each called anchor out of the host, keep the reading in which the remaining anchors are steady (not called), report both; axes worded "relative to the anchors". With 3 anchors the organs are re-read on the two left, which are reported "not readable after the drop" (A464 H464.1) |
+| 2 unequal host spread | Made robust (Welch per-arm variances for Q; S compared on arms matched for host angular coverage); if the robust test keeps < 0.5 of the equal-window power, the statistic prints "needs equal coverage, not met here" instead (H464.2) |
+| 3c failed gene sets | Replaces the 2026-12-05 rule: one gene-set loop, a failed set is +inf everywhere, verdict "gene sets not readable" when q95 is not finite, flag from the first failure with the count, host convergence recorded per set |
+| 4 D_rho precision | Disattenuated D_rho (each arm's rho divided by the square root of its and the baseline's split-half reliabilities) (H464.3) |
+| 5 1 h spread rule | Withdrawn (a round number between A371, 0.16 h, and A379, 1.31 h, never derived). Order tests apply when the reference's split-half reliability (Spearman-Brown, bootstrap 5 % bound) reaches a level set by simulation at power 0.8 (H464.3) |
+| 3b / 10 arms differing in gene noise or depth | Gene-noise weight tau2 estimated per arm (H464.4); per-arm gene-noise share and depth flag if it fails |
+| 9 "detached" | d* stays the tested axis (2026-12-05); a d* call names the component that moved (lower amplitude / more own noise); "detached" only when psi is itself called |
+| 7 "steady" | Fixed, documented margins plus a psi margin (log ratio within ±log 1.5, body psi too); "steady" only when no axis is significant; docstring states it is rarely reachable at real gene noise |
+| 8 covariates | Exposure permuted within covariate strata; deterministic matching (sorted candidates, seed ties), caliper, post-match balance table; `adjust` / `stratum` advice removed (H464.6) |
+| 6, 11, 14 | Audit's proposal: limits at the BH level, chi-square `_mde_scatter`, exposure limit from its own null SD; targeted warnings with `n_boot_failed` flags; BH over compartments at stages 1 and 3 |
+| 12, 13 | Speed cuts (checked for identical values) and structure / docstring, in this round |
+| 15 | Recalibration at gene noise 0.35 for clock and non-clock genes, after the fixes (H464.7) |
+| 16 | New manifestations, each a separate amendment before scoring: per-arm gate with bound and between-arm pairing-z contrast; iota per arm; single-gene mistiming on the host loadings; bimodal donor subgroups |
+
+Order: (1) failure rule, warnings, structure, speed cuts (no number changes; values checked identical); (2) A464
+stage B code and calibration; (3) defaults set by A464's readings; (4) recalibration (H464.7); (5) new manifestations.
+
 ## Proposed order
 0. F1 decision; F2 from the parallel agent.
 1. A1, A2, A3, A5, A13: the systemic-state and lesion figures (3.3, 4.1-4.6) and 3.1, 2.3.

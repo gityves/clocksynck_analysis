@@ -1,0 +1,25 @@
+scenario,statistic,word,share,n_cohorts
+day_night,coupling (d*),no call,1.0,10
+day_night,offsets (joint),no call,0.9,10
+day_night,offsets (joint),reorganized,0.1,10
+day_night,own noise,no call,1.0,10
+day_night,shared rhythm,quieter,1.0,10
+narrow,coupling (d*),no call,0.9,10
+narrow,coupling (d*),more coupled,0.1,10
+narrow,offsets (joint),no call,0.7,10
+narrow,offsets (joint),reorganized,0.3,10
+narrow,own noise,no call,0.9,10
+narrow,own noise,steadier,0.1,10
+narrow,shared rhythm,quieter,1.0,10
+quiet07,coupling (d*),no call,0.9,10
+quiet07,coupling (d*),more coupled,0.1,10
+quiet07,offsets (joint),no call,0.8,10
+quiet07,offsets (joint),reorganized,0.2,10
+quiet07,own noise,no call,0.9,10
+quiet07,own noise,steadier,0.1,10
+quiet07,shared rhythm,quieter,1.0,10
+same,coupling (d*),no call,1.0,10
+same,offsets (joint),no call,1.0,10
+same,own noise,no call,0.9,10
+same,own noise,steadier,0.1,10
+same,shared rhythm,no call,1.0,10

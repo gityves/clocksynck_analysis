@@ -15255,3 +15255,115 @@ report c" (new amendment for the Methods text and a `clocksync` companion summar
 --extra-poisson none | estimate`, reusing the A463b stage B wrappers with S, z2, V and psi saved for every companion
 set; B3 calibration from `a463_sim.one` with a kappa argument. Aggregates only. Estimated cost: as A463b stage B
 (A271 about 1.5 h per mode at 6 workers, A423 about 70 min, A388 about 30 min, calibration about 20 min).
+
+## A464 (2026-12-06, user: "yes go ahead", after the compass audit `docs/reviews/COMPASS_AUDIT_2026-12-06.md` and the decisions recorded in `docs/COMPASS_PORT_PLAN_2026-12-05.md` § "Audit decisions"; staged: stage A code without number changes (no criteria), stage B synthetic calibration of the number-changing fixes (H464.1-6), stage C recalibration at gene noise 0.35 (H464.7); software calibration only, **no real data are scored under A464**; **NOT BLIND**: every audit output (`exploratory/compass_2026-12-03/audit/output/`), the author's calibrations (`exploratory/compass_2026-12-03/output/`), the port-plan memo numbers; **BLIND**: every statistic of the guarded, coverage-matched, Welch, disattenuated, reliability-gated, per-arm-tau2 and stratified versions, on synthetic or real data): do the audit's fixes remove the design-driven calls of `clocksync.compass` (anchor change, unequal host spread, loss of precision, arms differing in gene noise, confounded exposure) while keeping the power for the changes they are meant to find?
+
+**Why.** The audit found calls with no clock change: a moved anchor reads as a shift of the unchanged anchors (82.5 %)
+and organs (13 %); unequal host spread gives body "quieter" in 10 of 10 cohorts and Q "reorganized" in 6 of 30; D_rho
+calls a loss of precision "reordered" (23-47 %); one arm's higher gene noise makes 77 % of psi readings significant,
+held back only by the gene sets; exposure trends are not balanced. The gene sets guard none of the first three.
+
+**Common design.** The audit harness (`audit/common.py`: `arms`, `genome`; `clocksync.simulate`), extended, at gene-level
+noise 0.35 for clock and non-clock genes alike (GTEx median, A463b) unless stated; 0.05 reported beside where the
+audit used it. 30 cohorts per cell unless stated; label permutations as in compass fast mode (500, or the harness's
+own count); gene sets read where the harness reads them; seeds 0..n-1 per cell. Rates are per compartment-axis reading
+after the tier's correction unless stated. Each hypothesis fixes its fallback now; a fix that fails ships as its
+fallback, and the docstring states the limit.
+
+**Stage A (no criteria; values checked identical).** One gene-set loop with one failure rule ("gene sets not readable"
+when q95 is not finite; flag from the first failure; host convergence per set); targeted warnings with
+`n_boot_failed` flags; run-context object, one verdict helper, docstring Returns section, README fixes; speed cuts
+(index-based gate null, integer row indices, warm-started set hosts, `n_jobs` and masked sums in the arrangement,
+no `fit()` in gene-set gates, vectorised stage-1 null, cached baseline pair phases). Check: the compass test suite
+passes and the audit's profiling cohort (fast mode, seed 0) gives identical tables (max relative difference <= 1e-10)
+before and after; where shared permutations change the draws, the paper reproductions in `tests/` are re-checked and
+the difference reported.
+
+**H464.1 Anchor-stability guard.** After the contrast, the anchors (read on their leave-one-out hosts) are tested on
+the four axes (BH over anchors x axes). If any is called, the comparison is re-read with each called anchor out of the
+host in turn; with >= 4 anchors the kept reading is the one in which no remaining anchor is called (several: the one
+with the smallest maximum |z| over remaining anchors); with 3 anchors the dropped anchor is the one whose own reading
+has the opposite sign of the other two on the called axis (majority), the organs are re-read on the two left and
+those two are reported "not readable after the drop"; no unique choice: "an anchor moved, not identifiable", organ
+offsets and amplitudes flagged. Both readings are reported. Harness `check_anchor_leak.py` (60 + 60 donors, around the
+clock, 5 organs), 3 anchors and 4 anchors (pericyte, fibroblast, endothelial, smooth muscle; harness extended).
+Scenarios on the case arm: null; reference anchor +3 h; reference x 0.5 amplitude; non-reference anchor +3 h and x 0.5;
+plus organ-power cells (one organ +2 h, one organ x 0.6, anchors unchanged).
+- Pass (all): (a) in every anchor scenario, organ offset and amplitude calls in the kept reading <= 0.05; (b) the moved
+  anchor is the dropped one in >= 0.80 of the cohorts where the guard fires (shift and halving of the reference anchor
+  with 3 and 4 anchors); (c) null: guard fires in <= 0.10 of cohorts; (d) organ-power cells: power of the kept
+  reading within 0.05 of the unguarded reading.
+- Fallback: flag and wording only (organ offsets and amplitudes "relative to a host that moved").
+
+**H464.2 Unequal host spread.** Robust versions: (i) Q with each offset standardised by its per-arm (Welch) variance,
+from each arm's donor bootstrap (`boot`); (ii) S compared on arms matched for host angular coverage: per-donor host
+phases (posterior means, `per_donor`), circular resultant length R per arm; the arm with lower R (wider coverage) is
+subsampled to the contiguous arc of host phases centred on the other arm's circular mean whose R matches within 0.02;
+20 subsamples, median statistic; the permutation null is drawn within the matched donors. Matching on V is not used: a
+true body-wide amplitude loss lowers V and would be matched away. The median log z2 ratio (spread-free) is reported
+beside S. Harness `check_window.py` / `check_q_window.py` (3 anchors, 7 organs, 60 + 60). Null cells: case 11-15 h vs
+08-18 h; around the clock vs 08-18 h; equal 08-18 h. Power cells at equal 08-18 h windows: all compartments x 0.7
+amplitude (S); 1 h organ scatter (Q; 60 cohorts per cell, 2 h scatter reported beside).
+- Pass, per statistic (S, Q separately): (a) false body calls (Holm over the four body statistics, as compass)
+  <= 3 of 30 in each unequal-window null cell and <= 2 of 30 at equal windows; (b) power ratio robust / plain at equal
+  windows >= 0.5.
+- Fallback for a failing statistic: when the arms' V differ > 1.5-fold or their declared windows differ, the statistic
+  prints "needs equal coverage, not met here" and its value is descriptive.
+
+**H464.3 Disattenuated D_rho and reliability-gated applicability.** Reliability of a group's pair phases: median over
+50 random donor halvings of the circular correlation between halves, Spearman-Brown corrected (rel = 2r / (1 + r));
+bootstrap 5 % bound from 200 donor bootstraps. D_rho* = rho(control, baseline) / sqrt(rel_control rel_baseline) -
+rho(case, baseline) / sqrt(rel_case rel_baseline), reliabilities clipped to [0.05, 1]; label-permutation null with the
+arms' reliabilities recomputed per permutation (10 halvings); one subsample count for observed, null and gene sets.
+(a) Calibration, harness `check_drho.py` (designs wide and gtexlike; gene noise 0.05 and 0.35; scenarios null,
+quiet07, noisy3, reorder). (b) Threshold: reference groups of 40 / 80 / 150 donors over a grid of true organ spreads
+(one phase; the harness's spread scaled by 0.1, 0.25, 0.5, 0.75, 1.0, 1.5), gene noise 0.35, 30 cohorts per cell;
+per cell the reliability bound and the power of D_rho* at the reorder scenario; rel* = the bound at which a logistic fit
+of power on the bound reaches 0.8.
+- Pass (a): null <= 0.10; quiet07 <= 0.10 and noisy3 <= 0.10 in every design x noise cell; reorder >= 0.80.
+- Pass (b): rel* exists within [0, 0.95] and one-phase reference groups pass the gate (bound >= rel*) in <= 0.05 of
+  cohorts at every n. The order tests then apply when the reference's bound >= rel*; otherwise only Q applies.
+- Fallback (a): the between-arm arrangement becomes the order statistic with a baseline as without one, D_rho
+  descriptive. Fallback (b): the gate uses the bound >= 0.5 (descriptive label "reliability gate not calibrated").
+
+**H464.4 Per-arm gene-noise weights.** tau2 in `gene_weights` estimated per arm (`Dataset.gene_noise` on each arm's
+donors) instead of 0.05. Weights change each gene's precision, not where gene-level noise is booked (psi, E0 kept), so
+this is a test of whether re-weighting removes the leak. Harness `check_noise_arms.py` (cells: 0.20 / 0.20,
+0.20 / 0.35, depth 2e6 / 2e5 at 0.20). Null check of the per-arm projectors themselves: equal noise, every rate within
+0.02 of the fixed-weight run.
+- Pass (all): (a) at 0.20 / 0.35, raw p < 0.05 on the psi axis in <= 0.20 of organ readings (fixed weights: 0.77) and
+  "quieter" in <= 1 of 100; (b) at depth 2e6 / 2e5, raw p < 0.05 on psi in <= 0.15 (fixed: 0.25), counted on cohorts
+  with readable gene sets and reported on all; (c) the null check holds.
+- Fallback: fixed weights; per-arm gene-noise share and median depth reported, flag when the share differs by > 0.15
+  or depth by > 3-fold (thresholds from the 0.20 / 0.35 and depth cells' distributions, reported).
+
+**H464.5 Wording (no criterion).** d* calls name their component: "lower amplitude" when the log z2 ratio has raw
+p < 0.05 and psi does not, "more own noise" for the converse, "both" or "neither (spread)" otherwise; "detached" only
+when the psi axis is itself called. "steady" only when no axis is significant and coupling, amplitude, offset and psi
+(margin log ratio within ±log 1.5; body psi the same) are equivalent at 90 %. Re-scored on the `gene_set_rule` cells
+(H464.7) and reported.
+
+**H464.6 Balanced exposure trends.** Exposure permuted within covariate strata (categorical covariates as given,
+continuous ones in tertiles); limits from the estimate's own null SD. Harness `check_exposure_mde.py` extended with a
+covariate correlated with the exposure (Spearman 0.5) that lowers every compartment's amplitude by 30 % at its top
+tertile; no exposure effect.
+- Pass: false trend calls <= 0.05 per compartment-axis reading with strata (report the unstratified rate beside);
+  power for a planted exposure effect (amplitude x 0.7 across the range) within 0.10 of the unconfounded run.
+- Fallback: report covariate-exposure correlations and flag |rho| > 0.3.
+
+**H464.7 Recalibration at gene noise 0.35 (after stage B defaults are set; report, no pass/fail).** `gene_set_rule`
+and `mde_check` rerun with clock and non-clock genes at 0.35; the body statistics, D_rho* / arrangement and exposure
+added to the calibrated set. Every false-call rate > 0.10 and every power at the printed limit < 0.70 is written into
+the compass docstring as a known limit and into `results_preliminary.md`.
+
+**Readings (fixed now).** A passing fix becomes the compass default; a failing one ships as its fallback. A464 changes
+no number in the paper: no claim is ported to compass yet. When claims are ported, they use the A464 versions; a
+ported claim that rests on D_rho (4.2 brain death, A317 / A379) or on an anchor-sensitive disease contrast reports the
+A464 reading beside the original. New manifestations (per-arm gate, iota per arm, single-gene mistiming, bimodal
+subgroups) are separate amendments.
+
+**Code.** clocksync (stage A and the fixes; one commit per item), harness scripts in
+`exploratory/compass_2026-12-03/audit/` extended with an `--a464` switch and output under
+`exploratory/A464_compass_audit_fixes/output/`. Estimated cost: stage A no runs beyond the test suite and the profile
+(about 1.5 h on 1 worker); stage B about 6-8 h on 4 workers in total (H464.3 b the largest); stage C about 12
+worker-hours. Long runs through `paper/common/run.sh`, at most 6 workers.

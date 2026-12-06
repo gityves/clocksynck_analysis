@@ -1,0 +1,7 @@
+scenario,role,n,detached,more coupled,quieter,louder,noisier,steadier,shifted (earlier),shifted (later),moves with gene sets,steady,undecided
+noisier_case,anchor,30,0.0,0.0,0.13333333333333333,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.8666666666666667
+noisier_case,organ,70,0.014285714285714285,0.0,0.04285714285714286,0.0,0.0,0.0,0.014285714285714285,0.0,0.0,0.0,0.9285714285714286
+same020,anchor,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+same020,organ,70,0.0,0.0,0.0,0.0,0.0,0.0,0.014285714285714285,0.0,0.0,0.0,0.9857142857142858
+shallow_case,anchor,30,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0
+shallow_case,organ,70,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.0

@@ -1,0 +1,28 @@
+EXTRAPOLATION beyond the stage-2 clock gate (paper mode): unit costs x counts on top of measured fast stages.
+fast mode, measured: 4983 s on 1 worker (83 min), 2500 s on 3 workers (42 min)
+paper mode, estimated: 48.2 CPU-hours (no call); with 3 called compartments +0.5 h
+paper mode on 8 workers (stages that honour n_jobs divided by 8; partly-parallel stages counted as fully parallel, so a lower bound): 11.4 h
+paper-mode gate permutations: 32.1 h; contrast permutations: 8.6 h; gene-set contrasts' fixed cost above the clock's: 1.3 h
+saved by the index-based gate null (measured speed-up 13.8): 29.8 h; by removing the np.isin share of contrast permutations (71 %, estimated): 6.1 h; by converged gene-set host fits (0.9 of their fixed cost, estimated): 1.3 h; together 37.2 h -> 11.0 CPU-hours
+model check, fast mode: gene-set gate 2039 s modelled vs 2324 s measured; gene-set contrasts 1334 vs 1122 s; main contrast 338 vs 356 s
+counts backed out of the fast profile: planted re-reads 106.1; contamination checks 24; arrangement gene sets read: True
+
+                                                                      stage  fast_j1_s  fast_j3_s  fast_model_s  paper_s  paper_basis n_jobs_honoured  paper_gate_perm_s  paper_contrast_perm_s  paper_h
+                                                    inputs, gene sets drawn        1.1        1.0           NaN      1.1     measured              no                0.0                    0.0      0.0
+                                                                    anchors       13.7       12.5           NaN     12.5     measured              no                0.0                    0.0      0.0
+                         stage 1: pattern (2 x C null, own iota, gene sets)       11.4       11.6           NaN    112.1     measured              no                0.0                    0.0      0.0
+                                                              stage 1: iota        2.1        2.0           NaN     10.2     measured              no                0.0                    0.0      0.0
+                                                              stage 2: gate       54.5       53.9           NaN    273.8     measured              no              253.2                    0.0      0.1
+                                             stage 2: gate on the gene sets     2323.7      772.4        2038.7 115585.2   calibrated             yes           115435.6                    0.0     32.1
+                                         stage 3: reading (fit, bootstraps)       27.4       27.3           NaN    128.8 fast + delta              no                0.0                    0.0      0.0
+stage 3: shared time, gene noise, contamination (24 checks, x11.1 in paper)       36.4       29.3           NaN    503.6 fast + delta  gene sets only                0.0                    0.0      0.1
+                                                            stage 4: labels        0.0        0.0           NaN      0.0      as fast              no                0.0                    0.0      0.0
+                  stage 4: contrast (permutations, bootstraps, 2 arm gates)      356.5      347.4         338.1    688.7 fast + delta              no                0.0                  624.3      0.2
+                                         stage 4: contrast on the gene sets     1121.6      377.1        1333.6  25388.4   calibrated             yes                0.0                20246.8      7.1
+         stage 4: detection limits (106 planted re-reads) and per-arm reads      242.7       83.1         232.9    462.8 fast + delta   re-reads only                0.0                  440.3      0.1
+                                stage 4: arrangement (gene sets read: True)      651.3      646.7           NaN  20483.6 fast x ratio              no                0.0                    0.0      5.7
+    stage 4: shape bracket and core loop (no call: core-loop contrast only)      141.1      135.4           NaN    328.4 fast + delta              no                0.0                  312.2      0.1
+                                 stage 4: real-shape null (paper mode only)        0.0        0.0           0.0   9388.2        model             yes                0.0                 9275.5      2.6
+                                                         stage 5 and finish        0.0        0.0           NaN      0.0      as fast              no                0.0                    0.0      0.0
+                                if 3 compartments are called: shape bracket        NaN        NaN          76.8    944.3        model             yes                NaN                    NaN      0.3
+                         if any compartment is called: core-loop bootstraps        NaN        NaN          71.9    719.2        model              no                NaN                    NaN      0.2

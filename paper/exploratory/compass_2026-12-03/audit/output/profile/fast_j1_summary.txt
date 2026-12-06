@@ -1,0 +1,205 @@
+mode fast, n_jobs 1, cohort 30 compartments x 150 donors x 1500 genes
+total wall 4983 s, peak RSS 0.38 GB
+
+                            n_calls       wall_s   cpu_main_s   peak_gb  share_of_run
+fn                                                                                   
+_compare                          1  2513.109984  2717.004706  0.381371  5.043066e-01
+_gate_sets                        1  2323.673904  2572.536273  0.366158  4.662924e-01
+_contrast_sets                    1  1121.487659  1202.153842  0.372093  2.250493e-01
+_arrangement                      1   651.321507   723.638726  0.379398  1.307009e-01
+_contrast                         1   356.480136   379.991153  0.371807  7.153498e-02
+_refine_mde                       1   232.856750   249.623083  0.379208  4.672744e-02
+_gene_drop                        1   140.977406   150.583811  0.381371  2.828998e-02
+_contamination                    1    23.945543    25.611465  0.382412  4.805159e-03
+stages.contamination_reach       24    23.932643    25.598607  0.382412  4.802571e-03
+_shared_time                      1    11.614702    13.515531  0.366329  2.330726e-03
+stages.pattern                    2     9.162541     9.993425  0.354259  1.838650e-03
+stages.iota                       1     2.074267     2.206439  0.353756  4.162437e-04
+_pattern_sets                     1     1.609400     1.748840  0.353046  3.229588e-04
+stages.ambient_upper              1     0.975694     1.054864  0.379021  1.957929e-04
+_gene_noise                       1     0.797789     0.856922  0.366348  1.600925e-04
+stages.own_iota                  30     0.612437     0.667128  0.353046  1.228980e-04
+_body_stats                      41     0.203374     0.226727  0.379208  4.081120e-05
+_bracket                          1     0.088494     0.088494  0.379398  1.775808e-05
+_classify                         1     0.077632     0.081695  0.370495  1.557838e-05
+_body                             1     0.010213     0.013272  0.379208  2.049521e-06
+_person_volume                    1     0.000005     0.000047  0.380711  9.568706e-10
+_shape_null                       1     0.000003     0.000003  0.379398  6.698094e-10
+
+                                                               msg       wall_s   cpu_main_s   peak_gb
+0   inputs read: 4500 pseudobulks, 1517 columns; drawing gene sets     1.085364     1.164532  0.379021
+1                             30 compartments, 150 donors; anchors    13.682609    15.462771  0.342365
+2                                                 stage 1: pattern    11.423470    12.451694  0.354259
+3                                                    stage 1: iota     2.074343     2.206513  0.353756
+4                                                    stage 2: gate    54.501475    61.199438  0.364841
+5                                   stage 2: gate on the gene sets  2323.674079  2572.536446  0.366158
+6                                                 stage 3: reading    27.350969    29.595537  0.366158
+7              stage 3: shared time per compartment and gene noise    36.368594    39.994597  0.382412
+8                                                          stage 4     0.006108     0.006108       NaN
+9                                   stage 4: contrast (150 donors)   356.480556   379.991572  0.371807
+10                              stage 4: contrast on the gene sets  1121.566045  1202.236291  0.372093
+11                                       stage 4: detection limits   242.669374   260.459175  0.379219
+12                                            stage 4: arrangement   651.321583   723.638841  0.379398
+13                            stage 4: shape bracket and core loop   141.066383   150.672785  0.381371
+14                                          stage 5: person volume     0.000416     0.000500  0.380711
+15                                                            done     0.000936     0.091639  0.380711
+
+clocksync compass (fast mode; sampling hospital hours; waveform global)
+  input: pseudobulk table: 4500 rows
+  anchors: endothelial cell, fibroblast, pericyte (A17 learned table (tissue group all): ok)
+
+1. Pattern: 30 of 30 compartments clock-shaped (signed coherence C, p < 0.05); 30 of them above the companion gene sets. Core loop (without PER1, PER2, NR1D1): 30 of 30. Own states two-dimensional in 30 of 30 (per-compartment iota).
+   Shared state: iota 0.71 (90 % 0.59-0.87; a clock at this design 0.66, a line 1): two-dimensional (turns like a clock).
+
+2. Shared time: gate passes (pairing p 0.00498, clock shape p 0.00498, 150 donors).
+   Against companion gene sets: pairing z 186.1 vs 95th percentile matched 1.3, responsive 1.3: clock-specific.
+
+3. Reading (coupling c, attenuated by gene-level noise, with the bracket from moving it out of psi and the share g of psi it makes; amplitude and offset relative to the mean; template-free volume; shared time against the gene sets):
+   endothelial cell             c 0.35 (0.19-0.45; bracket 0.54, g 0.56)  amp 1.46  offset -0.6 h  rel volume 1.16  capture 1.00  [anchor]
+                                shares the host's time beyond gene sets (z 31.6, matched 1.3, responsive 1.0)
+   fibroblast                   c 0.31 (0.18-0.45; bracket 0.49, g 0.46)  amp 1.28  offset -0.2 h  rel volume 1.25  capture 0.99  [anchor]
+                                shares the host's time beyond gene sets (z 31.9, matched 1.2, responsive 0.5)
+   pericyte                     c 0.28 (0.16-0.48; bracket 0.44, g 0.49)  amp 1.13  offset -0.4 h  rel volume 1.10  capture 1.00  [anchor]
+                                shares the host's time beyond gene sets (z 41.7, matched 1.2, responsive 1.1)
+   type00                       c 0.07 (0.03-0.14; bracket 0.10, g 0.33)  amp 0.82  offset +1.2 h  rel volume 0.68  capture 1.00
+                                shares the host's time beyond gene sets (z 10.4, matched 0.6, responsive 2.2); contamination: cannot explain (needs inf%, at most 100.1% present)
+   type01                       c 0.34 (0.24-0.47; bracket 0.49, g 0.43)  amp 1.80  offset -2.5 h  rel volume 1.17  capture 1.00
+                                shares the host's time beyond gene sets (z 28.7, matched 2.5, responsive 1.8); contamination: cannot explain (needs inf%, at most 96.8% present)
+   type02                       c 0.37 (0.27-0.44; bracket 0.45, g 0.26)  amp 2.39  offset +1.4 h  rel volume 2.12  capture 1.00
+                                shares the host's time beyond gene sets (z 42.3, matched 1.8, responsive 0.8); contamination: cannot explain (needs inf%, at most 98.9% present)
+   type03                       c 0.27 (0.16-0.38; bracket 0.44, g 0.72)  amp 1.12  offset +0.9 h  rel volume 0.91  capture 1.00
+                                shares the host's time beyond gene sets (z 31.3, matched 2.6, responsive 3.1); contamination: cannot explain (needs inf%, at most 99.5% present)
+   type04                       c 0.11 (0.06-0.18; bracket 0.15, g 0.42)  amp 0.85  offset +1.3 h  rel volume 0.68  capture 1.00
+                                shares the host's time beyond gene sets (z 13.4, matched 1.6, responsive 1.0); contamination: could explain (needs 40%, up to 100.3% present)
+   type05                       c 0.34 (0.22-0.46; bracket 0.50, g 0.49)  amp 1.61  offset -1.8 h  rel volume 1.11  capture 0.96
+                                shares the host's time beyond gene sets (z 32.7, matched 1.4, responsive 1.4); contamination: cannot explain (needs inf%, at most 99.1% present)
+   type06                       c 0.06 (0.02-0.13; bracket 0.10, g 0.36)  amp 0.70  offset +1.2 h  rel volume 0.61  capture 1.00
+                                shares the host's time beyond gene sets (z 11.1, matched 2.2, responsive 1.1); contamination: cannot explain (needs inf%, at most 100.3% present)
+   type07                       c 0.21 (0.09-0.36; bracket 0.33, g 0.42)  amp 1.31  offset -1.4 h  rel volume 1.02  capture 1.00
+                                shares the host's time beyond gene sets (z 22.2, matched 2.1, responsive 1.8); contamination: cannot explain (needs inf%, at most 97.9% present)
+   type08                       c 0.30 (0.22-0.44; bracket 0.46, g 0.42)  amp 1.58  offset -0.6 h  rel volume 1.24  capture 1.00
+                                shares the host's time beyond gene sets (z 39.1, matched 2.5, responsive 1.2); contamination: cannot explain (needs inf%, at most 100.3% present)
+   type09                       c 0.25 (0.17-0.34; bracket 0.45, g 0.57)  amp 1.23  offset +0.6 h  rel volume 1.15  capture 0.95
+                                shares the host's time beyond gene sets (z 36.2, matched 1.8, responsive 2.6); contamination: cannot explain (needs inf%, at most 99.8% present)
+   type10                       c 0.58 (0.46-0.65; bracket 0.79, g 0.62)  amp 2.35  offset +0.2 h  rel volume 2.04  capture 1.00
+                                shares the host's time beyond gene sets (z 75.5, matched 1.7, responsive 0.8); contamination: cannot explain (needs inf%, at most 96.9% present)
+   type11                       c 0.41 (0.31-0.52; bracket 0.57, g 0.45)  amp 1.91  offset +0.8 h  rel volume 1.73  capture 1.00
+                                shares the host's time beyond gene sets (z 56.0, matched 1.3, responsive 0.9); contamination: cannot explain (needs inf%, at most 96.3% present)
+   type12                       c 0.20 (0.10-0.30; bracket 0.25, g 0.31)  amp 1.37  offset +1.3 h  rel volume 1.18  capture 0.95
+                                shares the host's time beyond gene sets (z 25.2, matched 1.7, responsive 0.2); contamination: cannot explain (needs inf%, at most 100.9% present)
+   type13                       c 0.28 (0.20-0.38; bracket 0.42, g 0.54)  amp 1.34  offset +1.9 h  rel volume 1.21  capture 0.99
+                                shares the host's time beyond gene sets (z 40.0, matched 1.7, responsive 1.6); contamination: cannot explain (needs inf%, at most 100.5% present)
+   type14                       c 0.24 (0.16-0.33; bracket 0.54, g 0.78)  amp 1.03  offset -0.8 h  rel volume 0.86  capture 1.00
+                                shares the host's time beyond gene sets (z 31.0, matched 2.0, responsive 0.5); contamination: cannot explain (needs inf%, at most 98.8% present)
+   type15                       c 0.30 (0.19-0.38; bracket 0.42, g 0.44)  amp 1.59  offset +1.9 h  rel volume 1.41  capture 0.99
+                                shares the host's time beyond gene sets (z 38.5, matched 0.9, responsive 2.1); contamination: cannot explain (needs inf%, at most 100.3% present)
+   type16                       c 0.04 (0.01-0.11; bracket 0.07, g 0.33)  amp 0.64  offset -0.4 h  rel volume 0.52  capture 0.87
+                                shares the host's time beyond gene sets (z 5.3, matched 1.6, responsive 0.7); contamination: could explain (needs 34%, up to 99.6% present)
+   type17                       c 0.13 (0.07-0.20; bracket 0.18, g 0.33)  amp 1.11  offset -1.0 h  rel volume 0.86  capture 1.00
+                                shares the host's time beyond gene sets (z 15.5, matched 1.6, responsive 0.4); contamination: cannot explain (needs inf%, at most 99.8% present)
+   type18                       c 0.13 (0.06-0.20; bracket 0.18, g 0.32)  amp 1.06  offset -0.7 h  rel volume 0.84  capture 1.00
+                                shares the host's time beyond gene sets (z 15.3, matched 1.0, responsive 2.3); contamination: cannot explain (needs inf%, at most 98.9% present)
+   type19                       c 0.21 (0.12-0.28; bracket 0.32, g 0.40)  amp 1.28  offset +0.3 h  rel volume 1.13  capture 0.95
+                                shares the host's time beyond gene sets (z 28.0, matched 1.4, responsive 0.5); contamination: cannot explain (needs inf%, at most 98.7% present)
+   type20                       c 0.40 (0.31-0.52; bracket 0.68, g 0.74)  amp 1.49  offset -1.8 h  rel volume 1.16  capture 1.00
+                                shares the host's time beyond gene sets (z 37.5, matched 1.8, responsive 2.1); contamination: cannot explain (needs inf%, at most 98.3% present)
+   type21                       c 0.17 (0.10-0.24; bracket 0.28, g 0.51)  amp 1.08  offset +1.6 h  rel volume 0.93  capture 1.00
+                                shares the host's time beyond gene sets (z 20.4, matched 0.7, responsive 1.3); contamination: cannot explain (needs inf%, at most 99.8% present)
+   type22                       c 0.11 (0.04-0.20; bracket 0.14, g 0.39)  amp 0.86  offset +0.9 h  rel volume 0.68  capture 0.92
+                                shares the host's time beyond gene sets (z 9.5, matched 2.0, responsive 0.8); contamination: cannot explain (needs inf%, at most 98.5% present)
+   type23                       c 0.16 (0.08-0.24; bracket 0.24, g 0.39)  amp 1.12  offset +2.2 h  rel volume 0.96  capture 1.00
+                                shares the host's time beyond gene sets (z 26.0, matched 1.1, responsive 1.6); contamination: cannot explain (needs inf%, at most 99.9% present)
+   type24                       c 0.00 (0.00-0.05; bracket 0.00, g 0.15)  amp 0.33  offset -3.2 h  rel volume 0.00  capture nan
+                                no shared time detected (uninformative) (z 0.5, matched 1.2, responsive 2.3)
+   type25                       c 0.00 (0.00-0.02; bracket 0.00, g 0.26)  amp 0.03  offset -6.0 h  rel volume 0.29  capture 0.00
+                                no shared time detected (uninformative) (z -0.9, matched 1.0, responsive 1.3)
+   type26                       c 0.00 (0.00-0.03; bracket 0.00, g 0.28)  amp 0.24  offset +10.7 h  rel volume 0.00  capture nan
+                                no shared time detected (uninformative) (z -1.0, matched 0.9, responsive 0.3)
+
+4. Comparison case vs control (per compartment: declared pairs confirmatory, Holm over them; others exploratory, Benjamini-Hochberg over compartments x axes; companions none; margins {'coupling': 0.1, 'volume': (0.8, 1.25), 'offset_h': 1.0}):
+   endothelial cell             undecided                  d* -0.24  log amp -0.27  log psi +0.56  offset +0.04 h  [no call]
+                                detectable (80 %): |d*| >= 0.43; amplitude x0.42 or x2.38; own noise x0.50 or x2.02; |shift| >= 3.4 h
+   fibroblast                   undecided                  d* -0.23  log amp -0.40  log psi +0.25  offset +0.04 h  [no call]
+                                detectable (80 %): |d*| >= 0.37; amplitude x0.46 or x2.15; own noise x0.49 or x2.04; |shift| >= 3.0 h
+   pericyte                     undecided                  d* -0.10  log amp -0.20  log psi +0.07  offset +0.26 h  [no call]
+                                detectable (80 %): |d*| >= 0.34 (no detachment detectable: beyond its coupling 0.30); amplitude x0.39 or x2.55; own noise x0.49 or x2.04; |shift| >= 3.7 h
+   type00                       undecided                  d* +0.04  log amp +0.30  log psi -0.05  offset +0.84 h  [no call]
+                                detectable (80 %): |d*| >= 0.29 (no detachment detectable: beyond its coupling 0.04); amplitude x0.15 or x6.48; own noise x0.52 or x1.94; |shift| >= 8.1 h
+   type01                       undecided                  d* +0.07  log amp +0.17  log psi +0.01  offset -0.35 h  [no call]
+                                detectable (80 %): |d*| >= 0.38 (no detachment detectable: beyond its coupling 0.30); amplitude x0.51 or x1.98; own noise x0.54 or x1.86; |shift| >= 2.2 h
+   type02                       undecided                  d* -0.12  log amp -0.03  log psi +0.47  offset -1.07 h  [no call]
+                                detectable (80 %): |d*| >= 0.32; amplitude x0.55 or x1.82; own noise x0.53 or x1.88; |shift| >= 2.2 h
+   type03                       undecided                  d* +0.04  log amp -0.05  log psi -0.33  offset +0.15 h  [no call]
+                                detectable (80 %): |d*| >= 0.33 (no detachment detectable: beyond its coupling 0.23); amplitude x0.37 or x2.71; own noise x0.48 or x2.08; |shift| >= 3.6 h
+   type04                       undecided                  d* -0.15  log amp -0.92  log psi -0.04  offset +0.64 h  [no call]
+                                detectable (80 %): |d*| >= 0.23 (no detachment detectable: beyond its coupling 0.17); amplitude x0.31 or x3.25; own noise x0.58 or x1.73; |shift| >= 6.0 h
+   type05                       undecided                  d* -0.04  log amp -0.05  log psi +0.10  offset +0.70 h  [no call]
+                                detectable (80 %): |d*| >= 0.36 (no detachment detectable: beyond its coupling 0.34); amplitude x0.48 or x2.08; own noise x0.51 or x1.97; |shift| >= 2.7 h
+   type06                       undecided                  d* -0.11  log amp -1.04  log psi -0.16  offset -2.98 h  [no call]
+                                detectable (80 %): |d*| >= 0.28 (no detachment detectable: beyond its coupling 0.12); amplitude x0.16 or x6.31; own noise x0.43 or x2.31; |shift| >= 7.7 h
+   type07                       undecided                  d* -0.23  log amp -0.77  log psi -0.11  offset -0.07 h  [no call]
+                                detectable (80 %): |d*| >= 0.35 (no detachment detectable: beyond its coupling 0.31); amplitude x0.32 or x3.14; own noise x0.57 or x1.76; |shift| >= 3.5 h
+   type08                       undecided                  d* +0.02  log amp +0.02  log psi -0.07  offset -1.24 h  [no call]
+                                detectable (80 %): |d*| >= 0.31 (no detachment detectable: beyond its coupling 0.27); amplitude x0.49 or x2.03; own noise x0.52 or x1.94; |shift| >= 3.5 h
+   type09                       undecided                  d* +0.01  log amp -0.16  log psi -0.39  offset -0.82 h  [no call]
+                                detectable (80 %): |d*| >= 0.57 (no detachment detectable: beyond its coupling 0.23); amplitude x0.48 or x2.08; own noise x0.52 or x1.92; |shift| >= 4.0 h
+   type10                       undecided                  d* -0.06  log amp -0.14  log psi -0.05  offset +0.63 h  [no call]
+                                detectable (80 %): |d*| >= 0.36; amplitude x0.68 or x1.47; own noise x0.40 or x2.47; |shift| >= 1.9 h
+   type11                       undecided                  d* +0.11  log amp +0.21  log psi -0.05  offset -0.48 h  [no call]
+                                detectable (80 %): |d*| >= 0.31; amplitude x0.52 or x1.91; own noise x0.51 or x1.97; |shift| >= 2.5 h
+   type12                       undecided                  d* -0.10  log amp -0.28  log psi +0.08  offset +1.24 h  [no call]
+                                detectable (80 %): |d*| >= 0.24; amplitude x0.43 or x2.33; own noise x0.55 or x1.82; |shift| >= 4.0 h
+   type13                       undecided                  d* +0.05  log amp +0.09  log psi -0.10  offset -0.67 h  [no call]
+                                detectable (80 %): |d*| >= 0.31 (no detachment detectable: beyond its coupling 0.23); amplitude x0.46 or x2.18; own noise x0.59 or x1.71; |shift| >= 2.9 h
+   type14                       undecided                  d* -0.13  log amp -0.12  log psi +0.44  offset +0.06 h  [no call]
+                                detectable (80 %): |d*| >= 0.46 (no detachment detectable: beyond its coupling 0.30); amplitude x0.46 or x2.16; own noise x0.33 or x3.00; |shift| >= 3.3 h
+   type15                       undecided                  d* -0.08  log amp -0.34  log psi -0.29  offset +0.66 h  [no call]
+                                detectable (80 %): |d*| >= 0.36 (no detachment detectable: beyond its coupling 0.32); amplitude x0.51 or x1.97; own noise x0.50 or x1.98; |shift| >= 3.0 h
+   type16                       undecided                  d* +0.01  log amp +0.13  log psi +0.13  offset +3.68 h  [no call]
+                                detectable (80 %): |d*| >= 0.15 (no detachment detectable: beyond its coupling 0.04); amplitude x0.06 or x15.51; own noise x0.46 or x2.16; |shift| >= 12.0 h
+   type17                       undecided                  d* +0.06  log amp +0.44  log psi +0.32  offset +0.83 h  [no call]
+                                detectable (80 %): |d*| >= 0.24 (no detachment detectable: beyond its coupling 0.08); amplitude x0.07 or x13.82; own noise x0.52 or x1.92; |shift| >= 4.5 h
+   type18                       undecided                  d* +0.00  log amp -0.10  log psi -0.21  offset +1.58 h  [no call]
+                                detectable (80 %): |d*| >= 0.46 (no detachment detectable: beyond its coupling 0.11); amplitude x0.13 or x7.91; own noise x0.62 or x1.61; |shift| >= 6.3 h
+   type19                       undecided                  d* +0.05  log amp -0.01  log psi -0.31  offset -1.20 h  [no call]
+                                detectable (80 %): |d*| >= 0.14; amplitude x0.47 or x2.14; own noise x0.61 or x1.65; |shift| >= 3.9 h
+   type20                       undecided                  d* -0.03  log amp -0.12  log psi -0.12  offset -0.51 h  [no call]
+                                detectable (80 %): |d*| >= 0.41 (no detachment detectable: beyond its coupling 0.40); amplitude x0.40 or x2.51; own noise x0.48 or x2.08; |shift| >= 2.3 h
+   type21                       undecided                  d* +0.06  log amp +0.17  log psi -0.08  offset +2.83 h  [no call]
+                                detectable (80 %): |d*| >= 0.27 (no detachment detectable: beyond its coupling 0.14); amplitude x0.30 or x3.30; own noise x0.51 or x1.96; |shift| >= 4.3 h
+   type22                       undecided                  d* -0.13  log amp -0.69  log psi +0.14  offset +0.98 h  [no call]
+                                detectable (80 %): |d*| >= 0.22 (no detachment detectable: beyond its coupling 0.17); amplitude x0.23 or x4.44; own noise x0.51 or x1.95; |shift| >= 6.2 h
+   type23                       undecided                  d* -0.02  log amp -0.03  log psi +0.06  offset +0.33 h  [no call]
+                                detectable (80 %): |d*| >= 0.50 (no detachment detectable: beyond its coupling 0.15); amplitude x0.38 or x2.62; own noise x0.50 or x2.01; |shift| >= 6.1 h
+   type24                       undecided                  d* +0.01  log amp +nan  log psi -0.04  offset +7.77 h  [no call]
+                                excluded: |d*| > 0.1
+                                detectable (80 %): |d*| >= 0.06 (no detachment detectable: beyond its coupling 0.00); amplitude x0.07 or x13.70; own noise x0.63 or x1.60; |shift| >= 20.9 h
+   type25                       undecided                  d* +0.00  log amp +nan  log psi +0.13  offset +11.82 h  [no call]
+                                excluded: |d*| > 0.1
+                                detectable (80 %): |d*| >= 0.04 (no detachment detectable: beyond its coupling 0.00); amplitude x0.36 or x2.75; own noise x0.58 or x1.74; |shift| >= 30.8 h
+   type26                       undecided                  d* -0.01  log amp +nan  log psi +0.13  offset +0.47 h  [no call]
+                                excluded: |d*| > 0.1
+                                detectable (80 %): |d*| >= 0.05 (no detachment detectable: beyond its coupling 0.01); amplitude x0.16 or x6.12; own noise x0.55 or x1.81; |shift| >= 22.4 h
+   Over the compartments (primary family, Holm across these statistics; 30 compartments; median of the per-compartment log ratios, the joint offset distance):
+   shared rhythm                +0.010 [-0.35, +0.37] (p 0.96, Holm 1; |z| 0.06 vs gene sets 1.27 / 2.23; excess over matched sets -0.396; detectable (80 %) +-0.618): steady (within margins)
+   own noise                    -0.042 [-0.14, +0.05] (p 0.409, Holm 1; |z| 0.86 vs gene sets 1.77 / 1.80; excess over matched sets -0.041; detectable (80 %) +-0.163): steady (within margins)
+   coupling (d*)                -0.011 [-0.06, +0.04] (p 0.601, Holm 1; |z| 0.40 vs gene sets 0.08 / 0.24; excess over matched sets -0.011; detectable (80 %) +-0.092): steady (within margins)
+   offsets (joint)              +22.277 (p 0.836, Holm 1; |z| 0.93 vs gene sets 4.24 / 2.45; detectable (80 %) RMS scatter 1.38 h): not detected
+   Organ order (chosen by the reference's phase spread: below 1 h only the joint offset distance applies; with a baseline group, D_rho; otherwise the arrangement between the arms): order kept or undecided (rho 0.30, permutation p 0.706, |z| 0.61, matched 2.50, responsive 2.00; reference spread 3.9 h)
+
+Flags (all rows in flags.csv):
+   [reading] type24: no shared time detected (uninformative): c is not read as coupling to the host's clock (not evidence of uncoupling)
+   [reading] type25: no shared time detected (uninformative): c is not read as coupling to the host's clock (not evidence of uncoupling)
+   [reading] type26: no shared time detected (uninformative): c is not read as coupling to the host's clock (not evidence of uncoupling)
+   [reading] type04: its shared time could come from counts of the donor's other compartments (ambient RNA, doublets, mislabelled cells): 40% would be needed, up to 100.3% is present
+   [reading] type16: its shared time could come from counts of the donor's other compartments (ambient RNA, doublets, mislabelled cells): 34% would be needed, up to 99.6% is present
+   [reading] type24: coupling reads 0 because the loading is noise
+   [reading] type25: coupling reads 0 because the loading is noise
+   [reading] type26: coupling reads 0 because the loading is noise
+   [reading] type25: the waveform plane captures 0.00 of the host-coupled clock-gene variance: shape departs from the template; read volumes template-free
+
+Not testable at this design (stated, not flagged):
+   - in-plane clock shape under windowed sampling (no untimed test sees it; A460)
+   - real-shape null not run (mode='paper' runs it): the shape bracket and the channel flags stand in for it
+
+Units: bounds in global units (the average GTEx clock); per-tissue sizes: clocksync.waveform.reference_sizes().

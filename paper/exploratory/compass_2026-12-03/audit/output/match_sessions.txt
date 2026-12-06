@@ -1,0 +1,4 @@
+PYTHONHASHSEED=1: 20 matched controls, fingerprint c4fb814b1d, first ['D021', 'D022', 'D025', 'D026', 'D027']
+PYTHONHASHSEED=2: 20 matched controls, fingerprint 250467adc9, first ['D021', 'D026', 'D028', 'D029', 'D034']
+PYTHONHASHSEED=3: 20 matched controls, fingerprint a1742ed14c, first ['D026', 'D031', 'D033', 'D037', 'D046']
+PYTHONHASHSEED=4: 20 matched controls, fingerprint 6b0ffec5b5, first ['D020', 'D022', 'D025', 'D026', 'D040']

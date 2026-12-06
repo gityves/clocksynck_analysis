@@ -1,0 +1,70 @@
+==== Dataset.gate(n_perm=20) ====
+         16391275 function calls (15772002 primitive calls) in 9.776 seconds
+
+   Ordered by: cumulative time
+   List reduced from 451 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    9.776    9.776 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/dataset.py:279(gate)
+        1    0.001    0.001    9.775    9.775 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/study.py:167(gate)
+       21    0.004    0.000    9.436    0.449 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/study.py:65(_cross_covariances)
+       21    0.399    0.019    9.432    0.449 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/study.py:45(cross_covariances)
+    18279    0.054    0.000    5.641    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/series.py:945(__getitem__)
+    18270    0.025    0.000    5.330    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/series.py:993(_get_with)
+    18270    0.035    0.000    5.280    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/indexing.py:1192(__getitem__)
+    18270    0.058    0.000    5.216    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/indexing.py:1415(_getitem_axis)
+    18270    0.034    0.000    4.941    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/indexing.py:1352(_getitem_iterable)
+    18270    0.022    0.000    3.815    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/indexing.py:1550(_get_listlike_indexer)
+    18270    0.085    0.000    3.775    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/indexes/base.py:6288(_get_indexer_strict)
+    35670    0.183    0.000    3.355    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/indexes/base.py:3656(get_indexer)
+    26970    0.019    0.000    2.490    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/indexes/base.py:6252(get_indexer_for)
+     9135    0.041    0.000    1.996    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/indexes/base.py:3242(intersection)
+    26100    0.319    0.000    1.734    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/indexes/base.py:3798(_get_indexer)
+     8700    0.017    0.000    1.468    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/indexes/base.py:3338(_intersection)
+     8700    0.065    0.000    1.448    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/indexes/base.py:3367(_intersection_via_get_indexer)
+    26731    0.071    0.000    1.442    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/indexes/base.py:5127(_get_engine_target)
+    18270    0.040    0.000    1.214    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/indexes/base.py:4147(reindex)
+    26731    0.124    0.000    1.170    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/arrays/string_arrow.py:325(astype)
+    18270    0.069    0.000    1.064    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/generic.py:5513(_reindex_with_indexers)
+    18270    0.450    0.000    0.926    0.000 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/study.py:36(_centre)
+    63075    0.186    0.000    0.921    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/indexes/base.py:5584(equals)
+    26970    0.136    0.000    0.898    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/indexes/base.py:1228(take)
+4030104/3975294    0.573    0.000    0.798    0.000 {built-in method builtins.isinstance}
+
+
+
+
+==== Dataset.contrast(n_perm=20) ====
+         18580956 function calls (18044735 primitive calls) in 23.885 seconds
+
+   Ordered by: cumulative time
+   List reduced from 828 to 25 due to restriction <25>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.007    0.007   23.888   23.888 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/dataset.py:490(contrast)
+       21    0.015    0.001   14.535    0.692 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/dataset.py:579(diffs)
+     1290    0.158    0.000   14.087    0.011 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/host.py:222(on_host)
+     1260    0.016    0.000   13.768    0.011 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/dataset.py:566(group)
+     2587    0.005    0.000   10.348    0.004 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/numpy/lib/_arraysetops_impl.py:958(isin)
+     2587   10.329    0.004   10.339    0.004 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/numpy/lib/_arraysetops_impl.py:806(_isin)
+        1    0.000    0.000    8.482    8.482 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/dataset.py:665(_arm_gates)
+        2    0.000    0.000    8.456    4.228 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/dataset.py:279(gate)
+        2    0.009    0.004    8.455    4.228 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/study.py:167(gate)
+     2002    0.026    0.000    7.865    0.004 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/study.py:65(_cross_covariances)
+     2002    0.306    0.000    7.839    0.004 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/study.py:45(cross_covariances)
+    13982    0.046    0.000    4.896    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/series.py:945(__getitem__)
+    13302    0.019    0.000    4.572    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/series.py:993(_get_with)
+    13302    0.027    0.000    4.534    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/indexing.py:1192(__getitem__)
+    13302    0.043    0.000    4.485    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/indexing.py:1415(_getitem_axis)
+    13302    0.027    0.000    4.286    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/indexing.py:1352(_getitem_iterable)
+    13302    0.017    0.000    3.408    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/indexing.py:1550(_get_listlike_indexer)
+    13308    0.067    0.000    3.380    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/indexes/base.py:6288(_get_indexer_strict)
+    27271    0.141    0.000    2.756    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/indexes/base.py:3656(get_indexer)
+    19314    0.017    0.000    1.961    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/indexes/base.py:6252(get_indexer_for)
+     6006    0.030    0.000    1.862    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/indexes/base.py:3242(intersection)
+     1290    0.076    0.000    1.632    0.001 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/host.py:176(_regress)
+    28596    0.079    0.000    1.546    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/indexes/base.py:5127(_get_engine_target)
+     6000    0.014    0.000    1.486    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/pandas/core/indexes/base.py:3338(_intersection)
+     1292    0.363    0.000    1.427    0.001 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/factor.py:341(_known_f)
+
+

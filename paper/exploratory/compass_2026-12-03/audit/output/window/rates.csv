@@ -1,0 +1,35 @@
+scenario,statistic,verdict,share
+day_night,coupling (d*),undecided,0.6
+day_night,coupling (d*),steady (within margins),0.3
+day_night,coupling (d*),not significant after Holm over the body-wide statistics,0.1
+day_night,offsets (joint),not detected,0.8
+day_night,offsets (joint),not significant after Holm over the body-wide statistics,0.1
+day_night,offsets (joint),reorganized,0.1
+day_night,own noise,steady (within margins),1.0
+day_night,shared rhythm,quieter,1.0
+narrow,coupling (d*),undecided,0.7
+narrow,coupling (d*),not significant after Holm over the body-wide statistics,0.2
+narrow,coupling (d*),more coupled,0.1
+narrow,offsets (joint),not detected,0.6
+narrow,offsets (joint),reorganized,0.3
+narrow,offsets (joint),not significant after Holm over the body-wide statistics,0.1
+narrow,own noise,steady (within margins),0.8
+narrow,own noise,steadier,0.1
+narrow,own noise,not significant after Holm over the body-wide statistics,0.1
+narrow,shared rhythm,quieter,1.0
+quiet07,coupling (d*),undecided,0.9
+quiet07,coupling (d*),more coupled,0.1
+quiet07,offsets (joint),not detected,0.8
+quiet07,offsets (joint),reorganized,0.2
+quiet07,own noise,steady (within margins),0.8
+quiet07,own noise,not significant after Holm over the body-wide statistics,0.1
+quiet07,own noise,steadier,0.1
+quiet07,shared rhythm,quieter,1.0
+same,coupling (d*),undecided,0.5
+same,coupling (d*),steady (within margins),0.4
+same,coupling (d*),not significant after Holm over the body-wide statistics,0.1
+same,offsets (joint),not detected,1.0
+same,own noise,steady (within margins),0.9
+same,own noise,steadier,0.1
+same,shared rhythm,undecided,0.7
+same,shared rhythm,steady (within margins),0.3

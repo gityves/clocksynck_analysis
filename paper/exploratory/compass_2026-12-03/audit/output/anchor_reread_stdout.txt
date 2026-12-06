@@ -1,0 +1,26 @@
+scenario               role     axis  median_estimate  raw_p05  bh_p05   n
+    null     changed anchor coupling         0.025089     0.05    0.00  20
+    null     changed anchor    noise        -0.071855     0.10    0.00  20
+    null     changed anchor   offset        -0.034733     0.05    0.00  20
+    null     changed anchor   volume         0.000981     0.05    0.00  20
+    null organs (unchanged) coupling        -0.005817     0.04    0.00 100
+    null organs (unchanged)    noise         0.035043     0.04    0.00 100
+    null organs (unchanged)   offset        -0.149317     0.07    0.01 100
+    null organs (unchanged)   volume        -0.001199     0.06    0.00 100
+ quiet05     changed anchor coupling        -0.177542     0.60    0.25  20
+ quiet05     changed anchor    noise        -0.457460     0.45    0.00  20
+ quiet05     changed anchor   offset        -0.123461     0.00    0.00  20
+ quiet05     changed anchor   volume        -1.248787     1.00    1.00  20
+ quiet05 organs (unchanged) coupling         0.013760     0.07    0.01 100
+ quiet05 organs (unchanged)    noise        -0.054947     0.05    0.00 100
+ quiet05 organs (unchanged)   offset        -0.124607     0.07    0.00 100
+ quiet05 organs (unchanged)   volume         0.034796     0.06    0.01 100
+  shift3     changed anchor coupling         0.014943     0.00    0.00  20
+  shift3     changed anchor    noise         0.018496     0.10    0.00  20
+  shift3     changed anchor   offset        -2.937627     1.00    1.00  20
+  shift3     changed anchor   volume        -0.007646     0.00    0.00  20
+  shift3 organs (unchanged) coupling        -0.002747     0.04    0.00 100
+  shift3 organs (unchanged)    noise        -0.011930     0.06    0.00 100
+  shift3 organs (unchanged)   offset        -0.091957     0.03    0.01 100
+  shift3 organs (unchanged)   volume        -0.032320     0.01    0.00 100
+231.65 s elapsed

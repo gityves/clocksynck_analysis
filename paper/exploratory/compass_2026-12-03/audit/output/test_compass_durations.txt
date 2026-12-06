@@ -1,0 +1,56 @@
+............................                                             [100%]
+=============================== warnings summary ===============================
+tests/test_compass.py::test_tpm_and_log2_become_counts_at_the_library_size
+tests/test_compass.py::test_tpm_and_log2_become_counts_at_the_library_size
+  /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/inputs.py:114: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+    counts = lin.mul(n / lin.sum(1), axis=0)
+
+tests/test_compass.py::test_tpm_and_log2_become_counts_at_the_library_size
+  /home/maxine/Documents/paychere/scCircadianOverview/clocksync/tests/test_compass.py:64: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+    assert np.allclose(c.sum(1), 1e7) and "TPM" in note
+
+tests/test_compass.py::test_tpm_and_log2_become_counts_at_the_library_size
+  /home/maxine/Documents/paychere/scCircadianOverview/clocksync/tests/test_compass.py:66: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+    assert np.allclose(c2.sum(1), cs.inputs.N_READS)
+
+tests/test_compass.py::test_pattern_detects_a_clock_and_not_its_permutation
+tests/test_compass.py::test_bound_is_smaller_with_more_donors
+tests/test_compass.py::test_bound_is_smaller_with_more_donors
+  /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/dataset.py:164: UserWarning: no anchor compartments given or recognised: the host is fitted on all compartments
+    warnings.warn("no anchor compartments given or recognised: the host is fitted on all compartments")
+
+tests/test_compass.py: 10 warnings
+  /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/stages.py:107: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+    out["depth"] = np.maximum(out.depth.to_numpy(float), out[genes].sum(1).to_numpy() * 1.0001)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================== slowest durations ===============================
+559.24s call     tests/test_compass.py::test_body_wide_verdicts
+317.84s call     tests/test_compass.py::test_order_against_a_baseline_group
+251.45s call     tests/test_compass.py::test_pool_over_runs
+193.07s call     tests/test_compass.py::test_compass_reads_a_quieter_compartment
+192.02s call     tests/test_compass.py::test_exposure_trend
+60.75s call     tests/test_compass.py::test_calls_need_the_gene_sets
+25.34s call     tests/test_compass.py::test_failed_gate_reports_a_bound
+22.56s call     tests/test_compass.py::test_reading_checks_shared_time_and_gene_noise
+7.14s call     tests/test_compass.py::test_known_times_check_the_untimed_reading
+4.92s call     tests/test_compass.py::test_shape_null_rates
+1.61s call     tests/test_compass.py::test_contamination_bound_and_reach
+1.46s call     tests/test_compass.py::test_order_tests_need_a_phase_spread
+1.11s call     tests/test_compass.py::test_iota_tells_a_clock_from_a_line
+0.76s call     tests/test_compass.py::test_host_reliability_drops_with_fewer_genes
+0.71s call     tests/test_compass.py::test_pattern_detects_a_clock_and_not_its_permutation
+0.38s call     tests/test_compass.py::test_bound_is_smaller_with_more_donors
+0.28s call     tests/test_compass.py::test_spike_moves_its_axis
+0.23s call     tests/test_compass.py::test_shapes_change_only_the_target
+0.13s call     tests/test_compass.py::test_ensembl_ids_map_to_symbols
+0.10s call     tests/test_compass.py::test_bulk_matrix_with_sample_sheet_and_ensembl_rows
+0.04s call     tests/test_compass.py::test_tpm_and_log2_become_counts_at_the_library_size
+0.03s call     tests/test_compass.py::test_expected_iota_of_a_clock_depends_on_the_design
+0.01s call     tests/test_compass.py::test_resolve_finds_families_from_names_and_labels
+0.01s call     tests/test_compass.py::test_window_centre_recovers_phases_better_than_the_mean
+
+(60 durations < 0.005s hidden.  Use -vv to show these durations.)
+28 passed, 17 warnings in 1641.68s (0:27:21)
+
+wall time 1643 s, pytest exit code 0

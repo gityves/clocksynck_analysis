@@ -1,0 +1,25 @@
+scenario,role,axis,median_estimate,raw_p05,bh_p05,n
+quiet05_pericyte,changed anchor,coupling,-0.2842591710714192,0.8,0.35,20
+quiet05_pericyte,changed anchor,noise,-0.2685654137741304,0.25,0.0,20
+quiet05_pericyte,changed anchor,offset,0.008963316606545035,0.1,0.0,20
+quiet05_pericyte,changed anchor,volume,-1.430853731008752,1.0,0.75,20
+quiet05_pericyte,organs (unchanged),coupling,0.028225098478111887,0.11,0.01,100
+quiet05_pericyte,organs (unchanged),noise,0.010397523544698348,0.08,0.0,100
+quiet05_pericyte,organs (unchanged),offset,-0.00011740972905460723,0.02,0.0,100
+quiet05_pericyte,organs (unchanged),volume,0.21091290751384548,0.13,0.04,100
+quiet05_pericyte,other anchors,coupling,0.021052034340032666,0.075,0.0,40
+quiet05_pericyte,other anchors,noise,0.24544491100118437,0.175,0.025,40
+quiet05_pericyte,other anchors,offset,0.06889581552738733,0.05,0.0,40
+quiet05_pericyte,other anchors,volume,0.30316715847379405,0.35,0.075,40
+shift3_pericyte,changed anchor,coupling,-0.02285856804516878,0.0,0.0,20
+shift3_pericyte,changed anchor,noise,0.1015029562930859,0.05,0.0,20
+shift3_pericyte,changed anchor,offset,-3.016546523126543,1.0,1.0,20
+shift3_pericyte,changed anchor,volume,0.0934119008012784,0.0,0.0,20
+shift3_pericyte,organs (unchanged),coupling,0.00642599861855736,0.08,0.01,100
+shift3_pericyte,organs (unchanged),noise,-0.016346421563101142,0.02,0.0,100
+shift3_pericyte,organs (unchanged),offset,0.4828817663686795,0.28,0.02,100
+shift3_pericyte,organs (unchanged),volume,-0.0008348630482557266,0.05,0.01,100
+shift3_pericyte,other anchors,coupling,-0.0019898715123997657,0.025,0.0,40
+shift3_pericyte,other anchors,noise,-0.007089054954748944,0.025,0.0,40
+shift3_pericyte,other anchors,offset,0.8487535044612065,0.5,0.35,40
+shift3_pericyte,other anchors,volume,-0.024597595402428965,0.025,0.0,40

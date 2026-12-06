@@ -1,0 +1,7 @@
+cohorts compared (seeds 0-9, 4 scenarios): 40
+largest absolute difference: Q 0, p 0, Holm p 0, log V ratio 0
+called here (rows) vs "reorganized" in check_window.py with the gene sets (columns):
+verdict  False  True 
+called               
+False       34      0
+True         0      6

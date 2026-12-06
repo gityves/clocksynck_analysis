@@ -1,0 +1,165 @@
+waveform,host,converged,em_maps
+clock,without fibroblast,True,125
+clock,without endothelial cell,True,152
+clock,without pericyte,True,179
+clock,full,True,53
+matched 0,without fibroblast,False,5001
+matched 0,without endothelial cell,False,5001
+matched 0,without pericyte,False,5001
+matched 0,full,False,5001
+matched 1,without fibroblast,False,5001
+matched 1,without endothelial cell,True,20
+matched 1,without pericyte,False,5001
+matched 1,full,False,5001
+matched 2,without fibroblast,False,5001
+matched 2,without endothelial cell,True,17
+matched 2,without pericyte,True,17
+matched 2,full,True,17
+matched 3,without fibroblast,False,5001
+matched 3,without endothelial cell,True,17
+matched 3,without pericyte,True,3269
+matched 3,full,False,5001
+matched 4,without fibroblast,True,17
+matched 4,without endothelial cell,True,17
+matched 4,without pericyte,False,5001
+matched 4,full,False,5001
+matched 5,without fibroblast,True,1517
+matched 5,without endothelial cell,False,5001
+matched 5,without pericyte,False,5001
+matched 5,full,False,5001
+matched 6,without fibroblast,True,17
+matched 6,without endothelial cell,False,5001
+matched 6,without pericyte,True,17
+matched 6,full,False,5001
+matched 7,without fibroblast,True,17
+matched 7,without endothelial cell,True,17
+matched 7,without pericyte,True,1259
+matched 7,full,False,5001
+matched 8,without fibroblast,False,5001
+matched 8,without endothelial cell,False,5001
+matched 8,without pericyte,False,5001
+matched 8,full,False,5001
+matched 9,without fibroblast,False,5001
+matched 9,without endothelial cell,True,1514
+matched 9,without pericyte,True,17
+matched 9,full,True,17
+matched 10,without fibroblast,False,5001
+matched 10,without endothelial cell,True,17
+matched 10,without pericyte,True,17
+matched 10,full,True,17
+matched 11,without fibroblast,True,17
+matched 11,without endothelial cell,False,5001
+matched 11,without pericyte,True,17
+matched 11,full,False,5001
+matched 12,without fibroblast,False,5001
+matched 12,without endothelial cell,False,5001
+matched 12,without pericyte,False,5001
+matched 12,full,False,5001
+matched 13,without fibroblast,False,5001
+matched 13,without endothelial cell,False,5001
+matched 13,without pericyte,False,5001
+matched 13,full,False,5001
+matched 14,without fibroblast,False,5001
+matched 14,without endothelial cell,True,17
+matched 14,without pericyte,True,17
+matched 14,full,True,17
+matched 15,without fibroblast,True,1613
+matched 15,without endothelial cell,True,17
+matched 15,without pericyte,True,17
+matched 15,full,True,17
+matched 16,without fibroblast,False,5001
+matched 16,without endothelial cell,True,17
+matched 16,without pericyte,True,1070
+matched 16,full,True,1085
+matched 17,without fibroblast,False,5001
+matched 17,without endothelial cell,False,5001
+matched 17,without pericyte,True,20
+matched 17,full,True,20
+matched 18,without fibroblast,True,17
+matched 18,without endothelial cell,False,5001
+matched 18,without pericyte,True,20
+matched 18,full,False,5001
+matched 19,without fibroblast,True,20
+matched 19,without endothelial cell,False,5001
+matched 19,without pericyte,False,5001
+matched 19,full,False,5001
+responsive 0,without fibroblast,True,17
+responsive 0,without endothelial cell,False,5001
+responsive 0,without pericyte,True,17
+responsive 0,full,True,3779
+responsive 1,without fibroblast,True,20
+responsive 1,without endothelial cell,True,20
+responsive 1,without pericyte,True,20
+responsive 1,full,True,17
+responsive 2,without fibroblast,True,2159
+responsive 2,without endothelial cell,True,1175
+responsive 2,without pericyte,True,14
+responsive 2,full,True,2969
+responsive 3,without fibroblast,True,17
+responsive 3,without endothelial cell,False,5001
+responsive 3,without pericyte,True,17
+responsive 3,full,False,5001
+responsive 4,without fibroblast,True,17
+responsive 4,without endothelial cell,False,5001
+responsive 4,without pericyte,False,5001
+responsive 4,full,False,5001
+responsive 5,without fibroblast,True,17
+responsive 5,without endothelial cell,True,17
+responsive 5,without pericyte,False,5001
+responsive 5,full,True,17
+responsive 6,without fibroblast,True,20
+responsive 6,without endothelial cell,True,1046
+responsive 6,without pericyte,True,872
+responsive 6,full,True,1187
+responsive 7,without fibroblast,True,884
+responsive 7,without endothelial cell,True,17
+responsive 7,without pericyte,False,5001
+responsive 7,full,True,17
+responsive 8,without fibroblast,True,17
+responsive 8,without endothelial cell,True,20
+responsive 8,without pericyte,True,20
+responsive 8,full,True,17
+responsive 9,without fibroblast,True,20
+responsive 9,without endothelial cell,False,5001
+responsive 9,without pericyte,True,20
+responsive 9,full,True,17
+responsive 10,without fibroblast,True,20
+responsive 10,without endothelial cell,False,5001
+responsive 10,without pericyte,True,14
+responsive 10,full,True,14
+responsive 11,without fibroblast,True,20
+responsive 11,without endothelial cell,False,5001
+responsive 11,without pericyte,True,17
+responsive 11,full,True,2999
+responsive 12,without fibroblast,False,5001
+responsive 12,without endothelial cell,True,17
+responsive 12,without pericyte,False,5001
+responsive 12,full,True,14
+responsive 13,without fibroblast,True,14
+responsive 13,without endothelial cell,False,5001
+responsive 13,without pericyte,True,17
+responsive 13,full,True,17
+responsive 14,without fibroblast,False,5001
+responsive 14,without endothelial cell,False,5001
+responsive 14,without pericyte,True,20
+responsive 14,full,False,5001
+responsive 15,without fibroblast,False,5001
+responsive 15,without endothelial cell,True,17
+responsive 15,without pericyte,False,5001
+responsive 15,full,True,14
+responsive 16,without fibroblast,False,5001
+responsive 16,without endothelial cell,True,20
+responsive 16,without pericyte,False,5001
+responsive 16,full,False,5001
+responsive 17,without fibroblast,False,5001
+responsive 17,without endothelial cell,True,17
+responsive 17,without pericyte,True,17
+responsive 17,full,True,17
+responsive 18,without fibroblast,True,4442
+responsive 18,without endothelial cell,False,5001
+responsive 18,without pericyte,True,17
+responsive 18,full,True,17
+responsive 19,without fibroblast,True,17
+responsive 19,without endothelial cell,False,5001
+responsive 19,without pericyte,True,20
+responsive 19,full,False,5001

@@ -1,0 +1,13 @@
+scenario,statistic,word,share,n_cohorts
+noisier_case,coupling (d*),no call,1.0,10
+noisier_case,offsets (joint),no call,1.0,10
+noisier_case,own noise,no call,1.0,10
+noisier_case,shared rhythm,no call,1.0,10
+same020,coupling (d*),no call,1.0,10
+same020,offsets (joint),no call,1.0,10
+same020,own noise,no call,1.0,10
+same020,shared rhythm,no call,1.0,10
+shallow_case,coupling (d*),no call,1.0,10
+shallow_case,offsets (joint),no call,1.0,10
+shallow_case,own noise,no call,1.0,10
+shallow_case,shared rhythm,no call,1.0,10

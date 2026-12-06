@@ -1,0 +1,19 @@
+mode paper, n_jobs 1, cohort 30 compartments x 150 donors x 1500 genes
+total wall 410 s, peak RSS 0.41 GB
+
+                      n_calls     wall_s  cpu_main_s   peak_gb  share_of_run
+fn                                                                          
+stages.pattern              2  92.876735  101.334261  0.398907      0.226669
+_pattern_sets               1  16.163527   17.529609  0.396000      0.039448
+stages.iota                 1  10.170535   10.743137  0.399433      0.024822
+stages.own_iota            30   3.025469    3.373840  0.394886      0.007384
+stages.ambient_upper        1   0.946835    1.003234  0.378746      0.002311
+
+                                                              msg      wall_s  cpu_main_s   peak_gb
+0  inputs read: 4500 pseudobulks, 1517 columns; drawing gene sets    1.142161    1.204806  0.378746
+1                            30 compartments, 150 donors; anchors   12.518698   14.032743  0.375107
+2                                                stage 1: pattern  112.107035  122.279405  0.398907
+3                                                   stage 1: iota   10.170603   10.743202  0.399433
+4                                                   stage 2: gate  273.781530  303.464904  0.406151
+
+(stopped before 'stage 2: gate on the gene sets')

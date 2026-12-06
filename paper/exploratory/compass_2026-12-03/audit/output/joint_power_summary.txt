@@ -1,0 +1,16 @@
+tau 0.05: offset permutation SD (h, median over 30 null cohorts) anchors 0.40, 0.39, 0.45; organs 0.39-0.57
+  RMS scatter detected with 80 % power at alpha/4 (compass's level): fixed offsets, all 11 compartments scatter 0.63 h (organs only 0.76 h); random offsets, all 0.69 h (organs only 0.87 h)
+  compass _mde_scatter (no gene sets): 0.58 h at Holm's first step (alpha/4), 0.52 h at alpha 0.05; Q_random (K 11, alpha 0.05) reaches 80 % at an RMS scatter of 0.75 h; a 1 h scatter needs 0.56 x the donors of each arm (60 + 60)
+tau 0.35: offset permutation SD (h, median over 30 null cohorts) anchors 0.94, 0.93, 1.12; organs 0.90-1.35
+  RMS scatter detected with 80 % power at alpha/4 (compass's level): fixed offsets, all 11 compartments scatter 1.49 h (organs only 1.80 h); random offsets, all 1.65 h (organs only 2.07 h)
+  compass _mde_scatter (no gene sets): 1.38 h at Holm's first step (alpha/4), 1.25 h at alpha 0.05; Q_random (K 11, alpha 0.05) reaches 80 % at an RMS scatter of 1.78 h; a 1 h scatter needs 3.17 x the donors of each arm (60 + 60)
+
+ tau  rms_scatter_h     lam  Q_fixed_K11  Q_random_K11  Q_random_K8  W_random_K11  W_random_K8  oracle_1df  simulated_P  simulated_P_sets_z
+0.05            0.5   9.605        0.503         0.480        0.532         0.460        0.531       0.873        0.400               0.333
+0.05            1.0  38.420        0.997         0.937        0.951         0.926        0.948       1.000        0.900               0.900
+0.05            1.5  86.444        1.000         0.993        0.995         0.991        0.995       1.000          NaN                 NaN
+0.05            2.0 153.678        1.000         0.999        0.999         0.999        0.999       1.000          NaN                 NaN
+0.35            0.5   1.709        0.105         0.107        0.123         0.105        0.126       0.257        0.033               0.033
+0.35            1.0   6.834        0.354         0.350        0.397         0.338        0.398       0.744        0.267               0.233
+0.35            1.5  15.377        0.755         0.675        0.722         0.652        0.716       0.975          NaN                 NaN
+0.35            2.0  27.337        0.967         0.870        0.895         0.852        0.889       0.999          NaN                 NaN

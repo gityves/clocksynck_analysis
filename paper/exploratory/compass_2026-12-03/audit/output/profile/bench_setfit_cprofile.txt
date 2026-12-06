@@ -1,0 +1,55 @@
+==== matched set 0: contrast(n_perm=0) ====
+         11112570 function calls (11105958 primitive calls) in 18.022 seconds
+
+   Ordered by: cumulative time
+   List reduced from 655 to 18 due to restriction <18>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.005    0.005   18.021   18.021 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/dataset.py:490(contrast)
+        1    0.000    0.000   16.925   16.925 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/host.py:288(_hosts)
+        4    0.001    0.000   16.925    4.231 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/host.py:154(host)
+        4    0.133    0.033   16.923    4.231 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/factor.py:257(fit)
+    20004    0.111    0.000   16.702    0.001 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/factor.py:250(__call__)
+    20004    1.941    0.000   11.684    0.001 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/factor.py:214(mstep)
+    20008    0.858    0.000    4.167    0.000 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/factor.py:200(estep)
+    20004    2.205    0.000    2.574    0.000 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/factor.py:108(_psi_steps)
+   180048    1.151    0.000    2.056    0.000 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/factor.py:138(_mv)
+   160040    1.661    0.000    2.037    0.000 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/factor.py:166(_segsum)
+   120032    1.507    0.000    1.945    0.000 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/factor.py:128(_mm)
+   400284    1.475    0.000    1.697    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/numpy/_core/shape_base.py:378(stack)
+       90    0.011    0.000    0.996    0.011 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/host.py:222(on_host)
+    40012    0.189    0.000    0.776    0.000 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/factor.py:37(conformal)
+    45451    0.349    0.000    0.763    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/numpy/linalg/_linalg.py:374(solve)
+      185    0.000    0.000    0.742    0.004 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/numpy/lib/_arraysetops_impl.py:958(isin)
+      185    0.741    0.004    0.742    0.004 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/numpy/lib/_arraysetops_impl.py:806(_isin)
+        1    0.001    0.001    0.695    0.695 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/dataset.py:579(diffs)
+
+
+
+==== responsive set 0: contrast(n_perm=0) ====
+         5152832 function calls (5146464 primitive calls) in 8.847 seconds
+
+   Ordered by: cumulative time
+   List reduced from 643 to 18 due to restriction <18>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.005    0.005    8.847    8.847 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/dataset.py:490(contrast)
+        1    0.000    0.000    7.745    7.745 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/host.py:288(_hosts)
+        4    0.001    0.000    7.745    1.936 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/host.py:154(host)
+        4    0.058    0.014    7.743    1.936 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/factor.py:257(fit)
+     8814    0.051    0.000    7.644    0.001 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/factor.py:250(__call__)
+     8814    0.908    0.000    5.365    0.001 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/factor.py:214(mstep)
+     8818    0.400    0.000    1.902    0.000 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/factor.py:200(estep)
+     8814    1.003    0.000    1.168    0.000 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/factor.py:108(_psi_steps)
+       90    0.011    0.000    1.001    0.011 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/host.py:222(on_host)
+    70520    0.772    0.000    0.938    0.000 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/factor.py:166(_segsum)
+    79338    0.527    0.000    0.934    0.000 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/factor.py:138(_mv)
+    52892    0.688    0.000    0.888    0.000 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/_core/factor.py:128(_mm)
+   176484    0.667    0.000    0.765    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/numpy/_core/shape_base.py:378(stack)
+      185    0.000    0.000    0.751    0.004 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/numpy/lib/_arraysetops_impl.py:958(isin)
+      185    0.749    0.004    0.750    0.004 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/numpy/lib/_arraysetops_impl.py:806(_isin)
+        1    0.001    0.001    0.700    0.700 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/dataset.py:579(diffs)
+       60    0.001    0.000    0.661    0.011 /home/maxine/Documents/paychere/scCircadianOverview/clocksync/src/clocksync/dataset.py:566(group)
+    21827    0.165    0.000    0.362    0.000 /home/maxine/miniconda3/envs/sccc/lib/python3.12/site-packages/numpy/linalg/_linalg.py:374(solve)
+
+

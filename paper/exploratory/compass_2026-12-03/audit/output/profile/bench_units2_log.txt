@@ -1,0 +1,19 @@
+                                                           unit  seconds  n
+                                    main contrast per bootstrap 0.200437 10
+                                 one-target contrast fixed cost 0.089224  1
+                            one-target contrast per permutation 0.020752 20
+                           spike + rebuild (one refine_mde job) 0.030713  1
+                                            drop bootstrap pair 1.438315  3
+                                 host reliability (10 halvings) 0.000232  1
+                                 shape-null data set fixed cost 3.759362  1
+                            shape-null data set per permutation 0.618363 20
+                                                 fit fixed cost 0.957910  1
+                                              fit per bootstrap 0.676254 10
+                     shared time per gene set (30 permutations) 0.243389  4
+contamination reach (one compartment, n_rep 1, 60 permutations) 0.345816  1
+                                           gene noise (stage 3) 0.787850  1
+
+real	0m53,173s
+user	0m56,334s
+sys	0m0,348s
+exit 0

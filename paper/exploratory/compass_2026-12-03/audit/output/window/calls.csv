@@ -1,0 +1,401 @@
+compartment,manifestation,scenario,seed
+endothelial cell,undecided,same,0
+fibroblast,undecided,same,0
+organ0,undecided,same,0
+organ1,undecided,same,0
+organ2,undecided,same,0
+organ3,undecided,same,0
+organ4,undecided,same,0
+organ5,undecided,same,0
+organ6,undecided,same,0
+pericyte,undecided,same,0
+endothelial cell,undecided,same,1
+fibroblast,undecided,same,1
+organ0,undecided,same,1
+organ1,undecided,same,1
+organ2,undecided,same,1
+organ3,undecided,same,1
+organ4,undecided,same,1
+organ5,undecided,same,1
+organ6,undecided,same,1
+pericyte,undecided,same,1
+endothelial cell,undecided,same,2
+fibroblast,undecided,same,2
+organ0,undecided,same,2
+organ1,undecided,same,2
+organ2,undecided,same,2
+organ3,undecided,same,2
+organ4,undecided,same,2
+organ5,undecided,same,2
+organ6,undecided,same,2
+pericyte,undecided,same,2
+endothelial cell,undecided,same,3
+fibroblast,undecided,same,3
+organ0,undecided,same,3
+organ1,undecided,same,3
+organ2,undecided,same,3
+organ3,undecided,same,3
+organ4,undecided,same,3
+organ5,undecided,same,3
+organ6,undecided,same,3
+pericyte,undecided,same,3
+endothelial cell,undecided,same,4
+fibroblast,undecided,same,4
+organ0,undecided,same,4
+organ1,undecided,same,4
+organ2,undecided,same,4
+organ3,undecided,same,4
+organ4,undecided,same,4
+organ5,undecided,same,4
+organ6,undecided,same,4
+pericyte,undecided,same,4
+endothelial cell,undecided,same,5
+fibroblast,undecided,same,5
+organ0,undecided,same,5
+organ1,undecided,same,5
+organ2,undecided,same,5
+organ3,undecided,same,5
+organ4,undecided,same,5
+organ5,undecided,same,5
+organ6,undecided,same,5
+pericyte,undecided,same,5
+endothelial cell,undecided,same,6
+fibroblast,undecided,same,6
+organ0,undecided,same,6
+organ1,undecided,same,6
+organ2,undecided,same,6
+organ3,undecided,same,6
+organ4,undecided,same,6
+organ5,undecided,same,6
+organ6,undecided,same,6
+pericyte,undecided,same,6
+endothelial cell,undecided,same,7
+fibroblast,undecided,same,7
+organ0,undecided,same,7
+organ1,undecided,same,7
+organ2,undecided,same,7
+organ3,undecided,same,7
+organ4,undecided,same,7
+organ5,undecided,same,7
+organ6,undecided,same,7
+pericyte,undecided,same,7
+endothelial cell,undecided,same,8
+fibroblast,undecided,same,8
+organ0,undecided,same,8
+organ1,undecided,same,8
+organ2,undecided,same,8
+organ3,undecided,same,8
+organ4,undecided,same,8
+organ5,undecided,same,8
+organ6,undecided,same,8
+pericyte,undecided,same,8
+endothelial cell,undecided,same,9
+fibroblast,undecided,same,9
+organ0,undecided,same,9
+organ1,undecided,same,9
+organ2,undecided,same,9
+organ3,undecided,same,9
+organ4,undecided,same,9
+organ5,undecided,same,9
+organ6,undecided,same,9
+pericyte,undecided,same,9
+endothelial cell,undecided,narrow,0
+fibroblast,undecided,narrow,0
+organ0,undecided,narrow,0
+organ1,undecided,narrow,0
+organ2,undecided,narrow,0
+organ3,undecided,narrow,0
+organ4,undecided,narrow,0
+organ5,undecided,narrow,0
+organ6,undecided,narrow,0
+pericyte,undecided,narrow,0
+endothelial cell,undecided,narrow,1
+fibroblast,quieter,narrow,1
+organ0,undecided,narrow,1
+organ1,undecided,narrow,1
+organ2,quieter,narrow,1
+organ3,undecided,narrow,1
+organ4,undecided,narrow,1
+organ5,undecided,narrow,1
+organ6,undecided,narrow,1
+pericyte,undecided,narrow,1
+endothelial cell,undecided,narrow,2
+fibroblast,quieter,narrow,2
+organ0,undecided,narrow,2
+organ1,more coupled + louder + steadier,narrow,2
+organ2,undecided,narrow,2
+organ3,undecided,narrow,2
+organ4,undecided,narrow,2
+organ5,undecided,narrow,2
+organ6,undecided,narrow,2
+pericyte,louder,narrow,2
+endothelial cell,undecided,narrow,3
+fibroblast,undecided,narrow,3
+organ0,undecided,narrow,3
+organ1,undecided,narrow,3
+organ2,undecided,narrow,3
+organ3,undecided,narrow,3
+organ4,undecided,narrow,3
+organ5,undecided,narrow,3
+organ6,undecided,narrow,3
+pericyte,undecided,narrow,3
+endothelial cell,undecided,narrow,4
+fibroblast,undecided,narrow,4
+organ0,undecided,narrow,4
+organ1,undecided,narrow,4
+organ2,undecided,narrow,4
+organ3,undecided,narrow,4
+organ4,undecided,narrow,4
+organ5,undecided,narrow,4
+organ6,undecided,narrow,4
+pericyte,undecided,narrow,4
+endothelial cell,steadier + shifted (earlier),narrow,5
+fibroblast,louder,narrow,5
+organ0,undecided,narrow,5
+organ1,undecided,narrow,5
+organ2,undecided,narrow,5
+organ3,undecided,narrow,5
+organ4,louder,narrow,5
+organ5,shifted (later),narrow,5
+organ6,undecided,narrow,5
+pericyte,undecided,narrow,5
+endothelial cell,undecided,narrow,6
+fibroblast,undecided,narrow,6
+organ0,undecided,narrow,6
+organ1,undecided,narrow,6
+organ2,undecided,narrow,6
+organ3,undecided,narrow,6
+organ4,undecided,narrow,6
+organ5,undecided,narrow,6
+organ6,undecided,narrow,6
+pericyte,undecided,narrow,6
+endothelial cell,undecided,narrow,7
+fibroblast,undecided,narrow,7
+organ0,undecided,narrow,7
+organ1,undecided,narrow,7
+organ2,undecided,narrow,7
+organ3,undecided,narrow,7
+organ4,undecided,narrow,7
+organ5,undecided,narrow,7
+organ6,undecided,narrow,7
+pericyte,undecided,narrow,7
+endothelial cell,undecided,narrow,8
+fibroblast,undecided,narrow,8
+organ0,undecided,narrow,8
+organ1,undecided,narrow,8
+organ2,undecided,narrow,8
+organ3,undecided,narrow,8
+organ4,undecided,narrow,8
+organ5,undecided,narrow,8
+organ6,undecided,narrow,8
+pericyte,undecided,narrow,8
+endothelial cell,shifted (earlier),narrow,9
+fibroblast,undecided,narrow,9
+organ0,undecided,narrow,9
+organ1,undecided,narrow,9
+organ2,undecided,narrow,9
+organ3,undecided,narrow,9
+organ4,undecided,narrow,9
+organ5,more coupled,narrow,9
+organ6,detached,narrow,9
+pericyte,undecided,narrow,9
+endothelial cell,undecided,day_night,0
+fibroblast,undecided,day_night,0
+organ0,undecided,day_night,0
+organ1,undecided,day_night,0
+organ2,undecided,day_night,0
+organ3,undecided,day_night,0
+organ4,undecided,day_night,0
+organ5,undecided,day_night,0
+organ6,undecided,day_night,0
+pericyte,undecided,day_night,0
+endothelial cell,undecided,day_night,1
+fibroblast,undecided,day_night,1
+organ0,undecided,day_night,1
+organ1,undecided,day_night,1
+organ2,undecided,day_night,1
+organ3,undecided,day_night,1
+organ4,undecided,day_night,1
+organ5,undecided,day_night,1
+organ6,undecided,day_night,1
+pericyte,undecided,day_night,1
+endothelial cell,undecided,day_night,2
+fibroblast,undecided,day_night,2
+organ0,undecided,day_night,2
+organ1,undecided,day_night,2
+organ2,undecided,day_night,2
+organ3,undecided,day_night,2
+organ4,undecided,day_night,2
+organ5,undecided,day_night,2
+organ6,undecided,day_night,2
+pericyte,undecided,day_night,2
+endothelial cell,undecided,day_night,3
+fibroblast,undecided,day_night,3
+organ0,undecided,day_night,3
+organ1,undecided,day_night,3
+organ2,undecided,day_night,3
+organ3,undecided,day_night,3
+organ4,undecided,day_night,3
+organ5,undecided,day_night,3
+organ6,undecided,day_night,3
+pericyte,undecided,day_night,3
+endothelial cell,undecided,day_night,4
+fibroblast,undecided,day_night,4
+organ0,undecided,day_night,4
+organ1,undecided,day_night,4
+organ2,undecided,day_night,4
+organ3,undecided,day_night,4
+organ4,undecided,day_night,4
+organ5,undecided,day_night,4
+organ6,undecided,day_night,4
+pericyte,undecided,day_night,4
+endothelial cell,undecided,day_night,5
+fibroblast,undecided,day_night,5
+organ0,undecided,day_night,5
+organ1,undecided,day_night,5
+organ2,undecided,day_night,5
+organ3,undecided,day_night,5
+organ4,undecided,day_night,5
+organ5,undecided,day_night,5
+organ6,undecided,day_night,5
+pericyte,undecided,day_night,5
+endothelial cell,undecided,day_night,6
+fibroblast,undecided,day_night,6
+organ0,undecided,day_night,6
+organ1,undecided,day_night,6
+organ2,undecided,day_night,6
+organ3,undecided,day_night,6
+organ4,undecided,day_night,6
+organ5,undecided,day_night,6
+organ6,undecided,day_night,6
+pericyte,undecided,day_night,6
+endothelial cell,undecided,day_night,7
+fibroblast,undecided,day_night,7
+organ0,undecided,day_night,7
+organ1,undecided,day_night,7
+organ2,undecided,day_night,7
+organ3,undecided,day_night,7
+organ4,undecided,day_night,7
+organ5,undecided,day_night,7
+organ6,undecided,day_night,7
+pericyte,undecided,day_night,7
+endothelial cell,undecided,day_night,8
+fibroblast,undecided,day_night,8
+organ0,undecided,day_night,8
+organ1,undecided,day_night,8
+organ2,undecided,day_night,8
+organ3,undecided,day_night,8
+organ4,undecided,day_night,8
+organ5,undecided,day_night,8
+organ6,undecided,day_night,8
+pericyte,undecided,day_night,8
+endothelial cell,undecided,day_night,9
+fibroblast,undecided,day_night,9
+organ0,undecided,day_night,9
+organ1,undecided,day_night,9
+organ2,undecided,day_night,9
+organ3,undecided,day_night,9
+organ4,undecided,day_night,9
+organ5,undecided,day_night,9
+organ6,steady,day_night,9
+pericyte,undecided,day_night,9
+endothelial cell,shifted (later),quiet07,0
+fibroblast,undecided,quiet07,0
+organ0,undecided,quiet07,0
+organ1,undecided,quiet07,0
+organ2,undecided,quiet07,0
+organ3,undecided,quiet07,0
+organ4,shifted (later),quiet07,0
+organ5,undecided,quiet07,0
+organ6,undecided,quiet07,0
+pericyte,undecided,quiet07,0
+endothelial cell,undecided,quiet07,1
+fibroblast,undecided,quiet07,1
+organ0,undecided,quiet07,1
+organ1,undecided,quiet07,1
+organ2,undecided,quiet07,1
+organ3,undecided,quiet07,1
+organ4,undecided,quiet07,1
+organ5,undecided,quiet07,1
+organ6,undecided,quiet07,1
+pericyte,undecided,quiet07,1
+endothelial cell,undecided,quiet07,2
+fibroblast,undecided,quiet07,2
+organ0,undecided,quiet07,2
+organ1,undecided,quiet07,2
+organ2,undecided,quiet07,2
+organ3,undecided,quiet07,2
+organ4,undecided,quiet07,2
+organ5,undecided,quiet07,2
+organ6,undecided,quiet07,2
+pericyte,undecided,quiet07,2
+endothelial cell,undecided,quiet07,3
+fibroblast,undecided,quiet07,3
+organ0,undecided,quiet07,3
+organ1,undecided,quiet07,3
+organ2,undecided,quiet07,3
+organ3,undecided,quiet07,3
+organ4,more coupled,quiet07,3
+organ5,undecided,quiet07,3
+organ6,more coupled,quiet07,3
+pericyte,undecided,quiet07,3
+endothelial cell,undecided,quiet07,4
+fibroblast,undecided,quiet07,4
+organ0,undecided,quiet07,4
+organ1,undecided,quiet07,4
+organ2,undecided,quiet07,4
+organ3,undecided,quiet07,4
+organ4,undecided,quiet07,4
+organ5,undecided,quiet07,4
+organ6,undecided,quiet07,4
+pericyte,undecided,quiet07,4
+endothelial cell,undecided,quiet07,5
+fibroblast,undecided,quiet07,5
+organ0,undecided,quiet07,5
+organ1,undecided,quiet07,5
+organ2,undecided,quiet07,5
+organ3,undecided,quiet07,5
+organ4,undecided,quiet07,5
+organ5,undecided,quiet07,5
+organ6,undecided,quiet07,5
+pericyte,undecided,quiet07,5
+endothelial cell,undecided,quiet07,6
+fibroblast,undecided,quiet07,6
+organ0,undecided,quiet07,6
+organ1,undecided,quiet07,6
+organ2,undecided,quiet07,6
+organ3,undecided,quiet07,6
+organ4,undecided,quiet07,6
+organ5,undecided,quiet07,6
+organ6,undecided,quiet07,6
+pericyte,undecided,quiet07,6
+endothelial cell,undecided,quiet07,7
+fibroblast,undecided,quiet07,7
+organ0,undecided,quiet07,7
+organ1,undecided,quiet07,7
+organ2,undecided,quiet07,7
+organ3,undecided,quiet07,7
+organ4,undecided,quiet07,7
+organ5,undecided,quiet07,7
+organ6,undecided,quiet07,7
+pericyte,undecided,quiet07,7
+endothelial cell,undecided,quiet07,8
+fibroblast,undecided,quiet07,8
+organ0,undecided,quiet07,8
+organ1,undecided,quiet07,8
+organ2,undecided,quiet07,8
+organ3,undecided,quiet07,8
+organ4,undecided,quiet07,8
+organ5,undecided,quiet07,8
+organ6,undecided,quiet07,8
+pericyte,undecided,quiet07,8
+endothelial cell,undecided,quiet07,9
+fibroblast,undecided,quiet07,9
+organ0,undecided,quiet07,9
+organ1,undecided,quiet07,9
+organ2,undecided,quiet07,9
+organ3,undecided,quiet07,9
+organ4,undecided,quiet07,9
+organ5,undecided,quiet07,9
+organ6,undecided,quiet07,9
+pericyte,undecided,quiet07,9
