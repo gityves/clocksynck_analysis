@@ -15388,3 +15388,7 @@ worker-hours. Long runs through `paper/common/run.sh`, at most 6 workers.
   reliabilities, 10 per permutation.
 - *H464.4.* Stage 1 (no gene sets) first: rules (a) without the "quieter" part, (b) and (c) on the clock statistic;
   the gene-set part ("quieter" <= 1 of 100) runs only if they pass.
+- *H464.3 counts (2026-12-07, before scoring, for run time: 1.07 s per permutation at 5 subsamples and 10 halvings
+  per arm).* (a) `rho_perm` 100 instead of 200 (smallest p 0.0099); (b) `rho_perm` 50 (smallest p 0.020, enough to call
+  at 0.05). The reliability bound is clipped to [0, 1] (Spearman-Brown diverges as r -> -1; unclipped bounds reached
+  -2 at pure noise in the smoke test).
