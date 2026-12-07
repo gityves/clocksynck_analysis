@@ -15560,3 +15560,57 @@ Reported: d* call rate per scenario (power), the word distribution, the componen
 **Fallback.** (a) or (b) fails: the coupling call lists its components (z2, psi, L, each with direction and p) without
 a combined word, and "detached" is not used; if only detach_quiet fails (a), "detached and quieter" is replaced by the
 two words "detached" + "quieter (loudness)" reported side by side.
+
+## A468 (2026-12-07, user: "To me the condition to have an amplitude is to be clock structured per patient. If a compartment has a covariance clock structured and then we can determine it's amplitude, and if it is detached then it's phase relation with host time is random across patients, which is what I would expect for some cancer types, but register the amendment to check if it is the case"; staged: design (counts, depths, simulation at each cancer's real design; no cancer-cell clock statistic), then one scoring run; **NOT BLIND**: A440 Part B (z2, psi, loudness of the c_HIGH / c_LOW halves), A441 (per-cancer C and iota, host-residual C), A446 (references; pooled iota 0.552, leaning to one axis: iota measures the elongation that H468.1 tests, so H468.1 is not blind in direction), A401 / A423 / A427 cancer-cell couplings, archive E5 (own rhythm in 0 of 20 loosely labelled tumour epithelia, permuted-acrophase null), the design scout below; **BLIND**: the minor-axis statistic and its one-axis null for every cancer-cell and fibroblast unit): do cancer cells carry a detached clock, i.e. clock-structured variation between patients whose phases spread round the day and are not set by the patient's time?
+
+**Definitions (user).** A compartment has an amplitude only if its covariance between patients is clock-structured.
+Detached: clock-structured (A441: per cancer, C above both companion q95), spread over both dimensions of the clock
+plane (patients at different phases, not one clock-shaped axis), and not aligned to the patient's host (low coupling).
+A441 settled the first condition in 8 of 16 cancers (ESCA, lung_mixed, LUAD, LIHC, CESC, KIRC, LUSC, STAD); A440 /
+A423 the third outside LUAD / THCA / KIRC; A446 found the second not decidable with iota at these designs.
+
+**Design scout (2026-12-07, simulated only, `A468_detached_cancer/scripts/scout.py`, output/scout/rates.csv; 30
+cohorts per cell, three stromal anchors, clock x 2.5, anchors' clock radius 2.5).** Statistic: the in-plane 2 x 2
+covariance of the target's host-residual clock genes (as `Study.own_rhythm`: Poisson- and host-uncertainty-corrected),
+its total and minor eigenvalue, both against planes of random acrophases; call when both p < 0.05. A uniform-phase own
+clock (R) is called in 0.90-1.00 at radius 1.5 and depth 2e6 (n 20-70), 0.60-1.00 at radius 2.5 and depth 2e5, 0.00-0.50
+at radius <= 1.0. Planes of permuted acrophases cap the power (0.00-0.80 at radius 2.5): with nearly bimodal acrophases a
+permutation often rebuilds the real plane. One axis of the same variance (L) is called in up to 0.17 at depth 2e5 (n 70,
+radius 2.5): planes of random acrophases do not control the one-axis case at low depth. Hence the registered null below
+is the one-axis model simulated at the unit's real design.
+
+**Units.** Per cancer, the A441 cancer-cell unit (A401 pooled cancer-cell pseudobulks, 14 genes, GTEx global waveform)
+on the A401 host of the cancer's frame (its stromal anchors; as the A441 post hoc check). Cancers: the 8 with A441
+clock structure. Control: tumour fibroblasts on their leave-one-out host (descriptive).
+
+**Statistic and null (H468.1).** kappa = lambda_minor / lambda_major of the unit's host-residual in-plane covariance.
+Null (one axis): 1,000 data sets at the unit's real design: its patients and per-patient counts depth; the target's
+host-coupled part as fitted (loading z on the real host states); own in-plane states on one axis along the observed major
+eigenvector with variance lambda_major + lambda_minor; gene-level noise tau^2 of the unit (`extra_poisson="estimate"`);
+Poisson counts; the same statistic on the real anchors. p = share of null kappa >= observed.
+
+**Stage A (design; gates stage B).** Per cancer at its real design, 200 simulated data sets per cell: truth R (uniform
+phases) or L (one axis), radius 0.5, 0.75, 1.0 x the cancer's tumour-fibroblast clock radius (sqrt of A440 z2 V of
+fibroblasts; NOT BLIND), gene noise 0.35 and 0.7 (the test uses its estimate); two non-clock confounds on top of N (no
+own clock): an E-box vs ARNTL / NPAS2 / CLOCK / CRY1 / RORA regulator (+1 / -1, donor SD 0.5 and 1.0) and that regulator
+plus an independent glucocorticoid-like one on PER1, PER2, NR1D1, CRY2, TEF. Required: false call (L, N, confounds) <=
+0.07 in every cell (else the cancer is not readable); a cancer is decidable when power against R at radius 0.75 is >= 0.8.
+If no cancer is decidable, stage B is not run and H468.1 is reported not decidable (as A446).
+
+**Stage B (one scoring run; decidable cancers only).**
+- **H468.1 (per cancer):** two-dimensional when the one-axis null is rejected, BH q < 0.05 over the decidable cancers.
+- **Word:** "detached clock" when two-dimensional and the unit's coupling c to the host has a 90 % donor-bootstrap upper
+  bound < 0.3 (200 bootstraps; c is NOT BLIND); "clock-structured, partly aligned" when two-dimensional and the upper
+  bound >= 0.3; "one clock-shaped axis not excluded" when not two-dimensional; "not decidable" when stage A fails.
+- **H468.2 (pooled):** Stouffer z of the per-cancer one-axis p over the decidable cancers other than LUAD (aligned,
+  A388 / A440), one-sided p < 0.05.
+- **Reported:** per unit kappa, its null q05 / q50 / q95, p, c and its interval, and the clock amplitude
+  sqrt(lambda_major + lambda_minor) relative to the cancer's tumour fibroblasts, given only for clock-structured units
+  (user's definition; elsewhere "amplitude not determinable").
+**Readings.** H468.1 in at least one cancer with c upper bound < 0.3: "in <cancer>, cancer cells keep a clock of their own
+that runs at a phase not set by the patient (detached)". H468.1 nowhere, with stage-A power: "the cancer cells' clock-shaped
+covariation is not shown to spread round the day; one clock-shaped axis (a regulator of clock genes, or clustered phases)
+is not excluded". Never "no clock" from a failed test.
+**Code.** `A468_detached_cancer/scripts/{scout.py, a468.py}`; the in-plane statistic and its one-axis null go into
+`clocksync` (`Dataset.own_rhythm`: minor-axis statistic, random-acrophase planes, one-axis parametric null) with unit
+tests before stage A. Outputs `output/{design,score}/`, aggregates only.
