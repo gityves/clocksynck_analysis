@@ -1,5 +1,5 @@
 """A465: body-wide amplitude between two arms. H465.1: the timed body amplitude (compass `_timed_body`, recorded
-sampling times) in place of the shared rhythm S; H465.2: the untimed S called only when both arms' deconvolved host
+sampling times; studentised per arm, pre-scoring change) in place of the shared rhythm S; H465.2: the untimed S called only when both arms' deconvolved host
 anisotropy (`_arm_anisotropy`) is below COVER_GATE (0.35).
 
 Design (A464 H464.2): three stromal anchors and seven organs (amplitude 0.6-1.0, phases -2 ... +2 h, own noise 0.1),
@@ -81,7 +81,7 @@ def one(cell, seed, perm, boot=100):
     return dict(cell=cell, seed=seed, ok=True, S_est=S["estimate"], S_p=S["p"], S_holm=s_holm,
                 S_called=bool(s_holm < C.ALPHA), S_dir=word(S["estimate"]),
                 B_est=B["estimate"] if B else np.nan, B_p=B["p"] if B else np.nan, B_holm=b_holm,
-                B_called=bool(b_holm < C.ALPHA), B_dir=word(B["estimate"]) if B else "",
+                B_called=bool(b_holm < C.ALPHA), B_dir=word(B["z"]) if B else "", B_z=B["z"] if B else np.nan,
                 gate_open=open_, S_gated_called=bool(open_ and s_holm < C.ALPHA),
                 aniso_control=gate["control"], aniso_case=gate["case"],
                 log_V_ratio=float(np.nanmedian(c.table.log_V_ratio.astype(float))), n_compartments=len(ks),

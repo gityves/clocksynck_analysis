@@ -12164,3 +12164,28 @@ Details and tables: `docs/READOUT_CONSISTENCY_2026-12-03.md` §7.
   known limits; a limit beyond 12 h now prints "no shift detectable". At this noise the limits are beyond realistic
   changes: a negative per-compartment result says only that nothing of realistic size was detectable.
 <!-- src: paper/exploratory/A464_compass_audit_fixes/output/{h464_1,h464_2,h464_3/a,h464_3/b,h464_4,h464_6,h464_6b}/{rates.csv,summary.txt}, h464_7/gene_set_rule/{rates.csv,wording.csv,draws.csv.gz}, h464_7/mde_check/{rates.csv,draws.csv}, h464_4/flag_summary.txt; reference_run.py --compare before afterA1 -->
+
+## A465 (scored 2026-12-07; synthetic only, no real data scored; BLIND for every timed and gated statistic on seeds 1000-1029; NOT BLIND for the design scout and the off-registry diagnostic that led to the pre-scoring change): with recorded sampling times compass calls a body-wide amplitude change without window-driven false calls (H465.1 PASS); without times the shared rhythm is called only when both arms are sampled round the clock (H465.2 PASS); within hospital hours an absolute amplitude is not determinable untimed
+- **Design** as H464.2 (60 + 60 donors, gene noise 0.35, 500 permutations, Holm over the four body-wide statistics).
+  Estimable cohorts (arm gate) 30 per cell except null_narrow 15, power_quiet07 26, power_quiet07_wide 29,
+  power_quiet07_round 29.
+- **Untimed S (as shipped after A464), false "quieter" calls:** 0.167 (08-18 vs 10-16 h), 0.333 (11-15 h), 0.600
+  (0-24 vs 08-18 h); 0.000 at equal windows (08-18 or 0-24 h).
+- **H465.1 timed body amplitude: PASS.** (a) false calls 0.000 in all five null cells; (b) power at x 0.7 in every
+  compartment, both arms 08-18 h: 0.154 (untimed S 0.115, ratio 1.33). Beside: round the clock 0.414 (untimed S
+  0.690); case x 0.7 sampled 0-24 h against control 08-18 h: 0.000 for both (the window gain masks the loss; median B
+  -0.528, untimed S +0.057). Median B in the 10-16 h and 11-15 h nulls -6.9 and -12.6 (the narrow arm's debiased
+  amplitude floored): the estimate is not informative there, and the studentised test does not call it.
+- **H465.2 coverage gate: PASS.** (a) gated false calls 0.000 in every null cell (gate open 0.00 in every
+  hospital-hours cell, 0.03 at 0-24 vs 08-18 h, 0.73 when both arms are 0-24 h); (b) power round the clock gated
+  0.483 against ungated 0.690 (ratio 0.70). Median per-arm anisotropy per cell: 0-24 h arms 0.17-0.25, 08-18 h arms
+  0.70-0.88 (1.01 for the x 0.7 arm), 10-16 h 0.98, 11-15 h 1.06.
+- **compass.** With `times`, the row "body amplitude (timed)" is in the Holm family and the shared rhythm is
+  descriptive; without times, the shared rhythm is called when both arms' anisotropy < 0.35 and otherwise reads
+  "absolute amplitude not determinable: phase spread too low ... (pass sampling times)" (p in `p_descriptive`). The
+  harness counted the gated S with Holm over four; compass drops a closed S from the family (Holm over three for
+  the others).
+- **Reading.** Within hospital hours a body-wide amplitude change is determinable only with recorded times, and then
+  with low power at 60 donors per arm (0.15 for x 0.7). GTEx contrasts have times (controlled access: aggregate
+  outputs only).
+<!-- src: paper/exploratory/A465_body_amplitude/output/h465/{rates.csv,summary.txt,draws.csv}; output/scout/ -->
