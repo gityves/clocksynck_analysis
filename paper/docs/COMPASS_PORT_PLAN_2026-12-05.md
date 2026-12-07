@@ -158,8 +158,12 @@ anchor losing amplitude: the moved anchor identified in 1 of 9), shipped as flag
 FAIL for S and Q, shipped as "needs equal coverage" at a > 1.5-fold host-spread ratio plus a coverage flag; studentised
 Q kept (post hoc); the flag misses a 11-15 h vs 08-18 h design (1.3-fold), so arms must be sampled over the same hours.
 Reliability gate (5): calibrated, `REL_MIN` 0.355. Per-arm weights (3b / 10): FAIL, fixed weights and the flag (0.15
-share, 3-fold depth). Exposure strata (8): uninformative, H464.6b registered. Pending: H464.3a (D_rho), H464.6b,
-H464.7.
+share, 3-fold depth). Exposure strata (8): uninformative twice (H464.6, 6b), kept as not calibrated with a
+covariate-exposure flag. D_rho (4): FAIL in one of four cells (null 0.133), descriptive; the between-arm arrangement is
+the order test. H464.7: at gene noise 0.35 a 120-donor design rarely calls a single compartment (amplitude x 0.6 in
+0.07, 2 h shift in 0.03) and the printed limits hold only for own noise; known limits in the docstring. For porting:
+per-compartment nulls need their limits, and body-wide S comparisons need arms sampled over the same hours. Not done:
+run-context refactor (#13, partial), warm-started gene-set hosts; new manifestations (#16) not registered.
 
 ## Proposed order
 0. F1 decision; F2 from the parallel agent.

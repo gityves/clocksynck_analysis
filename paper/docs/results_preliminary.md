@@ -12083,7 +12083,7 @@ Details and tables: `docs/READOUT_CONSISTENCY_2026-12-03.md` §7.
   (`A463C_KAPPA`); A271 `score_a271_a104.py --save-tissues` (opt-in; defaults byte-identical).
 <!-- src: paper/exploratory/A463_projection_overdispersion/output/A463c/{b2/b2_{invariance,summary}.csv, a423/a423_{invariance,summary}.csv, a423/{E0,E1_est}/a423/score/matched_*.csv, a388/a388_{invariance,summary}.csv, b3cal/{kappa,decision}.csv, b3/summary{,_reading}.csv} -->
 
-## A464 stage A and stage B (scored 2026-12-07; synthetic only, no real data scored; BLIND for every statistic of the fixed versions): stage A identical; anchor guard, coverage matching, disattenuated D_rho and per-arm weights FAIL and ship as their fallbacks; the reliability gate is calibrated (rel* 0.355); H464.3a fails in one cell (D_rho descriptive); H464.6 and H464.6b uninformative (stratification kept, flagged as not calibrated)
+## A464 stage A and stage B (scored 2026-12-07; synthetic only, no real data scored; BLIND for every statistic of the fixed versions): stage A identical; anchor guard, coverage matching, disattenuated D_rho and per-arm weights FAIL and ship as their fallbacks; the reliability gate is calibrated (rel* 0.355); H464.3a fails in one cell (D_rho descriptive); H464.6 and H464.6b uninformative (stratification kept, flagged as not calibrated); H464.7: per-compartment power and printed limits fail at gene noise 0.35 except own noise
 - **Stage A (no criteria).** The reference cohort (fast mode, seed 0) gives identical tables before and after stage A
   (arrangement, body, comparison, exposure, flags, pattern, reading, shared; new columns `n_boot_failed`,
   `gene_sets_readable` only). The clocksync test suite passes (23 / 23 files).
@@ -12156,4 +12156,11 @@ Details and tables: `docs/READOUT_CONSISTENCY_2026-12-03.md` §7.
   quiet06 cohorts ("lower amplitude") and 1 of 30 broad ("more own noise"), never "detached"; "steady" in 0 of 360
   readings, as expected at this noise. Reading: at GTEx-like gene noise, a 120-donor two-arm design detects a single
   compartment's change only when it is large; null results need their printed limit.
-<!-- src: paper/exploratory/A464_compass_audit_fixes/output/{h464_1,h464_2,h464_3/a,h464_3/b,h464_4,h464_6,h464_6b}/{rates.csv,summary.txt}, h464_7/gene_set_rule/{rates.csv,wording.csv,draws.csv.gz}, h464_4/flag_summary.txt; reference_run.py --compare before afterA1 -->
+- **H464.7 detection limits at gene noise 0.35 (report; 40 cohorts per cell, the printed limit spiked m times).** Power
+  at the printed limit (m = 1; about 0.80 expected): own noise 0.925 (T cell) / 1.000 (organ), holds; offset 0.225 /
+  0.475 with limits 13.6 / 9.6 h; amplitude (log z2) 0.050 / 0.425 with limits 6.2 / 4.8; coupling limits 0.43 / 0.48
+  could not be spiked (T cell: no cohort at m > 0; organ: 36 of 40 at m = 0.5, none at m >= 1). Null (m = 0) rates
+  <= 0.075. The axes below 0.70 (offset, amplitude, coupling, both targets) are written into the compass docstring as
+  known limits; a limit beyond 12 h now prints "no shift detectable". At this noise the limits are beyond realistic
+  changes: a negative per-compartment result says only that nothing of realistic size was detectable.
+<!-- src: paper/exploratory/A464_compass_audit_fixes/output/{h464_1,h464_2,h464_3/a,h464_3/b,h464_4,h464_6,h464_6b}/{rates.csv,summary.txt}, h464_7/gene_set_rule/{rates.csv,wording.csv,draws.csv.gz}, h464_7/mde_check/{rates.csv,draws.csv}, h464_4/flag_summary.txt; reference_run.py --compare before afterA1 -->
