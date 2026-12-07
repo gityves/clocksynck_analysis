@@ -36,6 +36,11 @@ import clocksync as cs  # noqa: E402
 from clocksync import power  # noqa: E402
 from clocksync import stats as S  # noqa: E402
 from clocksync.simulate import Compartment, simulate  # noqa: E402
+import functools  # noqa: E402
+import os  # noqa: E402
+AMP = float(os.environ.get("A466_AMP", "1"))  # A466: every compartment's clock amplitude (1 in A464)
+if AMP != 1:
+    simulate = functools.partial(simulate, amplitude=AMP)
 from test_compass import _genome  # noqa: E402,F401
 sys.path.insert(0, str(HERE.parents[1] / "compass_2026-12-03" / "audit"))
 from common import genome  # noqa: E402
@@ -133,10 +138,14 @@ def score() -> None:
     print(rates.to_string(index=False))
 
 
-if __name__ == "__main__":
+def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", choices=("sim", "score"), required=True)
     ap.add_argument("--reps", type=int, default=40)
     ap.add_argument("--jobs", type=int, default=8)
     a = ap.parse_args()
     sim(a.reps, a.jobs) if a.stage == "sim" else score()
+
+
+if __name__ == "__main__":
+    main()

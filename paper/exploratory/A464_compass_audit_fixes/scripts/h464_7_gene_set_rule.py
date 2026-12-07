@@ -55,6 +55,11 @@ from test_compass import _cohort, _genome  # noqa: E402,F401
 sys.path.insert(0, str(HERE.parents[1] / "compass_2026-12-03" / "audit"))
 from common import genome  # noqa: E402
 from clocksync.simulate import Compartment, simulate  # noqa: E402
+import functools  # noqa: E402
+import os  # noqa: E402
+AMP = float(os.environ.get("A466_AMP", "1"))  # A466: every compartment's clock amplitude (1 in A464)
+if AMP != 1:
+    simulate = functools.partial(simulate, amplitude=AMP)
 
 
 def _cohort_tau(n=50, seed=0, window=(8, 18), coupled=True, quiet=1.0):
