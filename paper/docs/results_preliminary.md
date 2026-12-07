@@ -12082,3 +12082,47 @@ Details and tables: `docs/READOUT_CONSISTENCY_2026-12-03.md` §7.
 - Code: `exploratory/A463_projection_overdispersion/scripts/{a463c,a463c_sc,a463c_cal,a463c_b3}.py`; `ep_patch.py`
   (`A463C_KAPPA`); A271 `score_a271_a104.py --save-tissues` (opt-in; defaults byte-identical).
 <!-- src: paper/exploratory/A463_projection_overdispersion/output/A463c/{b2/b2_{invariance,summary}.csv, a423/a423_{invariance,summary}.csv, a423/{E0,E1_est}/a423/score/matched_*.csv, a388/a388_{invariance,summary}.csv, b3cal/{kappa,decision}.csv, b3/summary{,_reading}.csv} -->
+
+## A464 stage A and stage B (scored 2026-12-07; synthetic only, no real data scored; BLIND for every statistic of the fixed versions): stage A identical; anchor guard, coverage matching and per-arm weights FAIL and ship as their fallbacks; the reliability gate is calibrated (rel* 0.355); H464.6 met its rules but is uninformative (H464.6b registered); H464.3a and H464.6b pending
+- **Stage A (no criteria).** The reference cohort (fast mode, seed 0) gives identical tables before and after stage A
+  (arrangement, body, comparison, exposure, flags, pattern, reading, shared; new columns `n_boot_failed`,
+  `gene_sets_readable` only). The clocksync test suite passes (23 / 23 files).
+- **H464.1 anchor guard: FAIL (b) only; fallback (flag and wording).** (a) organ offset and amplitude calls in the kept
+  reading <= 0.047 in every anchor scenario (max 3 anchors / reference +3 h); (c) the guard never fired under the null
+  (0 / 30 with 3 and with 4 anchors); (d) power of the kept reading equal to the unguarded one in all four organ-power
+  cells. (b) the moved anchor is the dropped one in 1.00 (17 fired cohorts, 3 anchors, reference +3 h), 1.00 (6, 4
+  anchors, reference x 0.5) and 0.95 (20, 4 anchors, reference +3 h), but 0.11 (1 of 9) with 3 anchors when the
+  reference anchor loses half its amplitude. Without the guard, a reference shift of 3 h gives organ offset calls in 0.107
+  of readings with 3 anchors. compass now flags "anchor(s) ... moved between the arms: organ offsets and amplitude ratios
+  are relative to a host that moved" and does not re-read (`GUARD_REREAD = False`). Beside (not a pass rule): with 4
+  anchors, (b) held in both reference scenarios; a 4-anchor re-read would need its own amendment.
+- **H464.2 unequal host spread: FAIL for S and for Q; fallback for both.** S (shared rhythm): false "quieter" in 0.211
+  of 19 estimable cohorts (case 11-15 h vs 08-18 h) and 0.600 of 30 (round the clock vs 08-18 h) with coverage matching,
+  as without it (0.211, 0.633); equal windows 0.000; power ratio 1.00. Matching engaged in 0.158 and 0.100 of those
+  cohorts. Q (joint offsets): studentised Q 0.105 (11-15 h; limit 0.100) and 0.067 (round the clock) against 0.316 and
+  0.100 pooled; equal windows 0.000; power at 1 h scatter 0.050 vs 0.033 (ratio 1.50), at 2 h 0.283 vs 0.150. Fallback in
+  compass: S and Q read "needs equal coverage, not met here" when the arms' host spreads (V) differ > 1.5-fold; the
+  median |log V ratio| was 0.59 (1.8-fold) round the clock vs 08-18 h but 0.27 (1.3-fold) at 11-15 h vs 08-18 h, so the
+  flag misses the narrow-window case (a known limit in the docstring). **Post hoc:** the studentised Q is kept as the
+  Q statistic (`WELCH_Q = True`; it had fewer false calls and more power than the pooled form in every cell, but failed
+  the rule by 2 of 19), with the flag beside; the coverage test is kept as a flag ("the arms cover different spans of
+  the day"), not as matching.
+- **H464.3 (b) reliability threshold: PASS.** Logistic fit of D_rho power on the reliability bound over 630 cohorts
+  (n 40 / 80 / 150, spread x 0-1.5): rel* = 0.355; one-phase reference groups reach it in 0.000 / 0.033 / 0.000 of
+  cohorts (n 40 / 80 / 150). compass: `REL_MIN = 0.355`, calibrated. Beside: with one phase, D_rho called "reordered"
+  in 0.133 / 0.300 / 0.233 of cohorts without the gate, so ungated D_rho is not safe when the reference has no
+  arrangement; the gate removes these. The same threshold gates the between-arm arrangement (not calibrated
+  separately).
+- **H464.4 per-arm weights: FAIL (a), (b); (c) holds; fallback (fixed weights and the flag).** psi raw p < 0.05 in 0.895
+  of organ readings at gene noise 0.20 / 0.35 with per-arm weights (fixed 0.919) and 0.296 at depth 2e6 / 2e5 (fixed
+  0.347); "quieter" 0.067 (fixed 0.071). Null check at equal noise: every rate within 0.005 of fixed weights. The flag
+  thresholds stay at the pre-set 0.15 (gene-noise share difference) and 3-fold (depth): from the same cohorts
+  (`h464_4_flag.py`, 30 per cell), 0.15 flags 0.03 of equal-noise, 0.77 of 0.20 / 0.35 and 1.00 of depth-ratio cohorts;
+  3-fold flags every depth-ratio cohort and none other (median share difference 0.049 / 0.230 / 0.488).
+- **H464.6 stratified exposure trends: PASS, uninformative.** Stratified false calls max 0.050 (1 of 20, pericyte drift)
+  but unstratified 0.000: the registered covariate lowered every compartment, anchors included, and relative amplitudes
+  do not see that. Power for the planted effect (x 0.7 at the top dose) was 0.000 in every reading. H464.6b (covariate
+  and effect on the non-anchor compartments, x 0.5 and x 0.4) registered before running.
+- Code: clocksync stage A a03f0d0; stage B (guard, coverage flag, Welch Q, reliability gate, per-arm weights switch,
+  stratified exposure) in the stage B commit. Harness: `exploratory/A464_compass_audit_fixes/scripts/h464_*.py`.
+<!-- src: paper/exploratory/A464_compass_audit_fixes/output/{h464_1,h464_2,h464_3/b,h464_4,h464_6}/{rates.csv,summary.txt}, h464_4/flag_summary.txt; reference_run.py --compare before afterA1 -->

@@ -24,6 +24,12 @@ R3 z outside the 2.5-97.5 % range of each family's signed z.
     RUN_CAP_GB=30 paper/common/run.sh gene_set_rule.py --stage sim --reps 30 --jobs 12
     python gene_set_rule.py --stage score
 Outputs: ../output/gene_set_rule/{draws.csv.gz, rates.csv}
+
+A464 additions: outputs under ../output/h464_7/gene_set_rule/; the score stage also writes wording.csv (H464.5, report
+only): per scenario and compartment, the rate of d* calls (rule R2, as compass) and the share of each component word
+("lower amplitude" when the log z2 ratio has raw p < 0.05 and psi not, "more own noise" for the converse, "both",
+"neither (spread)"; "detached" when psi is itself called up), and the rate of "steady" (no axis Holm-significant and
+every 90 % interval, estimate +- 1.645 null SD, within compass MARGINS; compass uses the bootstrap SE when it has one).
 """
 
 import argparse
@@ -42,6 +48,8 @@ import clocksync as cs  # noqa: E402
 from clocksync import stats as S  # noqa: E402
 from clocksync._core.controls import RESPONSIVE_GENES  # noqa: E402
 from clocksync.dataset import Dataset  # noqa: E402
+import importlib  # noqa: E402
+C = importlib.import_module("clocksync.compass")
 from clocksync.pairwise import companions  # noqa: E402
 from test_compass import _cohort, _genome  # noqa: E402,F401
 sys.path.insert(0, str(HERE.parents[1] / "compass_2026-12-03" / "audit"))
@@ -167,6 +175,48 @@ def score(d: pd.DataFrame) -> pd.DataFrame:
     return s.groupby(["scenario", "compartment", "axis"])[["R0", "R1", "R2", "R3"]].mean().round(3)
 
 
+def wording(d: pd.DataFrame) -> pd.DataFrame:
+    """H464.5 words of the d* calls and the steady rate on the clock readings (rule R2 for calls)."""
+    m = C.MARGINS
+    marg = dict(coupling=(-m["coupling"], m["coupling"]), volume=tuple(2 * np.log(m["volume"])),
+                offset=(-m["offset_h"], m["offset_h"]), noise=(-np.log(m["noise"]), np.log(m["noise"])))
+    rows = []
+    for (scn, seed, k), g in d.groupby(["scenario", "seed", "compartment"]):
+        clk = g[g.source == "clock"].set_index("axis")
+        if clk.empty or not set(COLS) <= set(clk.index):
+            continue
+        ph = dict(zip(clk.index, holm(clk.p.to_numpy())))
+        call = {}
+        for a in COLS:
+            est, sd = clk.loc[a, "est"], clk.loc[a, "sd"]
+            z = est / sd if sd > 0 else np.nan
+            ok = ph[a] < 0.05 and np.isfinite(z)
+            for kind in ("matched", "responsive"):
+                s_ = g[g.source.str.startswith(kind) & (g.axis == a)]
+                zs = np.where(np.isfinite((s_.est / s_.sd).to_numpy(float)), (s_.est / s_.sd).to_numpy(float), 0.0)
+                ok &= abs(z) > np.quantile(np.abs(zs), 0.95)
+            call[a] = ok
+        word = None
+        if call["coupling"]:
+            amp, noise = clk.loc["volume", "p"] < 0.05, clk.loc["noise", "p"] < 0.05
+            if clk.loc["coupling", "est"] < 0 and call["noise"] and clk.loc["noise", "est"] > 0:
+                word = "detached"
+            else:
+                word = {(True, False): "lower/higher amplitude", (False, True): "more/less own noise",
+                        (True, True): "both"}.get((bool(amp), bool(noise)), "neither (spread)")
+        est = {a: (S.wrap(clk.loc[a, "est"]) if a == "offset" else clk.loc[a, "est"]) for a in COLS}
+        eq = all(marg[a][0] < est[a] - 1.645 * clk.loc[a, "sd"] and est[a] + 1.645 * clk.loc[a, "sd"] < marg[a][1]
+                 for a in COLS)
+        steady = not any(ph[a] < 0.05 for a in COLS) and eq
+        rows.append(dict(scenario=scn, seed=seed, compartment=k, d_star_called=word is not None, word=word,
+                         steady=steady))
+    w = pd.DataFrame(rows)
+    out = w.groupby(["scenario", "compartment"]).agg(n=("seed", "size"), d_star_called=("d_star_called", "mean"),
+                                                     steady=("steady", "mean"))
+    words = w.dropna(subset=["word"]).groupby(["scenario", "compartment"]).word.value_counts().unstack(fill_value=0)
+    return out.join(words).fillna(0).round(3)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--stage", choices=["sim", "score"], required=True)
@@ -190,6 +240,9 @@ def main():
     r = score(d)
     r.to_csv(OUT / "rates.csv")
     print(r.to_string())
+    w = wording(d)
+    w.to_csv(OUT / "wording.csv")
+    print(w.to_string())
 
 
 if __name__ == "__main__":

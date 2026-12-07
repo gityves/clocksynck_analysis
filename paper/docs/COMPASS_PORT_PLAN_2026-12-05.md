@@ -153,6 +153,14 @@ become defaults; the paper's claims are ported only after A464.
 Order: (1) failure rule, warnings, structure, speed cuts (no number changes; values checked identical); (2) A464
 stage B code and calibration; (3) defaults set by A464's readings; (4) recalibration (H464.7); (5) new manifestations.
 
+**A464 stage B outcome (2026-12-07; numbers in `results_preliminary.md` § A464).** Guard (1): FAIL (3 anchors, reference
+anchor losing amplitude: the moved anchor identified in 1 of 9), shipped as flag and wording, no re-read. Spread (2):
+FAIL for S and Q, shipped as "needs equal coverage" at a > 1.5-fold host-spread ratio plus a coverage flag; studentised
+Q kept (post hoc); the flag misses a 11-15 h vs 08-18 h design (1.3-fold), so arms must be sampled over the same hours.
+Reliability gate (5): calibrated, `REL_MIN` 0.355. Per-arm weights (3b / 10): FAIL, fixed weights and the flag (0.15
+share, 3-fold depth). Exposure strata (8): uninformative, H464.6b registered. Pending: H464.3a (D_rho), H464.6b,
+H464.7.
+
 ## Proposed order
 0. F1 decision; F2 from the parallel agent.
 1. A1, A2, A3, A5, A13: the systemic-state and lesion figures (3.3, 4.1-4.6) and 3.1, 2.3.
