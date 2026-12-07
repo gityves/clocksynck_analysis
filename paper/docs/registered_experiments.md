@@ -15473,3 +15473,9 @@ too low to separate a body-wide amplitude change from the sampling window (pass 
 
 **Not changed.** The joint offset distance keeps its A464 form (studentised, with the spread flag). Relative amplitudes
 (per-compartment volume axis) are unaffected.
+
+**A465 implementation note (2026-12-07, before any A465 statistic was computed).** H465.1: the 2 x 2 map M from (cos wt,
+sin wt) to the host plane is fitted by least squares per arm (orientation-free); |a_g|^2 = (||M||_F^2 - tr(R) tr(C)) / 2,
+R the residual covariance (n - 3 degrees of freedom) and C the (cos, sin) block of (X'X)^-1: the noise term, which grows
+as the window narrows, is removed (floored at 1e-6 of the pooled host spread). Permutations are plain (no blocks) in
+the harness, which has no strata.
