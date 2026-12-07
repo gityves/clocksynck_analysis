@@ -12235,3 +12235,21 @@ Details and tables: `docs/READOUT_CONSISTENCY_2026-12-03.md` §7.
   The body-level d* verdict ("detached") was outside A467 and is unchanged. Docstring "Known limits": phase scatter of 2-3
   h lowers d* but cannot be told from more own noise.
 <!-- src: paper/exploratory/A467_detached_wording/output/{summary.txt,rates.csv,calls.csv} -->
+
+## A469 (scored 2026-12-07; synthetic only, no real data scored; BLIND for every reading word on seeds 0-29): compass's per-compartment "detached" reading (clock-shaped between persons + coupling upper bound < 0.30) finds detached clocks but also a one-axis regulator of the clock genes; H469.1 FAIL by one cohort (partial scatter 3 h, n 40: 0.067); registered fallback shipped (pattern C beside the coupling upper bound, no word)
+
+- **H469.1 (gate: "detached" <= 0.05).** Coupled 0.000 at n 20 / 40 / 70; own noise x 10 0.000; no clock 0.000 /
+  0.000 / 0.033; partial phase scatter 3 h 0.033 / **0.067** / 0.033 (2 of 30 at n 40: FAIL).
+- **Power (reported).** Clock detached round the day at the anchors' amplitude: 0.700 / 1.000 / 1.000; at half of it
+  0.567 / 1.000 / 1.000 (median coupling upper bound 0.217 to 0.066).
+- **Limit (reported).** A one-axis non-clock regulator of the clock genes (E-box targets vs the ARNTL side, donor SD 0.5)
+  is read "detached" in 0.567 / 0.967 / 1.000: it is clock-shaped (1.000) and beats the gene sets (0.967-1.000). The
+  pattern test does not tell a clock of its own from one regulator moving the clock genes along the clock's main axis
+  (the A446 question); at n >= 40 the two give the same reading.
+- **Shipped (registered fallback).** compass reading adds `pattern_C` / `pattern_p_adj` and prints them beside the
+  coupling upper bound, without a word. Post hoc note (not a test): the partial-scatter cohorts are themselves partly
+  detached clocks, so the gate failure is the narrow one; the regulator limit is the substantive one.
+- **Bearing on the cancer cells (reading, not a test).** A441 / A440 give the pair that compass's rule would read
+  "detached" (clock-shaped C beyond gene sets, coupling near 0 outside LUAD), but A469 shows that the same pair arises from
+  a one-axis regulator of the clock genes; with A446 (iota leaning to one axis) a detached running clock is not shown.
+<!-- src: paper/exploratory/A469_detached_reading/output/{summary.txt,rates.csv,calls.csv} -->
