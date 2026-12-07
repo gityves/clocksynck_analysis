@@ -15634,3 +15634,35 @@ at every n. Reported (not gating): call rate of the detached clocks (power) per 
 regulator (the printed limit). **Fallback.** Fail: the reading prints C, its p and coupling_hi side by side without the
 word.
 **Code.** `A469_detached_reading/scripts/a469.py`; compass change with a unit test before the run. Outputs `output/`.
+
+## A470 (2026-12-07, user: "test the new pipeline as written in paper/docs/prompts/compass_port_check_2026-12-07.md"; consistency check of known results, **not a new claim**; **NOT BLIND**: every old value cited below (ledger `PAPER_BUILD_2026-11-30.md` rows 2.2, 3.3, 4.1-4.3, 4.5, 5.3 and the control outputs), and the input inventory of 2026-12-07 (paths, designs, compartments per donor; no compass statistic)): does `clocksync.compass`, called as a new user would, return the calls of the summary slide and of the positive controls?
+
+**Use.** Public API only: `cs.compass(...)`, `mode="fast"`, `seed=0`, `n_jobs` <= 6, defaults unless the old design
+needs an option (anchors, stratum, covariates, `pairs`, `times`, `groups`, `baseline`, `adjust`, `gene_sets=False`
+where the input has clock genes only). Every friction point is logged (`output/friction.csv`: example, stage, kind,
+note). GTEx runs read all deaths (`sampling="around the clock"`) except C3. GTEx outputs, phenotypes and times stay in
+the git-ignored `output/`; the report gives aggregates only.
+**Agreement.** An example agrees when its registered criterion below holds; "interval" is the compass 95 % interval of
+the named quantity (bootstrap or Wald, as compass prints it). A disagreement goes through the handoff triage (input /
+design, then the A464-A469 intentional changes, then a same-table trace); a compass bug gets a failing test and a fix,
+an old error an erratum. The ledger and the slide are not changed.
+
+| # | design (inputs as the old analysis) | expected compass call | agrees when |
+|---|---|---|---|
+| E1 | GTEx v10, fast (Hardy 1-2) vs ventilated post-mortem (Hardy 0, COHORT Postmortem), 15 A164 tissues, anchors = those 15, genome-wide counts, depth library_size; `covariates` age, sex, ischaemic time; `times` = time of death | body shared rhythm quieter in ventilated; body own noise not called; per organ quieter, own noise not called; timed body amplitude lower | (a) body shared rhythm called quieter (Holm p < 0.05) and its interval (log ventilated / fast) contains -0.625 (A412 median dS); (b) body own noise not called; (c) no organ called louder or noisier. Reported: per-organ calls, timed body amplitude, template-free volume vs Q* +0.404 (A335) |
+| E2a | 9 healthy single-cell atlases of A281 (`*_genome` tables, A150 loader), anchors "auto" with the atlas tissue, stratum as A17 | lymphocytes "not detected" with the bound; fibroblast-stromal clock-shaped | the 9 A281 pair lymphocytes clock-shaped above gene sets in <= 2 of 9 (old: 2 of 9 at p < 0.05); every "not detected" prints a bound. Reported: stromal pattern |
+| E2b | fetal organs pooled (A243 table), `stratum` = cohort, `adjust` = age (weeks), `anchors=None` | heart not detected; lung, liver clock-shaped | heart not clock-shaped; lung and liver clock-shaped. The adrenal (A242) is one tissue per fetus: compass needs >= 2 compartments, logged as not portable |
+| E3 | A441 genome-wide cache per cancer (cancer cells + tumour fibroblasts, >= 10 patients with both), `anchors=["tumour:fibroblast"]`, stratum = cohort x chemistry | cancer cells clock-shaped beyond gene sets; `detached` outside LUAD; LUAD not detached | (a) inverse-variance pooled compass C of cancer cells over cancers has an interval containing 0.432 and is below the fibroblasts' pooled C (old 0.806); (b) "detached" in more than half of the non-LUAD cancers whose cancer cells are clock-shaped above gene sets; (c) LUAD not detached |
+| E4 | GSE154200 psoriasis cohorts 1, 2, 5, 7 (81 pairs, counts), compartments lesional / nonlesional, stratum = batch, `pairs={"lesional": "nonlesional"}`; second: the A347 nine discovery series (mixed units, `values` per library, stratum = series) | paired offset later in lesions, near 1 h | core-loop paired offset interval contains -1.00 h (A183 core; 14 genes -1.453 h reported) and is < 0; nine series: core interval contains -0.958 h |
+| E5 | GTEx with phenotypes, per condition (T2D, obesity, hypertension, IHD, COPD, depression, smoking; old labels and modules), both Hardy cohorts with `stratum` = cohort, `covariates` age, sex, ischaemic time, RIN (sample), `declared` = module tissues, `margins={"coupling": 0.15}` | steady (no call) for T2D, hypertension, IHD, COPD, depression, smoking; obesity not equivalent | for each of the six, no module tissue called on any axis and no body statistic called; obesity not "steady" in every module tissue. Reported: the steady words and printed limits |
+| E6 | GTEx, organ donors vs ventilated post-mortem, `baseline` = fast, 12 body tissues | arrangement changes (descriptive) | reported only (D_rho old 0.621); run last |
+| C1 | Manella 2021 AL arms (A111 build), groups genotype AlbCre / BLKO, `anchors=["WAT", "Lung"]`, `times` = ZT, clock genes only (`gene_sets=False`) | liver less coupled; WAT, Lung steady | liver d* interval contains -0.287 and liver d* called down; WAT and Lung not called |
+| C2 | Xin 2021 (A111 build), groups NRF / DRF, anchors heart, kidney, VAT, `times` = ZT, `gene_sets=False` | liver shifted | liver offset difference called and its interval contains the untimed old shift (8.82 h; timed 9.22 h; circular). Reported: circular correlation of compass offset changes with the timed ones over the four tissues |
+| C3 | GTEx fast deaths 08-18 h, tissues with >= 20 window donors, anchors "auto", `sampling="hospital hours"`, `times` = time of death | untimed offsets match the timed truth | circular correlation of compass offsets with A123 truth (i) (`truth_i.csv`) >= 0.895 (0.945 - 0.05) |
+| C4 | colon chrono atlas (`colon_chrono_genome`, C-DC and R-DC arms separately) and aorta (A279 aligned arm, clock genes only), `anchors=None`, `times` = ZT | untimed pairwise offsets unbiased vs timed | over the A273 primary pairs (both timed coupling >= 0.5) and the A279 aorta pairs: median absolute error of the compass pairwise offsets (untimed differences vs compass timed differences) <= 0.60 h and slope within 0.8-1.25 (old 0.31 h / 1.005 colon, 0.30 h / 1.04 aorta) |
+
+**Known before running.** The A441 output on disk after the 2026-12-01 dedup rerun reads 15 cancers, 603 patients, C
+0.424 (ledger 0.432); 117 of 155 fetuses carry one organ only. The old A440 host used fibroblasts and endothelium;
+the A441 cache holds fibroblasts only (a design difference, triage step 1 if E3 disagrees).
+**Code.** `paper/exploratory/A470_compass_port_check/scripts/` (one script per example, shared loader `_inputs.py`);
+outputs `output/<example>/` (compass `out_dir`), `output/report.csv`, `output/friction.csv`.
