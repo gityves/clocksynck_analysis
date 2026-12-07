@@ -12259,7 +12259,7 @@ Details and tables: `docs/READOUT_CONSISTENCY_2026-12-03.md` §7.
   reading. Labelled post hoc wherever the word is used.
 <!-- src: paper/exploratory/A469_detached_reading/output/{summary.txt,rates.csv,calls.csv} -->
 
-## A470 (scored 2026-12-07; consistency check, NOT BLIND, not a new claim): compass reproduces most summary-slide results and the positive controls; 15 registered checks agree, 2 do not (E1 timed run: wording; E3 "detached" outside LUAD), 2 not testable or not run (C1 companions; E5 for five of seven conditions); five compass defects fixed with tests on the way
+## A470 (scored 2026-12-07; consistency check, NOT BLIND, not a new claim): compass reproduces most summary-slide results and the positive controls; 14 registered checks agree (C1 liver, C2, C3, E1 a-c untimed, E2a, E2b, E3 a and c, E4, C4, E5 T2D and obesity), 2 do not (E1 timed run: wording; E3 "detached" outside LUAD), 2 not testable or not run (C1 companions; E5 for five of seven conditions); five compass defects fixed with tests on the way
 
 Fast mode, seed 0, 3 workers per run, public API. Every number below is from `A470_compass_port_check/output/report.csv`
 (aggregates only; GTEx tables stay local). "proxy" = estimate +- 1.96 x permutation-null SD, or a Wald interval backed out
