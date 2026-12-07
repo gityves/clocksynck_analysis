@@ -12212,3 +12212,26 @@ Details and tables: `docs/READOUT_CONSISTENCY_2026-12-03.md` §7.
   637 s after A464 stage A, against 2,500 s before (`compass_2026-12-03/audit/output/profile/fast_j3_2026-12-07_summary.txt`
   vs `fast_j3_summary.txt`); the largest remaining parts are the gene-set contrasts (159 s) and the arrangement (126 s).
 <!-- src: paper/exploratory/A466_power_gtex_strength/output/{gene_set_rule/{rates,wording}.csv,mde_check/rates.csv}; compass_2026-12-03/audit/output/profile/fast_j3{,_2026-12-07}_summary.txt -->
+
+## A467 (scored 2026-12-07; synthetic only, no real data scored; BLIND for every call and word on seeds 0-29): compass cannot word a coupling loss by mechanism; H467.1 FAIL, registered fallback shipped (the coupling call lists z2, own noise and loudness with direction and p; "detached" is not used for a compartment)
+
+- **H467.1 (a) fails on the phase-scatter scenarios.** Share of d* calls with the correct word: amplitude x 0.6 1.000 (14
+  calls), own noise x 10 1.000 (9), x 20 0.917 (24), broad programme 1.000 (5); phase scatter 2 h 0.412 (17), 3 h 0.571
+  (28); scatter 3 h with amplitude x 0.7 ("detached and quieter") 0.308 (26). (b) passes: "detached" in 0.000 (x 0.6,
+  x 10, broad) and 0.083 (x 20) of d* calls. (c) passes: no d* call in the null (0 of 30).
+- **Why (descriptive).** Phase scatter lowers d* readily (call rate 0.567 at 2 h, 0.933 at 3 h, 0.867 with x 0.7) but
+  the host-locked amplitude z2 is called down in only 0.333 / 0.567 of data sets, against own noise up in 0.967 /
+  1.000; half of the scatter calls are therefore worded "more own noise" (2 h: 10 of 17; 3 h: 12 of 28). Medians over the
+  d* calls (log ratios z2 / psi / loudness): scatter 2 h -0.46 / 0.85 / 0.13, 3 h -0.68 / 1.11 / 0.29, own noise x 10
+  -0.32 / 1.13 / 0.30: at 60 donors per arm the two mechanisms leave nearly the same footprint. With scatter and x 0.7,
+  "detached" (any form) was given in 0.885 of d* calls, but the loudness was called down in only 0.400 of data sets, so
+  "and quieter" was mostly missed (8 of 26).
+- **Post hoc observation (not tested).** The loudness rose under phase scatter (median log ratio 0.13 at 2 h, 0.29 at 3
+  h; called up in 0.100 / 0.467 of data sets), whereas the plane model predicts it is kept; the variance that scatter
+  moves off the host is not all read as clock-plane variance at the common spread. Not pursued.
+- **Shipped (registered fallback).** compass `_call_word`: a per-compartment coupling call is "less coupled" / "more
+  coupled" followed by its three components, e.g. "less coupled (host-locked amplitude down p=0.004, own noise up
+  p=0.03, loudness down p=0.2)", with no mechanism word; `log_loud_ratio` / `p_log_loud` stay in the comparison table.
+  The body-level d* verdict ("detached") was outside A467 and is unchanged. Docstring "Known limits": phase scatter of 2-3
+  h lowers d* but cannot be told from more own noise.
+<!-- src: paper/exploratory/A467_detached_wording/output/{summary.txt,rates.csv,calls.csv} -->
