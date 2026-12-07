@@ -15490,3 +15490,31 @@ donor bootstraps within the arm (host fixed, each arm's posterior recomputed); p
 permutations (each permuted arm bootstrapped alike), two-sided. B = log ratio stays the reported estimate (descriptive);
 "steady" when the 95 % interval of B from the arm bootstraps lies within the volume margin. Cells, seeds, rules and
 fallback unchanged.
+
+## A466 (2026-12-07, user: "losing roughly half the amplitude is a strong loss, but we found lower differences in the results that were significant, so how come it seems we basically have no power there? Same for detached"; software calibration only, **no real data are scored under A466**; **NOT BLIND**: every H464.7 output, the coupling scan below (couplings only, no contrast); **BLIND**: every contrast, call rate and power-at-limit value at the new clock strength): at GTEx-like clock strength, what power do compass's per-compartment calls have, and do its printed detection limits hold?
+
+**Why.** H464.7 matched GTEx's gene-level noise (sd 0.35) but not its clock strength. In real GTEx (A463b stage A, 27
+tissues, `A463_projection_overdispersion/output/stageA_gtex.csv`) the median coupling is 0.675 (IQR 0.547-0.779) at
+that noise; in the H464.7 cohorts the fitted coupling was 0.06 (fibroblast, an anchor), 0.21 (target) and 0.04 (T
+cell). Its low power (amplitude x 0.6 called in 0.067) describes a clock barely above gene noise, not GTEx tissues.
+
+**Coupling scan (2026-12-07, before this entry; seeds 9100-9102, H464.7 cohort at 120 donors, gene noise 0.35, fit
+only; scratch, not archived as a result).** Median coupling (T cell / target / fibroblast) with every compartment's
+clock scaled by a: a = 1: 0.05 / 0.32 / 0.11 (depth 2e6); a = 2: 0.35 / 0.61 / 0.57; a = 3: 0.60 / 0.74 / 0.74;
+depth 6e7 instead of 2e6 changed none materially. a = 2.5 is taken (anchors and target near the GTEx median and IQR,
+the T cell lower, as in GTEx's weakly coupled tissues).
+
+**Design.** The two H464.7 harnesses unchanged (`h464_7_gene_set_rule.py`: six scenarios x 30 cohorts, R2 rule, 20 +
+20 gene sets, wording and "steady"; `h464_7_mde_check.py`: 40 cohorts, printed limit spiked m = 0 / 0.5 / 1 / 1.5
+times), same seeds, gene noise 0.35, with the simulator's clock amplitude a = 2.5 for every compartment (`simulate(...,
+amplitude=2.5)`), through the wrapper `exploratory/A466_power_gtex_strength/scripts/a466.py`; outputs under
+`A466_power_gtex_strength/output/{gene_set_rule,mde_check}/`.
+
+**H466.1 (gene-set rule at GTEx strength).** Pass: false calls (R2, after the tier's correction) <= 0.10 per axis in
+null, broad and pulse (as the compass_2026-12-03 rule). Reported: power for quiet06, quiet08, shift2 per target and
+axis; d* calls and their component words; "steady" rate in the null.
+**H466.2 (printed limits).** Pass: power at the printed limit (m = 1) >= 0.70 for every axis and target that can be
+spiked, and null (m = 0) rates <= 0.10. Axes that fail are written into the compass docstring as known limits at this
+strength.
+**Readings.** The compass docstring's "Known limits" paragraph is rewritten with both regimes: GTEx-like strength
+(A466) and a weak clock (H464.7, coupling about 0.1-0.2), so that a user can place a design by its fitted coupling.
