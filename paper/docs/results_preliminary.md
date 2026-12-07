@@ -12189,3 +12189,26 @@ Details and tables: `docs/READOUT_CONSISTENCY_2026-12-03.md` §7.
   with low power at 60 donors per arm (0.15 for x 0.7). GTEx contrasts have times (controlled access: aggregate
   outputs only).
 <!-- src: paper/exploratory/A465_body_amplitude/output/h465/{rates.csv,summary.txt,draws.csv}; output/scout/ -->
+
+## A466 (scored 2026-12-07; synthetic only, no real data scored; BLIND for every contrast and call rate at the new strength; NOT BLIND for the coupling scan that set a = 2.5): at GTEx-like clock strength compass detects realistic single-compartment changes (amplitude x 0.6 in 1.000, a 2 h shift in 0.967) and its printed limits hold, conservatively (H466.2 PASS); H466.1 fails on non-clock programmes (broad: d* 0.200, worded "more own noise"; pulse: own noise 0.167)
+- **Design.** The H464.7 harnesses unchanged (120 donors, 08-18 h, gene noise 0.35, same seeds) with every
+  compartment's clock x 2.5 (coupling scan: target and anchors about 0.6-0.75, the GTEx IQR 0.547-0.779).
+- **H466.1 gene-set rule (R2): FAIL.** Null: false calls <= 0.033 on every axis and target. Broad programme (not a
+  clock change): epithelial d* called in 0.200 (> 0.10), all six worded "more own noise", none "detached"; own noise
+  0.000 under R2 (0.433 without the gene-set check). Pulse: epithelial own noise 0.167 (> 0.10, as at the weak clock:
+  a known limit), d* 0.100. Power (R2, epithelial target): amplitude x 0.6 called on volume in 1.000 (0.067 at the weak
+  clock), d* in 0.633 (19 of 19 calls worded "lower amplitude"); x 0.8 volume 0.500, d* 0.233; 2 h shift on offset
+  0.967 (0.033 at the weak clock). "Steady" in the null 0.033 (epithelial), 0.000 (T cell).
+- **H466.2 printed limits: PASS.** Power at the printed limit (m = 1): organ coupling 1.000 (36 of 40 spiked), own
+  noise 0.975, offset 1.000, amplitude 1.000; T cell 0.966 (29 spiked), 0.975, 1.000, 1.000. At half the limit 0.275-0.675:
+  the limits are conservative (the 80 % point lies at about 0.6-0.7 of the printed limit). Null (m = 0) <= 0.050. Median
+  limits: organ offset 2.3 h, amplitude (log z2) 0.90 (x 0.64), d* 0.37, own noise (log psi) 0.91; T cell 3.1 h, 1.30
+  (x 0.52), 0.42, 0.95.
+- **Reading.** The H464.7 low power described a clock barely above gene noise (couplings 0.04-0.21), not GTEx tissues
+  (median 0.675). Power depends on the fitted coupling: users should read the printed limit at their own design. A
+  broad non-clock programme that raises own noise lowers d*; compass words it "more own noise", which is correct, but
+  the registered rule counts it as a false coupling call: the "detached" wording is the safeguard, not the gene sets.
+- **Fast-mode run time (re-profile, same cohort as the audit, 30 compartments x 150 donors x 1,500 genes, 3 workers):**
+  637 s after A464 stage A, against 2,500 s before (`compass_2026-12-03/audit/output/profile/fast_j3_2026-12-07_summary.txt`
+  vs `fast_j3_summary.txt`); the largest remaining parts are the gene-set contrasts (159 s) and the arrangement (126 s).
+<!-- src: paper/exploratory/A466_power_gtex_strength/output/{gene_set_rule/{rates,wording}.csv,mde_check/rates.csv}; compass_2026-12-03/audit/output/profile/fast_j3{,_2026-12-07}_summary.txt -->
