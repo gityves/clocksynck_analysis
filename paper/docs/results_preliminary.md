@@ -12252,4 +12252,9 @@ Details and tables: `docs/READOUT_CONSISTENCY_2026-12-03.md` §7.
 - **Bearing on the cancer cells (reading, not a test).** A441 / A440 give the pair that compass's rule would read
   "detached" (clock-shaped C beyond gene sets, coupling near 0 outside LUAD), but A469 shows that the same pair arises from
   a one-axis regulator of the clock genes; with A446 (iota leaning to one axis) a detached running clock is not shown.
+- **Post hoc decision (user, 2026-12-07, after seeing the result): the word is kept instead of the registered fallback**
+  ("firing in two cohorts instead of one ... is fine we can keep the wording"): the gate failure is 2 of 30 partly
+  scattered cohorts at n 40 (0.067 against 0.05), themselves partly detached. compass reads "detached" by the A469 rule and
+  prints with it that a one-axis regulator of the clock genes reads the same; `pattern_C` / `pattern_p_adj` stay in the
+  reading. Labelled post hoc wherever the word is used.
 <!-- src: paper/exploratory/A469_detached_reading/output/{summary.txt,rates.csv,calls.csv} -->
