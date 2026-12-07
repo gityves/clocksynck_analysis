@@ -12083,7 +12083,7 @@ Details and tables: `docs/READOUT_CONSISTENCY_2026-12-03.md` §7.
   (`A463C_KAPPA`); A271 `score_a271_a104.py --save-tissues` (opt-in; defaults byte-identical).
 <!-- src: paper/exploratory/A463_projection_overdispersion/output/A463c/{b2/b2_{invariance,summary}.csv, a423/a423_{invariance,summary}.csv, a423/{E0,E1_est}/a423/score/matched_*.csv, a388/a388_{invariance,summary}.csv, b3cal/{kappa,decision}.csv, b3/summary{,_reading}.csv} -->
 
-## A464 stage A and stage B (scored 2026-12-07; synthetic only, no real data scored; BLIND for every statistic of the fixed versions): stage A identical; anchor guard, coverage matching and per-arm weights FAIL and ship as their fallbacks; the reliability gate is calibrated (rel* 0.355); H464.6 met its rules but is uninformative (H464.6b registered); H464.3a and H464.6b pending
+## A464 stage A and stage B (scored 2026-12-07; synthetic only, no real data scored; BLIND for every statistic of the fixed versions): stage A identical; anchor guard, coverage matching and per-arm weights FAIL and ship as their fallbacks; the reliability gate is calibrated (rel* 0.355); H464.6 and H464.6b uninformative (stratification kept, flagged as not calibrated); H464.3a pending
 - **Stage A (no criteria).** The reference cohort (fast mode, seed 0) gives identical tables before and after stage A
   (arrangement, body, comparison, exposure, flags, pattern, reading, shared; new columns `n_boot_failed`,
   `gene_sets_readable` only). The clocksync test suite passes (23 / 23 files).
@@ -12106,7 +12106,10 @@ Details and tables: `docs/READOUT_CONSISTENCY_2026-12-03.md` §7.
   flag misses the narrow-window case (a known limit in the docstring). **Post hoc:** the studentised Q is kept as the
   Q statistic (`WELCH_Q = True`; it had fewer false calls and more power than the pooled form in every cell, but failed
   the rule by 2 of 19), with the flag beside; the coverage test is kept as a flag ("the arms cover different spans of
-  the day"), not as matching.
+  the day"), not as matching. Consequence (compass test suite, one synthetic cohort, not a rate): a true body-wide
+  amplitude loss (x 0.5 in every compartment) lowers V 4.7-fold and S then reads "needs equal coverage" instead of
+  "quieter"; z2 is relative and does not see it. Under the fallback, compass cannot call a body-wide amplitude change
+  between arms; it says so in the verdict.
 - **H464.3 (b) reliability threshold: PASS.** Logistic fit of D_rho power on the reliability bound over 630 cohorts
   (n 40 / 80 / 150, spread x 0-1.5): rel* = 0.355; one-phase reference groups reach it in 0.000 / 0.033 / 0.000 of
   cohorts (n 40 / 80 / 150). compass: `REL_MIN = 0.355`, calibrated. Beside: with one phase, D_rho called "reordered"
@@ -12123,6 +12126,14 @@ Details and tables: `docs/READOUT_CONSISTENCY_2026-12-03.md` §7.
   but unstratified 0.000: the registered covariate lowered every compartment, anchors included, and relative amplitudes
   do not see that. Power for the planted effect (x 0.7 at the top dose) was 0.000 in every reading. H464.6b (covariate
   and effect on the non-anchor compartments, x 0.5 and x 0.4) registered before running.
+- **H464.6b: not informative (both conditions fail); registered reading applied.** Confounded null: false trend calls
+  0.000 stratified and 0.000 unstratified (no confound to remove, although the covariate halved the non-anchor
+  amplitudes in a third of donors with Spearman 0.53 to the dose). Power on locked_amp (x 0.4 at the top dose), mean over
+  the three non-anchor compartments: unconfounded 0.111 (condition >= 0.30), stratified 0.033, unstratified 0.044; any
+  call in a cohort 0.30 / 0.10 / 0.233. Within-strata permutation stays the compass default, documented as not
+  calibrated, and a covariate with Spearman |rho| > 0.3 to the exposure is flagged. Beside: with 120 donors over four
+  dose levels, an amplitude trend to x 0.4 is found in about 1 in 9 readings after BH over 24 readings; exposure trends
+  have little power in designs of this size.
 - Code: clocksync stage A a03f0d0; stage B (guard, coverage flag, Welch Q, reliability gate, per-arm weights switch,
   stratified exposure) in the stage B commit. Harness: `exploratory/A464_compass_audit_fixes/scripts/h464_*.py`.
-<!-- src: paper/exploratory/A464_compass_audit_fixes/output/{h464_1,h464_2,h464_3/b,h464_4,h464_6}/{rates.csv,summary.txt}, h464_4/flag_summary.txt; reference_run.py --compare before afterA1 -->
+<!-- src: paper/exploratory/A464_compass_audit_fixes/output/{h464_1,h464_2,h464_3/b,h464_4,h464_6,h464_6b}/{rates.csv,summary.txt}, h464_4/flag_summary.txt; reference_run.py --compare before afterA1 -->
