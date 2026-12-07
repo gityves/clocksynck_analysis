@@ -12083,7 +12083,7 @@ Details and tables: `docs/READOUT_CONSISTENCY_2026-12-03.md` §7.
   (`A463C_KAPPA`); A271 `score_a271_a104.py --save-tissues` (opt-in; defaults byte-identical).
 <!-- src: paper/exploratory/A463_projection_overdispersion/output/A463c/{b2/b2_{invariance,summary}.csv, a423/a423_{invariance,summary}.csv, a423/{E0,E1_est}/a423/score/matched_*.csv, a388/a388_{invariance,summary}.csv, b3cal/{kappa,decision}.csv, b3/summary{,_reading}.csv} -->
 
-## A464 stage A and stage B (scored 2026-12-07; synthetic only, no real data scored; BLIND for every statistic of the fixed versions): stage A identical; anchor guard, coverage matching and per-arm weights FAIL and ship as their fallbacks; the reliability gate is calibrated (rel* 0.355); H464.6 and H464.6b uninformative (stratification kept, flagged as not calibrated); H464.3a pending
+## A464 stage A and stage B (scored 2026-12-07; synthetic only, no real data scored; BLIND for every statistic of the fixed versions): stage A identical; anchor guard, coverage matching, disattenuated D_rho and per-arm weights FAIL and ship as their fallbacks; the reliability gate is calibrated (rel* 0.355); H464.3a fails in one cell (D_rho descriptive); H464.6 and H464.6b uninformative (stratification kept, flagged as not calibrated)
 - **Stage A (no criteria).** The reference cohort (fast mode, seed 0) gives identical tables before and after stage A
   (arrangement, body, comparison, exposure, flags, pattern, reading, shared; new columns `n_boot_failed`,
   `gene_sets_readable` only). The clocksync test suite passes (23 / 23 files).
@@ -12116,6 +12116,15 @@ Details and tables: `docs/READOUT_CONSISTENCY_2026-12-03.md` §7.
   in 0.133 / 0.300 / 0.233 of cohorts without the gate, so ungated D_rho is not safe when the reference has no
   arrangement; the gate removes these. The same threshold gates the between-arm arrangement (not calibrated
   separately).
+- **H464.3 (a) disattenuated D_rho: FAIL (one cell); fallback (between-arm arrangement is the order test, D_rho
+  descriptive).** Rate of p < 0.05, 30 cohorts per cell: gtexlike gene noise 0.05: null 0.133, quiet07 0.033, noisy3
+  0.000, reorder 1.000; gtexlike 0.35: 0.033, 0.000, 0.000, 0.900; wide 0.05: 0.067, 0.033, 0.033, 1.000; wide 0.35:
+  0.033, 0.000, 0.000, 0.967. The only failure is the gtexlike null at gene noise 0.05 (4 of 30; limit 0.10).
+  Disattenuation removed the precision-loss calls: raw (not disattenuated) rates in the same cohorts were 0.367 / 0.400
+  (gtexlike 0.05, quiet07 / noisy3), 0.233 / 0.100 (gtexlike 0.35), 0.300 / 0.200 (wide 0.05), 0.467 / 0.067 (wide
+  0.35). compass: `D_RHO_TESTED = False`; with `baseline=` the D_rho row carries `p_descriptive` and a descriptive
+  verdict, outside the Holm family, and the arrangement between the arms is read as without a baseline. Ported claims
+  resting on D_rho (4.2 brain death, A317 / A379) report the A464 D_rho beside the original as descriptive.
 - **H464.4 per-arm weights: FAIL (a), (b); (c) holds; fallback (fixed weights and the flag).** psi raw p < 0.05 in 0.895
   of organ readings at gene noise 0.20 / 0.35 with per-arm weights (fixed 0.919) and 0.296 at depth 2e6 / 2e5 (fixed
   0.347); "quieter" 0.067 (fixed 0.071). Null check at equal noise: every rate within 0.005 of fixed weights. The flag
@@ -12136,4 +12145,15 @@ Details and tables: `docs/READOUT_CONSISTENCY_2026-12-03.md` §7.
   have little power in designs of this size.
 - Code: clocksync stage A a03f0d0; stage B (guard, coverage flag, Welch Q, reliability gate, per-arm weights switch,
   stratified exposure) in the stage B commit. Harness: `exploratory/A464_compass_audit_fixes/scripts/h464_*.py`.
-<!-- src: paper/exploratory/A464_compass_audit_fixes/output/{h464_1,h464_2,h464_3/b,h464_4,h464_6,h464_6b}/{rates.csv,summary.txt}, h464_4/flag_summary.txt; reference_run.py --compare before afterA1 -->
+- **H464.7 gene-set rule at gene noise 0.35 (report, no pass / fail; 30 cohorts per scenario, 120 donors, hospital
+  hours).** Per-compartment calls (rule R2, compass's rule) are rare in every scenario, true changes included:
+  epithelial amplitude x 0.6 called on volume in 0.067 (raw p < 0.05: 0.200) and a 2 h shift on offset in 0.033 (raw
+  0.200); x 0.8 in 0.000. The estimates are unbiased (median log z2 ratio -1.131 at x 0.6; offset -1.775 h at 2 h), but
+  the null SDs are 2-3 times those of the earlier calibration (`compass_2026-12-03/output/gene_set_rule`, lower gene
+  noise: volume 0.817 vs 0.341, offset 1.531 vs 0.689 h at x 0.6; R2 power there 0.633 for x 0.6 on volume, 0.667 for
+  2 h on offset). False calls (R2): null <= 0.033 on every axis; broad 0.033; pulse 0.167 on the epithelial own noise
+  (> 0.10: a known limit; the pulse loads PER1, PER2, NR1D1). H464.5 wording on these cells: d* called in 1 of 30
+  quiet06 cohorts ("lower amplitude") and 1 of 30 broad ("more own noise"), never "detached"; "steady" in 0 of 360
+  readings, as expected at this noise. Reading: at GTEx-like gene noise, a 120-donor two-arm design detects a single
+  compartment's change only when it is large; null results need their printed limit.
+<!-- src: paper/exploratory/A464_compass_audit_fixes/output/{h464_1,h464_2,h464_3/a,h464_3/b,h464_4,h464_6,h464_6b}/{rates.csv,summary.txt}, h464_7/gene_set_rule/{rates.csv,wording.csv,draws.csv.gz}, h464_4/flag_summary.txt; reference_run.py --compare before afterA1 -->
