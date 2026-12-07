@@ -15611,6 +15611,26 @@ If no cancer is decidable, stage B is not run and H468.1 is reported not decidab
 that runs at a phase not set by the patient (detached)". H468.1 nowhere, with stage-A power: "the cancer cells' clock-shaped
 covariation is not shown to spread round the day; one clock-shaped axis (a regulator of clock genes, or clustered phases)
 is not excluded". Never "no clock" from a failed test.
+**WITHDRAWN before stage A (2026-12-07, user: "for the one axis we already tried this and at hospital hours an arc is too similar to a single axis"; "why couldn't we call this detached ... a clock running but not with a coherent phase offset relative to the host time across patients").** Two-dimensionality is not part of the user's definition of detached, A446 found it not decidable here and the scout shows little power at realistic sizes. Nothing of A468 was computed on real data. Replaced by A469 (a per-compartment "detached" reading in compass).
 **Code.** `A468_detached_cancer/scripts/{scout.py, a468.py}`; the in-plane statistic and its one-axis null go into
 `clocksync` (`Dataset.own_rhythm`: minor-axis statistic, random-acrophase planes, one-axis parametric null) with unit
 tests before stage A. Outputs `output/{design,score}/`, aggregates only.
+
+## A469 (2026-12-07, user: "why couldn't we call this detached, I think the word fit quite well what we see no? A clock running but not with a coherent phase offset relative to the host time across patients?", after withdrawing A468; software calibration only, **no real data are scored under A469**; **NOT BLIND**: A441 / A440 / A446 (cancer cells: clock-shaped C, |z|^2 near 0, one axis not excluded), A467, the A468 scout; **BLIND**: every reading word on the registered seeds): can compass's per-compartment reading call a compartment "detached" (a clock of its own, without a consistent offset from the host across persons)?
+
+**Rule (compass reading, stage 3; non-anchors).** "detached" when (i) the pattern test calls the compartment
+clock-shaped (signed coherence C, BH p < 0.05) and above the companion gene sets, and (ii) its coupling to the host has a
+95 % upper bound (`coupling_hi`) < 0.30. Printed with the word: "a clock-shaped variation between persons without a
+consistent offset from the host; whether it spreads round the day or lies along one clock-shaped axis is not decided
+(A446)". Otherwise no word is added. Contrasts (stage 4) keep the A467 component listing.
+**Cohorts.** H464.7 / A466 design (three stromal anchors, a T cell and a target; 08-18 h, depth 2e6, gene noise 0.35,
+1,500 non-clock genes, every clock x 2.5), n = 20, 40 and 70 donors, seeds 0-29 per cell. Target: detached clock at the
+anchors' amplitude x 1 and x 0.5 (`phase_sd_h` 12 h: phases spread round the day); partly scattered (z x 1, phase sd
+3 h); coupled (A466 target); weakly coupled (own noise x 10); no clock (amplitude 0); a one-axis non-clock regulator of the
+clock genes (E-box targets +1, ARNTL / NPAS2 / CLOCK / CRY1 / RORA -1, donor SD 0.5) on a clock-free target. compass
+fast mode.
+**H469.1.** Pass: "detached" in <= 0.05 of data sets in each of coupled, weakly coupled, partly scattered and no clock,
+at every n. Reported (not gating): call rate of the detached clocks (power) per n and amplitude, and of the one-axis
+regulator (the printed limit). **Fallback.** Fail: the reading prints C, its p and coupling_hi side by side without the
+word.
+**Code.** `A469_detached_reading/scripts/a469.py`; compass change with a unit test before the run. Outputs `output/`.
