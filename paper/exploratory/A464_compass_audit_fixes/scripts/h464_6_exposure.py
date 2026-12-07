@@ -18,7 +18,12 @@ Trends: `Dataset.covariate("dose", n_null, seed, blocks)` (dose centred at its m
 permutation floor is replaced by the normal approximation of z); BH over compartments x estimands per cohort; a call is
 BH p < 0.05. Compartments: the anchors are hosts of one another; all six are read as compass does.
 
+Design b (H464.6b, registered after H464.6 read as uninformative: its covariate lowered every compartment, the
+anchors included, which relative amplitudes do not see, and its planted effect had no power): the covariate and the
+exposure act on the three non-anchor compartments only; cov == high x 0.5; exposure x 1.0 / 0.8 / 0.6 / 0.4.
+
     python h464_6_exposure.py --reps 20 --null 200 --jobs 4
+    python h464_6_exposure.py --design b --reps 30 --null 200 --jobs 6   ->  output/h464_6b/
     python h464_6_exposure.py --smoke       (one cohort per scenario, 30 permutations)
 Outputs: output/h464_6/{draws.csv, rates.csv, summary.txt}
 """
@@ -61,6 +66,11 @@ def spearman(counts):
     return float(spearmanr(dose, cov)[0])
 
 
+def f_anchor(f_cov):
+    """Covariate factor on the anchors: all compartments in design a, none in design b."""
+    return 1.0 if DESIGN == "b" else f_cov
+
+
 def cohort(seed, counts, cov_amp, expo_amp, tau):
     """Groups (dose j, cov l) simulated as arms; returns (table, donors with dose and cov)."""
     parts = []
@@ -70,7 +80,7 @@ def cohort(seed, counts, cov_amp, expo_amp, tau):
             if n == 0:
                 continue
             f_cov = cov_amp if COVS[l] == "high" else 1.0
-            comp = lambda amp, anchor=False: amp * f_cov * (1.0 if anchor else expo_amp[j])
+            comp = lambda amp, anchor=False: amp * (f_anchor(f_cov) if anchor else f_cov * expo_amp[j])
             comps = {"fibroblast": Compartment(comp(1.0, True), 0.05, mesor_sd=0),
                      "endothelial cell": Compartment(comp(0.9, True) * np.exp(0.3j), 0.05, mesor_sd=0),
                      "pericyte": Compartment(comp(0.8, True), 0.08, mesor_sd=0),
@@ -108,12 +118,21 @@ SCENARIOS = {  # name: (counts, cov amplitude, exposure amplitudes, [readings: s
     "power": (CONF, 1.0, EXPO_AMP, (False, True)),
     "power_unconfounded": (FLAT, 1.0, EXPO_AMP, (True,)),
 }
+EXPO_AMP_B = (1.0, 0.8, 0.6, 0.4)
+SCENARIOS_B = {
+    "confounded_null": (CONF, 0.5, (1.0,) * 4, (False, True)),
+    "power": (CONF, 1.0, EXPO_AMP_B, (False, True)),
+    "power_unconfounded": (FLAT, 1.0, EXPO_AMP_B, (True,)),
+}
+DESIGN = "a"
 
 
-def one(scen, seed, null, tau):
+def one(scen, seed, null, tau, design="a"):
+    global DESIGN
     limit_threads(1)
+    DESIGN = design  # workers re-import the module
     t0 = time.time()
-    counts, cov_amp, expo, reads = SCENARIOS[scen]
+    counts, cov_amp, expo, reads = (SCENARIOS_B if design == "b" else SCENARIOS)[scen]
     out = []
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
@@ -181,16 +200,20 @@ def main():
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--tau", type=float, default=0.35)
     ap.add_argument("--smoke", action="store_true")
+    ap.add_argument("--design", choices=("a", "b"), default="a")
     a = ap.parse_args()
-    out = OUT
+    global DESIGN
+    DESIGN = a.design
+    out = OUT if a.design == "a" else OUT.with_name("h464_6b")
     if a.smoke:
-        a.reps, a.null, out = 1, 30, OUT.with_name("h464_6_smoke")
+        a.reps, a.null, out = 1, 30, out.with_name(out.name + "_smoke")
     out.mkdir(parents=True, exist_ok=True)
     spear = spearman(CONF)
     print(f"Spearman(cov, dose) confounded design {spear:.2f}", flush=True)
     jobs = [(s, r) for s in SCENARIOS for r in range(a.reps)]
     parts, t0 = [], time.time()
-    gen = Parallel(n_jobs=a.jobs, return_as="generator_unordered")(delayed(one)(s, r, a.null, a.tau) for s, r in jobs)
+    gen = Parallel(n_jobs=a.jobs, return_as="generator_unordered")(delayed(one)(s, r, a.null, a.tau, a.design)
+                                                                    for s, r in jobs)
     for i, d in enumerate(gen, 1):
         parts.append(d)
         print(f"[{time.time() - t0:6.0f}s] {i}/{len(jobs)} {d.scenario.iloc[0]} seed {d.seed.iloc[0]} "

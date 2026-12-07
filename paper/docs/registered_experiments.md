@@ -15392,3 +15392,18 @@ worker-hours. Long runs through `paper/common/run.sh`, at most 6 workers.
   per arm).* (a) `rho_perm` 100 instead of 200 (smallest p 0.0099); (b) `rho_perm` 50 (smallest p 0.020, enough to call
   at 0.05). The reliability bound is clipped to [0, 1] (Spearman-Brown diverges as r -> -1; unclipped bounds reached
   -2 at pure noise in the smoke test).
+
+**A464 H464.6b (2026-12-07, after H464.6 was scored; NOT BLIND to H464.6, blind to every H464.6b statistic).** H464.6
+met its rules but cannot inform them: its covariate lowered every compartment, the anchors included, and relative
+amplitudes do not see a body-wide change (unstratified false-call rate 0.000, so there was no confound to remove), and
+its planted exposure effect (x 0.7 at the top dose) had no power in any reading (0 of 20 per compartment). Design b
+(`h464_6_exposure.py --design b`, same counts, seeds, estimands, BH and calls): the covariate and the exposure act on
+the three non-anchor compartments only; cov == high x 0.5 amplitude (confounded null); exposure x 1.0 / 0.8 / 0.6 / 0.4
+by dose (power, power_unconfounded). 30 cohorts per cell, 200 permutations, gene noise 0.35.
+- Informative only if (i) the unstratified reading of the confounded null has a false-call rate > 0.05 in at least one
+  compartment-estimand reading (a confound to remove) and (ii) the unconfounded power on locked_amp, mean over the
+  three non-anchor compartments, is >= 0.30.
+- Pass: stratified false calls <= 0.05 in every reading; stratified power within 0.10 of the unconfounded power.
+- Readings: informative and pass: stratified exposure trends confirmed as the compass default. Informative and fail:
+  fallback of H464.6 (report covariate-exposure correlations, flag |rho| > 0.3). Not informative: stratification
+  stays the default as "not calibrated" in the docstring, and the |rho| > 0.3 flag is added beside it.
