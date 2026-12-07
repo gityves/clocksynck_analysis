@@ -165,6 +165,14 @@ the order test. H464.7: at gene noise 0.35 a 120-donor design rarely calls a sin
 per-compartment nulls need their limits, and body-wide S comparisons need arms sampled over the same hours. Not done:
 run-context refactor (#13, partial), warm-started gene-set hosts; new manifestations (#16) not registered.
 
+**A465 / A466 (2026-12-07).** H464.7's simulated clock was barely above gene noise (couplings 0.04-0.21 against the
+GTEx median 0.675); at GTEx-like strength (A466) amplitude x 0.6 is called in 1.00 and a 2 h shift in 0.97, and the
+printed limits hold (conservative). Body-wide amplitude (A465): with `times=` a timed host amplitude without
+window-driven false calls; untimed only when both arms are sampled round the clock, else "absolute amplitude not
+determinable". A "phase spread" flag names what needs equal spread. Fast mode re-profiled: 637 s on 3 workers for the
+audit cohort (2,500 s before stage A). Next (user, 2026-12-07): naming, tutorials and a skill decided with the user;
+the user ports some results to test ease of use.
+
 ## Proposed order
 0. F1 decision; F2 from the parallel agent.
 1. A1, A2, A3, A5, A13: the systemic-state and lesion figures (3.3, 4.1-4.6) and 3.1, 2.3.
