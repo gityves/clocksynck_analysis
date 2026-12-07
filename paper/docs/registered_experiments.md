@@ -15518,3 +15518,45 @@ spiked, and null (m = 0) rates <= 0.10. Axes that fail are written into the comp
 strength.
 **Readings.** The compass docstring's "Known limits" paragraph is rewritten with both regimes: GTEx-like strength
 (A466) and a weak clock (H464.7, coupling about 0.1-0.2), so that a user can place a design by its fitted coupling.
+
+## A467 (2026-12-07, user: "a detached clock runs but with random offsets across patients, whereas more noise would be at the same phase but with more variability between patients ... quieter and detached would be actually the most likely outcome ... it would be good to be able to call both if both are present. Yes go for A467"; software calibration only, **no real data are scored under A467**; **NOT BLIND**: A464 H464.5 / A466 wording outputs, the design scout below; **BLIND**: every call and word of the new rule on the registered seeds): can compass word a coupling (d*) loss by its mechanism: lower amplitude, detachment (phase scatter), more own noise, or detachment with a quieter clock?
+
+**Why.** compass words a d* drop "detached" when own noise is called up (A464 H464.5), which is the signature of
+additive noise; a detached clock (full amplitude in each person, offset from the host at random) was never simulated.
+In the clock plane, phase scatter delta (sd sigma) lowers the host-locked amplitude z2 by (E cos delta)^2 and moves that
+variance into psi, keeping the loudness L = z2 V0 + 2 psi (the compartment's clock-plane variance at the common
+spread); additive noise raises psi and L and leaves z2; an amplitude loss lowers z2 and L and leaves psi.
+
+**Design scout (2026-12-07, before this entry, design only; seeds 9200-9207, 8 cohorts per cell, the cohort below;
+`clocksync.simulate` gains `Compartment.phase_sd_h`, off by default).** Median d* / log z2 ratio: null -0.003 / -0.04;
+phase scatter 2 h -0.225 / -0.25, 3 h -0.379 / -0.55; psi x 10 -0.255 / -0.13, psi x 20 -0.356 / -0.13. Residual-shape
+statistics (tangential vs radial residual variance, slope of the squared residual on the predicted radius) were too
+noisy at 60 donors per arm (SD 0.3-0.6 against effects of about 0.1): not used.
+
+**Rule (compass `_call_word`, coupling axis; components by raw permutation p < 0.05 on the same permutations).**
+Contrast adds the loudness ratio `log_loud_ratio` = log(L_case / L_ref) with its permutation p `p_log_loud`. For a d*
+call down: z2 down and psi up -> "detached", "detached and quieter" when L is also called down, "detached (more own
+noise)" when L is called up; z2 down only -> "less coupled (lower amplitude)"; psi up only -> "less coupled (more own
+noise)"; neither -> "less coupled (neither: host spread)". d* up: "more coupled" with its components, as now. The
+body-wide d* wording is not changed by A467.
+
+**Cohorts.** H464.7 / A466 cohort (three stromal anchors, a T cell, the target "epithelial"; 120 donors, 60 + 60,
+08-18 h, depth 2e6, gene noise 0.35 for clock and 1,500 non-clock genes, every clock x 2.5 as A466). Seeds 0-29 per
+scenario. Stage 4 as compass fast mode on the clock and the gene sets (`_contrast`, `_contrast_sets`, `_classify`:
+500 permutations, 20 + 20 sets x 30 permutations, BH tier). Target's case arm:
+
+| scenario | change | correct word of a d* call |
+|---|---|---|
+| null | none | (any d* call is false) |
+| amp06 | z x 0.6 | less coupled (lower amplitude) |
+| jitter2 / jitter3 | phase sd 2 h / 3 h | detached (any of its three forms) |
+| detach_quiet | phase sd 3 h and z x 0.7 | detached and quieter |
+| noise10 / noise20 | psi x 10 / x 20 | less coupled (more own noise) |
+| broad | H464.7 broad programme (every gene, donor sd 0.35) | less coupled (more own noise) |
+
+**H467.1.** Pass: (a) in every scenario with >= 5 d* calls on the target, the correct word in >= 0.70 of them; (b) any
+"detached" word in <= 0.10 of the d* calls in amp06, noise10, noise20 and broad; (c) d* calls in null <= 0.10.
+Reported: d* call rate per scenario (power), the word distribution, the components' call rates.
+**Fallback.** (a) or (b) fails: the coupling call lists its components (z2, psi, L, each with direction and p) without
+a combined word, and "detached" is not used; if only detach_quiet fails (a), "detached and quieter" is replaced by the
+two words "detached" + "quieter (loudness)" reported side by side.
