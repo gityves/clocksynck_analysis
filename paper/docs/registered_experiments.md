@@ -15407,3 +15407,69 @@ by dose (power, power_unconfounded). 30 cohorts per cell, 200 permutations, gene
 - Readings: informative and pass: stratified exposure trends confirmed as the compass default. Informative and fail:
   fallback of H464.6 (report covariate-exposure correlations, flag |rho| > 0.3). Not informative: stratification
   stays the default as "not calibrated" in the docstring, and the |rho| > 0.3 flag is added beside it.
+
+## A465 (2026-12-07, user, after A464 H464.2: "maybe we can find something that works during the hospital hours? If we can't or if it does not work for lower spread just flagging that absolute values of the compartment can't be determined with low phase spread"; software calibration only, **no real data are scored under A465**; **NOT BLIND**: every A464 output, the design scout below; **BLIND**: every statistic of the timed body amplitude and of the gated shared rhythm on the registered seeds): can `clocksync.compass` call a body-wide amplitude change between two arms (1) when sampling times are recorded, (2) without times when both arms cover the day, and say otherwise that absolute amplitudes cannot be determined?
+
+**Why.** Under the A464 fallback, the shared rhythm S = z2 V (absolute amplitude over the compartments) reads "needs
+equal coverage" when the arms' host spreads differ > 1.5-fold, which also hides a true body-wide amplitude loss (x 0.5
+in every compartment lowered V 4.7-fold), and it still calls "quieter" in 0.211 of cohorts sampled 11-15 h against
+08-18 h (V 1.3-fold, below the flag). Relative amplitudes (z2) do not see a body-wide change.
+
+**Design scout (2026-12-07, before this entry; design only, NOT BLIND; `exploratory/A465_body_amplitude/scripts/scout.py`,
+`output/scout/`; 12 cohorts per cell, seeds 0-11, 60 + 60 donors, control 08-18 h, case 08-18 / 10-16 / 11-15 / 0-24 h,
+case amplitude x 1 or x 0.7 in every compartment, gene noise 0.35).**
+- Absolute amplitude from the arc's curvature (span from the per-arm host anisotropy under a uniform arc, amplitude =
+  V / (1 - sinc^2(span / 2))) is unusable: SD of its log case / control ratio 7.1-11.7 per cell with gene noise in the
+  measurement covariance (`scout_estimate.csv`). Not pursued.
+- The gene-noise floor attenuates V: at equal windows and x 0.7 (truth log V ratio -0.71) the median was -0.30 with
+  the default noise model and -0.78 with gene noise in the measurement covariance (`extra_poisson="estimate"`).
+- Per-arm anisotropy (deconvolved host covariance, gene noise included) below 0.35 in 0.79 of 0-24 h case arms, 0.17
+  of 08-18 h case arms, 0.00 of 08-18 h control arms, 0.04 of 10-16 h and 0.08 of 11-15 h arms. Within hospital hours
+  the windows are not separable by shape (case minus control anisotropy, 10-90 %: -0.46 to 0.39 at 10-16 h against
+  -0.34 to 0.22 at equal windows). Hence: with times, a timed estimate (H465.1); without times, a gate that lets S
+  speak only when both arms cover the day (H465.2), the threshold 0.35 taken from this scout.
+
+**Common design.** Harness `exploratory/A465_body_amplitude/scripts/h465_body.py`, the A464 H464.2 design (three
+stromal anchors, seven organs, 60 + 60 donors, depth 2e6, gene noise 0.35, simulator jitter 1 h, clock statistic only,
+no gene sets), 500 label permutations, 100 bootstraps, 30 cohorts per cell, **seeds 1000-1029** (the scout used 0-11).
+Recorded time of a donor = its sampling-window draw (the simulator's internal phase adds the 1 h jitter to it).
+Cells (control window, case window, case amplitude factor in every compartment):
+
+| cell | control | case | amplitude |
+|---|---|---|---|
+| null_same | 08-18 | 08-18 | 1 |
+| null_mid | 08-18 | 10-16 | 1 |
+| null_narrow | 08-18 | 11-15 | 1 |
+| null_daynight | 0-24 | 08-18 | 1 |
+| null_round | 0-24 | 0-24 | 1 |
+| power_quiet07 | 08-18 | 08-18 | 0.7 |
+| power_quiet07_wide | 08-18 | 0-24 | 0.7 |
+| power_quiet07_round | 0-24 | 0-24 | 0.7 |
+
+A body statistic is called when its Holm-adjusted p over the four body-wide statistics (shared rhythm or its
+replacement, own noise, d*, joint offsets; as H464.2) is < 0.05; "false call" = called in a null cell.
+
+**H465.1 timed body amplitude.** With recorded times: on the pooled host (compass anchors, default noise model), each
+arm's host posterior under its own prior (`_core.host.arm_posterior`, as the contrast's `host_prior="arm"`) is regressed
+on (1, cos wt, sin wt) of the recorded times; B = log(|a_case|^2 / |a_control|^2), a_g the complex coefficient. Null:
+labels permuted within the permutation blocks, times kept with their donors, host fixed; p two-sided, z = B / null
+SD. In compass (`times=` given): a row "body amplitude (timed)" ("quieter" / "louder"; steady within the volume margin
+on log |a|^2, else undecided) in the Holm family in place of the shared rhythm, whose p moves to `p_descriptive`.
+- Pass: (a) false calls <= 0.10 (<= 3 of 30) in every null cell; (b) power in power_quiet07 >= 0.80 x the power of
+  the untimed S (Holm over its own four) in the same cohorts. Reported: power in power_quiet07_wide and
+  power_quiet07_round, direction of the calls.
+- Fail: no timed row; recorded times serve only the stage-6 check, as now.
+
+**H465.2 untimed coverage gate.** Per arm, the anisotropy (lambda1 - lambda2) / (lambda1 + lambda2) of the deconvolved
+host covariance (covariance of the unshrunk anchor estimates minus their mean measurement covariance, from a host fitted
+with gene noise in the measurement covariance, `extra_poisson="estimate"`). Gate: both arms < 0.35. Without times, S is
+read as now (no spread flag) when the gate passes; otherwise S reads "absolute amplitude not determinable: phase spread
+too low to separate a body-wide amplitude change from the sampling window (pass sampling times)", with its p moved to
+`p_descriptive` (out of the Holm family).
+- Pass: (a) gated false S calls (gate passed and S called) <= 0.10 in every null cell; (b) gated power in
+  power_quiet07_round >= 0.5 x the ungated power there. Reported: the gate's pass rate per cell.
+- Fail: S is never called without times; it always reads "absolute amplitude not determinable without sampling times"
+  (descriptive, out of the family).
+
+**Not changed.** The joint offset distance keeps its A464 form (studentised, with the spread flag). Relative amplitudes
+(per-compartment volume axis) are unaffected.
