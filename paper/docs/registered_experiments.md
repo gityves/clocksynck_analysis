@@ -15479,3 +15479,14 @@ sin wt) to the host plane is fitted by least squares per arm (orientation-free);
 R the residual covariance (n - 3 degrees of freedom) and C the (cos, sin) block of (X'X)^-1: the noise term, which grows
 as the window narrows, is removed (floored at 1e-6 of the pooled host spread). Permutations are plain (no blocks) in
 the harness, which has no strata.
+
+**A465 pre-scoring change to H465.1 (2026-12-07; after the harness smoke run and a diagnostic on seeds 9000-9003, not
+the registered seeds; no registered statistic computed).** The diagnostic (per arm: raw squared amplitude, noise term,
+host variance) showed that at 11-15 h the noise term (4.9-7.3) exceeds the raw squared amplitude (2.1-6.4), against
+0.03-0.22 at 08-18 h: a 4 h window does not determine the 24 h amplitude, and a label permutation, which mixes the
+arms' windows, does not carry that arm's imprecision. H465.1 is therefore tested studentised, as the joint offset
+distance: z = (a_case^2 - a_control^2) / sqrt(v_case + v_control), v_g the variance of the debiased a_g^2 over 100
+donor bootstraps within the arm (host fixed, each arm's posterior recomputed); p from the same z over the label
+permutations (each permuted arm bootstrapped alike), two-sided. B = log ratio stays the reported estimate (descriptive);
+"steady" when the 95 % interval of B from the arm bootstraps lies within the volume margin. Cells, seeds, rules and
+fallback unchanged.
