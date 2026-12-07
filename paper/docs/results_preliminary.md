@@ -12258,3 +12258,58 @@ Details and tables: `docs/READOUT_CONSISTENCY_2026-12-03.md` §7.
   prints with it that a one-axis regulator of the clock genes reads the same; `pattern_C` / `pattern_p_adj` stay in the
   reading. Labelled post hoc wherever the word is used.
 <!-- src: paper/exploratory/A469_detached_reading/output/{summary.txt,rates.csv,calls.csv} -->
+
+## A470 (scored 2026-12-07; consistency check, NOT BLIND, not a new claim): compass reproduces most summary-slide results and the positive controls; 15 registered checks agree, 2 do not (E1 timed run: wording; E3 "detached" outside LUAD), 2 not testable or not run (C1 companions; E5 for five of seven conditions); five compass defects fixed with tests on the way
+
+Fast mode, seed 0, 3 workers per run, public API. Every number below is from `A470_compass_port_check/output/report.csv`
+(aggregates only; GTEx tables stay local). "proxy" = estimate +- 1.96 x permutation-null SD, or a Wald interval backed out
+of the printed p, chosen after the first run because compass prints no interval for per-compartment contrasts and the
+paired core-loop offset (post hoc).
+
+| # | old | compass (interval) | agrees |
+|---|---|---|---|
+| C1 liver d*, Bmal1 KO | -0.287 | -0.318 (proxy -0.477 to -0.159), less coupled | yes |
+| C1 WAT / Lung companions | about 0 | not read (two anchors leave no host); free host d* -0.068 / -0.051, but called louder + noisier + shifted (the KO liver enters their host) | not testable |
+| C2 liver shift, day feeding | 8.82 h | +9.57 h (proxy 8.17-10.97), shifted | yes |
+| C3 offsets vs timed truth, 40 tissues, 08-18 h | r 0.945 | r 0.925 (0.845-0.970); median error 0.38 h; log2 amplitude r 0.869 (old 0.976) | yes |
+| E1 (a) body shared rhythm, ventilated / fast | -0.625 (A412 dS) | -0.634 (-0.972 to -0.295): "quieter" untimed (Holm 0.008); with `times` printed "descriptive" | yes untimed; no timed run (wording) |
+| E1 (b) body own noise | kappa -0.054 | +0.087 (-0.089 to 0.262), steady | yes |
+| E1 (c) no organ louder / noisier | none | none; Brain Cortex and Thyroid quieter | yes |
+| E2a lymphocytes clock-shaped above gene sets (9 atlases) | 2 of 9 (p < 0.05) | 0 of 9 (heart and breast lymphocytes clock-shaped, not above gene sets); stroma 8 of 9 | yes |
+| E2b fetal heart / lung / liver | C 0.032 / 0.530 / 0.583 | C -0.053 not detected (bound 0.75 global units) / 0.575 / 0.490 clock-shaped | yes |
+| E3 (a) pooled C cancer cells | 0.432 | 0.419 (proxy 0.267-0.597; 15 cancers, 603 patients); fibroblasts 0.806 | yes |
+| E3 (b) "detached" outside LUAD | z2 near 0 | 1 of 8 clock-shaped non-LUAD cancers (STAD) | no |
+| E3 (c) LUAD not detached | aligned | not detached (c upper 0.41) | yes |
+| E4 psoriasis core-loop offset (GSE154200) | -1.00 h | -0.97 h (proxy -1.71 to -0.23), later; 14 genes -1.448 (-2.105 to -0.791), old -1.453 | yes |
+| C4 colon / aorta pair error, slope | 0.31 h, 1.005 / 0.30 h, 1.04 | 0.22 h, 0.938 (43 pairs) / 0.11 h, 1.085 (6 pairs) | yes |
+| E5 T2D | steady | no module or body call | yes |
+| E5 obesity | not equivalent (A450) | no tissue steady; but organ order "reordered" (rho 0.60, p 0.0196, above both gene-set families) | yes (registered criterion); reordered call open |
+| E5 hypertension, IHD, COPD, depression, smoking | steady | not run (machine time) | - |
+| E6 brain death D_rho | 0.621 | +0.810 (p 0.059), descriptive | reported |
+
+**Triage of the disagreements.**
+- E1 timed run (step 2, intentional A465): with `times`, compass tests the timed body amplitude instead of the untimed
+  shared rhythm; the untimed run gives the registered call. The timed row reads log -3.58 (-12.8 to -1.81), not
+  plausible as an amplitude: in Hardy 0 donors the time of death no longer aligns with the host (A314), so the timed
+  test confounds misaligned times with amplitude. compass does not check that times carry phase in both arms (open item).
+- E3 (b) (step 1 + 2): design and the A469 rule. The word needs, per cancer, a pattern above gene sets and a coupling
+  upper bound < 0.30. The large cancers with low coupling (BRCA, COAD, OV: c upper 0.13-0.17) show no per-cancer pattern
+  above gene sets; the clock-shaped ones (ESCA, CESC, KIRC, LIHC, PAAD, THCA, lung_mixed) have upper bounds 0.35-0.83 at
+  16-67 patients. The old result is pooled across cancers (A441) and used split halves with a leave-one-out host (A440);
+  compass has no pooled reading of the pattern or the word. Not a compass bug; the slide's "detached" is not reproduced
+  per cancer at these sizes. Also a design difference: the A441 cache holds tumour fibroblasts only, which compass cannot
+  use as a host (1 anchor); E3 was rerun on the A401 pool with fibroblast, endothelial and mural anchors.
+- E5 obesity "reordered": not registered (the A379 arrangement test was steady for obesity); single arrangement test,
+  not triaged yet.
+
+**compass defects found and fixed (clocksync, each with a test).** Missing or partly measured clock gene stopped every run
+(7af3ec1, committed by the parallel session); float32 counts crashed the contamination stage (d8b0d2b); a sample-level
+covariate (RIN) of a pseudobulk table was dropped when a donors table was given (9270911). **Open (not fixed):** a table's
+`stratum` column is used silently, with no check that groups are nested in strata (the A111 builds have stratum = arm);
+one anchor gives either a silent stop at the gate or a ValueError; two anchors leave both unread; no interval for
+per-compartment contrasts or the paired core-loop offset; one failed matched gene-set fit (of 20 in fast mode) makes the
+body rows' gene-set threshold and limits infinite while the verdict still reads "steady"; `anchors="auto"` on GTEx tissue
+names picks basal ganglia and the GE junction; compass needs >= 2 compartments per donor even for the per-organ pattern
+(117 of 155 fetuses unusable); fast mode on GTEx takes 25-64 min per run (README: 11 min at 30 x 150). Full list:
+`output/friction.csv` (20 rows).
+<!-- src: paper/exploratory/A470_compass_port_check/output/{report.csv,friction.csv,timing.csv,e3_per_cancer.csv,*/summary.txt} -->
