@@ -15746,3 +15746,19 @@ With a shared non-clock signal, the pairing rule keeps the coupled compartments 
 failure mode in a new form); adding a per-pair clock-shape test (acrophase null, `clock_shape=True`) refuses detached
 compartments but finds no anchor set once the signal reaches the clock's size (fallback: free host, flagged). Which
 edge rule stage 1 uses is put to the user before any real data are read.
+
+**A471 stage-0b note (2026-12-08, user: "Yes but also add a hospital hour check"; written before these simulations run;
+no real data read).** Two more edge tests join the comparison, all in `coherent_set(edges=...)`: "rotation" (the
+conformal minus the anticonformal part of the pair's 2 x 2 clock-plane cross-covariance, pairing null; coupled clocks
+share a rotation, a one-direction non-clock factor loads both parts equally) and "companion" (pairing test and the
+clock pair's pairing z above 100 expression-matched non-clock gene sets, `pairwise.companions`, same permutations).
+**Simulation.** As stage 0, with 200 non-clock genes (zero clock amplitude) added to the simulated table; the
+donor-level non-clock signal is a random loading on all 214 genes, carried by every compartment, sd 0 / 0.15 / 0.3 /
+0.45 / 0.6; two sampling designs: full day, and hospital hours (`simulate` window 08-18 h, jitter 1 h); 20 seeds x
+20 folds per cell; edges pairing / shape / rotation / companion.
+**Pass (per edge rule; fixed now).** In both designs: at sd <= 0.3, every coupled compartment selected in >= 0.9 of
+folds (>= 0.8 in hospital hours, where the arc lowers power) and every detached or non-clock compartment in <= 0.1;
+at sd 0.45 and 0.6, no detached or non-clock compartment in > 0.1 (losing the coupled ones there is allowed: "no
+anchor" is a safe failure). **Decision.** Stage 1 uses the passing rule as primary (several: the one with the highest
+mean coupled selection over all cells; none: stop, learned anchors stay, `crossfit` is a stability report only);
+the registered pairing rule is reported beside it.
