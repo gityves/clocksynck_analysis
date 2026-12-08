@@ -12487,6 +12487,18 @@ reads; `docs/anchors.md`. 77 tests pass.
   lung_ipf_hlca venous EC), PASS; B2 unchanged (Tabula Sapiens only); B4 unchanged. H474.1 stays FAIL on B2.
 - **Part C, columns named as cell-type annotations (post hoc, descriptive; compass reads the compartment column the
   user names):** test-2 recall 0.824 (941), false exclusion 0.016 (3,861); other annotation columns 0.642 / 0.048.
+- **B2 Tabula Sapiens diagnostic (post hoc, 2026-12-08; `output/b2_ts_diagnostic.{txt,csv}`, scripts
+  `b2_ts_diagnostic.py`, `b2_ts_floor.py`; n_boot 0, seed 0; 13 donors, 62 compartments).** Spearman c of the
+  non-anchors against the learned host: new host (33 anchors) 0.066, without the immune-organ cells (21) 0.182,
+  without myeloid cells (18) 0.676, without both (16) 0.178; no single anchor group explains the change. Noise floor:
+  the learned host refitted on 9 of its 12 anchors (8 random draws) reproduces its own couplings with median Spearman
+  0.00 (range -0.13 to 0.85); the new host on 25 of its 33, 0.82 (0.55-0.92); on 18 of 33, 0.32 (0.06-0.86). Host
+  stability (100 donor bootstraps) 0.75 learned, 0.79 new. Reading: at 13 donors the learned host's couplings are not
+  reproducible under the loss of a few anchors, so B2's comparison with it cannot reach 0.90 on this atlas; the B2
+  failure is a property of the reference on Tabula Sapiens, not evidence that the new host is wrong. Not a re-score:
+  H474.1 stays FAIL as registered.
+- **`Dataset(anchors="auto")` (user, 2026-12-08, ease of use):** now the compass name rule without the data checks;
+  `anchors="paper"` keeps the fixed rule for reproducing earlier results (clocksync CHANGELOG).
 
 **Part C (CELLxGENE, 2,296 datasets; `c_{dev,test1,test2}_summary.csv`).** Truth from the curated term's ontology
 ancestry; author annotation columns only (implementation note 2).
