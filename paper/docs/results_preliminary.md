@@ -12349,3 +12349,28 @@ compartment, coupled / detached / non-clock:
 - **Kept:** `coherent_set` / `crossfit` in clocksync (edge options pairing, shape, rotation, companion, plus the two
   post hoc companion forms), as an anchor-stability report: how often each compartment would be selected.
 <!-- src: paper/exploratory/A471_crossfit_anchors/output/code_check_{pairing,shape}.csv, code_check_edges.csv, code_check_edges_pass.csv -->
+
+## A472 Part B (scored 2026-12-08; no clock statistic): marker genes do not assign anchor families precisely enough to replace names (H472.1 FAIL: precision 0.921, recall 1.000); registered consequence: names stay the route, the family table is always printed, too few recognised anchors stop the run with an editable family CSV
+
+12 healthy genome-wide atlases (A281 list), 130 compartments; `anchors.marker_families` (min z 1.0) against the curated
+family of each harmonised class.
+
+| family | curated | called | precision | recall |
+|---|---|---|---|---|
+| anchor families pooled (fibroblast_stromal, endothelial, mural) | 35 | 38 | 0.921 | 1.000 |
+| fibroblast_stromal | 13 | 14 | 0.857 | 0.923 |
+| endothelial | 15 | 15 | 1.000 | 1.000 |
+| mural | 7 | 9 | 0.778 | 1.000 |
+| myeloid | 20 | 16 | 1.000 | 0.800 |
+| lymphocyte | 38 | 13 | 1.000 | 0.342 |
+| glia | 0 | 8 | 0.000 | - |
+
+- The three false anchor-family calls are cell types that express stromal markers: muscle progenitors
+  (fibroblast_stromal), trabecular-meshwork muscle (mural) and the ileum glia_neuron class (fibroblast_stromal). Kidney
+  interstitial cells were called mural (counted correct for the pooled anchor families). 54 of 130 compartments stay
+  unassigned (21 of 38 lymphocyte classes).
+- Outside the anchor families the marker set is weak: the glia markers call AT1 cells, mast cells, NK cells and Tregs
+  glia (8 calls, none correct).
+- Reading: markers find every anchor compartment but also admit marker-sharing non-anchors; they can serve as a
+  second opinion that flags a disagreement, not as the assigning route (descriptive, not tested here).
+<!-- src: paper/exploratory/A472_anchor_check/output/b_markers_summary.csv, b_markers_calls.csv -->
