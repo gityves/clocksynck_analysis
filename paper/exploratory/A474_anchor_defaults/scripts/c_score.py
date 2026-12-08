@@ -10,7 +10,8 @@ lymph node, thymus, bone marrow); other tissues are neither. CNS datasets: every
 none (truth not CNS); mixed datasets are not scored.
 Calls: `anchors.exclusion` on all labels of one (dataset, column) together, as compass sees a dataset's
 compartments; CNS detection `anchors.cns_dataset(labels)` per (dataset, cell-type column), no tissue given.
-Units: unique (collection, label, kind); informative = not a bare cluster code (registered regex) and > 2 characters.
+Author columns: annotation columns only (<= 300 labels, >= 2 majority terms, <= 20 labels per term; A474
+implementation note). Units: unique (collection, label, kind); informative = not a bare cluster code (registered regex) and > 2 characters.
 Split: collections permuted with seed 474, dev 50 %, test1 25 %, test2 25 %. Test sets are read only with --confirm.
 
     python c_score.py --split dev [--confirm]
@@ -83,7 +84,13 @@ def main():
     lab = pd.read_csv(CORPUS, dtype=str, keep_default_na=False)
     for c in ("n_cells", "purity"):
         lab[c] = pd.to_numeric(lab[c], errors="coerce")
-    sp = split_of(lab.collection_id)
+    sp = split_of(lab.collection_id)  # on every collection of the corpus, before any filter
+    # annotation columns only (implementation note): the corpus builder also kept sample-ID, TCR and clonotype
+    # columns; an author column is scored when it has <= 300 labels, >= 2 majority terms, <= 20 labels per term
+    st = lab.groupby(["dataset_id", "column"]).agg(n=("label", "size"), terms=("majority_term", "nunique"))
+    ok = st.index[(st.n <= 300) & (st.terms >= 2) & (st.n / st.terms <= 20)]
+    author = lab.kind.isin(["cell_type", "tissue"])
+    lab = lab[~author | pd.MultiIndex.from_frame(lab[["dataset_id", "column"]]).isin(ok)]
     lab["split"] = lab.collection_id.map(sp)
     if a.split != "all":
         lab = lab[lab.split == a.split]
@@ -135,7 +142,7 @@ def main():
                 neg = h[h.truth == "other"]
                 s.append(dict(kind=kind, informative=inf, readout="false exclusion", value=neg.excluded.mean(),
                               n=len(neg)))
-    for kind, g in c.groupby("kind"):
+    for kind, g in c[c.n_labels >= 3].groupby("kind"):  # datasets with >= 3 labels (a host needs 3 anchors)
         s.append(dict(kind=kind, informative=True, readout="CNS dataset recall", value=g[g.truth == "cns"].called.mean(),
                       n=int((g.truth == "cns").sum())))
         s.append(dict(kind=kind, informative=True, readout="CNS dataset false call",

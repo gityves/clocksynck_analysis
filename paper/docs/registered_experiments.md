@@ -15958,3 +15958,28 @@ paper anchors (leave-one-study-out) are microglia and glia; the documentation te
 glial host. (e) Cancer targets are not in the A17 target registry (no `Target` loader): B1 reports their anchors
 from names only; the paper's cancer analyses use named anchors. (f) B2 "non-host compartments": compartments that are
 anchors in neither host.
+**A474 Part C implementation note 2 (2026-12-08, after the dev split, before test-1 is read; seen: dev only).**
+Dev (registered rules): author cell-type labels, recall of excluded truth 0.476 (5,712), false exclusion 0.028;
+curated names 1.000 / 0.043; author tissue labels CNS recall 0.186; CNS dataset recall 0.281 (author) / 0.732 (curated).
+Error classes on dev and the general rules adopted (none names a particular label):
+(a) **Corpus**: the builder kept non-annotation columns (sample and donor IDs, TCR CDR3 sequences and V/J segments,
+clonotypes, file names). An author column is scored only when it is an annotation column: <= 300 labels, >= 2
+majority terms, <= 20 labels per term (dev recall 0.745 on the remaining labels). Applied identically to test sets.
+(b) **Field abbreviations** (gdT, NKT, Treg, Tcm, LEC, Mega, Exc, Inh, Astro, Oligo): a token lexicon learned from the
+dev labels against their ontology truth (`clocksync/scripts/build_name_tokens.py`, `data/name_tokens.csv`): tokens
+split at non-alphanumerics, case changes and letter-digit changes; kept when precision >= 0.90 over >= 5 labels in
+>= 3 collections; classes: expected-detached families, neuron / glia (CNS detection), CNS / immune organ tokens (used
+only for names the ontology does not resolve). Thresholds chosen by two-fold cross-validation over dev collections:
+out-of-fold recall 0.80, false exclusion 0.040 (with the substring rule; 0.75 / 0.020 without).
+(c) **Substring rule**: patterns matched inside words ("goblet cell", "fat cell", "club cell" read as T / B cells);
+lymphocyte patterns now start at a word start, and the excluded families' own names (lymphatic / LEC, erythro / RBC /
+reticulocyte, platelet / megakaryo, malignant / tumour / cancer / neoplastic) map to those families (they mapped to
+"other").
+(d) **Ontology IDs as labels** ("CL:0000624") are read as their term.
+(e) **CNS datasets**: brain atlases also hold vascular and immune cells; a dataset is CNS when neuron, glia or
+microglia names make >= 0.30 of its compartments (was 0.50; dev, curated names: recall 0.826, false 0.033); scored on
+datasets with >= 3 labels (a host needs 3 anchors).
+Dev after (a)-(e), in sample: author cell types recall 0.826, false exclusion 0.029; curated 1.000 / 0.012.
+Not solvable by names and left to `exclude` and the data checks: patient / sample IDs, cluster codes with decimals or
+commas, tumour cell states (MES-like, NPC-like), tissue columns of sample IDs. Expected on test-1: H474.2 recall
+criterion (0.95) fails; the result is reported with the measured recall.
