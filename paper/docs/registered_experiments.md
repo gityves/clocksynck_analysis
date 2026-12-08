@@ -15881,3 +15881,10 @@ cells and tumours). The C3 run is rerun descriptively with the organ exclusion (
   anchor dependence whatever the rule (A135, A141).
 **Code.** clocksync: `anchors.exclusion` (+ `names` exclusion roots), compass `exclude=`; analysis
 `paper/exploratory/A473_exclusion_anchors/scripts/`; outputs in `output/`.
+**A473 implementation note (2026-12-08, before B1-B3 are run; seen: only hand-picked organ and cell names in unit
+tests).** In the ontology resolver used for recognition: (a) the short form of "X cell" is indexed only when X is not
+itself a UBERON phrase and has >= 3 characters ("nerve cell" no longer yields "nerve", "C cell" no longer "c"); (b) a
+phrase linked to terms of several families carries all of them (homonyms, e.g. "EC"), so an excluded family among
+them excludes; (c) neoplastic cell (CL:0001063) joins malignant cell as an excluded root; (d) the project name
+lymphatic_EC maps to lymphatic endothelium (it mapped to "other"). These are general rules from the A472 Part C
+error classes; the resolver is still not adopted for inclusion (A472 Part C decision stands).
