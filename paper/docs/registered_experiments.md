@@ -15888,3 +15888,61 @@ phrase linked to terms of several families carries all of them (homonyms, e.g. "
 them excludes; (c) neoplastic cell (CL:0001063) joins malignant cell as an excluded root; (d) the project name
 lymphatic_EC maps to lymphatic endothelium (it mapped to "other"). These are general rules from the A472 Part C
 error classes; the resolver is still not adopted for inclusion (A472 Part C decision stands).
+
+## A474 (2026-12-08, user: "I am fine with adding an inclusion and exclusion parameters, with in documentation saying that in most cases including everything except the few we exclude is fine but that for the brain it is easier to go the opposite way. 2) go ahead 3) yes try to get as many names as possible and realistic to see where it breaks and avoid the failures", then the answers "Exclusion, learned for CNS" (default) and "Compartment names" (`include=`); software change and regression check, **not a biological claim**; **POST HOC (user decision)**: the default change follows the A473 results (exclusion equal to learned outside the brain: detection 0.833 / 0.833, null 0.043 / 0.045, B2 and B3 pass; brain detection 0.236 vs 0.917); **NOT BLIND**: A470, A472, A473 outputs, the A17 frozen table; **BLIND**: every estimate on the new default host for the targets of Part B, and the CELLxGENE corpus of Part C (built by an agent that does not run the resolver)): compass anchors by exclusion outside the CNS, by inclusion in the CNS; does it change earlier results, and where does name recognition break?
+
+**Part A: rule (fixed now).**
+- `anchors="auto"` (default): bulk organs as A473 (every organ except CNS, blood / immune, cultured, tumour). Cell
+  types: **CNS datasets** (tissue given as brain / retina / spinal cord / optic nerve, or the organ part of the names
+  resolving to CNS for at least half of the compartments, or, with neither, neuron + glia families for at least half
+  of the compartments): the A17 learned rule (else the fixed neuron rule), minus the excluded families (A473
+  fallback). **Other datasets**: exclusion (`anchors.exclusion`). Then the stage-1 pattern drop and the A472 check
+  (failing anchors dropped when >= 3 remain).
+- `include=[...]` (compartment names): only these are candidate anchors; excluded families and `exclude` still apply
+  (an included name that is also excluded is flagged and kept out); then the pattern drop and A472 check as for "auto"
+  (unlike `anchors=[...]`, which is only flagged). Documented as the route for the brain and any tissue where the user
+  knows which cells carry the clock.
+- `anchors="learned"`: the previous default (A17 learned minus excluded families); `anchors="exclusion"`: exclusion
+  everywhere, CNS included.
+- User documentation: a clocksync page on anchors (what they are, the default, `include=`, `exclude=`, the checks, the
+  anchor table, the brain case).
+
+**Part B: regression of earlier results (one run).**
+| # | data | readout |
+|---|---|---|
+| B1 | all 91 targets of `paper/common/anchors_a17.csv` (healthy, contrast, cancer) | new default anchors vs frozen learned (before the data checks, and after the A472 check where the target's data load through `compute_group_anchors.Target` or the figure 2 atlas loaders): identical / changed / no anchor; descriptive |
+| B2 | healthy targets whose set changes (non-CNS) | per compartment coupling c and offset on the new vs learned host (`Dataset.fit`, 200 bootstraps, seed 0) |
+| B3 | contrast targets whose set changes and that A473 B2 did not cover | d*, se_d per target, new vs learned host (200 permutations, 100 bootstraps, seed 0, blocks as A22) |
+| B4 | A470 checks that use `anchors="auto"`: E2a (9 atlases) and C3 | registered A470 criteria, rerun with the new compass |
+- **H474.1.** (B2) Spearman of c new vs learned >= 0.90 over the changed targets' non-host compartments, and the A17
+  family order of median c (stromal-vascular above lymphocyte) unchanged; (B3) every target keeps its sign of d* or
+  moves less than its pooled SE, in >= 90 % of targets; (B4) E2a and C3 keep their A470 verdicts.
+- Fail: the targets that move are listed; the default stays as fixed above only if the movement is confined to
+  targets whose learned host the A472 check flags; otherwise the default returns to `"learned"` outside bulk organs.
+
+**Part C: name recognition on realistic labels (staged; one test).**
+- **Corpus.** Every public CELLxGENE Discover dataset: author-written categorical obs labels (cell type and tissue
+  columns) paired with the curated Cell Ontology / UBERON term of their cells (majority term; built by
+  `build_cellxgene_corpus.py`, obs read by HTTP ranges, no counts). Plus the curated names themselves.
+- **Truth.** A label is scored when its majority term holds >= 0.80 of its cells. Truth family from the term's
+  is_a ancestry in CL (the `names.ROOTS`), never from the text. Excluded truth: descends from an excluded root
+  (lymphocyte, lymphatic endothelium, malignant, erythroid, platelet lineage, cultured). Ambiguous truth (terms that
+  are ancestors of both an excluded and a non-excluded root, e.g. leukocyte, "cell") is reported, not scored. Organs:
+  CNS and blood / immune by UBERON ancestry. CNS dataset detection is scored per dataset (truth: all tissues CNS).
+- **Units.** Unique (collection, label) pairs. **Informative labels**: not a bare cluster code (regex
+  `^(cluster|clust|cl|c|k|leiden|louvain|seurat|subcluster|group)?[\s_.\-]*\d+[a-z]?$`, case-insensitive, or <= 2
+  characters); scored. Non-informative: reported (only the A472 data check can catch them).
+- **Split (fixed now).** Collections are split at random (seed 474) into dev 50 %, test-1 25 %, test-2 25 %. Rules may
+  be revised on dev only, each revision a general rule stated without reference to particular labels and recorded as
+  an implementation note before test-1 is read. Test-1 is scored once. If H474.2 or H474.3 fails on test-1, one
+  further revision on dev + test-1, then test-2 is scored once and decides.
+- **H474.2 (cell types).** On informative labels: recall of excluded truth >= 0.95 and false exclusion of non-excluded
+  truth <= 0.05; CNS dataset detection recall >= 0.95.
+- **H474.3 (organs).** On informative tissue labels: recall of CNS and of blood / immune organs each >= 0.95, false
+  exclusion <= 0.05.
+- Readouts beyond the criteria: error classes (counts and examples), per organism, per curated vs author label.
+- Fail on the deciding test set: the resolver keeps its role (recall-first exclusion with the A472 check behind it),
+  the docs state the measured recall and the failing label classes, and the anchor table prints every unresolved name
+  so the user can `exclude=` it.
+**Code.** clocksync: `anchors.resolve` (default rule, `include`), compass `include=`, `anchors="learned"`, docs page;
+analysis `paper/exploratory/A474_anchor_defaults/scripts/`; corpus in `$SCCC_DATA/cellxgene_labels/`.
