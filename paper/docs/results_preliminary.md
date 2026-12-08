@@ -12374,3 +12374,42 @@ family of each harmonised class.
 - Reading: markers find every anchor compartment but also admit marker-sharing non-anchors; they can serve as a
   second opinion that flags a disagreement, not as the assigning route (descriptive, not tested here).
 <!-- src: paper/exploratory/A472_anchor_check/output/b_markers_summary.csv, b_markers_calls.csv -->
+
+## A472 Part A, Part C and the C3 rerun (scored 2026-12-08): the anchor check drops nothing in the A470 runs but exposes lymphocyte-dominated auto hosts in the gut atlases; the ontology resolver FAILS H472.2 (corpus too small: 3 anchor calls, 1 error) and H472.3; C3 with the organ-route fix agrees better with the timed truth
+
+**Part A (retrospective on the A470 inputs; `output/a_check.csv`, `a_runs.csv`).** 31 anchored runs. No anchor
+fails in C1, C2, C3, E1, E5 (T2D, obesity), E6, the lung, heart, breast and optic-nerve atlases, or 10 of 15 cancers.
+Failing anchors (pattern not clock-shaped, or no rotation edge with another anchor):
+- E3: BLCA both anchors (2 anchors, no pattern); LUAD and lung_mixed tumour mural (no rotation edge); OV and STAD
+  tumour mural (no pattern; compass had already kept and flagged them).
+- E2a gut atlases, anchors "auto" from the A17 learned table (tissue group gut), which picks lymphocytes and plasma
+  cells: organ_colon 7 of 7 anchors fail (including endothelial and fibroblast_stromal), kong_ileum 8 of 10, kong_colon
+  9 of 9, ibd_ileum 4 of 4, ibd_rectum 3 of 4. The lymphocyte and plasma anchors have no clock-shaped pattern.
+- Registered consequence: in no run would >= 3 anchors remain after a drop, so nothing is dropped and no compass rerun
+  is needed; every failure becomes a flag. Not decided here (put to the user): the A17 gut entry makes lymphocytes
+  anchors although they carry no detected clock pattern in these atlases.
+
+**C3 rerun with the organ-route fix (`output/c3_rerun.csv`).** Anchors: the 25 peripheral organs (A470: three basal
+ganglia regions and the gastro-oesophageal junction, through the substring patterns). Offsets vs A123 truth (i):
+circular r 0.938 [0.889, 0.971] (A470 0.925; old 0.945), median |error| 0.38 h; log2 amplitude r 0.959 (A470 0.869;
+old 0.976). Agrees (>= 0.895).
+
+**Part C (`output/c_summary.csv`, `c_labels.csv`).**
+| corpus | labels scored | resolver: anchor calls / errors | baseline (`family_of`): anchor calls / errors | resolver confident / ambiguous / unknown |
+|---|---|---|---|---|
+| (i) CELLxGENE author labels (Moorman, GBmap) | 38 | 3 / 1 | 3 / 1 | 0.72 / 0.00 / 0.28 |
+| (ii) A401 CELLxGENE CL labels | 210 | 34 / 0 | 35 / 3 | 0.98 / 0.02 / 0.01 |
+| (iii) A17 harmonised classes | 320 | 59 / 2 | 67 / 0 | 0.91 / 0.04 / 0.03 |
+| (iv) GTEx tissue names | 60 | 0 / 0; 10 of 60 not organ or wrong CNS flag | 1 / 0 | - |
+- **H472.2 FAIL** (1 of 3 anchor calls wrong: "Vascular", curated mural, resolved endothelial); the corpus is too small
+  to show anything (upper bound 0.865). **H472.3 FAIL.**
+- The errors come from general rules, not single words: (1) dropping a trailing "cell" turns organ words into cell
+  types ("nerve cell" -> "nerve": Nerve - Tibial -> neuron; "adipose cell" -> Adipose -> parenchyma; "kidney medulla
+  cell", "hypothalamus cell"; "C cell" -> "c" in "c-1"); (2) homonym abbreviations take one meaning ("EC" -> effector
+  chondrocyte in "EC_arteriole"; UBERON "M1" a molar tooth, "tract" an axon tract -> CNS in "Liver - Portal Tract");
+  (3) in "organ:class" names, region prefixes inside the class ("brain:V1_vascular") are read as organs; (4) truth
+  disagreements with the A17 table where the ontology is arguably right (lymphatic EC: A17 endothelial, CL root other;
+  ciliary muscle: A17 parenchyma, CL smooth muscle -> mural); (5) "Pituitary" is CNS in UBERON, not in our truth.
+- Registered consequence: the resolver is not adopted; a revision must pass on a fresh corpus. The baseline's own
+  errors on (ii) (3 of 35 anchor calls) show the substring rule is not better on CL labels.
+<!-- src: paper/exploratory/A472_anchor_check/output/{a_check,a_runs,c3_rerun,c_summary,c_labels}.csv -->
