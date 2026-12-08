@@ -15983,3 +15983,11 @@ Dev after (a)-(e), in sample: author cell types recall 0.826, false exclusion 0.
 Not solvable by names and left to `exclude` and the data checks: patient / sample IDs, cluster codes with decimals or
 commas, tumour cell states (MES-like, NPC-like), tissue columns of sample IDs. Expected on test-1: H474.2 recall
 criterion (0.95) fails; the result is reported with the measured recall.
+**A474 Part C test-1 (scored once, 2026-12-08) and revision 2 (before test-2 is read).** Test-1 (`c_test1_summary.csv`):
+author cell-type labels recall 0.831 (922), false exclusion 0.030 (5,196); curated names 1.000 / 0.009; author tissue
+labels CNS recall 0.626 (588), immune n = 2, false 0.017; CNS dataset recall 0.774 (author, 261) / 0.965 (curated,
+169), false calls 0.014 / 0.010. H474.2 and H474.3 fail on test-1. Revision 2 (registered: one revision on dev +
+test-1): (f) an ontology ID anywhere in a label decides its family (its ":" was read as the organ:class separator,
+e.g. "<organ>-Immune (B cell)-CL:0000236"); (g) the token lexicon is relearned on dev + test-1 labels with the same
+thresholds (`name_tokens.csv`: 84 lymphocyte, 4 lymphatic, 2 erythroid, 2 platelet, 1 malignant cell tokens; 164
+neuron / glia; 47 organ tokens). Test-2 is scored once and decides.
