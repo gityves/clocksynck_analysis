@@ -12450,3 +12450,50 @@ false-call rate is 0.031 (350 compartment x split; `output/b1_null_learned_minus
 excluded: 13 brain regions, pituitary, whole blood); circular r 0.938 [0.889, 0.971], log2 amplitude r 0.959
 (`output/c3_exclusion.csv`).
 <!-- src: paper/exploratory/A473_exclusion_anchors/output/{score.csv,with_pd_fixed/*,b2_primaries.csv,b3_summary.csv,b1_null_learned_minus.csv,c3_exclusion.csv} -->
+
+## A474 (scored 2026-12-08): the new default reproduces earlier results outside the CNS, but the CNS route (learned table pooled over all brain studies) moves brain contrasts and Tabula Sapiens moves too (H474.1 FAIL); names catch 76 % of expected-detached author labels and 100 % of curated names (H474.2, H474.3 FAIL); decision on the fail branch pending with the user
+
+**Part A (code, clocksync 0f0ce52, f758be2, d5f65aa).** `anchors="auto"`: exclusion outside the CNS, learned A17 families in CNS
+datasets (exclusion fallback with a flag), `include=`, `anchors="learned"`, flag for anchors whose names no rule
+reads; `docs/anchors.md`. 77 tests pass.
+
+**Part B (regression; `output/b_score.csv`, `b1_anchors.csv`, `b_fail_branch.csv`).**
+- B1: identical anchors before / after the data checks: healthy 4 / 2 of 34, contrasts 2 / 3 of 36, cancer 0 of 21
+  (names only; no `Target` loader). Six healthy immune-dominated targets get **no anchor** under the new default
+  (OneK1K blood, Emont adipose subset, ImmuneAging spleen, thoracic and mesenteric lymph nodes, jejunum): compass
+  stops and asks for `include=` or named anchors. In all 24 CNS targets the new default equals compass "learned"
+  (full shipped table), which equals the frozen paper anchors in 3 of 24 only (neurons + microglia instead of the
+  leave-one-study-out microglia + glia); outside the CNS compass "learned" equals the frozen anchors in 19 of 46.
+  C3 organ anchors identical to A473 (25 of 40).
+- B2 (17 changed non-CNS healthy targets; Tabula Sapiens fitted without bootstraps, which enter no readout: 200 would
+  take ~3 h, deviation): Spearman of c on compartments that are anchors in neither host 0.402 (62), FAIL (>= 0.90);
+  without Tabula Sapiens (13 donors, 62 compartments; its own rho 0.066 over 25) 0.915 (37). Median c
+  stromal-vascular / lymphocyte 0.648 / 0.117 (learned host), 0.644 / 0.079 (new): family order kept. Median
+  |offset change| 0.68 h.
+- B3 (9 contrasts not in A473 B2): same sign or |delta d*| <= pooled SE in 0.859 of 78 targets, FAIL (>= 0.90); CNS
+  contrasts 0.804 (51; 10 of the 11 movers: SEA-AD MTG / DLPFC ADNC, DLBpure, age), non-CNS 0.963 (27; one mover,
+  lung_ipf_hlca venous EC -0.156 -> +0.115, SE 0.213).
+- B4: E2a 0 of 9 pair lymphocytes clock-shaped above gene sets, bounds printed (A470: agrees; stage 1 is host-free);
+  C3 unchanged.
+- **H474.1 FAIL.** Registered fail branch: the default stays only if the movers' learned hosts are flagged by the A472
+  check; they are not (flagged: lung_ipf_hlca only; `b_fail_branch.csv`), so the registered consequence is "default
+  returns to learned outside bulk organs". Not yet applied: the CNS movers move identically under "learned" (it is the
+  same rule there), and "learned" does not reproduce the frozen anchors either (19 of 46 non-CNS targets). The cause
+  of the CNS movement is the learned table pooled over all brain studies, not the A474 change. Decision with the user.
+
+**Part C (CELLxGENE, 2,296 datasets; `c_{dev,test1,test2}_summary.csv`).** Truth from the curated term's ontology
+ancestry; author annotation columns only (implementation note 2).
+| deciding test set (test-2) | recall of expected-detached | false exclusion | CNS dataset recall / false call |
+|---|---|---|---|
+| author cell-type labels (1,494 / 5,795) | 0.756 | 0.027 | 0.820 (256) / 0.018 |
+| curated cell-type names (631 / 1,601) | 1.000 | 0.014 | 0.978 (90) / 0.007 |
+| author tissue labels: CNS (490) / immune (35) | 0.169 / 0.143 | 0.033 | |
+| curated tissue names: CNS (153) / immune (27) | 1.000 / 1.000 | 0.005 | |
+Dev (registered rules): author 0.476 / 0.028 (mostly non-annotation columns); after the dev revisions (filter,
+learned token lexicon, word-start patterns, ontology IDs) test-1 0.831 / 0.030, CNS datasets 0.774; revision 2
+(embedded IDs, lexicon relearned on dev + test-1) test-2 as above. **H474.2 and H474.3 FAIL** (recall < 0.95).
+Misses on test-2 (364) come from 29 collections, 47 % from three: leukaemia sample IDs ("Leuk_P026_D0"), thymus
+lobule numbers ("lobule_28"), "Lymph-valve" lymphatic subtypes, cluster codes, tumour cell states; 32 % of the missed
+labels contain any ontology match. Registered consequence applied: the resolver keeps its recall-first role, compass
+flags anchors whose names no rule reads, and the docs state the measured recall.
+<!-- src: paper/exploratory/A474_anchor_defaults/output/{b_score.csv,b1_anchors.csv,b1_c3.csv,b4_e2a.csv,b_fail_branch.csv,c_dev_summary.csv,c_test1_summary.csv,c_test2_summary.csv} -->

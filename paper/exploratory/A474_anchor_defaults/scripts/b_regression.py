@@ -89,6 +89,22 @@ def anchors_one(name):
     return row
 
 
+def cached(step):
+    """Run one target once: results kept in output/cache/<step>_<target>.csv (a restart skips finished targets)."""
+    def wrap(f):
+        def run(name, *args):
+            path = OUT / "cache" / f"{step}_{name}.csv"
+            if path.exists():
+                return pd.read_csv(path)
+            t = f(name, *args)
+            path.parent.mkdir(exist_ok=True)
+            t.to_csv(path, index=False)
+            return t
+        return run
+    return wrap
+
+
+@cached("healthy")
 def healthy_one(name, new, learned):
     S = _setup()
     T = S.Target(name)
@@ -105,6 +121,7 @@ def healthy_one(name, new, learned):
     return pd.concat(res, ignore_index=True)
 
 
+@cached("contrast")
 def contrast_one(name, new, learned):
     S = _setup()
     T = S.Target(name)
@@ -152,13 +169,13 @@ def main():
     changed = changed[changed.target.isin(names)]
     if "healthy" in a.step:
         h = changed[(changed.kind == "healthy") & ~changed.cns.astype(bool)]
-        t = pd.concat(Parallel(n_jobs=a.jobs)(delayed(healthy_one)(r.target, split(r.new_checked), split(r.learned))
+        t = pd.concat(Parallel(n_jobs=a.jobs, batch_size=1)(delayed(healthy_one)(r.target, split(r.new_checked), split(r.learned))
                                               for r in h.itertuples()), ignore_index=True)
         t.to_csv(OUT / "b2_healthy.csv", index=False)
         print("b2 written", flush=True)
     if "contrasts" in a.step:
         c = changed[(changed.kind == "contrast") & ~changed.target.isin(A473_B2)]
-        t = pd.concat(Parallel(n_jobs=a.jobs)(delayed(contrast_one)(r.target, split(r.new_checked), split(r.learned))
+        t = pd.concat(Parallel(n_jobs=a.jobs, batch_size=1)(delayed(contrast_one)(r.target, split(r.new_checked), split(r.learned))
                                               for r in c.itertuples()), ignore_index=True)
         t.to_csv(OUT / "b3_contrasts.csv", index=False)
         print("b3 written", flush=True)
