@@ -15844,3 +15844,40 @@ unknown); (c) the project lexicon applies only when the whole class name equals 
 a longer label never reach it); (d) "organ:class" names are split at the first ":": the class part is resolved, the
 organ part is context; (e) mural cell (CL:0008034, the parent of pericytes and vascular smooth muscle) is a mural root
 beside pericyte and smooth muscle cell.
+
+## A473 (2026-12-08, user: "go ahead with A473", after A472 (naming errors matter for inclusion; the anchor check catches compartments without a clock pattern or shared rotation) and the user's request that users can flag compartments they expect to be detached; method comparison, **not a biological claim**; staged: code (exclusion rule, `exclude=`), then B1-B3 one run each; **NOT BLIND**: WP0 item 8 (learned vs all-LOO host on these contrasts: headline signs kept outside the brain), A22 V17.1 / V17.3 values, A273 / A279 truth errors, A472 Parts A-C; **BLIND**: every contrast or offset on the exclusion host): anchors by exclusion instead of inclusion.
+
+**Rule (fixed now).** Anchors = every compartment except those recognised as expected-detached, then the A472 anchor
+check (pattern + rotation edge; failing anchors dropped when >= 3 remain, else flagged).
+- **Cell types, excluded families:** lymphocyte; lymphatic endothelium; malignant cells; erythroid cells; platelets
+  and megakaryocytes. Secondary variant (reported, decides nothing): myeloid also excluded.
+- **Organs, excluded classes:** CNS (UBERON central nervous system, brain, retina; pituitary as in A17); blood and
+  immune organs (UBERON blood, immune system, hematopoietic system: whole blood, spleen, lymph node, thymus, bone
+  marrow); cultured cells / cell lines; tumours (whole tokens tumour, tumor, cancer, carcinoma, malignant, neoplasm,
+  metastasis).
+- **Recognition, recall first:** a compartment is excluded if either resolver (`anchors.family_of`, the substring rule,
+  or `names.resolve`, the A472 ontology resolver) assigns it an excluded family or class, or if any of its ontology
+  matches does (ambiguous with an excluded family -> excluded). A false exclusion only removes an anchor; a missed one
+  must still pass the anchor check.
+- **User flag:** `exclude=[...]` names compartments the user expects to be detached (e.g. a tumour-adjacent tissue, a
+  transplanted organ); they are never anchors. `anchors=[...]` keeps overriding everything (check flags only).
+- Unknown names are included (subject to the check). The family table (family, source, excluded, reason) is printed.
+**Organs: adopted without a test** (the bulk route already excluded CNS; this adds blood/immune organs, cultured
+cells and tumours). The C3 run is rerun descriptively with the organ exclusion (A472 C3 rerun as reference).
+**Cell types: tested.**
+| # | data | hosts compared | readout |
+|---|---|---|---|
+| B1 | A22 design: the 22 A20 contrasts (`Target`), V17.3 damping of two learned anchors to s = 0 in cases (`power.damped`, same seeds, 3 replicates) and V17.1 random control splits (10 per contrast) | A17 learned (as A22) vs exclusion | (i) detection of the damped compartment (p* < 0.05, d* <= -0.2); (ii) false calls (p* < 0.05, |d*| >= 0.2) among the other compartments in damped runs; (iii) false-call rate in the null splits |
+| B2 | the same 22 contrasts, observed labels | A17 learned vs exclusion, one set of permutations (200) per host | per target: sign of d*, |delta d*| / pooled SE; the WP0 primary targets (ILD Natri lung T, HLCA fibrotic lung T, T2D islet beta, AD skin T, A45 gut T, DCM heart fibroblast, CKD kidney T) |
+| B3 | A273 colon (C-DC, R-DC) and A279 aorta: untimed pairwise offsets vs timed | free host (as published) vs exclusion | median |error| (h) and slope over the published primary pairs |
+- **H473.1 (B1).** (iii) <= 0.05; (i) exclusion not lower than learned by > 0.10 (contrast-cluster bootstrap lower
+  bound); (ii) <= learned + 0.02.
+- **H473.2 (B2).** Every WP0 primary target keeps its sign and |delta d*| <= its pooled SE; over all targets, the share
+  of sign changes learned -> exclusion <= the share learned -> all-LOO in WP0 item 8 on the same contrasts.
+- **H473.3 (B3).** Median |error| <= free host + 0.15 h and slope within 0.8-1.25 in each of the three.
+- **Decision.** All pass: exclusion is the default for cell types (`anchors="auto"`), the learned rule stays as
+  `anchors="learned"`. Any fail: the learned rule stays the default, but the excluded families can never be anchors
+  under it either, provided B1 (iii) holds for that combination (reported). Brain datasets: reported with their
+  anchor dependence whatever the rule (A135, A141).
+**Code.** clocksync: `anchors.exclusion` (+ `names` exclusion roots), compass `exclude=`; analysis
+`paper/exploratory/A473_exclusion_anchors/scripts/`; outputs in `output/`.
