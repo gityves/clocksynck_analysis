@@ -15762,3 +15762,42 @@ at sd 0.45 and 0.6, no detached or non-clock compartment in > 0.1 (losing the co
 anchor" is a safe failure). **Decision.** Stage 1 uses the passing rule as primary (several: the one with the highest
 mean coupled selection over all cells; none: stop, learned anchors stay, `crossfit` is a stability report only);
 the registered pairing rule is reported beside it.
+
+## A472 (2026-12-08, user: "Yes go ahead", after A471 (in-data anchor selection fails under donor-level non-clock signals; the learned anchor list stays) and the user's request that anchors be checked against the gates of an organised clock and of a shared signal, without forcing users to adopt a nomenclature; software check, **not a biological claim**; staged: Part B first (no clock statistic), then Part A; **NOT BLIND**: every A470 output (calls, anchors used, the stage-1 pattern and stage-3 shared-time columns of the anchors as printed), the A471 simulations (rotation edges admit detached compartments in 0.14-0.24 of folds at a shared signal of 0.3-0.6, pairing in 0.36-0.72), A17 / A22; **BLIND**: every pairwise anchor test below and every marker-family call): do the list anchors pass a per-anchor check of clock pattern and shared signal, and can marker genes assign families without names?
+
+**Part A, the anchor check (rule fixed now).** For every anchor of a compass run, after stage 1:
+1. pattern: the existing stage-1 call (clock-shaped or not);
+2. shared signal: `anchors._pair_tests` among the anchors only (pairing and rotation statistics, 200 pairing
+   permutations, BH over the anchor pairs); the anchor **fails** when it has no rotation edge (q_rot < 0.05) with any
+   other anchor. Rotation, not pairing, because A471 showed pairing edges follow donor-level non-clock signals;
+3. consequence: anchors from the list (`anchors="auto"` or a family mapping) that fail 1 or 2 are dropped when >= 3
+   anchors remain, else kept and flagged; anchors named by the user are flagged only, never dropped; a per-anchor
+   table (pattern, number of rotation edges, median rotation z, stage-3 shared time) is printed in the summary.
+**Retrospective on A470 (Part A readout).** The check is computed on the A470 input tables of every run with anchors
+(C1, C2, C3, E1, E2a x 9, E3 x 15, E5 x 2, E6); per run: anchors that fail, and whether the auto rule would drop
+them. A run is rerun through compass with the check only if an anchor would be dropped, and its calls are compared
+with A470 (same criteria as A470). Readings: no anchor fails -> the check is a report that costs nothing; anchors
+fail but no call changes -> the check is kept (dropping is safe); a call changes -> triaged as A470 (input, design,
+the dropped anchor's evidence) and reported to the user before the default changes.
+**Known limits stated now.** An anchor detached under a strong donor-level signal can still pass (A471: 0.14-0.24);
+an anchor that loses its clock equally in both arms of a contrast is not caught here (A22; the anchor guard covers
+the contrast case); with < 3 anchors nothing is dropped.
+
+**Part B, family assignment without names.** `anchors.marker_families` (mean z-score of family markers across the
+dataset's compartments, minimum z 1.0; markers in `anchors.MARKERS`) on the healthy single-cell atlases with
+genome-wide pseudobulk tables (the 9 A281 / A150 `*_genome` atlases of A470 E2a, and any other genome-wide A17
+learning atlas on disk, listed in the script before any call is made). Truth: the curated family of each harmonised
+compartment class (`anchors.family`). Readouts per family and pooled: precision and recall of marker calls;
+compartments the markers leave unassigned.
+- **H472.1.** For the anchor families pooled (fibroblast_stromal, endothelial, mural): precision >= 0.95 and recall
+  >= 0.80 over all compartments of these atlases.
+- **Decision.** H472.1 passes: compass `anchors="auto"` computes marker families whenever genome-wide counts are
+  present; an anchor whose name and marker families disagree, or a compartment with neither, stops the run with an
+  editable family CSV (compartment, guessed family, source) to pass back as `anchors=<csv or dict>`; agreement
+  proceeds. Fails: names stay the route, the family table is always printed, and any compartment the name rule
+  leaves unassigned in a dataset with fewer than 3 recognised anchors stops the run with the same CSV.
+**Bug fix outside the test (stated now).** Bulk organ names are matched to the organ table before the cell-type
+patterns (A470: "Brain - Caudate (basal ganglia)" matched the neuron pattern "ganglion"); the A470 C3 run is rerun
+with the fix and reported beside Part A.
+**Code.** clocksync: `anchors.check` (Part A), compass wiring, tests; analysis
+`paper/exploratory/A472_anchor_check/scripts/{b_markers.py,a_retrospective.py}`; outputs in `output/`.
