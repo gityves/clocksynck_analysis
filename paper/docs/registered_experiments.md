@@ -15728,3 +15728,21 @@ sample costs precision; B1 measures that cost. The brain is reported in B4 only 
 **Cost.** Stage 1 timing is noted here after the code check; runs through `paper/common/run.sh`, <= 6 workers.
 **Code.** clocksync: `anchors.crossfit` (with tests); analysis: `paper/exploratory/A471_crossfit_anchors/scripts/`
 (`code_check.py`, `b1_gtex_benchmark.py`, `b2_a123.py`, `b3_a22.py`, `b4_descriptive.py`); outputs in `output/`.
+
+**A471 stage-0 note (2026-12-08, before any real data; `A471_crossfit_anchors/output/code_check_*.csv`).** The
+registered code check PASSES (20 seeds x 20 folds): coupled compartments selected in 0.997 of folds (min per seed
+0.95), detached 0.024, non-clock 0.000. Implementation: `clocksync.anchors.coherent_set` / `crossfit`; the non-clock
+signal is a random loading on the clock genes (the simulator holds clock genes only), carried by the two non-clock
+compartments. **Descriptive addition (post hoc, decides nothing):** the same signal carried by every compartment (a
+donor-level non-clock signal such as ischaemia or RNA quality), loading sd 0.15 / 0.3 / 0.45 / 0.6 against a mean
+clock amplitude of 0.21:
+| loading sd | pairing edges (registered): coupled / detached / non-clock | pairing + clock-shape edges: coupled / detached / non-clock |
+|---|---|---|
+| 0.15 | 1.000 / 0.100 / 0.090 | 0.961 / 0.081 / 0.065 |
+| 0.30 | 0.978 / 0.275 / 0.103 | 0.233 / 0.051 / 0.054 |
+| 0.45 | 0.939 / 0.476 / 0.118 | 0.069 / 0.066 / 0.068 |
+| 0.60 | 0.783 / 0.594 / 0.138 | 0.078 / 0.076 / 0.078 |
+With a shared non-clock signal, the pairing rule keeps the coupled compartments but admits detached ones (the A17
+failure mode in a new form); adding a per-pair clock-shape test (acrophase null, `clock_shape=True`) refuses detached
+compartments but finds no anchor set once the signal reaches the clock's size (fallback: free host, flagged). Which
+edge rule stage 1 uses is put to the user before any real data are read.
