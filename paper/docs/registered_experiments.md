@@ -15836,3 +15836,11 @@ curated families; (iv) GTEx v10 tissue names, truth = organ, CNS or not. Distinc
 - **Decision.** H472.2 and H472.3 pass: the ontology resolver replaces `family_of` in compass and `resolve`. Fail: the
   errors are listed; the resolver is not adopted until a revision passes on a fresh corpus (the larger CELLxGENE Census
   author-label corpus needs a package installation: the user's decision).
+**A472 Part C implementation note (2026-12-08, before the resolver is built or any corpus label resolved).** Details
+the registration left open: (a) every CL phrase is also indexed without a trailing "cell" token ("endothelial cell"
+-> "endothelial"; author labels often drop it); (b) CL terms that are ancestors of roots of two different families
+("cell", "somatic cell", "leukocyte", ...) are left out of the lexicon (too general to carry a family; such names stay
+unknown); (c) the project lexicon applies only when the whole class name equals an entry (so "beta" or "basal" inside
+a longer label never reach it); (d) "organ:class" names are split at the first ":": the class part is resolved, the
+organ part is context; (e) mural cell (CL:0008034, the parent of pericytes and vascular smooth muscle) is a mural root
+beside pericyte and smooth muscle cell.
