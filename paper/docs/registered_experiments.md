@@ -15896,7 +15896,12 @@ error classes; the resolver is still not adopted for inclusion (A472 Part C deci
   types: **CNS datasets** (tissue given as brain / retina / spinal cord / optic nerve, or the organ part of the names
   resolving to CNS for at least half of the compartments, or, with neither, neuron + glia families for at least half
   of the compartments): the A17 learned rule (else the fixed neuron rule), minus the excluded families (A473
-  fallback). **Other datasets**: exclusion (`anchors.exclusion`). Then the stage-1 pattern drop and the A472 check
+  fallback). *Amended 2026-12-08 after scoring (user: ease-of-use change, amend in place, no new amendment): CNS
+  datasets take microglia and glia (astrocytes, oligodendrocytes, OPC, Müller / Bergmann glia; >= 3), the paper's
+  brain host, then the learned rule, then exclusion with a flag; the learned table pooled over all brain studies
+  picks neurons + microglia and matched the frozen brain anchors in 3 of 24 CNS targets (glial rule: 15 of 24; the
+  rest are SEA-AD, where the frozen set adds the vascular compartment, and PD / retina, frozen with neurons +
+  microglia). CNS share threshold 0.30 (implementation note 2).* **Other datasets**: exclusion (`anchors.exclusion`). Then the stage-1 pattern drop and the A472 check
   (failing anchors dropped when >= 3 remain).
 - `include=[...]` (compartment names): only these are candidate anchors; excluded families and `exclude` still apply
   (an included name that is also excluded is flagged and kept out); then the pattern drop and A472 check as for "auto"

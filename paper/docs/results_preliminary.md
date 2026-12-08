@@ -12451,7 +12451,7 @@ excluded: 13 brain regions, pituitary, whole blood); circular r 0.938 [0.889, 0.
 (`output/c3_exclusion.csv`).
 <!-- src: paper/exploratory/A473_exclusion_anchors/output/{score.csv,with_pd_fixed/*,b2_primaries.csv,b3_summary.csv,b1_null_learned_minus.csv,c3_exclusion.csv} -->
 
-## A474 (scored 2026-12-08): the new default reproduces earlier results outside the CNS, but the CNS route (learned table pooled over all brain studies) moves brain contrasts and Tabula Sapiens moves too (H474.1 FAIL); names catch 76 % of expected-detached author labels and 100 % of curated names (H474.2, H474.3 FAIL); decision on the fail branch pending with the user
+## A474 (scored 2026-12-08): the new default reproduces earlier results outside the CNS, but the CNS route (learned table pooled over all brain studies) moves brain contrasts and Tabula Sapiens moves too (H474.1 FAIL); names catch 76 % of expected-detached author labels and 100 % of curated names (H474.2, H474.3 FAIL); default kept by user decision, CNS route amended to microglia and glia
 
 **Part A (code, clocksync 0f0ce52, f758be2, d5f65aa).** `anchors="auto"`: exclusion outside the CNS, learned A17 families in CNS
 datasets (exclusion fallback with a flag), `include=`, `anchors="learned"`, flag for anchors whose names no rule
@@ -12480,6 +12480,13 @@ reads; `docs/anchors.md`. 77 tests pass.
   returns to learned outside bulk organs". Not yet applied: the CNS movers move identically under "learned" (it is the
   same rule there), and "learned" does not reproduce the frozen anchors either (19 of 46 non-CNS targets). The cause
   of the CNS movement is the learned table pooled over all brain studies, not the A474 change. Decision with the user.
+- **Amended (2026-12-08, user: ease-of-use change, A474 Part A amended in place).** The default stays (user decision,
+  post hoc; the registered fail branch is not applied), and CNS datasets take microglia and glia first (the paper's
+  brain host). Rerun (`b_score.csv`; previous run in `output/before_glial/`): brain targets identical to the frozen
+  anchors 15 of 24 (was 3); contrasts identical before / after checks 14 / 16 of 36; B3 0.980 of 51 (one mover,
+  lung_ipf_hlca venous EC), PASS; B2 unchanged (Tabula Sapiens only); B4 unchanged. H474.1 stays FAIL on B2.
+- **Part C, columns named as cell-type annotations (post hoc, descriptive; compass reads the compartment column the
+  user names):** test-2 recall 0.824 (941), false exclusion 0.016 (3,861); other annotation columns 0.642 / 0.048.
 
 **Part C (CELLxGENE, 2,296 datasets; `c_{dev,test1,test2}_summary.csv`).** Truth from the curated term's ontology
 ancestry; author annotation columns only (implementation note 2).
