@@ -15946,3 +15946,15 @@ error classes; the resolver is still not adopted for inclusion (A472 Part C deci
   so the user can `exclude=` it.
 **Code.** clocksync: `anchors.resolve` (default rule, `include`), compass `include=`, `anchors="learned"`, docs page;
 analysis `paper/exploratory/A474_anchor_defaults/scripts/`; corpus in `$SCCC_DATA/cellxgene_labels/`.
+**A474 implementation note (2026-12-08, before B2-B4 and Part C are scored; seen: B1 anchor lists, toy names in unit
+tests).** (a) Organ classes are read only when at least half of a dataset's names are organs: in a cell-type dataset
+an abbreviation matching a UBERON synonym ("Sst", sagittal stratum) is not an organ (seen in a unit test with brain
+names). (b) CNS detection without `tissue` takes neuron / glia from either resolver (substring or ontology). (c) A CNS
+dataset without `tissue` reads the learned table as brain; when no learned family is recognised (e.g. "Astro",
+"Micro", "Oligo"), anchors fall back to exclusion with a flag (compass stopped with "no anchor"). (d) Seen in B1:
+the learned rule on the full shipped table picks neurons and microglia in the PsychAD / SEA-AD brain targets (pooled
+excess neuron 0.342 > myeloid 0.281 > endothelial 0.273 > glia 0.261 over the three brain studies), whereas the frozen
+paper anchors (leave-one-study-out) are microglia and glia; the documentation tells users to pass `include` for a
+glial host. (e) Cancer targets are not in the A17 target registry (no `Target` loader): B1 reports their anchors
+from names only; the paper's cancer analyses use named anchors. (f) B2 "non-host compartments": compartments that are
+anchors in neither host.
