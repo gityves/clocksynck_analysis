@@ -15666,3 +15666,65 @@ an old error an erratum. The ledger and the slide are not changed.
 the A441 cache holds fibroblasts only (a design difference, triage step 1 if E3 disagrees).
 **Code.** `paper/exploratory/A470_compass_port_check/scripts/` (one script per example, shared loader `_inputs.py`);
 outputs `output/<example>/` (compass `out_dir`), `output/report.csv`, `output/friction.csv`.
+
+## A471 (2026-12-08, user: "yes go ahead", after the discussion of 2026-12-08 on whether anchors could be chosen from the data by the stage-1 pattern and the pairwise cross-covariance test instead of the A17 name-to-family rule; method comparison, **not a biological claim**; staged: code check on simulations, then one scoring run per benchmark; **NOT BLIND**: every reference value cited below (figure 1 GTEx benchmark `results/figure_1/output/method/gtex_benchmark/summary.csv`, A123, A22 V17.1 / V17.3, WP0 item 8, A135, A141, A470 C3); **BLIND**: every anchor set selected by the rule below and every estimate on it, on real data): can anchors chosen in the data, with selection and estimation on different donors (cross-fitting), replace the learned A17 rule where it does not apply?
+
+**Background (seen).** A17 learns anchor families from pair coherence in other studies; the target only drops anchors.
+A free host follows the dominant shared signal (A17 origin). The all-LOO host keeps every headline sign outside the
+brain and flips 1-7 of 9 brain compartments (WP0 item 8). Ranking brain compartments by clock strength, gate share and
+centrality on controls gives no stable reference (A135). An in-group pair-coherence check is blind to a uniform loss
+(A22 V17.2); the own-d* detector catches 86 % of fully and 42 % of half-uncoupled anchors (A22 V17.3). A470: `anchors=
+"auto"` mapped "Brain - Caudate (basal ganglia)" to the neuron family through the pattern "ganglion".
+**Why cross-fitting.** Choosing anchors by coherence in the data they are read on favours compartments whose noise
+lined up (inflated couplings), and in a contrast it lets the effect shape the host. Here selection and estimation never
+share donors, and the selection is blind to group labels.
+
+**Rule `crossfit` (fixed now; implemented in clocksync as a public function returning the anchor set per fold and the
+selection frequency).**
+1. **Splits.** Donors split in two halves at random, stratified by stratum x group (labels used only to balance the
+   split, never to select); R = 10 splits, 20 folds. A fold selects on one half (S) and is estimated on the other (E).
+2. **Candidates (on S).** Compartments with >= 10 donors in S whose stage-1 pattern passes in S (`stages.pattern`,
+   200 per-gene permutations within strata, p_C < 0.05).
+3. **Edges (on S).** For each candidate pair sharing >= 5 donors: the pairwise cross-covariance gate
+   (`Dataset.gate(targets=[k], hosts=[l])`, 200 permutations); edge if its pairing p passes BH at 0.05 over the pairs of
+   the fold. Edge weight = pairing z.
+4. **Set (on S).** Start from the candidate with the largest summed edge weight; repeatedly add the candidate with
+   edges to >= half of the current set and the largest summed weight to it (ties: more donors); stop when none
+   qualifies. Fewer than 3 members: the fold is "no anchor" and E uses the free host over the candidates, flagged.
+5. **Estimation (on E).** `Dataset` with the fold's anchors (anchors on their leave-one-out host, as everywhere);
+   compartment estimands per fold; combined over the 20 folds (offsets: circular mean; log2 amplitudes, couplings,
+   d*: mean); interval from the benchmark's own resampling (draws or donor bootstrap, rerunning the whole rule).
+6. **Stability (reported, not used).** Per compartment, the share of folds it is selected; >= 0.8 "stable anchor".
+**Secondary variant `indata`.** Steps 2-4 on all donors (no split), labels blind: shows what the split costs or buys.
+
+**Code check (stage 0, before any real data).** `clocksync.simulate` at n 80, eight compartments: four coupled to one
+host (c 0.8), two with a clock of their own at random phase to the host (clock-shaped, detached), two sharing a strong
+non-clock signal (`shared_load` on 50 non-clock genes). Pass: the four coupled are selected in >= 90 % of folds, no
+detached or non-clock compartment in > 10 %, over 20 seeds. Fail -> fix and note here before stage 1.
+
+**Benchmarks and hypotheses (stage 1).**
+| # | data (as the reference analysis) | reference host | readout |
+|---|---|---|---|
+| B1 | figure 1 GTEx benchmark: 8 tissues, fast deaths, same draws and seeds, `window` (08-18 h), n 80 (primary) and 40, 10 draws; truth = `truth.csv` | free host (all 8 tissues, as published) | per draw, median over the 7 non-reference tissues of |offset error| and |log2 amplitude error|; cross-fit minus reference, mean over draws, draw bootstrap (2000) |
+| B2 | A123: 111 fast deaths 08-18 h, 40 tissues with >= 20 window donors; truth (i) | A123 host as published (r 0.945) | circular correlation of offsets with truth (i); paired donor bootstrap (100, the rule rerun) of the difference |
+| B3 | A22 V17.3 design: the 22 A20 disease contrasts (atlases, learned anchors), two learned anchors damped to s = 0 in cases by binomial thinning (`power.damped`), 3 replicates; null: V17.1 random control splits (20) | A17 learned anchors with the A22 own-d* flags | (i) detection of the damped compartments as targets (p* < 0.05, d* <= -0.2); (ii) false calls (p* < 0.05, |d*| >= 0.2) among undamped compartments in the damped runs and in the null splits |
+| B4 | descriptive: the A17 healthy atlases, the A135 brain control sets, GTEx 15 A164 tissues | A17 learned / A164 list | agreement of couplings (Pearson, median |diff|); selection frequency; overlap with the learned set |
+
+- **H471.1 (B1, primary, window n 80).** Offset: NON-INFERIOR if the upper 95 % bound of the difference < 0.10 h;
+  BETTER if < 0; WORSE if the lower bound > 0. Amplitude: same with margin 0.05 log2. n 40: secondary, descriptive.
+- **H471.2 (B2).** Lower 95 % bound of (r cross-fit - r reference) > -0.05.
+- **H471.3 (B3).** (a) Null false-call rate <= 0.05 (compartment x split); (b) detection at s = 0 not lower than the
+  reference by more than 0.10 (difference over contrasts x replicates, contrast-cluster bootstrap lower bound);
+  (c) false calls among undamped compartments in damped runs <= the reference + 0.02.
+- **Decision.** H471.1-3 all pass: `crossfit` becomes the `anchors="auto"` fallback in compass for compartments with
+  no learned family evidence (unmatched names, tissues absent from the learning table, bulk tissue sets such as
+  GTEx), and its selection frequency is printed with every anchored run. The A17 learned rule stays the default where
+  it applies unless `crossfit` is BETTER in B1 and in B3 (b). Any failure: `crossfit` is kept as a diagnostic only
+  (selection frequency as an anchor-stability report), not as an estimator. `indata` is reported beside each
+  readout and decides nothing.
+**Design limits stated now.** Each half needs >= 10 donors per candidate: designs below about 20 donors (the A273
+colon arms, 8 mice; most mouse timed series) are not eligible and keep their current host. Halving the estimation
+sample costs precision; B1 measures that cost. The brain is reported in B4 only (A135: no stable reference expected).
+**Cost.** Stage 1 timing is noted here after the code check; runs through `paper/common/run.sh`, <= 6 workers.
+**Code.** clocksync: `anchors.crossfit` (with tests); analysis: `paper/exploratory/A471_crossfit_anchors/scripts/`
+(`code_check.py`, `b1_gtex_benchmark.py`, `b2_a123.py`, `b3_a22.py`, `b4_descriptive.py`); outputs in `output/`.
