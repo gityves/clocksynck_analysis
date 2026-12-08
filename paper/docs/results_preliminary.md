@@ -12313,3 +12313,39 @@ names picks basal ganglia and the GE junction; compass needs >= 2 compartments p
 (117 of 155 fetuses unusable); fast mode on GTEx takes 25-64 min per run (README: 11 min at 30 x 150). Full list:
 `output/friction.csv` (20 rows).
 <!-- src: paper/exploratory/A470_compass_port_check/output/{report.csv,friction.csv,timing.csv,e3_per_cancer.csv,*/summary.txt} -->
+
+## A471 stage 0 / 0b (scored 2026-12-08; simulations only, no real data read): no in-data edge rule passes; registered consequence: stop, the learned A17 anchors stay, `crossfit` is kept as an anchor-stability report only
+
+Simulated cohorts (n 80; four coupled compartments at coupling 0.8, two detached with their own clock, two without
+clock; 14 clock + 200 non-clock genes), cross-fitted selection (`clocksync.anchors.crossfit`, 10 splits = 20 folds),
+20 seeds per cell; a donor-level non-clock signal carried by every compartment (random loading on all genes, sd 0 to
+0.6; mean clock amplitude 0.21); full day and hospital hours (08-18 h). Share of folds selecting each kind of
+compartment, coupled / detached / non-clock:
+
+| edge rule | no shared signal, full day | sd 0.3, full day | sd 0.3, hospital hours | sd 0.6, hospital hours |
+|---|---|---|---|---|
+| pairing (registered) | 1.000 / 0.015 / 0.000 | 0.952 / 0.355 / 0.118 | 0.902 / 0.416 / 0.096 | 0.817 / 0.721 / 0.099 |
+| shape (pairing + acrophase) | 1.000 / 0.015 / 0.000 | 0.239 / 0.034 / 0.012 | 0.163 / 0.048 / 0.021 | 0.032 / 0.032 / 0.016 |
+| rotation | 1.000 / 0.024 / 0.001 | 0.954 / 0.161 / 0.015 | 0.878 / 0.142 / 0.032 | 0.808 / 0.236 / 0.031 |
+| companion (z, registered) | 1.000 / 0.008 / 0.000 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 / 0.000 | 0.000 / 0.000 / 0.000 |
+| companion, raw statistic (post hoc) | 1.000 / 0.012 / 0.000 | 0.107 / 0.082 / 0.010 | 0.092 / 0.080 / 0.019 | 0.088 / 0.084 / 0.029 |
+| companion, rotation (post hoc) | 1.000 / 0.024 / 0.001 | 0.951 / 0.156 / 0.011 | 0.858 / 0.145 / 0.032 | 0.749 / 0.227 / 0.018 |
+
+- **Stage 0 (registered check, signal in the non-clock compartments only): PASS** (coupled 0.997, detached 0.024,
+  non-clock 0.000).
+- **Stage 0b (registered pass rule: both designs; sd <= 0.3 coupled >= 0.9, hospital hours >= 0.8, others <= 0.1;
+  sd >= 0.45 others <= 0.1): every rule FAILS.** Two failure types: rules that keep the coupled compartments admit
+  detached ones once a donor-level signal is present (pairing up to 0.72, rotation and companion-rotation up to
+  0.24); rules that refuse detached compartments (shape, both companion forms on the pairing statistic) find no
+  anchor set at sd >= 0.3 (no-anchor share 0.76-1.00), and the registered companion form already at sd 0.15.
+- **Why companions do not rescue the rotation test (diagnostic, seed 1):** the clock genes carry each
+  compartment's own clock variance and the matched genes do not, so the shared signal crossed with that variance
+  inflates the clock pair's statistic beyond its companions'.
+- **Reading.** Choosing anchors from coherence in the target data is vulnerable to donor-level non-clock signals
+  shared across compartments (ischaemia, RNA quality, stress, ambient RNA), the failure that led A17 to learn anchor
+  families from other studies. That a selection learned elsewhere is immune to this at the selection step is a
+  plausible reason the learned rule was never beaten (A135, A22, WP0 item 8). Stage 1 (B1-B3) is not run, as
+  registered. Not decided: how large such signals are in real data relative to the clock (not measured here).
+- **Kept:** `coherent_set` / `crossfit` in clocksync (edge options pairing, shape, rotation, companion, plus the two
+  post hoc companion forms), as an anchor-stability report: how often each compartment would be selected.
+<!-- src: paper/exploratory/A471_crossfit_anchors/output/code_check_{pairing,shape}.csv, code_check_edges.csv, code_check_edges_pass.csv -->
