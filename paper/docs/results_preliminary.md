@@ -12413,3 +12413,40 @@ old 0.976). Agrees (>= 0.895).
 - Registered consequence: the resolver is not adopted; a revision must pass on a fresh corpus. The baseline's own
   errors on (ii) (3 of 35 anchor calls) show the substring rule is not better on CL labels.
 <!-- src: paper/exploratory/A472_anchor_check/output/{a_check,a_runs,c3_rerun,c_summary,c_labels}.csv -->
+
+## A473 (scored 2026-12-08): anchors by exclusion match the learned anchors outside the brain but lose detection in the brain (H473.1 FAIL; H473.2, H473.3 PASS); registered consequence: the learned rule stays the default for cell types, expected-detached families are never anchors under it (null false-call rate 0.031), organs use the exclusion list
+
+**B1 (A22 design, 22 A20 contrasts; `output/with_pd_fixed/`, `score.csv`).** Calls: p* < 0.05 and |d*| >= 0.2.
+| readout | learned | exclusion | exclusion + myeloid |
+|---|---|---|---|
+| null false-call rate (compartment x split) | 0.045 | 0.043 | 0.043 |
+| detection of a fully uncoupled compartment (s = 0), all | 0.881 | 0.492 | 0.484 |
+| - non-brain contrasts (54 runs) | 0.833 | 0.833 | 0.852 |
+| - brain contrasts (72 runs) | 0.917 | 0.236 | 0.208 |
+| false calls, undamped compartments in damped runs | 0.095 | 0.065 | 0.068 |
+- H473.1 FAIL: detection exclusion - learned -0.371 (contrast-cluster lower bound -0.508; limit -0.10). The loss is
+  entirely in the brain (glia damped on the learned glia host, read on an exclusion host that adds neurons); outside
+  the brain detection is equal (0.833 / 0.833). The damping is defined on the learned host, which favours it by design;
+  the brain is the known anchor-dependent case (A135, A141). Brain / non-brain split: post hoc, descriptive.
+- Bug found and fixed during scoring: region prefixes inside class names ("brain:M1_GABAergic", "V1_") were read as
+  organs (a molar tooth, the visual cortex) and excluded neurons in the `pd` atlas; `pd` was rerun with the fix
+  (`output/pd_fixed/`); both versions give the same verdicts (the table uses the fixed run).
+
+**B2 (observed labels).** Every WP0 primary target present keeps its sign and moves less than its pooled SE (dcm heart
+fibroblast -0.080 -> -0.069; ckd_sc kidney T 0.729 -> 0.729; skin_ad skin T -0.255 -> -0.272; islets beta -0.190 ->
+-0.129; four stromal targets within 0.011); sign changes of d learned -> exclusion 0.229 of 223 targets, against
+0.302 learned -> all-LOO in WP0 item 8 on the same contrasts. H473.2 PASS.
+
+**B3 (host-referenced offsets vs known time; A273's own pairwise statistic is host-free, so the host can only matter
+here).** Median |error| free -> exclusion: colon C-DC 0.565 -> 0.161 h (slope 0.94), colon R-DC 0.915 -> 0.503 h
+(0.94), aorta 0.097 -> 0.115 h (1.08). H473.3 PASS.
+
+**Decision (registered fail branch).** The learned A17 rule stays the default for cell types (`anchors="auto"`);
+lymphocytes, lymphatic endothelium, malignant, erythroid, platelet-lineage and cultured cells are never anchors under
+it: on the contrasts where this changes the learned set (ild_natri, hlca_fibrotic: lymphatic EC removed) the null
+false-call rate is 0.031 (350 compartment x split; `output/b1_null_learned_minus.csv`). Exclusion stays available
+(`anchors="exclusion"`). 15 of 82 A17 targets lose such anchors (mostly gut, lymphoid and blood atlases).
+**Organs (adopted).** C3 with the organ exclusion list: the same 25 peripheral organs as the A472 organ route (15
+excluded: 13 brain regions, pituitary, whole blood); circular r 0.938 [0.889, 0.971], log2 amplitude r 0.959
+(`output/c3_exclusion.csv`).
+<!-- src: paper/exploratory/A473_exclusion_anchors/output/{score.csv,with_pd_fixed/*,b2_primaries.csv,b3_summary.csv,b1_null_learned_minus.csv,c3_exclusion.csv} -->
