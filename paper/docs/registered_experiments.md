@@ -15801,3 +15801,38 @@ patterns (A470: "Brain - Caudate (basal ganglia)" matched the neuron pattern "ga
 with the fix and reported beside Part A.
 **Code.** clocksync: `anchors.check` (Part A), compass wiring, tests; analysis
 `paper/exploratory/A472_anchor_check/scripts/{b_markers.py,a_retrospective.py}`; outputs in `output/`.
+
+**A472 Part C (2026-12-08, user: "You should make something that generalizes to all unseen cases ... not a minimal
+version working on chosen examples"; written before the resolver below exists; BLIND: every corpus label's resolved
+family; NOT BLIND: the A470 failures ("basal ganglia" -> glia, "gastroesophageal" -> glia, "basal" -> epithelial) and
+Part B).** Replace substring patterns on names by an ontology resolver, validated on labels it was not built on.
+**Resolver (fixed now).**
+1. Vocabulary: Cell Ontology (CL, cl-basic.obo) and UBERON (uberon-basic.obo), term names plus EXACT, NARROW and
+   RELATED synonyms (BROAD excluded), downloaded once with provenance (URL, date, sha256), parsed only; shipped as a
+   derived lexicon table in clocksync (CC BY 4.0, attributed). A small project lexicon adds the harmonised class names
+   of `anchors.FAMILIES` (e.g. "T_other", "EC_venous") with their curated families.
+2. Family of a CL term: its is_a ancestors (part_of excluded) against root terms, the most specific root winning:
+   fibroblast CL:0000057 and stromal cell CL:0000499 -> fibroblast_stromal; endothelial cell CL:0000115 ->
+   endothelial (lymphatic endothelial cell CL:0002138 -> other); pericyte CL:0000669 and smooth muscle cell CL:0000192
+   -> mural; neuron CL:0000540; glial cell CL:0000125 -> glia; myeloid leukocyte CL:0000766 and mast cell CL:0000097
+   -> myeloid; lymphocyte CL:0000542 -> lymphocyte; epithelial cell CL:0000066 -> epithelial; cardiac muscle cell,
+   skeletal muscle fibre, hepatocyte, adipocyte, kidney tubule / podocyte, pancreatic endocrine cell -> parenchyma;
+   anything else -> other. UBERON terms -> organ (with a CNS flag from is_a / part_of the central nervous system).
+3. Matching: the name is lower-cased, unicode-normalised and split into word tokens (simple plural stripping); every
+   lexicon phrase is a token sequence; matches are whole token sequences only, longest first, non-overlapping. Result
+   per compartment: family, matched term(s) and ID(s), evidence (exact label / synonym / partial phrase / project
+   lexicon), and status: confident (all cell-type matches agree on one family), ambiguous (two families), organ (UBERON
+   match, no CL match), unknown (no match).
+4. Policy: only confident compartments can be anchors; `anchors="auto"` needs >= 3 confident anchors, else stops with
+   the editable family CSV; the table is always printed; marker families (Part B) only flag disagreements.
+**Validation corpora (none used to build the resolver).** (i) author labels paired with curated CL IDs in the local raw
+CELLxGENE files (Moorman 2025 "Author Cell Type"; GBmap annotation levels 1-3), truth = family of the paired CL ID;
+(ii) CL labels of the 26 A401 CELLxGENE tumour datasets (tests step 2 only); (iii) the A17 harmonised class names with
+curated families; (iv) GTEx v10 tissue names, truth = organ, CNS or not. Distinct labels are the unit.
+- **H472.2 (primary, corpus i).** Among labels the resolver calls an anchor family, the share whose truth is a
+  different family <= 0.01 (one-sided 95 % upper bound <= 0.03, exact binomial). Reported: coverage (confident share),
+  ambiguous and unknown shares, the same metrics for the current regex resolver (`family_of`) as baseline.
+- **H472.3 (corpora iii, iv).** No anchor-family error; every GTEx tissue resolves as organ with the right CNS flag.
+- **Decision.** H472.2 and H472.3 pass: the ontology resolver replaces `family_of` in compass and `resolve`. Fail: the
+  errors are listed; the resolver is not adopted until a revision passes on a fresh corpus (the larger CELLxGENE Census
+  author-label corpus needs a package installation: the user's decision).
