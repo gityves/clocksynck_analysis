@@ -15996,3 +15996,47 @@ test-1): (f) an ontology ID anywhere in a label decides its family (its ":" was 
 e.g. "<organ>-Immune (B cell)-CL:0000236"); (g) the token lexicon is relearned on dev + test-1 labels with the same
 thresholds (`name_tokens.csv`: 84 lymphocyte, 4 lymphatic, 2 erythroid, 2 platelet, 1 malignant cell tokens; 164
 neuron / glia; 47 organ tokens). Test-2 is scored once and decides.
+
+## A475 (2026-12-09, user: "read and follow this ... a scientifically accurate, easy to use and resilient pipeline", prompt `paper/docs/prompts/compass_port_followup_2026-12-08.md`; extension of A470, same status: **consistency check, NOT BLIND, not a new claim**; no result is a paper claim; **NOT BLIND**: every old value cited below (ledger `PAPER_BUILD_2026-11-30.md`, A470-A474 outputs, the input inventory of 2026-12-09: scripts, paths, designs and the old values in their output files; no compass statistic of a newly ported item was seen)): does compass, called as a new user would, return the remaining ledger calls, and why did the A470 disagreements occur?
+
+**Use (as A470).** Public API, `mode="fast"`, `seed=0`, <= 6 workers in total, defaults unless the old design needs an
+option. Folder `paper/exploratory/A475_compass_port_followup/` (scripts, git-ignored GTEx outputs, `report.csv`,
+`friction.csv` (A470 rows with a `status` column, new rows appended), `regression_candidates.csv`). A pipeline change
+is made only when it is a bug fix or a missing check (with a test); a change of what a result means is asked first.
+
+**Part 1. A470 disagreements (diagnostics; each cause is assigned by the rule given).**
+| item | diagnostic | cause assigned when |
+|---|---|---|
+| E1 timed | compass prints per arm the host-phase vs recorded-time agreement (R, permutation p; `Dataset.timed` on the arm's donors). Missing check added: the timed body amplitude is read only when the times track the host in both arms (p < 0.05 in each); otherwise "not determinable (times do not track the host in <arm>)" and the shared rhythm is read untimed under the A465 coverage gate. Rerun E1 with `times` | registered A470 rule (a) on the resulting body row; the timed row is "not determinable" because the ventilated arm fails (A314: R 0.158, p 0.142) |
+| E3 detached | per cancer, the coupling upper bound an uncoupled cancer-cell compartment reaches at that design: 20 refits with the cancer-cell pseudobulks' patient labels permuted within stratum (pattern kept, coupling destroyed), median `coupling_hi` = detection limit; pooled reading (descriptive): inverse-variance pooled c of cancer cells over the clock-shaped cancers (SE = (c_hi - c_lo) / 3.92) | "power" for a cancer when its limit is >= 0.30; "rule" when the limit is < 0.30 and c_hi >= 0.30; the pooled c_hi is reported, no word is attached to it before the user decides |
+| E6 D_rho | on the E6 table, D_rho recomputed with compass internals: (i) disattenuation off (reliability 1), (ii) the A317 organ-donor draws (20 draws of 79), (iii) both; the A317 tissue list compared with compass's | a factor explains the difference when removing it brings D_rho within 0.10 of 0.621 |
+| E5 obesity reordered | (i) Holm over the seven E5 conditions' arrangement p; (ii) gene-set companions as printed; (iii) reference pair-phase spread (circular SD of the fast-arm pair phases) against the same spread on the 20 matched gene sets; (iv) rerun with `anchors="auto"` | the call stands only if all hold: Holm p < 0.05, reference spread above the matched sets' 95th percentile, same call under (iv); otherwise "not supported" with the failing items |
+| C1 companions | design question; compass is made to say so up front (two anchors: the anchors are not read; one anchor: stop) | no score |
+| C3 | rerun with the A474 default (`anchors="auto"`) | A470 rule (circular r >= 0.895); log2 amplitude r reported against A123 0.976 |
+| E5 htn, IHD, COPD, depression, smoking | as A470 E5 (two lanes of 3 workers) | A470 rule |
+
+**Part 2. Remaining ledger rows (newly ported; rules fixed before running).** "Interval" = compass's printed interval
+(or bootstrap where compass prints one).
+| row | design (inputs as the old analysis) | agrees when |
+|---|---|---|
+| 1.2 MuTHER fat-skin (A255) | A254 prep files, persons with fat and skin, `pairs={"fat": "skin"}`, gene sets | paired r within 0.533 +- 0.10 and r beats both gene-set families; second call fat vs LCL: r < 0.20 |
+| 1.4 skin layers (A251) | Wu 2020 women, forearm dermis and epidermis, `pairs={"dermis": "epidermis"}`, log2 values | paired offset interval contains -1.58 h (untimed only; the timed men are not paired, not portable) |
+| 2.1 organ volumes (A294) | GTEx fast deaths (Hardy 1-2, time of death recorded), >= 40 donors per tissue, brain excluded, `anchors="auto"`, around the clock, no groups | sqrt(max S / min S) over the 25 A294 solid tissues within 2.48-3.88 (3.10 +- 25 %) and Spearman of compass S with A294 S >= 0.90 |
+| 3.1 human (A383) | the 2.1 run | Spearman rho of `own_amplitude` vs `coupling` over the peripheral tissues >= 0.595 (0.745 - 0.15); companions not ported (logged) |
+| 2.4 person volume (A336) | the 2.1 run, peripheral tissues as anchors | stage-5 leverage within 0.765 +- 0.10 (14 genes; the core value 0.714 is not a compass readout) and above both gene-set 95th percentiles |
+| 4.4 age (A373) | GTEx, all Hardy classes, old 60-70 vs young 21-49, `stratum` = cohort, `covariates` sex, hardy, ischaemic time, around the clock | body shared rhythm not called quieter or louder, and exp(estimate) interval contains 1.038 or the verdict is steady |
+| 4.6 lesions outside skin (A254) | the five A254 series, `pairs={"lesion": "nonlesion"}` one call per series, pooled by inverse variance afterwards | pooled offset interval contains +0.01 h and excludes neither direction beyond +-1 h |
+| 5.1 tumour fibroblasts (A387) | A387 units, one run over cohorts (`stratum` = cohort x chemistry), anchors normal fibroblast, endothelial, mural, tumour fibroblasts a target | compass c interval of tumour fibroblasts overlaps the A387 14-gene interval (0.335-0.587) and its point lies within 0.439 +- 0.15 |
+| 5.2 stroma across cancers (A427 P2) | A470 E3 runs (A401 frames, stromal anchors), gate pairing z per cancer; `cs.pool` over cancers | pooled shared z interval excludes 0; per cancer gate beyond gene sets in >= 7 of the cancers read (old 10 of 14 on a different statistic, reported) |
+| 5.3b classes in tumours (A447) | A447 caches, per cancer, all classes, anchors tumour fibroblast, endothelial, mural | patient-weighted pooled pattern C per class within +-0.10 of the old (fibroblast 0.806, endothelium 0.696, mural 0.685, myeloid 0.277, cancer 0.432, T/NK 0.071, B/plasma 0.029) and T/NK above gene sets in 0 cancers |
+| 6.1 fetal adrenal (A328) | del Valle, one adrenal per fetus, `adjust` = stage and sex, stage as stratum | pattern C within 0.592 +- 0.10 and above both gene-set families. compass needs >= 2 compartments per donor: a stage-1-only route for one-compartment designs is a missing capability and is added first (pattern and its bound only) |
+| 2.3 type offsets (A437) | A429 per-organ pseudobulks (lung, heart, liver, kidney, colon), `anchors="auto"` | per organ, circular SD of the type offsets within +-0.30 h of the old (1.09, 0.80, 0.93, 0.91, 1.58 h); companions not ported (logged) |
+Not portable as one compass call (logged with the reason): 1.3 (within-person turns between biopsies), 3.2 (timed own-noise slope), 3.4 (model), 3.5 (repeated muscle biopsies), 5.0 (cross-design healthy vs tumour), 5.4 (outcome), 5.5 (PER1 level), 6.2 liver (composition models).
+Every Part 2 row that agrees becomes a regression-test candidate (inputs, call, tolerance).
+
+**Part 3. Friction (A470 `friction.csv`).** Each row gets a status (fixed + commit / documented / open + why). Planned
+fixes, each with a test: a `stratum` that nests the groups (stop with a message); anchor count up front (one anchor: stop;
+two: say the anchors are not read before any stage runs); a gene-set threshold that is not finite turns "steady" and
+"not detected" into "gene sets not readable"; a set failure confined to one compartment marks that compartment, not the
+whole set (failure rule A463c unchanged); intervals for per-compartment contrasts (bootstrap SD, printed) and the paired
+core-loop offset; GTEx fast-mode runtime profiled (fix or README correction).
