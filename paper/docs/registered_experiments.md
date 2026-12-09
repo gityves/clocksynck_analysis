@@ -16120,3 +16120,31 @@ clock change sits in the clock plane.
 K3 and K3r are scored on the stage-S cohorts (regenerated from the same seeds) with H476.1-H476.4 unchanged; stage R and
 the decision rule extend to them (if several pass: K3r, then K3, then K1, then K2, the first that passes, since K3 /
 K3r use the clock genes' own geometry and need no random-gene host).
+
+**A476 second addendum, K4 (2026-12-09, user: "Go with K4. If it can also speed up the whole pipeline it would also be
+great"; written after stage S was scored, so NOT BLIND for K0-K3r on the stage-S cohorts and for the diagnosis in
+results_preliminary.md (moment volume counts measurement noise: null epithelial volume z +1.04 clock, +1.24 / +1.32
+sets, +2.79 off-plane); BLIND for every K4 statistic and for every outcome of the new scenario depth05).** K1-K3r read
+raw moments, whose volume and noise include the counting noise of the compartment, while the fit's readouts are net of
+it (z2 = squared loading on the host, psi = own noise beyond the Poisson covariance, d* = coupling at a common host
+spread). K4 mirrors the fit's readouts with moments.
+- **K4 statistic** (per arm, the K1 host = mean of the anchors' states on the same plane; x~, h~ centred within stratum x
+  arm; v_i = trace of the Poisson covariance of a state, `paired.states`; for the host, sum_j v_ji / n_i^2 over the
+  anchors present): G = mean x~ conj(h~); |G|^2 debiased by its sampling variance, |G|^2 - var(x~ conj(h~)) / n;
+  V_k* = mean |x~|^2 - m_k (n - s) / n and V_h* likewise (m = mean v over the arm, s = strata in the arm). Axes:
+  volume log z2, z2 = |G|^2* / V_h*^2; noise log(V_k* - |G|^2* / V_h*); coupling sqrt(z2 V0 / (z2 V0 + resid)) at the
+  common spread V0 = the donor-weighted mean of the two arms' V_h*; offset arg G (as K1). Floors 1e-6 V_k V_h (for
+  |G|^2*) and 1e-6 V_k (resid). z = contrast / permutation SD, permutations as K1.
+- **K4 rule:** as K3r (the clock's |z| beats the 95th percentile of the 40 off-plane planes and of the 20 responsive
+  sets, both on the K4 statistic).
+- **New scenario depth05:** the case-arm epithelial counts binomially thinned to half (depth column halved), no clock
+  change, at both sizes, seeds 0-99; K0 and the clock fit run on it as in stage S (`sim.py`).
+- **H476.1-H476.4 unchanged for K4** on the stage-S cohorts (same seeds), plus **H476.7:** depth05, both sizes, every
+  target x axis: K4 false-call rate <= 0.08; and **H476.8:** median K4 volume z of the off-plane family in the
+  epithelial compartment within +-0.5 under null and depth05 at 120 donors (the debiasing works where raw moments
+  failed).
+- **Speed (descriptive, no rule):** seconds per replicate for K0's 40 set refits vs K4 (clock + 40 planes + 20 sets);
+  in stage R, compass fast-mode wall time with the stage-4 gene-set statistic "refit" vs "moments" on E1.
+- **Decision:** K4 passing H476.1-H476.4, H476.7 and H476.8 goes to stage R (H476.5, H476.6) through a compass option
+  (`gene_set_stat`, default "refit" until the user adopts it); otherwise K0 stays and the options go back to the user.
+  Stage 5 (person leverage) and the exposure route keep their refits here; moving them is a later amendment.
