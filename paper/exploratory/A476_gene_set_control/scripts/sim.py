@@ -1,0 +1,230 @@
+"""A476 stage S: the stage-4 gene-set control under three rules on simulated cohorts (known truth).
+
+K0  current: `Dataset.contrast` refitted on each companion set (host included); |z| = |estimate| / permutation SD; a
+    failed fit, or a collapse in the compartment (z2 > 1e4 or V <= 0 in an arm), counts as reaching the clock (A463c).
+K1  host-free moments (`clocksync.moments`, host = the anchors' states on the same genes).
+K2  fixed clock host (`moments.clock_hosts`: the clock host per donor, leave-one-out for anchors).
+The call's estimate, p and Holm (over the four axes of a compartment) come from the clock's `Dataset.contrast` in
+every rule; the rule only decides whether the clock beats both families' 95th percentile of |z| (20 + 20 sets).
+
+Design (2026-12-04 `gene_set_rule.py`): `_cohort` + `_genome` (three stromal anchors, T cell, target epithelial; 1,500
+non-clock genes; hospital hours) at 120 and 60 donors. Scenarios null, quiet06, quiet08, shift2, broad (target case arm),
+pulse (target case arm) and broad_shared (one donor programme per case donor in every compartment, SD 0.35, loadings
+N(0, 1) on every gene, clock genes included).
+
+    RUN_CAP_GB=30 paper/common/run.sh paper/exploratory/A476_gene_set_control/scripts/sim.py --stage sim --reps 100 --jobs 6
+    python sim.py --stage time        # one replicate per size, timing only (not scored)
+    python sim.py --stage score
+Outputs: ../output/draws/<scenario>_<n>.csv.gz (one per cell, resumable), ../output/{rates.csv, resilience.csv}
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+import time
+import warnings
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[3]
+sys.path[:0] = [str(ROOT / "paper"), str(ROOT / "clocksync" / "tests")]
+import clocksync as cs  # noqa: E402
+from clocksync import stats as S  # noqa: E402
+from clocksync._core.controls import RESPONSIVE_GENES  # noqa: E402
+from clocksync.config import limit_threads  # noqa: E402
+from clocksync.dataset import Dataset  # noqa: E402
+from clocksync.moments import clock_hosts, moment_contrast  # noqa: E402
+from clocksync.pairwise import companions  # noqa: E402
+from test_compass import _cohort, _genome  # noqa: E402
+
+OUT = HERE.parent / "output"
+WF = cs.gtex()
+ANCHORS = ["fibroblast", "endothelial cell", "pericyte"]
+TARGETS = ["epithelial", "T cell"]
+LEVELS = ("control", "case")
+SCENARIOS = ("null", "quiet06", "quiet08", "shift2", "broad", "pulse", "broad_shared")
+SIZES = (120, 60)
+AXES = ("coupling", "volume", "noise", "offset")
+COLS = dict(coupling=("d_star", "p_star"), volume=("log_z2_ratio", "p_log_z2"), noise=("log_psi_ratio", "p_log_psi"),
+            offset=("offset_diff_h", "p_offset"))
+N_SETS, SET_PERM, CLOCK_PERM, MOMENT_PERM = 20, 30, 200, 200
+COLLAPSED_Z2 = 1e4  # as compass
+
+
+def cohort(scenario: str, seed: int, n: int):
+    quiet = {"quiet06": 0.6, "quiet08": 0.8, "shift2": np.exp(-2j * np.pi * 2 / 24)}.get(scenario, 1.0)
+    t, donors, _ = _cohort(n=n, seed=seed, quiet=quiet)
+    t = _genome(t, seed=seed + 10_000)
+    rng = np.random.default_rng([seed, 7])
+    genes = [c for c in t.columns if c not in ("donor", "compartment", "depth", "n_cells", "stratum")
+             and pd.api.types.is_numeric_dtype(t[c])]
+    case = (donors.status.reindex(t.donor) == "case").to_numpy()
+    rows = np.flatnonzero((t.compartment == "epithelial").to_numpy() & case)
+    load, sd, u = np.zeros(len(genes)), 0.0, None
+    if scenario == "broad":
+        load, sd = rng.normal(0, 1, len(genes)), 0.35
+    elif scenario == "pulse":
+        load, sd = np.isin(genes, list(RESPONSIVE_GENES) + ["PER1", "PER2", "NR1D1"]).astype(float), 0.5
+    elif scenario == "broad_shared":  # one programme value per case donor, in every compartment
+        load = rng.normal(0, 1, len(genes))
+        rows = np.flatnonzero(case)
+        ud = pd.Series(rng.normal(0, 0.35, len(donors)), index=donors.index)
+        u = ud.reindex(t.donor.iloc[rows]).to_numpy()
+    X = t[genes].to_numpy(float)
+    if u is None:
+        u = rng.normal(0, sd, len(rows)) if sd else np.zeros(len(rows))
+    X[rows] = rng.poisson(X[rows] * np.exp(u[:, None] * load[None, :]))  # same resampling of these rows in every scenario
+    t[genes] = X
+    return t, donors
+
+
+def k0_read(t, donors, wf, n_perm, seed, clock=False):
+    """{(compartment, axis): (estimate, sd, p)}; None when the fit fails; collapsed compartments -> inf (sets only)."""
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore")
+        try:
+            c = Dataset(t, anchors=ANCHORS, donors=donors, waveform=wf).contrast(
+                "status", levels=LEVELS, targets=TARGETS, n_perm=n_perm, n_boot=0, seed=seed, host_prior="arm")
+        except (ValueError, np.linalg.LinAlgError, KeyError):
+            return None
+    tab = c.table
+    out = {}
+    for k in TARGETS:
+        z2 = tab.reindex(columns=[f"z2_{g}" for g in LEVELS]).loc[k].to_numpy(float) if k in tab.index else np.nan
+        v = tab.reindex(columns=[f"V_{g}" for g in LEVELS]).loc[k].to_numpy(float) if k in tab.index else np.nan
+        collapsed = bool(np.any(np.asarray(z2) > COLLAPSED_Z2) or np.any(np.asarray(v) <= 0))
+        for a, (col, pcol) in COLS.items():
+            est = float(tab.loc[k, col]) if k in tab.index and col in tab else np.nan
+            nd = c.null[col][k].to_numpy(float) if c.null and col in c.null and k in c.null[col] else np.array([])
+            if a == "offset":
+                nd = S.wrap(nd)
+            sd = float(np.nanstd(nd, ddof=1)) if np.isfinite(nd).sum() > 2 else np.nan
+            p = float(tab.loc[k, pcol]) if k in tab.index and pcol in tab else np.nan
+            if collapsed and not clock:
+                est, sd = np.inf, 1.0
+            out[(k, a)] = (est, sd, p, collapsed)
+    return out
+
+
+def replicate(scenario: str, seed: int, n: int) -> pd.DataFrame:
+    t0 = time.time()
+    t, donors = cohort(scenario, seed, n)
+    rows = []
+    clk = k0_read(t, donors, WF, CLOCK_PERM, seed, clock=True) or {}
+    for (k, a), (est, sd, p, col) in clk.items():
+        rows.append(dict(method="clock", source="clock", compartment=k, axis=a, estimate=est, sd=sd, p=p, collapsed=col))
+    sets = {}
+    for j, kind in enumerate(("matched", "responsive")):
+        for i, w in enumerate(companions(t, N_SETS, kind, np.random.default_rng([seed, 31, j]), WF)):
+            sets[f"{kind}_{i}"] = w
+    for name, w in sets.items():  # K0
+        r = k0_read(t, donors, w, SET_PERM, seed)
+        for k in TARGETS:
+            for a in AXES:
+                est, sd, p, col = r[(k, a)] if r is not None else (np.inf, 1.0, np.nan, True)
+                rows.append(dict(method="K0", source=name, compartment=k, axis=a, estimate=est, sd=sd, p=p,
+                                 collapsed=col if r is not None else None, failed=r is None))
+    ws = {"clock": WF, **sets}
+    lab = donors.status
+    m1 = moment_contrast(t, ws, ANCHORS, lab, LEVELS, targets=TARGETS, n_perm=MOMENT_PERM, seed=seed)
+    ds = Dataset(t, anchors=ANCHORS, donors=donors)
+    m2 = moment_contrast(t, ws, ANCHORS, lab, LEVELS, targets=TARGETS, host=clock_hosts(ds, TARGETS),
+                         n_perm=MOMENT_PERM, seed=seed)
+    for m, d in (("K1", m1), ("K2", m2)):
+        d = d[d.compartment != "body"]
+        rows += [dict(method=m, source=r.source, compartment=r.compartment, axis=r.axis, estimate=r.estimate, sd=r.sd)
+                 for r in d.itertuples()]
+    print(f"{scenario} n {n} seed {seed}: {time.time() - t0:.0f} s", flush=True)
+    return pd.DataFrame(rows).assign(scenario=scenario, n=n, seed=seed)
+
+
+# ---- scoring -------------------------------------------------------------------------------------------------------
+def holm(p):
+    p = np.asarray(p, float)
+    o = np.argsort(p)
+    adj = np.maximum.accumulate(np.minimum(1, p[o] * (len(p) - np.arange(len(p)))))
+    out = np.empty_like(adj)
+    out[o] = adj
+    return out
+
+
+def q95(v) -> float:
+    """As compass `_q95`: NaN (not estimable) counts 0; +inf when the percentile reaches a failure."""
+    v = np.where(np.isnan(v), 0.0, np.abs(v))
+    if np.isposinf(np.quantile(v, 0.95, method="higher")):
+        return np.inf
+    return float(np.quantile(v, 0.95))
+
+
+def score(d: pd.DataFrame):
+    rows, res = [], []
+    for (scn, n, seed, k), g in d.groupby(["scenario", "n", "seed", "compartment"]):
+        clk = g[g.method == "clock"].set_index("axis")
+        if clk.empty:
+            continue
+        ph = dict(zip(clk.index, holm(clk.p.to_numpy(float))))
+        for a in AXES:
+            est, sd = clk.loc[a, "estimate"], clk.loc[a, "sd"]
+            sig = bool(ph[a] < 0.05 and np.isfinite(est))
+            rec = dict(scenario=scn, n=n, seed=seed, compartment=k, axis=a, R0=sig)
+            for m in ("K0", "K1", "K2"):
+                s = g[(g.method == m) & (g.axis == a)]
+                z_set = (s.estimate / s.sd).to_numpy(float)
+                if m == "K0":
+                    zc = est / sd if sd > 0 else np.nan
+                else:
+                    c = s[s.source == "clock"]
+                    zc = float(c.estimate.iloc[0] / c.sd.iloc[0]) if len(c) and c.sd.iloc[0] > 0 else np.nan
+                ok, readable = sig, True
+                for kind in ("matched", "responsive"):
+                    q = q95(z_set[s.source.str.startswith(kind).to_numpy()])
+                    readable &= np.isfinite(q)
+                    ok &= np.isfinite(q) and np.isfinite(zc) and abs(zc) > q
+                rec[m] = bool(ok)
+                res.append(dict(scenario=scn, n=n, seed=seed, compartment=k, axis=a, method=m, readable=readable))
+            rows.append(rec)
+    r = pd.DataFrame(rows).rename(columns={"axis": "readout"})  # pandas: a column named "axis" breaks .agg
+    gb = r.groupby(["scenario", "n", "compartment", "readout"])
+    rates = gb[["R0", "K0", "K1", "K2"]].mean().round(3).join(gb.size().rename("reps"))
+    rs = pd.DataFrame(res).groupby(["method", "n"]).readable
+    resil = pd.concat([rs.mean().rename("readable"), rs.size().rename("cells")], axis=1)
+    return rates, resil
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--stage", choices=["sim", "time", "score"], required=True)
+    ap.add_argument("--reps", type=int, default=100)
+    ap.add_argument("--jobs", type=int, default=6)
+    a = ap.parse_args()
+    limit_threads(1)
+    (OUT / "draws").mkdir(parents=True, exist_ok=True)
+    if a.stage == "time":
+        for n in SIZES:
+            replicate("null", 900, n)  # timing seed, outside the scored seeds
+        return
+    if a.stage == "sim":
+        from joblib import Parallel, delayed
+        for n in SIZES:
+            for scn in SCENARIOS:
+                f = OUT / "draws" / f"{scn}_{n}.csv.gz"
+                if f.exists():
+                    continue
+                parts = Parallel(n_jobs=a.jobs)(delayed(replicate)(scn, s, n) for s in range(a.reps))
+                pd.concat(parts, ignore_index=True).to_csv(f, index=False)
+                print(f"== {scn} n {n} done", flush=True)
+        return
+    d = pd.concat([pd.read_csv(f) for f in sorted((OUT / "draws").glob("*.csv.gz"))], ignore_index=True)
+    rates, resil = score(d)
+    rates.to_csv(OUT / "rates.csv")
+    resil.to_csv(OUT / "resilience.csv")
+    print(resil.to_string())
+    print(rates.to_string())
+
+
+if __name__ == "__main__":
+    main()
