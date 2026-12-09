@@ -21,7 +21,7 @@ P = pd.concat(rows)
 P["unit"] = P.compartment.map(NAME)
 P = P[(P.n >= 10) & P.unit.notna()]
 M = pd.read_csv(A / "matrix.csv")
-M = M[M.readout == 14][["cancer", "unit", "n", "C", "clock_specific"]].rename(columns=dict(n="n_old", C="C_old",
+M = M[M.readout.astype(str) == "14"][["cancer", "unit", "n", "C", "clock_specific"]].rename(columns=dict(n="n_old", C="C_old",
                                                                                          clock_specific="beats_old"))
 X = P.merge(M, on=["cancer", "unit"], how="outer")
 X.to_csv(O / "p53b_per_cancer.csv", index=False)

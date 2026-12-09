@@ -16,6 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "output"
 sys.path.insert(0, str(HERE.parents[1] / "A470_compass_port_check/scripts"))
+sys.path.insert(0, str(HERE.parents[2]))  # paper/: `common`
 
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402

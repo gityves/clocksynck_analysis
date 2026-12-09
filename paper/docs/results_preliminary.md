@@ -12516,3 +12516,78 @@ lobule numbers ("lobule_28"), "Lymph-valve" lymphatic subtypes, cluster codes, t
 labels contain any ontology match. Registered consequence applied: the resolver keeps its recall-first role, compass
 flags anchors whose names no rule reads, and the docs state the measured recall.
 <!-- src: paper/exploratory/A474_anchor_defaults/output/{b_score.csv,b1_anchors.csv,b1_c3.csv,b4_e2a.csv,b_fail_branch.csv,c_dev_summary.csv,c_test1_summary.csv,c_test2_summary.csv} -->
+
+## A475 (scored 2026-12-09; extension of A470, consistency check, NOT BLIND, not a new claim): every A470 disagreement has an assigned cause and C3 agrees with the A474 default (r 0.938); of the newly ported ledger rows, 11 agree, 1.2 agrees in value only, 5.2 and 5.3b (T/NK) do not; E5 hypertension (aorta louder) and COPD (lung steadier) disagree on axes A233 did not test; the obesity "reordered" call is not supported; 10 compass defects fixed with tests
+
+Public API, fast mode, seed 0, <= 6 workers. Every number below is from
+`A475_compass_port_followup/output/report.csv` (GTEx: aggregates only, tables local). clocksync commits 176c3b9,
+e4179a8, 68bf031 (each fix with a test, `tests/test_compass_checks.py`, 12 tests).
+
+**Part 1. A470 disagreements.**
+| item | old | compass | agrees | cause |
+|---|---|---|---|---|
+| E1 (a) body shared rhythm, ventilated / fast, with `times` | -0.625 | -0.634 (-0.972 to -0.295), quieter, Holm 0.008 | yes | fixed: the timed body amplitude now needs times that track the host in each arm; ventilated R 0.16 (p 0.084, 79 donors) vs fast R 0.64 (p 0.002), so the timed row is "not determinable" and the shared rhythm is read untimed |
+| E1 (b) own noise | kappa -0.054 | +0.087 (-0.089 to 0.262), steady | yes | - |
+| E1 (c) no organ louder / noisier | none | none (Brain Cortex, Thyroid quieter) | yes | - |
+| E3 "detached", 8 clock-shaped non-LUAD cancers | z2 near 0 (A440, pooled) | detached 1 (STAD: c upper 0.26, limit 0.24); power 3 (CESC, LIHC, THCA: limits 0.33-0.55); rule 4 (ESCA, KIRC, PAAD, lung_mixed: limits 0.08-0.22, c upper 0.35-0.57) | cause assigned | power (3) and the per-cancer A469 rule (4); pooled c over the 8 cancers 0.176 (0.103-0.248), 237 patients, descriptive (no word attached) |
+| E6 brain-death D_rho | 0.621 | 0.810 (5 draws, disattenuated) | explains | the A464 disattenuation: off, 0.555 (5 draws) / 0.608 (20 A317 draws, within 0.10); on, 0.865 with 20 draws. Organ-donor arm rho 0.103-0.183 |
+| E5 obesity "reordered" | A379: no reorder | (i) Holm over the conditions read 0.314 (raw 0.078; htn raw 0.039); (iii) reference pair-phase spread 1.79 h vs matched sets median 3.91, q95 5.51 h; (iv) `anchors="auto"`: p 0.078, order kept or undecided | not supported | all three items fail (the A470 p 0.0196 matched across cohorts; within-cohort matching, fixed before the runs, gives 0.078) |
+| C3 working hours vs A123 truth | r 0.945 | r 0.938 (0.889-0.971), 40 tissues, `anchors="auto"` (25 anchors); median offset error 0.38 h; log2 amplitude r 0.959 (A123 0.976, A470 0.869) | yes | the A474 organ exclusion list restores the amplitude agreement |
+| E5 T2D | steady | no module or body call | yes | |
+| E5 obesity | not equivalent (A450) | steady in 0 of 5 module tissues | yes | |
+| E5 hypertension | steady (A233) | Artery - Aorta louder: log amp +0.24 [+0.10, +0.39], d* +0.12 [+0.04, +0.20], offset +0.50 h [+0.08, +0.93]; robust to shape | no | design: A233 tested module d* and offset only (aorta d* descriptive: vent +0.216, fast -0.063), compass tests each declared tissue on four axes; the vent arm keeps an age imbalance (median abs SMD 0.54) and comorbidity with T2D (SMD 0.66 / 0.72; A233 caveats) |
+| E5 IHD | steady | no call | yes | |
+| E5 COPD | steady | Lung steadier: log psi -0.75 [-1.22, -0.29], p_adj 0.024, beats gene sets; d* +0.25 [+0.02, +0.48] undecided | no | design (own noise not tested in A233); the noise call is not kept on the core loop (-0.24, p 0.28; paired 14 - core +0.57 [+0.18, +0.89] excludes 0) |
+| E5 depression, smoking | steady | no module or body call | yes | |
+
+**E5 body-wide rows unreadable.** In all seven E5 runs (within-cohort matched; 4-343 donors per arm and compartment), 1-8 compartments
+read on a collapsed host in 1-3 of the 20 matched sets; under the whole-set rule (A463c) the body-wide thresholds are
+then infinite, and compass now prints "gene sets not readable: no verdict" for 3-4 of the 4 body rows (the A470 runs
+printed "steady" there). E1 and age (larger arms) had no collapse. Obesity and smoking also fail the gate's
+clock-specificity (pairing z 68.1 vs responsive 86.7; 408.5 vs matched 543.5).
+
+**Part 2. Remaining ledger rows.**
+| row | old | compass (interval) | agrees | cause |
+|---|---|---|---|---|
+| 1.2 MuTHER fat-skin paired coherence | 0.533 | 0.5335; gate clock-specific (z 206 vs 46 / 45); offset +0.11 h | value yes; specificity not testable | compass prints no gene-set percentile for `coherence` |
+| 1.2 fat-LCL | r < 0.20 | 0.0424; LCL gate fails | yes | |
+| 1.4 dermis vs epidermis offset | -1.58 h | -1.582 (-2.064 to -1.100), later | yes | |
+| 2.1 organ volumes, sqrt(max S / min S) | 3.10 | 3.068 (25 solid tissues); Spearman with A294 S 0.998 | yes | |
+| 3.1 own amplitude vs coupling (human) | 0.745 | 0.649 | yes | |
+| 2.4 person volume, leverage | 0.765 | 0.785 (matched q95 0.572, responsive 0.710) | yes | |
+| 4.4 age, old / young shared amplitude | 1.038 | 1.065 (0.901-1.259), undecided | yes | |
+| 4.6 lesion offset, 5 series pooled | +0.01 h | -0.117 (-0.613 to +0.378), 184 pairs | yes | GSE16134 needed the paired-route fix (absent PER1) |
+| 5.1 tumour fibroblast coupling | 0.439 (0.335-0.587) | 0.439 (0.337-0.578); gene sets not drawn (clock-gene tables) | yes | |
+| 5.2 stroma gate, pooled over 13 cancers | 2.93 (class pairing z) | pooled gate z 40.1, below the pooled gene-set threshold 47.7; 5 of 13 cancers beyond both families (rule >= 7) | no | different statistic (gate pairing z against both families vs the old class pairing against 200 matched sets; 10 of 13 beat the matched family) |
+| 5.3b pooled pattern C per class | fibroblast 0.806, endothelium 0.696, mural 0.685, myeloid 0.277, cancer 0.432, T/NK 0.071, B/plasma 0.029 | 0.811, 0.695, 0.696, 0.275, 0.419, 0.049, 0.012 | no (all C within 0.10; T/NK above gene sets in 1 cancer) | companion draw: COAD T/NK C 0.407 vs gene-set q95 0.336 / 0.329 (A447 draws 0.426 / 0.430) |
+| 6.1 fetal adrenal pattern C | 0.592 | 0.592, above both families (q95 0.336 / 0.368); new one-compartment route | yes | |
+| 2.3 type-offset circular SD (h): lung, heart, liver, kidney, colon | 1.09, 0.80, 0.93, 0.91, 1.58 | 0.97, 0.82, 0.95, 0.92, 1.75 | yes x5 | liver needed the template-free fix |
+Not portable as one call (as registered): 1.3, 3.2, 3.4, 3.5, 5.0, 5.4, 5.5, 6.2.
+
+**Part 3. Friction.** `output/friction.csv` (34 rows: 20 from A470, 14 new) with a status per row: 16 fixed (commit
+named), 9 documented (README "Design limits", runtime), 5 open, 4 no change by design. Fixed with tests: groups
+nested in strata stop; a table's `stratum` is announced and `stratum=` maps a donor column; matching within strata
+(was across); anchor count checked up front (one: stop; two: flagged, except two-compartment pairs); unreadable
+gene-set thresholds print "gene sets not readable" instead of "steady"; a collapse on one compartment's host counts for
+that compartment only; per-compartment 95 % intervals and the paired core-loop offset interval; the timed body
+amplitude needs times that track the host; one-compartment designs read the pattern; the paired route drops absent
+clock genes; template-free fits that fail leave one compartment empty. Runtime profiled: gene-set host fits take a
+median of 1,980-2,444 EM steps (clock genes about 140); tol 1e-7 moves a gene-set leverage from 0.162 to 0.065, so the
+tolerance was not loosened; README runtimes corrected (GTEx 25-35 min, about 65 with a baseline group).
+
+**Regression-test candidates.** `output/regression_candidates.csv` (22 rows: every agreeing Part 2 row plus E1, with
+inputs, call, expected value and tolerance; GTEx rows run locally only).
+
+**Decisions for the user.**
+1. Body-wide gene-set rule in fast mode: one collapsed set of 20 blanks the body rows, which happened in all seven E5
+   runs. Keep, use `mode="paper"` for body-wide calls, or drop collapsed sets from the body statistics?
+2. C1: read two anchors on each other (a one-compartment host), or keep stopping with the flag?
+3. E3: attach a word to the pooled cancer-cell c (0.176, upper 0.248 < 0.30), or keep "not decided per cancer"?
+4. E6: the disattenuated D_rho uses an organ-donor reliability at the floor; report it, the raw value, or both?
+5. E5 hypertension (aorta louder) and COPD (lung steadier): new axes beyond A233's design; register a test or leave as
+   port notes?
+6. Row 5.2: accept the gate pairing z as the new statistic, or add the old class-pairing test to compass?
+7. T/NK in COAD (5.3b): one cancer flips on the companion draw; check with `mode="paper"`?
+8. Paired output naming: `r` (log variance ratio) vs `coherence`; add gene-set percentiles for coherence?
+9. A wide-table reader and pooling saved runs (`Compass.load`): new features, proposed.
+<!-- src: paper/exploratory/A475_compass_port_followup/output/{report.csv,friction.csv,regression_candidates.csv,e3_detached_limit.csv,e6_decompose.csv,e5_obese_spread.csv,profile_em_tolerance.csv,*/summary.txt,*/flags.csv} -->
