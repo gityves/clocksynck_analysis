@@ -160,6 +160,11 @@ def q95(v) -> float:
     return float(np.quantile(v, 0.95))
 
 
+RULES = {  # the specificity rule of each candidate: families whose 95th percentile of |z| the clock must beat
+    "K0": [("K0", "matched"), ("K0", "responsive")], "K1": [("K1", "matched"), ("K1", "responsive")],
+    "K2": [("K2", "matched"), ("K2", "responsive")], "K3": [("K3", "off")], "K3r": [("K3", "off"), ("K1", "responsive")]}
+
+
 def score(d: pd.DataFrame):
     rows, res = [], []
     for (scn, n, seed, k), g in d.groupby(["scenario", "n", "seed", "compartment"]):
@@ -171,16 +176,19 @@ def score(d: pd.DataFrame):
             est, sd = clk.loc[a, "estimate"], clk.loc[a, "sd"]
             sig = bool(ph[a] < 0.05 and np.isfinite(est))
             rec = dict(scenario=scn, n=n, seed=seed, compartment=k, axis=a, R0=sig)
-            for m in ("K0", "K1", "K2"):
-                s = g[(g.method == m) & (g.axis == a)]
-                z_set = (s.estimate / s.sd).to_numpy(float)
-                if m == "K0":
-                    zc = est / sd if sd > 0 else np.nan
-                else:
-                    c = s[s.source == "clock"]
-                    zc = float(c.estimate.iloc[0] / c.sd.iloc[0]) if len(c) and c.sd.iloc[0] > 0 else np.nan
+            for m, fams in RULES.items():
                 ok, readable = sig, True
-                for kind in ("matched", "responsive"):
+                for src, kind in fams:  # (rows of which method, family prefix); each family's q95 must be beaten
+                    s = g[(g.method == src) & (g.axis == a)]
+                    if s.empty:
+                        ok = readable = False
+                        continue
+                    if src == "K0":
+                        zc = est / sd if sd > 0 else np.nan
+                    else:
+                        c = s[s.source == "clock"]
+                        zc = float(c.estimate.iloc[0] / c.sd.iloc[0]) if len(c) and c.sd.iloc[0] > 0 else np.nan
+                    z_set = (s.estimate / s.sd).to_numpy(float)
                     q = q95(z_set[s.source.str.startswith(kind).to_numpy()])
                     readable &= np.isfinite(q)
                     ok &= np.isfinite(q) and np.isfinite(zc) and abs(zc) > q
@@ -189,7 +197,7 @@ def score(d: pd.DataFrame):
             rows.append(rec)
     r = pd.DataFrame(rows).rename(columns={"axis": "readout"})  # pandas: a column named "axis" breaks .agg
     gb = r.groupby(["scenario", "n", "compartment", "readout"])
-    rates = gb[["R0", "K0", "K1", "K2"]].mean().round(3).join(gb.size().rename("reps"))
+    rates = gb[["R0", *RULES]].mean().round(3).join(gb.size().rename("reps"))
     rs = pd.DataFrame(res).groupby(["method", "n"]).readable
     resil = pd.concat([rs.mean().rename("readable"), rs.size().rename("cells")], axis=1)
     return rates, resil
@@ -218,7 +226,8 @@ def main():
                 pd.concat(parts, ignore_index=True).to_csv(f, index=False)
                 print(f"== {scn} n {n} done", flush=True)
         return
-    d = pd.concat([pd.read_csv(f) for f in sorted((OUT / "draws").glob("*.csv.gz"))], ignore_index=True)
+    d = pd.concat([pd.read_csv(f) for f in sorted((OUT / "draws").glob("*.csv.gz"))
+                   + sorted((OUT / "draws_k3").glob("*.csv.gz"))], ignore_index=True)
     rates, resil = score(d)
     rates.to_csv(OUT / "rates.csv")
     resil.to_csv(OUT / "resilience.csv")
