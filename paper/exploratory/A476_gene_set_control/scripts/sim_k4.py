@@ -5,7 +5,8 @@ Holm come from the clock rows of the stage-S draws; scoring is in `sim.py --stag
 (descriptive speed outcome).
 
     RUN_CAP_GB=20 paper/common/run.sh paper/exploratory/A476_gene_set_control/scripts/sim_k4.py --reps 100 --jobs 6
-Outputs: ../output/draws_k4/<scenario>_<n>.csv.gz (with a `seconds` column per replicate)
+    ... sim_k4.py --style fit2 --name K5      # later design iterations: another moment style, its own draws
+Outputs: ../output/draws_<name lower>/<scenario>_<n>.csv.gz (with a `seconds` column per replicate)
 """
 
 from __future__ import annotations
@@ -23,7 +24,7 @@ from clocksync.pairwise import companions
 N_OFF, PERM = 40, 200
 
 
-def replicate(scenario: str, seed: int, n: int) -> pd.DataFrame:
+def replicate(scenario: str, seed: int, n: int, style: str = "fit", name: str = "K4") -> pd.DataFrame:
     t, donors = sim.cohort(scenario, seed, n)
     t0 = time.time()
     ws = {"clock": sim.WF,
@@ -31,20 +32,22 @@ def replicate(scenario: str, seed: int, n: int) -> pd.DataFrame:
           **{f"responsive_{i}": w for i, w in enumerate(companions(t, sim.N_SETS, "responsive",
                                                                      np.random.default_rng([seed, 31, 1]), sim.WF))}}
     d = moment_contrast(t, ws, sim.ANCHORS, donors.status, sim.LEVELS, targets=sim.TARGETS, n_perm=PERM, seed=seed,
-                        style="fit")
+                        style=style)
     sec = time.time() - t0
     d = d[d.compartment != "body"]
-    print(f"K4 {scenario} n {n} seed {seed}: {sec:.1f} s", flush=True)
-    return d.assign(method="K4", scenario=scenario, n=n, seed=seed, seconds=sec)
+    print(f"{name} {scenario} n {n} seed {seed}: {sec:.1f} s", flush=True)
+    return d.assign(method=name, scenario=scenario, n=n, seed=seed, seconds=sec)
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--reps", type=int, default=100)
     ap.add_argument("--jobs", type=int, default=6)
+    ap.add_argument("--style", default="fit")
+    ap.add_argument("--name", default="K4")
     a = ap.parse_args()
     sim.limit_threads(1)
-    out = sim.OUT / "draws_k4"
+    out = sim.OUT / f"draws_{a.name.lower()}"
     out.mkdir(parents=True, exist_ok=True)
     from joblib import Parallel, delayed
     for n in sim.SIZES:
@@ -52,9 +55,9 @@ def main():
             f = out / f"{scn}_{n}.csv.gz"
             if f.exists():
                 continue
-            parts = Parallel(n_jobs=a.jobs)(delayed(replicate)(scn, s, n) for s in range(a.reps))
+            parts = Parallel(n_jobs=a.jobs)(delayed(replicate)(scn, s, n, a.style, a.name) for s in range(a.reps))
             pd.concat(parts, ignore_index=True).to_csv(f, index=False)
-            print(f"== K4 {scn} n {n} done", flush=True)
+            print(f"== {a.name} {scn} n {n} done", flush=True)
 
 
 if __name__ == "__main__":

@@ -48,7 +48,8 @@ WF = cs.gtex()
 ANCHORS = ["fibroblast", "endothelial cell", "pericyte"]
 TARGETS = ["epithelial", "T cell"]
 LEVELS = ("control", "case")
-SCENARIOS = ("null", "quiet06", "quiet08", "shift2", "broad", "pulse", "broad_shared", "depth05")  # depth05: K4 addendum
+SCENARIOS = ("null", "quiet06", "quiet08", "shift2", "broad", "pulse", "broad_shared", "depth05",  # depth05: K4 addendum
+             "scatter3")  # design iterations after K4 (exploratory): own noise / coupling positive control
 SIZES = (120, 60)
 AXES = ("coupling", "volume", "noise", "offset")
 COLS = dict(coupling=("d_star", "p_star"), volume=("log_z2_ratio", "p_log_z2"), noise=("log_psi_ratio", "p_log_psi"),
@@ -57,9 +58,30 @@ N_SETS, SET_PERM, CLOCK_PERM, MOMENT_PERM = 20, 30, 200, 200
 COLLAPSED_Z2 = 1e4  # as compass
 
 
+def _cohort_scatter(n: int, seed: int, phase_sd_h: float):
+    """As `_cohort`, with the case-arm target at full amplitude but a per-donor phase scatter (h) around the host: a
+    clock change that lowers coupling through in-plane own noise only."""
+    from clocksync.simulate import Compartment, simulate
+    comps = {"fibroblast": Compartment(1.0, 0.05), "endothelial cell": Compartment(0.9 * np.exp(0.3j), 0.05),
+             "pericyte": Compartment(0.8, 0.08), "T cell": Compartment(0.6, 0.15),
+             "epithelial": Compartment(np.exp(0.2j), 0.1, mesor_sd=0),
+             "epithelial_q": Compartment(np.exp(0.2j), 0.1, mesor_sd=0, phase_sd_h=phase_sd_h)}
+    t, _ = simulate(WF, comps, n=n, window_h=(8, 18), seed=seed, depth=2e6)
+    case = sorted(set(t.resection))[n // 2:]
+    t = t[~(((t.compartment == "epithelial") & t.resection.isin(case)) |
+            ((t.compartment == "epithelial_q") & ~t.resection.isin(case)))].copy()
+    t["compartment"] = t.compartment.replace({"epithelial_q": "epithelial"})
+    ids = sorted(set(t.resection))
+    donors = pd.DataFrame({"status": ["case" if d in case else "control" for d in ids]}, index=ids)
+    return t.rename(columns={"resection": "donor"}), donors
+
+
 def cohort(scenario: str, seed: int, n: int):
     quiet = {"quiet06": 0.6, "quiet08": 0.8, "shift2": np.exp(-2j * np.pi * 2 / 24)}.get(scenario, 1.0)
-    t, donors, _ = _cohort(n=n, seed=seed, quiet=quiet)
+    if scenario == "scatter3":
+        t, donors = _cohort_scatter(n, seed, 3.0)
+    else:
+        t, donors, _ = _cohort(n=n, seed=seed, quiet=quiet)
     t = _genome(t, seed=seed + 10_000)
     rng = np.random.default_rng([seed, 7])
     genes = [c for c in t.columns if c not in ("donor", "compartment", "depth", "n_cells", "stratum")
@@ -168,7 +190,26 @@ def q95(v) -> float:
 RULES = {  # the specificity rule of each candidate: families whose 95th percentile of |z| the clock must beat
     "K0": [("K0", "matched"), ("K0", "responsive")], "K1": [("K1", "matched"), ("K1", "responsive")],
     "K2": [("K2", "matched"), ("K2", "responsive")], "K3": [("K3", "off")], "K3r": [("K3", "off"), ("K1", "responsive")],
-    "K4": [("K4", "off"), ("K4", "responsive")]}
+    "K4": [("K4", "off"), ("K4", "responsive")], "K5": [("K5", "off"), ("K5", "responsive")]}
+COMPONENT = {"K5"}  # coupling is specific when what drives it is: volume (same sign) or own noise (opposite sign)
+
+
+def beats(g: pd.DataFrame, fams, a: str, zc=None):
+    """(clock z, beats every family's q95 of |z|, every threshold finite) on axis `a` for one compartment x replicate.
+    The clock z is the candidate's own clock row unless given (K0: the clock fit's z)."""
+    ok, readable = True, True
+    if zc is None:  # the clock row of the first family's method (K3r: K3 and K1 clock rows are the same statistic)
+        c = g[(g.method == fams[0][0]) & (g.axis == a) & (g.source == "clock")]
+        zc = float(c.estimate.iloc[0] / c.sd.iloc[0]) if len(c) and c.sd.iloc[0] > 0 else np.nan
+    for src, kind in fams:  # (rows of which method, family prefix)
+        s = g[(g.method == src) & (g.axis == a)]
+        if s.empty:
+            return np.nan, False, False
+        z_set = (s.estimate / s.sd).to_numpy(float)
+        q = q95(z_set[s.source.str.startswith(kind).to_numpy()])
+        readable &= np.isfinite(q)
+        ok &= np.isfinite(q) and np.isfinite(zc) and abs(zc) > q
+    return zc, bool(ok), bool(readable)
 
 
 def score(d: pd.DataFrame):
@@ -183,21 +224,15 @@ def score(d: pd.DataFrame):
             sig = bool(ph[a] < 0.05 and np.isfinite(est))
             rec = dict(scenario=scn, n=n, seed=seed, compartment=k, axis=a, R0=sig)
             for m, fams in RULES.items():
-                ok, readable = sig, True
-                for src, kind in fams:  # (rows of which method, family prefix); each family's q95 must be beaten
-                    s = g[(g.method == src) & (g.axis == a)]
-                    if s.empty:
-                        ok = readable = False
-                        continue
-                    if src == "K0":
-                        zc = est / sd if sd > 0 else np.nan
-                    else:
-                        c = s[s.source == "clock"]
-                        zc = float(c.estimate.iloc[0] / c.sd.iloc[0]) if len(c) and c.sd.iloc[0] > 0 else np.nan
-                    z_set = (s.estimate / s.sd).to_numpy(float)
-                    q = q95(z_set[s.source.str.startswith(kind).to_numpy()])
-                    readable &= np.isfinite(q)
-                    ok &= np.isfinite(q) and np.isfinite(zc) and abs(zc) > q
+                if m in COMPONENT and a == "coupling":
+                    zv, okv, rv = beats(g, fams, "volume")
+                    zn, okn, rn = beats(g, fams, "noise")
+                    zk, _, _ = beats(g, fams, "coupling")
+                    ok = sig and ((okv and np.sign(zv) == np.sign(zk)) or (okn and np.sign(zn) == -np.sign(zk)))
+                    readable = rv and rn
+                else:
+                    zc, ok, readable = beats(g, fams, a, None if fams[0][0] != "K0" else (est / sd if sd > 0 else np.nan))
+                    ok = sig and ok
                 rec[m] = bool(ok)
                 res.append(dict(scenario=scn, n=n, seed=seed, compartment=k, axis=a, method=m, readable=readable))
             rows.append(rec)
@@ -232,7 +267,7 @@ def main():
                 pd.concat(parts, ignore_index=True).to_csv(f, index=False)
                 print(f"== {scn} n {n} done", flush=True)
         return
-    files = [f for sub in ("draws", "draws_k3", "draws_k4") for f in sorted((OUT / sub).glob("*.csv.gz"))]
+    files = [f for sub in sorted(OUT.glob("draws*")) for f in sorted(sub.glob("*.csv.gz"))]
     # the scenario from the file name: read_csv parses the string "null" as NaN
     d = pd.concat([pd.read_csv(f).assign(scenario=f.name.removesuffix(".csv.gz").rsplit("_", 1)[0]) for f in files],
                   ignore_index=True)
