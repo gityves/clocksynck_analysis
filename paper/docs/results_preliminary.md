@@ -12591,3 +12591,40 @@ inputs, call, expected value and tolerance; GTEx rows run locally only).
 8. Paired output naming: `r` (log variance ratio) vs `coherence`; add gene-set percentiles for coherence?
 9. A wide-table reader and pooling saved runs (`Compass.load`): new features, proposed.
 <!-- src: paper/exploratory/A475_compass_port_followup/output/{report.csv,friction.csv,regression_candidates.csv,e3_detached_limit.csv,e6_decompose.csv,e5_obese_spread.csv,profile_em_tolerance.csv,*/summary.txt,*/flags.csv} -->
+
+## A476 stage S (scored 2026-12-09; software calibration, simulation only): no candidate passes; every moment candidate is readable everywhere but loses the volume call, because raw moments count measurement noise as volume. K0 stays (decision rule); stage R not run
+
+**Resilience (H476.1).** Thresholds finite in 100 % of compartment x axis x replicate cells for K1, K2, K3 and K3r at
+both sizes (5,600 cells each); K0 92.4 % at 60 donors and 95.9 % at 120. Pass for every candidate.
+
+**Null (H476.2, both sizes, every target x axis; limit 0.08).** Largest false-call rate: R0 (no gene sets) 0.08, K0 0.03,
+K1 0.06, K2 0.06, K3 0.03, K3r 0.03. Pass for every candidate.
+
+**Specificity (H476.3, 120 donors; candidate <= K0 + 0.05).** broad_shared is testable (largest R0 0.21; every method
+<= 0.05 on it). Failures: K1 on broad epithelial coupling (0.39 vs K0 0.32) and pulse epithelial noise (0.71 vs 0.65);
+K2 on the same two plus pulse coupling (0.30 vs 0.23); K3 on broad epithelial coupling (0.38 vs 0.32). K3r passes (broad
+coupling 0.34, pulse coupling 0.24, pulse noise 0.00 vs K0 0.65).
+
+**Power (H476.4, 120 donors; candidate >= K0 - 0.05).** Every candidate fails on volume: quiet06 0.12 (K1, K2), 0.03
+(K3, K3r) vs K0 0.69; quiet08 0.02 / 0.02 / 0.00 / 0.00 vs 0.17. Coupling and offset hold (quiet06 coupling K0 0.42, K1
+0.56, K2 0.57, K3 0.55, K3r 0.54; shift2 offset 0.77-0.78 for all).
+
+| rule | H476.1 | H476.2 | H476.3 | H476.4 |
+|---|---|---|---|---|
+| K1 host-free moments | pass | pass | fail (broad coupling, pulse noise) | fail (volume) |
+| K2 fixed clock host | pass | pass | fail (broad coupling, pulse coupling and noise) | fail (volume) |
+| K3 off-plane | pass | pass | fail (broad coupling) | fail (volume) |
+| K3r off-plane + responsive | pass | pass | pass | fail (volume) |
+
+**Why volume fails (post hoc diagnosis, not a registered test).** The cohort builder re-draws Poisson counts for the case
+epithelial rows in every scenario (`sim.py` `cohort`, so that scenarios share one resampling), which doubles their
+counting noise. In the null at 120 donors the median epithelial volume z is then +1.04 for the clock, +1.24 / +1.32 for
+the matched / responsive sets and +2.79 for the off-plane planes (T cell: -0.20 to +0.05). Raw moments count
+measurement noise as clock-plane variance; the K0 refit models it, so K0's sets stay near 0 (matched median z 0.04 under
+quiet06). Under quiet06 the clock's moment volume z falls to a median of -1.61 while the families sit at q95 2.5 (K1)
+and 3.9 (off-plane), so a true loss of amplitude is masked. This is a property of the candidates, not only of the
+simulation: arms that differ in depth or cell numbers differ in measurement noise in real data too.
+Not run: stage R (H476.5, H476.6), since no candidate passed stage S. Decision rule: K0 stays; options to the user.
+Scoring fix before reading any rate: `read_csv` parsed the scenario name "null" as missing, so the scenario is now taken
+from the file name.
+<!-- src: paper/exploratory/A476_gene_set_control/output/{rates.csv,resilience.csv}; diagnosis from output/draws{,_k3}/null_120, quiet06_120 -->

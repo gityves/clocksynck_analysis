@@ -226,8 +226,10 @@ def main():
                 pd.concat(parts, ignore_index=True).to_csv(f, index=False)
                 print(f"== {scn} n {n} done", flush=True)
         return
-    d = pd.concat([pd.read_csv(f) for f in sorted((OUT / "draws").glob("*.csv.gz"))
-                   + sorted((OUT / "draws_k3").glob("*.csv.gz"))], ignore_index=True)
+    files = sorted((OUT / "draws").glob("*.csv.gz")) + sorted((OUT / "draws_k3").glob("*.csv.gz"))
+    # the scenario from the file name: read_csv parses the string "null" as NaN
+    d = pd.concat([pd.read_csv(f).assign(scenario=f.name.removesuffix(".csv.gz").rsplit("_", 1)[0]) for f in files],
+                  ignore_index=True)
     rates, resil = score(d)
     rates.to_csv(OUT / "rates.csv")
     resil.to_csv(OUT / "resilience.csv")
