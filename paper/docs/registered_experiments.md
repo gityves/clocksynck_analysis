@@ -16102,3 +16102,21 @@ K1 (host-free like the gate and stage 3) unless K2 passes and K1 fails one; if n
 (paper mode for body calls, redraw collapsed sets, keep) go back to the user. No default changes without the user's
 approval. Implementation: a `clocksync` option for the stage-4 gene-set statistic (default "refit" until adopted), with
 tests (finite on a collapse-prone toy; moments against a direct computation).
+
+**A476 addendum (2026-12-09, same day, user: "yes go ahead" to adding the off-plane candidate; written while stage S
+ran, before any stage-S draw was read or scored; BLIND for every K3 statistic).** Rationale (discussion with the user):
+coupling and offset are defined against a shared time, which random genes do not have, so a random-gene null of those
+axes is ill-posed whatever the fit; the threat it guards against (a generic programme: RIN, ischaemia, death type,
+stress, read as a clock change) can be measured within the clock genes themselves. A generic programme loads on the 14
+genes without regard to their circadian phases, so it changes the off-plane directions of the same genes too; a true
+clock change sits in the clock plane.
+- **K3 off-plane:** the K1 moment statistics (host = the anchors' states on the same plane) computed in the clock plane and
+  in 40 off-plane planes of the clock genes: each an acrophase-permuted waveform (`Waveform.permuted`), centred and made
+  orthogonal to the clock plane in the projector's own gene-weight metric (pooled median counts, `gene_weights`), so a
+  pure clock signal projects to 0 on it. Rule: the clock's |z| beats the 95th percentile of the 40 off-plane |z| (one
+  family). Same genes, same counts and noise: only the circadian geometry differs.
+- **K3r:** K3 and, in addition, the K1 responsive family (the programme that loads on clock genes by design: a
+  glucocorticoid / stress pulse on PER1, PER2, NR1D1, which K3 alone is expected to miss).
+K3 and K3r are scored on the stage-S cohorts (regenerated from the same seeds) with H476.1-H476.4 unchanged; stage R and
+the decision rule extend to them (if several pass: K3r, then K3, then K1, then K2, the first that passes, since K3 /
+K3r use the clock genes' own geometry and need no random-gene host).
