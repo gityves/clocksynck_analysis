@@ -16047,3 +16047,58 @@ is also a log variance ratio, so the rule reads "exp(estimate / 2) interval cont
 ignored `stratum=` at input and matched covariates across strata when the strata lived in the table (A470 E5 matched
 across the Hardy cohorts; the old A164 / A233 design matched within them). Fixed before the E5 runs (bug fix, test);
 the A475 E5 runs and row 4.4 therefore match within cohort, and E5 T2D and obesity are rerun the same way (A470 rule).
+
+## A476 (2026-12-09, user, after A475 found "gene sets not readable" in every E5 run: "This seems to indicate that determining a host internal time is not an appropriate control from random sets of genes ... any better idea?", then "yes go ahead"; software calibration plus a real-data resilience check; **NOT BLIND**: A475 (every E5 / E1 / age clock statistic and the collapse counts: 1-8 compartments per E5 run, 0 in E1 and age), A470, the 2026-12-04 stage-4 gene-set simulation `exploratory/compass_2026-12-03/output/gene_set_rule/rates.csv` (30 reps; current rule R2: broad epithelial coupling 0.367, noise 0.067; pulse noise 0.600; quiet06 volume 0.633, coupling 0.467; shift2 offset 0.667; null at most 0.033); **BLIND**: every candidate gene-set statistic (K1, K2) on simulated and real data, every new-scenario and new-size simulation outcome, and K0 on them): can the stage-4 gene-set control be made host-free (or host-fixed) so that it cannot collapse, without losing specificity against non-clock programmes or power for true clock changes?
+
+**Why.** compass checks a group contrast against companion gene sets (`_contrast_sets`) by refitting the whole factor model
+(host included) on each random set. Random genes share no time, so the host is weakly identified: EM converges slowly
+(median 1,980-2,444 steps vs about 140 for the clock, A475 profile) and sometimes collapses (host spread V ~ 1e-6,
+z2 ~ 1e5-1e10). Under A463c a collapse counts as reaching the clock, and with 20 sets the 95th percentile is the maximum,
+so one collapse blanks a compartment, and any collapse blanks the body-wide rows. The gate and the stage-3 shared time
+(`Dataset.shared_time`) already compare gene sets model-free and never collapse; stage 4 (contrasts), stage 5 (person
+leverage) and the exposure route still refit. This amendment covers stage 4; stage 5 and exposure follow the decision.
+
+**Candidates (stage-4 specificity only; the call's estimate, permutation p and Holm stay those of the clock fit).** For a
+waveform w (clock or gene set), x_kd = the clock-plane state of compartment k in donor d (`pairwise.states`, one
+projector), centred within stratum and arm.
+- **K0 (current):** refit `Dataset.contrast` on each set; |z| = |estimate| / permutation SD; A463c failure rule.
+- **K1 host-free moments:** per arm, host h_d = mean of the anchors' x_jd (j != k, as the stage-3 host), G = mean_d
+  x_kd conj(h_d), V_k = mean |x_kd|^2, V_h = mean |h_d|^2. Axes: coupling |G| / sqrt(V_k V_h); volume log V_k; own noise
+  log(V_k - |G|^2 / V_h) (floored at 1e-6 V_k); offset arg G (hours, wrapped). Contrast = case - control, z = contrast /
+  SD over the clock's label permutations. Same statistic on the clock and on every set.
+- **K2 fixed clock host:** as K1 with h_d replaced by the clock host state each compartment is read on in stage 3 (the
+  clock fit's per-donor host, leave-one-out for anchors), the same host for the clock and every set.
+Specificity rule (same form as R2 for every candidate): the clock's z on that candidate beats each family's 95th percentile
+of |z| (20 matched + 20 responsive sets, fast mode; offsets wrapped). Body-wide: the median over compartments of each
+moment contrast, same rule. A set not estimable in a compartment (< 5 donors in an arm) counts z = 0; a set that raises
+counts as reaching the clock (A463c unchanged).
+
+**Stage S (simulation; `exploratory/A476_gene_set_control/scripts/sim.py`, <= 6 workers).** The 2026-12-04 design
+(`_cohort` + `_genome`: three stromal anchors, T cell, target epithelial; 1,500 non-clock genes; hospital hours) at two
+sizes, 120 and 60 donors (60 is where K0 is expected to collapse), 100 replicates per scenario and size (if 5 replicates
+project beyond 12 h, 50 for every cell, decided before any is scored). Scenarios: null, quiet06, quiet08, shift2,
+broad (target case arm, as 2026-12-04), pulse (as 2026-12-04), and new **broad_shared**: one donor-level programme per
+case donor (SD 0.35, loadings N(0, 1) on every gene, clock genes included) in **every** compartment, the same-person
+non-clock structure (death type, RIN, ischaemia) the companions exist for. Call = Holm p < 0.05 over the four axes of a
+compartment and beats both families.
+- **H476.1 (resilience):** the candidate's thresholds are finite in >= 99 % of compartment x axis x replicate cells at both
+  sizes. K0's collapse rate is reported.
+- **H476.2 (null calibration):** null, both sizes, every target x axis: false-call rate <= 0.08.
+- **H476.3 (specificity):** broad, broad_shared, pulse at 120 donors, every target x axis: false-call rate <= K0's + 0.05
+  (same cohorts; a cell where K0 is unreadable counts as no K0 call). The no-gene-set rate (R0) is reported; if R0 is
+  < 0.20 on every axis in broad_shared, that scenario is too weak to test and is reported as such.
+- **H476.4 (power):** quiet06, quiet08, shift2 at 120 donors: the candidate's detection rate on the changed axis (volume
+  and coupling for quiet, offset for shift2) >= K0's - 0.05.
+
+**Stage R (real data, after stage S; BLIND for every candidate statistic).**
+- **H476.5 (positive controls):** under the candidate, E1 (A475 design) keeps "quieter" on the body shared rhythm and C1
+  liver (A470 design, Bmal1 KO) keeps "less coupled".
+- **H476.6 (resilience on GTEx):** body rows and every declared compartment readable in all seven A475 E5 runs, E1 and
+  age (9 runs).
+- Descriptive (no rule, NOT BLIND for the clock values): the E5 calls under the candidate next to the A475 calls.
+
+**Decision (fixed now).** A candidate passing H476.1-H476.6 is proposed to the user as the stage-4 default; if both pass,
+K1 (host-free like the gate and stage 3) unless K2 passes and K1 fails one; if neither passes, K0 stays and the options
+(paper mode for body calls, redraw collapsed sets, keep) go back to the user. No default changes without the user's
+approval. Implementation: a `clocksync` option for the stage-4 gene-set statistic (default "refit" until adopted), with
+tests (finite on a collapse-prone toy; moments against a direct computation).
