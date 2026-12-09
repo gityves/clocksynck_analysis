@@ -4,13 +4,15 @@ K0  current: `Dataset.contrast` refitted on each companion set (host included); 
     failed fit, or a collapse in the compartment (z2 > 1e4 or V <= 0 in an arm), counts as reaching the clock (A463c).
 K1  host-free moments (`clocksync.moments`, host = the anchors' states on the same genes).
 K2  fixed clock host (`moments.clock_hosts`: the clock host per donor, leave-one-out for anchors).
+K3, K3r, K4 (addenda): off-plane planes of the clock genes (`sim_k3.py`, `sim_k4.py`); K4 = moments net of counting
+    noise (`moment_contrast(style="fit")`) against the off-plane and responsive families.
 The call's estimate, p and Holm (over the four axes of a compartment) come from the clock's `Dataset.contrast` in
 every rule; the rule only decides whether the clock beats both families' 95th percentile of |z| (20 + 20 sets).
 
 Design (2026-12-04 `gene_set_rule.py`): `_cohort` + `_genome` (three stromal anchors, T cell, target epithelial; 1,500
 non-clock genes; hospital hours) at 120 and 60 donors. Scenarios null, quiet06, quiet08, shift2, broad (target case arm),
-pulse (target case arm) and broad_shared (one donor programme per case donor in every compartment, SD 0.35, loadings
-N(0, 1) on every gene, clock genes included).
+pulse (target case arm), broad_shared (one donor programme per case donor in every compartment, SD 0.35, loadings
+N(0, 1) on every gene, clock genes included) and depth05 (K4 addendum: case-arm epithelial thinned to half depth).
 
     RUN_CAP_GB=30 paper/common/run.sh paper/exploratory/A476_gene_set_control/scripts/sim.py --stage sim --reps 100 --jobs 6
     python sim.py --stage time        # one replicate per size, timing only (not scored)
@@ -46,7 +48,7 @@ WF = cs.gtex()
 ANCHORS = ["fibroblast", "endothelial cell", "pericyte"]
 TARGETS = ["epithelial", "T cell"]
 LEVELS = ("control", "case")
-SCENARIOS = ("null", "quiet06", "quiet08", "shift2", "broad", "pulse", "broad_shared")
+SCENARIOS = ("null", "quiet06", "quiet08", "shift2", "broad", "pulse", "broad_shared", "depth05")  # depth05: K4 addendum
 SIZES = (120, 60)
 AXES = ("coupling", "volume", "noise", "offset")
 COLS = dict(coupling=("d_star", "p_star"), volume=("log_z2_ratio", "p_log_z2"), noise=("log_psi_ratio", "p_log_psi"),
@@ -78,6 +80,9 @@ def cohort(scenario: str, seed: int, n: int):
     if u is None:
         u = rng.normal(0, sd, len(rows)) if sd else np.zeros(len(rows))
     X[rows] = rng.poisson(X[rows] * np.exp(u[:, None] * load[None, :]))  # same resampling of these rows in every scenario
+    if scenario == "depth05":  # case-arm epithelial counts thinned to half, no clock change (A476 K4 addendum)
+        X[rows] = np.random.default_rng([seed, 53]).binomial(X[rows].astype(np.int64), 0.5)
+        t.loc[t.index[rows], "depth"] = t.depth.to_numpy()[rows] / 2
     t[genes] = X
     return t, donors
 
@@ -162,7 +167,8 @@ def q95(v) -> float:
 
 RULES = {  # the specificity rule of each candidate: families whose 95th percentile of |z| the clock must beat
     "K0": [("K0", "matched"), ("K0", "responsive")], "K1": [("K1", "matched"), ("K1", "responsive")],
-    "K2": [("K2", "matched"), ("K2", "responsive")], "K3": [("K3", "off")], "K3r": [("K3", "off"), ("K1", "responsive")]}
+    "K2": [("K2", "matched"), ("K2", "responsive")], "K3": [("K3", "off")], "K3r": [("K3", "off"), ("K1", "responsive")],
+    "K4": [("K4", "off"), ("K4", "responsive")]}
 
 
 def score(d: pd.DataFrame):
@@ -226,7 +232,7 @@ def main():
                 pd.concat(parts, ignore_index=True).to_csv(f, index=False)
                 print(f"== {scn} n {n} done", flush=True)
         return
-    files = sorted((OUT / "draws").glob("*.csv.gz")) + sorted((OUT / "draws_k3").glob("*.csv.gz"))
+    files = [f for sub in ("draws", "draws_k3", "draws_k4") for f in sorted((OUT / sub).glob("*.csv.gz"))]
     # the scenario from the file name: read_csv parses the string "null" as NaN
     d = pd.concat([pd.read_csv(f).assign(scenario=f.name.removesuffix(".csv.gz").rsplit("_", 1)[0]) for f in files],
                   ignore_index=True)

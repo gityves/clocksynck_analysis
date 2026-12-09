@@ -16148,3 +16148,12 @@ spread). K4 mirrors the fit's readouts with moments.
 - **Decision:** K4 passing H476.1-H476.4, H476.7 and H476.8 goes to stage R (H476.5, H476.6) through a compass option
   (`gene_set_stat`, default "refit" until the user adopts it); otherwise K0 stays and the options go back to the user.
   Stage 5 (person leverage) and the exposure route keep their refits here; moving them is a later amendment.
+*K4 specification change before any scored K4 seed was computed (2026-12-09; found on the plumbing seed 900, outside
+the scored seeds 0-99):* in this simulation the off-plane planes carry almost pure counting noise (state variance /
+Poisson trace 0.95-1.6 vs 4-8 on the clock plane), so the debiased host V_h* of the anchors' off-plane states was about
+0 and 48 % of K4 rows were not estimable: the identification failure of the refit returned through the debiasing. K4
+therefore debiases the target only (V_k*, |G|^2*), keeps the host's raw variance V_h (always > 0; its counting noise
+attenuates z2 alike in both arms when the anchors' depth is balanced), and floors |G|^2* at 1e-6 V_h^2 and the residual at
+1e-6 V_h (no trace of the target's depth); not estimable only below 5 donors per arm. Rule, scenarios and H476.1-H476.8
+unchanged. Seed 900 after the change: every row estimable, 2.9 s per replicate at 120 donors (40 planes + 20 sets + clock,
+200 permutations).
