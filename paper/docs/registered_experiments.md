@@ -16040,3 +16040,10 @@ two: say the anchors are not read before any stage runs); a gene-set threshold t
 "not detected" into "gene sets not readable"; a set failure confined to one compartment marks that compartment, not the
 whole set (failure rule A463c unchanged); intervals for per-compartment contrasts (bootstrap SD, printed) and the paired
 core-loop offset; GTEx fast-mode runtime profiled (fix or README correction).
+**Corrections before running (2026-12-09, same day, nothing of these items scored).** (1) Row 4.4: A373's ratio is
+exp(Q / 2) with Q a log clock-plane variance ratio (`tests.csv`: Q 0.0745, amp_ratio 1.038); compass's "shared rhythm"
+is also a log variance ratio, so the rule reads "exp(estimate / 2) interval contains 1.038 or the verdict is steady"
+(the registered "exp(estimate)" was a unit slip). (2) Found while writing the scripts: for a pseudobulk table compass
+ignored `stratum=` at input and matched covariates across strata when the strata lived in the table (A470 E5 matched
+across the Hardy cohorts; the old A164 / A233 design matched within them). Fixed before the E5 runs (bug fix, test);
+the A475 E5 runs and row 4.4 therefore match within cohort, and E5 T2D and obesity are rerun the same way (A470 rule).
