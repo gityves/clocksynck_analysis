@@ -23,8 +23,10 @@ seen, where, what was done (if anything), what needs a decision. Decided items a
 
 ## Open questions
 
-7. **Arrangement stage cost (E1: 52 min of a ~1.6 h run before the shape null).** To be profiled on the final code;
-   question will be whether its per-set permutation counts can be cut like items 1-2.
+7. **fixed (performance only)** Arrangement stage cost (E1: 52 min): each permutation rebuilt every compartment
+   pair's donor index in pandas and centred with an n x n matrix. Now indexed once per table, masked per permutation,
+   stratum means subtracted: ~9x faster (121 -> 13 ms per call at E1 size), identical within 1e-9 (clocksync
+   cb9af0d). Also speeds D_rho (E6) and the reliability bounds.
 8. **Real-shape null on GTEx.** Scaling C2's per-replicate cost suggests 1-5 h per two-group GTEx run even at 200
    permutations; measured on E1 tonight.
 9. **Old A470 design workarounds kept** (from the A470 scripts, reported as friction, not as compass options):
