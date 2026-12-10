@@ -33,7 +33,7 @@ import pandas as pd  # noqa: E402
 import clocksync as cs  # noqa: E402
 from clocksync.config import limit_threads  # noqa: E402
 
-JOBS, CALIPER = 4, None
+JOBS, CALIPER, MODE = 4, None, "paper"
 
 
 def log(*a):
@@ -47,16 +47,17 @@ def run(name, data, *args, n_jobs=None, **kw):
     if CALIPER is not None:
         kw["match_caliper"] = CALIPER
         name = f"{name}_cal{int(round(CALIPER * 10)):02d}"
-    out = OUT / name
+    base = OUT if MODE == "paper" else OUT.parent / "output_fast"  # fast: cause triage (paper mode vs code)
+    out = base / name
     t0 = time.time()
     import subprocess
     commit = subprocess.run(["git", "-C", str(Path(cs.__file__).resolve().parents[2]), "rev-parse", "--short", "HEAD"],
                             capture_output=True, text=True).stdout.strip()
-    log(f"compass {name}: start (paper mode, n_jobs {JOBS}, clocksync {commit})")
-    res = cs.compass(data, *args, mode="paper", seed=0, n_jobs=JOBS, out_dir=out, **kw)
+    log(f"compass {name}: start ({MODE} mode, n_jobs {JOBS}, clocksync {commit})")
+    res = cs.compass(data, *args, mode=MODE, seed=0, n_jobs=JOBS, out_dir=out, **kw)
     dt = time.time() - t0
     res.to_dir(out)
-    f = OUT / "timing.csv"
+    f = base / "timing.csv"
     pd.DataFrame([dict(name=name, seconds=round(dt), n_jobs=JOBS, caliper=CALIPER, clocksync=commit)]).to_csv(
         f, mode="a", header=not f.exists(), index=False)
     log(f"compass {name}: done in {dt / 60:.1f} min")
@@ -147,16 +148,17 @@ def e2b():
 
 
 def main():
-    global JOBS, CALIPER
+    global JOBS, CALIPER, MODE
     ap = argparse.ArgumentParser()
     ap.add_argument("row")
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--caliper", type=float)
+    ap.add_argument("--mode", default="paper", choices=("paper", "fast"))
     ap.add_argument("--cond", default="t2d")
     ap.add_argument("--gse")
     ap.add_argument("--only", nargs="*")
     a = ap.parse_args()
-    JOBS, CALIPER = a.jobs, a.caliper
+    JOBS, CALIPER, MODE = a.jobs, a.caliper, a.mode
     limit_threads(1 if JOBS > 1 else 4)
     warnings.filterwarnings("ignore", category=UserWarning, message=".*rule stamp.*")
     OUT.mkdir(exist_ok=True)

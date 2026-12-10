@@ -60,3 +60,7 @@ seen, where, what was done (if anything), what needs a decision. Decided items a
     *Design question:* repeating genes inside a responsive set (pool < 14 genes) makes the family less independent;
     a single-cell lung table has few responsive genes. Should compass flag a responsive family whose sets repeat
     genes (it no longer warns, A475), or use `responsive_broad` there?
+15. **Fast-mode gene-set percentiles are unstable.** PAAD malignant (E3): C 0.381, gene-set q95 0.17 / 0.31
+    (matched / responsive) from fast mode's 20 sets, 0.32 / 0.49 from paper mode's 200; the "above gene sets" word
+    flips. A 95th percentile from 20 draws rests on the top one or two. Should fast mode report "above gene sets"
+    only as provisional (or with the rank, e.g. "beats 19 of 20"), or raise its set count for the pattern stage?
