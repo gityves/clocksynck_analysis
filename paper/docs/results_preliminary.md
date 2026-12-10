@@ -12945,3 +12945,22 @@ giving we should add it ... morning vs afternoon").** `scripts/a477b.py`: mean, 
 - Internal phase vs clock time scatter, about 4 h even around the true centre, is biology (internal vs recorded
   time), not estimation error.
 <!-- src: paper/exploratory/A477_host_centre/output/a477b.csv; selector check printed in the session (same data) -->
+
+## A475 decisions resolved (user, 2026-12-10)
+1. **Two anchors:** keep stopping. The flag now says plainly that each anchor would be read against the other alone
+   (a one-organ host where a change in either shows in both), and points to the organ A vs organ B analysis (`pairs=`).
+2. **Pooled reading across cohorts:** added as an optional part of `cs.pool` (`Pooled.reading`).
+   - Coupling per compartment pooled by a random-effects meta-analysis, with tau^2 and I^2.
+   - "detached (pooled)" needs a clock-shaped pool, no anchor, a pooled upper bound below 0.30 and agreeing runs
+     (I^2 <= 0.5).
+   - Runs without coupling intervals (no bootstrap) give no pooled reading.
+   - Single-run use is unchanged.
+3. **Organ-order score (E6):** compass reports the raw and the noise-corrected D_rho side by side, with each group's
+   reliability and a plain explanation; below a reliability of 0.3 the message says to read the raw value.
+4. **Pooled shared-time test (row 5.2):**
+   - The pooled gate threshold now combines the gene sets set by set, as the clock is combined (runs keep their
+     per-set values, written to `shared_gene_sets.csv`), so a pool is not stricter than its parts.
+   - No fallback to the old rule: every run made with the current code keeps its per-set values, and earlier
+     results will be rerun (user). Runs without gene sets read "gene sets not read", no longer "not clock-specific".
+   - Unit check: with six simulated runs the set-wise threshold is below the old combined-percentile one.
+5. **T/NK in COAD:** reported results come from `mode="paper"` (more gene sets, stable thresholds).
