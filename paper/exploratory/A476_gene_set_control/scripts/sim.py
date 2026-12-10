@@ -192,14 +192,20 @@ RULES = {  # the specificity rule of each candidate: families whose 95th percent
     "K2": [("K2", "matched"), ("K2", "responsive")], "K3": [("K3", "off")], "K3r": [("K3", "off"), ("K1", "responsive")],
     "K4": [("K4", "off"), ("K4", "responsive")], "K5": [("K5", "off"), ("K5", "responsive")],
     "K6": [("K6", "off"), ("K6", "responsive")], "K7": [("K6", "off"), ("K6", "responsive")],
-    "K8": [("K8", "off"), ("K8", "responsive")], "K9": [("K8", "off"), ("K8", "responsive")]}
-COMPONENT = {"K5", "K6", "K7", "K8", "K9"}  # coupling is specific when what drives it is: volume (same sign) or own noise (opposite sign)
+    "K8": [("K8", "off"), ("K8", "responsive")], "K9": [("K8", "off"), ("K8", "responsive")],
+    "K10": [("K8", "off"), ("K8", "responsive")], "K11": [("K8", "off"), ("K8", "responsive")]}
+COMPONENT = {"K5", "K6", "K7", "K8", "K9", "K10", "K11"}  # coupling is specific when what drives it is: volume (same sign) or own noise (opposite sign)
 SIGNED = {"K7"}  # K7 (post hoc, after the E5 Aorta diagnosis): K6 with the z rule one-sided in the clock's direction
 #                 (an increase must beat the families' 95th percentile of z, a decrease their 5th), not on |z|
-ESTIMATE = {"K6": {"noise"}, "K7": {"noise"}, "K8": {"noise"}, "K9": {"noise"}}
+ESTIMATE = {"K6": {"noise"}, "K7": {"noise"}, "K8": {"noise"}, "K9": {"noise"}, "K10": {"noise"}, "K11": {"noise"}}
+NOISE_VAR = {"K11"}  # K11 (post hoc, after the fresh-seed offset scenarios): K10, with own noise beyond every family's
+#                      95th (5th) percentile of the change of total target variance ("variance" rows, fit4), the most
+#                      a non-clock programme adds to the target (on the clock plane it lands in the own noise)
+VETO = {"K10", "K11"}  # K10 (post hoc, after an independent review of K9): K6's |z| rule, and the clock's own shared z has the
+#                 volume's sign (no family tails on the shared axis: their sign depends on the target's phase geometry)
 UNION = {"K9"}  # K9 (post hoc): volume specific under K8, or under K6's |z| rule when the shared covariance moves with
 #                 the volume (same sign: the change is not a host-variance effect)
-SHARED = {"K8", "K9"}  # K8 (post hoc): volume specific when the change of the target-host covariance along the plane's pooled
+SHARED = {"K8", "K9", "K10", "K11"}  # K8 (post hoc): volume specific when the change of the target-host covariance along the plane's pooled
 #                  direction ("shared" rows, moments style fit4) has the volume's sign and beats every family's tail of
 #                  that z in the same direction (a generic shared programme moves it the same way on every plane)  # axes judged on effect sizes (beyond the families' 5 / 95th percentile in the clock's
 #                               direction) instead of |z|: own-noise change in counting-noise units (moments style fit3)
@@ -228,14 +234,14 @@ def beats(g: pd.DataFrame, fams, a: str, zc=None, signed=False):
     return zc, bool(ok), bool(readable)
 
 
-def beats_estimate(g: pd.DataFrame, fams, a: str):
+def beats_estimate(g: pd.DataFrame, fams, a: str, ref: str | None = None):
     """(clock estimate, beyond every family's 95th (or 5th, for a decrease) percentile of estimates, readable): the
-    effect-size rule; a plane or set not estimable counts 0."""
+    effect-size rule; a plane or set not estimable counts 0. `ref`: the families' axis compared with (default `a`)."""
     c = g[(g.method == fams[0][0]) & (g.axis == a) & (g.source == "clock")].estimate
     est = float(c.iloc[0]) if len(c) else np.nan
     ok = np.isfinite(est)
     for src, kind in fams:
-        s = g[(g.method == src) & (g.axis == a) & g.source.str.startswith(kind)]
+        s = g[(g.method == src) & (g.axis == (ref or a)) & g.source.str.startswith(kind)]
         if s.empty:
             return est, False, False
         v = np.nan_to_num(s.estimate.to_numpy(float), nan=0.0)
@@ -253,9 +259,12 @@ def beats_shared(g, fams, zv):
 def judge(g, m, fams, a):
     """One candidate's (sign carrier, beats, readable) on axis `a`."""
     if a in ESTIMATE.get(m, ()):
-        return beats_estimate(g, fams, a)
+        return beats_estimate(g, fams, a, "variance" if a == "noise" and m in NOISE_VAR else None)
     if a == "volume" and m in SHARED:
         zv, ok6, r6 = beats(g, fams, "volume")
+        if m in VETO:
+            zs = beats(g, fams, "shared")[0]
+            return zv, bool(ok6 and np.isfinite(zs) and np.sign(zs) == np.sign(zv)), r6
         zv, ok8, r8 = beats_shared(g, fams, zv)
         if m in UNION:
             zs = beats(g, fams, "shared")[0]
@@ -286,7 +295,7 @@ def score(d: pd.DataFrame):
                     _, ok, readable = judge(g, m, fams, a)
                     ok = sig and ok
                 elif a in ESTIMATE.get(m, ()):
-                    _, ok, readable = beats_estimate(g, fams, a)
+                    _, ok, readable = judge(g, m, fams, a)
                     ok = sig and ok
                 else:
                     zc, ok, readable = beats(g, fams, a, None if fams[0][0] != "K0" else (est / sd if sd > 0 else np.nan),

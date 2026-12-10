@@ -1,0 +1,209 @@
+scenario,n,compartment,readout,R0,K6f,K10,K11,reps
+broad,120,T cell,coupling,0.0,0.0,0.0,0.0,100
+broad,120,T cell,noise,0.0,0.0,0.0,0.0,100
+broad,120,T cell,offset,0.01,0.01,0.01,0.01,100
+broad,120,T cell,volume,0.0,0.0,0.0,0.0,100
+broad,120,epithelial,coupling,0.62,0.09,0.09,0.09,100
+broad,120,epithelial,noise,0.84,0.09,0.09,0.09,100
+broad,120,epithelial,offset,0.05,0.05,0.05,0.05,100
+broad,120,epithelial,volume,0.0,0.0,0.0,0.0,100
+broad_shared,120,T cell,coupling,0.08,0.0,0.0,0.0,100
+broad_shared,120,T cell,noise,0.2,0.04,0.04,0.0,100
+broad_shared,120,T cell,offset,0.14,0.0,0.0,0.0,100
+broad_shared,120,T cell,volume,0.26,0.0,0.0,0.0,100
+broad_shared,120,epithelial,coupling,0.24,0.02,0.02,0.0,100
+broad_shared,120,epithelial,noise,0.18,0.02,0.02,0.0,100
+broad_shared,120,epithelial,offset,0.08,0.0,0.0,0.0,100
+broad_shared,120,epithelial,volume,0.11,0.0,0.0,0.0,100
+depth05,120,T cell,coupling,0.0,0.0,0.0,0.0,100
+depth05,120,T cell,noise,0.0,0.0,0.0,0.0,100
+depth05,120,T cell,offset,0.01,0.01,0.01,0.01,100
+depth05,120,T cell,volume,0.0,0.0,0.0,0.0,100
+depth05,120,epithelial,coupling,0.01,0.01,0.01,0.01,100
+depth05,120,epithelial,noise,0.04,0.01,0.01,0.01,100
+depth05,120,epithelial,offset,0.0,0.0,0.0,0.0,100
+depth05,120,epithelial,volume,0.0,0.0,0.0,0.0,100
+null,60,T cell,coupling,0.0,0.0,0.0,0.0,100
+null,60,T cell,noise,0.0,0.0,0.0,0.0,100
+null,60,T cell,offset,0.01,0.01,0.01,0.01,100
+null,60,T cell,volume,0.0,0.0,0.0,0.0,100
+null,60,epithelial,coupling,0.01,0.01,0.01,0.01,100
+null,60,epithelial,noise,0.07,0.05,0.05,0.05,100
+null,60,epithelial,offset,0.0,0.0,0.0,0.0,100
+null,60,epithelial,volume,0.01,0.01,0.01,0.01,100
+null,120,T cell,coupling,0.0,0.0,0.0,0.0,100
+null,120,T cell,noise,0.0,0.0,0.0,0.0,100
+null,120,T cell,offset,0.01,0.01,0.01,0.01,100
+null,120,T cell,volume,0.0,0.0,0.0,0.0,100
+null,120,epithelial,coupling,0.04,0.04,0.04,0.04,100
+null,120,epithelial,noise,0.1,0.04,0.04,0.04,100
+null,120,epithelial,offset,0.0,0.0,0.0,0.0,100
+null,120,epithelial,volume,0.01,0.01,0.01,0.01,100
+off12_anti,120,T cell,coupling,0.05,0.0,0.0,0.0,100
+off12_anti,120,T cell,noise,0.26,0.04,0.04,0.0,100
+off12_anti,120,T cell,offset,0.13,0.0,0.0,0.0,100
+off12_anti,120,T cell,volume,0.25,0.0,0.0,0.0,100
+off12_anti,120,epithelial,coupling,0.26,0.03,0.03,0.0,100
+off12_anti,120,epithelial,noise,0.24,0.03,0.03,0.0,100
+off12_anti,120,epithelial,offset,0.04,0.0,0.0,0.0,100
+off12_anti,120,epithelial,volume,0.1,0.0,0.0,0.0,100
+off12_bs,120,T cell,coupling,0.05,0.0,0.0,0.0,100
+off12_bs,120,T cell,noise,0.26,0.05,0.05,0.0,100
+off12_bs,120,T cell,offset,0.13,0.0,0.0,0.0,100
+off12_bs,120,T cell,volume,0.25,0.0,0.0,0.0,100
+off12_bs,120,epithelial,coupling,0.93,0.87,0.87,0.06,100
+off12_bs,120,epithelial,noise,0.94,0.87,0.87,0.06,100
+off12_bs,120,epithelial,offset,0.57,0.0,0.0,0.0,100
+off12_bs,120,epithelial,volume,0.28,0.0,0.0,0.0,100
+off12_null,120,T cell,coupling,0.0,0.0,0.0,0.0,100
+off12_null,120,T cell,noise,0.0,0.0,0.0,0.0,100
+off12_null,120,T cell,offset,0.01,0.01,0.01,0.01,100
+off12_null,120,T cell,volume,0.0,0.0,0.0,0.0,100
+off12_null,120,epithelial,coupling,0.01,0.01,0.01,0.0,100
+off12_null,120,epithelial,noise,0.01,0.01,0.01,0.01,100
+off12_null,120,epithelial,offset,0.0,0.0,0.0,0.0,100
+off12_null,120,epithelial,volume,0.01,0.01,0.01,0.01,100
+off2_anti,120,T cell,coupling,0.07,0.0,0.0,0.0,100
+off2_anti,120,T cell,noise,0.27,0.05,0.05,0.0,100
+off2_anti,120,T cell,offset,0.11,0.0,0.0,0.0,100
+off2_anti,120,T cell,volume,0.23,0.0,0.0,0.0,100
+off2_anti,120,epithelial,coupling,0.94,0.83,0.83,0.03,100
+off2_anti,120,epithelial,noise,0.94,0.83,0.83,0.03,100
+off2_anti,120,epithelial,offset,0.76,0.0,0.0,0.0,100
+off2_anti,120,epithelial,volume,0.37,0.0,0.0,0.0,100
+off2_bs,120,T cell,coupling,0.07,0.0,0.0,0.0,100
+off2_bs,120,T cell,noise,0.27,0.03,0.03,0.0,100
+off2_bs,120,T cell,offset,0.11,0.0,0.0,0.0,100
+off2_bs,120,T cell,volume,0.23,0.0,0.0,0.0,100
+off2_bs,120,epithelial,coupling,0.49,0.17,0.17,0.0,100
+off2_bs,120,epithelial,noise,0.51,0.17,0.17,0.0,100
+off2_bs,120,epithelial,offset,0.53,0.0,0.0,0.0,100
+off2_bs,120,epithelial,volume,0.15,0.0,0.0,0.0,100
+off2_null,120,T cell,coupling,0.0,0.0,0.0,0.0,100
+off2_null,120,T cell,noise,0.0,0.0,0.0,0.0,100
+off2_null,120,T cell,offset,0.01,0.01,0.01,0.01,100
+off2_null,120,T cell,volume,0.0,0.0,0.0,0.0,100
+off2_null,120,epithelial,coupling,0.01,0.0,0.0,0.0,100
+off2_null,120,epithelial,noise,0.0,0.0,0.0,0.0,100
+off2_null,120,epithelial,offset,0.01,0.01,0.01,0.01,100
+off2_null,120,epithelial,volume,0.0,0.0,0.0,0.0,100
+off4_anti,120,T cell,coupling,0.08,0.01,0.01,0.0,100
+off4_anti,120,T cell,noise,0.31,0.03,0.03,0.0,100
+off4_anti,120,T cell,offset,0.14,0.0,0.0,0.0,100
+off4_anti,120,T cell,volume,0.27,0.0,0.0,0.0,100
+off4_anti,120,epithelial,coupling,0.94,0.85,0.85,0.0,100
+off4_anti,120,epithelial,noise,0.93,0.87,0.87,0.0,100
+off4_anti,120,epithelial,offset,0.8,0.01,0.01,0.01,100
+off4_anti,120,epithelial,volume,0.41,0.0,0.0,0.0,100
+off4_bs,120,T cell,coupling,0.08,0.01,0.01,0.0,100
+off4_bs,120,T cell,noise,0.31,0.04,0.04,0.0,100
+off4_bs,120,T cell,offset,0.14,0.0,0.0,0.0,100
+off4_bs,120,T cell,volume,0.27,0.0,0.0,0.0,100
+off4_bs,120,epithelial,coupling,0.74,0.41,0.41,0.0,100
+off4_bs,120,epithelial,noise,0.78,0.43,0.43,0.0,100
+off4_bs,120,epithelial,offset,0.76,0.0,0.0,0.0,100
+off4_bs,120,epithelial,volume,0.28,0.0,0.0,0.0,100
+off4_null,120,T cell,coupling,0.0,0.0,0.0,0.0,100
+off4_null,120,T cell,noise,0.0,0.0,0.0,0.0,100
+off4_null,120,T cell,offset,0.01,0.01,0.01,0.01,100
+off4_null,120,T cell,volume,0.0,0.0,0.0,0.0,100
+off4_null,120,epithelial,coupling,0.02,0.01,0.01,0.01,100
+off4_null,120,epithelial,noise,0.03,0.02,0.02,0.02,100
+off4_null,120,epithelial,offset,0.01,0.01,0.01,0.01,100
+off4_null,120,epithelial,volume,0.0,0.0,0.0,0.0,100
+off6_anti,120,T cell,coupling,0.07,0.0,0.0,0.0,100
+off6_anti,120,T cell,noise,0.23,0.03,0.03,0.0,100
+off6_anti,120,T cell,offset,0.11,0.0,0.0,0.0,100
+off6_anti,120,T cell,volume,0.21,0.0,0.0,0.0,100
+off6_anti,120,epithelial,coupling,0.91,0.7,0.7,0.0,100
+off6_anti,120,epithelial,noise,0.88,0.7,0.7,0.0,100
+off6_anti,120,epithelial,offset,0.81,0.0,0.0,0.0,100
+off6_anti,120,epithelial,volume,0.37,0.0,0.0,0.0,100
+off6_bs,120,T cell,coupling,0.07,0.0,0.0,0.0,100
+off6_bs,120,T cell,noise,0.23,0.04,0.04,0.0,100
+off6_bs,120,T cell,offset,0.11,0.0,0.0,0.0,100
+off6_bs,120,T cell,volume,0.21,0.0,0.0,0.0,100
+off6_bs,120,epithelial,coupling,0.88,0.75,0.75,0.01,100
+off6_bs,120,epithelial,noise,0.9,0.76,0.76,0.01,100
+off6_bs,120,epithelial,offset,0.84,0.0,0.0,0.0,100
+off6_bs,120,epithelial,volume,0.44,0.0,0.0,0.0,100
+off6_null,120,T cell,coupling,0.0,0.0,0.0,0.0,100
+off6_null,120,T cell,noise,0.0,0.0,0.0,0.0,100
+off6_null,120,T cell,offset,0.01,0.01,0.01,0.01,100
+off6_null,120,T cell,volume,0.0,0.0,0.0,0.0,100
+off6_null,120,epithelial,coupling,0.01,0.01,0.01,0.01,100
+off6_null,120,epithelial,noise,0.01,0.01,0.01,0.01,100
+off6_null,120,epithelial,offset,0.0,0.0,0.0,0.0,100
+off6_null,120,epithelial,volume,0.02,0.02,0.01,0.01,100
+off6_quiet06,120,T cell,coupling,0.0,0.0,0.0,0.0,100
+off6_quiet06,120,T cell,noise,0.0,0.0,0.0,0.0,100
+off6_quiet06,120,T cell,offset,0.01,0.01,0.01,0.01,100
+off6_quiet06,120,T cell,volume,0.0,0.0,0.0,0.0,100
+off6_quiet06,120,epithelial,coupling,0.14,0.14,0.14,0.14,100
+off6_quiet06,120,epithelial,noise,0.54,0.51,0.51,0.52,100
+off6_quiet06,120,epithelial,offset,0.04,0.04,0.04,0.04,100
+off6_quiet06,120,epithelial,volume,0.76,0.75,0.75,0.75,100
+off8_anti,120,T cell,coupling,0.06,0.0,0.0,0.0,100
+off8_anti,120,T cell,noise,0.27,0.05,0.05,0.0,100
+off8_anti,120,T cell,offset,0.14,0.0,0.0,0.0,100
+off8_anti,120,T cell,volume,0.24,0.0,0.0,0.0,100
+off8_anti,120,epithelial,coupling,0.67,0.29,0.29,0.0,100
+off8_anti,120,epithelial,noise,0.75,0.35,0.35,0.0,100
+off8_anti,120,epithelial,offset,0.67,0.0,0.0,0.0,100
+off8_anti,120,epithelial,volume,0.24,0.0,0.0,0.0,100
+off8_bs,120,T cell,coupling,0.06,0.0,0.0,0.0,100
+off8_bs,120,T cell,noise,0.27,0.05,0.05,0.0,100
+off8_bs,120,T cell,offset,0.14,0.0,0.0,0.0,100
+off8_bs,120,T cell,volume,0.24,0.0,0.0,0.0,100
+off8_bs,120,epithelial,coupling,0.92,0.84,0.84,0.03,100
+off8_bs,120,epithelial,noise,0.96,0.87,0.87,0.03,100
+off8_bs,120,epithelial,offset,0.81,0.0,0.0,0.0,100
+off8_bs,120,epithelial,volume,0.42,0.0,0.0,0.0,100
+off8_null,120,T cell,coupling,0.0,0.0,0.0,0.0,100
+off8_null,120,T cell,noise,0.0,0.0,0.0,0.0,100
+off8_null,120,T cell,offset,0.01,0.01,0.01,0.01,100
+off8_null,120,T cell,volume,0.0,0.0,0.0,0.0,100
+off8_null,120,epithelial,coupling,0.02,0.02,0.02,0.02,100
+off8_null,120,epithelial,noise,0.0,0.0,0.0,0.0,100
+off8_null,120,epithelial,offset,0.01,0.01,0.01,0.01,100
+off8_null,120,epithelial,volume,0.04,0.03,0.03,0.03,100
+pulse,120,T cell,coupling,0.0,0.0,0.0,0.0,100
+pulse,120,T cell,noise,0.0,0.0,0.0,0.0,100
+pulse,120,T cell,offset,0.01,0.01,0.01,0.01,100
+pulse,120,T cell,volume,0.0,0.0,0.0,0.0,100
+pulse,120,epithelial,coupling,0.41,0.05,0.05,0.05,100
+pulse,120,epithelial,noise,0.84,0.02,0.02,0.02,100
+pulse,120,epithelial,offset,0.03,0.02,0.02,0.02,100
+pulse,120,epithelial,volume,0.02,0.02,0.02,0.02,100
+quiet06,120,T cell,coupling,0.0,0.0,0.0,0.0,100
+quiet06,120,T cell,noise,0.0,0.0,0.0,0.0,100
+quiet06,120,T cell,offset,0.01,0.01,0.01,0.01,100
+quiet06,120,T cell,volume,0.0,0.0,0.0,0.0,100
+quiet06,120,epithelial,coupling,0.6,0.54,0.53,0.53,100
+quiet06,120,epithelial,noise,0.12,0.06,0.06,0.06,100
+quiet06,120,epithelial,offset,0.02,0.02,0.02,0.02,100
+quiet06,120,epithelial,volume,0.7,0.64,0.63,0.63,100
+quiet08,120,T cell,coupling,0.0,0.0,0.0,0.0,100
+quiet08,120,T cell,noise,0.0,0.0,0.0,0.0,100
+quiet08,120,T cell,offset,0.01,0.01,0.01,0.01,100
+quiet08,120,T cell,volume,0.0,0.0,0.0,0.0,100
+quiet08,120,epithelial,coupling,0.14,0.11,0.11,0.11,100
+quiet08,120,epithelial,noise,0.05,0.03,0.03,0.02,100
+quiet08,120,epithelial,offset,0.0,0.0,0.0,0.0,100
+quiet08,120,epithelial,volume,0.14,0.14,0.14,0.14,100
+scatter3,120,T cell,coupling,0.0,0.0,0.0,0.0,100
+scatter3,120,T cell,noise,0.0,0.0,0.0,0.0,100
+scatter3,120,T cell,offset,0.01,0.01,0.01,0.01,100
+scatter3,120,T cell,volume,0.0,0.0,0.0,0.0,100
+scatter3,120,epithelial,coupling,0.9,0.89,0.89,0.89,100
+scatter3,120,epithelial,noise,0.99,0.97,0.97,0.96,100
+scatter3,120,epithelial,offset,0.07,0.04,0.04,0.04,100
+scatter3,120,epithelial,volume,0.21,0.19,0.19,0.19,100
+shift2,120,T cell,coupling,0.0,0.0,0.0,0.0,100
+shift2,120,T cell,noise,0.0,0.0,0.0,0.0,100
+shift2,120,T cell,offset,0.01,0.01,0.01,0.01,100
+shift2,120,T cell,volume,0.0,0.0,0.0,0.0,100
+shift2,120,epithelial,coupling,0.04,0.02,0.02,0.02,100
+shift2,120,epithelial,noise,0.13,0.03,0.03,0.03,100
+shift2,120,epithelial,offset,0.75,0.75,0.75,0.75,100
+shift2,120,epithelial,volume,0.02,0.01,0.01,0.01,100

@@ -12697,8 +12697,10 @@ The exposure route (continuous trends) still refits, since it needs a slope stat
   every responsive set's increase (largest +1.99). Its threshold, 3.51, comes from responsive sets whose host-locked
   variance falls.
 - The increase is a host-locked covariance gain (log |G|^2 ratio +0.36, host variance +0.01; aorta-host correlation 0.79
-  -> 0.85) carried by the clock output genes (aorta x host covariance change NR1D1 +0.17, DBP +0.07, NR1D2 +0.06, CRY1
-  +0.05).
+  -> 0.85). Per-gene aorta x host covariance changes: NR1D1 +0.17, DBP +0.07, NR1D2 +0.06, CRY1 +0.05.
+  - ERRATUM (independent review, same day): these genes do not "carry" the gain. Dropping any one clock gene leaves log
+    z2 +0.31 to +0.36. The clock genes' median change in aorta-host correlation (-0.03) is below the genome median. Per
+    the gene-drop rule: not decided.
 - A generic shared-variance gain is also present but smaller: 76 % of 178 expression-matched non-clock genes gain
   aorta-host covariance; off-plane median z +0.39. Cases are older (mean 55 vs 46) and more often ventilated (0.77 vs
   0.66).
@@ -12738,6 +12740,125 @@ The exposure route (continuous trends) still refits, since it needs a slope stat
 - **E5 Aorta under K9:** stays "moves with gene sets". On the shared axis the clock's z is +1.37 vs off-plane median
   +1.10 and responsive median +0.66; 35 % of each family rise more. The aorta-host covariance gain in hypertension is
   not specific to the clock plane, matching 76 % of matched non-clock genes gaining aorta-host covariance.
-- Compass: `gene_set_stat="moments"` runs K9 when MOMENT_STYLE = "fit4"; the default stays "refit".
+- Compass at this point: `gene_set_stat="moments"` ran K9 when MOMENT_STYLE = "fit4"; the default was still "refit".
+
+**Independent review of K9, and K10 (post hoc, 2026-12-10).** An independent reviewer (subagent; code, criteria and
+outputs only, no conclusions) found K9 not sound.
+- K9's path (a) relies on the sign argument, which holds only when the generic programme's cross-covariance lies within
+  90 degrees of the clock's G. The reviewer ran a broad_shared programme, no clock change, 120 donors, 40 replicates
+  each; significant false "quieter" calls:
+
+  | target geometry | K6 | K9 | K10 |
+  |---|---|---|---|
+  | 12 h offset | 0.00 | 0.38 | 0.00 |
+  | 8 h offset | 0.00 | 0.20 | 0.00 |
+  | anti-correlated loadings | 0.00 | 0.30 | 0.00 |
+  | registered geometry | 0.00 | 0.00 | 0.00 |
+
+  Path (a) added at most 0.01 power in any cell.
+- **K10** = K6's |z| rule, plus the clock's own shared z must have the volume's sign. No family tails are used on the
+  shared axis, so the counting-noise bias of the families' shared z (reviewer's defect 3) does not enter.
+  - On the stage-S draws K10 equals K6 in every 120-donor epithelial cell shown (pulse coupling 0.02 vs K9 0.10; broad
+    coupling 0.09; quiet06 volume / coupling 0.65 / 0.56; scatter3 noise 0.93); null 0.06; depth05 0.05; readable 100
+    %. H476.1-H476.4 and H476.7 pass.
+  - Real data: K10's calls equal K9's (every significant volume call passing K6's rule has a same-sign shared z, except
+    C1 Lung). Derived from the K6 and K9 tables, not rerun.
+- **K10 is the compass default** from clocksync (this commit): `gene_set_stat="moments"`, MOMENT_STYLE "fit4". The
+  clock's shared z is written as `z_shared_covariance`.
+- Not checked: body rows under K10 in simulation (`sim_k4` drops body rows); fresh seeds (K7-K10 were all tuned on the
+  same 100 seeds); offsets between 2 and 6 h; 60 donors in the offset scenarios.
+- **Independent investigation of the E5 Aorta signal (post hoc, 2026-12-10; subagent, aggregates only; scratch
+  `aorta_review/`, log `paper/results/logs/aorta_review_server.log`).**
+  - Not an artefact.
+    - The matched inputs reproduce log z2 +0.346.
+    - **Age matching failed:** age SMD 0.80 in the whole matched set (mean 46.0 vs 55.7 years), 0.76 in the aorta
+      subset. Greedy 1:1 nearest matching on several covariates without a caliper cannot balance a 9-year gap.
+    - The effect survives age balance with less power: unmatched aorta stratified on cohort x age tertile +0.41
+      (p 0.040); caliper matching (age <= 5 y, RIN <= 1.0, ischaemic time <= 4 h; all SMD < 0.13; 79 + 79) +0.39
+      (p 0.041); tighter calipers +0.41 / +0.45 (p 0.12 / 0.14; 61 / 43 per arm).
+    - Strata on Hardy, RIN, ischaemic time and depth give +0.35 to +0.42. Marker-based composition gives +0.31 to
+      +0.43 (p <= 0.044). Largest single-donor jackknife influence 0.03.
+  - Biology undecided, likely real but not specific.
+    - Aorta expression variability is broadly higher in cases (median log variance ratio +0.17 over 11,828 genes; 64 %
+      of genes gain aorta-host correlation).
+    - The gain sits in cases aged 55 and over. It is absent in tibial (-0.02) and coronary (+0.04, not significant)
+      arteries.
+    - No named programme carries it (glucocorticoid, immediate-early, inflammation, hypoxia, heat shock, ECM, RAAS:
+      d_r -0.01 to +0.04). Medication and comorbidity cannot be separated.
+  - Clock link not supported.
+    - Covariance gain: clock log |G|^2 +0.36 vs off-plane +0.52 and matched sets +0.53. The clock's volume stands out
+      only because its host variance does not rise (+0.01 vs +0.18 / +0.19).
+    - Against recorded time of death (255 donors): the time-of-death part of the aorta-host covariance shrinks in cases
+      (|G_tod| 0.37 -> 0.21) while the residual grows (2.82 -> 3.63). Removing the time-of-death rhythm leaves log z2
+      +0.39 (p 0.008). Aorta amplitude against time of death is lower in cases (log ratio -0.26, p 0.55). Time of death
+      explains only 4-10 % of plane variance, so this test has little power.
+  - Wording for the paper: in hypertension the aorta's clock-plane covariance with the body rises, as part of a broader
+    gain in aortic variability and body-wide covariance concentrated in older cases. Not linked to the clock in these
+    data.
+<!-- src: paper/exploratory/A476_gene_set_control/output/aorta_review/ (copied from the review scratch; not committed) {013_matching_robust,021_composition,022_tod,023_specificity,024_genome,025_genes,026_parts}.txt (aggregates; verified 013 and 022 against the report) -->
+- **Reproducibility bug found (`compass.match`).** Candidates were taken from a set of donor IDs, whose order follows
+  the per-process string hash, so ties in matching distance went to different donors between runs. The age design
+  (ischaemic time the only numeric covariate) differed between the K6 and K9 runs: 2 young donors, log z2 up to 0.118,
+  p up to 0.18. The E5 designs (age and RIN numeric) were identical. Fixed by sorting the candidates; outputs of
+  designs with tied matches can change once.
+<!-- src: reviewer scratch k9review/offset_draws_all.csv (rates recomputed); output/rates.csv, resilience.csv (K10); stage_r_k6 vs stage_r_k9 comparison tables (git-ignored, aggregates) -->
+- **Matching balance (compass, same day, user's go-ahead).**
+  - After matching, `settings["balance"]` records each covariate's imbalance (before, after).
+  - Any covariate still above 0.1 is flagged ("matching left imbalance").
+  - `match_caliper` (SD of each numeric covariate) drops donors without a close partner. The default stays nearest
+    without a limit.
+  - Example (simulated 10-year age gap): matching without a caliper leaves SMD 0.55; a 0.2 SD caliper gives 0.00 on 232
+    of 320 donors.
+  - The summary states the effective level of a new call (multiple testing; columns `alpha_<axis>`).
+
+**Fresh-seed validation and K11 (2026-12-10; post hoc).** `scripts/sim_fresh.py`.
+- Seeds 100-199 (the designs were tuned on 0-99): every stage-S scenario, plus phase geometries (target at 2-12 h
+  from the anchors, with or without a person-level programme, loadings equal to the host's or opposite, and a 6 h
+  amplitude case). Body rows kept. 120 donors (null also 60).
+- **K10 on fresh seeds:** largest null false-call rate 0.05; depth05 0.01; broad / broad_shared / pulse at most 0.09;
+  power quiet06 volume 0.63, scatter3 noise 0.97.
+- **K10 fails in the phase geometries.** Under a programme with the target out of phase with the host, or loading it
+  differently, false coupling calls reach 0.87 (off12_bs) through the own-noise driver; K6 is identical.
+  - Same denominator effect as volume: on the clock plane the host variance carries the rhythm, so a programme's added
+    target variance lands in the own noise. On planes without a rhythm it is absorbed into the host-locked part, so
+    the families' own noise understates it.
+  - off8_bs, clock own noise in counting-noise units: median 7.4 vs off-plane 1.6 and responsive 2.2.
+- **K11** = K10 with own noise judged against the families' change of total target variance (new fit4 axis
+  "variance"), the most a non-clock programme adds to the target.
+  - Largest false-call rate over every target and axis in the geometries without a clock change: 0.06 (K10 0.87).
+  - Null 0.05; depth05 0.01; broad / broad_shared / pulse at most 0.09.
+  - Power unchanged: quiet06 volume 0.63, coupling 0.53; scatter3 noise 0.96, coupling 0.89; shift2 offset 0.75.
+- **Body rows (descriptive: |body z| > 1.96 and state "beats", not compass's body test):** under the null, noise 0.07
+  (120) and 0.08 (60), volume <= 0.04, offset <= 0.02. off8_bs / off12_bs noise: K10 0.76 / 0.82, K11 0.00 / 0.02.
+- **Noise level.** A run at own noise x15 gave coupling 0.04-0.09 against GTEx's 0.56-0.60 (median; 10-90 %
+  0.38-0.73). The stage-S noise (x1) gives 0.58 (epithelial) and 0.74 (fibroblast), the GTEx range. The x15 outputs
+  (`fresh_psi15*`, `stage5_hours_psi15*`) are discarded as miscalibrated.
+- **Compass default is K11** (`MOMENT_STYLE` "fit4" with the variance rule).
+
+**Exposure route (same day).** `moments.moment_contrast(exposure=...)`: the axes of high- vs low-exposure weighted
+moments (weights (1 +- r) / 2, r the centred exposure rank), the exposure permuted within stratum and covariate blocks.
+- A binary exposure on balanced arms reproduces the arm contrast exactly (test).
+- Compass's exposure route uses it with the K11 rules under `gene_set_stat="moments"`, so the pipeline fits no host on
+  gene sets anywhere. The refit stays available.
+
+**Stage 5 at hospital hours (exploratory, same day).** `scripts/sim5_hours.py`; 120 donors, five anchors, 100
+replicates.
+- Leverage of half-hosts centred on the stratum mean vs on an algebraic (Kasa) circle fit of the host states (clock
+  plane only; families mean-centred), with the moment leverage's permutation p and the families' q95.
+
+  | scenario | mean centre | circle (clock plane) |
+  |---|---|---|
+  | null at 8-18 h | 0.21 | 0.02 |
+  | per-person amplitude (SD 0.3) at 8-18 h | 0.74 | 0.78 |
+  | shared programme at 8-18 h | 0.04 | 0.05 |
+  | null 0-24 h | 0.00 | 0.00 |
+  | per-person amplitude 0-24 h | 0.83 | 0.82 |
+
+  (circle fit on every plane: shared 0.11)
+- This works because the host averages five anchors. A366 (one-tissue host, MuTHER) found the fit removes only 13-34
+  % of the distance to the centre. Not implemented in compass: stage 5 stays descriptive at hospital hours until it is
+  registered and checked with fewer anchors.
+<!-- src: output/fresh_rates.csv, fresh_body.csv (K10 draws kept in output/fresh_k10/), output/stage5_hours_rates.csv; calibration printed in the session (coupling by noise scale; GTEx reading.csv medians from output/stage_r_k9/) -->
+
 <!-- src: output/rates.csv, resilience.csv (K8/K9 from output/draws_k8); probe scratch (32 replicates, not kept); output/stage_r_k9/<run>/{comparison,body}.csv vs stage_r_k6 (git-ignored, aggregates only); paper/results/logs/a476_diag_aorta_k9.log -->
 
