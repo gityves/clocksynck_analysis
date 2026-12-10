@@ -12628,3 +12628,66 @@ Not run: stage R (H476.5, H476.6), since no candidate passed stage S. Decision r
 Scoring fix before reading any rate: `read_csv` parsed the scenario name "null" as missing, so the scenario is now taken
 from the file name.
 <!-- src: paper/exploratory/A476_gene_set_control/output/{rates.csv,resilience.csv}; diagnosis from output/draws{,_k3}/null_120, quiet06_120 -->
+
+## A476 design iterations K4-K6 (2026-12-10; K4 registered, K5 and K6 exploratory / post hoc, user waiver 2026-12-09): K6 (measurement-debiased moments, coupling read through its driver, own noise judged on effect size) passes H476.1-H476.4 and H476.7 with no host time fitted on any gene set
+
+Same cohorts and seeds as stage S, plus depth05 (case epithelial thinned to half depth) and scatter3 (case epithelial
+phase scatter SD 3 h, own noise up; added post hoc to test noise power). Families: 40 off-plane planes of the clock genes
+and the 20 responsive sets.
+- **K4** (registered; debiased moments, every axis on |z|): readable in 100 % of cells, largest null / depth05
+  false-call rate 0.03 / 0.03, H476.3 passes, but **H476.4 fails on coupling** (quiet06 0.06 vs K0 0.42; quiet08 0.00 vs
+  0.14): on a plane without a shared time the coupling moment is a noise detector, so the off-plane family's coupling q95
+  is driven by noise and masks the clock.
+- **K5** (post hoc: coupling specific when its driver is, i.e. volume beating the families with the same sign or own
+  noise with the opposite sign; noise = log(residual + mean counting trace)): H476.1-H476.4 and H476.7 pass (null 0.03,
+  depth05 0.04; quiet06 coupling 0.55, quiet08 0.14), but scatter3 noise falls to 0.45 vs K0 0.82 (coupling 0.55 vs
+  0.68): a z comparison penalises the clock plane, whose noise estimate is less precise than a generic plane's.
+- **K6** (post hoc: as K5, own noise on a linear scale in counting-noise units, and judged on its estimate, beyond every
+  family's 95th percentile, or 5th for a decrease): readable in 100 % of cells at both sizes (K0 94.1 % / 96.8 %);
+  largest false-call rate null 0.06, depth05 0.05 (limit 0.08; K0 0.03 / 0.03); H476.3 passes (120 donors, epithelial:
+  broad coupling 0.09 and noise 0.07 vs K0 0.32 / 0.02; pulse coupling 0.02 and noise 0.03 vs K0 0.23 / 0.65); H476.4
+  passes (quiet06 coupling 0.56 / volume 0.65 vs K0 0.42 / 0.69; quiet08 0.15 / 0.15 vs 0.14 / 0.17; shift2 offset 0.78
+  for both); scatter3 coupling 0.81 and noise 0.93 vs K0 0.68 / 0.82 (R0 0.83 / 0.95).
+
+| rule | H476.1 | H476.2 / .7 | H476.3 | H476.4 | scatter3 noise (K0 0.82) |
+|---|---|---|---|---|---|
+| K4 | pass | pass | pass | fail (coupling) | 0.00 |
+| K5 | pass | pass | pass | pass | 0.45 |
+| K6 | pass | pass | pass | pass | 0.93 |
+
+Cost: about 3 s per stage-4 moment pass in simulation, against minutes for K0's 40 refits.
+Compass carries K6 as `gene_set_stat="moments"` (clocksync d6746b8); the default stays `"refit"` until the user decides.
+<!-- src: paper/exploratory/A476_gene_set_control/output/{rates.csv,resilience.csv} (K4-K6 from output/draws_k4, draws_k5, draws_k6) -->
+
+**Stage 5, person volume (exploratory, same rule shapes).** Fit-free control M: half-host leverages from the anchors' mean
+states on the clock plane, 40 off-plane planes and 20 responsive sets (`moments.half_leverage`); a call needs the fitted
+leverage's permutation p < 0.05 and the clock's moment leverage above every family's q95. Five anchors, 120 donors.
+Bug found on the way: `compass._leverage` drew an independent permutation per halving, which narrowed the null (false-call
+rate of the fitted leverage alone 0.33 in the null); one permutation is now shared by the halvings (clocksync a3a9b60).
+After the fix (100 replicates): null R0 (no gene sets) 0.13, M 0.06; person03 (per-person amplitude SD 0.3) R0 1.00, M
+1.00; shared (a person-level non-clock programme) R0 0.97, M 0.08; hours (8-18 h window, descriptive) 1.00 / 1.00. K0
+(refit on the 40 sets) on a 20-replicate subset: null R0 0.05, K0 0.00, M 0.00; shared R0 1.00, K0 0.05, M 0.05. The fitted
+leverage alone stays above nominal in the null (0.13), so the gene-set control is needed at stage 5 too; M matches K0
+where both were run, at a median 2.3 s against 716 s per replicate.
+<!-- src: paper/exploratory/A476_gene_set_control/output/stage5_rates.csv; stage5/{null,shared}_k0.csv.gz; first (bugged) run stage5_v1_rates.csv -->
+
+**Stage R, real data (K6, `compass(gene_set_stat="moments")`; A475 designs unchanged otherwise).**
+- H476.5: E1 keeps "quieter" on the body shared rhythm; C1 liver (Bmal1 KO) keeps "less coupled" (d* -0.32
+  [-0.48, -0.16]). C1 has clock genes only, so its control is the off-plane family alone (flagged). Pass.
+- H476.6: body rows and every declared compartment readable in all 9 GTEx runs (age, E1, seven E5). Under the refit, the
+  body rows of the seven E5 runs had read "gene sets not readable". Pass.
+- Descriptive: 157 compartment x axis cells per axis over the 9 runs. 9 cells are significant under A475 (E1 coupling 3,
+  volume 2, offset 1; COPD noise 1; hypertension volume 1). 7 keep their call. Two move from a call to "moves with gene
+  sets": E1 Whole Blood coupling up (moment z 2.06 vs family q95 2.88; blood has no coherent core clock) and
+  hypertension Aorta volume up (2.64 vs 3.51). Body verdicts are unchanged where A475 could read them (age, E1).
+- K5 and K6 give the same calls on all 10 real-data runs.
+- Wall time over the 9 GTEx runs: 8,514 s (K6, 2 workers each) vs 17,723 s (A475 refit, 2-3 workers).
+<!-- src: A476 output/stage_r_k6/<run>/{comparison,body}.csv and timing.csv vs A475 output/<run>/{comparison,body}.csv and timing.csv (git-ignored GTEx run folders; aggregates only); K5: output/stage_r/ -->
+
+**Outcome.** K6 passes every registered rule shape: H476.1-H476.4 and H476.7 in simulation, H476.5-H476.6 on real data.
+No host time is fitted on any gene set. K6 also matches K0 at stage 5 and halves the GTEx wall time. K5 and K6 are post
+hoc designs, so this is a candidate to adopt, not a confirmed result. Decisions for the user:
+- adopt `gene_set_stat="moments"` (K6) as the default;
+- the stage-5 permutation fix changes the default outputs' p values.
+
+The exposure route (continuous trends) still refits, since it needs a slope statistic.

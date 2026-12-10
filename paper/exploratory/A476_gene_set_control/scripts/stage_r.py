@@ -8,7 +8,7 @@ compass tables go to the git-ignored output/stage_r/<name>/ (aggregates only rea
 
     RUN_CAP_GB=20 paper/common/run.sh .../stage_r.py gtex e1 [--jobs 3]
     ... stage_r.py gtex age | gtex e5 --cond htn | c1
-Wall time per run: output/stage_r/timing.csv.
+Wall time per run: output/stage_r<tag>/timing.csv. output/stage_r/ holds the K5 (fit2) runs, stage_r_k6/ the K6 (fit3).
 """
 
 from __future__ import annotations
@@ -33,6 +33,7 @@ STAT = "moments"
 
 
 def run(name, data, n_jobs, **kw):
+    from clocksync.compass import MOMENT_STYLE
     """`cs.compass` as A475 (fast, seed 0) with the moment gene-set control; tables in output/stage_r/<name>/."""
     out = OUT / name
     t0 = time.time()
@@ -40,7 +41,7 @@ def run(name, data, n_jobs, **kw):
     dt = time.time() - t0
     print(res.summary(), flush=True)
     f = OUT / "timing.csv"
-    pd.DataFrame([dict(name=name, seconds=round(dt), n_jobs=n_jobs, gene_set_stat=STAT)]).to_csv(
+    pd.DataFrame([dict(name=name, seconds=round(dt), n_jobs=n_jobs, gene_set_stat=STAT, style=MOMENT_STYLE)]).to_csv(
         f, mode="a", header=not f.exists(), index=False)
     return res
 
@@ -60,7 +61,9 @@ if __name__ == "__main__":
     ap.add_argument("design", nargs="?", choices=["e1", "age", "e5"])
     ap.add_argument("--cond", default="htn")
     ap.add_argument("--jobs", type=int, default=3)
+    ap.add_argument("--tag", default="", help="output under output/stage_r<tag>/ (e.g. _k6: compass MOMENT_STYLE fit3)")
     a = ap.parse_args()
+    OUT = OUT.with_name(OUT.name + a.tag)
     limit_threads(1 if a.jobs > 1 else 4)
     OUT.mkdir(parents=True, exist_ok=True)
     if a.which == "c1":

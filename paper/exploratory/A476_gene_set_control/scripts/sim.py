@@ -190,8 +190,11 @@ def q95(v) -> float:
 RULES = {  # the specificity rule of each candidate: families whose 95th percentile of |z| the clock must beat
     "K0": [("K0", "matched"), ("K0", "responsive")], "K1": [("K1", "matched"), ("K1", "responsive")],
     "K2": [("K2", "matched"), ("K2", "responsive")], "K3": [("K3", "off")], "K3r": [("K3", "off"), ("K1", "responsive")],
-    "K4": [("K4", "off"), ("K4", "responsive")], "K5": [("K5", "off"), ("K5", "responsive")]}
-COMPONENT = {"K5"}  # coupling is specific when what drives it is: volume (same sign) or own noise (opposite sign)
+    "K4": [("K4", "off"), ("K4", "responsive")], "K5": [("K5", "off"), ("K5", "responsive")],
+    "K6": [("K6", "off"), ("K6", "responsive")]}
+COMPONENT = {"K5", "K6"}  # coupling is specific when what drives it is: volume (same sign) or own noise (opposite sign)
+ESTIMATE = {"K6": {"noise"}}  # axes judged on effect sizes (beyond the families' 5 / 95th percentile in the clock's
+#                               direction) instead of |z|: own-noise change in counting-noise units (moments style fit3)
 
 
 def beats(g: pd.DataFrame, fams, a: str, zc=None):
@@ -212,6 +215,26 @@ def beats(g: pd.DataFrame, fams, a: str, zc=None):
     return zc, bool(ok), bool(readable)
 
 
+def beats_estimate(g: pd.DataFrame, fams, a: str):
+    """(clock estimate, beyond every family's 95th (or 5th, for a decrease) percentile of estimates, readable): the
+    effect-size rule; a plane or set not estimable counts 0."""
+    c = g[(g.method == fams[0][0]) & (g.axis == a) & (g.source == "clock")].estimate
+    est = float(c.iloc[0]) if len(c) else np.nan
+    ok = np.isfinite(est)
+    for src, kind in fams:
+        s = g[(g.method == src) & (g.axis == a) & g.source.str.startswith(kind)]
+        if s.empty:
+            return est, False, False
+        v = np.nan_to_num(s.estimate.to_numpy(float), nan=0.0)
+        ok &= bool(est > np.quantile(v, 0.95)) if est > 0 else bool(est < np.quantile(v, 0.05))
+    return est, bool(ok), True
+
+
+def judge(g, m, fams, a):
+    """One candidate's (sign carrier, beats, readable) on axis `a`."""
+    return beats_estimate(g, fams, a) if a in ESTIMATE.get(m, ()) else beats(g, fams, a)
+
+
 def score(d: pd.DataFrame):
     rows, res = [], []
     for (scn, n, seed, k), g in d.groupby(["scenario", "n", "seed", "compartment"]):
@@ -225,11 +248,14 @@ def score(d: pd.DataFrame):
             rec = dict(scenario=scn, n=n, seed=seed, compartment=k, axis=a, R0=sig)
             for m, fams in RULES.items():
                 if m in COMPONENT and a == "coupling":
-                    zv, okv, rv = beats(g, fams, "volume")
-                    zn, okn, rn = beats(g, fams, "noise")
+                    zv, okv, rv = judge(g, m, fams, "volume")
+                    zn, okn, rn = judge(g, m, fams, "noise")
                     zk, _, _ = beats(g, fams, "coupling")
                     ok = sig and ((okv and np.sign(zv) == np.sign(zk)) or (okn and np.sign(zn) == -np.sign(zk)))
                     readable = rv and rn
+                elif a in ESTIMATE.get(m, ()):
+                    _, ok, readable = beats_estimate(g, fams, a)
+                    ok = sig and ok
                 else:
                     zc, ok, readable = beats(g, fams, a, None if fams[0][0] != "K0" else (est / sd if sd > 0 else np.nan))
                     ok = sig and ok
