@@ -11,6 +11,7 @@ evidence; written after the triage runs, never typed numbers: evidence names its
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -500,7 +501,7 @@ def tumours():
         ok = abs(r.coupling - 0.439) <= 0.15 and r.coupling_lo <= 0.587 and r.coupling_hi >= 0.335
         row("5.1", "tumour fibroblast coupling c", 0.439, reg("5.1", "reading").expected, r.coupling, r.coupling_lo,
             r.coupling_hi, agrees=yn(ok), note=f"n {int(r.n)}", source="A475")
-    runs = [d for d in sorted(OUT.glob("e3_*")) if (d / "shared.csv").exists()]
+    runs = [d for d in sorted(OUT.glob("e3_*")) if re.fullmatch(r"e3_[A-Z]{4}", d.name) and (d / "shared.csv").exists()]  # the 14 TCGA codes (A475), not e3_lung_mixed
     if runs:
         import clocksync as cs
         P = cs.pool(runs)
