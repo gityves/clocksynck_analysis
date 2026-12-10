@@ -16273,7 +16273,7 @@ lanes (C1 crashed, C2, C4, e2a heart, partial E1 / C3) ran on superseded code: s
 (5) User decision (2026-12-10, "200 per replicate"): the real-shape null (paper mode, 30 simulated data sets) runs
 `shape_null_perm` = 200 permutations per replicate instead of the shape bracket's 500 (each replicate needs only a
 p < 0.05 call per axis; 500 took 38 of C2's 43 min); the shape bracket and core-loop p-values keep 500.
-(6) Performance only (2026-12-10 23:5x, clocksync cb9af0d): pair phases (arrangement, D_rho,
+(6) Performance only (2026-12-10 22:58, clocksync cb9af0d): pair phases (arrangement, D_rho,
 reliabilities) indexed once per table instead of per permutation, ~9x faster, identical to the old implementation
 within 1e-9 (test). Runs started before it (C1, C1 free, p51, E1, C3, organs, e2a, C2, p23, age) used 1a55853; later
 runs this commit (each run now logs its clocksync commit in `timing.csv`).
