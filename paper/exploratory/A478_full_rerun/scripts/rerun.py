@@ -49,12 +49,15 @@ def run(name, data, *args, n_jobs=None, **kw):
         name = f"{name}_cal{int(round(CALIPER * 10)):02d}"
     out = OUT / name
     t0 = time.time()
-    log(f"compass {name}: start (paper mode, n_jobs {JOBS})")
+    import subprocess
+    commit = subprocess.run(["git", "-C", str(Path(cs.__file__).resolve().parents[2]), "rev-parse", "--short", "HEAD"],
+                            capture_output=True, text=True).stdout.strip()
+    log(f"compass {name}: start (paper mode, n_jobs {JOBS}, clocksync {commit})")
     res = cs.compass(data, *args, mode="paper", seed=0, n_jobs=JOBS, out_dir=out, **kw)
     dt = time.time() - t0
     res.to_dir(out)
     f = OUT / "timing.csv"
-    pd.DataFrame([dict(name=name, seconds=round(dt), n_jobs=JOBS, caliper=CALIPER)]).to_csv(
+    pd.DataFrame([dict(name=name, seconds=round(dt), n_jobs=JOBS, caliper=CALIPER, clocksync=commit)]).to_csv(
         f, mode="a", header=not f.exists(), index=False)
     log(f"compass {name}: done in {dt / 60:.1f} min")
     return res
