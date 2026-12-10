@@ -42,8 +42,8 @@ def cohort(scn: str, seed: int, psi: float = 1.0):
 
 
 def _cohort_window(base, seed, lo, hi, n=120, psi=1.0):
-    """`sim5.cohort` with the sampling window (lo, hi) for any base scenario; own noise multiplied by `psi` (GTEx
-    readings give psi about 10-20x the sim5 values relative to the clock amplitude)."""
+    """`sim5.cohort` with the sampling window (lo, hi) for any base scenario; own noise multiplied by `psi` (x1 gives
+    compartment couplings of about 0.6-0.75, GTEx's range; x15 was far noisier than GTEx and was discarded)."""
     from clocksync.waveform import HOURS
     rng = np.random.default_rng([seed, 5])
     wf, G = sim.WF, len(sim.WF.genes)
@@ -133,7 +133,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--reps", type=int, default=100)
     ap.add_argument("--jobs", type=int, default=16)
-    ap.add_argument("--psi-scale", type=float, default=1.0, help="own-noise multiplier; outputs get a _psi<x> suffix")
+    ap.add_argument("--psi-scale", type=float, default=1.0, help="own-noise multiplier; outputs get a _psi<x> suffix")  # x1 matches GTEx coupling
     a = ap.parse_args()
     global OUT
     if a.psi_scale != 1.0:

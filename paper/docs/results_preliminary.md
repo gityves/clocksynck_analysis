@@ -12856,9 +12856,92 @@ replicates.
 
   (circle fit on every plane: shared 0.11)
 - This works because the host averages five anchors. A366 (one-tissue host, MuTHER) found the fit removes only 13-34
-  % of the distance to the centre. Not implemented in compass: stage 5 stays descriptive at hospital hours until it is
-  registered and checked with fewer anchors.
-<!-- src: output/fresh_rates.csv, fresh_body.csv (K10 draws kept in output/fresh_k10/), output/stage5_hours_rates.csv; calibration printed in the session (coupling by noise scale; GTEx reading.csv medians from output/stage_r_k9/) -->
+  % of the distance to the centre.
+- **Robustness and compass (same day, on the user's "try the volume idea"; exploratory).** `scripts/sim5_robust.py`,
+  100 replicates per cell, through the shipped `moments.half_leverage(centre="circle")` (families centred per
+  compartment). False calls (null) / power (per-person amplitude SD 0.3) / shared programme:
+
+  | configuration | mean centre | circle (compass) |
+  |---|---|---|
+  | 10 h window, 5 anchors, 120 donors | 0.21 / 0.74 / 0.04 | 0.02 / 0.76 / 0.01 |
+  | 4 anchors | 0.28 / 0.62 / 0.04 | 0.01 / 0.59 / 0.02 |
+  | own noise x2 | 0.28 / 0.64 / 0.03 | 0.00 / 0.60 / 0.02 |
+  | 60 donors | 0.26 / 0.59 / 0.05 | 0.01 / 0.54 / 0.03 |
+  | 6 h window | 0.26 / 0.39 / 0.08 | 0.07 / 0.40 / 0.04 |
+  | 6 h, 4 anchors, noise x2 | 0.18 / 0.38 / 0.06 | 0.10 / 0.35 / 0.04 |
+
+- **Bug in the committed compass (806695a and before):** stage 5 ran the fitted, mean-centred leverage whatever the
+  sampling, so at hospital hours (the default `sampling`) a window alone could be read as "persons differ in a shared
+  clock volume" (sim5 hours: 1.00).
+- **Now:** in a sampling window, compass reads stage 5 on the circle-centred clock plane (fit-free half-hosts, own
+  permutation p) against the off-plane and responsive families. Windows under 8 h (MIN_WINDOW_H) are descriptive and
+  flagged "narrow window".
+<!-- src: output/fresh_rates.csv, fresh_body.csv (K10 draws kept in output/fresh_k10/), output/stage5_hours_rates.csv, output/stage5_robust_rates.csv; calibration printed in the session (coupling by noise scale; GTEx reading.csv medians from output/stage_r_k9/) -->
 
 <!-- src: output/rates.csv, resilience.csv (K8/K9 from output/draws_k8); probe scratch (32 replicates, not kept); output/stage_r_k9/<run>/{comparison,body}.csv vs stage_r_k6 (git-ignored, aggregates only); paper/results/logs/a476_diag_aorta_k9.log -->
 
+
+## A477 (scored 2026-12-10): the geometric circle fit moves the hospital-hours host centre most of the way to the full-day ring's, but too imprecisely for absolute phases (H477.1 FAIL, H477.2 PASS, H477.3 passes only a too-loose wording); the host stays mean-centred, stage-5 circle centring kept
+
+GTEx fast deaths with >= 3 of the 15 anchors and a time of death: 241 (reference ring: all; reference radius 1.573;
+host anisotropy, axis ratio, 1.18); 8-18 h subset 110, 9-15 h 69. Breast GSE233242: 42 patients. Point estimate
+[90 % donor-bootstrap interval], 200 bootstraps.
+
+| subset, centring | slope (h/h; truth 1) | phase SD (h) | amplitude ratio | centre error |
+|---|---|---|---|---|
+| GTEx all, mean (= reference) | 1.07 [1.01, 1.12] | 3.89 | 1.00 | 0 |
+| GTEx 8-18, mean | 1.56 [1.34, 1.81] | 5.58 | 0.88 | 0.46 |
+| GTEx 8-18, Kasa | 1.17 [0.98, 1.50] | 4.59 | 0.92 | 0.26 |
+| GTEx 8-18, geometric | 1.11 [0.91, 1.61] | 4.41 | 0.98 [0.85, 1.09] | 0.17 [0.08, 0.48] |
+| GTEx 8-18, reference centre | 1.01 [0.82, 1.25] | 4.19 | 1.05 | 0 |
+| GTEx 9-15, geometric | 1.59 [0.20, 2.42] | 5.00 | 0.86 | 0.22 |
+| breast, mean | 2.40 [1.98, 2.83] | 5.34 | - | - |
+| breast, geometric | 2.18 [-0.79, 2.68] | 5.16 | - | - |
+
+- **H477.1 FAIL.** Geometric slope interval [0.91, 1.61] includes 1 but exceeds [0.7, 1.3]; the centre-error part
+  passes (0.17 <= 0.25).
+- **H477.2 PASS.** Phase SD 4.41 <= reference 4.19 + 0.5; amplitude ratio 0.98 within [0.85, 1.15].
+- **H477.3** passes as worded (interval includes 1; SD 5.16 < 5.34), but the estimate (2.18, vs 2.40 mean-centred)
+  shows no recovery with two compartments and 42 patients. The criterion was too loose to inform. Read: not
+  recovered.
+- **Why imprecise.** On real data the host phase follows the time of death with about 4 h of scatter even around the
+  known centre (simulation: 0.8 h), so 110 donors on a 10 h arc leave the centre uncertain. The fit is not biased on
+  average (slope 1.11, amplitude 0.98).
+- **Decision (registered).**
+  - The host stays mean-centred; compass reports relative phases and amplitudes only at hospital hours.
+  - Stage-5 circle centring is kept on review: the real-data Kasa centre error at 8-18 h (0.26) matches the
+    simulation's (0.28) where the circle-centred person volume was calibrated (A476 sim5_robust: <= 0.02 false
+    calls). The person-volume test needs the arc's bias removed, not an exact centre.
+  - No switch to the geometric fit for stage 5. It is not registered there, and its real-data advantage over Kasa
+    (0.17 vs 0.26) sits within the bootstrap intervals.
+<!-- src: paper/exploratory/A477_host_centre/output/a477.csv; log paper/results/logs/a477.log (aggregates only) -->
+
+**A477 addendum (post hoc, same day; user's decision after the registered FAIL: "if it beats what we are currently
+giving we should add it ... morning vs afternoon").** `scripts/a477b.py`: mean, compass's declared-window prior
+(`stages.centre`) and the geometric fit on the A477 data; adds the AUC of host phase for after vs before mid-window.
+
+| subset, centring | AUC late vs early [90 %] | slope | amplitude ratio | centre error |
+|---|---|---|---|---|
+| GTEx 8-18, mean | 0.79 [0.42, 0.83] | 1.56 | 0.88 | 0.46 |
+| GTEx 8-18, prior | 0.78 [0.67, 0.86] | 0.73 | 1.31 | 0.48 |
+| GTEx 8-18, geometric | 0.80 [0.57, 0.87] | 1.11 | 0.98 | 0.17 |
+| GTEx 8-18, reference | 0.81 [0.72, 0.88] | 1.01 | 1.05 | 0 |
+| GTEx 9-15, prior | 0.59 [0.48, 0.72] | 0.21 | 1.54 | 1.04 |
+| GTEx 9-15, geometric | 0.64 [0.49, 0.74] | 1.59 | 0.86 | 0.22 |
+| breast, prior | 0.78 [0.61, 0.90] | 0.70 | - | - |
+| breast, geometric | 0.79 [0.12, 0.86] | 2.18 | - | - |
+
+- **Coarse calls barely depend on the centring** (AUC about 0.8 at 8-18 h). The prior has the tightest intervals,
+  consistent with the earlier heart use.
+- **Absolute amplitude and phase need the geometric fit.** The prior over-corrects (amplitude 1.31, slope 0.73; at
+  9-15 h centre error 1.04). With two compartments the geometric fit is unstable.
+- **Adopted in clocksync (user's decision; this commit):** `stages.centre` uses the geometric fit with >= 3 anchors, a
+  window >= 8 h and a bootstrap centre spread <= 0.5 radii, otherwise the declared-window prior (reason in the
+  method).
+  - Per-donor `phase_sd_h` and `amplitude_sd` combine the centre's bootstrap and the state noise.
+  - The compass flag states the estimate's precision and the loose tracking of clock time.
+  - Applied to the A477 data the selector picks the geometric fit for GTEx 8-18 (centre error 0.17, amplitude 0.98,
+    slope 1.11, reported phase SD 0.53 h) and the prior for 9-15 h and the breast.
+- Internal phase vs clock time scatter, about 4 h even around the true centre, is biology (internal vs recorded
+  time), not estimation error.
+<!-- src: paper/exploratory/A477_host_centre/output/a477b.csv; selector check printed in the session (same data) -->
