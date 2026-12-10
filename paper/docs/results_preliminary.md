@@ -12964,3 +12964,12 @@ giving we should add it ... morning vs afternoon").** `scripts/a477b.py`: mean, 
      results will be rerun (user). Runs without gene sets read "gene sets not read", no longer "not clock-specific".
    - Unit check: with six simulated runs the set-wise threshold is below the old combined-percentile one.
 5. **T/NK in COAD:** reported results come from `mode="paper"` (more gene sets, stable thresholds).
+- **Output and input fixes (A475 friction rows 18, 21, 26, 33; same day; clocksync ab31f53).**
+  - The paired `r` is renamed `log_var_ratio`, with all its derived columns (`r` read like a correlation).
+  - `io.read_wide` reads parquet / csv in column chunks, used by `from_bulk` and `read_pseudobulk` on file paths. On
+    the A470 E2b parquet (204 x 88,885) it peaks at 0.7 GB and takes 31 s, against > 20 GB through pandas; 55,432
+    expressed genes kept.
+  - The "approximate counts" flag no longer prints for paired designs on log values, and the repeated-responsive-genes
+    warning is removed.
+  - The divide-by-zero warning of the organ runs did not reproduce on simulated data; it is to be traced in the full
+    rerun.
