@@ -191,13 +191,15 @@ RULES = {  # the specificity rule of each candidate: families whose 95th percent
     "K0": [("K0", "matched"), ("K0", "responsive")], "K1": [("K1", "matched"), ("K1", "responsive")],
     "K2": [("K2", "matched"), ("K2", "responsive")], "K3": [("K3", "off")], "K3r": [("K3", "off"), ("K1", "responsive")],
     "K4": [("K4", "off"), ("K4", "responsive")], "K5": [("K5", "off"), ("K5", "responsive")],
-    "K6": [("K6", "off"), ("K6", "responsive")]}
-COMPONENT = {"K5", "K6"}  # coupling is specific when what drives it is: volume (same sign) or own noise (opposite sign)
-ESTIMATE = {"K6": {"noise"}}  # axes judged on effect sizes (beyond the families' 5 / 95th percentile in the clock's
+    "K6": [("K6", "off"), ("K6", "responsive")], "K7": [("K6", "off"), ("K6", "responsive")]}
+COMPONENT = {"K5", "K6", "K7"}  # coupling is specific when what drives it is: volume (same sign) or own noise (opposite sign)
+SIGNED = {"K7"}  # K7 (post hoc, after the E5 Aorta diagnosis): K6 with the z rule one-sided in the clock's direction
+#                 (an increase must beat the families' 95th percentile of z, a decrease their 5th), not on |z|
+ESTIMATE = {"K6": {"noise"}, "K7": {"noise"}}  # axes judged on effect sizes (beyond the families' 5 / 95th percentile in the clock's
 #                               direction) instead of |z|: own-noise change in counting-noise units (moments style fit3)
 
 
-def beats(g: pd.DataFrame, fams, a: str, zc=None):
+def beats(g: pd.DataFrame, fams, a: str, zc=None, signed=False):
     """(clock z, beats every family's q95 of |z|, every threshold finite) on axis `a` for one compartment x replicate.
     The clock z is the candidate's own clock row unless given (K0: the clock fit's z)."""
     ok, readable = True, True
@@ -209,9 +211,14 @@ def beats(g: pd.DataFrame, fams, a: str, zc=None):
         if s.empty:
             return np.nan, False, False
         z_set = (s.estimate / s.sd).to_numpy(float)
-        q = q95(z_set[s.source.str.startswith(kind).to_numpy()])
+        zk = z_set[s.source.str.startswith(kind).to_numpy()]
+        q = q95(zk)
         readable &= np.isfinite(q)
-        ok &= np.isfinite(q) and np.isfinite(zc) and abs(zc) > q
+        if signed and np.isfinite(q) and np.isfinite(zc):  # same direction as the clock (a NaN set counts 0)
+            v = np.nan_to_num(zk, nan=0.0)
+            ok &= bool(zc > np.quantile(v, 0.95)) if zc > 0 else bool(zc < np.quantile(v, 0.05))
+        else:
+            ok &= np.isfinite(q) and np.isfinite(zc) and abs(zc) > q
     return zc, bool(ok), bool(readable)
 
 
@@ -232,7 +239,7 @@ def beats_estimate(g: pd.DataFrame, fams, a: str):
 
 def judge(g, m, fams, a):
     """One candidate's (sign carrier, beats, readable) on axis `a`."""
-    return beats_estimate(g, fams, a) if a in ESTIMATE.get(m, ()) else beats(g, fams, a)
+    return beats_estimate(g, fams, a) if a in ESTIMATE.get(m, ()) else beats(g, fams, a, signed=m in SIGNED)
 
 
 def score(d: pd.DataFrame):
@@ -257,7 +264,8 @@ def score(d: pd.DataFrame):
                     _, ok, readable = beats_estimate(g, fams, a)
                     ok = sig and ok
                 else:
-                    zc, ok, readable = beats(g, fams, a, None if fams[0][0] != "K0" else (est / sd if sd > 0 else np.nan))
+                    zc, ok, readable = beats(g, fams, a, None if fams[0][0] != "K0" else (est / sd if sd > 0 else np.nan),
+                                             signed=m in SIGNED)
                     ok = sig and ok
                 rec[m] = bool(ok)
                 res.append(dict(scenario=scn, n=n, seed=seed, compartment=k, axis=a, method=m, readable=readable))

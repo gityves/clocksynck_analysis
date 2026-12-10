@@ -12691,3 +12691,23 @@ hoc designs, so this is a candidate to adopt, not a confirmed result. Decisions 
 - the stage-5 permutation fix changes the default outputs' p values.
 
 The exposure route (continuous trends) still refits, since it needs a slope statistic.
+
+**E5 Aorta diagnosis and K7 (post hoc, 2026-12-10).**
+- Aorta's volume increase in hypertension (moment z +2.64) beats the off-plane family (q95 |z| 1.66, largest z +2.41) and
+  every responsive set's increase (largest +1.99). Its threshold, 3.51, comes from responsive sets whose host-locked
+  variance falls.
+- The increase is a host-locked covariance gain (log |G|^2 ratio +0.36, host variance +0.01; aorta-host correlation 0.79
+  -> 0.85) carried by the clock output genes (aorta x host covariance change NR1D1 +0.17, DBP +0.07, NR1D2 +0.06, CRY1
+  +0.05).
+- A generic shared-variance gain is also present but smaller: 76 % of 178 expression-matched non-clock genes gain
+  aorta-host covariance; off-plane median z +0.39. Cases are older (mean 55 vs 46) and more often ventilated (0.77 vs
+  0.66).
+- K7 (K6 with the volume and offset z rule one-sided in the clock's direction) fails H476.3 on broad_shared at 120 donors:
+  epithelial coupling 0.14 and volume 0.09 vs K0 0.00 / 0.02. There the shared programme raises 97.5 % of off-plane
+  planes (median z about +54). On the clock plane, which already carries a host-locked rhythm, it raises host variance
+  more than shared covariance, so the clock z falls (below 0 in 46 of 100 replicates; 42 below both families' 5th
+  percentile).
+- Conclusion: the sign of a generic programme's effect differs between the clock plane and planes without a rhythm. The
+  families' |z| measures how strongly a non-clock programme perturbs the statistic, not its direction, so K6 keeps the
+  two-sided rule, and the Aorta stays "moves with gene sets".
+<!-- src: paper/results/logs/a476_diag_aorta.log (aggregates; scripts/diag_aorta.py); output/rates.csv (K7); output/draws_k6/broad_shared_120.csv.gz -->
