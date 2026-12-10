@@ -27,8 +27,11 @@ seen, where, what was done (if anything), what needs a decision. Decided items a
    pair's donor index in pandas and centred with an n x n matrix. Now indexed once per table, masked per permutation,
    stratum means subtracted: ~9x faster (121 -> 13 ms per call at E1 size), identical within 1e-9 (clocksync
    cb9af0d). Also speeds D_rho (E6) and the reliability bounds.
-8. **Real-shape null on GTEx.** Scaling C2's per-replicate cost suggests 1-5 h per two-group GTEx run even at 200
-   permutations; measured on E1 tonight.
+8. **Real-shape null on GTEx: resolved, it was the core-loop bootstrap (item 12).** The section logged as "real-shape
+   null" took 151 s (age) and 263 s (smoking) in runs without a call, but 1970 s (copd, one call) and 3017 s (E1)
+   in runs with calls: the time was the serial core-loop paired bootstrap that followed without a progress line. The
+   shape null itself costs ~2-9 s per replicate (C2: 30 replicates in 143 s serial), and permutations are a small
+   part of it (C2 one replicate: 11 s at 20 permutations, 14 s at 200).
 9. **Old A470 design workarounds kept** (from the A470 scripts, reported as friction, not as compass options):
    C1 / C2 blank a `stratum` column that equals the group label; E3 / 5.3b choose anchors by a script filter
    (stromal classes with >= 5 patients). Should compass offer "anchors = these classes where they have >= n donors"?
