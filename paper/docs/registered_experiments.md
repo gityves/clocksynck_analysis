@@ -16204,3 +16204,53 @@ GTEx the reference centre.
 
 Controlled access: times of death stay in memory; aggregates only. Code:
 `paper/exploratory/A477_host_centre/scripts/a477.py`.
+
+## A478 (2026-12-10, user: "Let's test the pipeline by mapping the old results", prompt `paper/docs/prompts/compass_full_rerun_2026-12-10.md`; **consistency check, not a new claim**; **NOT BLIND** to every A470 / A475 value (their `report.csv`, `regression_candidates.csv`, `e3_per_cancer.csv`, `p23_sd.csv`, `p53b_pooled.csv`, `pooled_lesion_p1.csv`) and to the input inventory (`exploratory/A478_full_rerun/inventory.csv`; no compass statistic of the current code was computed on these designs before this entry): does every ported result hold on the current clocksync (moments gene-set control, exposure route, hospital-hours centring, deterministic balance-checked matching; clocksync 8530ac3) in **paper mode**?
+
+**Use.** `exploratory/A478_full_rerun/scripts/rerun.py <row>`: the A470 / A475 loaders and designs imported unchanged,
+their `run` helper replaced by `cs.compass(..., mode="paper", seed=0)`, every run saved with `to_dir` in
+`output/<run>/`; rows 2.3, 5.1, 5.3b rebuilt from the same loaders and filters (their A475 scripts called compass at
+module level); 5.2 = `cs.pool` over the A478 E3 folders. Lanes of 4 workers through `run.sh`, <= 16 workers and
+<= 120 GB summed caps. Runtime: the first runs (positive controls C1, C3, E1 on GTEx, and the atlas e2a heart) are the
+profile; their wall times go in `output/timing.csv` and set the lane plan. The E1 untimed run of A470 is not repeated
+(A475 E1 timed reads the same body row untimed under the A465 coverage gate).
+
+**Positive controls (run first; a failure stops the rerun and goes to the user before anything else).**
+E1: body shared rhythm "quieter" (ventilated vs fast). C1: liver "less coupled". C3: circular r of compass offsets with
+A123 truth (i) >= 0.9 and Pearson r of log2 amplitudes with the truth >= 0.9.
+
+**Agreement with the earlier value (fixed per row; "old" = the A475 value when A475 reran or ported the row, else A470).**
+| row | agrees when |
+|---|---|
+| rows in A475 `regression_candidates.csv` (1.2 x2, 1.4, 4.6, 6.1, 5.1, 2.3 x5, 5.3b x6, 2.1, 3.1, 2.4, E1 timed, 4.4) | the `tolerance` column as written; where it reads "old +- x" without a number (2.3, 5.3b) the centre is the A475 `expected` value; the original old value is reported alongside |
+| C1 | liver d* interval (compass `_lo/_hi` where printed, else the A470 proxy) contains -0.287 and coupling called down; WAT / Lung reported (free host) |
+| C2 | liver offset change called and its interval contains 8.82 h; circular r over four tissues reported |
+| C3 | the positive control above (A470 rule r >= 0.895 also reported) |
+| C4 | per scope median absolute pair error <= 0.60 h and slope 0.8-1.25 (A470 rule) |
+| E2a | <= 2 of the 9 pair lymphocytes clock-shaped above gene sets, every "not detected" with a bound; and the same pattern word per atlas as A470 |
+| E2b | heart not clock-shaped, lung and liver clock-shaped (A470 rule) |
+| E3 | (a) patient-weighted pooled C of cancer cells: interval contains 0.432 and below the fibroblasts'; (b) the same `detached` word per non-LUAD cancer as A470 (1 of 8: STAD); (c) LUAD not detached |
+| E4 | core-loop paired offset interval contains -1.00 h and is < 0 |
+| E5 (7 conditions) | per declared module tissue and per body row, the same verdict word as A475; the A470 rule (no module or body call; obesity not steady in every module tissue) is reported. A475 body rows read "gene sets not readable": a change there is attributed to the gene-set control without further test |
+| E5 obese auto | same arrangement word as A475 |
+| E6 | descriptive: D_rho raw and corrected reported against A475 (0.555 / 0.810, no draws); within 0.10 counts as agreement |
+| 5.2 | same pooled verdict word as A475 ("not clock-specific"); per-cancer count beyond the gene-set threshold reported |
+
+**Unbalanced designs (CLAUDE.md covariate rule).** For every design matched on covariates (E1, E5 x 8, 4.4): when
+`settings["balance"]` shows any covariate above SMD 0.1 after matching, the run is repeated with `match_caliper=0.2`.
+Agreement is scored on the default run (the A475 design); the caliper estimate and verdict are reported beside it, and
+where the two verdicts differ the row says so and the caliper run is the one carried forward.
+
+**Cause of a disagreement (assigned in this order).** (1) Matching: the matched donors differ (balance table, counts).
+(2) Paper mode vs code: the row is rerun in fast mode on the current code (seed 0); if that run agrees with the old
+value, the cause is paper mode; otherwise a code change, named by the stage it touches: the gene-set control (the
+verdict changes only in its gene-set clause, or the old row was "gene sets not readable"), hospital-hours centring
+(per-donor host phase / amplitude at hospital hours), stage 5 (person volume); (3) none of these: "real change",
+left open and reported to the user.
+
+**Also.** The divide-by-zero RuntimeWarning of the A475 organ runs is traced on the organ design with
+`-W error::RuntimeWarning`; fixed in clocksync with a test if it can change a value, else silenced locally with a
+comment. Outputs: `output/report.csv` (old, new, agrees, cause), an updated `regression_candidates.csv` (paper-mode
+values; proposed regression tests for the agreeing rows), `output/friction.csv`. No scientific default (gate, anchor
+rule, tiers, thresholds, K11 rules) is changed without the user. GTEx: phenotypes and times of death in memory only,
+aggregates only in tracked files. Code: `paper/exploratory/A478_full_rerun/scripts/`.

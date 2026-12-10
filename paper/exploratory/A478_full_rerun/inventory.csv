@@ -1,0 +1,24 @@
+row,runs,driver call (scripts/rerun.py),design (loader unchanged),old source (value read by report.py),fast wall time (s; old run),workers old
+C1,c1_manella_blko,c1,"Manella 2021 AL, genotype AlbCre/BLKO, anchors WAT+Lung, times ZT, gene_sets=False (A470 c_mouse.c1)",A470 output/report.csv C1,76,3
+C1 free,c1_manella_blko_free,c1_free,"as C1, anchors=None (A470 triage)",A470 output/report.csv C1,101,3
+C2,c2_xin_drf,c2,"Xin 2021, NRF/DRF, anchors heart/kidney/VAT, times zt_fold, gene_sets=False",A470 output/report.csv C2,326,3
+C3,c3_working_hours,c3,"GTEx fast deaths 08-18 h, tissues >= 20 donors, anchors auto, hospital hours, times tod (A475 p_gtex.c3)",A475 output/report.csv C3,848,2
+C4,"c4_colon_C-DC, c4_colon_R-DC, c4_aorta_aligned",c4,"colon chrono atlas arms, aorta A279 aligned (gene_sets=False), anchors None, times ZT",A470 output/report.csv C4,187+272+38,3
+E1,e1_icu_timed,e1,"GTEx fast vs ventilated post-mortem, 15 A164 tissues as anchors, covariates age/male/ischaemic_h, times tod (A475 p_gtex.e1)",A475 output/report.csv E1 timed,1835,2
+E2a,e2a_<9 atlases>,e2a,"A281 atlases (A150 loader), anchors auto with tissue, hospital hours",A470 output/report.csv E2a,89-582 each,3
+E2b,e2b_fetal,e2b,"fetal organs pooled (A243 table, A470 column-chunk reader), adjust age_weeks, stratum cohort, anchors None",A470 output/report.csv E2b,605,3
+E3,e3_<15 cancers>,e3,"A470 e3_frames (A401 pool, A441 path), anchors tumour fibroblast/endothelial/mural with >= 5 patients",A470 output/report.csv E3 + e3_per_cancer.csv,2-79 each,3
+E4,e4_psoriasis_gse154200,e4,"GSE154200 psoriasis, pairs lesional/nonlesional, anchors None",A470 output/report.csv E4,26,3
+E5,e5_<t2d obese htn ihd copd depression smoking>,e5 --cond,"GTEx, stratum cohort, covariates age/male/ischaemic_h/rin, declared module, margins coupling 0.15, 15 named anchors (A475 p_gtex.e5)",A475 output/report.csv E5,1733-2485 each,2-3
+E5 auto,e5_obese_auto,e5_auto --cond obese,as E5 obese with anchors auto (A475 diagnostic iv),A475 output/report.csv E5 obesity reordered,1720,2
+E6,e6_brain_death,e6,"GTEx organ donors vs ventilated, baseline fast, 12 body tissues (A470 e_gtex.e6)",A475 output/report.csv E6 D_rho,3869,3
+2.1/3.1/2.4,organs_fast,organs,"GTEx fast deaths with time of death, tissues >= 40 donors, brain excluded, anchors auto, around the clock (A475 p_gtex.organs)",A475 regression_candidates.csv,814,2
+4.4,age_old_young,age,"GTEx 60-70 vs 21-49, stratum cohort, covariates male/hardy_class/ischaemic_h, 15 A164 anchors",A475 regression_candidates.csv,1609,2
+1.2,"muther_fat_skin, muther_fat_lcl","muther_skin, muther_lcl","A254 prep, log2, pairs fat/skin and fat/lcl, anchors None",A475 regression_candidates.csv,41+18,1
+1.4,wu_forearm,wu,"Wu 2020 forearm women, log2, pairs dermis/epidermis",A475 regression_candidates.csv,27,1
+4.6,lesion_<GSE57218 GSE43292 GSE192352 GSE151243 GSE16134>,lesion --gse,"A254 prep per series, pairs lesion/nonlesion, pooled by inverse variance",A475 regression_candidates.csv + pooled_lesion_p1.csv,7-22 each,1
+6.1,fetal_adrenal,fetal_adrenal,"del Valle counts_exon, adjust stage+sex, stratum stage, pattern only",A475 regression_candidates.csv,2,1
+5.1,p51_tumour_fibroblast,p51,"A387 cohort_table over 34 A227 cohorts, anchors normal stroma, gene_sets=False",A475 regression_candidates.csv,n/a,1
+5.2,(pool of e3_*),report.py,cs.pool over the A478 E3 folders (A475 pooled the A470 E3 runs through stubs),A475 output/report.csv 5.2,0,0
+5.3b,p53b_<cancer>,p53b,"A447 caches, classes >= 10 patients enter, anchors tumour stroma >= 5 patients",A475 regression_candidates.csv + p53b_pooled.csv,n/a,1
+2.3,p23_<lung colon heart liver kidney>,p23,"A429 Census pseudobulks per organ, A429 filter, anchors auto, tissue",A475 regression_candidates.csv + p23_sd.csv,lung ~1800,1
