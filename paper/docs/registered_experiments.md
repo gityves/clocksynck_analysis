@@ -16277,3 +16277,13 @@ p < 0.05 call per axis; 500 took 38 of C2's 43 min); the shape bracket and core-
 reliabilities) indexed once per table instead of per permutation, ~9x faster, identical to the old implementation
 within 1e-9 (test). Runs started before it (C1, C1 free, p51, E1, C3, organs, e2a, C2, p23, age) used 1a55853; later
 runs this commit (each run now logs its clocksync commit in `timing.csv`).
+(7) Performance only (2026-12-10 23:42, clocksync 4773712): stage-1 detection bounds of the not-detected
+compartments run in parallel over `n_jobs` (each bound unchanged, same seeds; test: identical values for n_jobs 1
+and 2). Rows started from then on use it (`timing.csv` names the commit of every run).
+(8) Performance only (2026-12-11 00:22, clocksync 77fea78): the core-loop paired bootstrap (500 pairs of contrasts in
+paper mode) is drawn only for a call the core loop does not keep, in parallel over `n_jobs` (same seeds, identical
+notes; test). It ran serially before and printed no stage line, so its time was logged under "real-shape null".
+Rows started between 23:58 and 00:22 used it while `timing.csv` names 4773712.
+(9) Bug fix (2026-12-11 00:37, clocksync ee4df91): `paired.projector` expanded a gene set that
+repeats genes (responsive sets on small pools) when given a table already subset to the set; stage 5 (moments
+person volume) crashed (p23 lung). The old code failed on every such set, so no value changes; p23 is rerun.

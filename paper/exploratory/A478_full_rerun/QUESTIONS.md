@@ -32,3 +32,31 @@ seen, where, what was done (if anything), what needs a decision. Decided items a
 9. **Old A470 design workarounds kept** (from the A470 scripts, reported as friction, not as compass options):
    C1 / C2 blank a `stratum` column that equals the group label; E3 / 5.3b choose anchors by a script filter
    (stromal classes with >= 5 patients). Should compass offer "anchors = these classes where they have >= n donors"?
+10. **Friction (stage-5 outputs).** With the moments control, `shared.csv` prints `person_leverage` (fitted, 0.785 in
+    the organ run) next to `person_responsive_q95` (0.628), but the threshold belongs to `person_moment_leverage` (0.713;
+    off-plane q95 0.498); `person_matched_q95` is empty. A user comparing the printed leverage with the printed q95
+    compares two scales. Proposal: print the gene-set comparison as one line (moment leverage vs families) and drop
+    the empty matched column. Cosmetic / clarity; no value changes.
+11. **fixed (performance only)** Detection-bound cost in paper mode: stage-1 bounds (100 simulations x 200
+    permutations per not-detected compartment, up to 7 sizes) ran one compartment after another on one core (~100 s
+    each, ~45 min on a 28-type atlas) while the run's other workers idled. Now compartments run in parallel over
+    `n_jobs`, each bound unchanged (same seeds; test: identical values for n_jobs 1 and 2). Further cut possible
+    (stop a size's replicates once 80 % detection is reached or excluded: same bound, but the printed per-size
+    rates would come from fewer replicates): your call.
+12. **fixed (performance only)** Core-loop paired bootstrap (`_gene_drop`): 500 bootstrap pairs of contrasts (paper
+    `drop_boot`) ran serially on the main process whenever any call existed, although they are read only for a call
+    the core loop does not keep; it printed no stage line, so its time showed under "real-shape null" (C2 lane: 2354 s
+    logged there; the shape null itself is ~190 s serial). Now drawn only when needed, in parallel over `n_jobs`
+    (same seeds, identical notes; test), with its own progress line. E1 (a positive control) was in this loop for
+    > 1 h on one core.
+13. **Machine note.** 16 physical cores / 32 threads: 28 workers plus the 7 lane main processes (each 50-100 % CPU
+    in serial parts) saturate the hyperthreads, so per-process speed drops ~2x against an idle machine; the timings
+    tonight are not the single-run timings a user would see.
+14. **fixed (bug)** `paired.projector` on a set that repeats genes: responsive sets repeat genes when the tissue has
+    fewer responsive genes than clock genes (by design), and `moments._states` passes the table already subset to
+    the set; the projector selected the genes a second time, so each repeat multiplied (14 genes -> 40 columns) and
+    stage 5 crashed. p23 lung failed after 80 min (the moments person-volume control needs the responsive family).
+    The old code crashed on every such set, so no reported value changes; test, rerun of p23.
+    *Design question:* repeating genes inside a responsive set (pool < 14 genes) makes the family less independent;
+    a single-cell lung table has few responsive genes. Should compass flag a responsive family whose sets repeat
+    genes (it no longer warns, A475), or use `responsive_broad` there?

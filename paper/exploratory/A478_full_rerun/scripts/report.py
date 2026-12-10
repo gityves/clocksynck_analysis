@@ -415,10 +415,16 @@ def organs():
     row("3.1", "Spearman own_amplitude vs coupling", 0.745, reg("3.1 louder follow closer (human)", "Spearman").expected,
         rho, agrees=yn(rho >= 0.595), source="A475")
     sh = shared("organs_fast")
-    lev, qm, qr = (float(sh[k]) for k in ("person_leverage", "person_matched_q95", "person_responsive_q95"))
+    f = lambda k: float(sh[k]) if sh.get(k, "") != "" else np.nan  # noqa: E731
+    lev, ml, qo, qr = (f(k) for k in ("person_leverage", "person_moment_leverage", "person_off_plane_q95",
+                                       "person_responsive_q95"))
+    v = str(sh.get("person_verdict", ""))
+    # moments control (A476): the gene-set comparison is the moment leverage against the off-plane and responsive
+    # 95th percentiles (compass's verdict); the registered value is the fitted leverage
     row("2.4", "stage-5 person leverage (14 genes)", 0.765, reg("2.4 person volume", "shared").expected, lev,
-        call_new=f"matched q95 {qm:.3f}, responsive q95 {qr:.3f}; {sh.get('person_verdict', '')}",
-        agrees=yn(abs(lev - 0.765) <= 0.10 and lev > max(qm, qr)), source="A475")
+        call_new=f"{v}; moment leverage {ml:.3f} vs off-plane q95 {qo:.3f}, responsive q95 {qr:.3f}",
+        agrees=yn(abs(lev - 0.765) <= 0.10 and v == "persons differ in a shared clock volume" and ml > max(qo, qr)),
+        source="A475")
 
 
 def age():
