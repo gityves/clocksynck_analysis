@@ -12711,3 +12711,33 @@ The exposure route (continuous trends) still refits, since it needs a slope stat
   families' |z| measures how strongly a non-clock programme perturbs the statistic, not its direction, so K6 keeps the
   two-sided rule, and the Aorta stays "moves with gene sets".
 <!-- src: paper/results/logs/a476_diag_aorta.log (aggregates; scripts/diag_aorta.py); output/rates.csv (K7); output/draws_k6/broad_shared_120.csv.gz -->
+
+**K8 and K9: the covariance direction (post hoc, 2026-12-10, after K7).**
+- Why K7 failed: volume is a ratio, log z2 = log |G|^2 - 2 log V_h. A shared non-clock programme adds about the same
+  covariance G to every plane. On a plane without a rhythm this raises z2; on the clock plane (|G| about 50 times larger
+  in counting-noise units) the host-variance gain dominates and z2 can fall.
+  - Probe, 32 replicates, epithelial, 120 donors: under broad_shared the clock's covariance change along its pooled
+    direction is > 0 in 94 %, while its log z2 change is > 0 in 31 %.
+  - Raw effect sizes cannot serve as the rule: in the null the clock's change exceeds the families' in 91 % of
+    replicates, because its estimate is far noisier.
+- New moments style "fit4" (clocksync `moments`) adds the axis "shared": the change of G along the plane's label-free
+  pooled direction, with its permutation z.
+- **K8:** volume is specific when the shared z has the volume's sign and lies beyond every family's 95th percentile of
+  shared z (5th, for a decrease).
+  - Passes H476.1-H476.3 (null 0.06, depth05 0.05, broad_shared volume 0.00).
+  - Fails H476.4: quiet06 volume 0.56 vs K0 0.69.
+- **K9:** volume is specific under K8, or under K6's |z| rule when the shared z has the volume's sign (the change is
+  carried by covariance, not by host variance).
+  - Passes H476.1-H476.4 and H476.7: readable 100 %; null 0.06; depth05 0.05.
+  - 120 donors, epithelial: broad_shared volume / coupling 0.00 / 0.01; pulse coupling 0.10 (K6 0.02, K0 0.23);
+    quiet06 volume / coupling 0.65 / 0.56; quiet08 0.16 / 0.17; scatter3 coupling / noise 0.82 / 0.93.
+- **Stage R under K9** (C1 and the 9 GTEx runs, 4 workers each): every significant call and every body verdict is as
+  under K6, except C1 Lung volume, "up" -> "moves with gene sets".
+  - That increase is a host artefact: Lung-host |G| falls from 20.2 to 12.4 (shared z -2.68), while host variance falls
+    from 21.4 to 8.7, since the host contains the knockout liver.
+- **E5 Aorta under K9:** stays "moves with gene sets". On the shared axis the clock's z is +1.37 vs off-plane median
+  +1.10 and responsive median +0.66; 35 % of each family rise more. The aorta-host covariance gain in hypertension is
+  not specific to the clock plane, matching 76 % of matched non-clock genes gaining aorta-host covariance.
+- Compass: `gene_set_stat="moments"` runs K9 when MOMENT_STYLE = "fit4"; the default stays "refit".
+<!-- src: output/rates.csv, resilience.csv (K8/K9 from output/draws_k8); probe scratch (32 replicates, not kept); output/stage_r_k9/<run>/{comparison,body}.csv vs stage_r_k6 (git-ignored, aggregates only); paper/results/logs/a476_diag_aorta_k9.log -->
+

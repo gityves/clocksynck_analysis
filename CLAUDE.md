@@ -85,6 +85,11 @@
   `paper/common/m3_rerun.sh [groups...]`.
   While jobs run, keep `paper/common/watch_jobs.sh [silent_min] [extra PIDs]` running as a background command: it
   exits (waking the agent) when a run fails, is killed, is lost, goes silent, or when nothing is running any more.
+- **Never pgrep/pkill by command-line pattern** (`pgrep -f "<script> ..."`, `pkill -f ...`): the pattern also matches
+  the calling shell, whose own command line contains it. A wait loop then never ends (2026-12-10: a finished run went
+  unnoticed for an hour), and a kill takes down the agent's own shell (exit 144). Wait on explicit PIDs
+  (`while kill -0 <pid>`), on the run's line in `paper/results/logs/jobs.tsv`, or on an output file; kill by explicit
+  PID only.
 - GTEx time of death is controlled access: release derived aggregates only, never per-donor phases.
 - GTEx protected phenotypes (dbGaP phs000424.v8, 189 subject variables: exact age, BMI, T2D, ventilation duration,
   long-term steroids, sepsis, season, medical history; sample attributes) are in `data/Gtex_phenotypes/`. Controlled

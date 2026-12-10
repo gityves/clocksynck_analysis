@@ -58,7 +58,7 @@ def diagnose(table, anc, sets, lab, levels, targets, wf, n_perm, seed, donors):
     # 1. per-plane volume
     m = M.moment_contrast(t, ws, anc, lab, levels, targets=[TARGET], n_perm=n_perm, seed=seed, style=C.MOMENT_STYLE)
     m["family"] = m.source.str.replace(r"_\d+$", "", regex=True)
-    for a in ("volume", "noise", "coupling"):
+    for a in [x for x in ("volume", "shared", "noise", "coupling") if x in set(m.axis)]:
         r = m[m.axis == a]
         print(f"\n== {a}: clock estimate {r[r.family == 'clock'].estimate.iloc[0]:+.3f} z "
               f"{r[r.family == 'clock'].z.iloc[0]:+.2f}")
@@ -184,7 +184,10 @@ def diagnose(table, anc, sets, lab, levels, targets, wf, n_perm, seed, donors):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--jobs", type=int, default=2)
+    ap.add_argument("--style", default=None, help="compass MOMENT_STYLE (fit4: adds the shared-covariance rows, K8/K9)")
     a = ap.parse_args()
+    if a.style:
+        C.MOMENT_STYLE = a.style
     limit_threads(1 if a.jobs > 1 else 4)
     import p_gtex
     holder = {}

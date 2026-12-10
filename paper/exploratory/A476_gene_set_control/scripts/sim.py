@@ -191,11 +191,17 @@ RULES = {  # the specificity rule of each candidate: families whose 95th percent
     "K0": [("K0", "matched"), ("K0", "responsive")], "K1": [("K1", "matched"), ("K1", "responsive")],
     "K2": [("K2", "matched"), ("K2", "responsive")], "K3": [("K3", "off")], "K3r": [("K3", "off"), ("K1", "responsive")],
     "K4": [("K4", "off"), ("K4", "responsive")], "K5": [("K5", "off"), ("K5", "responsive")],
-    "K6": [("K6", "off"), ("K6", "responsive")], "K7": [("K6", "off"), ("K6", "responsive")]}
-COMPONENT = {"K5", "K6", "K7"}  # coupling is specific when what drives it is: volume (same sign) or own noise (opposite sign)
+    "K6": [("K6", "off"), ("K6", "responsive")], "K7": [("K6", "off"), ("K6", "responsive")],
+    "K8": [("K8", "off"), ("K8", "responsive")], "K9": [("K8", "off"), ("K8", "responsive")]}
+COMPONENT = {"K5", "K6", "K7", "K8", "K9"}  # coupling is specific when what drives it is: volume (same sign) or own noise (opposite sign)
 SIGNED = {"K7"}  # K7 (post hoc, after the E5 Aorta diagnosis): K6 with the z rule one-sided in the clock's direction
 #                 (an increase must beat the families' 95th percentile of z, a decrease their 5th), not on |z|
-ESTIMATE = {"K6": {"noise"}, "K7": {"noise"}}  # axes judged on effect sizes (beyond the families' 5 / 95th percentile in the clock's
+ESTIMATE = {"K6": {"noise"}, "K7": {"noise"}, "K8": {"noise"}, "K9": {"noise"}}
+UNION = {"K9"}  # K9 (post hoc): volume specific under K8, or under K6's |z| rule when the shared covariance moves with
+#                 the volume (same sign: the change is not a host-variance effect)
+SHARED = {"K8", "K9"}  # K8 (post hoc): volume specific when the change of the target-host covariance along the plane's pooled
+#                  direction ("shared" rows, moments style fit4) has the volume's sign and beats every family's tail of
+#                  that z in the same direction (a generic shared programme moves it the same way on every plane)  # axes judged on effect sizes (beyond the families' 5 / 95th percentile in the clock's
 #                               direction) instead of |z|: own-noise change in counting-noise units (moments style fit3)
 
 
@@ -237,9 +243,25 @@ def beats_estimate(g: pd.DataFrame, fams, a: str):
     return est, bool(ok), True
 
 
+def beats_shared(g, fams, zv):
+    """K8 volume: (volume z, specific, readable) from the "shared" rows: same sign as the volume change and beyond
+    every family's 95th (5th, for a decrease) percentile of the shared z."""
+    zs, ok, readable = beats(g, fams, "shared", signed=True)
+    return zv, bool(ok and np.isfinite(zv) and np.sign(zs) == np.sign(zv)), readable
+
+
 def judge(g, m, fams, a):
     """One candidate's (sign carrier, beats, readable) on axis `a`."""
-    return beats_estimate(g, fams, a) if a in ESTIMATE.get(m, ()) else beats(g, fams, a, signed=m in SIGNED)
+    if a in ESTIMATE.get(m, ()):
+        return beats_estimate(g, fams, a)
+    if a == "volume" and m in SHARED:
+        zv, ok6, r6 = beats(g, fams, "volume")
+        zv, ok8, r8 = beats_shared(g, fams, zv)
+        if m in UNION:
+            zs = beats(g, fams, "shared")[0]
+            return zv, bool(ok8 or (ok6 and np.isfinite(zs) and np.sign(zs) == np.sign(zv))), r6 and r8
+        return zv, ok8, r8
+    return beats(g, fams, a, signed=m in SIGNED)
 
 
 def score(d: pd.DataFrame):
@@ -260,6 +282,9 @@ def score(d: pd.DataFrame):
                     zk, _, _ = beats(g, fams, "coupling")
                     ok = sig and ((okv and np.sign(zv) == np.sign(zk)) or (okn and np.sign(zn) == -np.sign(zk)))
                     readable = rv and rn
+                elif a == "volume" and m in SHARED:
+                    _, ok, readable = judge(g, m, fams, a)
+                    ok = sig and ok
                 elif a in ESTIMATE.get(m, ()):
                     _, ok, readable = beats_estimate(g, fams, a)
                     ok = sig and ok
