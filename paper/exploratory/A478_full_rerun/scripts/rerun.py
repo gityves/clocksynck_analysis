@@ -5,7 +5,7 @@ below (mode "paper", outputs in output/<name>/ through `to_dir`, wall time in ou
 script called compass at module level (2.3, 5.1, 5.3b) are rebuilt here from the same loaders and filters.
 
     python rerun.py <row> [--jobs 4] [--caliper 0.2] [--only NAME ...]
-rows: c1 c1_free c2 c3 c4 e1 e2a e2b e3 e4 e5 (--cond) e5_auto (--cond) e6 organs age muther_skin muther_lcl wu
+rows: c1 c1_free c2 c3 c4 e1 e2a e2b (public file route) e3 e4 e5 (--cond) e5_auto (--cond) e6 organs age muther_skin muther_lcl wu
       lesion (--gse) fetal_adrenal p51 p23 (--only organ ...) p53b (--only cancer ...)
 With --caliper the run is the matched-within-caliper companion of an unbalanced design (name suffix "_cal02").
 GTEx: phenotypes and times of death stay in memory; output/ is git-ignored.
@@ -132,6 +132,17 @@ def p53b(only):
             sampling="hospital hours")
 
 
+def e2b():
+    """E2b as a user would call it (A478 correction before running): the A243 file path and its sample sheet, read in
+    column chunks by compass; the A470 private reader is not used. Same rows, strata, depth (the sheet's), adjust."""
+    DATA = Path("/mnt/max8tb/data/CoPhaser_data/cancer_circadian/natexp/fetal_organs_pooled")
+    s = pd.read_csv(DATA / "samples.csv").set_index("id")
+    s["donor"] = s.fetus.astype(str) + "@" + s.cohort.astype(str)
+    don = s.drop_duplicates("donor").set_index("donor")[["age_weeks"]]
+    run("e2b_fetal", DATA / "pseudobulk.parquet", donor="donor", compartment="organ", samples=s, stratum="cohort",
+        donors=don, adjust=["age_weeks"], anchors=None, sampling="around the clock")
+
+
 def main():
     global JOBS, CALIPER
     ap = argparse.ArgumentParser()
@@ -150,7 +161,9 @@ def main():
     if r in ("c1", "c1_free", "c2"):
         m = a470("c_mouse")
         {"c1": m.c1, "c1_free": m.c1_free, "c2": m.c2}[r](JOBS)
-    elif r in ("e2a", "e2b", "e3", "e4", "c4"):
+    elif r == "e2b":
+        e2b()
+    elif r in ("e2a", "e3", "e4", "c4"):
         m = a470("e_cells")
         f = getattr(m, r)
         f(JOBS, a.only) if r in ("e2a", "e3", "c4") else f(JOBS)

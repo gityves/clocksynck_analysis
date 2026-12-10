@@ -16254,3 +16254,22 @@ comment. Outputs: `output/report.csv` (old, new, agrees, cause), an updated `reg
 values; proposed regression tests for the agreeing rows), `output/friction.csv`. No scientific default (gate, anchor
 rule, tiers, thresholds, K11 rules) is changed without the user. GTEx: phenotypes and times of death in memory only,
 aggregates only in tracked files. Code: `paper/exploratory/A478_full_rerun/scripts/`.
+**Corrections before running (2026-12-10, same day; user: "Avoid any tweaks that would not be generalized and anything
+a typical user wouldn't use").** (1) E2b is called as a user would: `cs.compass(<A243 parquet path>, samples=<its
+sheet>, donor=fetus@cohort, compartment="organ", stratum="cohort", adjust=["age_weeks"])`, no private reader. Found
+while writing it: compass read a bulk file given with `samples` whole (`pd.read_parquet`), not in column chunks;
+fixed in clocksync (shared `io.read_bulk_file`, test) before E2b runs. Same rows, strata and depth (the sheet's) as
+A470. (2) Found in the first paper-mode runs (C1 crashed; fast mode never runs this stage): the real-shape null
+simulated 14-gene profiles when a clock gene had been dropped; fixed (test), C1 and C1-free rerun. (3) The E1
+template-free amplitude ratio can be infinite (zero template-free volume in one arm); the template-dependence flag now
+reads it as a direction instead of skipping it (test). Neither fix changes a default, a threshold or a test tier.
+(4) User decision (2026-12-10, after the first paper-mode lanes: C3 spent > 1.5 h in the stage-2 gate on 200 gene sets
+x 1000 permutations): "make it more reasonable by cutting the permutations per set". The gate on each gene set now
+runs `gene_set_perm` permutations (paper 100, fast 30), as every other per-set statistic already did (a set enters
+through its standardised pairing z; fewer permutations only add noise to its null SD, widening the sets' tail:
+conservative); the clock's own gate keeps `gate_perm`. This also changes fast mode (200 -> 30 per set). The first
+lanes (C1 crashed, C2, C4, e2a heart, partial E1 / C3) ran on superseded code: set aside unread
+(`output_superseded_first_lanes/`, timings only) and every row is run on the final commit.
+(5) User decision (2026-12-10, "200 per replicate"): the real-shape null (paper mode, 30 simulated data sets) runs
+`shape_null_perm` = 200 permutations per replicate instead of the shape bracket's 500 (each replicate needs only a
+p < 0.05 call per axis; 500 took 38 of C2's 43 min); the shape bracket and core-loop p-values keep 500.
