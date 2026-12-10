@@ -12973,3 +12973,7 @@ giving we should add it ... morning vs afternoon").** `scripts/a477b.py`: mean, 
     warning is removed.
   - The divide-by-zero warning of the organ runs did not reproduce on simulated data; it is to be traced in the full
     rerun.
+- **Pooling saved runs (A475 friction row 28; same day).** `Compass.load(folder)` rebuilds a run saved by `to_dir`
+  (which now also writes `settings.json`), and `cs.pool` accepts folders. In a test, pooling two saved runs gives the
+  same comparison, reading and gene-set threshold as pooling them in memory. Runs saved before 2026-12-10 lack the
+  per-set gene-set values, so their pooled shared-time test reads "gene sets not read" (all runs will be redone).
