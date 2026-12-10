@@ -16157,3 +16157,50 @@ attenuates z2 alike in both arms when the anchors' depth is balanced), and floor
 1e-6 V_h (no trace of the target's depth); not estimable only below 5 donors per arm. Rule, scenarios and H476.1-H476.8
 unchanged. Seed 900 after the change: every row estimable, 2.9 s per replicate at 120 donors (40 planes + 20 sets + clock,
 200 permutations).
+
+## A477 (2026-12-10, user, after the A476 centre check: "Yes you can also check the breast cancer (two anchors, sampling time known). For gtex use only fast death since the other one don't correlate with time of death"; real-data check of host centring at hospital hours; **NOT BLIND**: A366 (Kasa fit fails on a one-tissue host at MuTHER noise), A476 centre_check (simulation: geometric fit centre error 0.06 of the radius, amplitude 0.98, phase SD 0.81 h at 10 h with five anchors; 0.11 / 0.94 / 1.15 h with two), A200 (breast internal time vs resection hour, Spearman 0.558), the GTEx timed analyses of E1 / A475 (time of death against host states in other designs); **BLIND**: every host centre, phase and amplitude computed below)
+
+**Question.** At hospital hours the host's clock-plane states trace an arc, and centring them on their mean biases host
+phases and amplitudes. Does a geometric circle fit of the host states recover the ring's centre on real data, so that
+host phases follow the recorded clock time with the right slope and amplitudes are not shrunk?
+
+**Data.**
+- GTEx v8 fast deaths (Hardy 1-2) with a recorded time of death; the 15 named anchor tissues of the E designs
+  (`e_gtex.tissues15`); host = per-donor mean of the available anchors' clock-plane states (`moments._states`, one
+  projector for all fast deaths); donors with >= 3 anchors. Reference ring: all fast deaths (deaths at every hour),
+  centred on their mean (around the clock the mean is the centre: simulation error 0.04-0.08 of the radius).
+- Window subsets: time of death in 8-18 h (primary) and 9-15 h (secondary); the centre is fitted on the subset alone.
+- GSE233242 breast surgery (A200 builder, 42 patients, normal + tumour, resection hour 08-18 h); host = mean of the two
+  compartments' states. No reference ring.
+
+**Centrings compared:** subset mean, algebraic (Kasa) fit, geometric least-squares fit (from the Kasa start), and for
+GTEx the reference centre.
+
+**Readouts** (per subset and centring):
+- slope of the unwrapped host phase on the recorded hour (h per h; truth 1; circular-linear, phase unwrapped around
+  the subset's circular mean);
+- phase error SD (h) after removing the mean offset;
+- amplitude ratio: median host radius around the fitted centre / around the reference centre (GTEx);
+- centre error |c - c_ref| / reference radius (GTEx);
+- 200 donor bootstraps for 90 % intervals;
+- descriptive: host anisotropy of the reference ring (ratio of the axes of the host-state covariance of all fast
+  deaths), since a circle fit assumes a circle.
+
+**Hypotheses.**
+- **H477.1 (GTEx, 8-18 h):** with the geometric fit, the 90 % interval of the slope includes 1 and lies within
+  [0.7, 1.3], and the centre error is <= 0.25.
+- **H477.2 (GTEx, 8-18 h):** the geometric fit's phase error SD is <= the reference-centred SD on the same donors +
+  0.5 h, and its amplitude ratio lies within [0.85, 1.15].
+- **H477.3 (breast):** with the geometric fit, the 90 % interval of the slope includes 1 and its phase error SD is
+  below the mean-centred one.
+- Descriptive: the 9-15 h subset; mean and Kasa centring on every readout.
+
+**Decision (fixed now).**
+- H477.1-H477.3 pass: compass gets absolute host amplitudes and phases at hospital hours (geometric centre), and stage
+  5 switches from the Kasa to the geometric centre.
+- GTEx passes but the breast does not: the same, restricted to designs with >= 3 anchors.
+- H477.1 or H477.2 fails: the host stays mean-centred (relative quantities only), and the stage-5 circle centring is
+  reviewed against the failure.
+
+Controlled access: times of death stay in memory; aggregates only. Code:
+`paper/exploratory/A477_host_centre/scripts/a477.py`.
