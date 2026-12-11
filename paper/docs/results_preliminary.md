@@ -13019,3 +13019,10 @@ giving we should add it ... morning vs afternoon").** `scripts/a477b.py`: mean, 
   (`output/friction.csv`), among them how to state E1 with its caliper companion, the body table under moments
   printing thresholds that did not decide the call, unmarked calls on designs left unbalanced, fast-mode gene-set
   percentiles from 20 sets, worker memory, and serial organ-order permutations (E6: 56 min).
+- **Real-shape null, 200 vs 500 permutations per replicate (user follow-up, C2 design, same 30 simulated data sets;
+  `output/shape_null_perm/`).** Serial time 136 s vs 231 s (4.5 vs 7.7 s per replicate). Monte Carlo noise, from
+  two permutation streams per count: median |dp| 0.020 at 200 vs 0.014 at 500; p < 0.05 calls flipped between
+  streams in 17 vs 13 of 480 replicate x compartment x axis cells. 200 vs 500 on the same stream flip 7 of 480. The
+  reported rates (share of 30 data sets with p < 0.05) move by up to 0.10 between streams at either count (e.g. VAT
+  offset 0.267 / 0.167 at 200, 0.267 / 0.233 at 500): their precision is set by the 30 data sets (binomial SE ~0.07
+  at a rate of 0.2), not by the permutations. Paper mode is back to 500 (clocksync 3fbac58).

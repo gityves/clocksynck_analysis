@@ -16290,3 +16290,8 @@ person volume) crashed (p23 lung). The old code failed on every such set, so no 
 (10) Bug fix (2026-12-11 01:02, clocksync d6f113b): `Compass.summary()` on a paired run named a column the paired
 route does not write; lesions GSE16134 and GSE57218 crashed while writing summary.txt and were rerun (identical
 analysis). GSE151243 was killed for memory at load (12 GB cap) and rerun with `--jobs 1` (CLAUDE.md rule).
+(11) User decision (2026-12-11, after scoring; clocksync 3fbac58): paper-mode `shape_null_perm` back to 500. Item (5) cut it to 200
+believing the permutations made C2's shape null slow; the time was the core-loop bootstrap (item 8), and one
+replicate costs 11 s at 20 permutations and 14 s at 200. Timing and precision of 200 vs 500 are measured on the C2
+design (`scripts/shape_null_perm.py`: the same 30 simulated data sets at both counts, each count also on a second
+permutation stream to measure its Monte Carlo noise). The A478 runs used 200; no A478 readout uses the shape null.
