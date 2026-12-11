@@ -13015,10 +13015,29 @@ giving we should add it ... morning vs afternoon").** `scripts/a477b.py`: mean, 
     in parallel (4773712); core-loop paired bootstrap drawn only when a call is lost, in parallel (77fea78; it, not
     the real-shape null, cost 30-50 min per GTEx run with calls: E1 rerun 2815 s vs 5140 s).
   - User decisions: gene-set gate permutations per set (`gene_set_perm`); real-shape null 200 permutations.
-- **Open for the user:** 21 friction points and design questions in `exploratory/A478_full_rerun/QUESTIONS.md`
-  (`output/friction.csv`), among them how to state E1 with its caliper companion, the body table under moments
-  printing thresholds that did not decide the call, unmarked calls on designs left unbalanced, fast-mode gene-set
-  percentiles from 20 sets, worker memory, and serial organ-order permutations (E6: 56 min).
+- **Questions answered by the user (2026-12-11; `QUESTIONS.md`, "Answers"):**
+  - **How E1 is stated:** the default run is the primary reading, -0.634 [-0.981, -0.287], p 0.001. Its word now
+    carries the residual imbalance, "quieter (unbalanced: ischaemic time)". The caliper companion stands beside it:
+    -0.609 [-1.086, -0.133], p 0.012, same direction and size, not called against the gene sets at 45 donors per arm
+    (detectable 1.40 vs 1.00). This follows the CLAUDE.md covariate rule (pooled vs matched when they differ).
+  - Changes to compass: calls on designs left unbalanced are marked; body.csv carries the moments statistic; stage 5
+    prints on one scale; the GSE151243 memory kill was pyarrow, not the workers. Then an anchor power check (on by
+    default), early-stopping detection bounds, the broad responsive pool for small pools, provisional gene-set words
+    in fast mode, and one seed per organ-order permutation.
+  - **E6 with one seed per permutation:** corrected D_rho 0.810 and raw 0.755 identical; p 0.0647 (was 0.0597),
+    still descriptive. The 56 min logged as the clock's permutations were the 400 gene sets (54 min); the clock part
+    takes 21 s.
+  - **Anchor power check, withdrawn:** probed on the A478 single-cell and tumour designs, it flagged 118 of 151
+    anchors, 97 with a detected clock (the median GTEx bulk clock is too small a reference for cell-type
+    pseudobulks); the A472 rule (anchors without a detected pattern dropped when >= 3 remain) stays.
+  - **Broad responsive pool:** 5 of 48 designs switch (the p23 atlases, 5 responsive genes expressed); p23 rerun
+    on the broad pool, `output/p23_*` vs the 29-gene runs in `output_responsive29/`). Pairing z, matched q95 and
+    anchors are unchanged; only the responsive q95 moves (both ways, e.g. kidney pattern 32.4 -> 16.5, colon 22.2 ->
+    10.9, liver 3.4 -> 5.2). Kidney's pattern becomes clock-specific (z 22.5 vs matched 18.1, responsive 16.5).
+    9 compartment calls move from "shared, not beyond gene sets" to "beyond gene sets" (heart 4, kidney 3, colon 1,
+    liver 1), none the other way; lung calls unchanged. Kidney person volume becomes called (moment leverage 0.551
+    vs off-plane 0.463 / responsive 0.481; was "moves with gene sets"). The 5-gene responsive sets were mostly
+    the same genes resampled, so their q95 was noisy.
 - **Real-shape null, 200 vs 500 permutations per replicate (user follow-up, C2 design, same 30 simulated data sets;
   `output/shape_null_perm/`).** Serial time 136 s vs 231 s (4.5 vs 7.7 s per replicate). Monte Carlo noise, from
   two permutation streams per count: median |dp| 0.020 at 200 vs 0.014 at 500; p < 0.05 calls flipped between

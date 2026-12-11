@@ -103,17 +103,28 @@ seen, where, what was done (if anything), what needs a decision. Decided items a
 
 ## Answers (user, 2026-12-11)
 
-- 9. **decided** Anchor filter on by default, without a fixed donor count: an anchor class is used only when stage 1
-  would detect a typical anchor clock at its own donor count and depth (detection bound against the class's GTEx
-  reference amplitude; blind to the observed pattern). Not implemented yet.
+- 9. **decided, then withdrawn** Anchor filter by power: an anchor class used only when stage 1 would detect a
+  typical anchor clock (median GTEx peripheral clock, 1.49 global units) at its own donor count and depth, injected
+  into its scrambled data. Probed on the A478 single-cell and tumour designs before switching it on: 118 of 151
+  anchors flagged, 97 of them with a detected clock in the real data (all 14 HLCA lung anchors, 37-135 donors; IBD
+  ileum stroma, 53; BRCA tumour fibroblasts, 103); all 21 anchors without a detected pattern were flagged too, and
+  those are already dropped by the A472 rule. The bulk reference size does not transfer to cell-type pseudobulks.
+  **User decision:** keep the A472 rule (anchors without a detected pattern dropped when >= 3 remain) only; the check
+  is removed (clocksync 76f7634).
 - 10. **fixed** Stage 5 prints one scale (moment leverage vs the families); empty `person_matched_q95` dropped
   (clocksync 5f3ad35).
-- 11. **decided** Detection bounds stop a size's replicates once 80 % is reached or out of reach; per-size rates are
-  printed with their replicate count. Not implemented yet.
-- 14. **decided** A responsive pool smaller than the clock panel switches to `responsive_broad`, flagged. Not
-  implemented yet.
-- 15. **decided** Fast mode prints the rank ("beats 19 of 20 sets") and marks the word provisional (paper mode
-  decides). Not implemented yet.
+- 11. **done** Detection bounds stop a size's replicates once 80 % is reached or out of reach (same bound, same
+  seeds; rates carry their replicate count `n`) (clocksync 814208d).
+- 14. **done** A responsive pool smaller than the clock panel switches to `responsive_broad`, flagged "responsive pool
+  small" (clocksync 814208d). Of the 48 A478 designs with genome-wide counts, 5 switch: the p23 cell-type atlases
+  (lung, colon, heart, liver, kidney; 5 responsive genes expressed, 131-134 broad); the others have 27-28 of 29.
+  p23 rerun on the broad pool (run ok, 6612 s): pairing z, matched q95 and anchors unchanged; the responsive q95
+  moves both ways. Kidney's pattern becomes clock-specific (z 22.5, matched 18.1, responsive 32.4 -> 16.5); 9
+  compartment calls move from "not beyond gene sets" to "beyond" (heart 4, kidney 3, colon 1, liver 1), none the
+  other way; lung unchanged; kidney person volume becomes called (0.551 vs off-plane 0.463 / responsive 0.481).
+  Old outputs kept in `output_responsive29/`.
+- 15. **done** Fewer than 100 sets per family (fast mode): the summary prints the pattern's and the gate's rank
+  ("beats 19 of 20") and marks gene-set words provisional (clocksync 814208d).
 - 17. **answered** Not the workers: `limit_threads(1)` set OMP_NUM_THREADS=1 before pyarrow loaded, and a one-thread
   pyarrow pool read the 40 x 56k parquet with 13.1 GB instead of 0.82 GB. `limit_threads` keeps pyarrow >= 4 threads
   (clocksync 5f3ad35).
@@ -123,5 +134,9 @@ seen, where, what was done (if anything), what needs a decision. Decided items a
   (clocksync 5f3ad35).
 - 20. **fixed** Calls on a contrast left unbalanced by matching end in "(unbalanced: <covariate>)", per compartment and
   body-wide (clocksync 5f3ad35, 3edc61e).
-- 21. **decided** One seed per permutation for the organ order (parallel over n_jobs); rerun E6 once and record the
-  new p (corrected D_rho unaffected). Not implemented yet.
+- 21. **done** One seed per permutation for the organ order, chunked over n_jobs (clocksync 814208d). E6 rerun:
+  corrected D_rho 0.810 and raw 0.755 identical; permutation p 0.0647 (was 0.0597), z 1.58 (1.65); gene-set q95
+  2.41 / 3.33 (2.23 / 3.27; their permutations follow the new seeds too); still "descriptive". Old outputs in
+  `output/e6_brain_death_serial_stream/`. **Correction to this item:** the 56 min were not the clock's
+  permutations. With a progress line between the two, the clock part takes 21 s and the 400 gene sets 54 min
+  (already parallel); E6 total 91.5 min, as before.
