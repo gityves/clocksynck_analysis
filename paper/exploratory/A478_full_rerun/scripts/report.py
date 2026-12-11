@@ -379,12 +379,15 @@ def e6():
     d = pd.read_csv(A475 / "e6_decompose.csv").set_index("variant")
     raw_old = float(d.loc["5 draws, not disattenuated", "D_rho"])
     cor_old = float(d.loc["compass (5 draws, disattenuated)", "D_rho"])
-    raw = next((r[c] for c in r.index if "raw" in c and "rho" in c.lower() and "lo" not in c and "hi" not in c),
-               np.nan)
+    raw = r.get("estimate_raw", np.nan)
     row("E6", "D_rho corrected (descriptive)", 0.621, cor_old, r.estimate, r.get("lo", np.nan), r.get("hi", np.nan),
         call_new=str(r.verdict)[:200], agrees=yn(abs(r.estimate - cor_old) <= 0.10), source="A475 e6_decompose")
-    row("E6", "D_rho raw (descriptive)", 0.621, raw_old, raw, agrees=yn(abs(raw - raw_old) <= 0.10) if
-        np.isfinite(raw) else "not printed", note="columns " + ", ".join(c for c in r.index if "rho" in c.lower()),
+    # compass's raw D_rho is rho_first_raw - rho_second_raw as measured; the A475 "not disattenuated" variant was a
+    # hand decomposition with another second-arm value, so the two are reported side by side, not scored
+    row("E6", "D_rho raw (descriptive, reported)", 0.621, raw_old, raw, agrees="reported" if np.isfinite(raw)
+        else "not printed", note=f"compass raw = rho_first_raw {r.get('rho_first_raw', np.nan):.3f} - rho_second_raw "
+        f"{r.get('rho_second_raw', np.nan):.3f}; A475 decomposition second arm "
+        f"{float(d.loc['5 draws, not disattenuated', 'rho_organ_donor']):.3f} (another quantity)",
         source="A475 e6_decompose")
 
 
