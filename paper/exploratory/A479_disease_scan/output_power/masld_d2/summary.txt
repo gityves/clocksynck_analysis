@@ -1,0 +1,39 @@
+clocksync compass (paper mode; sampling hospital hours; waveform global)
+  input: pseudobulk table: 603 rows
+  anchors: liver:cholangiocyte, liver:endothelial, liver:hepatocyte, liver:macrophage, liver:stellate (exclusion (not a CNS dataset: tissue 'liver'): 6 of 9 compartments, 3 expected-detached excluded)
+
+1. Pattern: 6 of 9 compartments clock-shaped (signed coherence C, BH-adjusted p < 0.05); 6 of them above the companion gene sets. Core loop (without PER1, PER2, NR1D1): 6 of 9. Own states two-dimensional in 4 of 6 (per-compartment iota).
+   liver:B: not detected (C 0.26, p 0.134); excluded: a clock of >= 2 global units (3.88 x brain cortex, 1.89 x lung, 1.11 x liver)
+   liver:lymphocyte: not detected (C 0.13, p 0.11); excluded: a clock of >= 0.75 global units (1.46 x brain cortex, 0.71 x lung, 0.42 x liver)
+   liver:neutrophil: not detected (C 0.30, p 0.195); nothing excluded: even a clock of 2 global units is missed at this design (donors or depth)
+   Shared state: iota 0.33 (90 % 0.22-0.57; a clock at this design 0.66, a line 1): two-dimensional (turns like a clock).
+
+2. Shared time: gate passes (pairing p 0.000999, clock shape p 0.000999, 106 donors).
+   Against companion gene sets: pairing z 31.3 vs 95th percentile matched 10.6, responsive 15.7: clock-specific.
+
+4. Power note (labels permuted once within strata and persons; no estimate is read; detectable at 80 % power against the label-permutation null and the gene-set families):
+   case vs control: 44 vs 62 donors compared
+   arm control: host-only gate passes (pairing p 0.000999, clock share 0.53)
+   arm case: host-only gate passes (pairing p 0.000999, clock share 0.52)
+   liver:B                      non-estimable (both at boundary)
+   liver:cholangiocyte          [exploratory] |d*| >= 0.94 (no detachment detectable: beyond its coupling 0.60); amplitude x0.21 or x4.67; own noise x0.25 or x4.07; |shift| >= 6.7 h
+   liver:endothelial            [exploratory] |d*| >= 0.49; amplitude x0.55 or x1.80; own noise x0.25 or x4.06; |shift| >= 1.8 h
+   liver:hepatocyte             [exploratory] |d*| >= 0.61 (no detachment detectable: beyond its coupling 0.56); amplitude x0.48 or x2.07; own noise x0.19 or x5.27; |shift| >= 2.9 h
+   liver:lymphocyte             [exploratory] |d*| >= 0.50 (no detachment detectable: beyond its coupling 0.17); amplitude x0.03 or x31.99; own noise x0.33 or x3.05; |shift| >= 9.0 h
+   liver:macrophage             [exploratory] |d*| >= 0.56; amplitude x0.42 or x2.40; own noise x0.25 or x4.04; |shift| >= 3.8 h
+   liver:neutrophil             [exploratory] 
+   liver:plasma                 non-estimable (both at boundary)
+   liver:stellate               [exploratory] |d*| >= 0.58; amplitude x0.46 or x2.19; own noise x0.24 or x4.19; |shift| >= 2.8 h
+   shared rhythm                detectable (80 %) +-0.915
+   own noise                    detectable (80 %) +-0.602
+   coupling (d*)                detectable (80 %) +-0.192
+   offsets (joint)              detectable (80 %) RMS scatter 23.51 h
+
+Flags (all rows in flags.csv):
+   [input] the table's `stratum` column is used (4 strata: one intercept per stratum, permutations within strata); drop the column to pool them
+   [anchors] anchors without a detected pattern dropped: ['liver:neutrophil']
+
+Not testable at this design (stated, not flagged):
+   - in-plane clock shape under windowed sampling (no untimed test sees it; A460)
+
+Units: bounds in global units (the average GTEx clock); per-tissue sizes: clocksync.waveform.reference_sizes().

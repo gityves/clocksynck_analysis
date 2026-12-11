@@ -1,0 +1,11 @@
+,stage,compartment,flag,message
+0,input,,stratum from the table,"the table's `stratum` column is used (4 strata: one intercept per stratum, permutations within strata); drop the column to pool them"
+1,input,,gene sets missing,gene-set companions: genome-wide counts not given; stage-4 calls are checked against the off-plane planes of the clock genes only
+2,anchors,,anchors dropped,"anchors without a detected pattern dropped: ['ileum:epithelial', 'ileum:glia_neuron', 'ileum:mast', 'ileum:monocyte', 'ileum:progenitor']"
+3,resampling,,failed replicates,103 of 200 bootstrap replicates of ileum:B failed (52%); the intervals are conditional on the replicates that did not fail
+4,resampling,,failed replicates,155 of 200 bootstrap replicates of ileum:CD4_T failed (78%); the intervals are conditional on the replicates that did not fail
+5,resampling,,failed replicates,103 of 200 bootstrap replicates of ileum:CD8_T failed (52%); the intervals are conditional on the replicates that did not fail
+6,resampling,,failed replicates,108 of 200 bootstrap replicates of ileum:T_other failed (54%); the intervals are conditional on the replicates that did not fail
+7,resampling,,failed replicates,156 of 200 bootstrap replicates of ileum:epithelial failed (78%); the intervals are conditional on the replicates that did not fail
+8,resampling,,failed replicates,166 of 200 bootstrap replicates of ileum:fibroblast_stromal failed (83%); the intervals are conditional on the replicates that did not fail
+9,resampling,,failed replicates,113 of 200 bootstrap replicates of ileum:macrophage_DC failed (56%); the intervals are conditional on the replicates that did not fail

@@ -1,0 +1,8 @@
+compartment,status
+gut:B_plasma,"not estimable: host-only gate failed in Inflamed (p_pairing 0.739, p_acrophase 0.713)"
+gut:T,"not estimable: host-only gate failed in Inflamed (p_pairing 0.739, p_acrophase 0.713)"
+gut:endothelial,"not estimable: host-only gate failed in Inflamed (p_pairing 0.739, p_acrophase 0.713)"
+gut:epithelial,"not estimable: host-only gate failed in Inflamed (p_pairing 0.739, p_acrophase 0.713)"
+gut:fibroblast,"not estimable: host-only gate failed in Inflamed (p_pairing 0.739, p_acrophase 0.713)"
+gut:mural,"not estimable: host-only gate failed in Inflamed (p_pairing 0.739, p_acrophase 0.713)"
+gut:myeloid,"not estimable: host-only gate failed in Inflamed (p_pairing 0.739, p_acrophase 0.713)"

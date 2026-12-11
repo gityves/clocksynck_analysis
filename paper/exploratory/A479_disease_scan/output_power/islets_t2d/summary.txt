@@ -1,0 +1,41 @@
+clocksync compass (paper mode; sampling hospital hours; waveform global)
+  input: pseudobulk table: 285 rows
+  anchors: islet:PP, islet:acinar, islet:alpha, islet:beta, islet:delta, islet:ductal, islet:stellate (exclusion (not a CNS dataset: tissue 'pancreas'): 9 of 9 compartments, 0 expected-detached excluded)
+
+1. Pattern: 7 of 9 compartments clock-shaped (signed coherence C, BH-adjusted p < 0.05); 7 of them above the companion gene sets. Core loop (without PER1, PER2, NR1D1): 7 of 9. Own states two-dimensional in 6 of 7 (per-compartment iota).
+   islet:endothelial: not detected (C -0.05, p 0.39); excluded: a clock of >= 1.5 global units (2.91 x brain cortex, 1.41 x lung, 0.83 x liver)
+   islet:immune: not detected (C 0.17, p 0.2); excluded: a clock of >= 1.5 global units (2.91 x brain cortex, 1.41 x lung, 0.83 x liver)
+   Shared state: iota 0.43 (90 % 0.35-0.75; a clock at this design 0.66, a line 1): two-dimensional (turns like a clock).
+
+2. Shared time: gate passes (pairing p 0.000999, clock shape p 0.000999, 34 donors).
+   Against companion gene sets: pairing z 14.1 vs 95th percentile matched 8.4, responsive 27.3: not clock-specific (flagged).
+
+4. Power note (labels permuted once within strata and persons; no estimate is read; detectable at 80 % power against the label-permutation null and the gene-set families):
+   case vs control: 14 vs 14 donors compared
+   arm control: host-only gate passes (pairing p 0.000999, clock share 0.32)
+   arm case: host-only gate passes (pairing p 0.000999, clock share 0.19)
+   balance: {'age': (0.44, 0.467), 'sex': (0.118, 0.0)}
+   islet:PP                     [exploratory] |d*| >= 1.36 (no detachment detectable: beyond its coupling 0.25); amplitude x0.01 or x153.18; own noise x0.01 or x127.24; no shift detectable (limit beyond 12 h)
+   islet:acinar                 [exploratory] |d*| >= 0.94 (no detachment detectable: beyond its coupling 0.61); amplitude x0.02 or x43.42; own noise x0.02 or x41.90; |shift| >= 9.5 h
+   islet:alpha                  [exploratory] |d*| >= 1.00 (no detachment detectable: beyond its coupling 0.89); amplitude x0.01 or x119.54; own noise x0.04 or x25.33; |shift| >= 8.9 h
+   islet:beta                   [exploratory] |d*| >= 1.39 (no detachment detectable: beyond its coupling 0.80); amplitude x0.08 or x13.15; own noise x0.05 or x19.28; |shift| >= 7.2 h
+   islet:delta                  [exploratory] |d*| >= 0.85 (no detachment detectable: beyond its coupling 0.68); amplitude x0.04 or x24.61; own noise x0.04 or x22.45; |shift| >= 3.4 h
+   islet:ductal                 [exploratory] |d*| >= 1.45 (no detachment detectable: beyond its coupling 0.18); amplitude x0.04 or x24.29; own noise x0.02 or x47.57; |shift| >= 9.1 h
+   islet:endothelial            non-estimable (both at boundary)
+   islet:immune                 non-estimable (both at boundary)
+   islet:stellate               [exploratory] |d*| >= 1.65 (no detachment detectable: beyond its coupling 0.84); amplitude x0.12 or x8.09; own noise x0.01 or x98.52; |shift| >= 10.1 h
+   shared rhythm                detectable (80 %) +-3.468
+   own noise                    detectable (80 %) +-1.356
+   coupling (d*)                detectable (80 %) +-0.343
+
+Flags (all rows in flags.csv):
+   [input] the table's `stratum` column is used (2 strata: one intercept per stratum, permutations within strata); drop the column to pool them
+   [anchors] anchors whose names no rule reads: ['islet:PP', 'islet:immune']; names alone catch about 3 in 4 expected-detached author labels (A474): pass any that are lymphoid, malignant, erythroid, platelet or lymphatic as exclude=[...]
+   [anchors] anchors without a detected pattern dropped: ['islet:endothelial', 'islet:immune']
+   [shared] the gate's pairing z (14.1) does not exceed the companion gene sets (matched 8.4, responsive 27.3): a programme shared by non-clock genes may pass the gate
+   [resampling] 23 of 200 bootstrap replicates of islet:PP failed (12%); the intervals are conditional on the replicates that did not fail
+
+Not testable at this design (stated, not flagged):
+   - in-plane clock shape under windowed sampling (no untimed test sees it; A460)
+
+Units: bounds in global units (the average GTEx clock); per-tissue sizes: clocksync.waveform.reference_sizes().

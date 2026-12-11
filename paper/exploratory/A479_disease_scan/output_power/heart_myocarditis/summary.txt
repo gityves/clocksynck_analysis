@@ -1,0 +1,39 @@
+clocksync compass (paper mode; sampling hospital hours; waveform global)
+  input: pseudobulk table: 252 rows
+  anchors: heart:cardiomyocyte, heart:endothelial, heart:fibroblast, heart:mural, heart:myeloid (exclusion (not a CNS dataset: tissue 'heart'): 7 of 8 compartments, 1 expected-detached excluded)
+
+1. Pattern: 5 of 8 compartments clock-shaped (signed coherence C, BH-adjusted p < 0.05); 5 of them above the companion gene sets. Core loop (without PER1, PER2, NR1D1): 6 of 8. Own states two-dimensional in 5 of 5 (per-compartment iota).
+   heart:lymphocyte: not detected (C 0.09, p 0.236); excluded: a clock of >= 1.5 global units (2.91 x brain cortex, 1.41 x lung, 0.83 x liver)
+   heart:mast: not detected (C -0.04, p 0.502); nothing excluded: even a clock of 2 global units is missed at this design (donors or depth)
+   heart:neuron: not detected (C 0.38, p 0.047); excluded: a clock of >= 1.5 global units (2.91 x brain cortex, 1.41 x lung, 0.83 x liver)
+   Shared state: iota 0.12 (90 % 0.13-0.48; a clock at this design 0.66, a line 1): two-dimensional (turns like a clock).
+
+2. Shared time: gate passes (pairing p 0.000999, clock shape p 0.000999, 36 donors).
+   Against companion gene sets: pairing z 35.6 vs 95th percentile matched 9.0, responsive 8.2: clock-specific.
+
+4. Power note (labels permuted once within strata and persons; no estimate is read; detectable at 80 % power against the label-permutation null and the gene-set families):
+   case vs control: 11 vs 11 donors compared
+   arm control: host-only gate passes (pairing p 0.000999, clock share 0.25)
+   arm case: host-only gate passes (pairing p 0.000999, clock share 0.69)
+   balance: {'age': (0.847, 0.384), 'sex': (0.208, 0.0)}
+   heart:cardiomyocyte          [exploratory] |d*| >= 1.04 (no detachment detectable: beyond its coupling 0.46); amplitude x0.11 or x9.15; own noise x0.02 or x50.53; |shift| >= 4.6 h
+   heart:endothelial            [exploratory] |d*| >= 1.11 (no detachment detectable: beyond its coupling 0.73); amplitude x0.24 or x4.15; own noise x0.01 or x128.60; |shift| >= 4.4 h
+   heart:fibroblast             [exploratory] |d*| >= 0.85 (no detachment detectable: beyond its coupling 0.73); amplitude x0.35 or x2.85; own noise x0.06 or x17.88; |shift| >= 6.7 h
+   heart:lymphocyte             [exploratory] |d*| >= 0.74 (no detachment detectable: beyond its coupling 0.35); amplitude x0.01 or x119.58; own noise x0.01 or x72.67; no shift detectable (limit beyond 12 h)
+   heart:mast                   [exploratory] 
+   heart:mural                  [exploratory] |d*| >= 1.19 (no detachment detectable: beyond its coupling 0.67); amplitude x0.18 or x5.63; own noise x0.01 or x84.00; |shift| >= 4.1 h
+   heart:myeloid                [exploratory] |d*| >= 0.78; amplitude x0.16 or x6.38; own noise x0.09 or x11.53; |shift| >= 4.5 h
+   heart:neuron                 [exploratory] |d*| >= 0.82 (no detachment detectable: beyond its coupling 0.78); amplitude x0.04 or x23.69; own noise x0.09 or x10.89; |shift| >= 5.0 h
+   shared rhythm                detectable (80 %) +-1.676
+   own noise                    detectable (80 %) +-1.405
+   coupling (d*)                detectable (80 %) +-0.297
+   offsets (joint)              detectable (80 %) RMS scatter 5.99 h
+
+Flags (all rows in flags.csv):
+   [anchors] anchors without a detected pattern dropped: ['heart:mast', 'heart:neuron']
+   [resampling] 39 of 200 bootstrap replicates of heart:neuron failed (20%); the intervals are conditional on the replicates that did not fail
+
+Not testable at this design (stated, not flagged):
+   - in-plane clock shape under windowed sampling (no untimed test sees it; A460)
+
+Units: bounds in global units (the average GTEx clock); per-tissue sizes: clocksync.waveform.reference_sizes().

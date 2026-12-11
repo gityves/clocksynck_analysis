@@ -1,0 +1,50 @@
+clocksync compass (paper mode; sampling hospital hours; waveform global)
+  input: pseudobulk table: 1027 rows
+  anchors: lung:AT1, lung:AT2, lung:DC, lung:EC_arteriole, lung:EC_capillary, lung:EC_venous, lung:basal, lung:ciliated, lung:fibroblast, lung:macrophage, lung:monocyte, lung:secretory (exclusion (not a CNS dataset: tissue 'lung'): 13 of 17 compartments, 4 expected-detached excluded)
+
+1. Pattern: 13 of 17 compartments clock-shaped (signed coherence C, BH-adjusted p < 0.05); 13 of them above the companion gene sets. Core loop (without PER1, PER2, NR1D1): 12 of 17. Own states two-dimensional in 9 of 13 (per-compartment iota).
+   lung:B: not detected (C -0.02, p 0.351); nothing excluded: even a clock of 2 global units is missed at this design (donors or depth)
+   lung:NK: not detected (C -0.16, p 0.479); nothing excluded: even a clock of 2 global units is missed at this design (donors or depth)
+   lung:T: not detected (C -0.07, p 0.38); nothing excluded: even a clock of 2 global units is missed at this design (donors or depth)
+   lung:mast: not detected (C 0.30, p 0.11); nothing excluded: even a clock of 2 global units is missed at this design (donors or depth)
+   Shared state: iota 0.28 (90 % 0.28-0.46; a clock at this design 0.66, a line 1): two-dimensional (turns like a clock).
+
+2. Shared time: gate passes (pairing p 0.000999, clock shape p 0.000999, 101 donors).
+   Against companion gene sets: pairing z 75.5 vs 95th percentile matched 13.3, responsive 59.2: clock-specific.
+
+4. Power note (labels permuted once within strata and persons; no estimate is read; detectable at 80 % power against the label-permutation null and the gene-set families):
+   case vs control: 32 vs 32 donors compared
+   arm control: host-only gate fails (anchors not in the table: ['lung:basal'])
+   arm case: host-only gate passes (pairing p 0.000999, clock share 0.47)
+   balance: {'age': (1.316, 0.987), 'sex': (0.08, 0.0)}
+   lung:AT1                     [exploratory] |d*| >= 1.12 (no detachment detectable: beyond its coupling 0.80); amplitude x0.02 or x60.66; own noise x0.04 or x25.73; no shift detectable (limit beyond 12 h)
+   lung:AT2                     [exploratory] |d*| >= 0.79 (no detachment detectable: beyond its coupling 0.67); amplitude x0.29 or x3.47; own noise x0.20 or x4.91; |shift| >= 4.7 h
+   lung:B                       non-estimable (both at boundary)
+   lung:DC                      [exploratory] |d*| >= 0.77 (no detachment detectable: beyond its coupling 0.51); amplitude x0.03 or x38.56; own noise x0.14 or x7.35; |shift| >= 10.3 h
+   lung:EC_arteriole            [exploratory] |d*| >= 1.09 (no detachment detectable: beyond its coupling 0.76); amplitude x0.14 or x7.21; own noise x0.19 or x5.33; |shift| >= 5.9 h
+   lung:EC_capillary            [exploratory] |d*| >= 0.84 (no detachment detectable: beyond its coupling 0.49); amplitude x0.00 or x600.75; own noise x0.15 or x6.88; no shift detectable (limit beyond 12 h)
+   lung:EC_venous               [exploratory] |d*| >= 0.71 (no detachment detectable: beyond its coupling 0.69); amplitude x0.39 or x2.57; own noise x0.14 or x6.94; |shift| >= 4.4 h
+   lung:NK                      [exploratory] |d*| >= 0.73 (no detachment detectable: beyond its coupling 0.16); amplitude x0.01 or x93.33; own noise x0.07 or x15.23; no shift detectable (limit beyond 12 h)
+   lung:T                       [exploratory] |d*| >= 0.74 (no detachment detectable: beyond its coupling 0.11); amplitude x0.01 or x76.08; own noise x0.04 or x22.50; no shift detectable (limit beyond 12 h)
+   lung:basal                   [exploratory] |d*| >= 1.22 (no detachment detectable: beyond its coupling 0.93); amplitude x0.30 or x3.29; own noise x0.02 or x61.40; |shift| >= 3.8 h
+   lung:ciliated                [exploratory] |d*| >= 0.67 (no detachment detectable: beyond its coupling 0.50); amplitude x0.20 or x4.98; own noise x0.12 or x8.27; |shift| >= 6.6 h
+   lung:fibroblast              [exploratory] |d*| >= 1.08 (no detachment detectable: beyond its coupling 0.78); amplitude x0.24 or x4.09; own noise x0.04 or x25.37; |shift| >= 3.9 h
+   lung:lymphatic_EC            [exploratory] |d*| >= 0.96 (no detachment detectable: beyond its coupling 0.51); amplitude x0.01 or x76.65; own noise x0.13 or x7.86; |shift| >= 10.0 h
+   lung:macrophage              [exploratory] |d*| >= 1.06 (no detachment detectable: beyond its coupling 0.10); amplitude x0.02 or x50.20; own noise x0.04 or x23.96; no shift detectable (limit beyond 12 h)
+   lung:mast                    [exploratory] |d*| >= 0.99 (no detachment detectable: beyond its coupling 0.23); amplitude x0.00 or x341.63; own noise x0.06 or x16.25; no shift detectable (limit beyond 12 h)
+   lung:monocyte                [exploratory] |d*| >= 0.59 (no detachment detectable: beyond its coupling 0.51); amplitude x0.21 or x4.76; own noise x0.13 or x7.58; |shift| >= 6.1 h
+   lung:secretory               [exploratory] |d*| >= 0.67; amplitude x0.43 or x2.34; own noise x0.09 or x11.52; |shift| >= 2.0 h
+   shared rhythm                detectable (80 %) +-1.061
+   own noise                    detectable (80 %) +-0.538
+   coupling (d*)                detectable (80 %) +-0.154
+   offsets (joint)              detectable (80 %) RMS scatter 7.30 h
+
+Flags (all rows in flags.csv):
+   [input] the table's `stratum` column is used (2 strata: one intercept per stratum, permutations within strata); drop the column to pool them
+   [anchors] anchors without a detected pattern dropped: ['lung:mast']
+   [resampling] 41 of 200 bootstrap replicates of lung:mast failed (20%); the intervals are conditional on the replicates that did not fail
+
+Not testable at this design (stated, not flagged):
+   - in-plane clock shape under windowed sampling (no untimed test sees it; A460)
+
+Units: bounds in global units (the average GTEx clock); per-tissue sizes: clocksync.waveform.reference_sizes().

@@ -1,0 +1,3 @@
+,stage,compartment,flag,message
+0,anchors,,anchors dropped,"anchors without a detected pattern dropped: ['heart:mast', 'heart:neuron']"
+1,resampling,,failed replicates,39 of 200 bootstrap replicates of heart:neuron failed (20%); the intervals are conditional on the replicates that did not fail

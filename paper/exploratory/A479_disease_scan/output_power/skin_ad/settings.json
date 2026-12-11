@@ -1,0 +1,73 @@
+{
+ "mode": "paper",
+ "sampling": "hospital hours",
+ "waveform": "global",
+ "levels": [
+  "control",
+  "case"
+ ],
+ "controls": [],
+ "margins": {
+  "coupling": 0.1,
+  "volume": [
+   0.8,
+   1.25
+  ],
+  "offset_h": 1.0,
+  "noise": 1.5
+ },
+ "power_only": true,
+ "l1_perm": 2000,
+ "bound_rep": 100,
+ "bound_perm": 200,
+ "gate_perm": 1000,
+ "gate_bound_rep": 50,
+ "gate_bound_perm": 200,
+ "fit_boot": 200,
+ "perm": 1000,
+ "boot": 200,
+ "iota_boot": 1000,
+ "bracket": null,
+ "bracket_perm": 500,
+ "rho_perm": 200,
+ "drop_boot": 500,
+ "gene_sets": 200,
+ "gene_set_perm": 100,
+ "halvings": 20,
+ "shape_null": 30,
+ "shape_null_perm": 500,
+ "contamination_rep": 10,
+ "gene_set_stat": "moments",
+ "match_caliper": null,
+ "arm_gates": {
+  "control": {
+   "clock_share": 0.4498381407653475,
+   "p_pairing": 0.000999000999000999,
+   "p_acrophase": 0.002997002997002997,
+   "n_donors": 20,
+   "passes": true
+  },
+  "case": {
+   "clock_share": 0.5192177808644083,
+   "p_pairing": 0.000999000999000999,
+   "p_acrophase": 0.000999000999000999,
+   "n_donors": 42,
+   "passes": true
+  }
+ },
+ "n_compared": {
+  "control": 20,
+  "case": 42
+ },
+ "arm_noise": {
+  "control": {
+   "gene_noise_share": 0.6765274544265923,
+   "median_depth": 1140791.0
+  },
+  "case": {
+   "gene_noise_share": 0.8176488488629333,
+   "median_depth": 1155000.0
+  }
+ },
+ "anchor_rule": "exclusion (not a CNS dataset: tissue 'skin'): 7 of 10 compartments, 3 expected-detached excluded"
+}

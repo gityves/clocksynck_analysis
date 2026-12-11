@@ -1,0 +1,16 @@
+clock_cov,10.690832759231784
+clock_share,0.1436071562839005
+share_null_mean,0.046936060990669756
+p_pairing,0.000999000999000999
+p_acrophase,0.01098901098901099
+pairing_z,14.61371611792707
+n_pairs,45
+n_donors,62
+n_compartments,10
+passes,True
+iota_iota,0.11520994942250082
+iota_iota_lo,0.09977020492623741
+iota_iota_hi,0.4633260437105312
+iota_expected_clock,0.6569985666875484
+iota_verdict,two-dimensional (turns like a clock)
+bound,

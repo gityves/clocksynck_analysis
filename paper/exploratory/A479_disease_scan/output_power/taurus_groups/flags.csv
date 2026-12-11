@@ -1,0 +1,4 @@
+,stage,compartment,flag,message
+0,input,,stratum from the table,"the table's `stratum` column is used (5 strata: one intercept per stratum, permutations within strata); drop the column to pool them"
+1,input,,units of persons,"100 donors are sampling units of 21 persons: permutations keep a person's units together and the contrast bootstrap draws persons; the gate, the stage-3 intervals, the core-loop bootstrap and the paired route treat units as independent; stage 5, the arrangement, the organ order and the timed body-wide amplitude are not read"
+2,anchors,,anchors dropped,anchors without a detected pattern dropped: ['gut:myeloid']

@@ -1,0 +1,41 @@
+clocksync compass (paper mode; sampling hospital hours; waveform global)
+  input: pseudobulk table: 683 rows
+  anchors: heart:adipocyte, heart:cardiomyocyte, heart:endothelial, heart:fibroblast, heart:mast, heart:mural, heart:myeloid, heart:neuron (exclusion (not a CNS dataset: tissue 'heart'): 9 of 10 compartments, 1 expected-detached excluded)
+
+1. Pattern: 8 of 10 compartments clock-shaped (signed coherence C, BH-adjusted p < 0.05); 8 of them above the companion gene sets. Core loop (without PER1, PER2, NR1D1): 9 of 10. Own states two-dimensional in 6 of 8 (per-compartment iota).
+   heart:lymphocyte: not detected (C 0.21, p 0.075); excluded: a clock of >= 1.5 global units (2.91 x brain cortex, 1.41 x lung, 0.83 x liver)
+   heart:mesothelial: not detected (C 0.31, p 0.109); excluded: a clock of >= 2 global units (3.88 x brain cortex, 1.89 x lung, 1.11 x liver)
+   Shared state: iota 0.38 (90 % 0.29-0.54; a clock at this design 0.66, a line 1): two-dimensional (turns like a clock).
+
+2. Shared time: gate passes (pairing p 0.000999, clock shape p 0.000999, 95 donors).
+   Against companion gene sets: pairing z 18.0 vs 95th percentile matched 47.2, responsive 33.6: not clock-specific (flagged).
+
+4. Power note (labels permuted once within strata and persons; no estimate is read; detectable at 80 % power against the label-permutation null and the gene-set families):
+   case vs control: 35 vs 35 donors compared
+   arm control: host-only gate passes (pairing p 0.000999, clock share 0.32)
+   arm case: host-only gate passes (pairing p 0.000999, clock share 0.63)
+   balance: {'age': (0.378, 0.285), 'sex': (0.229, 0.0)}
+   heart:adipocyte              [exploratory] |d*| >= 1.44 (no detachment detectable: beyond its coupling 0.36); amplitude x0.01 or x91.80; own noise x0.04 or x22.35; no shift detectable (limit beyond 12 h)
+   heart:cardiomyocyte          [exploratory] |d*| >= 0.54 (no detachment detectable: beyond its coupling 0.54); amplitude x0.43 or x2.35; own noise x0.33 or x3.06; |shift| >= 3.9 h
+   heart:endothelial            [exploratory] |d*| >= 0.32; amplitude x0.59 or x1.69; own noise x0.28 or x3.58; |shift| >= 1.8 h
+   heart:fibroblast             [exploratory] |d*| >= 0.56; amplitude x0.57 or x1.75; own noise x0.24 or x4.13; |shift| >= 2.1 h
+   heart:lymphocyte             [exploratory] |d*| >= 0.57 (no detachment detectable: beyond its coupling 0.00); amplitude x0.01 or x140.22; own noise x0.17 or x5.74; no shift detectable (limit beyond 12 h)
+   heart:mast                   [exploratory] |d*| >= 0.79 (no detachment detectable: beyond its coupling 0.46); amplitude x0.01 or x92.78; own noise x0.11 or x8.75; no shift detectable (limit beyond 12 h)
+   heart:mesothelial            [exploratory] 
+   heart:mural                  [exploratory] |d*| >= 0.31; amplitude x0.66 or x1.53; own noise x0.25 or x4.02; |shift| >= 2.1 h
+   heart:myeloid                [exploratory] |d*| >= 0.41; amplitude x0.50 or x1.99; own noise x0.12 or x8.25; |shift| >= 2.0 h
+   heart:neuron                 [exploratory] |d*| >= 0.74 (no detachment detectable: beyond its coupling 0.47); amplitude x0.23 or x4.31; own noise x0.11 or x9.49; |shift| >= 5.7 h
+   shared rhythm                detectable (80 %) +-0.915
+   own noise                    detectable (80 %) +-0.634
+   coupling (d*)                detectable (80 %) +-0.148
+   offsets (joint)              detectable (80 %) RMS scatter inf h
+
+Flags (all rows in flags.csv):
+   [anchors] anchors without a detected pattern dropped: ['heart:mesothelial']
+   [shared] the gate's pairing z (18.0) does not exceed the companion gene sets (matched 47.2, responsive 33.6): a programme shared by non-clock genes may pass the gate
+   [resampling] 172 of 200 bootstrap replicates of heart:adipocyte failed (86%); the intervals are conditional on the replicates that did not fail
+
+Not testable at this design (stated, not flagged):
+   - in-plane clock shape under windowed sampling (no untimed test sees it; A460)
+
+Units: bounds in global units (the average GTEx clock); per-tissue sizes: clocksync.waveform.reference_sizes().

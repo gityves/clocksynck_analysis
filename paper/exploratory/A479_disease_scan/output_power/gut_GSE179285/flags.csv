@@ -1,0 +1,3 @@
+,stage,compartment,flag,message
+0,input,,arrays,array values carry technical noise in psi and compress amplitudes: compare within a platform
+1,anchors,,free host,"no anchors: the host is fitted on every compartment, so a compartment's own noise enters its host"

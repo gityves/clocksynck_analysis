@@ -1,0 +1,23 @@
+clocksync compass (paper mode; sampling hospital hours; waveform global)
+  input: pseudobulk table: 101 rows
+  anchors: inf:myeloid, non:myeloid (free host (all compartments))
+
+1. Pattern: 1 of 2 compartments clock-shaped (signed coherence C, BH-adjusted p < 0.05); 1 of them above the companion gene sets. Core loop (without PER1, PER2, NR1D1): 1 of 2. Own states two-dimensional in 0 of 1 (per-compartment iota).
+   non:myeloid: not detected (C -0.15, p 0.452); excluded: a clock of >= 1.5 global units (2.91 x brain cortex, 1.41 x lung, 0.83 x liver)
+   Shared state: iota 0.36 (90 % 0.21-1.33; a clock at this design 0.66, a line 1): undecided (a line not excluded).
+
+2. Shared time: gate fails (pairing p 0.028, clock shape p 0.0699, 71 donors).
+   Not observable here; excluded: a shared clock of >= 1 global units (1.94 x brain cortex, 0.94 x lung, 0.56 x liver). Nothing further is estimated (a failed gate is not a loss).
+
+4. Power note (labels permuted once within strata and persons; no estimate is read; detectable at 80 % power against the label-permutation null and the gene-set families):
+   inf:myeloid vs non:myeloid [paired]
+
+Flags (all rows in flags.csv):
+   [anchors] no anchors: the host is fitted on every compartment, so a compartment's own noise enters its host
+   [anchors] anchors without a detected pattern kept (fewer than 3 would remain): ['non:myeloid']; the gate decides whether they share a clock
+
+Not testable at this design (stated, not flagged):
+   - in-plane clock shape under windowed sampling (no untimed test sees it; A460)
+   - a line (one non-clock axis) vs a narrowly sampled clock: iota cannot tell them apart here
+
+Units: bounds in global units (the average GTEx clock); per-tissue sizes: clocksync.waveform.reference_sizes().

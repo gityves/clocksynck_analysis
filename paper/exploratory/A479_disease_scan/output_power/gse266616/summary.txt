@@ -1,0 +1,41 @@
+clocksync compass (paper mode; sampling hospital hours; waveform global)
+  input: pseudobulk table: 217 rows
+  anchors: gut:endothelial, gut:epithelial, gut:fibroblast (exclusion (not a CNS dataset: tissue 'gut'): 6 of 8 compartments, 2 expected-detached excluded)
+
+1. Pattern: 3 of 8 compartments clock-shaped (signed coherence C, BH-adjusted p < 0.05). Core loop (without PER1, PER2, NR1D1): 4 of 8. Own states two-dimensional in 3 of 3 (per-compartment iota).
+   gut:B_plasma: not detected (C 0.13, p 0.228); excluded: a clock of >= 1 global units (1.94 x brain cortex, 0.94 x lung, 0.56 x liver)
+   gut:T_NK: not detected (C 0.36, p 0.0655); excluded: a clock of >= 0.75 global units (1.46 x brain cortex, 0.71 x lung, 0.42 x liver)
+   gut:mast: not detected (C 0.42, p 0.0435); excluded: a clock of >= 0.1 global units (0.19 x brain cortex, 0.09 x lung, 0.06 x liver)
+   gut:mural: not detected (C -0.26, p 0.742); nothing excluded: even a clock of 2 global units is missed at this design (donors or depth)
+   gut:myeloid: not detected (C 0.35, p 0.0415); excluded: a clock of >= 0.5 global units (0.97 x brain cortex, 0.47 x lung, 0.28 x liver)
+   Shared state: iota 0.58 (90 % 0.37-0.80; a clock at this design 0.66, a line 1): two-dimensional (turns like a clock).
+
+2. Shared time: gate passes (pairing p 0.000999, clock shape p 0.000999, 34 donors).
+
+4. Power note (labels permuted once within strata and persons; no estimate is read; detectable at 80 % power against the label-permutation null and the gene-set families):
+   inflamed vs reference: 17 vs 17 donors compared (persons 17 for 34 units)
+   arm reference: host-only gate passes (pairing p 0.000999, clock share 0.63)
+   arm inflamed: host-only gate passes (pairing p 0.000999, clock share 0.41)
+   gut:B_plasma                 [exploratory] |d*| >= 0.86 (no detachment detectable: beyond its coupling 0.23); amplitude x0.03 or x34.31; own noise x0.02 or x47.28; |shift| >= 6.7 h
+   gut:T_NK                     [exploratory] |d*| >= 0.88 (no detachment detectable: beyond its coupling 0.27); amplitude x0.00 or x535.23; own noise x0.07 or x14.11; no shift detectable (limit beyond 12 h)
+   gut:endothelial              [exploratory] |d*| >= 0.75 (no detachment detectable: beyond its coupling 0.47); amplitude x0.13 or x7.49; own noise x0.05 or x20.84; no shift detectable (limit beyond 12 h)
+   gut:epithelial               [exploratory] |d*| >= 0.75 (no detachment detectable: beyond its coupling 0.59); amplitude x0.14 or x7.28; own noise x0.04 or x25.31; |shift| >= 7.8 h
+   gut:fibroblast               [exploratory] |d*| >= 0.80 (no detachment detectable: beyond its coupling 0.62); amplitude x0.01 or x84.95; own noise x0.07 or x13.84; no shift detectable (limit beyond 12 h)
+   gut:mast                     [exploratory] |d*| >= 0.82 (no detachment detectable: beyond its coupling 0.06); amplitude x0.01 or x94.92; own noise x0.37 or x2.67; |shift| >= 10.6 h
+   gut:mural                    [exploratory] 
+   gut:myeloid                  [exploratory] |d*| >= 0.93 (no detachment detectable: beyond its coupling 0.35); amplitude x0.01 or x66.89; own noise x0.06 or x16.18; no shift detectable (limit beyond 12 h)
+   shared rhythm                detectable (80 %) +-1.294
+   own noise                    detectable (80 %) +-0.794
+   coupling (d*)                detectable (80 %) +-0.296
+   offsets (joint)              detectable (80 %) RMS scatter 6.08 h
+
+Flags (all rows in flags.csv):
+   [input] the table's `stratum` column is used (2 strata: one intercept per stratum, permutations within strata); drop the column to pool them
+   [input] gene-set companions: genome-wide counts not given; stage-4 calls are checked against the off-plane planes of the clock genes only
+   [input] 34 donors are sampling units of 17 persons: permutations keep a person's units together and the contrast bootstrap draws persons; the gate, the stage-3 intervals, the core-loop bootstrap and the paired route treat units as independent; stage 5, the arrangement, the organ order and the timed body-wide amplitude are not read
+   [anchors] anchors without a detected pattern dropped: ['gut:mast', 'gut:mural', 'gut:myeloid']
+
+Not testable at this design (stated, not flagged):
+   - in-plane clock shape under windowed sampling (no untimed test sees it; A460)
+
+Units: bounds in global units (the average GTEx clock); per-tissue sizes: clocksync.waveform.reference_sizes().

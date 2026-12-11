@@ -1,0 +1,6 @@
+,stage,compartment,flag,message
+0,input,,stratum from the table,"the table's `stratum` column is used (31 strata: one intercept per stratum, permutations within strata); drop the column to pool them"
+1,input,,units of persons,"100 donors are sampling units of 21 persons: permutations keep a person's units together and the contrast bootstrap draws persons; the gate, the stage-3 intervals, the core-loop bootstrap and the paired route treat units as independent; stage 5, the arrangement, the organ order and the timed body-wide amplitude are not read"
+2,anchors,,anchors without pattern,"anchors without a detected pattern kept (fewer than 3 would remain): ['gut:endothelial', 'gut:mural', 'gut:myeloid']; the gate decides whether they share a clock"
+3,anchors,,anchors dropped,"anchors sharing no rotation with another anchor dropped: ['gut:epithelial', 'gut:mural']"
+4,shared,,shared time not clock-specific,"the gate's pairing z (13.1) does not exceed the companion gene sets (matched 31.1, responsive 26.2): a programme shared by non-clock genes may pass the gate"

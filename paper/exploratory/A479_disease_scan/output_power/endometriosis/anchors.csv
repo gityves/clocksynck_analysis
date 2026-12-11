@@ -1,0 +1,6 @@
+compartment,family,source,anchor,excluded,check
+endometrium:endothelial,endothelial,name,True,,
+endometrium:epithelial,epithelial,name,True,,
+endometrium:lymphocyte,lymphocyte,name,False,"cell type: lymphocyte (ontology, substring rule)",
+endometrium:myeloid,myeloid,name,False,,
+endometrium:stromal,fibroblast_stromal,name,True,,

@@ -1,0 +1,21 @@
+clock_cov,15.238455801351282
+clock_share,0.323534927900016
+share_null_mean,0.07394294375342941
+p_pairing,0.000999000999000999
+p_acrophase,0.000999000999000999
+pairing_z,17.04691089549069
+n_pairs,44
+n_donors,359
+n_compartments,10
+passes,True
+iota_iota,0.5544372439879547
+iota_iota_lo,0.4928182467261576
+iota_iota_hi,0.6573076115358002
+iota_expected_clock,0.6569985666875484
+iota_verdict,two-dimensional (turns like a clock)
+gene_sets_pairing_z,17.04691089549069
+gene_sets_matched_q95,13.221867986548606
+gene_sets_responsive_q95,14.847059384310963
+gene_sets_beats,True
+gene_sets_readable,True
+bound,

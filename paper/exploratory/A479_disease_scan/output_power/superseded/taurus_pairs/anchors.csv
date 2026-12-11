@@ -1,0 +1,15 @@
+compartment,family,source,anchor
+inf:B_plasma,,,False
+inf:T,,,False
+inf:endothelial,,,True
+inf:epithelial,,,True
+inf:fibroblast,,,True
+inf:mural,,,True
+inf:myeloid,,,True
+non:B_plasma,,,False
+non:T,,,False
+non:endothelial,,,True
+non:epithelial,,,True
+non:fibroblast,,,True
+non:mural,,,True
+non:myeloid,,,False

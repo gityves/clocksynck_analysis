@@ -1,0 +1,11 @@
+compartment,family,source,anchor,excluded,check
+skin:B_plasma,lymphocyte,name,False,"cell type: lymphocyte (ontology, substring rule, learned tokens)",
+skin:NK,lymphocyte,name,False,"cell type: lymphocyte (ontology, substring rule, learned tokens)",
+skin:T,lymphocyte,name,False,"cell type: lymphocyte (ontology, substring rule, learned tokens)",
+skin:endothelial,endothelial,name,True,,
+skin:fibroblast,fibroblast_stromal,name,True,,
+skin:keratinocyte,epithelial,name,True,,
+skin:mast,myeloid,name,False,,
+skin:melanocyte,other,unrecognised,False,,
+skin:myeloid,myeloid,name,False,,
+skin:pericyte,mural,name,True,,

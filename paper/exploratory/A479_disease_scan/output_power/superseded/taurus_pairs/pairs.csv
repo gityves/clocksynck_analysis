@@ -1,0 +1,8 @@
+,case,reference,route
+0,inf:B_plasma,non:B_plasma,host (joint model): no power note (bootstrap intervals only)
+1,inf:T,non:T,host (joint model): no power note (bootstrap intervals only)
+2,inf:endothelial,non:endothelial,host (joint model): no power note (bootstrap intervals only)
+3,inf:epithelial,non:epithelial,host (joint model): no power note (bootstrap intervals only)
+4,inf:fibroblast,non:fibroblast,host (joint model): no power note (bootstrap intervals only)
+5,inf:mural,non:mural,host (joint model): no power note (bootstrap intervals only)
+6,inf:myeloid,non:myeloid,host (joint model): no power note (bootstrap intervals only)

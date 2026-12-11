@@ -1,0 +1,16 @@
+clock_cov,0.00849229862428649
+clock_share,0.05781608325634646
+share_null_mean,0.04181635248244124
+p_pairing,0.1068931068931069
+p_acrophase,0.22877122877122877
+pairing_z,1.210460742050611
+n_pairs,1
+n_donors,72
+n_compartments,2
+passes,False
+iota_iota,0.8521388763100699
+iota_iota_lo,0.46491194411494796
+iota_iota_hi,2.1347784231296787
+iota_expected_clock,0.6569985666875484
+iota_verdict,undecided (a line not excluded)
+bound,1.5

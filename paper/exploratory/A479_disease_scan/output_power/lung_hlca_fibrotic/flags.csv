@@ -1,0 +1,5 @@
+,stage,compartment,flag,message
+0,input,,stratum from the table,"the table's `stratum` column is used (4 strata: one intercept per stratum, permutations within strata); drop the column to pool them"
+1,pattern,lung:DC,pattern not clock-specific,C does not exceed the companion gene sets (95th percentile): non-clock genes covary as much
+2,pattern,lung:smooth_muscle,pattern not clock-specific,C does not exceed the companion gene sets (95th percentile): non-clock genes covary as much
+3,anchors,,anchors dropped,"anchors without a detected pattern dropped: ['lung:EC_arterial', 'lung:EC_capillary', 'lung:mast', 'lung:monocyte']"

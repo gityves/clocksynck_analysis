@@ -1,0 +1,10 @@
+compartment,family,source,anchor,excluded,check
+heart:adipocyte,parenchyma,name,False,,
+heart:cardiomyocyte,parenchyma,name,True,,
+heart:endothelial,endothelial,name,True,,
+heart:fibroblast,fibroblast_stromal,name,True,,
+heart:lymphocyte,lymphocyte,name,False,"cell type: lymphocyte (ontology, substring rule)",
+heart:mast,myeloid,name,False,,
+heart:mural,mural,name,True,,
+heart:myeloid,myeloid,name,True,,
+heart:neuron,neuron,name,True,,

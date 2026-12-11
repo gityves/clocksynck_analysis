@@ -1,0 +1,32 @@
+clocksync compass (paper mode; sampling hospital hours; waveform global)
+  input: pseudobulk table: 705 rows
+  anchors: inf:endothelial, inf:epithelial, inf:fibroblast, inf:mural, inf:myeloid, non:endothelial, non:epithelial, non:fibroblast, non:mural (free host (all compartments))
+
+1. Pattern: 9 of 14 compartments clock-shaped (signed coherence C, BH-adjusted p < 0.05); 9 of them above the companion gene sets. Core loop (without PER1, PER2, NR1D1): 9 of 14. Own states two-dimensional in 8 of 9 (per-compartment iota).
+   inf:B_plasma: not detected (C -0.11, p 0.422); excluded: a clock of >= 1.5 global units (2.91 x brain cortex, 1.41 x lung, 0.83 x liver)
+   inf:T: not detected (C 0.16, p 0.102); excluded: a clock of >= 0.5 global units (0.97 x brain cortex, 0.47 x lung, 0.28 x liver)
+   non:B_plasma: not detected (C -0.36, p 0.789); excluded: a clock of >= 1 global units (1.94 x brain cortex, 0.94 x lung, 0.56 x liver)
+   non:T: not detected (C -0.21, p 0.552); excluded: a clock of >= 1 global units (1.94 x brain cortex, 0.94 x lung, 0.56 x liver)
+   non:myeloid: not detected (C -0.15, p 0.462); excluded: a clock of >= 2 global units (3.88 x brain cortex, 1.89 x lung, 1.11 x liver)
+   Shared state: iota 0.58 (90 % 0.46-0.73; a clock at this design 0.66, a line 1): two-dimensional (turns like a clock).
+
+2. Shared time: gate passes (pairing p 0.000999, clock shape p 0.000999, 72 donors).
+   Against companion gene sets: pairing z 66.0 vs 95th percentile matched 14.5, responsive 21.1: clock-specific.
+
+4. Power note (labels permuted once within strata and persons; no estimate is read; detectable at 80 % power against the label-permutation null and the gene-set families):
+   inf:B_plasma vs non:B_plasma [host (joint model): no power note (bootstrap intervals only)]
+   inf:T vs non:T [host (joint model): no power note (bootstrap intervals only)]
+   inf:endothelial vs non:endothelial [host (joint model): no power note (bootstrap intervals only)]
+   inf:epithelial vs non:epithelial [host (joint model): no power note (bootstrap intervals only)]
+   inf:fibroblast vs non:fibroblast [host (joint model): no power note (bootstrap intervals only)]
+   inf:mural vs non:mural [host (joint model): no power note (bootstrap intervals only)]
+   inf:myeloid vs non:myeloid [host (joint model): no power note (bootstrap intervals only)]
+
+Flags (all rows in flags.csv):
+   [anchors] no anchors: the host is fitted on every compartment, so a compartment's own noise enters its host
+   [anchors] anchors without a detected pattern dropped: ['inf:B_plasma', 'inf:T', 'non:B_plasma', 'non:T', 'non:myeloid']
+
+Not testable at this design (stated, not flagged):
+   - in-plane clock shape under windowed sampling (no untimed test sees it; A460)
+
+Units: bounds in global units (the average GTEx clock); per-tissue sizes: clocksync.waveform.reference_sizes().

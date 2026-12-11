@@ -85,8 +85,33 @@ def _taurus_samples() -> pd.DataFrame:
     return s.set_index("resection")
 
 
-def _taurus(donors, genes):
+def _taurus_genome(donors):
+    """(o, X sparse, names): the A45 groups (obs of `pseudobulk.h5ad`) with every gene of `pseudobulk_all.h5ad` (same rows, checked)."""
+    import anndata as ad
+    import scipy.sparse as sp
+    from clocksync.genes import canonical
+    o = ad.read_h5ad(TAURUS / "pseudobulk.h5ad", backed="r").obs.copy()
+    a = ad.read_h5ad(TAURUS / "pseudobulk_all.h5ad")
+    same = (o.donor_id.to_numpy() == a.obs.donor_id.to_numpy()) & (o.cell_type.to_numpy() == a.obs.cell_type.to_numpy())
+    if not same.all() or not (o.n_cells.to_numpy() == a.obs.n_cells.to_numpy()).all():
+        raise ValueError("pseudobulk_all.h5ad rows differ from pseudobulk.h5ad")
+    names = np.array([canonical(g) for g in a.var_names.astype(str)])
+    first = np.flatnonzero(~pd.Index(names).duplicated())
+    X = sp.csr_matrix(a.X).astype(np.float64)[:, first]
+    if donors is not None:
+        sel = np.flatnonzero(o.donor_id.astype(str).isin([str(d) for d in donors]).to_numpy())
+        o, X = o.iloc[sel], X[sel]
+    return o, X, names[first]
+
+
+def _taurus(donors, genes, genome=False):
     sm = _taurus_samples()
+    if genome:  # all genes: groups summed from the sparse matrix (`genes` unused)
+        o, X, names = _taurus_genome(donors)
+        F = O.groups(O.Spec(TAURUS, "taurus", "gut", TAURUS_CLASSES), read=(o, pd.DataFrame(index=range(len(o)))))
+        pb = C.sum_groups_sparse(F, X, names, sm.index, 20, None)
+        pb["stratum"] = pb.resection.map(sm.site).astype(str)
+        return pb, sm
     o, X = C.read(TAURUS, genes, donors)  # genes="scored": the rebuild in immune_damping/ibd/TAURUS
     F = O.groups(O.Spec(TAURUS, "taurus", "gut", TAURUS_CLASSES), read=(o, X))
     pb = C.donor_table(F, sm.index, 20, stratum=None)
@@ -146,11 +171,12 @@ def _masld_patients(root=MASLD_ROOT) -> pd.DataFrame:
     return pt
 
 
-def _masld(donors, genes, root=MASLD_ROOT):
+def _masld(donors, genes, root=MASLD_ROOT, sub="pseudobulk"):
+    """`sub`: group pseudobulk folder of each study (`pseudobulk_genome`: every gene, columns shared by the four studies)."""
     pt = _masld_patients(root)
     parts = []
     for study, ds in STUDIES:
-        path = root / study / "pseudobulk"
+        path = root / study / sub
         q = pt[pt.study == study]
         smp = pd.Series(q.index, index=f"{ds}:" + q["sample"].astype(str))
         sl = None
@@ -159,12 +185,18 @@ def _masld(donors, genes, root=MASLD_ROOT):
             if not sl:
                 continue
         o, X = C.read(path, genes, sl)
+        if sub != "pseudobulk":  # duplicated canonical symbols keep their first column
+            X = X.loc[:, ~X.columns.duplicated()]
         F = O.groups(O.Spec(path, ds, "liver", MASLD), read=(o, X))
         F = F[F.resection.isin(smp.index)].copy()
         F["resection"] = F.resection.map(smp).to_numpy()
         tb = C.donor_table(F, q.index, 20, stratum=None)
         tb["stratum"] = study
         parts.append(tb)
+    if sub != "pseudobulk":  # genes annotated in every study (zero-count genes are dropped by the caller)
+        head = ["resection", "compartment", "n_cells", "depth", "stratum"]
+        common = [c for c in parts[0].columns if c not in head and all(c in p.columns for p in parts[1:])]
+        parts = [p[head + common] for p in parts]
     return pd.concat(parts, ignore_index=True), pt
 
 
@@ -174,15 +206,15 @@ def _split(name: str):
     return base, ("scored" if name.endswith("_scored") else "clock")
 
 
-def build(name: str, donors=None, genes=None):
-    """`donors`: slice (ids after the dataset prefix: Census donor ids; TAURUS samples; MASLD: `<study>:...` keys' second part)."""
+def build(name: str, donors=None, genes=None, genome: bool = False, sub="pseudobulk"):
+    """`sub`: MASLD group pseudobulk folder (`pseudobulk_genome`: all-gene twin, with `genes="all"`). `donors`: slice (ids after the dataset prefix: Census donor ids; TAURUS samples; MASLD: `<study>:...` keys' second part)."""
     base, g = _split(name)
     genes = g if genes is None else genes
     if base in ("kong_cd", "periodontitis"):
         pb, d, lab, dis = _census(base, donors, genes)
         return O.finish(pb, d, {base: lab.rename(base), "disease_label": dis.rename("disease_label")}, cols=("age", "sex", "disease"))
     if base == "taurus":
-        pb, sm = _taurus(donors, genes)
+        pb, sm = _taurus(donors, genes, genome)
         pb = C.standard(pb)
         cols = [c for c in sm.columns if c not in ("sample",)]
         lab = pd.Series(np.where(sm.inflammation == "Healthy", "control", "case"), index=sm.index)
@@ -197,7 +229,7 @@ def build(name: str, donors=None, genes=None):
         d = pt.reindex(pb.donor.unique()).rename_axis("donor")
         d["arm"] = d.arm_d1
         return pb, d
-    pb, pt = _masld(donors, genes)
+    pb, pt = _masld(donors, genes, sub=sub)
     pb = C.standard(pb)
     d = pt.reindex(pb.donor.unique()).rename_axis("donor")
     return pb, d

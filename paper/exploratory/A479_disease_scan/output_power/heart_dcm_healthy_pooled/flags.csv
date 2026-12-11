@@ -1,0 +1,4 @@
+,stage,compartment,flag,message
+0,anchors,,anchors dropped,anchors without a detected pattern dropped: ['heart:mesothelial']
+1,shared,,shared time not clock-specific,"the gate's pairing z (18.0) does not exceed the companion gene sets (matched 47.2, responsive 33.6): a programme shared by non-clock genes may pass the gate"
+2,resampling,,failed replicates,172 of 200 bootstrap replicates of heart:adipocyte failed (86%); the intervals are conditional on the replicates that did not fail

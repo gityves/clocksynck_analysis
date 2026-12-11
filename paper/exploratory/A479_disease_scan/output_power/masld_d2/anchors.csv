@@ -1,0 +1,10 @@
+compartment,family,source,anchor,excluded,check
+liver:B,lymphocyte,name,False,"cell type: lymphocyte (ontology, substring rule)",
+liver:cholangiocyte,epithelial,name,True,,
+liver:endothelial,endothelial,name,True,,
+liver:hepatocyte,parenchyma,name,True,,
+liver:lymphocyte,lymphocyte,name,False,"cell type: lymphocyte (ontology, substring rule)",
+liver:macrophage,myeloid,name,True,,
+liver:neutrophil,myeloid,name,False,,
+liver:plasma,lymphocyte,name,False,"cell type: lymphocyte (ontology, substring rule, learned tokens)",
+liver:stellate,fibroblast_stromal,name,True,,

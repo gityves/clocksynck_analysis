@@ -1,0 +1,32 @@
+clocksync compass (paper mode; sampling hospital hours; waveform global)
+  input: pseudobulk table: 626 rows
+  anchors: liver:cholangiocyte, liver:endothelial, liver:hepatocyte, liver:macrophage, liver:stellate (exclusion (not a CNS dataset: tissue 'liver'): 6 of 9 compartments, 3 expected-detached excluded)
+
+1. Pattern: 6 of 9 compartments clock-shaped (signed coherence C, BH-adjusted p < 0.05); 6 of them above the companion gene sets. Core loop (without PER1, PER2, NR1D1): 6 of 9. Own states two-dimensional in 4 of 6 (per-compartment iota).
+   liver:B: not detected (C 0.26, p 0.134); excluded: a clock of >= 2 global units (3.88 x brain cortex, 1.89 x lung, 1.11 x liver)
+   liver:lymphocyte: not detected (C 0.13, p 0.112); excluded: a clock of >= 0.75 global units (1.46 x brain cortex, 0.71 x lung, 0.42 x liver)
+   liver:neutrophil: not detected (C 0.30, p 0.195); nothing excluded: even a clock of 2 global units is missed at this design (donors or depth)
+   Shared state: iota 0.32 (90 % 0.23-0.55; a clock at this design 0.66, a line 1): two-dimensional (turns like a clock).
+
+2. Shared time: gate passes (pairing p 0.000999, clock shape p 0.000999, 110 donors).
+   Against companion gene sets: pairing z 33.8 vs 95th percentile matched 10.6, responsive 17.2: clock-specific.
+
+4. Power note (labels permuted once within strata and persons; no estimate is read; detectable at 80 % power against the label-permutation null and the gene-set families):
+   exposure fibrosis_stage (trend per unit, detectable at 80 %):
+   liver:B                      [exploratory] coupling 7.34e-07  volume 0.599  noise 3.11e-16  offset 1.53
+   liver:cholangiocyte          [exploratory] coupling 0.164  volume 0.294  noise 0.787  offset 0.949
+   liver:endothelial            [exploratory] coupling 0.122  volume 0.147  noise 1.04  offset 0.415
+   liver:hepatocyte             [exploratory] coupling 0.141  volume 0.12  noise 0.461  offset 0.577
+   liver:lymphocyte             [exploratory] coupling 0.328  volume 0.42  noise 1.4  offset 1.57
+   liver:macrophage             [exploratory] coupling 0.184  volume 0.166  noise 0.837  offset 0.857
+   liver:plasma                 [exploratory] coupling 1.75e-05  volume 0.799  noise 4.88e-06  offset 5.72
+   liver:stellate               [exploratory] coupling 0.0623  volume 0.126  noise 3.34  offset 0.477
+
+Flags (all rows in flags.csv):
+   [input] the table's `stratum` column is used (4 strata: one intercept per stratum, permutations within strata); drop the column to pool them
+   [anchors] anchors without a detected pattern dropped: ['liver:neutrophil']
+
+Not testable at this design (stated, not flagged):
+   - in-plane clock shape under windowed sampling (no untimed test sees it; A460)
+
+Units: bounds in global units (the average GTEx clock); per-tissue sizes: clocksync.waveform.reference_sizes().

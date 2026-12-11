@@ -1,0 +1,77 @@
+{
+ "mode": "paper",
+ "sampling": "hospital hours",
+ "waveform": "global",
+ "levels": [
+  "reference",
+  "inflamed"
+ ],
+ "controls": [],
+ "margins": {
+  "coupling": 0.1,
+  "volume": [
+   0.8,
+   1.25
+  ],
+  "offset_h": 1.0,
+  "noise": 1.5
+ },
+ "power_only": true,
+ "l1_perm": 2000,
+ "bound_rep": 100,
+ "bound_perm": 200,
+ "gate_perm": 1000,
+ "gate_bound_rep": 50,
+ "gate_bound_perm": 200,
+ "fit_boot": 200,
+ "perm": 1000,
+ "boot": 200,
+ "iota_boot": 1000,
+ "bracket": null,
+ "bracket_perm": 500,
+ "rho_perm": 200,
+ "drop_boot": 500,
+ "gene_sets": 200,
+ "gene_set_perm": 100,
+ "halvings": 20,
+ "shape_null": 30,
+ "shape_null_perm": 500,
+ "contamination_rep": 10,
+ "gene_set_stat": "moments",
+ "match_caliper": null,
+ "persons": {
+  "units": 34,
+  "persons": 17
+ },
+ "arm_gates": {
+  "reference": {
+   "clock_share": 0.62773638640668,
+   "p_pairing": 0.000999000999000999,
+   "p_acrophase": 0.000999000999000999,
+   "n_donors": 17,
+   "passes": true
+  },
+  "inflamed": {
+   "clock_share": 0.40636241573598664,
+   "p_pairing": 0.000999000999000999,
+   "p_acrophase": 0.001998001998001998,
+   "n_donors": 17,
+   "passes": true
+  }
+ },
+ "n_compared": {
+  "reference": 17,
+  "inflamed": 17
+ },
+ "arm_noise": {
+  "reference": {
+   "gene_noise_share": 0.10929117884563133,
+   "median_depth": 1740960.0
+  },
+  "inflamed": {
+   "gene_noise_share": 0.015608292649878933,
+   "median_depth": 1455560.5
+  }
+ },
+ "anchor_rule": "exclusion (not a CNS dataset: tissue 'gut'): 6 of 8 compartments, 2 expected-detached excluded"
+}

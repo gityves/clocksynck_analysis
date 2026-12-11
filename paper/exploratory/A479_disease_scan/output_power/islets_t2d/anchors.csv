@@ -1,0 +1,10 @@
+compartment,family,source,anchor,excluded,unrecognised,check
+islet:PP,other,unrecognised,True,,True,
+islet:acinar,epithelial,name,True,,False,
+islet:alpha,parenchyma,name,True,,False,
+islet:beta,parenchyma,name,True,,False,
+islet:delta,parenchyma,name,True,,False,
+islet:ductal,epithelial,name,True,,False,
+islet:endothelial,endothelial,name,False,,False,
+islet:immune,other,unrecognised,False,,True,
+islet:stellate,fibroblast_stromal,name,True,,False,

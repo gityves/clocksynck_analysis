@@ -1,0 +1,40 @@
+clocksync compass (paper mode; sampling hospital hours; waveform global)
+  input: pseudobulk table: 1963 rows
+  anchors: ileum:colonocyte, ileum:endothelial, ileum:enterocyte, ileum:myeloid, ileum:secretory, ileum:stem, ileum:stromal (exclusion (not a CNS dataset: tissue 'gut'): 7 of 10 compartments, 3 expected-detached excluded)
+
+1. Pattern: 7 of 10 compartments clock-shaped (signed coherence C, BH-adjusted p < 0.05); 7 of them above the companion gene sets. Core loop (without PER1, PER2, NR1D1): 7 of 10. Own states two-dimensional in 5 of 7 (per-compartment iota).
+   ileum:B: not detected (C -0.02, p 0.162); excluded: a clock of >= 0.5 global units (0.97 x brain cortex, 0.47 x lung, 0.28 x liver)
+   ileum:T: not detected (C -0.24, p 0.721); excluded: a clock of >= 1 global units (1.94 x brain cortex, 0.94 x lung, 0.56 x liver)
+   ileum:plasma: not detected (C -0.14, p 0.29); excluded: a clock of >= 0.75 global units (1.46 x brain cortex, 0.71 x lung, 0.42 x liver)
+   Shared state: iota 0.58 (90 % 0.52-0.69; a clock at this design 0.66, a line 1): two-dimensional (turns like a clock).
+
+2. Shared time: gate passes (pairing p 0.000999, clock shape p 0.000999, 294 donors).
+   Against companion gene sets: pairing z 15.5 vs 95th percentile matched 9.9, responsive 18.7: not clock-specific (flagged).
+
+4. Power note (labels permuted once within strata and persons; no estimate is read; detectable at 80 % power against the label-permutation null and the gene-set families):
+   case vs control: 52 vs 52 donors compared
+   arm control: host-only gate passes (pairing p 0.000999, clock share 0.39)
+   arm case: host-only gate passes (pairing p 0.000999, clock share 0.33)
+   balance: {'age': (0.36, 0.0), 'sex': (0.096, 0.0)}
+   ileum:B                      [exploratory] |d*| >= 0.36 (no detachment detectable: beyond its coupling 0.08); amplitude x0.00 or x858.91; own noise x0.13 or x7.73; no shift detectable (limit beyond 12 h)
+   ileum:T                      [exploratory] |d*| >= 0.17 (no detachment detectable: beyond its coupling 0.00); amplitude x0.02 or x61.66; own noise x0.30 or x3.28; no shift detectable (limit beyond 12 h)
+   ileum:colonocyte             [exploratory] 
+   ileum:endothelial            [exploratory] |d*| >= 1.77; amplitude x0.02 or x64.44; own noise x0.02 or x56.57; no shift detectable (limit beyond 12 h)
+   ileum:enterocyte             [exploratory] |d*| >= 0.45; amplitude x0.50 or x2.01; own noise x0.25 or x4.08; |shift| >= 1.7 h
+   ileum:myeloid                [exploratory] |d*| >= 0.64 (no detachment detectable: beyond its coupling 0.24); amplitude x0.11 or x8.82; own noise x0.22 or x4.50; |shift| >= 8.3 h
+   ileum:plasma                 [exploratory] |d*| >= 0.13 (no detachment detectable: beyond its coupling 0.11); amplitude x0.01 or x128.51; own noise x0.18 or x5.50; no shift detectable (limit beyond 12 h)
+   ileum:secretory              [exploratory] |d*| >= 0.42; amplitude x0.48 or x2.10; own noise x0.33 or x3.01; |shift| >= 2.2 h
+   ileum:stem                   [exploratory] |d*| >= 0.55; amplitude x0.48 or x2.06; own noise x0.25 or x3.93; |shift| >= 1.8 h
+   ileum:stromal                [exploratory] |d*| >= 0.81 (no detachment detectable: beyond its coupling 0.56); amplitude x0.08 or x11.88; own noise x0.16 or x6.23; |shift| >= 6.9 h
+   shared rhythm                detectable (80 %) +-0.978
+   own noise                    detectable (80 %) +-0.847
+   coupling (d*)                detectable (80 %) +-0.110
+   offsets (joint)              detectable (80 %) RMS scatter 16.48 h
+
+Flags (all rows in flags.csv):
+   [shared] the gate's pairing z (15.5) does not exceed the companion gene sets (matched 9.9, responsive 18.7): a programme shared by non-clock genes may pass the gate
+
+Not testable at this design (stated, not flagged):
+   - in-plane clock shape under windowed sampling (no untimed test sees it; A460)
+
+Units: bounds in global units (the average GTEx clock); per-tissue sizes: clocksync.waveform.reference_sizes().

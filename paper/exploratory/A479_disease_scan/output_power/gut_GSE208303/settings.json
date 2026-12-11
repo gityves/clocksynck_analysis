@@ -1,0 +1,40 @@
+{
+ "mode": "paper",
+ "sampling": "hospital hours",
+ "waveform": "global",
+ "levels": null,
+ "controls": [],
+ "margins": {
+  "coupling": 0.1,
+  "volume": [
+   0.8,
+   1.25
+  ],
+  "offset_h": 1.0,
+  "noise": 1.5
+ },
+ "power_only": true,
+ "l1_perm": 2000,
+ "bound_rep": 100,
+ "bound_perm": 200,
+ "gate_perm": 1000,
+ "gate_bound_rep": 50,
+ "gate_bound_perm": 200,
+ "fit_boot": 200,
+ "perm": 1000,
+ "boot": 200,
+ "iota_boot": 1000,
+ "bracket": null,
+ "bracket_perm": 500,
+ "rho_perm": 200,
+ "drop_boot": 500,
+ "gene_sets": 200,
+ "gene_set_perm": 100,
+ "halvings": 20,
+ "shape_null": 30,
+ "shape_null_perm": 500,
+ "contamination_rep": 10,
+ "gene_set_stat": "moments",
+ "match_caliper": null,
+ "anchor_rule": "free host (all compartments)"
+}

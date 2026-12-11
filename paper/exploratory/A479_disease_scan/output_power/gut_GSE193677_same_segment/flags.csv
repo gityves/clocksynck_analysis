@@ -1,0 +1,4 @@
+,stage,compartment,flag,message
+0,input,,arrays,array values carry technical noise in psi and compress amplitudes: compare within a platform
+1,anchors,,free host,"no anchors: the host is fitted on every compartment, so a compartment's own noise enters its host"
+2,shared,,shared time not clock-specific,"the gate's pairing z (3.7) does not exceed the companion gene sets (matched 7.8, responsive 1.4): a programme shared by non-clock genes may pass the gate"

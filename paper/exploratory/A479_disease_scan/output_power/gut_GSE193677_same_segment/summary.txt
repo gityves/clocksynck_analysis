@@ -1,0 +1,23 @@
+clocksync compass (paper mode; sampling hospital hours; waveform global)
+  input: bulk: 62 libraries x 24,401 genes -> 62 pseudobulks
+  input: 62 libraries: log2 values turned into pseudo-counts (30 M x 2^x / sum)
+  anchors: lesional, nonlesional (free host (all compartments))
+
+1. Pattern: 2 of 2 compartments clock-shaped (signed coherence C, BH-adjusted p < 0.05); 2 of them above the companion gene sets. Core loop (without PER1, PER2, NR1D1): 2 of 2. Own states two-dimensional in 2 of 2 (per-compartment iota).
+   Shared state: iota 0.67 (90 % 0.38-0.94; a clock at this design 0.66, a line 1): two-dimensional (turns like a clock).
+
+2. Shared time: gate passes (pairing p 0.012, clock shape p 0.000999, 31 donors).
+   Against companion gene sets: pairing z 3.7 vs 95th percentile matched 7.8, responsive 1.4: not clock-specific (flagged).
+
+4. Power note (labels permuted once within strata and persons; no estimate is read; detectable at 80 % power against the label-permutation null and the gene-set families):
+   lesional vs nonlesional [paired (log values)]: 31 pairs, offset detectable +-1.97 h
+
+Flags (all rows in flags.csv):
+   [input] array values carry technical noise in psi and compress amplitudes: compare within a platform
+   [anchors] no anchors: the host is fitted on every compartment, so a compartment's own noise enters its host
+   [shared] the gate's pairing z (3.7) does not exceed the companion gene sets (matched 7.8, responsive 1.4): a programme shared by non-clock genes may pass the gate
+
+Not testable at this design (stated, not flagged):
+   - in-plane clock shape under windowed sampling (no untimed test sees it; A460)
+
+Units: bounds in global units (the average GTEx clock); per-tissue sizes: clocksync.waveform.reference_sizes().

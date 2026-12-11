@@ -1,0 +1,3 @@
+,stage,compartment,flag,message
+0,shared,,shared time not clock-specific,"the gate's pairing z (12.8) does not exceed the companion gene sets (matched 13.8, responsive 10.8): a programme shared by non-clock genes may pass the gate"
+1,resampling,,failed replicates,88 of 200 bootstrap replicates of ileum:colonocyte failed (44%); the intervals are conditional on the replicates that did not fail

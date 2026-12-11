@@ -1,0 +1,38 @@
+clocksync compass (paper mode; sampling hospital hours; waveform global)
+  input: pseudobulk table: 680 rows
+  anchors: gut:endothelial, gut:fibroblast, gut:myeloid (exclusion (not a CNS dataset: tissue 'gut'): 5 of 7 compartments, 2 expected-detached excluded)
+
+1. Pattern: 2 of 7 compartments clock-shaped (signed coherence C, BH-adjusted p < 0.05); 2 of them above the companion gene sets. Core loop (without PER1, PER2, NR1D1): 3 of 7. Own states two-dimensional in 1 of 2 (per-compartment iota).
+   gut:B_plasma: not detected (C -0.29, p 0.642); excluded: a clock of >= 1.5 global units (2.91 x brain cortex, 1.41 x lung, 0.83 x liver)
+   gut:T: not detected (C 0.10, p 0.174); excluded: a clock of >= 1.5 global units (2.91 x brain cortex, 1.41 x lung, 0.83 x liver)
+   gut:endothelial: not detected (C 0.26, p 0.069); excluded: a clock of >= 0.5 global units (0.97 x brain cortex, 0.47 x lung, 0.28 x liver)
+   gut:mural: not detected (C 0.33, p 0.045); excluded: a clock of >= 0.1 global units (0.19 x brain cortex, 0.09 x lung, 0.06 x liver)
+   gut:myeloid: not detected (C -0.18, p 0.493); excluded: a clock of >= 1.5 global units (2.91 x brain cortex, 1.41 x lung, 0.83 x liver)
+   Shared state: iota 0.47 (90 % 0.40-0.96; a clock at this design 0.66, a line 1): two-dimensional (turns like a clock).
+
+2. Shared time: gate passes (pairing p 0.000999, clock shape p 0.018, 100 donors).
+   Against companion gene sets: pairing z 13.1 vs 95th percentile matched 31.1, responsive 26.2: not clock-specific (flagged).
+
+4. Power note (labels permuted once within strata and persons; no estimate is read; detectable at 80 % power against the label-permutation null and the gene-set families):
+   Inflamed vs Non_Inflamed: 42 vs 58 donors compared (persons 21 for 100 units)
+   arm Non_Inflamed: host-only gate passes (pairing p 0.018, clock share 0.12)
+   arm Inflamed: host-only gate passes (pairing p 0.029, clock share 0.12)
+   gut:B_plasma                 not estimable: host-only gate failed in Inflamed (p_pairing 0.739, p_acrophase 0.713)
+   gut:T                        not estimable: host-only gate failed in Inflamed (p_pairing 0.739, p_acrophase 0.713)
+   gut:endothelial              not estimable: host-only gate failed in Inflamed (p_pairing 0.739, p_acrophase 0.713)
+   gut:epithelial               not estimable: host-only gate failed in Inflamed (p_pairing 0.739, p_acrophase 0.713)
+   gut:fibroblast               not estimable: host-only gate failed in Inflamed (p_pairing 0.739, p_acrophase 0.713)
+   gut:mural                    not estimable: host-only gate failed in Inflamed (p_pairing 0.739, p_acrophase 0.713)
+   gut:myeloid                  not estimable: host-only gate failed in Inflamed (p_pairing 0.739, p_acrophase 0.713)
+
+Flags (all rows in flags.csv):
+   [input] the table's `stratum` column is used (31 strata: one intercept per stratum, permutations within strata); drop the column to pool them
+   [input] 100 donors are sampling units of 21 persons: permutations keep a person's units together and the contrast bootstrap draws persons; the gate, the stage-3 intervals, the core-loop bootstrap and the paired route treat units as independent; stage 5, the arrangement, the organ order and the timed body-wide amplitude are not read
+   [anchors] anchors without a detected pattern kept (fewer than 3 would remain): ['gut:endothelial', 'gut:mural', 'gut:myeloid']; the gate decides whether they share a clock
+   [anchors] anchors sharing no rotation with another anchor dropped: ['gut:epithelial', 'gut:mural']
+   [shared] the gate's pairing z (13.1) does not exceed the companion gene sets (matched 31.1, responsive 26.2): a programme shared by non-clock genes may pass the gate
+
+Not testable at this design (stated, not flagged):
+   - in-plane clock shape under windowed sampling (no untimed test sees it; A460)
+
+Units: bounds in global units (the average GTEx clock); per-tissue sizes: clocksync.waveform.reference_sizes().

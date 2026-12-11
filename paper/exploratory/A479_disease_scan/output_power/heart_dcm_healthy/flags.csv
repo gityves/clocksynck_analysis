@@ -1,0 +1,5 @@
+,stage,compartment,flag,message
+0,anchors,,anchors dropped,"anchors without a detected pattern dropped: ['heart:adipocyte', 'heart:mast']"
+1,shared,,shared time not clock-specific,"the gate's pairing z (34.0) does not exceed the companion gene sets (matched 49.7, responsive 37.9): a programme shared by non-clock genes may pass the gate"
+2,resampling,,failed replicates,36 of 200 bootstrap replicates of heart:lymphocyte failed (18%); the intervals are conditional on the replicates that did not fail
+3,resampling,,failed replicates,42 of 200 bootstrap replicates of heart:neuron failed (21%); the intervals are conditional on the replicates that did not fail

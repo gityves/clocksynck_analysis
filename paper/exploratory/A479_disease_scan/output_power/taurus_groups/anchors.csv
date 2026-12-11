@@ -1,0 +1,8 @@
+compartment,family,source,anchor,excluded,check
+gut:B_plasma,lymphocyte,name,False,"cell type: lymphocyte (ontology, substring rule, learned tokens)",
+gut:T,lymphocyte,name,False,"cell type: lymphocyte (ontology, substring rule, learned tokens)",
+gut:endothelial,endothelial,name,True,,
+gut:epithelial,epithelial,name,True,,
+gut:fibroblast,fibroblast_stromal,name,True,,
+gut:mural,mural,name,True,,
+gut:myeloid,myeloid,name,False,,

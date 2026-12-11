@@ -1,0 +1,35 @@
+clocksync compass (paper mode; sampling hospital hours; waveform global)
+  input: pseudobulk table: 286 rows
+  anchors: endometrium:endothelial, endometrium:epithelial, endometrium:stromal (exclusion (not a CNS dataset: tissue 'endometrium'): 4 of 5 compartments, 1 expected-detached excluded)
+
+1. Pattern: 3 of 5 compartments clock-shaped (signed coherence C, BH-adjusted p < 0.05); 3 of them above the companion gene sets. Core loop (without PER1, PER2, NR1D1): 3 of 5. Own states two-dimensional in 3 of 3 (per-compartment iota).
+   endometrium:lymphocyte: not detected (C -0.48, p 0.871); excluded: a clock of >= 2 global units (3.88 x brain cortex, 1.89 x lung, 1.11 x liver)
+   endometrium:myeloid: not detected (C -0.13, p 0.428); excluded: a clock of >= 2 global units (3.88 x brain cortex, 1.89 x lung, 1.11 x liver)
+   Shared state: iota 0.37 (90 % 0.31-0.72; a clock at this design 0.66, a line 1): two-dimensional (turns like a clock).
+
+2. Shared time: gate passes (pairing p 0.000999, clock shape p 0.000999, 60 donors).
+   Against companion gene sets: pairing z 14.9 vs 95th percentile matched 15.6, responsive 31.4: not clock-specific (flagged).
+
+4. Power note (labels permuted once within strata and persons; no estimate is read; detectable at 80 % power against the label-permutation null and the gene-set families):
+   case vs control: 35 vs 25 donors compared
+   arm control: host-only gate passes (pairing p 0.004, clock share 0.29)
+   arm case: host-only gate passes (pairing p 0.000999, clock share 0.43)
+   endometrium:endothelial      [exploratory] |d*| >= 0.72 (no detachment detectable: beyond its coupling 0.32); amplitude x0.10 or x10.31; own noise x0.24 or x4.13; |shift| >= 8.3 h
+   endometrium:epithelial       [exploratory] |d*| >= 0.48 (no detachment detectable: beyond its coupling 0.10); amplitude x0.03 or x29.83; own noise x0.15 or x6.61; no shift detectable (limit beyond 12 h)
+   endometrium:lymphocyte       non-estimable (both at boundary)
+   endometrium:myeloid          [exploratory] |d*| >= 0.80 (no detachment detectable: beyond its coupling 0.27); amplitude x0.03 or x34.09; own noise x0.39 or x2.56; no shift detectable (limit beyond 12 h)
+   endometrium:stromal          [exploratory] |d*| >= 0.74 (no detachment detectable: beyond its coupling 0.30); amplitude x0.12 or x8.54; own noise x0.27 or x3.77; |shift| >= 5.9 h
+   shared rhythm                detectable (80 %) +-2.284
+   own noise                    detectable (80 %) +-0.727
+   coupling (d*)                detectable (80 %) +-0.397
+   offsets (joint)              detectable (80 %) RMS scatter 18.95 h
+
+Flags (all rows in flags.csv):
+   [input] the table's `stratum` column is used (3 strata: one intercept per stratum, permutations within strata); drop the column to pool them
+   [anchors] anchors without a detected pattern dropped: ['endometrium:myeloid']
+   [shared] the gate's pairing z (14.9) does not exceed the companion gene sets (matched 15.6, responsive 31.4): a programme shared by non-clock genes may pass the gate
+
+Not testable at this design (stated, not flagged):
+   - in-plane clock shape under windowed sampling (no untimed test sees it; A460)
+
+Units: bounds in global units (the average GTEx clock); per-tissue sizes: clocksync.waveform.reference_sizes().

@@ -1,0 +1,6 @@
+,stage,compartment,flag,message
+0,input,,stratum from the table,"the table's `stratum` column is used (2 strata: one intercept per stratum, permutations within strata); drop the column to pool them"
+1,anchors,,names not recognised,"anchors whose names no rule reads: ['islet:PP', 'islet:immune']; names alone catch about 3 in 4 expected-detached author labels (A474): pass any that are lymphoid, malignant, erythroid, platelet or lymphatic as exclude=[...]"
+2,anchors,,anchors dropped,"anchors without a detected pattern dropped: ['islet:endothelial', 'islet:immune']"
+3,shared,,shared time not clock-specific,"the gate's pairing z (14.1) does not exceed the companion gene sets (matched 8.4, responsive 27.3): a programme shared by non-clock genes may pass the gate"
+4,resampling,,failed replicates,23 of 200 bootstrap replicates of islet:PP failed (12%); the intervals are conditional on the replicates that did not fail

@@ -16295,3 +16295,105 @@ believing the permutations made C2's shape null slow; the time was the core-loop
 replicate costs 11 s at 20 permutations and 14 s at 200. Timing and precision of 200 vs 500 are measured on the C2
 design (`scripts/shape_null_perm.py`: the same 30 simulated data sets at both counts, each count also on a second
 permutation stream to measure its Monte Carlo noise). The A478 runs used 200; no A478 readout uses the shape null.
+
+## A479 (2026-12-11, user: "Follow the instructions on this paper/docs/prompts/compass_disease_scan_2026-12-11.md. The point is to go a bit more in-depth for these diseases", then, before launch: register, commit and score without a checkpoint (design table left for review; anything changed after scoring is post hoc, label E); depth = all axes on every class with a shared time, subgroups, replications (ia_crohn, GSE266616 gate only), exposure routes; build the genome-wide heart tables; port the lung-fibrosis T-cell panel in tier 2; MASLD coupling descriptive if the healthy-like arm's pairing does not beat the gene sets; IBDverse anchors left to `auto`; Crohn's primary = inflamed vs healthy, uninflamed vs healthy secondary; **power note BLIND** (compass `power_only=True`: per-arm gates on the true arms, detection limits on labels permuted once; no estimate computed); **NOT BLIND** as listed per dataset below (source `exploratory/A479_disease_scan/output/prior_readouts.md`)): which diseases read so far only with the A17 anchored model give a decidable, clock-specific answer on compass?
+
+**Inputs (no statistic; `output/inventory.csv`).** Genome-wide twins built for this scan, each checked against its
+clock-gene table on the 14 clock genes (maximum difference 0 on all common rows; rows, n_cells, depth, strata equal):
+`ibd_ileum_genome` (2,433 rows), `taurus_genome` (1,471), `endometrium_genome` (286), `masld_pooled_genome` (765, four
+studies; 23 rows of 4 patients without a D2 label beyond the legacy table), `heart_dcm_genome` (469),
+`heart_myocarditis_genome` (292), `heart_dcm_healthy_genome` (683; two Census pulls, PROVENANCE with sha256 in
+`$SCCC_DATA/atlas_wg/{reichart2022_dcm,heart_myocarditis}`), and the first stored builds of `islets_genome` (285 common
+rows), `kidney_sc_genome` (489), `lung_natri_genome` (1,027), `hlca_fibrotic_genome` (1,958 common rows; 645 extra rows
+from the A4 lung rules, INDEX note) and `ibd_gse266616` (clock genes, 85 biopsies). Responsive genes expressed: 27-28
+in every genome table (>= 14: the standard responsive family, no broad pool). Ileum (IBDverse) anchors under `auto`
+are three epithelial sub-states (enterocyte, secretory, stem) plus colonocyte, myeloid, stromal and endothelial
+(the last two sparse): an anchor host built mostly from one lineage (the A478 p23 limit), so "beyond gene sets" is
+hard to clear there and a flagged gate is a design limit, not a weak clock (healthy-arm pairing z 12.8 vs matched 13.8
+in the power run). Liver (MASLD) anchors span five lineages (one hepatocyte class, no zones): the p23 caveat does not
+apply.
+
+**Power note (BLIND; `output/power.csv`, `output_power/<design>/`).** Limits at 80 % power from compass, rescaled from
+the exploratory level to the scan's Holm level alpha = 0.05 / 6 by (z_{1-a'/2} + z_0.8) / (z_{1-a/2} + z_0.8).
+Yardsticks (project positive controls): coupling |d*| <= 0.32 (C1), volume log variance ratio <= 0.63 (E1),
+offset <= 1.0 h (psoriatic core-loop delay). Per-arm gates pass in every group design except HLCA fibrotic (control
+arm fails: p 0.048, clock share 0.04, n 48); detection limits are larger than every yardstick except:
+
+| # | design | target, axis | limit (Holm level) | blind status | label if called |
+|---|---|---|---|---|---|
+| P1 | Crohn's inflamed ileum vs healthy (IBDverse, 65 vs 65 after matching on age, sex) | stem, coupling d* | 0.295 | blind (A153 not estimable; A14 free-host stroma only) | C |
+| P2 | TAURUS inflamed vs non-inflamed biopsies of one endoscopy (42 vs 58 biopsies, 21 patients) | endothelial, coupling d* | 0.126 | partly seen (A45 arm couplings; A420 endothelial loudness vs IFN-gamma) | R |
+| P3 | TAURUS | mural, coupling d* | 0.268 | partly seen (A45) | R |
+| P4 | TAURUS | mural, offset | 0.88 h | blind (non-epithelial offsets never computed) | C |
+| P5 | TAURUS | fibroblast, offset | 0.97 h | blind | C |
+| P6 | bulk gut pairs, inflamed vs non-inflamed, pooled | core-loop paired offset | 14-gene pooled limit 0.62 h (four series; the core loop is noisier, reported) | blind (A55 / A82 14-gene and core-minus-cue only; grep finds no core-loop paired offset) | C |
+
+Not powered for any yardstick (descriptive, all axes): Crohn's uninflamed and all-Crohn's vs healthy (secondary;
+all-Crohn's 117 vs 117 matched reaches secretory / stem d* 0.22-0.23, amplitude limit 0.56-0.60, but the user chose
+inflamed vs healthy as primary), ia_crohn (11 vs 11 after matching; paediatric donors, age missing in 29 of 61),
+heart DCM (50 vs 12: the v2 assay holds controls only, so only the 10x v3 stratum crosses the arms), myocarditis (11
+vs 11 matched), DCM vs healthy cross-study (50 vs 10 on the shared assay; a pooled-assay variant 35 vs 35 matched, assay
+and study confounded with the arm, D only), MASLD D2 (44 vs 62; best d* limit 0.49) and fibrosis trend (per stage:
+volume 0.12-0.15, coupling 0.06-0.16; the yardsticks over F0-F4 need 0.068 and 0.08), CKD (KPMP only, 37 vs 8: UMICH
+holds controls only), T2D islets (14 vs 14), endometriosis (35 vs 25), atopic skin lesional / non-lesional (42 / 35 vs
+20), lung fibrosis HLCA (control-arm gate fails: uninformative) and Natri (gate rerun after the arm-gate fix below),
+TAURUS per-class absolute pairs (offset limits 1.05-1.32 h endothelial / mural / fibroblast; epithelial 5.5 h; gate
+fails for myeloid, T, B/plasma), TAURUS inflammation-score trend.
+
+**Body-wide d* is not a primary.** Compass's body coupling is the median d* over all estimable compartments,
+lymphocytes included; their d* sits at 0 with a tight null, so its narrow limits (0.085-0.19) partly reflect
+compartments without a shared time. Reported as secondary; question to the user (QUESTIONS.md).
+
+**Calls.** Public API only: `cs.compass(..., mode="paper", seed=0)`, outputs in `output/<design>/` (`to_dir`), the
+primaries passed as `declared`. A primary is called when its Holm-adjusted p over P1-P6 (raw p: `p_star` for coupling,
+`p_offset` for offsets; P6: two-sided normal p of the pooled estimate) is < 0.05 and it beats its specificity companion:
+- gene-set companions (moments) on the same permutations (`beats_gene_sets_<axis>`); P6: the pooled |z| must exceed the
+  inverse-variance-weighted mean of the series' 14-gene offset gene-set z95 (matched and responsive); otherwise
+  "not clock-specific" (not an effect);
+- no `controls` compartment: inflamed mucosa offers no compartment expected unchanged (stated, not chosen after data);
+- P6 core loop vs 14 genes follows the CLAUDE.md gene-drop rule: a 14-gene shift without a core-loop shift reads "not
+  decided: precision or the removed genes" unless the paired difference excludes 0.
+Equivalence: a primary whose 95 % interval lies inside +-yardstick "excludes a knockout-sized change" (coupling 0.32,
+offset 1.0 h).
+
+**Secondary and descriptive (user's depth choices).** Every design's compass run reads all axes on every compartment
+with a shared time (exploratory tier, compass BH), the body statistics, and the pattern / gate words; subgroups:
+Crohn's uninflamed (secondary), all-Crohn's, CD and UC separately in GSE179285 / GSE193677 / GSE66407, same-segment
+pairs, per-series rows, DCM vs myocarditis, MASLD per study (if a pooled test fails); replications: ia_crohn (panel:
+off-plane control only), GSE266616 gate only (reported from the power run: both arm gates pass, p 0.000999); exposure
+routes: TAURUS inflammation score (within the endoscopy-restricted biopsies), MASLD fibrosis stage (numeric map fixed
+in `scan.py`: F0-1 = 0.5, F0-2 (not MASH) = 1, F2-3 = 2.5, cirrhosis = 4; living-donor controls excluded); lung-fibrosis
+T-cell panel: lung T relative amplitude (volume) in HLCA and Natri with the fibroblast row as companion, descriptive
+(A98 NOT BLIND). Calls outside P1-P6 are E (exploratory) or D (descriptive design).
+
+**Covariates.** Age and sex matched where present (compass `covariates`); any covariate above SMD 0.1 after matching
+reruns with `match_caliper=0.2`, both reported (A478 E1 rule). MASLD (age missing in 90 of 106) and HLCA (age, sex
+missing in 76 of 97) run without covariates (stated as a limit). Procurement is stratified: crossing strata only
+(heart assay, HLCA study, CKD source); the explant vs donor difference of the heart and lung and the
+cross-study DCM vs healthy contrast stay confounded (descriptive).
+
+**Changes from the prompt before any estimate (design, not results).** (1) TAURUS: stratum = gut site, not endoscopy:
+per-endoscopy intercepts remove the shared hour of its biopsies (power run: clock share 0.12, permuted-arm gate
+failed); `person="patient"` keeps the permutations within a patient. With the site stratum the gate is clock-specific
+(pairing z 89.8 vs matched 43.9). (2) The A53 per-class paired companion is one two-compartment run per class (the
+joint-model route has no power note). (3) Heart designs keep only strata holding both arms. (4) HLCA: no covariates
+(matching left 3 vs 3).
+
+**Software (bug fixes, each with a test, full suite 217 passed; no default changed).** clocksync eaeb7b1: the arm noise
+share of an arm below `min_donors` is unreadable (NaN), not a crash. c55dbca: each arm's host-only gate uses the
+anchors present in that arm (>= min_donors) and names the missing ones (Natri: basal in 2 control lungs made the
+control gate an error).
+
+**Blind status (from the earlier analyses).** NOT BLIND: IBDverse A14 free-host coupling, A23 all-Crohn's offsets
+(enterocyte -0.50 h, secretory -1.06 h, myeloid -1.78 h); ia_crohn A153 / A165 all axes, A23 epithelium; gut pairs
+A55 14-gene offset -0.35 h and variance, A82 core-minus-cue; TAURUS A45 couplings, A53 amplitude ratios, A230
+epithelial offset / d* / z2 / psi, A420 endothelial loudness; GSE266616 A230 host-only gate (8 patients, failed);
+heart, CKD, islets, endometriosis, atopic skin, lung (A153 / A165 all estimable rows; A98 T |z|; A347 bulk AD offsets);
+MASLD A38 / A43 / A44 coupling, A167 and the D1 / D2 secondary tables. BLIND: every gene-set companion of a disease
+contrast (except A230's pseudo-clock sets and A347 / A451 skin), every core-loop readout outside skin, the IBDverse
+anchored contrasts, TAURUS non-epithelial offsets and own noise.
+
+**Outputs.** `output/report.csv` (design x target x axis: estimate, interval, p, Holm p for P1-P6, detectable change,
+companion thresholds, verdict word, label C / R / D / E), `output/friction.csv`, `QUESTIONS.md`, the design table
+`output/design_table.md`; entry in results_preliminary.md with numbers from report.csv only.
+Code: `exploratory/A479_disease_scan/scripts/` (`scan.py`, `power.py`, `report.py`, `lane.sh`, builders).

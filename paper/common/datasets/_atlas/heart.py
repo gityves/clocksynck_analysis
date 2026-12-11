@@ -42,46 +42,60 @@ def _lv(o):
     return o.tissue.astype(str).to_numpy() == LV
 
 
-def spec_global() -> O.Spec:
-    return O.Spec(C.ATLAS / "heart_global", "heart_global", "heart", CLASSES, keep=_lv, suspension=True,
+def spec_global(root=None) -> O.Spec:
+    """`root`: folder of the group pseudobulks (default `C.ATLAS`; `C.ATLAS_WG` for the all-gene twins)."""
+    return O.Spec((C.ATLAS if root is None else root) / "heart_global", "heart_global", "heart", CLASSES, keep=_lv, suspension=True,
                   post=lambda F: F[F.batch.str.endswith("|nucleus")])
 
 
-def spec_disease(ds: str) -> O.Spec:
-    return O.Spec(C.ATLAS / ds, ds, "heart", CLASSES, keep=_lv)
+def spec_disease(ds: str, root=None) -> O.Spec:
+    return O.Spec((C.ATLAS if root is None else root) / ds, ds, "heart", CLASSES, keep=_lv)
 
 
-def _global_table(donors, genes, min_donors):
-    F = O.groups(spec_global(), donors, genes)
-    return O.table(F, F.resection.unique(), 20, min_donors=min_donors)
+def _table(spec, keep, donors, genes, min_donors, root):
+    """Donor x compartment table of `spec`; with `root` (genome-wide group pseudobulks, sparse) every gene is summed."""
+    if root is None:
+        F = O.groups(spec, donors, genes)
+        return O.table(F, F.resection.unique() if keep is None else keep, 20, min_donors=min_donors)
+    o, X, names = C.read_sparse(spec.path, donors)
+    F = O.groups(spec, donors, read=(o, pd.DataFrame(index=range(len(o)))))
+    return C.sum_groups_sparse(F, X, names, F.resection.unique() if keep is None else keep, 20, "batch", min_donors)
 
 
-def _disease_table(ds, case, donors, genes):
-    d = C.census_donors(C.ATLAS / ds, ds)
+def _global_table(donors, genes, min_donors, root=None):
+    return _table(spec_global(root), None, donors, genes, min_donors, root)
+
+
+def _disease_table(ds, case, donors, genes, root=None):
+    d = C.census_donors((C.ATLAS if root is None else root) / ds, ds)
     lab = O.labels_from(d, "disease", ["normal"], [case])
     if donors is not None:
         lab = lab[lab.index.isin([f"{ds}:{x}" for x in donors])]
-    return d, lab, O.table(O.groups(spec_disease(ds), donors, genes), lab.index, 20)
+    return d, lab, _table(spec_disease(ds, root), lab.index, donors, genes, None, root)
 
 
-def build(name: str, donors=None, genes="clock"):
+def build(name: str, donors=None, genes="clock", root=None):
+    """`root=C.ATLAS_WG` builds the genome-wide twin (every gene, same rows) from the all-gene group pseudobulks."""
+    if root is not None and genes != "all":
+        raise ValueError("a genome-wide root needs genes='all'")
+    base = C.ATLAS if root is None else root
     if name == "heart_global":
-        pb = _global_table(donors, genes, None if donors is not None else 20)
-        d = C.census_donors(C.ATLAS / "heart_global", "heart_global")
+        pb = _global_table(donors, genes, None if donors is not None else 20, root)
+        d = C.census_donors(base / "heart_global", "heart_global")
         return O.finish(pb, d, {"healthy": pd.Series(True, index=pb.resection.unique())})
     if name in DISEASE:
         ds, case, tag = DISEASE[name]
-        d, lab, pb = _disease_table(ds, case, donors, genes)
+        d, lab, pb = _disease_table(ds, case, donors, genes, root)
         return O.finish(pb, d, {tag: lab.rename(tag)})
     if name == "heart_dcm_healthy":
         ds, case, _ = DISEASE["heart_dcm"]
-        d, lab, pbd = _disease_table(ds, case, donors, genes)
+        d, lab, pbd = _disease_table(ds, case, donors, genes, root)
         pbd = pbd[pbd.resection.isin(lab.index[lab == "case"])]
         pbd["stratum"] = ds + "|" + pbd.stratum
-        pbh = _global_table(donors, genes, None)
+        pbh = _global_table(donors, genes, None, root)
         pbh["stratum"] = "heart_global|" + pbh.stratum
         pb = pd.concat([pbd, pbh], ignore_index=True)
-        dh = C.census_donors(C.ATLAS / "heart_global", "heart_global")
+        dh = C.census_donors(base / "heart_global", "heart_global")
         dd = pd.concat([d, dh])
         grp = pd.concat([pd.Series("case", index=pbd.resection.unique()), pd.Series("control", index=pbh.resection.unique())])
         return O.finish(pb, dd, {"dcm_healthy": grp.rename("dcm_healthy")})

@@ -1,0 +1,11 @@
+compartment,family,source,anchor,excluded,check
+ileum:B,lymphocyte,name,False,"cell type: lymphocyte (ontology, substring rule)",
+ileum:T,lymphocyte,name,False,"cell type: lymphocyte (ontology, substring rule, learned tokens)",
+ileum:colonocyte,epithelial,name,True,,
+ileum:endothelial,endothelial,name,True,,
+ileum:enterocyte,epithelial,name,True,,
+ileum:myeloid,myeloid,name,True,,
+ileum:plasma,lymphocyte,name,False,"cell type: lymphocyte (ontology, substring rule, learned tokens)",
+ileum:secretory,epithelial,name,True,,
+ileum:stem,epithelial,name,True,,
+ileum:stromal,fibroblast_stromal,name,True,,

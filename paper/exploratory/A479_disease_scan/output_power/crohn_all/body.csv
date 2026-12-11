@@ -1,0 +1,6 @@
+,n_compartments,mde
+shared rhythm,10,0.6419063623748459
+own noise,10,0.4042619601581289
+coupling (d*),10,0.08476191497501144
+offsets (joint),10,17.763262594751723
+amplitude (spread-free),10,

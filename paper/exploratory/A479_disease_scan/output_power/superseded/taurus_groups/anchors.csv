@@ -1,0 +1,8 @@
+compartment,family,source,anchor,excluded,check
+gut:B_plasma,lymphocyte,name,False,"cell type: lymphocyte (ontology, substring rule, learned tokens)",
+gut:T,lymphocyte,name,False,"cell type: lymphocyte (ontology, substring rule, learned tokens)",
+gut:endothelial,endothelial,name,True,,no clock-shaped pattern
+gut:epithelial,epithelial,name,False,,no rotation edge with another anchor
+gut:fibroblast,fibroblast_stromal,name,True,,
+gut:mural,mural,name,False,,no clock-shaped pattern; no rotation edge with another anchor
+gut:myeloid,myeloid,name,True,,no clock-shaped pattern

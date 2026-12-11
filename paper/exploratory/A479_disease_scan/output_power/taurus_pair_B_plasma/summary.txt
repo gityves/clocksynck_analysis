@@ -1,0 +1,24 @@
+clocksync compass (paper mode; sampling hospital hours; waveform global)
+  input: pseudobulk table: 103 rows
+  anchors: inf:B_plasma, non:B_plasma (free host (all compartments))
+
+1. Pattern: 0 of 2 compartments clock-shaped (signed coherence C, BH-adjusted p < 0.05); 0 of them above the companion gene sets. Core loop (without PER1, PER2, NR1D1): 0 of 2.
+   inf:B_plasma: not detected (C -0.11, p 0.422); excluded: a clock of >= 1.5 global units (2.91 x brain cortex, 1.41 x lung, 0.83 x liver)
+   non:B_plasma: not detected (C -0.36, p 0.772); excluded: a clock of >= 1 global units (1.94 x brain cortex, 0.94 x lung, 0.56 x liver)
+   Shared state: iota 0.85 (90 % 0.46-2.13; a clock at this design 0.66, a line 1): undecided (a line not excluded).
+
+2. Shared time: gate fails (pairing p 0.107, clock shape p 0.229, 72 donors).
+   Not observable here; excluded: a shared clock of >= 1.5 global units (2.91 x brain cortex, 1.41 x lung, 0.83 x liver). Nothing further is estimated (a failed gate is not a loss).
+
+4. Power note (labels permuted once within strata and persons; no estimate is read; detectable at 80 % power against the label-permutation null and the gene-set families):
+   inf:B_plasma vs non:B_plasma [paired]
+
+Flags (all rows in flags.csv):
+   [anchors] no anchors: the host is fitted on every compartment, so a compartment's own noise enters its host
+   [anchors] anchors without a detected pattern kept (fewer than 3 would remain): ['inf:B_plasma', 'non:B_plasma']; the gate decides whether they share a clock
+
+Not testable at this design (stated, not flagged):
+   - in-plane clock shape under windowed sampling (no untimed test sees it; A460)
+   - a line (one non-clock axis) vs a narrowly sampled clock: iota cannot tell them apart here
+
+Units: bounds in global units (the average GTEx clock); per-tissue sizes: clocksync.waveform.reference_sizes().

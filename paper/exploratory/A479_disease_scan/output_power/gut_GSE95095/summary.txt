@@ -1,0 +1,25 @@
+clocksync compass (paper mode; sampling hospital hours; waveform global)
+  input: bulk: 48 libraries x 20,819 genes -> 48 pseudobulks
+  input: 48 libraries: log2 values turned into pseudo-counts (30 M x 2^x / sum)
+  anchors: lesional, nonlesional (free host (all compartments))
+
+1. Pattern: 0 of 2 compartments clock-shaped (signed coherence C, BH-adjusted p < 0.05); 0 of them above the companion gene sets. Core loop (without PER1, PER2, NR1D1): 0 of 2.
+   lesional: not detected (C -0.14, p 0.494); nothing excluded: even a clock of 2 global units is missed at this design (donors or depth)
+   nonlesional: not detected (C -0.40, p 0.794); excluded: a clock of >= 2 global units (3.88 x brain cortex, 1.89 x lung, 1.11 x liver)
+   Shared state: iota 0.75 (90 % 0.30-0.99; a clock at this design 0.66, a line 1): two-dimensional (turns like a clock).
+
+2. Shared time: gate fails (pairing p 0.0549, clock shape p 0.0759, 24 donors).
+   Not observable here; excluded: a shared clock of >= 1.5 global units (2.91 x brain cortex, 1.41 x lung, 0.83 x liver). Nothing further is estimated (a failed gate is not a loss).
+
+4. Power note (labels permuted once within strata and persons; no estimate is read; detectable at 80 % power against the label-permutation null and the gene-set families):
+   lesional vs nonlesional [paired (log values)]
+
+Flags (all rows in flags.csv):
+   [input] array values carry technical noise in psi and compress amplitudes: compare within a platform
+   [anchors] no anchors: the host is fitted on every compartment, so a compartment's own noise enters its host
+   [anchors] anchors without a detected pattern kept (fewer than 3 would remain): ['lesional', 'nonlesional']; the gate decides whether they share a clock
+
+Not testable at this design (stated, not flagged):
+   - in-plane clock shape under windowed sampling (no untimed test sees it; A460)
+
+Units: bounds in global units (the average GTEx clock); per-tissue sizes: clocksync.waveform.reference_sizes().

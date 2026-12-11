@@ -1,0 +1,4 @@
+,stage,compartment,flag,message
+0,input,,stratum from the table,"the table's `stratum` column is used (3 strata: one intercept per stratum, permutations within strata); drop the column to pool them"
+1,anchors,,anchors dropped,anchors without a detected pattern dropped: ['endometrium:myeloid']
+2,shared,,shared time not clock-specific,"the gate's pairing z (14.9) does not exceed the companion gene sets (matched 15.6, responsive 31.4): a programme shared by non-clock genes may pass the gate"

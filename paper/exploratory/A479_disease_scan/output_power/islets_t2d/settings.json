@@ -1,0 +1,83 @@
+{
+ "mode": "paper",
+ "sampling": "hospital hours",
+ "waveform": "global",
+ "levels": [
+  "control",
+  "case"
+ ],
+ "controls": [],
+ "margins": {
+  "coupling": 0.1,
+  "volume": [
+   0.8,
+   1.25
+  ],
+  "offset_h": 1.0,
+  "noise": 1.5
+ },
+ "power_only": true,
+ "l1_perm": 2000,
+ "bound_rep": 100,
+ "bound_perm": 200,
+ "gate_perm": 1000,
+ "gate_bound_rep": 50,
+ "gate_bound_perm": 200,
+ "fit_boot": 200,
+ "perm": 1000,
+ "boot": 200,
+ "iota_boot": 1000,
+ "bracket": null,
+ "bracket_perm": 500,
+ "rho_perm": 200,
+ "drop_boot": 500,
+ "gene_sets": 200,
+ "gene_set_perm": 100,
+ "halvings": 20,
+ "shape_null": 30,
+ "shape_null_perm": 500,
+ "contamination_rep": 10,
+ "gene_set_stat": "moments",
+ "match_caliper": null,
+ "balance": {
+  "age": [
+   0.44,
+   0.467
+  ],
+  "sex": [
+   0.118,
+   0.0
+  ]
+ },
+ "arm_gates": {
+  "control": {
+   "clock_share": 0.3183577534026373,
+   "p_pairing": 0.000999000999000999,
+   "p_acrophase": 0.000999000999000999,
+   "n_donors": 14,
+   "passes": true
+  },
+  "case": {
+   "clock_share": 0.18764021768209949,
+   "p_pairing": 0.000999000999000999,
+   "p_acrophase": 0.000999000999000999,
+   "n_donors": 14,
+   "passes": true
+  }
+ },
+ "n_compared": {
+  "control": 14,
+  "case": 14
+ },
+ "arm_noise": {
+  "control": {
+   "gene_noise_share": 0.5904359057000581,
+   "median_depth": 3732198.0
+  },
+  "case": {
+   "gene_noise_share": 0.5432323791987924,
+   "median_depth": 3867095.5
+  }
+ },
+ "anchor_rule": "exclusion (not a CNS dataset: tissue 'pancreas'): 9 of 9 compartments, 0 expected-detached excluded"
+}

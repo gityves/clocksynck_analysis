@@ -1,0 +1,42 @@
+clocksync compass (paper mode; sampling hospital hours; waveform global)
+  input: pseudobulk table: 526 rows
+  anchors: skin:endothelial, skin:fibroblast, skin:keratinocyte, skin:pericyte (exclusion (not a CNS dataset: tissue 'skin'): 7 of 10 compartments, 3 expected-detached excluded)
+
+1. Pattern: 4 of 10 compartments clock-shaped (signed coherence C, BH-adjusted p < 0.05). Core loop (without PER1, PER2, NR1D1): 4 of 10. Own states two-dimensional in 4 of 4 (per-compartment iota).
+   skin:B_plasma: not detected (C -0.05, p 0.507); nothing excluded: even a clock of 2 global units is missed at this design (donors or depth)
+   skin:NK: not detected (C 0.14, p 0.196); excluded: a clock of >= 2 global units (3.88 x brain cortex, 1.89 x lung, 1.11 x liver)
+   skin:T: not detected (C -0.05, p 0.321); excluded: a clock of >= 2 global units (3.88 x brain cortex, 1.89 x lung, 1.11 x liver)
+   skin:mast: not detected (C 0.04, p 0.243); excluded: a clock of >= 2 global units (3.88 x brain cortex, 1.89 x lung, 1.11 x liver)
+   skin:melanocyte: not detected (C -0.02, p 0.377); excluded: a clock of >= 2 global units (3.88 x brain cortex, 1.89 x lung, 1.11 x liver)
+   skin:myeloid: not detected (C 0.09, p 0.184); excluded: a clock of >= 2 global units (3.88 x brain cortex, 1.89 x lung, 1.11 x liver)
+   Shared state: iota 0.12 (90 % 0.10-0.46; a clock at this design 0.66, a line 1): two-dimensional (turns like a clock).
+
+2. Shared time: gate passes (pairing p 0.000999, clock shape p 0.011, 62 donors).
+
+4. Power note (labels permuted once within strata and persons; no estimate is read; detectable at 80 % power against the label-permutation null and the gene-set families):
+   case vs control: 42 vs 20 donors compared
+   arm control: host-only gate passes (pairing p 0.000999, clock share 0.45)
+   arm case: host-only gate passes (pairing p 0.000999, clock share 0.52)
+   skin:B_plasma                [exploratory] 
+   skin:NK                      [exploratory] |d*| >= 1.03 (no detachment detectable: beyond its coupling 0.00); amplitude x0.00 or x1968.69; own noise x0.29 or x3.47; no shift detectable (limit beyond 12 h)
+   skin:T                       [exploratory] |d*| >= 0.85 (no detachment detectable: beyond its coupling 0.04); amplitude x0.05 or x20.77; own noise x0.19 or x5.13; no shift detectable (limit beyond 12 h)
+   skin:endothelial             [exploratory] |d*| >= 0.55; amplitude x0.39 or x2.57; own noise x0.21 or x4.87; |shift| >= 6.2 h
+   skin:fibroblast              [exploratory] |d*| >= 0.60; amplitude x0.50 or x2.02; own noise x0.22 or x4.60; |shift| >= 2.5 h
+   skin:keratinocyte            [exploratory] |d*| >= 0.63 (no detachment detectable: beyond its coupling 0.58); amplitude x0.13 or x7.70; own noise x0.29 or x3.45; |shift| >= 11.6 h
+   skin:mast                    [exploratory] |d*| >= 1.07 (no detachment detectable: beyond its coupling 0.00); amplitude x0.01 or x85.65; own noise x0.36 or x2.77; no shift detectable (limit beyond 12 h)
+   skin:melanocyte              [exploratory] |d*| >= 1.10 (no detachment detectable: beyond its coupling 0.11); amplitude x0.01 or x84.11; own noise x0.05 or x19.44; no shift detectable (limit beyond 12 h)
+   skin:myeloid                 [exploratory] |d*| >= 0.85 (no detachment detectable: beyond its coupling 0.31); amplitude x0.08 or x12.90; own noise x0.17 or x5.84; no shift detectable (limit beyond 12 h)
+   skin:pericyte                [exploratory] |d*| >= 0.68; amplitude x0.46 or x2.18; own noise x0.15 or x6.69; |shift| >= 4.1 h
+   shared rhythm                detectable (80 %) +-2.891
+   own noise                    detectable (80 %) +-0.630
+   coupling (d*)                detectable (80 %) +-0.243
+   offsets (joint)              detectable (80 %) RMS scatter 10.87 h
+
+Flags (all rows in flags.csv):
+   [input] gene-set companions: genome-wide counts not given; stage-4 calls are checked against the off-plane planes of the clock genes only
+   [anchors] anchors without a detected pattern dropped: ['skin:mast', 'skin:melanocyte', 'skin:myeloid']
+
+Not testable at this design (stated, not flagged):
+   - in-plane clock shape under windowed sampling (no untimed test sees it; A460)
+
+Units: bounds in global units (the average GTEx clock); per-tissue sizes: clocksync.waveform.reference_sizes().

@@ -1,0 +1,59 @@
+clocksync compass (paper mode; sampling hospital hours; waveform global)
+  input: pseudobulk table: 562 rows
+  anchors: ileum:endothelial, ileum:fibroblast_stromal, ileum:macrophage_DC, ileum:mural_smooth_muscle (exclusion (not a CNS dataset: tissue 'gut'): 9 of 17 compartments, 8 expected-detached excluded)
+
+1. Pattern: 4 of 17 compartments clock-shaped (signed coherence C, BH-adjusted p < 0.05). Core loop (without PER1, PER2, NR1D1): 5 of 17. Own states two-dimensional in 1 of 4 (per-compartment iota).
+   ileum:B: not detected (C -0.34, p 0.688); nothing excluded: even a clock of 2 global units is missed at this design (donors or depth)
+   ileum:CD4_T: not detected (C 0.11, p 0.246); nothing excluded: even a clock of 2 global units is missed at this design (donors or depth)
+   ileum:CD8_T: not detected (C 0.09, p 0.274); nothing excluded: even a clock of 2 global units is missed at this design (donors or depth)
+   ileum:ILC: not detected (C 0.22, p 0.162); nothing excluded: even a clock of 2 global units is missed at this design (donors or depth)
+   ileum:NK: not detected (C -0.29, p 0.713); nothing excluded: even a clock of 2 global units is missed at this design (donors or depth)
+   ileum:T_other: not detected (C 0.23, p 0.104); excluded: a clock of >= 2 global units (3.88 x brain cortex, 1.89 x lung, 1.11 x liver)
+   ileum:Treg: not detected (C 0.26, p 0.11); nothing excluded: even a clock of 2 global units is missed at this design (donors or depth)
+   ileum:epithelial: not detected (C 0.41, p 0.041); excluded: a clock of >= 0.1 global units (0.19 x brain cortex, 0.09 x lung, 0.06 x liver)
+   ileum:glia_neuron: not detected (C 0.07, p 0.375); excluded: a clock of >= 1.5 global units (2.91 x brain cortex, 1.41 x lung, 0.83 x liver)
+   ileum:mast: not detected (C -0.07, p 0.519); nothing excluded: even a clock of 2 global units is missed at this design (donors or depth)
+   ileum:monocyte: not detected (C 0.33, p 0.104); nothing excluded: even a clock of 2 global units is missed at this design (donors or depth)
+   ileum:plasma: not detected (C -0.28, p 0.687); nothing excluded: even a clock of 2 global units is missed at this design (donors or depth)
+   ileum:progenitor: not detected (C 0.29, p 0.107); excluded: a clock of >= 2 global units (3.88 x brain cortex, 1.89 x lung, 1.11 x liver)
+   Shared state: iota 0.73 (90 % 0.58-0.93; a clock at this design 0.66, a line 1): two-dimensional (turns like a clock).
+
+2. Shared time: gate passes (pairing p 0.000999, clock shape p 0.013, 61 donors).
+
+4. Power note (labels permuted once within strata and persons; no estimate is read; detectable at 80 % power against the label-permutation null and the gene-set families):
+   case vs control: 11 vs 11 donors compared
+   arm control: host-only gate passes (pairing p 0.019, clock share 0.37)
+   arm case: host-only gate passes (pairing p 0.000999, clock share 0.34)
+   balance: {'age': (0.305, 0.294), 'sex': (0.5, 0.0)}
+   ileum:B                      [exploratory] |d*| >= 1.22 (no detachment detectable: beyond its coupling 0.00); amplitude x0.00 or x84639.04; own noise x0.03 or x39.49; no shift detectable (limit beyond 12 h)
+   ileum:CD4_T                  [exploratory] |d*| >= 0.69 (no detachment detectable: beyond its coupling 0.05); amplitude x0.01 or x67.86; own noise x0.07 or x15.31; no shift detectable (limit beyond 12 h)
+   ileum:CD8_T                  [exploratory] |d*| >= 0.76 (no detachment detectable: beyond its coupling 0.11); amplitude x0.02 or x57.82; own noise x0.04 or x25.31; no shift detectable (limit beyond 12 h)
+   ileum:ILC                    [exploratory] 
+   ileum:NK                     non-estimable (both at boundary)
+   ileum:T_other                [exploratory] |d*| >= 0.81 (no detachment detectable: beyond its coupling 0.00); amplitude x0.02 or x64.35; own noise x0.03 or x31.11; no shift detectable (limit beyond 12 h)
+   ileum:Treg                   non-estimable (both at boundary)
+   ileum:endothelial            non-estimable (both at boundary)
+   ileum:epithelial             [exploratory] |d*| >= 1.29 (no detachment detectable: beyond its coupling 0.18); amplitude x0.00 or x1425.57; own noise x0.00 or x1222.62; no shift detectable (limit beyond 12 h)
+   ileum:fibroblast_stromal     [exploratory] |d*| >= 1.10 (no detachment detectable: beyond its coupling 0.57); amplitude x0.12 or x8.69; own noise x0.06 or x16.06; |shift| >= 10.7 h
+   ileum:glia_neuron            [exploratory] 
+   ileum:macrophage_DC          [exploratory] |d*| >= 1.33 (no detachment detectable: beyond its coupling 0.32); amplitude x0.02 or x53.98; own noise x0.03 or x29.43; no shift detectable (limit beyond 12 h)
+   ileum:mast                   [exploratory] 
+   ileum:monocyte               [exploratory] 
+   ileum:mural_smooth_muscle    [exploratory] 
+   ileum:plasma                 non-estimable (both at boundary)
+   ileum:progenitor             [exploratory] 
+   shared rhythm                detectable (80 %) +-2.826
+   own noise                    detectable (80 %) +-2.043
+   coupling (d*)                detectable (80 %) +-0.616
+   offsets (joint)              detectable (80 %) RMS scatter 8.46 h
+
+Flags (all rows in flags.csv):
+   [input] the table's `stratum` column is used (4 strata: one intercept per stratum, permutations within strata); drop the column to pool them
+   [input] gene-set companions: genome-wide counts not given; stage-4 calls are checked against the off-plane planes of the clock genes only
+   [anchors] anchors without a detected pattern dropped: ['ileum:epithelial', 'ileum:glia_neuron', 'ileum:mast', 'ileum:monocyte', 'ileum:progenitor']
+   [resampling] failed replicates: 7 compartments (, , , , , , )
+
+Not testable at this design (stated, not flagged):
+   - in-plane clock shape under windowed sampling (no untimed test sees it; A460)
+
+Units: bounds in global units (the average GTEx clock); per-tissue sizes: clocksync.waveform.reference_sizes().

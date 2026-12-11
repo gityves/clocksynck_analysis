@@ -1,0 +1,5 @@
+,stage,compartment,flag,message
+0,input,,stratum from the table,"the table's `stratum` column is used (2 strata: one intercept per stratum, permutations within strata); drop the column to pool them"
+1,input,,gene sets missing,gene-set companions: genome-wide counts not given; stage-4 calls are checked against the off-plane planes of the clock genes only
+2,input,,units of persons,"34 donors are sampling units of 17 persons: permutations keep a person's units together and the contrast bootstrap draws persons; the gate, the stage-3 intervals, the core-loop bootstrap and the paired route treat units as independent; stage 5, the arrangement, the organ order and the timed body-wide amplitude are not read"
+3,anchors,,anchors dropped,"anchors without a detected pattern dropped: ['gut:mast', 'gut:mural', 'gut:myeloid']"

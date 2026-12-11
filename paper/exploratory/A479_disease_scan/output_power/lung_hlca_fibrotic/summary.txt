@@ -1,0 +1,54 @@
+clocksync compass (paper mode; sampling hospital hours; waveform global)
+  input: pseudobulk table: 955 rows
+  anchors: lung:AT1, lung:AT2, lung:DC, lung:EC_venous, lung:basal, lung:fibroblast, lung:macrophage, lung:multiciliated, lung:secretory, lung:smooth_muscle (exclusion (not a CNS dataset: tissue 'lung'): 14 of 18 compartments, 4 expected-detached excluded)
+
+1. Pattern: 11 of 18 compartments clock-shaped (signed coherence C, BH-adjusted p < 0.05); 9 of them above the companion gene sets. Core loop (without PER1, PER2, NR1D1): 11 of 18. Own states two-dimensional in 3 of 11 (per-compartment iota).
+   lung:B: not detected (C 0.14, p 0.159); excluded: a clock of >= 2 global units (3.88 x brain cortex, 1.89 x lung, 1.11 x liver)
+   lung:EC_arterial: not detected (C -0.23, p 0.655); nothing excluded: even a clock of 2 global units is missed at this design (donors or depth)
+   lung:EC_capillary: not detected (C 0.31, p 0.115); excluded: a clock of >= 1.5 global units (2.91 x brain cortex, 1.41 x lung, 0.83 x liver)
+   lung:NK_ILC: not detected (C -0.24, p 0.632); excluded: a clock of >= 2 global units (3.88 x brain cortex, 1.89 x lung, 1.11 x liver)
+   lung:T: not detected (C 0.27, p 0.0865); excluded: a clock of >= 1.5 global units (2.91 x brain cortex, 1.41 x lung, 0.83 x liver)
+   lung:mast: not detected (C -0.19, p 0.595); nothing excluded: even a clock of 2 global units is missed at this design (donors or depth)
+   lung:monocyte: not detected (C 0.26, p 0.048); excluded: a clock of >= 0.75 global units (1.46 x brain cortex, 0.71 x lung, 0.42 x liver)
+   Shared state: iota 0.66 (90 % 0.59-0.79; a clock at this design 0.66, a line 1): two-dimensional (turns like a clock).
+
+2. Shared time: gate passes (pairing p 0.000999, clock shape p 0.000999, 97 donors).
+   Against companion gene sets: pairing z 15.1 vs 95th percentile matched 8.9, responsive 10.4: clock-specific.
+
+4. Power note (labels permuted once within strata and persons; no estimate is read; detectable at 80 % power against the label-permutation null and the gene-set families):
+   case vs control: 49 vs 48 donors compared
+   arm control: host-only gate fails (pairing p 0.048, clock share 0.04)
+   arm case: host-only gate passes (pairing p 0.031, clock share 0.23)
+   lung:AT1                     non-estimable (both at boundary)
+   lung:AT2                     [exploratory] |d*| >= 0.63; amplitude x0.32 or x3.10; own noise x0.14 or x7.03; |shift| >= 4.7 h
+   lung:B                       [exploratory] |d*| >= 0.35 (no detachment detectable: beyond its coupling 0.00); amplitude x0.04 or x27.88; own noise x0.33 or x3.03; no shift detectable (limit beyond 12 h)
+   lung:DC                      [exploratory] |d*| >= 0.54 (no detachment detectable: beyond its coupling 0.43); amplitude x0.12 or x8.21; own noise x0.33 or x3.01; |shift| >= 7.1 h
+   lung:EC_arterial             non-estimable (both at boundary)
+   lung:EC_capillary            [exploratory] |d*| >= 0.74 (no detachment detectable: beyond its coupling 0.38); amplitude x0.01 or x97.28; own noise x0.08 or x12.53; no shift detectable (limit beyond 12 h)
+   lung:EC_venous               [exploratory] |d*| >= 0.77; amplitude x0.11 or x9.34; own noise x0.19 or x5.18; |shift| >= 6.5 h
+   lung:NK_ILC                  [exploratory] |d*| >= 0.27 (no detachment detectable: beyond its coupling 0.00); amplitude x0.02 or x50.88; own noise x0.14 or x7.04; no shift detectable (limit beyond 12 h)
+   lung:T                       [exploratory] |d*| >= 0.42 (no detachment detectable: beyond its coupling 0.04); amplitude x0.03 or x32.29; own noise x0.30 or x3.29; no shift detectable (limit beyond 12 h)
+   lung:basal                   [exploratory] |d*| >= 1.00 (no detachment detectable: beyond its coupling 0.48); amplitude x0.02 or x51.35; own noise x0.09 or x11.60; |shift| >= 7.0 h
+   lung:fibroblast              [exploratory] |d*| >= 0.82 (no detachment detectable: beyond its coupling 0.68); amplitude x0.32 or x3.09; own noise x0.21 or x4.86; |shift| >= 4.8 h
+   lung:lymphatic_EC            [exploratory] |d*| >= 0.90 (no detachment detectable: beyond its coupling 0.18); amplitude x0.03 or x39.46; own noise x0.08 or x12.31; no shift detectable (limit beyond 12 h)
+   lung:macrophage              [exploratory] |d*| >= 0.70 (no detachment detectable: beyond its coupling 0.50); amplitude x0.24 or x4.23; own noise x0.31 or x3.18; |shift| >= 3.4 h
+   lung:mast                    non-estimable (both at boundary)
+   lung:monocyte                [exploratory] |d*| >= 0.61 (no detachment detectable: beyond its coupling 0.23); amplitude x0.02 or x49.73; own noise x0.26 or x3.81; |shift| >= 7.7 h
+   lung:multiciliated           [exploratory] |d*| >= 0.88 (no detachment detectable: beyond its coupling 0.60); amplitude x0.04 or x26.59; own noise x0.23 or x4.29; |shift| >= 7.1 h
+   lung:secretory               [exploratory] |d*| >= 0.67 (no detachment detectable: beyond its coupling 0.64); amplitude x0.22 or x4.62; own noise x0.12 or x8.11; |shift| >= 5.3 h
+   lung:smooth_muscle           [exploratory] |d*| >= 1.23 (no detachment detectable: beyond its coupling 0.48); amplitude x0.00 or x3763.57; own noise x0.01 or x79.76; no shift detectable (limit beyond 12 h)
+   shared rhythm                detectable (80 %) +-1.393
+   own noise                    detectable (80 %) +-0.590
+   coupling (d*)                detectable (80 %) +-0.150
+   offsets (joint)              detectable (80 %) RMS scatter 8.87 h
+
+Flags (all rows in flags.csv):
+   [input] the table's `stratum` column is used (4 strata: one intercept per stratum, permutations within strata); drop the column to pool them
+   [pattern] lung:DC: C does not exceed the companion gene sets (95th percentile): non-clock genes covary as much
+   [pattern] lung:smooth_muscle: C does not exceed the companion gene sets (95th percentile): non-clock genes covary as much
+   [anchors] anchors without a detected pattern dropped: ['lung:EC_arterial', 'lung:EC_capillary', 'lung:mast', 'lung:monocyte']
+
+Not testable at this design (stated, not flagged):
+   - in-plane clock shape under windowed sampling (no untimed test sees it; A460)
+
+Units: bounds in global units (the average GTEx clock); per-tissue sizes: clocksync.waveform.reference_sizes().
