@@ -67,3 +67,10 @@ seen, where, what was done (if anything), what needs a decision. Decided items a
     (matched / responsive) from fast mode's 20 sets, 0.32 / 0.49 from paper mode's 200; the "above gene sets" word
     flips. A 95th percentile from 20 draws rests on the top one or two. Should fast mode report "above gene sets"
     only as provisional (or with the rank, e.g. "beats 19 of 20"), or raise its set count for the pattern stage?
+16. **fixed (bug)** `Compass.summary()` on a paired run named a column the paired route does not write (`r_core`, the
+    core loop's log variance ratio is `log_var_ratio_core`): lesions GSE16134 and GSE57218 crashed while writing
+    summary.txt (tables already saved); rerun in ~2 min each. Test.
+17. **Memory at load (GSE151243).** The lesion series was killed at the 12 GB cap 12 s after start with 4 workers and
+    ran in 2 min with 1 worker: the workers each hold a copy of the array matrix. A typical user on a laptop would
+    hit this; should compass pass large inputs to workers by memory map (joblib does it above 1 MB for arrays, not
+    for DataFrames)?

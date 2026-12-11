@@ -16287,3 +16287,6 @@ Rows started between 23:58 and 00:22 used it while `timing.csv` names 4773712.
 (9) Bug fix (2026-12-11 00:37, clocksync ee4df91): `paired.projector` expanded a gene set that
 repeats genes (responsive sets on small pools) when given a table already subset to the set; stage 5 (moments
 person volume) crashed (p23 lung). The old code failed on every such set, so no value changes; p23 is rerun.
+(10) Bug fix (2026-12-11 01:02, clocksync d6f113b): `Compass.summary()` on a paired run named a column the paired
+route does not write; lesions GSE16134 and GSE57218 crashed while writing summary.txt and were rerun (identical
+analysis). GSE151243 was killed for memory at load (12 GB cap) and rerun with `--jobs 1` (CLAUDE.md rule).
