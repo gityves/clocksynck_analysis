@@ -74,3 +74,14 @@ seen, where, what was done (if anything), what needs a decision. Decided items a
     ran in 2 min with 1 worker: the workers each hold a copy of the array matrix. A typical user on a laptop would
     hit this; should compass pass large inputs to workers by memory map (joblib does it above 1 MB for arrays, not
     for DataFrames)?
+18. **E1 caliper companion (registered rerun, ischaemic-time SMD 0.38 after default matching).** With caliper 0.2
+    (45 donors per arm instead of 79; all SMD <= 0.04) the body shared rhythm keeps its size: -0.609
+    [-1.086, -0.133], p 0.012 (default -0.634 [-0.981, -0.287], p 0.001, "quieter"), but the verdict is "moves with
+    gene sets: not called" (detectable effect 1.40 vs 1.00 by default). Positive control passes on the default
+    run as registered; the matched companion is same-direction, same-size, underpowered against the gene sets.
+    How should the paper state E1: default with the companion beside it (CLAUDE.md covariate rule)?
+19. **Body table under moments shows thresholds that did not decide the call.** E1 default: |z| 3.58, printed
+    responsive_z95 4.78 and off_plane_z95 3.46, verdict "quieter". Under `gene_set_stat="moments"` the body state
+    comes from the moments control (its own statistic), while the z95 columns are those of the z-scale families. A
+    reader sees a call below a printed threshold. Should body.csv carry the moments statistic and its thresholds
+    (as stage 5 does: moment_leverage vs off_plane_q95 / responsive_q95) instead of, or beside, the z95?

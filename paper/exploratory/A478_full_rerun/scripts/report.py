@@ -149,6 +149,13 @@ def e1():
         if k in b.index:
             row("E1", f"body {k} (reported)", "", np.nan, b.loc[k, "estimate"], b.loc[k, "lo"], b.loc[k, "hi"],
                 call_new=b.loc[k, "verdict"], agrees="reported")
+    bc = table("e1_icu_timed_cal02", "body")
+    if bc is not None:  # the registered caliper companion (SMD > 0.1 after default matching)
+        x = bc.loc["shared rhythm"]
+        row("E1", "(a) caliper 0.2 companion: body shared rhythm", "", s.estimate, x.estimate, x.lo, x.hi,
+            call_old=s.verdict, call_new=x.verdict, agrees="reported",
+            note=f"p {x.p:.3g}; detectable {x.mde:.2f} (default {s.mde:.2f}); "
+                 f"n matched {settings('e1_icu_timed_cal02').get('n_matched', '')}")
     balance("e1_icu_timed", "E1")
 
 
