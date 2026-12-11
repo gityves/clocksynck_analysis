@@ -15,6 +15,12 @@ in "(unbalanced: <covariate>)"; 3.1 `body.csv` under moments carries `moment_z`,
 threshold); 3.2 stage 5 prints one scale and drops the empty `person_matched_q95`; 4.1 (diagnosis corrected below);
 5.1 README "Design limits" rewritten from A478. Tests in `tests/test_persons_power.py`.
 
+**Decided by the user (2026-12-11), not implemented yet:** 1.6 anchor filter on by default, power-based (an anchor
+class is used when stage 1 would detect a typical anchor clock at its donor count and depth); 2.1 fast mode prints
+the rank and marks the word provisional; 2.2 a responsive pool smaller than the clock panel switches to
+`responsive_broad`, flagged; 2.3 one seed per permutation for the organ order (rerun E6 once); 2.5 E1 = default run
+(marked unbalanced) with the caliper companion beside it; 4.2 detection bounds stop early. See A478 QUESTIONS.md.
+
 ## 1. Designs compass cannot express yet (found in the disease inventory)
 
 1. **Blind power note.**

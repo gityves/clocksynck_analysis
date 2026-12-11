@@ -100,3 +100,28 @@ seen, where, what was done (if anything), what needs a decision. Decided items a
     it is your call. A progress line between the clock and the gene sets is added (cosmetic). The raw D_rho the
     report compares (A475 decomposition 0.555) is another quantity than compass's `estimate_raw` (0.755); the
     registered corrected D_rho is identical (0.810).
+
+## Answers (user, 2026-12-11)
+
+- 9. **decided** Anchor filter on by default, without a fixed donor count: an anchor class is used only when stage 1
+  would detect a typical anchor clock at its own donor count and depth (detection bound against the class's GTEx
+  reference amplitude; blind to the observed pattern). Not implemented yet.
+- 10. **fixed** Stage 5 prints one scale (moment leverage vs the families); empty `person_matched_q95` dropped
+  (clocksync 5f3ad35).
+- 11. **decided** Detection bounds stop a size's replicates once 80 % is reached or out of reach; per-size rates are
+  printed with their replicate count. Not implemented yet.
+- 14. **decided** A responsive pool smaller than the clock panel switches to `responsive_broad`, flagged. Not
+  implemented yet.
+- 15. **decided** Fast mode prints the rank ("beats 19 of 20 sets") and marks the word provisional (paper mode
+  decides). Not implemented yet.
+- 17. **answered** Not the workers: `limit_threads(1)` set OMP_NUM_THREADS=1 before pyarrow loaded, and a one-thread
+  pyarrow pool read the 40 x 56k parquet with 13.1 GB instead of 0.82 GB. `limit_threads` keeps pyarrow >= 4 threads
+  (clocksync 5f3ad35).
+- 18. **decided** E1 is stated as the default run, whose word now carries "(unbalanced: ischaemic time)", with the
+  caliper companion beside it (same direction and size, underpowered against the gene sets).
+- 19. **fixed** body.csv under moments carries `moment_z`, `moment_off_q95`, `moment_responsive_q95` and the rule
+  (clocksync 5f3ad35).
+- 20. **fixed** Calls on a contrast left unbalanced by matching end in "(unbalanced: <covariate>)", per compartment and
+  body-wide (clocksync 5f3ad35, 3edc61e).
+- 21. **decided** One seed per permutation for the organ order (parallel over n_jobs); rerun E6 once and record the
+  new p (corrected D_rho unaffected). Not implemented yet.
