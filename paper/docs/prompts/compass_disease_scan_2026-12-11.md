@@ -60,11 +60,13 @@ Inventory of 2026-12-11; donor counts are from the current tables (`common.data.
      Build a genome-wide twin `taurus_genome` from `ibd/TAURUS/pseudobulk/pseudobulk_all.h5ad` (all genes, A45 class
      map), checked against `taurus` on the clock genes.
    - Design: biopsies of one endoscopy share the hour.
-     - Proposed primary: `groups` = inflammation, `stratum` = endoscopy (patient x timepoint). Permutations and
-       intercepts then stay within an endoscopy; restrict to endoscopies with both states.
+     - Proposed primary: `groups` = inflammation, `stratum` = endoscopy (patient x timepoint), `person` = patient
+       (clocksync after 2026-12-11: permutations keep a patient's biopsies together, the bootstrap draws patients).
+       Permutations and intercepts then stay within an endoscopy; restrict to endoscopies with both states.
      - Companion: the paired route per class (the A53 design, absolute rather than host-referenced).
      - Secondary: `exposure` = `inflammation_score` within endoscopy.
-     - Stage 5 does not apply (unit = biopsy).
+     - Stage 5 does not apply (unit = biopsy); with `person=` compass skips it, the organ order and the timed
+       amplitude itself and flags what still treats biopsies as independent (gate, stage-3 intervals, paired route).
    - NOT BLIND: A45 coupling (every class), A53 amplitude ratio, A230 epithelial offset, A420 endothelial loudness vs
      IFN-gamma. Blind: the gene-set companions, own noise, and offsets of the non-epithelial classes.
 4. **Dilated cardiomyopathy and myocarditis (heart).**
@@ -142,9 +144,11 @@ Inventory of 2026-12-11; donor counts are from the current tables (`common.data.
 
 1. Per-arm gate: `Dataset.gate` on each arm. Read only its p values and clock share. A design whose arm gate fails is
    uninformative (CLAUDE.md), not "decoupled".
-2. Detection limits: one compass run per design with labels permuted within strata (one fixed seed, fast mode). Read
-   only `mde_<axis>` and `detectable`, never the estimates of the scrambled run. Use `clocksync.power` when a design is
-   borderline.
+2. Detection limits: `cs.compass(..., power_only=True)` per design (fast mode for triage). It gates each true arm,
+   matches on the true labels, permutes the labels once within strata and persons (fixed seed) and keeps only design
+   columns (`mde_<axis>`, `detectable`, `alpha_<axis>`, body `mde`, exposure `mde_<axis>`, paired `offset_mde_h`); no
+   estimate is written. It replaces the scrambled-label workaround and step 1 (per-arm gates are in
+   `settings.json` `arm_gates`). Use `clocksync.power` when a design is borderline.
 3. Baseline coupling of each target: from the existing healthy fits (A478 E2a, A17 / A153), with no new per-arm
    reading.
 4. Propose primaries against yardsticks taken from the project's own positive controls. The amendment fixes the final

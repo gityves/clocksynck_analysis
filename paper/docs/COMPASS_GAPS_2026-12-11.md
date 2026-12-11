@@ -6,8 +6,14 @@ a named cause, so compass reproduces the paper. Sources:
 - the disease-scan inventory (`docs/prompts/compass_disease_scan_2026-12-11.md`);
 - the clocksync README, tutorial and `to_add.txt`.
 
-Nothing here has been changed. Items marked **decision** need the user; the others are fixes that keep the
-scientific defaults.
+Items marked **decision** need the user; the others are fixes that keep the scientific defaults.
+
+**Done (clocksync, 2026-12-11, suggested order 1-3):** 1.1 `power_only=True`; 1.2 `person=` (permutations and
+bootstrap by person; stage 5, organ order, timed amplitude skipped; flagged); 2.4 calls on an unbalanced contrast end
+in "(unbalanced: <covariate>)"; 3.1 `body.csv` under moments carries `moment_z`, `moment_off_q95`,
+`moment_responsive_q95` and the rule that decided it (and `cs.pool` no longer compares a contrast z with a moment
+threshold); 3.2 stage 5 prints one scale and drops the empty `person_matched_q95`; 4.1 (diagnosis corrected below);
+5.1 README "Design limits" rewritten from A478. Tests in `tests/test_persons_power.py`.
 
 ## 1. Designs compass cannot express yet (found in the disease inventory)
 
@@ -71,6 +77,11 @@ scientific defaults.
 
 1. **Workers copy the inputs** (Q17). GSE151243 was killed at 12 GB with 4 workers and ran with 1. On a laptop this is
    the first failure a user meets. Proposal: memory-map the arrays passed to workers.
+   - **Diagnosis (2026-12-11): not the workers.** The script calls `limit_threads(1)` when `--jobs > 1`, which sets
+     `OMP_NUM_THREADS=1` before pyarrow is imported; pyarrow then sizes its pool to one thread and reads the
+     40 x 56,184 parquet with 13.1 GB instead of 0.82 GB (pyarrow 26). With 4 workers and threads unlimited the whole
+     run peaked at 1.9 GB. Fix: `limit_threads` keeps pyarrow's pool >= 4 threads (same file: 0.82 GB). No memory
+     map needed.
 2. **Detection bounds** could stop a size's replicates once 80 % is reached or excluded (Q11). The bound stays the
    same, but the per-size rates printed would rest on fewer replicates. **Decision.**
 3. **Default thread cap of 4** (`config.limit_threads`, `to_add.txt`). It is right for this shared machine and
