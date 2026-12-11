@@ -7,8 +7,23 @@ Read `CLAUDE.md` first and follow it throughout: pre-registration, numbers only 
 
 - **The pipeline is ready.** A478 (`exploratory/A478_full_rerun/`, results entry "A478 (scored 2026-12-11)") reran
   every ported result on the current `clocksync.compass` in paper mode: the three positive controls pass, 40 readouts
-  agree, the 9 that differ have named causes. Open design questions: `exploratory/A478_full_rerun/QUESTIONS.md`
-  (items 9-21). Do not settle them yourself; ask if one blocks a design.
+  agree, the 9 that differ have named causes. Its design questions (`exploratory/A478_full_rerun/QUESTIONS.md`,
+  items 9-21) were answered by the user and implemented on 2026-12-11 (clocksync 814208d, 76f7634; analysis 4a51edb).
+  What changed for this scan:
+  - **Responsive gene sets:** when fewer responsive genes are expressed than there are clock genes, compass draws
+    that family from `responsive_broad` and flags "responsive pool small". In A478 this hit the cell-type atlases
+    (p23: 5 of 29 expressed) and moved 9 compartment calls from "not beyond gene sets" to "beyond". Panel tables
+    have no responsive family at all (calls on the off-plane control only).
+  - **Fast mode:** gene-set words rest on fewer than 100 sets and are printed with their rank and "provisional".
+    Triage only; nothing is called from fast mode.
+  - **Detection bounds** stop early once the detection rate is decided (same bound, shorter runs).
+  - **Unbalanced covariates:** comparison rows and body verdicts end in "(unbalanced: <covariate>)" when a covariate
+    stays above SMD 0.1 after matching. The reported estimate is then the default run plus the caliper companion
+    (user's E1 decision).
+  - **Anchors:** the A472 rule stays (anchors without a detected pattern are dropped when >= 3 remain); an anchor
+    power check was tried and withdrawn by the user.
+  - Open, not needed here: `COMPASS_GAPS_2026-12-11.md` (stratum list, `pairs_by`, acrophase null). Ask if one
+    blocks a design; do not settle it yourself.
 - **Diseases already read with compass (out of scope):** GTEx chronic conditions (E5: T2D, obesity, hypertension, IHD,
   COPD, depression, smoking), ventilation (E1), brain death (E6), psoriasis (E4), the A254 lesion series
   (periodontitis, osteoarthritis, carotid plaque, fibroid, hidradenitis) and the cancers (E3).
@@ -61,7 +76,7 @@ Inventory of 2026-12-11; donor counts are from the current tables (`common.data.
      map), checked against `taurus` on the clock genes.
    - Design: biopsies of one endoscopy share the hour.
      - Proposed primary: `groups` = inflammation, `stratum` = endoscopy (patient x timepoint), `person` = patient
-       (clocksync after 2026-12-11: permutations keep a patient's biopsies together, the bootstrap draws patients).
+       (clocksync 5f3ad35: permutations keep a patient's biopsies together, the bootstrap draws patients).
        Permutations and intercepts then stay within an endoscopy; restrict to endoscopies with both states.
      - Companion: the paired route per class (the A53 design, absolute rather than host-referenced).
      - Secondary: `exposure` = `inflammation_score` within endoscopy.
@@ -91,6 +106,10 @@ Inventory of 2026-12-11; donor counts are from the current tables (`common.data.
      A167, advanced fibrosis 0 of 12.
    - Proposed design: `exposure` = fibrosis stage, `stratum` = study, living donors excluded. Compass adds the gene-set
      companions and the volume and noise axes. NOT BLIND for coupling.
+   - Caveat (A478 p23 liver, Census atlas): with hepatocyte zones as anchors, the gate did not beat the gene sets
+     (step 1.4). Check which anchors `auto` picks here and whether the healthy-like arm's pairing beats the gene sets
+     before proposing a coupling primary; a non-hepatocyte control (cholangiocyte, A43 / A44) stays the specificity
+     companion.
 
 ### Tier 2: power note; run what passes it, otherwise descriptive or not run
 
@@ -131,7 +150,14 @@ Inventory of 2026-12-11; donor counts are from the current tables (`common.data.
    - donors per arm and compartment;
    - genes (genome-wide or panel);
    - covariate SMD before matching;
-   - the anchors compass's `anchors="auto"` picks: the same rule called without a contrast (`clocksync.anchors`).
+   - the anchors compass's `anchors="auto"` picks: the same rule called without a contrast (`clocksync.anchors`);
+   - the number of responsive genes expressed (whether the broad pool will be used).
+4. **Anchor-host specificity.** Note designs whose anchors are sub-states of one cell type (zones, subclusters of
+   the same lineage). Their units come from the same cells, so random gene sets pair almost as strongly as the clock
+   and "beyond gene sets" is hard to clear (A478 p23 liver: anchors hepatocyte CL / MZ / PP, pairing z 9-12 vs matched
+   95th percentile 10-12; organ pairing z 2.3, flagged, although every hepatocyte zone's own pattern beat 198-200 of
+   200 sets). Report this in the inventory; a flagged gate there is a design limit, not a weak clock. Do not change the
+   anchor rule; ask the user if it blocks a primary (MASLD especially).
 3. Build the genome-wide twins that tier 1 needs: `taurus_genome`, `masld_pooled_genome`, and the heart tables.
    - Follow the builder conventions: `common.data.save`, a twin check on the clock genes (maximum difference 0), and
      an INDEX entry.
@@ -176,8 +202,8 @@ Inventory of 2026-12-11; donor counts are from the current tables (`common.data.
      A420 already showed.
 2. Covariates:
    - match on age (and sex where present);
-   - any covariate above SMD 0.1 after matching is rerun with `match_caliper=0.2`, and both estimates are reported
-     (A478 rule);
+   - any covariate above SMD 0.1 after matching (compass marks the call "(unbalanced: ...)") is rerun with
+     `match_caliper=0.2`, and both estimates are reported (user's A478 E1 decision: default plus caliper companion);
    - procurement (living donor, explant vs donor, source / study) is matched or stratified, never regressed out
      (CLAUDE.md covariate rule).
 3. **Stop and show the user the design table**: designs, primaries, thresholds, companions and blind status.
@@ -187,8 +213,9 @@ Inventory of 2026-12-11; donor counts are from the current tables (`common.data.
 
 - Public API only (`cs.compass`, `cs.pool`), `mode="paper"`, seed 0, `to_dir` into
   `exploratory/A479_disease_scan/output/<design>/`.
-- Profile one tier-1 design first. A478 timings: lesion series 1-2 min; atlas designs without groups 4-50 min; GTEx
-  group designs 30-115 min, at 4 workers.
+- Profile one tier-1 design first. A478 timings at 4 workers: lesion series 1-2 min; TCGA 1-6 min; atlas designs
+  without groups 4-25 min (the p23 cell-type atlases 4-65 min, lung with 28 types the longest); GTEx group
+  designs 50-115 min.
 - Lanes as in A478 (`exploratory/A478_full_rerun/scripts/lane.sh`): `RUN_CAP_GB=.. paper/common/run.sh`, detached,
   with `paper/common/watch_jobs.sh 60` running in the background.
 - Budget: at most 16 workers in total and about 120 GB summed `RUN_CAP_GB`. Check `paper/common/jobs.sh` for other
