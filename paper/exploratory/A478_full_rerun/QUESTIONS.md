@@ -85,3 +85,11 @@ seen, where, what was done (if anything), what needs a decision. Decided items a
     comes from the moments control (its own statistic), while the z95 columns are those of the z-scale families. A
     reader sees a call below a printed threshold. Should body.csv carry the moments statistic and its thresholds
     (as stage 5 does: moment_leverage vs off_plane_q95 / responsive_q95) instead of, or beside, the z95?
+20. **E5 htn: the one module call does not survive age balance.** Default matching leaves age at SMD 0.80 (RIN 0.29);
+    the default run calls Artery - Aorta "louder" (as A475: 1 module call). The registered caliper 0.2 companion
+    (age SMD 0.01, RIN 0.05) reads Aorta "undecided" (and Tibial steady -> undecided). E5 obese: no call in either
+    run. By the covariate rule, htn is reported pooled vs matched; the Aorta call should not be read as a
+    hypertension effect. compass already flags it (flags.csv: "matching left imbalance ... match within a caliper"),
+    but the comparison table and summary still print "louder" with no mark. Should a call made on a design left
+    unbalanced carry that in its tier or word (e.g. "louder (unbalanced: age)"), as the flag otherwise sits in a
+    separate file a user may not read?
