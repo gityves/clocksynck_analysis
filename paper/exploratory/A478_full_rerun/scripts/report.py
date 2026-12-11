@@ -233,7 +233,8 @@ def e2a():
         n_shaped += shaped
         if r.pattern != "clock-shaped":
             bounds_ok &= isinstance(r.bound_text, str) and len(r.bound_text) > 0
-        key = f"{ATLAS_TISSUE.get(d.atlas, d.atlas)}:{d.pair_lymphocyte}"
+        key = (d.pair_lymphocyte if ":" in d.pair_lymphocyte  # the compartment already names its tissue
+               else f"{ATLAS_TISSUE.get(d.atlas, d.atlas)}:{d.pair_lymphocyte}")
         same += old_words.get(key) == r.pattern
         lines.append(f"{key} C {r.C:.2f} ({r.pattern}{', beats gene sets' if shaped else ''})")
     ok = n_read == 9 and n_shaped <= 2 and bounds_ok and same == n_read
@@ -508,7 +509,7 @@ def tumours():
         ok = abs(r.coupling - 0.439) <= 0.15 and r.coupling_lo <= 0.587 and r.coupling_hi >= 0.335
         row("5.1", "tumour fibroblast coupling c", 0.439, reg("5.1", "reading").expected, r.coupling, r.coupling_lo,
             r.coupling_hi, agrees=yn(ok), note=f"n {int(r.n)}", source="A475")
-    runs = [d for d in sorted(OUT.glob("e3_*")) if re.fullmatch(r"e3_[A-Z]{4}", d.name) and (d / "shared.csv").exists()]  # the 14 TCGA codes (A475), not e3_lung_mixed
+    runs = [d for d in sorted(OUT.glob("e3_*")) if re.fullmatch(r"e3_[A-Z]{2,4}", d.name) and (d / "shared.csv").exists()]  # the 14 TCGA codes (A475), not e3_lung_mixed
     if runs:
         import clocksync as cs
         P = cs.pool(runs)
