@@ -93,3 +93,10 @@ seen, where, what was done (if anything), what needs a decision. Decided items a
     but the comparison table and summary still print "louder" with no mark. Should a call made on a design left
     unbalanced carry that in its tier or word (e.g. "louder (unbalanced: age)"), as the flag otherwise sits in a
     separate file a user may not read?
+21. **E6 organ order vs baseline: 56 min without a progress line** (stage 4, 1683 s -> 5042 s; E6 total 91 min).
+    The clock's 200 permutations run serially on one random stream, each with split-half reliabilities
+    (REL_HALVINGS_NULL) and RHO_DRAWS subsamples; the 400 gene sets then run in parallel. A seed per permutation
+    would let the clock part run over `n_jobs` but changes the draws (not a performance-only change under A478), so
+    it is your call. A progress line between the clock and the gene sets is added (cosmetic). The raw D_rho the
+    report compares (A475 decomposition 0.555) is another quantity than compass's `estimate_raw` (0.755); the
+    registered corrected D_rho is identical (0.810).

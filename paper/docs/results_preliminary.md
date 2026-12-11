@@ -12977,3 +12977,45 @@ giving we should add it ... morning vs afternoon").** `scripts/a477b.py`: mean, 
   (which now also writes `settings.json`), and `cs.pool` accepts folders. In a test, pooling two saved runs gives the
   same comparison, reading and gene-set threshold as pooling them in memory. Runs saved before 2026-12-10 lack the
   per-set gene-set values, so their pooled shared-time test reads "gene sets not read" (all runs will be redone).
+
+## A478 (scored 2026-12-11; full rerun of the A470/A475 ported results in paper mode, consistency check, NOT BLIND, not a new claim): the three positive controls pass; 40 readouts agree, the 9 that differ all have a named cause (7 E5 wordings and 5.2: code changes; E3 (b): paper mode); 5 compass bugs and 3 cost defects fixed with tests
+- **Scope.** 79 runs on `cs.compass(mode="paper", seed=0)` through the public API (driver and report in
+  `exploratory/A478_full_rerun/scripts`; outputs, report, causes, friction and timings in `output/`). Rerun overnight
+  2026-12-10 22:40 to 2026-12-11 03:15 on up to 28 workers (temporary budget, user).
+- **Positive controls (pass):**
+  - C1 Liver d* -0.318 [-0.484, -0.152], "less coupled".
+  - C3 offset circular r 0.938 [0.889, 0.971]; log2 amplitude r 0.959.
+  - E1 body shared rhythm -0.634 [-0.981, -0.287], "quieter" (Holm 0.004).
+- **Point estimates do not depend on the mode.** Every agreeing estimate equals its fast-mode value (A470 / A475) to
+  the stored precision, except E4 (-0.970 vs -0.972 h), 4.4 (1.067 vs 1.065) and 4.6 (-0.121 vs -0.117 h), all
+  within tolerance. Paper mode changes intervals, p values and gene-set words only. 32 of the 35 regression
+  candidates are mode-independent and can be tested in fast mode (`output/regression_candidates.csv`).
+- **Disagreements, all with a cause (`output/causes.csv`):**
+  - E5 (7 conditions): calls identical; every changed word was "gene sets not readable" (fast-mode refit sets failed,
+    z95 = inf) and is now read under the fit-free control (clocksync 806695a). A fast-mode rerun of smoking on the
+    current code gives the paper-mode words, so the change is the code.
+  - 5.2 pooled stroma gate: "clock-specific" (pooled z 37.67 vs set-wise threshold 36.06), was "not clock-specific"
+    (40.14 vs 47.70): the set-wise pooled threshold of the A475 decision (664feda); per-cancer z and q95 barely move.
+  - E3 (b): STAD still the only detached cancer; PAAD malignant (C 0.381 in both) falls below the gene sets with 200
+    sets (q95 0.32 / 0.49 vs 0.17 / 0.31 from 20); a fast-mode rerun on the current code reproduces the old q95.
+- **Caliper companions (SMD > 0.1 after default matching, registered):**
+  - E1 (ischaemic time 0.38): -0.609 [-1.086, -0.133], p 0.012, same size, but "moves with gene sets: not called"
+    (45 donors per arm instead of 79; detectable 1.40 vs 1.00).
+  - E5 htn (age 0.80, RIN 0.29): the default run's Aorta "louder" becomes "undecided" once age is balanced (SMD
+    0.01); not a hypertension effect.
+  - E5 obese (age 0.36, RIN 0.31): no call in either run.
+- **E6:** corrected D_rho 0.810 identical; compass's raw D_rho (0.755) is not the A475 hand decomposition (0.555),
+  reported side by side.
+- **compass changes (each with a test; full suite passing):**
+  - Bugs: real-shape null with an absent clock gene (1a55853); bulk file with `samples=` read whole (1a55853);
+    infinite template-free ratio (1a55853); `paired.projector` expanding a gene set that repeats genes (ee4df91, p23
+    lung crashed after 80 min); `Compass.summary` naming `r_core`, left over from the A475 `r` -> `log_var_ratio`
+    rename (d6f113b).
+  - Cost, identical values: pair-phase index built once per table (cb9af0d, x9 per call); stage-1 detection bounds
+    in parallel (4773712); core-loop paired bootstrap drawn only when a call is lost, in parallel (77fea78; it, not
+    the real-shape null, cost 30-50 min per GTEx run with calls: E1 rerun 2815 s vs 5140 s).
+  - User decisions: gene-set gate permutations per set (`gene_set_perm`); real-shape null 200 permutations.
+- **Open for the user:** 21 friction points and design questions in `exploratory/A478_full_rerun/QUESTIONS.md`
+  (`output/friction.csv`), among them how to state E1 with its caliper companion, the body table under moments
+  printing thresholds that did not decide the call, unmarked calls on designs left unbalanced, fast-mode gene-set
+  percentiles from 20 sets, worker memory, and serial organ-order permutations (E6: 56 min).

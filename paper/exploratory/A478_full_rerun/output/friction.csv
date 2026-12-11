@@ -1,0 +1,22 @@
+item,kind,component,summary,status,clocksync
+1,cost,stage 2 gate on gene sets,"full gate (1000 permutations) on each of 200 sets; C3 silent 61 min",decided by the user: gene_set_perm per set,1a55853
+2,cost,stage 4 real-shape null,"30 data sets x 500 permutations",decided by the user: shape_null_perm 200,1a55853
+3,bug,stage 4 real-shape null,"crash when a clock gene is absent from the input (C1, CLOCK)",fixed with test,1a55853
+4,memory,inputs.load,"bulk file with samples= read whole (23 GB, fetal table)",fixed with test (read_bulk_file),1a55853
+5,bug,template-free amplitude ratio,"-inf / +inf ratio skipped the template-dependence flag",fixed with test,1a55853
+6,warning,ambient_upper; read_wide,"divide-by-zero RuntimeWarning (no value changes, silenced with a comment); pandas fragmentation",fixed,1a55853
+7,cost,arrangement and D_rho,"pair index rebuilt on every permutation (E1 arrangement 52 min)",fixed: performance only (x9 per call),cb9af0d
+8,cost,stage 4 real-shape null,"looked like 1-5 h per GTEx run; it was the core-loop bootstrap (item 12); shape null itself 150-260 s",resolved,77fea78
+9,design,A470 workarounds,"C1/C2 stratum blanking; E3/5.3b anchor filter >= 5 patients kept from the old scripts",open question,
+10,output,stage 5 person volume,"person_leverage (fitted) and moment_leverage (fit-free) on different scales; matched_q95 empty under moments",open question,
+11,cost,stage 1 detection bounds,"bounds of not-detected compartments serial",fixed: performance only (parallel over n_jobs),4773712
+12,cost,core-loop paired bootstrap,"500 contrast pairs serial whenever any call existed, without a progress line (E1 50 min)",fixed: performance only (only when a call is lost; parallel),77fea78
+13,machine,lanes,"28 workers plus 7 main processes saturate the hyperthreads; tonight's timings are ~2x slower than single runs",note,
+14,bug,paired.projector,"a set repeating genes expanded again on a subset table (14 -> 40 columns); p23 lung crashed after 80 min",fixed with test; open question on repeated responsive genes,ee4df91
+15,design,fast mode gene sets,"q95 from 20 sets is unstable: PAAD malignant above the sets in fast mode, below in paper mode",open question,
+16,bug,Compass.summary,"paired core-loop line named a column not written (r_core); lesion runs crashed while writing summary.txt",fixed with test,d6f113b
+17,memory,workers,"GSE151243 killed at 12 GB at load with 4 workers (one copy per worker); ran with 1",open question (memory map),
+18,science,E1 caliper companion,"balanced on all covariates: same size (-0.609 vs -0.634) but not called against the gene sets (detectable 1.40 vs 1.00)",open question (how to state E1),
+19,output,body.csv under moments,"printed z95 thresholds are not those that decide the call (E1 quieter at |z| 3.58 vs responsive_z95 4.78)",open question,
+20,science,E5 htn,"Aorta louder in the default run (age SMD 0.80) is undecided once age is balanced; the call carries no mark in the table",open question,
+21,cost,organ order vs baseline,"56 min without a progress line (E6); clock permutations serial on one stream",progress line added; parallel draws are the user's call,
