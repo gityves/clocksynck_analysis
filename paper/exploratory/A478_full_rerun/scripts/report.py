@@ -569,6 +569,35 @@ def type_offsets():
             source="A475")
 
 
+def regressions(out: pd.DataFrame) -> pd.DataFrame:
+    """Regression candidates: every agreeing row with a numeric value, its paper-mode value and interval, and a
+    proposed test. A value equal to the old fast-mode one (A470 / A475) is mode-independent (point estimates use no
+    permutation or bootstrap): it is tested in fast mode, seed 0, to 1e-6 with its call word; other values are tested
+    in paper mode within the registered tolerance (A475 `regression_candidates.csv` where it has one)."""
+    inv = pd.read_csv(ROOT / "inventory.csv")
+    num = lambda v: pd.to_numeric(pd.Series([v]), errors="coerce").iloc[0]
+    rows = []
+    for r in out.itertuples():
+        new, old_v = num(r.new), num(r.old)
+        if r.agrees != "yes" or not np.isfinite(new):
+            continue
+        key = str(r.row).split()[0]
+        hit = inv[inv.row.astype(str).str.split("/").apply(lambda xs: any(x.split()[0] == key for x in xs))]
+        reg = REG[np.isclose(pd.to_numeric(REG.expected, errors="coerce"), old_v, rtol=0, atol=1e-9)] \
+            if np.isfinite(old_v) else REG.iloc[:0]
+        dp = len(str(r.old).split(".")[1]) if "." in str(r.old) else 0  # old values stored rounded: compare at
+        same = bool(np.isfinite(old_v) and abs(new - old_v) <= max(1e-9, 0.5 * 10.0 ** -dp))  # their precision
+        fast = hit["fast wall time (s; old run)"].iloc[0] if len(hit) else np.nan
+        rows.append(dict(
+            row=r.row, readout=r.readout, runs=hit.runs.iloc[0] if len(hit) else "",
+            driver=hit["driver call (scripts/rerun.py)"].iloc[0] if len(hit) else "",
+            paper_value=new, lo=r.lo, hi=r.hi, call=r.call_new, mode_independent=same,
+            tolerance=reg.tolerance.iloc[0] if len(reg) else "",
+            proposed_test=(f"fast mode, seed 0: value {new:.6g} to 1e-6 and the call word (old fast run {fast} s)"
+                           if same else "paper mode (slow / nightly): value within the tolerance, interval and call")))
+    return pd.DataFrame(rows)
+
+
 def main():
     for f in (c1, c3, e1, c2, c4, e2a, e2b, e3, e4, e5, e5_auto, e6, organs, age, arrays, tumours, type_offsets):
         try:
@@ -584,6 +613,7 @@ def main():
         out["evidence"] = [next((x.evidence for x in c.itertuples() if str(r.row) == str(x.row)
                                  and str(r.readout).startswith(str(x.readout))), "") for r in out.itertuples()]
     out.to_csv(OUT / "report.csv", index=False)
+    regressions(out).to_csv(OUT / "regression_candidates.csv", index=False)
     with pd.option_context("display.width", 250, "display.max_colwidth", 60):
         print(out.drop(columns=["note", "call_old"]).round(3).to_string())
 
