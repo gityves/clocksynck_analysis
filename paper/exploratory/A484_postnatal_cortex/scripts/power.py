@@ -63,6 +63,9 @@ def main():
     ap.add_argument("--velmeshev", action="store_true",
                     help="only the Velmeshev 10x v2 designs (prenatal, 0-18 y; neurons undivided); output power_velmeshev/")
     a = ap.parse_args()
+    global WF
+    if a.velmeshev:  # ARNTL (BMAL1) and CIART are not measured in Velmeshev 2023 (zero counts in every nucleus)
+        WF = WF.drop(["ARNTL", "CIART"])
     limit_threads(2)
     out_dir = OUT
     OUT.mkdir(parents=True, exist_ok=True)
@@ -98,7 +101,7 @@ def main():
     d0 = D[(D.bin == "0-1") & (D.donors >= 0.8 * D[D.bin == "0-1"].donors.max())]
     designs["pooled 0-1 (HBCC + Velmeshev)"] = (17, dict(zip(d0.cls, d0.thin)))
     if a.velmeshev:  # the single-study series across birth: Velmeshev source study, 10x 3' v2 (obs n_cells only)
-        out_dir = OUT.parent / "power_velmeshev"
+        out_dir = OUT.parent / "power_velmeshev12"
         out_dir.mkdir(parents=True, exist_ok=True)
         V = VEL / "pseudobulk.h5ad"
         vd = pd.read_csv(VEL / "donors.csv").set_index("donor_id")

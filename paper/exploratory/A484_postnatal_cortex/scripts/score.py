@@ -28,6 +28,7 @@ from power import CLASSES, MIN_NUCLEI, SRC, VCLS, VEL, klass  # noqa: E402
 OUT = HERE.parents[1] / "output"
 SEED = 4840
 WF = cs.gtex()
+WF12 = WF.drop(["ARNTL", "CIART"])  # not measured in Velmeshev 2023 (zero counts in every nucleus)
 LMP = {w: i for i, w in enumerate(("fourth", "fifth", "sixth", "seventh", "eighth", "ninth"), 4)}
 FAMILIES = {"control HBCC 5-18": ("HBCC", "5-18", ["OPC", "astrocyte", "excitatory", "inhibitory"]),
             "H484.1 HBCC 0-1": ("HBCC", "0-1", ["OPC", "excitatory", "inhibitory"]),
@@ -51,6 +52,11 @@ def age_years(s: str) -> float:
 
 def bin_of(a: float) -> str:
     return ("prenatal" if a < 0 else "0-1" if a < 1 else "1-5" if a < 5 else "5-18" if a < 18 else "adult")
+
+
+def in_bin(years: pd.Series, b: str) -> pd.Series:
+    lo, hi = {"prenatal": (-9, 0), "0-1": (0, 1), "1-5": (1, 5), "5-18": (5, 18), "0-18": (0, 18)}[b]
+    return (years >= lo) & (years < hi)
 
 
 def load(path, donors, cls_of):
@@ -104,7 +110,8 @@ def main():
     rng = np.random.default_rng([SEED, 9])
     for j, (name, (src, b, cls)) in enumerate({**FAMILIES, **DESCRIPTIVE}.items()):
         cnt, ob = data[src]
-        obs = ob[(ob.bin == b) & ob.compartment.isin(cls)].copy()
+        wf = WF12 if src == "Velmeshev" else WF
+        obs = ob[in_bin(ob.years, b) & ob.compartment.isin(cls)].copy()
         if b == "prenatal":
             obs["age"] = obs.years  # LMP month order
         else:
@@ -112,10 +119,10 @@ def main():
         C = cnt.loc[obs.index].copy()
         if a.check:  # destroy the clock: each clock gene permuted across donors on its own, within class
             for k, g in obs.groupby("compartment").groups.items():
-                for gene in WF.genes:
+                for gene in wf.genes:
                     C.loc[g, gene] = C.loc[g, gene].to_numpy()[rng.permutation(len(g))]
         readable = [k for k in cls if (obs.compartment == k).sum() >= 5
-                    and (C.loc[obs.compartment == k, list(WF.genes)].mean(0) >= 1).all()]
+                    and (C.loc[obs.compartment == k, list(wf.genes)].mean(0) >= 1).all()]
         for k in cls:
             m = obs.compartment == k
             design.append(dict(family=name, cls=k, donors=int(m.sum()), nuclei_median=float(obs[m].n_cells.median())
@@ -124,7 +131,7 @@ def main():
         l1 = {f"{name} | {k}": (obs.compartment == k, cov) for k in readable}
         if not l1:
             continue
-        t1, _, _ = dev.score(C, obs, l1, {}, WF, seed=SEED + j, n_perm=n_perm, n_pseudo=n_pseudo,
+        t1, _, _ = dev.score(C, obs, l1, {}, wf, seed=SEED + j, n_perm=n_perm, n_pseudo=n_pseudo,
                              n_perm_pseudo=n_perm_pseudo, jobs=a.jobs)
         l1_all.append(t1.assign(family=name))
         v = dev.verdicts(t1, pd.DataFrame(), {name: list(l1)})

@@ -16575,3 +16575,11 @@ class passing; 0-1 y excitatory C 0.613 and inhibitory C 0.759 passing, OPC C 0.
 H484.1 and the HBCC control are therefore NOT BLIND (label R, not C). Velmeshev was not read (a donor-id type bug left
 it empty): H484.2 stays blind. Fixes: each clock gene permuted on its own in the check; donor ids matched as strings.
 Nothing else changes.
+
+**A484 deviation 2 (2026-12-12, before any Velmeshev statistic).** ARNTL (BMAL1) and CIART have zero counts in every
+Velmeshev nucleus (not measured in that submission; HBCC has them). H484.2 is read on the other 12 waveform genes, as
+A239 used 12 genes on its platform; its power note is rerun on 12 genes (`output/power_velmeshev12/`) and replaces the
+14-gene note. The "0-18 y" family now selects 0 <= age < 18 (the first check matched no bin). Velmeshev statistics
+remain unseen.
+12-gene power (40 draws): at least one class passing, Velmeshev 0-18 y 0.925 (OPC 0.70, astrocyte 0.78, neuron 0.55);
+prenatal 0.850 (0.48, 0.60, 0.68). Both stay above 0.8; the prenatal "absent" bounds an adult-sized clock at 0.85.
