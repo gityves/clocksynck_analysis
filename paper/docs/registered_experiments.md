@@ -16531,3 +16531,39 @@ needs >= 3 readable compartments within one dataset; cancer labels and datasets 
 predicted coupling limit k_class / sqrt(harmonic n per arm), k_class from the A479 power notes (median 2.82); volume and
 offset flagged reachable only for n_h >= 76. Sensitivity: 10 donors per arm. Any design that passes goes to a blind
 compass power note and a separate registered amendment before scoring. Code `exploratory/A483_census_sweep/scripts/`.
+
+## A484 (2026-12-12, user: "Yes go ahead" to the postnatal-cortex lead after the framing read-back; BLIND: no expression of a donor under 18 y has been read; NOT BLIND to A237-A239 / A332 D4 (bulk brain: at null before birth, clock-shaped loudness from birth-12 y) and to the A274 adult cortex results): does the human cortex carry a clock-shaped covariation in its first year of life, and does it appear across birth within one study?
+
+**Data (Census 2025-11-08, genome-wide donor x cell-type pseudobulks, single nuclei, healthy donors).**
+- PsychAD HBCC (5c97eeeb, dorsolateral prefrontal cortex; `atlas_wg/psychad_hbcc`): bins 0-1 y, 1-5 y, 5-18 y.
+- Velmeshev 2023 (1a38e762; `atlas_wg/velmeshev2023`, built 2026-12-12 with the legacy builder): only the
+  Velmeshev source study on 10x 3' v2 (single study and assay across birth): prenatal (LMP months 4-9) and 0-18 y.
+- Classes (Census cell_type): HBCC excitatory (glutamatergic), inhibitory (GABAergic), OPC, astrocyte, microglia,
+  oligodendrocyte, endothelial; Velmeshev neuron ("neural cell", undivided), astrocyte, OPC. Summed per donor x class
+  over regions; a pseudobulk needs >= 50 nuclei.
+
+**Readout (`common.development`, as A237-A239).** L1 signed coherence C per class, log fractions residualised within
+class on log age (df 1; prenatal: LMP month) and sex; 10,000 per-gene permutations; 200 matched and 200 responsive
+pseudo-clock companions; PASS = Holm p < 0.05 within the family and C above both companion q95 (`development.verdicts`).
+A class whose 14 clock genes are not all at mean count >= 1 is not estimable.
+
+**Power note (BLIND, `output/power*/`, adult HBCC donors subsampled to each design, counts thinned to the young
+classes' median nuclei, 40 draws, 100 companions, 1,000 permutations).** Adult-clock pass rate, at least one class of
+the family: HBCC 0-1 y (n 10; OPC, excitatory, inhibitory) 0.925 (per class 0.65-0.85); HBCC 1-5 y (n 6) 0.45; HBCC
+5-18 y (n 29) 1.00; Velmeshev prenatal (n 15; neuron, astrocyte, OPC) 0.975 (per class 0.70-0.90); Velmeshev 0-18 y
+(n 25) 1.00. The L2 gate across classes is not clock-specific even in adults (PASS 0.10-0.28): not used. Microglia
+are often not estimable at these depths: not used.
+
+**Hypotheses.**
+- Positive control (read first): HBCC 5-18 y, family {OPC, astrocyte, excitatory, inhibitory}: at least one PASS.
+  If it fails, H484.1-2 are not interpreted.
+- H484.1 (first year): HBCC 0-1 y, family {OPC, excitatory, inhibitory}: PASS if at least one class passes.
+- H484.2 (across birth, one study): Velmeshev 10x v2. (a) 0-18 y, family {neuron, astrocyte, OPC}: at least one PASS.
+  (b) prenatal, same family: "absent before birth" if no class passes AND (a) passes; a prenatal pass reads "present
+  before birth". Holm over H484.1 and H484.2(a) (family-level p = the smallest Holm p within the family).
+- Descriptive: HBCC 1-5 y (not powered), the 3 Velmeshev-study infants, every C with its companion percentiles,
+  leave-one-gene-out range, and the 14-minus-core-loop comparison only as stated by the gene-drop rule (no attribution).
+- Wording limits: a prenatal "absent" bounds an adult-sized clock only (A240); not a statement about smaller clocks
+  or phases shared by all fetuses. Infant deaths (causes not balanced, PMI not modelled) and region mix are caveats.
+
+Code `exploratory/A484_postnatal_cortex/scripts/{power,score}.py`; label C (H484.1, H484.2), R for the control.
