@@ -13184,3 +13184,33 @@ giving we should add it ... morning vs afternoon").** `scripts/a477b.py`: mean, 
   - No local living cohort has both recorded sampling times and >= 2 compartments per person (IBDverse, AAGMEx,
     MuTHER: no times; GSE104674 adipose, GSE39445 blood: one tissue).
 <!-- src: paper/exploratory/A480_time_scout/output/window_power.csv -->
+
+## A482 (scored 2026-12-12; registered 5d32e7a; method benchmark, label R): the registered recovery statistic passes (H482.1 0.951, H482.2 0.620, both p 0.001) but is not a recovery measure (expression-matched non-rhythmic genes give 0.68); with an independent reference (post hoc), the untimed host recovers 0.86 [0.35, 1.45] of the time-of-death dependence of rhythmic genes over the whole day; within 08-18 h it is undetermined at GTEx's size
+- **Design.** GTEx fast deaths, the A245 donors halved within Hardy x sex (seed 482); training half: genes that follow
+  recorded time of death (BH q < 0.05, at most 200 per tissue) and the host-to-clock map (sign +1 for every host;
+  offsets 22.5-23.7 h); test half: cosinor on recorded and on mapped host time, same covariates.
+- **Truth genes exist in 11 of 21 tissues,** mostly esophagus mucosa (149), gastro-esophageal junction (122) and
+  skeletal muscle (103); 1-9 elsewhere.
+- **Registered tests (PASS, but uninformative):** H482.1 pooled ratio 0.951 (null median 0.005, q95 0.180, p 0.001,
+  Holm 0.002; peak error +0.33 h; bootstrap 0.752-1.113); H482.2 within-window ratio 0.620 (null q95 0.161, p 0.001,
+  Holm 0.002). The expression-matched non-rhythmic genes give a pooled ratio of 0.68: fitting the same test-half data
+  on two correlated time axes reproduces the same noise on both, so the ratio mostly measures the correlation of host
+  and recorded time; the host-permutation null breaks that correlation and sits at 0. Not read as recovery.
+- **Post hoc estimator (independent reference: the training-half recorded-time fit).** Recovery = sum Re(b_host conj
+  b_train) / sum Re(b_rec conj b_train), pooled over tissues; test-donor bootstrap (200):
+  - Whole day (11 tissues): host 0.231, recorded 0.268 of the training rhythm; recovery 0.862 [0.350, 1.447].
+    Non-rhythmic genes: -0.015 of their reference (the estimator is unbiased at 0).
+  - Per tissue it varies: esophagus mucosa -0.14 (host -0.03 vs recorded 0.20), muscle 1.40, GE junction 1.35,
+    heart 1.03-1.04, thyroid 1.24.
+  - 08-18 h (10 tissues; 22-50 test donors per tissue in the window): host 0.142 vs recorded 0.126 of the
+    reference slope, recovery 1.12 [-3.87, 8.12]: undetermined.
+- **Programs (test half, descriptive).** Immune and glucocorticoid programs follow recorded time in 1-2 of 21 tissues
+  (chance level; A245 / A248 again), so GTEx cannot benchmark infiltration. Where one does, the host peak lies within
+  about 1 h of the recorded peak: myeloid in breast 14.3 vs 15.1 h, GE junction 16.9 vs 17.3 h; neutrophils in lung
+  22.4 vs 21.6 h. Night-minus-day medians: myeloid -0.13 (recorded) / -0.07 (host), others within +-0.08 log2.
+- **Reading.** Over the whole day the untimed host carries most of the time dependence that recorded time of death
+  carries (0.86, interval excluding 0.35 or less), with the same peak hours; the expected attenuation from a 4 h host
+  error (0.58) is inside the interval. Whether this holds within hospital hours is not decidable here. GTEx deaths do
+  not show the known day / night immune rhythms, so the infiltration question has no timed human reference on this
+  machine.
+<!-- src: paper/exploratory/A482_host_time_benchmark/output/{tests,tissues,host_map,posthoc,posthoc_tissues,posthoc_window_tissues,window,programs,day_night}.csv (aggregates only) -->
