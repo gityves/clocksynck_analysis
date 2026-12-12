@@ -1,0 +1,11 @@
+compartment,family,source,anchor,excluded,check
+kidney:B,lymphocyte,name,False,"cell type: lymphocyte (ontology, substring rule)",
+kidney:T,lymphocyte,name,False,"cell type: lymphocyte (ontology, substring rule, learned tokens)",
+kidney:collecting_duct,parenchyma,name,True,,
+kidney:distal,parenchyma,name,True,,
+kidney:endothelial,endothelial,name,True,,
+kidney:interstitial,fibroblast_stromal,name,True,,
+kidney:loop_of_Henle,parenchyma,name,True,,
+kidney:myeloid,myeloid,name,False,,
+kidney:podocyte,parenchyma,name,False,,
+kidney:proximal_tubule,parenchyma,name,True,,

@@ -13045,3 +13045,78 @@ giving we should add it ... morning vs afternoon").** `scripts/a477b.py`: mean, 
   reported rates (share of 30 data sets with p < 0.05) move by up to 0.10 between streams at either count (e.g. VAT
   offset 0.267 / 0.167 at 200, 0.267 / 0.233 at 500): their precision is set by the 30 data sets (binomial SE ~0.07
   at a rate of 0.2), not by the permutations. Paper mode is back to 500 (clocksync 3fbac58).
+
+## A479 (scored 2026-12-12; compass disease scan, power note BLIND, primaries P1-P6 registered before scoring, analysis 0ce548f): no primary is called; four of six exclude a knockout-sized change (Crohn's stem coupling, TAURUS endothelial and mural coupling, TAURUS mural offset) and the pooled gut core-loop offset excludes a shift beyond the psoriatic delay; TAURUS fibroblast offset undecided. Off the primaries, only heart endothelial loudness (A165, NOT BLIND) beats the gene sets
+- **Scope.** 39 scored designs (`mode="paper"`, seed 0; clocksync c55dbca / f16bbfd / 35b7bfa, the three fixes listed
+  below), plus six caliper companions. Driver, power note and report in `exploratory/A479_disease_scan/scripts`;
+  outputs `output/<design>/`, `output/report.csv` (every design x target x axis), `output/power.csv`,
+  `output/gut_pool_series.csv`, `output/friction.csv`, `output/design_table.md`; questions in `QUESTIONS.md`. Labels:
+  C blind primary, R primary on partly seen data, E registered secondary, D descriptive.
+- **Primaries (Holm over P1-P6; yardsticks coupling 0.32, offset 1.0 h; verdict on the 95 % interval):**
+
+  | # | contrast | estimate [95 % CI] | raw p | Holm p | beats gene sets | verdict | label |
+  |---|---|---|---|---|---|---|---|
+  | P1 | Crohn's inflamed vs healthy ileum, stem d* (65 / 65 matched donors; 62 / 57 read) | -0.142 [-0.291, +0.007] | 0.066 | 0.396 | no | excludes a knockout-sized change | C |
+  | P2 | TAURUS inflamed vs non-inflamed, endothelial d* (56 / 41 biopsies) | -0.057 [-0.177, +0.063] | 0.745 | 1 | no | excludes a knockout-sized change | R |
+  | P3 | TAURUS, mural d* (53 / 40) | +0.020 [-0.059, +0.099] | 0.146 | 0.729 | no | excludes a knockout-sized change | R |
+  | P4 | TAURUS, mural offset | -0.06 h [-0.67, +0.55] | 0.369 | 1 | no | excludes a knockout-sized change | C |
+  | P5 | TAURUS, fibroblast offset (53 / 39) | -0.27 h [-1.03, +0.48] | 0.655 | 1 | no | undecided (lower bound 0.03 h past the yardstick) | C |
+  | P6 | gut bulk pairs, pooled core-loop offset (4 series, 563 pairs; Cochran Q 7.07 on 3 df) | -0.16 h [-0.48, +0.16] | 0.324 | 1 | (14-gene: no) | excludes a knockout-sized change | C |
+
+  - P1 rests on an ileum host that is not clock-specific (healthy-and-inflamed pairing z 12.8 vs matched 13.8;
+    the epithelial-dominated anchor set, A478 p23 limit, stated in the amendment): the interval bounds the change of
+    the shared structure's coupling, not specifically the clock's.
+  - P6 companion: pooled 14-gene paired offset -0.32 h [-0.67, +0.02], p 0.065, |z| 1.85 vs weighted gene-set z95
+    1.88. Neither readout shifts, so the gene-drop rule has nothing to attribute. Series (14-gene / core, h):
+    GSE107499 (12 pairs) -2.92 / -2.05, GSE179285 (47) -0.22 / -0.65, GSE193677 (454) -0.22 / +0.41, GSE66407 (50)
+    -0.82 / -0.23; GSE208303 and GSE95095 fail the paired gate (excluded as registered).
+  - P5: compass's own equivalence (TOST at 90 %) calls the fibroblast offset "equivalent"; the registered reading uses
+    the 95 % interval, which reaches -1.03 h.
+- **Secondary, registered (E):**
+  - Crohn's uninflamed vs healthy (50 / 50): enterocyte, secretory and stem offsets "equivalent" (+-1 h), nothing
+    called; healthy-arm gate not clock-specific (z 15.5 vs responsive 18.7).
+  - Crohn's inflamed, other compartments: myeloid offset -2.89 h [-4.64, -1.13] (BH p < 0.001) "moves with gene sets:
+    not called" (A23 NOT BLIND: -1.78 h all cases); body coupling -0.084 [-0.155, -0.012], own noise +0.389, both
+    Holm 0.058, not significant.
+  - TAURUS body: coupling +0.033 [+0.008, +0.058], "steady (within margins)"; inflammation-score trend: no trend in any
+    class (smallest raw p 0.004, T-cell volume, BH 0.11; stromal and endothelial BH >= 0.27).
+  - Gut series individually: no 14-gene offset beats the gene sets except GSE107499 (12 pairs, -2.92 h [-5.78,
+    -0.06], beats the sets; small, not pooled-consistent).
+- **Descriptive (D):**
+  - All-Crohn's vs healthy (117 / 117 matched; host clock-specific, z 17.0 vs 14.8): epithelial offsets equivalent
+    (enterocyte +0.29 h, secretory -0.23 h, stem +0.06 h; A23 NOT BLIND for these); stromal coupling -0.317 and
+    myeloid offset -1.79 h both "moves with gene sets". Body coupling +0.006 [-0.040, +0.053] "steady".
+  - Gut subgroups: CD and UC per series and same-segment pairs shift no 14-gene offset; GSE193677 CD core-loop
+    +0.72 h [+0.05, +1.39], raw p 0.038, 14-gene +0.05 h (uncorrected, one of ~20 subgroup rows; not decided:
+    precision or the removed genes).
+  - TAURUS per-class paired route (absolute pairs): epithelial log variance ratio +1.01 [+0.46, +1.55], beats the
+    gene sets (A53 / A230 NOT BLIND); endothelial +0.29, mural, fibroblast none beat the sets; offsets all undecided.
+  - Heart (A165 NOT BLIND), endothelial log z2:
+    - myocarditis 11 / 11: +1.23 [+0.14, +2.31], BH 0.014, beats the gene sets, "up"; host clock-specific
+      (z 35.6 vs 9.0). Unbalanced on age after matching (SMD 0.38); the caliper companion keeps 5 / 5 donors and
+      reads +0.77 (no interval, p 0.30): not readable, so the "up" carries "unbalanced: age".
+    - DCM vs healthy, shared assay (10 / 50): +0.90 [+0.26, +1.55], "up", beats the sets, but the host is not
+      clock-specific (z 34.0 vs 49.7) and study = arm.
+    - DCM within study (12 / 50): +1.18 [+0.48, +1.88], "moves with gene sets".
+    A165 read +1.14 (myocarditis) and +0.64 (DCM): the sign and size replicate, as a replication only.
+  - MASLD D2 (44 / 62; host clock-specific, z 31.3 vs 15.7): nothing called; body coupling -0.121 [-0.225, -0.018],
+    Holm 0.136. Fibrosis trend: endothelial coupling -0.087 per stage and own noise +1.06, both "moves with gene
+    sets"; hepatocyte nothing.
+  - Lung: HLCA fibrotic uninformative (control-arm gate fails, p 0.049). Natri ILD (host clock-specific, z 75.5 vs
+    59.2): nothing called; T-cell volume (panel port) -1.15 [-5.64, +3.34], undecided (lung T has no shared time).
+  - CKD (KPMP, 8 cases), T2D islets, endometriosis, atopic skin lesional and non-lesional, ia_crohn: nothing called;
+    hosts not clock-specific except skin and ia_crohn (panel tables: gene-set check not available). GSE266616: both
+    arm gates pass (reference and inflamed, p 0.000999; 17 patients), the gate-only replication holds.
+- **Caliper companions (registered for SMD > 0.1 after matching): none readable.** ckd_kpmp, heart_myocarditis,
+  heart_dcm_healthy_pooled, lung_natri_ild keep 5-24 donors per arm with no call; ia_crohn (6 / 6) and islets (4 / 4)
+  fail their arm gates. The default runs stand with the residual age imbalance named (SMD after matching: CKD 0.32,
+  myocarditis 0.38, Natri 0.99, islets 0.47, ia_crohn 0.29, pooled heart 0.29).
+- **Where the scan leaves each disease.**
+  - Decidable, no change: Crohn's ileum stem coupling (with the host caveat), inflamed colon endothelial and mural
+    coupling and the mural offset, the bulk-gut lesional core-loop offset.
+  - Undecided at this size: TAURUS fibroblast offset; every axis of heart, MASLD, CKD, islets, endometriosis, skin,
+    lung; amplitude everywhere (limits 0.5-7 log units against 0.63).
+  - Unreadable: HLCA fibrotic (arm gate), the caliper companions, the myeloid / T / B-plasma TAURUS pairs (gates).
+- **compass changes (each with a test; full suite 219 passed):** arm noise with an arm below `min_donors` (eaeb7b1);
+  arm gate on the anchors present in the arm (c55dbca); Poisson rate cap in the real-shape null (f16bbfd, MASLD D2
+  crashed after 11 min); per-arm template-free reading guarded when an arm leaves < 2 compartments (35b7bfa, CKD).

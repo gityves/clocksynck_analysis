@@ -1,0 +1,10 @@
+,stage,compartment,flag,message
+0,anchors,,anchors dropped,"anchors without a detected pattern dropped: ['kidney:myeloid', 'kidney:podocyte']"
+1,shared,,shared time not clock-specific,"the gate's pairing z (21.6) does not exceed the companion gene sets (matched 28.7, responsive 23.3): a programme shared by non-clock genes may pass the gate"
+2,resampling,,failed replicates,172 of 200 bootstrap replicates of kidney:T failed (86%); the intervals are conditional on the replicates that did not fail
+3,resampling,,failed replicates,179 of 200 bootstrap replicates of kidney:collecting_duct failed (90%); the intervals are conditional on the replicates that did not fail
+4,resampling,,failed replicates,114 of 200 bootstrap replicates of kidney:endothelial failed (57%); the intervals are conditional on the replicates that did not fail
+5,resampling,,failed replicates,137 of 200 bootstrap replicates of kidney:interstitial failed (68%); the intervals are conditional on the replicates that did not fail
+6,resampling,,failed replicates,172 of 200 bootstrap replicates of kidney:loop_of_Henle failed (86%); the intervals are conditional on the replicates that did not fail
+7,resampling,,failed replicates,100 of 200 bootstrap replicates of kidney:myeloid failed (50%); the intervals are conditional on the replicates that did not fail
+8,resampling,,failed replicates,197 of 200 bootstrap replicates of kidney:proximal_tubule failed (98%); the intervals are conditional on the replicates that did not fail

@@ -1,0 +1,4 @@
+,stage,compartment,flag,message
+0,input,,stratum from the table,"the table's `stratum` column is used (2 strata: one intercept per stratum, permutations within strata); drop the column to pool them"
+1,anchors,,anchors dropped,anchors without a detected pattern dropped: ['lung:mast']
+2,resampling,,failed replicates,41 of 200 bootstrap replicates of lung:mast failed (20%); the intervals are conditional on the replicates that did not fail

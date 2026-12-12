@@ -1,0 +1,43 @@
+clocksync compass (paper mode; sampling hospital hours; waveform global)
+  input: pseudobulk table: 353 rows
+  anchors: kidney:collecting_duct, kidney:distal, kidney:endothelial, kidney:interstitial, kidney:loop_of_Henle, kidney:proximal_tubule (exclusion (not a CNS dataset: tissue 'kidney'): 8 of 10 compartments, 2 expected-detached excluded)
+
+1. Pattern: 6 of 10 compartments clock-shaped (signed coherence C, BH-adjusted p < 0.05); 6 of them above the companion gene sets. Core loop (without PER1, PER2, NR1D1): 6 of 10. Own states two-dimensional in 4 of 6 (per-compartment iota).
+   kidney:B: not detected (C -0.44, p 0.87); nothing excluded: even a clock of 2 global units is missed at this design (donors or depth)
+   kidney:T: not detected (C 0.14, p 0.139); excluded: a clock of >= 2 global units (3.88 x brain cortex, 1.89 x lung, 1.11 x liver)
+   kidney:myeloid: not detected (C 0.22, p 0.086); excluded: a clock of >= 1 global units (1.94 x brain cortex, 0.94 x lung, 0.56 x liver)
+   kidney:podocyte: not detected (C -0.20, p 0.656); nothing excluded: even a clock of 2 global units is missed at this design (donors or depth)
+   Shared state: iota 0.88 (90 % 0.80-0.96; a clock at this design 0.66, a line 1): two-dimensional (turns like a clock).
+
+2. Shared time: gate passes (pairing p 0.000999, clock shape p 0.002, 45 donors).
+   Against companion gene sets: pairing z 21.6 vs 95th percentile matched 28.7, responsive 23.3: not clock-specific (flagged).
+
+4. Power note (labels permuted once within strata and persons; no estimate is read; detectable at 80 % power against the label-permutation null and the gene-set families):
+   case vs control: 8 vs 8 donors compared
+   arm control: host-only gate passes (pairing p 0.000999, clock share 0.31)
+   arm case: host-only gate passes (pairing p 0.000999, clock share 0.17)
+   balance: {'age': (1.301, 0.321), 'sex': (0.111, 0.0)}
+   kidney:B                     [exploratory] 
+   kidney:T                     [exploratory] |d*| >= 1.81 (no detachment detectable: beyond its coupling 0.33); amplitude x0.02 or x55.13; own noise x0.11 or x9.35; no shift detectable (limit beyond 12 h)
+   kidney:collecting_duct       [exploratory] |d*| >= 1.10 (no detachment detectable: beyond its coupling 0.57); amplitude x0.03 or x34.76; own noise x0.01 or x196.62; no shift detectable (limit beyond 12 h)
+   kidney:distal                [exploratory] |d*| >= 1.26; amplitude x0.00 or x237.40; own noise x0.22 or x4.59; no shift detectable (limit beyond 12 h)
+   kidney:endothelial           [exploratory] |d*| >= 1.53 (no detachment detectable: beyond its coupling 0.71); amplitude x0.02 or x52.70; own noise x0.02 or x46.58; |shift| >= 8.6 h
+   kidney:interstitial          [exploratory] |d*| >= 1.51 (no detachment detectable: beyond its coupling 0.66); amplitude x0.02 or x42.20; own noise x0.10 or x10.40; |shift| >= 10.7 h
+   kidney:loop_of_Henle         [exploratory] |d*| >= 1.27 (no detachment detectable: beyond its coupling 0.64); amplitude x0.04 or x23.55; own noise x0.03 or x33.11; no shift detectable (limit beyond 12 h)
+   kidney:myeloid               [exploratory] |d*| >= 1.11 (no detachment detectable: beyond its coupling 0.70); amplitude x0.02 or x56.37; own noise x0.24 or x4.20; no shift detectable (limit beyond 12 h)
+   kidney:podocyte              [exploratory] 
+   kidney:proximal_tubule       [exploratory] |d*| >= 1.44 (no detachment detectable: beyond its coupling 0.78); amplitude x0.00 or x1636.55; own noise x0.00 or x542.31; no shift detectable (limit beyond 12 h)
+   shared rhythm                detectable (80 %) +-2.656
+   own noise                    detectable (80 %) +-1.439
+   coupling (d*)                detectable (80 %) +-0.418
+   offsets (joint)              detectable (80 %) RMS scatter 13.42 h
+
+Flags (all rows in flags.csv):
+   [anchors] anchors without a detected pattern dropped: ['kidney:myeloid', 'kidney:podocyte']
+   [shared] the gate's pairing z (21.6) does not exceed the companion gene sets (matched 28.7, responsive 23.3): a programme shared by non-clock genes may pass the gate
+   [resampling] failed replicates: 7 compartments (, , , , , , )
+
+Not testable at this design (stated, not flagged):
+   - in-plane clock shape under windowed sampling (no untimed test sees it; A460)
+
+Units: bounds in global units (the average GTEx clock); per-tissue sizes: clocksync.waveform.reference_sizes().
