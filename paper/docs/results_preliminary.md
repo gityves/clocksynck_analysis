@@ -13144,3 +13144,28 @@ giving we should add it ... morning vs afternoon").** `scripts/a477b.py`: mean, 
   shares); program rhythms need about 0.5 between-donor SD. Host amplitude contrasts outside MASLD would mostly read
   where donors sit on the phase circle.
 <!-- src: paper/exploratory/A480_time_scout/output/{r1,r2,r3,s1}.csv -->
+
+## A481 (scored 2026-12-12; registered 0c03d2d, power note blind; one run, 0.6 min): no composition rhythm against the host phase (P1 IBDverse T share r 0.014, p 0.91; P2 TAURUS B / plasma r 0.114, p 0.61), but both nulls are "not interpretable" as registered: the glucocorticoid control follows the host (IBDverse p 0.0007) yet not beyond the off-plane and responsive families
+- **Primaries (Holm over two; A402b r, 10,000 within-stratum permutations):**
+
+  | # | readout | units | r | p | Holm p | clock-plane r (fit-free) | off-plane q95 | responsive q95 | verdict |
+  |---|---|---|---|---|---|---|---|---|---|
+  | P1 | IBDverse T share (condition strata) | 358 | 0.014 | 0.913 | 1 | 0.025 | 0.121 | 0.091 | not interpretable (control failed) |
+  | P2 | TAURUS B / plasma share (within patient) | 68 endoscopies | 0.114 | 0.614 | 1 | 0.130 | 0.243 | 0.603 | not interpretable (control failed) |
+
+- **Positive controls (glucocorticoid program, A359 genes, in the reference stroma):**
+  - G1 IBDverse: r 0.163, p 0.0007 (healthy only: 0.161, p 0.0066); clock-plane fit-free r 0.118 vs off-plane q95
+    0.209, responsive (GC genes removed) q95 0.267: "follows a shared non-clock axis: not called". Gate failed.
+  - G2 TAURUS: r 0.349, p 0.069: not detected (not powered). Gate failed.
+- **Secondary (E), all "not detected":** IBDverse myeloid (r 0.012, p 0.94), plasma (0.040, 0.50), B (0.050, 0.36);
+  T share per condition: healthy 0.015 (p 0.94), inflamed 0.085 (0.57), uninflamed 0.169 (0.21). TAURUS T 0.178
+  (0.28), myeloid 0.212 (0.25).
+- **D, MASLD person host radius per fibrosis stage (110 non-living donors):** -0.077 log units per stage, p 0.096;
+  off-plane |slope| q95 0.110: not beyond the off-plane family.
+- **Reading.** As registered, no null reads "no rhythm": the control that should show a known systemic rhythm
+  follows the host (G1 p 0.0007, healthy too) but its association is matched by off-plane states of the same
+  clock genes. POST HOC, not a result: glucocorticoids induce PER1 (and other clock genes) directly, so a
+  glucocorticoid state moves the clock genes off their circadian plane as well; an off-plane family built from the
+  same 14 genes is then expected to track the program, and this control may be unpassable by design. Descriptively,
+  P1's r (0.014) sits at the centre of its permutation null, where the blind power note gave 0.92 for a 2-fold rhythm.
+<!-- src: paper/exploratory/A481_time_composition/output/{primaries_controls_secondary,companions,masld_radius}.csv -->
