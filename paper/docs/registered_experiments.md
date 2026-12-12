@@ -16477,3 +16477,48 @@ reference stroma: mean within-stratum z of log2 CPM over the anchors of the unit
 
 **Outputs.** `exploratory/A481_time_composition/output/{primaries,controls,secondary,companions}.csv`; code
 `scripts/a481.py`; entry in results_preliminary.md with numbers from the outputs only.
+
+## A482 (2026-12-12, user, after A481: "The idea is to see if we can say something about daytime not if anything exists since we know the effect is there"; a method benchmark, not a discovery test; NOT BLIND to A245 / A248 recorded- and internal-time results for VCAM1, ICAM1, SELE, T-cell content and the GC score; BLIND to the host recovery of every gene selected below): how much of a known time-of-death dependence does the untimed host recover, over the whole day and within hospital hours?
+
+**Data.** GTEx v10 fast deaths (Hardy 1-2) with a time of death, the A245 donors (>= 5 of the 12 A234 body tissues)
+and target tissues (non-cultured, not brain, blood or spleen) with >= 60 donors. Covariates as A245 (Hardy x sex
+strata, exact age, sample ischaemic time). Controlled access: only aggregates are written (per tissue, per gene over
+donors, pooled); outputs stay unversioned.
+
+**Split.** Donors halved within Hardy x sex strata (seed 482): training half (selection and the host-to-clock map),
+test half (every recovery statistic). No test-half time of death is used before the test statistics.
+
+**Host time.** Untimed body host (A234 / A245: `Dataset.host` on the body tissues, leave-one-out of the target tissue
+when it is a body tissue). Map to clock hours on the training half only: orientation sign by the Fisher-Lee
+correlation with time of death, offset = circular mean of (time of death - oriented phase).
+
+**Truth set (training half, recorded time only).** Per tissue, genes outside the clock (the 14 waveform genes and
+`CLOCK_LIKE`) with mean log2(CPM + 1) >= 1: two-term cosinor with the covariates, chi2 (2 df) of the cosine and sine
+t; Benjamini-Hochberg within tissue; truth = q < 0.05, at most the 200 smallest q per tissue. Null genes: q > 0.5,
+expression-matched to the truth genes (nearest mean), same count. Programs (scored on the test half whatever their
+training result): glucocorticoid (A359 genes), T-cell content (A245), neutrophil (FCGR3B, CSF3R, CXCR2, CMTM2),
+myeloid (CD14, CD68, CSF1R, LYZ).
+
+**Readouts (test half).** Per gene, complex cosinor coefficients beta_rec (recorded time) and beta_host (mapped host
+time), same covariates.
+- Recovery ratio r = Re(beta_host conj beta_rec) / |beta_rec|^2; tissue value = median over its truth genes; pooled
+  = median over tissues. Peak error = circular median of arg beta_host - arg beta_rec (h).
+- Detection: fraction of truth genes with p < 0.05 on the host vs on recorded time.
+- Hospital hours: test-half donors who died 08:00-18:00; per gene the linear slope on recorded time and on mapped host
+  time (covariates kept); within-window ratio = median of slope_host / slope_rec over truth genes whose recorded slope
+  has p < 0.05 in this subset; detection fractions as above.
+- Day / night (programs, descriptive): mean difference night (22-06 h) minus day (10-18 h), on recorded and on mapped
+  host time.
+
+**Hypotheses.**
+- H482.1 (whole day): pooled recovery ratio > 0, one-sided p < 0.05 from 1,000 permutations of the host times within
+  strata (test half, all tissues and genes at once), AND |pooled peak error| <= 3 h.
+- H482.2 (hospital hours): pooled within-window ratio > 0, same permutation scheme within the 08-18 subset.
+- Holm over the two. Null genes give the empirical baseline of every readout (expected ratio about 0).
+- Expected attenuation (stated before scoring): with the A477 scatter of about 4 h around the time of death, a cosine
+  is recovered at about exp(-sigma^2 / 2) = 0.58 of its size (sigma = 4 h = 1.05 rad); within hours slope dilution is
+  larger (the host varies less with clock time inside a window than its error).
+
+**Use.** The two ratios translate a daytime-cohort host association into an implied clock-time effect (divide by the
+ratio) and set what a daytime design can say. Bootstrap intervals over test-half donors (200, hosts not refitted).
+Outputs `exploratory/A482_host_time_benchmark/output/`; code `scripts/a482.py`; label R (method benchmark).
