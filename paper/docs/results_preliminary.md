@@ -13236,3 +13236,29 @@ giving we should add it ... morning vs afternoon").** `scripts/a477b.py`: mean, 
   have been read. New power would come from outside Census (IBDverse- / TAURUS-type deposits, controlled-access
   cohorts) or from paired designs, not from more Census datasets.
 <!-- src: paper/exploratory/A483_census_sweep/output/{eligible_designs,cross_dataset_tier,eligible_designs_min10,cross_dataset_tier_min10}.csv -->
+
+## A484 (scored 2026-12-12; registered a00586e, deviations 1-2 committed before scoring; one scoring run, 1 min, after a scrambled check that passed nothing): the cortex carries a clock-shaped covariation from childhood (Velmeshev 0-18 y PASS) and, by the registered reading, already before birth in astrocytes (marginal, one class); the first-year test fails (H484.1, not blind)
+- **Design and power (blind, adult HBCC donors at each design).** HBCC first year n 10-11 (power 0.925 for >= 1 of
+  OPC, excitatory, inhibitory); Velmeshev study (10x v2, 12 genes: ARNTL and CIART unmeasured) 0-18 y n 25-26
+  (0.925), prenatal n 15-24 (0.85). Readout L1 signed coherence C per class, residualised on log age (prenatal: LMP
+  month) and sex, 10,000 permutations, 200 matched and 200 responsive companions.
+- **Control, HBCC 5-18 y: PASS** in every class: C 0.629-0.776, Holm p <= 0.0016, 99-100th percentile of both
+  companion families.
+- **H484.1, HBCC first year: FAIL** (family Holm 0.061). Excitatory neurons C 0.532 (p 0.020; 95.5th / 99th companion
+  percentile; Holm 0.061); OPC 0.103, inhibitory 0.151 (p 0.30-0.38). NOT BLIND (deviation 1): the faulty check gave
+  inhibitory 0.759 and excitatory 0.613 with age and sex misaligned; with age removed as registered they fall, so in
+  the first year age-driven programmes inflate the statistic unless removed.
+- **H484.2a, Velmeshev 0-18 y: PASS** (family Holm 0.0072): neurons C 0.656 (Holm 0.0036; 99.5th / 100th),
+  astrocytes 0.632 (0.0040; 99th / 100th); OPC 0.486 not clock-specific (responsive 93.5th).
+- **H484.2b, Velmeshev prenatal (LMP months 4-9): "present before birth"** as registered: astrocytes C 0.526 (p 0.015,
+  Holm 0.044; 99th / 99.5th); neurons 0.499 (Holm 0.059; matched 92nd); OPC 0.124. Marginal: one class of three,
+  Holm 0.044, leave-one-gene-out down to 0.086 (without NPAS2; no gene is credited, gene-drop rule).
+- **Descriptive.** HBCC 1-5 y (n 6-7, power 0.45): no class beyond companions (C -0.02 to 0.36). Velmeshev-study
+  infants (3) not readable.
+- **Reading.** A clock-shaped covariation between individuals is readable in childhood cortex in a second study.
+  Before birth the registered reading is "present" on astrocytes only, at the margin; it conflicts with the bulk
+  prenatal null of A239 / A240 (Kang, exons arrays, adult-sized clock excluded at 0.75-1), so the two disagree on
+  platform, cell resolution and adjustment and neither settles the onset. The first year is not decided at n 10.
+  Gestational age is adjusted linearly; a residual developmental programme shared by astrocytes and passing both
+  companion families is not excluded.
+<!-- src: paper/exploratory/A484_postnatal_cortex/output/{power,power_velmeshev12}/{design,draws}.csv; output/score/{design,l1,verdicts,hypotheses}.csv -->
