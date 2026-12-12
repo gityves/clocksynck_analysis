@@ -13257,7 +13257,7 @@ giving we should add it ... morning vs afternoon").** `scripts/a477b.py`: mean, 
   infants (3) not readable.
 - **Reading.** A clock-shaped covariation between individuals is readable in childhood cortex in a second study.
   Before birth the registered reading is "present" on astrocytes only, at the margin; it conflicts with the bulk
-  prenatal null of A239 / A240 (Kang, exons arrays, adult-sized clock excluded at 0.75-1), so the two disagree on
+  prenatal null of A239 / A240 (Kang, exon arrays, adult-sized clock excluded at 0.75-1), so the two disagree on
   platform, cell resolution and adjustment and neither settles the onset. The first year is not decided at n 10.
   Gestational age is adjusted linearly; a residual developmental programme shared by astrocytes and passing both
   companion families is not excluded.
