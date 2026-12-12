@@ -16522,3 +16522,12 @@ time), same covariates.
 **Use.** The two ratios translate a daytime-cohort host association into an implied clock-time effect (divide by the
 ratio) and set what a daytime design can say. Bootstrap intervals over test-half donors (200, hosts not refitted).
 Outputs `exploratory/A482_host_time_benchmark/output/`; code `scripts/a482.py`; label R (method benchmark).
+
+## A483 (2026-12-12, user: "Yes go ahead" to the Census sweep; BLIND inventory, metadata only, no hypothesis, no expression read): which public single-cell disease designs could still reach a yardstick?
+CELLxGENE Census 2025-11-08, primary tissue cells. Step 1: cell counts per dataset x donor x disease x tissue_general x
+cell type x assay. Step 2: classes `organ.COARSE`, compartment tissue_general:class (progenitor, erythroid, melanocyte
+dropped), each donor's majority assay; a compartment is readable with >= 15 donors of >= 50 cells per arm; a design
+needs >= 3 readable compartments within one dataset; cancer labels and datasets already used are flagged. Step 3:
+predicted coupling limit k_class / sqrt(harmonic n per arm), k_class from the A479 power notes (median 2.82); volume and
+offset flagged reachable only for n_h >= 76. Sensitivity: 10 donors per arm. Any design that passes goes to a blind
+compass power note and a separate registered amendment before scoring. Code `exploratory/A483_census_sweep/scripts/`.

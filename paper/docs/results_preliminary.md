@@ -13214,3 +13214,25 @@ giving we should add it ... morning vs afternoon").** `scripts/a477b.py`: mean, 
   not show the known day / night immune rhythms, so the infiltration question has no timed human reference on this
   machine.
 <!-- src: paper/exploratory/A482_host_time_benchmark/output/{tests,tissues,host_map,posthoc,posthoc_tissues,posthoc_window_tissues,window,programs,day_night}.csv (aggregates only) -->
+
+## A483 (inventory 2026-12-12, blind, metadata only): the Census holds no new tissue disease design that reaches the coupling yardstick; what passes is blood (whose clock gate fails) or already read
+- **Scale.** 93,203,254 primary tissue cells, 262,584 dataset x donor x disease x tissue x cell type x assay groups.
+- **Eligible designs (>= 15 donors per arm in >= 3 compartments, one dataset):** 19 in all of Census; 2 cancer,
+  13 from datasets already read (PsychAD, lupus, HLCA, Parkinson, KPMP, CRC, gastric metaplasia), 6 new. The screen
+  recovers the designs we know, which checks the filter.
+- **The 6 new designs:** five blood (COVID-19 x 4 cohorts, 18-170 cases vs 21-35 controls; rheumatoid arthritis 18 vs
+  18) and one heart (right atrium, valve disorder 29 vs 21; predicted coupling limit 0.49, not powered). The blood
+  limits (0.25-0.38) use constants from tissue T cells and assume a passing gate, but single-cell blood fails it in
+  the project (lupus pooled gate p 0.62; [blood has no coherent core clock]).
+- **Already read but never contrasted:** HLCA COVID-19 (60 cases) and COPD (18) against 228 HLCA controls, predicted
+  0.24 / 0.31; arm and study coincide there (cases from other studies than controls), so a contrast is cross-study;
+  fatal-COVID lung was read within study in A105 / A105b.
+- **At 10 donors per arm:** 31 designs, 12 new; besides more blood (COVID-19 x 7, RA) the only new tissue design is
+  periodontitis (20 vs 10, mucosa; predicted 0.27 on plasma, the most favourable class).
+- **Cross-dataset tier (descriptive only):** 14 disease arms without in-study controls; largest tissue arm the Plaque
+  Atlas (atherosclerosis, 73 donors, heart and vasculature, 13 healthy vasculature donors elsewhere in Census).
+- **Volume and offset:** no new design reaches n_h >= 76.
+- **Reading.** Within the Census, the public single-cell disease designs that can decide a coupling change in tissue
+  have been read. New power would come from outside Census (IBDverse- / TAURUS-type deposits, controlled-access
+  cohorts) or from paired designs, not from more Census datasets.
+<!-- src: paper/exploratory/A483_census_sweep/output/{eligible_designs,cross_dataset_tier,eligible_designs_min10,cross_dataset_tier_min10}.csv -->
