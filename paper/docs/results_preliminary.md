@@ -13169,3 +13169,18 @@ giving we should add it ... morning vs afternoon").** `scripts/a477b.py`: mean, 
   same 14 genes is then expected to track the program, and this control may be unpassable by design. Descriptively,
   P1's r (0.014) sits at the centre of its permutation null, where the blind power note gave 0.92 for a 2-fold rhythm.
 <!-- src: paper/exploratory/A481_time_composition/output/{primaries_controls_secondary,companions,masld_radius}.csv -->
+- **A481 addendum (2026-12-12; POST HOC, BLIND power simulation, user's remark that infiltration is expected to differ
+  mostly day vs night while biopsies are daytime only).** The A480 / A481 power notes put the rhythm on the angle of
+  the centred host, which spans the whole circle; with clock times in a daytime window (internal = clock + N(0, 1 h);
+  host phase = 1.56 x (internal - window centre), A477 slope, plus the measured error; real radii and shares permuted)
+  the power of the registered statistic at a 2-fold cosine rhythm is:
+  - IBDverse T share: 08-18 h window, night peak (03 h) 0.68, midday peak (13 h) 0.25, uniform peak 0.70; 09-15 h:
+    0.56 / 0.11 / 0.44 (4-fold: night 0.98-1.00, midday 0.46-0.74).
+  - TAURUS B / plasma within patient: 08-18 h 0.25 / 0.10 / 0.35; 09-15 h 0.20 / 0.09 / 0.23.
+  - Reading: a rhythm peaking at night falls through the day and is partly visible; a midday peak (or a day / night
+    step, flat within the day) is not. IBDverse's r 0.014 argues weakly against a 2-fold night-peaked T-cell rhythm and
+    says nothing about a midday peak or a step; TAURUS cannot read either. The A480 S1 / A481 power figures overstate
+    what daytime cohorts give.
+  - No local living cohort has both recorded sampling times and >= 2 compartments per person (IBDverse, AAGMEx,
+    MuTHER: no times; GSE104674 adipose, GSE39445 blood: one tissue).
+<!-- src: paper/exploratory/A480_time_scout/output/window_power.csv -->
