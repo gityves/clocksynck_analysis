@@ -13290,3 +13290,28 @@ the clock 0.00.
   prenatal clock found, the adrenal, is smaller), and a childhood cortical clock is expected; neither is new. Kept as
   internal evidence (the brain is not a counter-example to the fetal chapter; the shape test catches developmental
   lines). Reopen only with enough infant donors to place the onset within the first year.
+
+## A485 (closed at the power stage 2026-12-12; not registered, not scored; BLIND: only label-permuted contrasts computed): whether intensive care moves output programmes against their organ's clock is not decidable in GTEx
+Question (user, 2026-12-12, after A412 / A418): in ventilated donors with a living brain, do rhythmic output programmes
+keep their phase to the same organ's clock (the clock gates them) or move with the systemic state? Design: A412 matched
+donors (210 fast, 79 ventilated), one clock host; 200 sets of 14 rhythmic output genes (A418 rule) read on that host in
+each arm; shift relative to the organ's clock per tissue, circular mean over 12 tissues and sets; companion = matched
+non-rhythmic genes read with the sets' waveforms (a shared non-temporal state rotating every reading); primary E = output
+minus companion shift. Sets selected and fitted cross-fitted (two folds: 34 fast deaths outside the design plus half of
+the matched fast controls; the other 105 compared with the 79 ventilated), because only 34 fast deaths lie outside the
+matched design.
+
+| quantity (200 permutations of arm labels) | value |
+|---|---|
+| null SD of E (output minus companion) | 0.58 h (gate <= 0.35 h) |
+| MDE of E (2.8 SD) | 1.62 h |
+| power to show "kept" (90 % interval within +-1 h) at a true 0 | 0.07 |
+| null SD of the output shift alone, D / companion shift D_c | 0.44 h / 0.64 h |
+| pools of rhythmic output genes, fold 0 / fold 1 | 582 / 104 |
+
+- **Gate fails: not decidable; nothing registered or scored.** Only a shift of about 1.6 h could be detected, and
+  "kept" cannot be shown, so a null would carry no information. The companion is the noisiest part (non-rhythmic genes
+  have near-zero loadings, so their phase is noise); without it the output shift alone reaches an MDE of 1.2 h but
+  cannot separate time from a shared non-temporal state (A132b).
+- Code: `exploratory/A485_icu_output_phase/scripts/a485.py --stage power` (score stage implemented, gated, not run).
+<!-- src: paper/exploratory/A485_icu_output_phase/output/{power.csv,power_null.csv} -->
