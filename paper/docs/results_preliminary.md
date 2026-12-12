@@ -13286,3 +13286,7 @@ the clock 0.00.
 - clocksync fix (bug, tested): compass drew its gene-set companions for the full waveform before dropping unmeasured
   clock genes, so a table without ARNTL / CIART got no companions (`test_gene_sets_are_drawn_when_clock_genes_are_unmeasured`).
 <!-- src: paper/exploratory/A484_postnatal_cortex/output/compass/{summary.csv,*/shared.csv,*/flags.csv} -->
+- **Paper decision (user, 2026-12-12): not reported.** The prenatal null bounds only an adult-sized clock (the one
+  prenatal clock found, the adrenal, is smaller), and a childhood cortical clock is expected; neither is new. Kept as
+  internal evidence (the brain is not a counter-example to the fetal chapter; the shape test catches developmental
+  lines). Reopen only with enough infant donors to place the onset within the first year.
