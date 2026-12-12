@@ -16592,3 +16592,10 @@ shipped: "two-dimensional" if the 95 % upper limit is below 1, else "a line not 
 statistic in the passing childhood / adolescent classes (HBCC 5-18 y, Velmeshev 0-18 y) and `expected_iota` for a
 clock sampled over the whole day (brain-bank deaths at any hour). A line in the prenatal astrocytes would read the
 A484 "present before birth" as a single slow (developmental) displacement.
+Widened (user, 2026-12-12, before any iota was computed): the shape is read by a full compass run (fast mode) on the
+four A484 families (HBCC 5-18 y, HBCC 0-1 y, Velmeshev 0-18 y, Velmeshev prenatal), on genome-wide tables
+residualised within class on log age (prenatal: LMP month) and sex and written back at the real depths; anchors
+"auto" with tissue brain (microglia and glia), every class with >= 50 nuclei; sampling "hospital hours" (compass's
+setting when unknown; it sets only the iota reference, the around-the-clock reference is reported beside it). Read:
+stage-1 pattern per class, the shared state's iota (two-dimensional vs a line not excluded), per-class own iota, the
+gate. Label E throughout.
