@@ -16431,3 +16431,49 @@ the program's genes.
 
 **Outputs.** `exploratory/A480_time_scout/output/{r1,r1_splits,r2,r3,s1}.csv`; code `scripts/scout.py`. Entry in
 results_preliminary.md (descriptive, label D).
+
+## A481 (2026-12-12, user: "Seems good" to the A480 proposal, after asking what the pseudo-clock companion guards against; power note BLIND, `exploratory/A480_time_scout/output/a481_power.csv`; NOT BLIND to A480 powers, A146 / A229 / A402b outcomes, A268 / A359 glucocorticoid results): does immune composition follow the host's internal phase in inflamed gut cohorts, beyond what generic (off-plane, responsive) covariation of the reference compartments gives, with a glucocorticoid positive control?
+
+**Host and units.** Host = `Dataset.host()` on compass `auto` anchors (A480), centred within the table stratum.
+- IBDverse ileum (`ibd_ileum_genome`): 358 persons; condition = healthy (241) / uninflamed Crohn's / inflamed Crohn's.
+- TAURUS (`taurus_genome`): unit = endoscopy (mean of its biopsies' site-centred host and site-centred shares);
+  only patients with >= 2 endoscopies (68 endoscopies); host and share centred within patient, permutations within
+  patient (patient composition and chronotype cannot pose as time).
+
+**Statistic (A402b).** r = |sum y conj(z)| / sqrt(sum y^2 sum |z|^2), y the readout centred within the strata
+(IBDverse: condition; TAURUS: patient), z the host; p from 10,000 permutations of z within the strata, (k + 1) /
+(10,000 + 1). Implied peak = arg(sum y conj z) in the host gauge (descriptive: the gauge is the reference anchor's).
+
+**Primaries (Holm over two):**
+- P1: IBDverse T-cell share (log2 (n_T + 0.5) / (N + 1), N the cells of all compartments of the unit). Power at 2-fold
+  peak-to-trough 0.92-0.94 (conservative error R1 x 1.38: 2.38 h); 1.41-fold 0.54-0.57.
+- P2: TAURUS B / plasma share, within patient. Power at 2-fold 0.88-0.91; 1.41-fold 0.37-0.39.
+- Called when Holm p < 0.05 AND clock-specific (below). Labels C (blind: no share has been read against a host
+  phase in these cohorts).
+
+**Specificity (fit-free, K11 design; replaces A229's fitted pseudo-clock hosts, which collapse on random genes).**
+The same r with z replaced by the fit-free anchor state (`deviation.states` per unit x anchor, mean over the unit's
+anchors, centred as z) for: the clock plane (14 genes), 200 off-plane planes of the 14 clock genes (`moments.off_plane`:
+same genes and counts, circadian geometry removed; generic programs and technical factors still move them), and 200
+responsive sets (`pairwise.companions`, kind as compass draws it). Clock-specific: the clock plane's r exceeds the 95th
+percentile of both families. Significant but not clock-specific reads "follows a shared non-clock axis: not called".
+
+**Positive control (gate for interpreting a null; not in the Holm family).** Glucocorticoid program (A359 genes:
+TSC22D3, KLF9, KLF15, ZBTB16, FKBP5, PDK4, TXNIP, SGK1, DDIT4; NFIL3 and BHLHE40 excluded as clock-related) in the
+reference stroma: mean within-stratum z of log2 CPM over the anchors of the unit.
+- G1 IBDverse, condition strata (power at 0.5 SD 0.88-0.90; healthy only 0.82-0.89 reported beside it).
+- G2 TAURUS within patient (not powered: Gaussian program 0.5 SD power about 0.5 in A480; descriptive).
+- Same statistic and specificity; the responsive family for the control is drawn from `responsive_broad` minus the
+  11 `GC_TARGETS` (all 11 are in the responsive set: A268 / A402b compared the program with itself).
+- Rule: a primary's null reads "no composition rhythm of about 2-fold" only if its cohort's control passes (p < 0.05
+  and clock-specific); otherwise "not interpretable (control failed)". A significant, clock-specific primary stands
+  regardless of its control. Steroid treatment is not recorded in IBDverse: G1's healthy-only row is the check.
+
+**Secondary and descriptive (E / D).**
+- E: IBDverse myeloid and plasma shares; TAURUS T and myeloid shares (within patient); IBDverse T share per condition.
+- D: MASLD (the only cohort with a readable host amplitude, A480 R3): person host radius (log |z|) against fibrosis
+  stage (A479 map), within study, permutation p and the off-plane radius companion; not powered, descriptive.
+- D: implied peaks of every readout in the host gauge.
+
+**Outputs.** `exploratory/A481_time_composition/output/{primaries,controls,secondary,companions}.csv`; code
+`scripts/a481.py`; entry in results_preliminary.md with numbers from the outputs only.
