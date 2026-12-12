@@ -13120,3 +13120,27 @@ giving we should add it ... morning vs afternoon").** `scripts/a477b.py`: mean, 
 - **compass changes (each with a test; full suite 219 passed):** arm noise with an arm below `min_donors` (eaeb7b1);
   arm gate on the anchors present in the arm (c55dbca); Poisson rate cap in the real-shape null (f16bbfd, MASLD D2
   crashed after 11 min); per-arm template-free reading guarded when an arm leaves < 2 compartments (35b7bfa, CKD).
+
+## A480 (run 2026-12-12; BLIND scout, descriptive, one run, 40 s): two cohorts can read a 2-fold composition rhythm against the host phase (IBDverse ileum T-cell share, power 0.96; TAURUS B / plasma share, 0.84); only MASLD liver gives a host amplitude that is reliable and free of the phase
+- **R1 host phase precision (20 gene-half splits; full-host reliability, phase error SD):** IBDverse ileum 0.71, 1.72 h
+  (358 units); TAURUS 0.84, 1.20 h (216 biopsies); KPMP kidney 0.74, 1.59 h (63); MASLD liver 0.83, 1.21 h (130);
+  SEA-AD MTG 0.60, 2.21 h (87).
+- **R2 TAURUS, biopsies of one endoscopy (same hour; 222 pairs, 72 endoscopies):** phase error SD 1.66 h (median
+  disagreement 1.24 h), larger than its R1 1.20 h: the gene-half split misses part of the per-sample error, so the
+  R1-based powers below are optimistic by about that ratio.
+- **S1 power at 2-fold peak-to-trough, with the measured error (A402b statistic, 200 replicates, 1000 within-stratum
+  permutations; TAURUS one unit per endoscopy):**
+  - IBDverse ileum: T 0.96, myeloid 0.52, plasma 0.35, B 0.20 (2.83-fold: T 1.00, myeloid 0.81).
+  - TAURUS (72 endoscopies): B / plasma 0.84 (R2 error 0.86), T 0.72 (0.64), myeloid 0.39 (0.30).
+  - SEA-AD microglia 0.69; MASLD 0.18-0.39 (neutrophil 0.39); KPMP <= 0.10.
+  - Program score (Gaussian, between-donor SD units), power at 0.3 / 0.5 SD: IBDverse 0.69 / 0.94, MASLD 0.45 / 0.84,
+    SEA-AD 0.22 / 0.60, TAURUS 0.20 / 0.50, KPMP 0.33 / 0.64.
+  - Registered rule (>= 0.8 at 2-fold): passed by IBDverse T and TAURUS B / plasma only.
+- **R3 host amplitude (rule: radius reliability >= 0.5 and phase harmonics < 0.1 of the log-radius variance):**
+  MASLD passes (reliability 0.69, phase R2 0.04, anisotropy 0.44). IBDverse (0.54, 0.13), TAURUS (0.66, 0.21) and
+  KPMP (0.53, 0.52) fail on the phase dependence; SEA-AD (0.35, 0.09) on reliability. The raw phase spread is not
+  informative (mean resultant 0.04-0.14 for every cohort: the host is centred by construction).
+- **Reading.** Composition rhythms remain detectable only when large (2-fold, in the most variable or best-timed
+  shares); program rhythms need about 0.5 between-donor SD. Host amplitude contrasts outside MASLD would mostly read
+  where donors sit on the phase circle.
+<!-- src: paper/exploratory/A480_time_scout/output/{r1,r2,r3,s1}.csv -->
