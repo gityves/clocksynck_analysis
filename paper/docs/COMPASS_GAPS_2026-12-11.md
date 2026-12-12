@@ -53,6 +53,13 @@ QUESTIONS.md.
 6. **Anchors "these classes where they have >= n donors"** (A478 Q9). The E3 / 5.3b scripts still filter anchors
    themselves, and sparse stroma (IBDverse: stromal in 106 of 359 donors, endothelial in 21) will need the same filter.
    **Decision:** add `anchor_min_donors=`?
+7. **Developmental series: a continuous covariate removed within each compartment** (A484, 2026-12-12). Age moves
+   every gene in a developmental cohort, so a programme shared by the compartments passes the pattern and gate tests
+   (A236); `covariates` balance groups and `stratum` gives intercepts, neither removes a continuous age within a
+   compartment. A484 residualised outside compass (`common.development.adjust`, written back at real depths) and fed
+   the table in; the faulty A484 check showed the size of the effect (infant inhibitory C 0.76 with age misaligned,
+   0.15 removed). **Decision:** add `residualise=[...]` (per-compartment regression of log fractions on donor
+   columns before stage 1), with its loss of degrees of freedom stated?
 
 ## 2. Statistics and wording (open from A478)
 

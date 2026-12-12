@@ -13262,3 +13262,27 @@ giving we should add it ... morning vs afternoon").** `scripts/a477b.py`: mean, 
   Gestational age is adjusted linearly; a residual developmental programme shared by astrocytes and passing both
   companion families is not excluded.
 <!-- src: paper/exploratory/A484_postnatal_cortex/output/{power,power_velmeshev12}/{design,draws}.csv; output/score/{design,l1,verdicts,hypotheses}.csv -->
+
+### A484 addendum (2026-12-12, POST HOC, label E): read by compass, the prenatal "present" is a line, not a clock; childhood cortex turns like one
+Full `compass` run (fast mode, anchors auto / brain, sampling "hospital hours") on the A484 age- and sex-residualised
+genome-wide tables; Velmeshev rerun after the clocksync fix that lets companions be drawn when ARNTL / CIART are
+unmeasured. iota: 0 for a cloud turning over the day, 1 for a line; a clock at the hospital-hours design 0.657, around
+the clock 0.00.
+
+| family | stage-1 pattern (BH), beyond gene sets | gate | shared iota (90 %) | shape |
+|---|---|---|---|---|
+| HBCC 5-18 y | OPC, astrocyte, endothelial, excitatory, inhibitory (C 0.63-0.78) | pass (not beyond companions) | 0.667 (0.551-0.877) | two-dimensional |
+| HBCC 0-1 y | none (excitatory C 0.532, p 0.015, not after BH) | pass (not beyond companions) | 0.862 (0.770-0.978) | two-dimensional (at the limit) |
+| Velmeshev 0-18 y | neuron, astrocyte, OPC (C 0.49-0.66) | pass (not beyond companions) | 0.511 (0.429-0.993) | two-dimensional (at the limit) |
+| Velmeshev prenatal | none (astrocyte C 0.526, neuron 0.499: not after BH) | fail (clock share 0.039 vs null 0.030, p 0.080) | 0.975 (0.717-1.198) | a line not excluded |
+
+- Per class (own iota): Velmeshev 0-18 y neurons 0.888 (upper 0.941, two-dimensional); astrocytes and OPC undecided
+  (upper 1.30, 2.20). HBCC 5-18 y every patterned class two-dimensional (upper 0.69-0.88).
+- **Reading (E).** Before birth the cortex shows no stage-1 pattern after correction, no shared state and a shape at
+  a line (point estimate 0.975): the A484 "present before birth" (astrocytes, Holm 0.044) is best read as a single
+  slow, developmental displacement that passes the coherence test, as A340 / A236 warned. In childhood the shared state
+  turns in two dimensions in both studies. The brain's clock is readable from childhood; its onset (first year) is
+  not decided. The cross-class gate never beats the companions in cortex (as in the A484 power note, adults too).
+- clocksync fix (bug, tested): compass drew its gene-set companions for the full waveform before dropping unmeasured
+  clock genes, so a table without ARNTL / CIART got no companions (`test_gene_sets_are_drawn_when_clock_genes_are_unmeasured`).
+<!-- src: paper/exploratory/A484_postnatal_cortex/output/compass/{summary.csv,*/shared.csv,*/flags.csv} -->
