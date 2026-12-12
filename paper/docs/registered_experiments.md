@@ -16583,3 +16583,12 @@ A239 used 12 genes on its platform; its power note is rerun on 12 genes (`output
 remain unseen.
 12-gene power (40 draws): at least one class passing, Velmeshev 0-18 y 0.925 (OPC 0.70, astrocyte 0.78, neuron 0.55);
 prenatal 0.850 (0.48, 0.60, 0.68). Both stay above 0.8; the prenatal "absent" bounds an adult-sized clock at 0.85.
+
+**A484 addendum (2026-12-12, POST HOC, label E; user: "normally the compass pipeline also tests a shape tau to see if
+it is a line or a circle").** Shape of each scored class's clock-plane states across donors: compass
+`stages.own_iota` (improperness |E z^2| / E|z|^2, counting noise removed, 1,000 donor bootstraps), on the A484
+residualised states (log age / LMP month and sex removed within class, written back at the real depths). Reading as
+shipped: "two-dimensional" if the 95 % upper limit is below 1, else "a line not excluded". Reference: the same
+statistic in the passing childhood / adolescent classes (HBCC 5-18 y, Velmeshev 0-18 y) and `expected_iota` for a
+clock sampled over the whole day (brain-bank deaths at any hour). A line in the prenatal astrocytes would read the
+A484 "present before birth" as a single slow (developmental) displacement.
