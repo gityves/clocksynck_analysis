@@ -16567,3 +16567,11 @@ are often not estimable at these depths: not used.
   or phases shared by all fetuses. Infant deaths (causes not balanced, PMI not modelled) and region mix are caveats.
 
 Code `exploratory/A484_postnatal_cortex/scripts/{power,score}.py`; label C (H484.1, H484.2), R for the control.
+
+**A484 deviation (2026-12-12, before the registered scoring run).** The first code check (`score.py --check`) was
+faulty: it permuted donors jointly over the 14 clock genes, which keeps their covariation, so it computed the HBCC
+statistics almost as registered (age and sex misaligned; 500 permutations, 20 companions). Seen: control 5-18 y every
+class passing; 0-1 y excitatory C 0.613 and inhibitory C 0.759 passing, OPC C 0.118 failing; 1-5 y endothelial only.
+H484.1 and the HBCC control are therefore NOT BLIND (label R, not C). Velmeshev was not read (a donor-id type bug left
+it empty): H484.2 stays blind. Fixes: each clock gene permuted on its own in the check; donor ids matched as strings.
+Nothing else changes.
