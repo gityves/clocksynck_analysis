@@ -16397,3 +16397,37 @@ anchored contrasts, TAURUS non-epithelial offsets and own noise.
 companion thresholds, verdict word, label C / R / D / E), `output/friction.csv`, `QUESTIONS.md`, the design table
 `output/design_table.md`; entry in results_preliminary.md with numbers from report.csv only.
 Code: `exploratory/A479_disease_scan/scripts/` (`scan.py`, `power.py`, `report.py`, `lane.sh`, builders).
+
+## A480 (2026-12-12, user: after A479, "see if we see time of the day dependant infiltration of immune cells, or of inflammation programs or other programs ... with the new correction on the phase of the individuals ... also try to look for differences in internal host amplitude, if they are not biased by the phase (always check first if they are reliable or not)"; then chose "Scout + control" and an amplitude reliability scout; **BLIND scout**: no association between a share, a program or an amplitude and the host phase or a group is computed; NOT BLIND to A146, A229, A402b/c, A477, A476, A479 outcomes): can any local single-cell cohort time its donors precisely enough to read a composition or program rhythm, and does any give a host amplitude that is not driven by the phase?
+
+**Why a scout.** Time-of-day composition failed or was unpowered in A146, A229, A402b (543 patients; A402c: phase error
+about 1.8 h, 2-fold rhythms detected about 2 times in 3). A477 did not sharpen per-donor phases (the host stays
+mean-centred; about 4 h real scatter around GTEx times of death). The new element is cohort size. Nothing is
+registered for scoring until the scout shows which cohort can detect a 2-fold (peak-to-trough) rhythm.
+
+**Cohorts** (stored tables, A479 loaders and strata; compass `auto` anchors from `anchors.resolve`): IBDverse ileum
+(`ibd_ileum_genome`), TAURUS (`taurus_genome`, biopsy = unit, patient = person), KPMP kidney (`kidney_sc_genome`),
+MASLD (`masld_pooled_genome`), SEA-AD MTG (`seaad_mtg`, clock genes only; CNS anchors microglia and glia).
+
+**Readouts (all blind):**
+- R1 host phase precision (A402c R1): 20 gene-half splits of the 14-gene waveform, half hosts on the same anchors,
+  stratum-centred; split-half complex correlation, Spearman-Brown full-host reliability, phase error SD (h).
+- R2 TAURUS only: phase disagreement between biopsies of one endoscopy (same hour): empirical phase error SD
+  (circular SD of the paired differences / sqrt 2). Compared with R1.
+- R3 amplitude reliability: split-half Spearman-Brown reliability of the per-donor host radius; share of radius
+  variance explained by the phase (cos, sin harmonics; the phase-bias check); host anisotropy (minor / major axis of
+  the stratum-centred host covariance) and circular phase spread. Rule: a host amplitude contrast or person-amplitude
+  readout is considered only where radius reliability >= 0.5 and phase harmonics explain < 0.1 of the radius variance.
+- S1 power (A402c S1, statistic of A402b, 1000 within-stratum permutations, 200 replicates, alpha 0.05): a rhythm
+  A cos(phi_true - phi0) added to the permuted log2 share of each immune compartment (fold peak-to-trough 1.41, 2,
+  2.83), at the observed phase (ceiling) and with the R1 error; and the same for a standardised program score
+  (amplitude 0.1, 0.2, 0.3, 0.5 between-donor SD), Gaussian, blind.
+- Rule: a cohort goes on to a registered composition test only if S1 power >= 0.8 at 2-fold with the measured error.
+
+**Positive control (design only; registered separately before any GTEx or cohort score):** the glucocorticoid-target
+program in stroma. A402b compared its host association with the responsive family, which shares 10 of its 29 genes
+with the program (DDIT4, DUSP1, FKBP5, KLF15, KLF9, PDK4, SGK1, TSC22D3, TXNIP, ZBTB16): the companion must exclude
+the program's genes.
+
+**Outputs.** `exploratory/A480_time_scout/output/{r1,r1_splits,r2,r3,s1}.csv`; code `scripts/scout.py`. Entry in
+results_preliminary.md (descriptive, label D).
