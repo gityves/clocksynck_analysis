@@ -16599,3 +16599,105 @@ residualised within class on log age (prenatal: LMP month) and sex and written b
 setting when unknown; it sets only the iota reference, the around-the-clock reference is reported beside it). Read:
 stage-1 pattern per class, the shared state's iota (two-dimensional vs a line not excluded), per-class own iota, the
 gate. Label E throughout.
+
+## A486 (2026-12-14, user: "Yes you can work 7h on those try to see if it leads to somewhere interesting", after the question of why cancer cells show a coherent clock at the pseudobulk level (A441) if their cells are not synchronised; staged: build (cell-level random half-splits, no clock statistic; started 2026-12-14 00:52, before this entry was committed), power (simulation on real halves whose clock-gene structure is destroyed, companions), then one scoring run; **NOT BLIND**: A441 (pooled signed coherence C of the A401 cancer-cell pseudobulks 0.432, 631 patients, per-cancer C, host-residual check), A440 (|z|^2 near 0 against the tumour-stroma host outside LUAD, psi 2-6x fibroblasts), A446 (iota, one axis not excluded), A408 (healthy lung: independent-cell sampling < 1 % of the own term; no clock-specific incoherence among cells, s^2 1.30 vs companion q95 2.05), A423 / A445 / A447; **BLIND**: every clock-gene statistic of a half-split pseudobulk (cross-half coherence, half-difference coherence, in-plane variance parts), of cancer cells and of every reference compartment): is the cancer cells' clock-shaped variation between patients a state shared by the cells of a tumour, or the sampling of cells whose clocks are desynchronised within the tumour?
+
+**Model (stated now).** The pseudobulk of a patient's n cells is y = m + e + counting noise: m is shared by the cells of
+the tumour (for oscillating cells, the population-mean clock, of radius R x the cell amplitude, R the order parameter),
+e is the mean of the cells' own departures (cells whose clocks are scattered in phase: in-plane variance about
+A_cell^2 (1 - R^2) / (2n)). Two random halves A and B of the same cells share m and carry independent e. Hence a
+cross-half statistic sees only tumour-level structure, and the half difference d = y_A - y_B only cell-level
+structure (m cancels). Cells with clocks running but desynchronised within the tumour (R = 0) make e clock-shaped and
+m not: the A441 coherence would then be finite-cell sampling, and C on the whole pseudobulk can be positive.
+
+**Data (build, `exploratory/A486_cell_synchrony/scripts/build.py`).** The A441 patients whose source has cell-level
+counts on disk (A423 loaders: A388 cohorts and GEO builds; Census, Wu / Pal and Bassez sources are pseudobulk-only
+and do not enter). Units per patient: cancer cells (tumour epithelial cells by the marker rule; where stored
+copy-number calls exist, only cells called malignant), tumour fibroblasts (positive control), endothelial and
+myeloid cells (descriptive). Each cell of a unit goes to half A or B by a fair coin (seed [486, crc32(donor), unit]).
+A patient enters a unit with >= 50 cells in each half; a cancer enters with >= 10 such patients (A441 rule).
+Residualisation as A441 (one-hot cohort x chemistry stratum within cancer); 14 genes deciding, core loop descriptive.
+
+**Statistics.** Per cancer and unit, then pooled with patient weights (A441 pooling, same permutation index in every
+cancer):
+- C_x (cross-half signed coherence): `decompose._agreement` with the leave-one-gene-out state and offset fitted on
+  half A and gene g taken from half B, and the reverse; the real part of the mean of the two.
+- C_d: `signed_coherence` of the half differences d.
+- C_sum: `signed_coherence` of the summed pseudobulk A + B (the A441 statistic on these patients; reported).
+- In-plane parts (descriptive): tumour level V_x = mean over patients of the cross-half product of the clock-plane
+  states; cell level s^2 = mean of (d' P d minus its Poisson expectation, sum_g P_gg (1/c_Ag + 1/c_Bg)) x n_A n_B /
+  (n_A + n_B) (per-cell in-plane variance), with P the waveform-plane projector.
+Nulls: 10,000 permutations of patients within stratum, gene by gene, moving each gene's (A, B) pair together (each
+gene's half coupling kept, cross-gene structure destroyed at both levels). Companions: 200 matched and 200 responsive
+pseudo waveforms (`paired.pseudo_waveforms`, seeds [486, unit, family]) through the same computation; q95.
+
+**Hypotheses (cancer cells; fibroblasts read first as the control: H486.0 fibroblast C_x passes, else nothing below
+is interpreted).**
+- H486.1 (tumour-level clock shape): pooled C_x of cancer cells above both companion q95 with permutation p < 0.05.
+- H486.2 (cell-level clock shape within tumours): pooled C_d of cancer cells above both companion q95 with
+  permutation p < 0.05.
+- Readings. H486.1 passes, H486.2 fails: the clock-shaped variation is a state shared by the cells of a tumour, not the
+  sampling of desynchronised cells; with A440, the cells of a tumour share a clock state that the patient's time does
+  not set (synchronised cells or a tumour-wide state: not separated, A446). H486.1 fails and H486.2 passes (power
+  permitting): the A441 coherence arises within tumours: running cell clocks scattered in phase; A441's "own clock"
+  wording is replaced. Both pass: partial synchrony; the cell-level share of the clock-plane variance is reported.
+  Both fail: not decided.
+- Descriptive: per cancer; fibroblast, endothelial and myeloid C_d and s^2 (within-sample desynchrony of normal cells,
+  the A408 question in tumours); cancer minus fibroblast clock s^2 (each minus its companion median) in patients
+  with both; core loop.
+
+**Power (before scoring; `a486.py --stage power`).** On each unit's real halves, clock-gene half pairs permuted jointly
+across patients within stratum (the null background), then a clock added by binomial thinning (`simulate.thin_clock`)
+with half state r x the mean over the half's cells of exp(i theta) (first-order: the mean of the cells' log rates),
+waveform 14 genes, phases uniform across patients:
+S(s) synchronised (theta = the patient's phase for every cell), r = s, s in {0.25, 0.5, 1} (GTEx adult amplitude
+units); D(s) desynchronised (theta independent uniform per cell), r = s, s in {1, 2, 4}; P partial (von Mises scatter
+with R = 0.5, r = 1). 100 replicates, 500 permutations, the real companions' q95 fixed. Decidable: H486.1 if its pass
+rate is >= 0.8 at S(0.5) and <= 0.1 at D(4); H486.2 if >= 0.8 at D(2) and <= 0.1 at S(1); otherwise the hypothesis
+is reported descriptively. Also reported: the pooled C_sum that desynchronised cells produce at these designs (can
+R = 0 give a whole-pseudobulk C of the A441 size?).
+
+**Limits.** Dissociated cells (spatial units lost); counting depth of clock genes per cell is low (power stage);
+pseudobulk-only sources do not enter, so the patient set is a subset of A441's; a shared state is not proved to be
+an oscillation (A446). Code: `exploratory/A486_cell_synchrony/scripts/{build,a486}.py`. Label C for H486.0-2.
+
+## A487 (2026-12-14, user: "Yes you can work 7h on those try to see if it leads to somewhere interesting", test 1 of the clock-organisation programme of 2026-12-13 ("for one it would be surprising that it switches as in most organs under jet lag the output program do not follow the peripheral clocks"); staged: output programme (timed skin only), power (gate on non-lesional skin, swap nulls, lesional-vs-non-lesional mean levels for the exclusion rule), then one scoring run; **NOT BLIND**: every psoriasis clock offset (A54, A183, A308, A345, A347: 14 genes -1.507 h, core -0.958 h; A451, A460), A352 (cytokine scores); the Wu 2020 timed fits (`output/wu/`, computed 2026-12-14 before this entry, timed skin only); **BLIND**: every clock-plane state of an output or reference programme in lesional skin, and every relation between an output state and a clock state in lesional skin): in psoriatic lesions, whose clock runs about 1-1.5 h late against the same person's non-lesional skin, do the rhythmic output genes keep the lesion clock's phase or body time?
+
+**Programmes (fixed rule, `scripts/wu_outputs.py`).** Wu et al. 2020 timed forearm skin (GSE139301 LCM epidermis,
+GSE139300 dermis; 20 men, 0 / 6 / 12 / 18 h): per gene, subject-centred harmonic regression, F test, BH. Output
+programme O: genes outside `CLOCK_LIKE`, the responsive genes and the clock genes, epidermal q < 0.05, the 40 with the
+largest epidermal amplitude; then removed: genes whose pooled lesional minus non-lesional mean differs by more than
+1 log2 unit (inflammation-induced levels; computed in the power stage on levels only), and genes absent from a
+series (per-series waveform restricted to the genes present; a series needs >= 15 of them). Waveform: Wu amplitude
+and acrophase. Reference programme G (descriptive): the glucocorticoid targets of `controls.GC_TARGETS` with epidermal
+q < 0.05, a systemic programme.
+
+**Data.** The nine A347 psoriasis discovery series (465 pairs; `skin_paired_discovery`), unit = patient.
+
+**Statistic.** Per series: clock states z_K (14 genes; core loop beside) and output states z_O (`paired.cohort_states`,
+one projector per programme over both skins), centred over patients within each skin. Within-skin relation
+c_S = sum_p z_O conj(z_K), S in {lesional L, non-lesional N}; pooled over series with weights n_pairs /
+sqrt(sum |z_O|^2 sum |z_K|^2) per skin; Theta_S = its argument; Delta = Theta_L - Theta_N in hours (wrapped).
+Outputs following the local clock give Delta = 0; outputs keeping body time give Delta = B = -D_K, D_K the clock's
+lesional offset (A347 statistic with the same weights). Share f = Delta / B (0: local clock; 1: body time).
+Beside it: D_O, the between-skin offset of the output states (A347 statistic), which a same-person structure pulls
+towards 0, whereas Delta is pulled towards 0 by a same-sample structure; companions read both.
+Intervals: 2,000 patient bootstraps within series (seed [487, 1]), D_K re-estimated in each.
+Companions: 200 matched pseudo-output sets (O's amplitudes and phases on expression-matched genes outside
+`CLOCK_LIKE`, seed [487, 0]): their Delta and D_O (the structural baseline).
+
+**Gate and power (`a487.py --stage power`, BLIND to lesional states).** Gate: in non-lesional skin, the pooled
+complex correlation |r_N| between z_O and z_K above the q95 of the 200 companions' |r_N| (outputs carry the clock's
+time across persons). Swap null: lesional / non-lesional labels swapped within patient (10,000, seed [487, 99]),
+SD of Delta. Decidable if the gate passes and SD_Delta <= 0.45 h (a 90 % half-width of about 0.74 h separates 0 from
+the 14-gene B of about 1.5 h). Otherwise closed at the power stage.
+
+**Hypothesis H487.1 and readings.** On the 14-gene clock: "outputs follow the lesion clock" if the 90 % interval of
+Delta includes 0 and excludes B; "outputs keep body time" if it excludes 0 and includes B; both excluded: partial,
+f reported with its interval; both included: not decided. Either decision is read beside the companions' Delta
+distribution (if the companions' median is as far from 0 as the observed Delta, the result is structural and not
+read). Descriptive: core loop, D_O, G programme, a dermis-defined programme (same rule on GSE139300), per series.
+
+**Limits.** Full-thickness biopsies vs an epidermis-defined programme; lesional inflammation changes cell composition
+(the exclusion rule takes out induced genes, not composition shifts); the time reference is the clock itself.
+Code: `exploratory/A487_lesion_outputs/scripts/{wu_outputs,a487}.py`. Label C for H487.1.
