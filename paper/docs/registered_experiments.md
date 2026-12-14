@@ -16777,3 +16777,18 @@ as A488 (own: complex, weights n; host: magnitudes); the same 200 companion prog
 Readings: own|host above q95 -> outputs follow the cells' own clock beyond the patient's time; host|own above q95 ->
 the patient's time reaches the outputs beyond the cells' clock (a direct systemic input); per-cancer values descriptive.
 Code: `exploratory/A488_cancer_outputs/scripts/a488_posthoc.py`.
+
+**A488 post hoc E2 (2026-12-14, defined after E1 (cancer cells: own|host 0.203, q95 0.110, phase +0.48 h; host|own
+0.239, q95 0.216; fibroblasts own|host passes, host|own does not) and before computing; label E).** Robustness of the
+own-clock reading, cancer cells and fibroblasts:
+(a) permuted-phase null: the Op acrophases permuted among its genes (200 permutations, seed [488, 5, j], the same
+    permutation j in every cancer), A488 own and E1 own|host pooled; the observed above the q95 says the outputs follow
+    the clock with their healthy phase relation, not through a state that moves the programme genes together;
+(b) core-loop clock state (`a401.CORE`) in place of the 14 genes (A488 own, E1 own|host);
+(c) leave-one-cancer-out range of the pooled own and own|host;
+(d) responsive companions (`pseudo_waveforms(..., "responsive")`, 200) for own and own|host;
+(e) Op split by the A100 class of each gene's rhythm (median over its tissues of `lock`, the share of the fast-death
+    rhythm kept locked to internal time in ventilated deaths): locked (>= 0.8) vs cue-like (< 0.5); own|host and host|own
+    per class with matched companions of the class. Prediction stated now: locked genes follow the cells' own clock
+    (own|host), cue-like genes the patient's time (host|own). Descriptive.
+Code: `exploratory/A488_cancer_outputs/scripts/a488_posthoc.py --e2`.
