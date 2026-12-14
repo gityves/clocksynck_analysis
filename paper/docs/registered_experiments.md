@@ -16880,3 +16880,30 @@ fibroblasts); each patient-weighted over cancers against 200 matched companions 
 Reading: fibroblast C above companion q95 -> their clock is readable and the A489 failure lies in the output readout
 in these sources; C not above -> these fibroblast pseudobulks do not show a readable clock (uninformative about the
 CAF clock itself: a failed gate is not "no clock"). Code: `exploratory/A488_cancer_outputs/scripts/a492.py`.
+
+## A491 (2026-12-14, user: "I would have looked at the genes that cycles in the same cell type in the healthy biopsy, don't you think it is better?" and "Yes go for it"; staged: healthy programmes and their gate (healthy data only), then one scoring run on cancer cells after a scrambled check; **NOT BLIND**: A488 and E1-E5 (pan-tissue GTEx programme: own|host 0.203, phase-permuted and LOO robust), A489 / A492, A429 / A442 atlas fits (clock-gene gains and offsets per fine type; no non-clock gene was ever related to the host there); **BLIND**: every relation of a non-clock gene to the host in the healthy atlas, and every relation of these programmes to a clock or host state in cancer cells): do the clock outputs of the cancer's healthy cell of origin follow the cancer cells' own clock state?
+**Healthy programmes.** CELLxGENE Census atlas of A429 / A442 (normal adult donors; 5,408-5,655 genes per cell: clock
+genes and the union of the expression-matched companion sets, so not genome-wide but a broad expression-matched
+sample). Cell of origin: lung AT2 (LUAD, lung_mixed); breast luminal (three luminal types summed per donor; BRCA);
+colon absorptive (absorptive, enterocyte, colonocyte; COAD); hepatocytes (three zones; LIHC); proximal tubule (KIRC);
+pancreatic ductal (PAAD). The other seven cancers have no healthy organ in the atlas and do not enter. Host f per
+donor x dataset: `clocksync.Dataset.host` on the organ's stromal-vascular anchors (A429 rule, A429 tables). Per gene
+(mean count >= 2 per pseudobulk) of the summed cell-of-origin pseudobulk: least squares of the within-stratum
+residualised log expression on (Re f, Im f) -> F (2 df), amplitude, phase; phases mapped to the clock waveform frame
+by the sign and offset that best align the 14 clock genes' fitted phases with the GTEx waveform (calibration
+resultant R reported). Programme = the 100 genes with the largest F outside `CLOCK_LIKE`, responsive and clock genes.
+**Gate (H491.0, per organ).** 2-fold donor cross-validation (seed [491, organ]): programme learned on one fold, its
+state (`projector`) on the other fold correlated with f; pooled |rho| above the q95 of 200 matched companions
+(expression-matched non-clock genes with the programme's amplitudes and phases). Organs that fail do not enter H491.1
+(read descriptively under scope "all").
+**Cancer test.** A486 half-split cancer cells, A488 host (full), A488 readouts and E1 partials: own|host (primary),
+own, host|own, host; pooled over the gated cancers with patient weights (complex for own / own|host, magnitudes for
+host terms). Nulls: 200 matched companions (seed [491, 2, cancer]) and 200 phase-permuted programmes (seed [491, 5, j]).
+**H491.1.** Cancer-cell own|host above the q95 of both nulls: the healthy cell-of-origin outputs follow the cancer
+cells' own clock beyond the patient's time. **H491.2** (same rule): the programme without the A488 genes (outputs
+specific to the cell of origin, not the pan-tissue set). Descriptive: the A488 programme on the same cancers (same
+nulls), overlap with A488, per cancer, the own|host phase (healthy relation: near 0).
+**Limits.** Healthy rhythmicity is untimed (genes following the host time in that cell type, which includes
+systemically driven genes; the own|host partial separates them in cancer); the gene universe is the atlas panel; the
+host frame of the atlas is calibrated on clock genes. Code check: `--stage score --check` (scrambled genes). Label C.
+Code: `exploratory/A488_cancer_outputs/scripts/a491.py`; output `output/a491/{healthy,score}/`.
