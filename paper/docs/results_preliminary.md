@@ -13378,3 +13378,12 @@ follow which timer (GTEx lock classes) is not separated from amplitude. Limits: 
 oscillations (A446); a single, noisy host; one programme; post hoc parts labelled E.
 <!-- src: paper/exploratory/A488_cancer_outputs/output/{score,posthoc,posthoc_e2,posthoc_e3,posthoc_e4}/tests.csv -->
 
+## A489 (scored 2026-12-14; BLIND; one scoring run, 0.3 min, after a scrambled code check): replication of A488 in patients outside the half-split set is not interpretable: the fibroblast positive control fails (H489.0 FAIL), and the cancer cells show no own-clock link (within|host 0.035, 10th percentile)
+- BRCA 88, LUAD 43, PRAD 24 patients (pseudobulk-only sources: Census, Wu / Pal, Bassez); fibroblasts 112.
+- Fibroblasts: same-sample programme vs clock 0.044 (companion q95 0.212): the programme does not read in these sources'
+  fibroblasts either. Cancer cells: within|host 0.035 (q95 0.211, phase-permuted q95 0.220), within 0.059; host 0.258
+  (companion q95 0.224, 99th percentile; phase-permuted q95 0.186).
+- Reading (registered): the control fails, so H489.1 is not interpreted; A488 stays unreplicated in independent
+  patients. Per cancer (descriptive): within|host BRCA 0.123, LUAD 0.126, PRAD 0.157.
+<!-- src: paper/exploratory/A488_cancer_outputs/output/a489/{tests,per_cancer}.csv -->
+

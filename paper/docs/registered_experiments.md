@@ -16829,3 +16829,12 @@ outputs replicates in independent patients and sources; fail with the control pa
 (about 150 patients, 3 cancers); control failing -> not interpreted. Descriptive: per cancer, the phase of within|host,
 host.
 Code: `exploratory/A488_cancer_outputs/scripts/a489.py`. Label C for H489.1.
+
+**A488 post hoc E5 (2026-12-14, defined after A489 (control failed, not interpreted) and before computing; label E).**
+Could ambient stromal RNA in the cancer-cell pseudobulks carry the stroma's own clock-to-output relation into A488's
+own readout? Cancer cells of the A488 patients that also have a tumour-fibroblast half-split unit: the cancer-cell
+programme (half B) and clock (half A) states are residualised (complex multiple least squares, intercept) on the host
+f and on the same patient's fibroblast clock and programme states (summed halves), then correlated (both directions
+averaged; pooled as A488 own); 200 matched companions and 200 phase-permuted programmes as A488 / E2. Beside it, the
+same patients without the fibroblast terms (E1 own|host). Reading: own|(host, fibroblast) above both q95 -> the
+own-clock relation is not ambient stromal RNA. Code: `a488_posthoc.py --e5`.
