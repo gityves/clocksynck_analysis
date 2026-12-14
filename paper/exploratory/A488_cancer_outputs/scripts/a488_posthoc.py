@@ -27,12 +27,49 @@ def resid(z, x):
     return z - (np.sum(z * np.conj(x)) / np.sum(abs(x) ** 2)) * x
 
 
-def partials(h, wfO, f):
-    kA, kB = R.zstate(h, BASE, "A"), R.zstate(h, BASE, "B")
+def partials(h, wfO, f, wfK=BASE):
+    kA, kB = R.zstate(h, wfK, "A"), R.zstate(h, wfK, "B")
     oA, oB = R.zstate(h, wfO, "A"), R.zstate(h, wfO, "B")
     own = (R.ccorr(resid(oB, f), resid(kA, f)) + R.ccorr(resid(oA, f), resid(kB, f))) / 2
     host = (R.ccorr(resid(oB, kA), resid(f, kA)) + R.ccorr(resid(oA, kB), resid(f, kB))) / 2
-    return dict(own_given_host=own, host_given_own=host)
+    raw = (R.ccorr(oB, kA) + R.ccorr(oA, kB)) / 2
+    return dict(own_given_host=own, host_given_own=host, own=raw)
+
+
+# ---- E2 ------------------------------------------------------------------------------------------------------------------
+
+N_PERM_PH = 200
+
+
+def lock_classes(P):
+    t = pd.read_csv(R.A100)
+    m = t[t.gene.isin(P.gene)].groupby("gene").lock.median()
+    return {"locked": P[P.gene.isin(m.index[m >= 0.8])], "cue_like": P[P.gene.isin(m.index[m < 0.5])]}
+
+
+def task_e2(t):
+    unit, c = t
+    limit_threads(1)
+    warnings.filterwarnings("ignore")
+    W = R._W
+    h, f, P = W["halves"][unit][c], W["host"][unit][c], W["P"]
+    genes = [g for g in h.genes if g in h.log_mean.index]
+    wfO = R.wf_of(P, genes)
+    k = W["k"][c]
+    out = dict(core=partials(h, wfO, f, R.S.CORE))
+    perm = []
+    for j in range(N_PERM_PH):
+        Pj = P.assign(acro_h=P.acro_h.to_numpy()[np.random.default_rng([R.SEED, 5, j]).permutation(len(P))])
+        perm.append(partials(h, R.wf_of(Pj, genes), f))
+    out["perm"] = perm
+    out["responsive"] = [partials(h, w, f) for w in pseudo_waveforms(
+        h.log_mean, R.N_SET, np.random.default_rng([R.SEED, 7, S.UNITS.index(unit), k]), wfO, "responsive")]
+    for cl, Pc in W["classes"].items():
+        wc = R.wf_of(Pc, genes)
+        out[cl] = partials(h, wc, f)
+        out[f"{cl}_comp"] = [partials(h, w, f) for w in pseudo_waveforms(
+            h.log_mean, R.N_SET, np.random.default_rng([R.SEED, 8, S.UNITS.index(unit), k, cl == "locked"]), wc, "matched")]
+    return unit, c, out
 
 
 def task(t):
@@ -50,6 +87,7 @@ def task(t):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--jobs", type=int, default=4)
+    ap.add_argument("--e2", action="store_true")
     args = ap.parse_args()
     limit_threads(1)
     out = R.OUT / "posthoc"
@@ -73,7 +111,9 @@ def main():
             f = np.array([fmap[d] for d in h.a.index])
             halves[unit][c], host[unit][c] = h, h.R @ f.real + 1j * (h.R @ f.imag)
     allc = sorted({c for u in halves.values() for c in u})
-    R._W.update(halves=halves, host=host, P=P, n_set=R.N_SET, k={c: i for i, c in enumerate(allc)})
+    R._W.update(halves=halves, host=host, P=P, n_set=R.N_SET, k={c: i for i, c in enumerate(allc)}, classes=lock_classes(P))
+    if args.e2:
+        return e2(halves, args, t0)
     with Pool(args.jobs) as pool:
         res = pool.map(task, [(u, c) for u in halves for c in halves[u]], chunksize=1)
     per, rows = [], []
@@ -99,6 +139,50 @@ def main():
     pd.set_option("display.width", 250)
     print(T.round(3).T.to_string())
     print(pd.DataFrame(per).round(3).to_string(index=False))
+    print(f"done {(time.time() - t0) / 60:.1f} min")
+
+
+def pool_val(vals, w, k):
+    agg = abs if k == "host_given_own" else (lambda v: v)
+    return abs(sum(wi * agg(v[k]) for wi, v in zip(w, vals)) / w.sum())
+
+
+def e2(halves, args, t0):
+    out = R.OUT / "posthoc_e2"
+    out.mkdir(parents=True, exist_ok=True)
+    with Pool(args.jobs) as pool:
+        res = pool.map(task_e2, [(u, c) for u in halves for c in halves[u]], chunksize=1)
+    E1 = pd.read_csv(R.OUT / "posthoc/per_cancer.csv")
+    by = {(u, c): o for u, c, o in res}
+    rows = []
+    for u in halves:
+        cs_ = list(halves[u])
+        w = np.array([halves[u][c].n for c in cs_], float)
+        base = {c: None for c in cs_}
+        # observed 14-gene values (recomputed: same function as E1)
+        obs = {c: partials(halves[u][c], R.wf_of(R._W["P"], [g for g in halves[u][c].genes if g in halves[u][c].log_mean.index]),
+                           R._W["host"][u][c]) for c in cs_}
+        for k in ("own", "own_given_host"):
+            o = pool_val([obs[c] for c in cs_], w, k)
+            pe = np.array([pool_val([by[(u, c)]["perm"][j] for c in cs_], w, k) for j in range(N_PERM_PH)])
+            rs = np.array([pool_val([by[(u, c)]["responsive"][j] for c in cs_], w, k) for j in range(R.N_SET)])
+            co = pool_val([by[(u, c)]["core"] for c in cs_], w, k)
+            loo = [pool_val([obs[c] for c in cs_ if c != d], w[[c != d for c in cs_]], k) for d in cs_]
+            rows.append(dict(unit=u, check="a_b_c_d", readout=k, observed=o, perm_phase_median=float(np.median(pe)),
+                             perm_phase_q95=float(np.quantile(pe, .95)), perm_phase_pct=float(np.mean(pe < o)),
+                             responsive_median=float(np.median(rs)), responsive_q95=float(np.quantile(rs, .95)),
+                             responsive_pct=float(np.mean(rs < o)), core=co, loo_min=float(min(loo)), loo_max=float(max(loo))))
+        for cl in R._W["classes"]:
+            for k in ("own_given_host", "host_given_own"):
+                o = pool_val([by[(u, c)][cl] for c in cs_], w, k)
+                cm = np.array([pool_val([by[(u, c)][f"{cl}_comp"][j] for c in cs_], w, k) for j in range(R.N_SET)])
+                rows.append(dict(unit=u, check=f"e_{cl}", readout=k, observed=o, comp_median=float(np.median(cm)),
+                                 comp_q95=float(np.quantile(cm, .95)), comp_pct=float(np.mean(cm < o)),
+                                 genes=len(R._W["classes"][cl])))
+    T = pd.DataFrame(rows)
+    T.to_csv(out / "tests.csv", index=False)
+    pd.set_option("display.width", 250, "display.max_columns", 30)
+    print(T.round(3).to_string(index=False))
     print(f"done {(time.time() - t0) / 60:.1f} min")
 
 

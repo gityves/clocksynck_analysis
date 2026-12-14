@@ -16792,3 +16792,11 @@ own-clock reading, cancer cells and fibroblasts:
     per class with matched companions of the class. Prediction stated now: locked genes follow the cells' own clock
     (own|host), cue-like genes the patient's time (host|own). Descriptive.
 Code: `exploratory/A488_cancer_outputs/scripts/a488_posthoc.py --e2`.
+
+**A488 post hoc E3 (2026-12-14, defined after E2 (cancer cells: locked genes own|host 0.166, cue-like 0.007) and before
+computing; label E).** Is the locked minus cue-like difference in own|host beyond a random split of the same genes?
+D = own|host(locked) - own|host(cue-like), pooled as A488 (complex, weights n), on the 66 genes of the two classes;
+null: class labels permuted among the 66 genes (sizes 40 / 26 kept; 1,000 permutations, seed [488, 9, j], the same
+permutation in every cancer); one-sided p = share of permuted D >= observed. Beside it (descriptive): the same for
+host|own with D' = cue-like - locked. Cancer cells; fibroblasts reported beside.
+Code: `a488_posthoc.py --e3`.

@@ -13328,3 +13328,25 @@ matched design.
 - Code: `exploratory/A487_lesion_outputs/scripts/{wu_outputs,a487}.py --stage power` (score stage implemented, not run).
 <!-- src: paper/exploratory/A487_lesion_outputs/output/{power,power_n200}/{power,programme_O}.csv -->
 
+## A486 (scored 2026-12-14; BLIND for every half-split statistic; one scoring run, 13.8 min, after the power note and a scrambled code check; H486.1 / H486.2 not decidable by the registered power rule, so read descriptively): the cancer cells' clock-shaped variation is shared by the two random halves of each tumour's cells (cross-half C_x 0.434 = whole-pseudobulk 0.440): a tumour-level state, not the sampling of desynchronised cells; no clock-specific incoherence among the cells of a tumour is detected
+| unit | cancers / patients | C_x (cross-half) | p | companion q95 (matched / responsive) | C_d (half difference) | p | q95 | C_sum |
+|---|---|---|---|---|---|---|---|---|
+| cancer cells (14 genes) | 14 / 387 | 0.434 | 0.0001 | 0.041 / 0.045 | 0.038 | 0.081 | 0.041 / 0.051 | 0.440 |
+| tumour fibroblasts (control) | 10 / 278 | 0.820 | 0.0001 | 0.072 / 0.091 | 0.060 | 0.094 | 0.116 / 0.060 | 0.848 |
+| endothelial | 14 / 289 | 0.656 | 0.0001 | 0.051 / 0.084 | 0.089 | 0.043 | 0.075 / 0.097 | 0.718 |
+| myeloid | 14 / 329 | 0.288 | 0.0001 | -0.012 / 0.059 | -0.019 | 0.152 | 0.032 / 0.055 | 0.394 |
+- Core loop: cancer C_x 0.492, C_d 0.105 (p 0.124). Per cancer, cancer-cell C_x p < 0.05 in 9 of 14 (ESCA 0.792, LUAD
+  0.722, lung_mixed 0.706, LIHC 0.702, CESC 0.603, THCA 0.562, KIRC 0.561, STAD 0.463, PAAD 0.356); near 0 in COAD
+  (0.061, 59 patients), PRAD, HNSC, as A441.
+- Power note (simulation only): desynchronised cells at up to 4x the adult amplitude per cell give a whole-pseudobulk C
+  near or below 0 (q90 <= 0.03); synchronised adult-amplitude clocks give 0.33. The cell-level in-plane variance s^2
+  (Poisson removed) is negative for every unit and for the companions: the Poisson expectation is not calibrated for
+  these pseudobulks; not read.
+**Reading (descriptive by the power rule; the test statistics themselves pass).** The A441 coherence of cancer cells is
+carried by a state that the cells of a tumour share (both random halves carry it equally), and finite-cell sampling of
+desynchronised clocks cannot make it. With A440 (the patient's time does not set it), the cancer cells of a tumour
+share a clock state of their own: synchronised cells or a tumour-wide state (not separated here; A488 bears on it).
+Within-tumour scatter of the cells' clocks is not detected in any compartment beyond companions (as A408 in healthy
+lung); the test has power only for large per-cell amplitudes.
+<!-- src: paper/exploratory/A486_cell_synchrony/output/{power/power.csv,power/design.csv,score/tests.csv,score/per_cancer.csv} -->
+
