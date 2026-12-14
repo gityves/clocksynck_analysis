@@ -16907,3 +16907,22 @@ nulls), overlap with A488, per cancer, the own|host phase (healthy relation: nea
 systemically driven genes; the own|host partial separates them in cancer); the gene universe is the atlas panel; the
 host frame of the atlas is calibrated on clock genes. Code check: `--stage score --check` (scrambled genes). Label C.
 Code: `exploratory/A488_cancer_outputs/scripts/a491.py`; output `output/a491/{healthy,score}/`.
+
+**A487 post hoc E6 (2026-12-14, user: "okay" to rescoring psoriasis with the pan-tissue clock-target genes, after A487
+deviation 2 (partial, Delta +2.49 h) and A488 / A491 (cancer outputs follow their own clock); defined before computing;
+label E).** Is the psoriasis result a gene-selection effect? H487.1 machinery (14-gene clock decides, core
+descriptive, deviation-2 readings: only "follows lesion clock" / "keeps body time" are answers) with the output
+programme replaced by the A488 programme (115 GTEx genes rhythmic in >= 3 tissues, phase resultant >= 0.8, outside
+`CLOCK_LIKE` / responsive / clock genes; GTEx median amplitude and acrophase), the same level exclusion (|lesional -
+non-lesional| > 1 log2 removed) and series rule (>= 15 genes), the same gate (|r_N| above companion q95; if it
+fails, not read), bootstraps and companions. Reading beside A487 deviation 2: Delta near 0 here and near or beyond B
+there -> clock-target genes follow the lesion clock and the high-amplitude epidermal genes do not (selection).
+Run: `A487_PROG=a488 a487.py --stage score`, output `score_a488/`.
+
+**A488 post hoc E6 (2026-12-14, user: "okay"; defined before computing; descriptive, label E).** Cue-sensitivity
+prediction: cancers whose tumours lose more of the glucocorticoid-target programme show a larger own-clock share of
+their outputs. Per cancer present in both tables: share s = |own|host| / (|own|host| + |host|own|) of the cancer
+cells (A488 E1, `output/posthoc/per_cancer.csv`) against A433 TCGA dS (tumour minus normal GC-target score,
+`A428_clock_levels_stress_cn/output/a433/per_cancer.csv`, design TCGA). Spearman rho with an exact-enumeration or
+10,000-permutation p (seed 488); prediction rho < 0 (more negative dS, larger share). 9 cancers expected: no
+verdict, effect size and direction only.
