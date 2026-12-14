@@ -16731,3 +16731,38 @@ decidable (0.22 at D 2). Both are reported descriptively.** Seen in the simulati
 desynchronised cells, even at 4x the adult amplitude per cell, give a whole-pseudobulk C near or below 0 at these
 designs (q90 <= 0.03), whereas A441 observed 0.432: cell sampling of desynchronised clocks cannot produce the A441
 coherence; synchronised clocks at the adult amplitude give 0.33.
+
+## A488 (2026-12-14, user: "Yes you can work 7h on those" (test 2 of the clock-organisation programme: "the question of which clock their programs follow would be very valuable for the community I think, but I would expect most of them to follow body time (likely set by glucocorticoids)"); registered while A486 was scoring, before any A486 or A488 real statistic was seen; one scoring run; **NOT BLIND**: A441 (cancer cells' coherent clock-gene variation, C 0.432), A440 (|z|^2 near 0 against the host outside LUAD), A486 power note (desynchronised cells cannot make the A441 coherence), A249 (TCGA bulk: tumour clock-controlled genes follow body time read in the normal sample, set O S_T 0.162), A246 (bulk programmes do not follow the tumour's clock state), A433 / A439 (cancer cells' weaker glucocorticoid response); a code check on clock and programme genes permuted across patients (`--check`, no real value); **BLIND**: every relation of a programme state to a clock state or a host state in the A486 half-split pseudobulks): do cancer cells' clock-output genes follow the cancer cells' own clock state, or the patient's time?
+
+**Why.** Cancer cells keep a clock-shaped state of their own that the patient's time does not set (A441, A440): the
+cell clock and systemic time are dissociated in the same cells, which healthy tissue never offers. If output genes
+follow the cells' own clock, the cell clock times them (cell-autonomous timing, the integrator is used); if they
+follow the patient's time, outputs are systemic even in cells with a running clock of their own.
+**Data.** A486 half-split pseudobulks (`exploratory/A486_cell_synchrony/output/cache`): cancer cells (14 cancers,
+387 patients) and tumour fibroblasts (positive control), restricted to cancers with an A441 host (`a441.host_states`:
+full host for cancer cells, leave-fibroblasts-out host for fibroblasts) and >= 10 patients with a host.
+**Programme Op (fixed rule, no tumour data).** Genes rhythmic in >= 3 of the 12 GTEx tissues of the A100 table (fast
+deaths; aggregate acrophases), phase-concordant across tissues (resultant >= 0.8), outside `CLOCK_LIKE`, the
+responsive and the clock genes (115 genes); waveform = median amplitude, circular-mean acrophase; per unit the genes
+with a mean expression.
+**Readouts (per cancer; states residualised on the A486 strata).** own = complex correlation of the programme state of
+one half with the 14-gene clock state of the other half (mean of both directions; cell sampling and counting noise
+are independent between halves); host = complex correlation of the programme state (summed halves) with the host f;
+within = programme vs clock on the summed pseudobulk (descriptive, same-sample); clock = clock vs host (reference).
+Pooled: |sum_c n_c rho_c| / sum_c n_c for own and within (GTEx frame shared by cancers), sum_c n_c |rho_c| / sum_c n_c
+for host and clock (each cancer's host has its own frame). Companions: 200 matched pseudo-programmes (Op's
+amplitudes and phases on expression-matched genes outside `CLOCK_LIKE`, seed [488, unit, cancer]) through the same
+computation; a readout passes above the companions' q95.
+**Decidability (positive control, read first).** Tumour fibroblasts, whose clock carries the patient's time (A441
+fibroblast C 0.806; A401 couplings): own and host must both pass. If either fails, the programme does not read in
+these pseudobulks and H488.1-2 are reported descriptively.
+**Hypotheses (cancer cells).** H488.1 (own clock): own passes. H488.2 (patient's time): host passes. Readings: own only
+-> cancer cells' outputs follow their own clock (cell-autonomous timing); host only -> outputs keep the patient's time
+although the cells' clock does not (systemic timing of outputs, the cell clock not their timer); both -> both
+contribute (A441 found about 0.10 of the cancer-cell C going with the host); neither -> not decided. The phase of the
+pooled own correlation (programme minus clock, GTEx frame) is reported beside it: about 0 h if the outputs keep their
+healthy phase relation to the clock.
+**Limits.** The host is noisy (2-3 stromal classes); host magnitudes pooled over frames are biased upward (companions
+carry the same bias); a pan-tissue programme may miss organ-specific outputs; the own clock state is a tumour-level
+state (A486 power note), not shown to be an oscillation (A446).
+Code: `exploratory/A488_cancer_outputs/scripts/a488.py --stage score`. Label C for H488.1-2.
