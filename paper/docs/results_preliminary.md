@@ -13473,3 +13473,60 @@ oscillations (A446); a single, noisy host; one programme; post hoc parts labelle
   (-1.418), PRAD 0.420 (-0.056), LIHC 0.303 (-0.180). Direction as predicted; small units (10-65 patients).
 <!-- src: paper/exploratory/A488_cancer_outputs/output/posthoc/e6_share_vs_gc.csv -->
 
+
+## A493 (2026-12-14; closed at the power stage, not scored): persistence of the cancer-cell clock state between two biopsies is not decidable in Bassez 2021 (power 0.415 at the calibrated amplitude, registered threshold 0.7)
+- 33 Pre / On pairs (27 treatment-naive, 6 neoadjuvant chemotherapy). Calibrated amplitude r* 0.75 (single-biopsy C
+  matched to the A441 BRCA cancer-cell C 0.271). Persistent clock: pass 0.415 raw, 0.365 host-partialled; labile
+  clock false pass 0.095 raw, 0.055 partial. No clock statistic of the real biopsies was computed.
+<!-- src: paper/exploratory/A493_tumour_persistence/output/power/{decision,power}.csv -->
+
+## A494 (scored 2026-12-14; BLIND; one run, 3.7 min, after a scrambled check): cancer cells at two sites of the same patient share a clock-shaped state (H494.1 PASS), carried by the non-ovarian tumours; the shared part is not shown to go beyond the patient's time (host-partialled C_x inside its companion band)
+- Pooled cancer-cell cross-site C_x 0.267 (64 patients; permutation p 0.015; matched q95 0.155, 99th percentile;
+  responsive q95 0.243, 96.5th percentile): PASS. Core loop (descriptive) 0.325 (p 0.015).
+- Host-partialled (57 patients): C_x 0.190 (p 0.042), below matched q95 0.229 and responsive q95 0.231 (91st
+  percentile). By the registered reading, the sharing is not worded "beyond the patient's time".
+- Per group (descriptive): OV (SPECTRUM, 33 patients) C_x 0.046 (p 0.30), partial 0.040; other (31 patients: lung,
+  thyroid, breast, kidney, gastric, pancreas) C_x 0.503 (p 0.006), partial 0.383 (25 patients, p 0.021), core 0.626
+  (raw) and 0.427 (partial).
+- Tumour fibroblasts at the same site pairs (descriptive, 45 patients): C_x 0.610 (p 1e-4; OV 0.549, other 0.711),
+  above both companions. Two sites sampled at the same time share the host time strongly, so the cancer-cell sharing
+  of 0.27 is within what the patient's time alone could carry; the per-group partial (other, 0.38) is the lead.
+- Not computed, although registered as reported beside: the cancer cells' coupling to the host at the site pairs.
+- Reading: a tumour's clock state is shared between its sites at least where the cancer cells carry a coherent clock
+  (non-OV); whether this sharing goes beyond the common patient time is not decided at this size. Label C for H494.1
+  (shared clock-shaped state), not for "own state across sites". Scrambled code check: C_x 0.187 (p 0.06), no pass.
+<!-- src: paper/exploratory/A494_tumour_sites/output/score/{tests,per_group}.csv; check/tests.csv -->
+
+## A495 (scored 2026-12-14; BLIND; one run, 11 min, after a scrambled check): no candidate cue goes with how strongly cancer cells carry their clock state (H495.1 hypoxia, H495.2 mTORC1, H495.3 Wnt all fail; no difference of ratio 0.5)
+- 15 cancers, 603 patients (TGF-beta in stroma: 12, 462). Delta C = C(high) - C(low), pooled:
+  hypoxia +0.004 (p 0.97; 4th percentile of companions); mtorc1 -0.069 (p 0.43); wnt -0.008 (p 0.93); none specific
+  (companion |Delta C| q95 0.15-0.20).
+- Descriptive: tgfb_stroma +0.134 (p 0.20, 80th percentile), myc -0.099 (p 0.28), chr8q -0.085 (p 0.37).
+  Per-cancer differences are large and of both signs (e.g. wnt: PAAD -0.82, BRCA +0.34), consistent with noise at
+  5-56 patients per group.
+- Reading: hypoxia, mTORC1 and Wnt activity, read from the cancer cells' own expression, do not set how coherent
+  their clock state is across patients; with A410 / A411 / A444 (proliferation, lineage, division history), the
+  candidate cell-intrinsic perturbations tested so far leave cancer-cell clock organisation unchanged. Label C (null
+  at the registered power).
+<!-- src: paper/exploratory/A495_cancer_clock_cues/output/score/{tests,per_cancer}.csv -->
+
+## A496 (scored 2026-12-14; BLIND; one run, 6.2 min, after a scrambled check): mouse clock-driven (hepatocyte Bmal1-dependent) outputs do not follow the cancer cells' own clock (H496.1 fails); the system-driven genes follow the patient's time (descriptive)
+- CD (52 clock-driven genes amplitude-matched to the 52 system-driven, median 0.271 vs 0.271): own|host 0.058
+  (companion q95 0.107, 56th percentile): FAIL. host|own 0.179 (41st percentile).
+- SD (descriptive): own|host 0.101 (88th percentile); host|own 0.254 above companion q95 0.225 (99.5th percentile).
+- All 453 clock-driven genes (descriptive): own|host 0.093 (q95 0.099, 93rd percentile), phase -1.6 h; host|own
+  0.187 (53rd percentile).
+- Class contrasts (descriptive, power 0.30): D_own -0.043 (p 0.74); D_host = host|own(SD) - host|own(CD) +0.074
+  (p 0.059).
+- Reading: liver Bmal1-dependent outputs are not, as a class, outputs of the cancer cells' own clock (fail: not
+  decided whether liver outputs are outputs in these cells); genes kept rhythmic by systemic cues in Bmal1-KO liver
+  lean towards the patient's time in cancer cells, as A488 predicts for systemically driven outputs. A488 (GTEx
+  programme rhythmic across >= 3 tissues) remains the supported own-clock output set; tissue-shared clock targets,
+  not liver-specific ones, carry it. Label C for the H496.1 fail; SD and D_host descriptive.
+<!-- src: paper/exploratory/A496_output_classes/output/{classes/classes.csv,score/tests.csv,score/per_cancer.csv} -->
+
+## A497 (2026-12-14; closed at the power stage, not scored): whether tumour myeloid cells follow the cancer cells' own clock is not decidable (power 0 at 11 % and 25 % shared phase; companion q95 0.298)
+- 14 cancers, 291 patients with both compartments. Matched companions applied to cancer and myeloid units give a
+  pooled |rho| q95 of 0.298 (non-clock structure shared by two compartments of a patient), far above the simulated
+  pooled |rho| (medians 0.054-0.071). The immune-interface part (H497.2) was not run.
+<!-- src: paper/exploratory/A497_immune_timer/output/power/{decision,power,design}.csv -->
