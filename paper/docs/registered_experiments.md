@@ -16766,3 +16766,14 @@ healthy phase relation to the clock.
 carry the same bias); a pan-tissue programme may miss organ-specific outputs; the own clock state is a tumour-level
 state (A486 power note), not shown to be an oscillation (A446).
 Code: `exploratory/A488_cancer_outputs/scripts/a488.py --stage score`. Label C for H488.1-2.
+
+**A488 post hoc E1 (2026-12-14, defined after the A488 score (own and host both pass; cancer clock vs host |rho| 0.385,
+partly aligned) and before it is computed; label E).** Which timer do the outputs follow once the other is held fixed?
+Per cancer and unit, cross-half as A488: partial own = complex correlation of the programme state of half B with the
+clock state of half A after each is residualised on the host f (complex least squares, z - (sum z conj f / sum |f|^2) f),
+both directions averaged; partial host = complex correlation of the summed programme state with f after both are
+residualised on the clock state of the other half (programme of B on clock of A, and the reverse, averaged). Pooled
+as A488 (own: complex, weights n; host: magnitudes); the same 200 companion programmes per cancer, q95 and percentile.
+Readings: own|host above q95 -> outputs follow the cells' own clock beyond the patient's time; host|own above q95 ->
+the patient's time reaches the outputs beyond the cells' clock (a direct systemic input); per-cancer values descriptive.
+Code: `exploratory/A488_cancer_outputs/scripts/a488_posthoc.py`.
