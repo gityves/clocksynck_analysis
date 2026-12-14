@@ -292,7 +292,8 @@ def stage_score(args):
     m = len(R)
     R["p_holm"] = np.minimum(1, np.maximum.accumulate([(m - i) * p for i, p in enumerate(R.p)]))
     R["specific"] = (R.dC.abs() > R.matched_absq95) & (R.dC.abs() > R.responsive_absq95)
-    R["pass"] = (R.p_holm < 0.05) & R.specific & R.decidable
+    R["role"] = R.cue.map({"hypoxia": "H495.1 primary", "mtorc1": "H495.2 secondary", "wnt": "H495.3 secondary"}).fillna("descriptive")
+    R["pass"] = (R.p < 0.05) & R.specific & R.decidable  # registered: alpha 0.05 per test (p_holm descriptive)
     R.to_csv(out / "tests.csv", index=False)
     pd.DataFrame(per).to_csv(out / "per_cancer.csv", index=False)
     pd.set_option("display.width", 250)

@@ -243,16 +243,16 @@ def stage_score(args):
             tags = (("raw", None), ("partial", hst)) if unit == "cancer" else (("raw", None),)
             for tag, hh in tags:
                 h = T3.Pair(G, hh)
-                for wf in (BASE, T3.CORE):
-                    k = (unit, tag, wf.name, g)
+                for rd, wf in (("14", BASE), ("core", T3.CORE)):
+                    k = (unit, tag, rd, g)
                     res[k] = unit_arrays(h, wf, n_perm if wf is BASE else 2_000, [len(res)], comps=wf is BASE)
                     st = res[k]["stats"]
-                    per.append(dict(unit=unit, tag=tag, waveform=wf.name, group=g, patients=h.n, **st,
+                    per.append(dict(unit=unit, tag=tag, waveform=rd, group=g, patients=h.n, **st,
                                     p=float((1 + np.sum(res[k]["null"] >= st["C_x"])) / (1 + len(res[k]["null"])))))
                     log(f"{k}: n {h.n} ({(time.time() - t0) / 60:.1f} min)")
     for key in sorted({k[:3] for k in res}):
         arrs = {k[3]: v for k, v in res.items() if k[:3] == key}
-        rows.append(pooled_row(arrs, " ".join(key), comps=key[2] == BASE.name))
+        rows.append(pooled_row(arrs, " ".join(key), comps=key[2] == "14"))
     T = pd.DataFrame(rows)
     T.to_csv(out / "tests.csv", index=False)
     pd.DataFrame(per).to_csv(out / "per_group.csv", index=False)
