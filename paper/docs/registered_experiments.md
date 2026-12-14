@@ -16800,3 +16800,11 @@ null: class labels permuted among the 66 genes (sizes 40 / 26 kept; 1,000 permut
 permutation in every cancer); one-sided p = share of permuted D >= observed. Beside it (descriptive): the same for
 host|own with D' = cue-like - locked. Cancer cells; fibroblasts reported beside.
 Code: `a488_posthoc.py --e3`.
+
+**A488 post hoc E4 (2026-12-14, defined while E3 ran, before seeing it; label E).** Locked genes have a larger GTEx
+amplitude than cue-like genes (median 0.165 vs 0.104), so detectability could make the E2 contrast. (i) Amplitude-
+matched locked subset: for each cue-like gene (amplitude-descending order) the locked gene of nearest GTEx amplitude,
+without replacement (26 genes); own|host and host|own with 200 matched companions of the subset (seed [488, 10, unit,
+cancer]); (ii) the intermediate class (0.5 <= lock < 0.8; 49 genes, median amplitude 0.135), same readouts. Reading:
+the matched locked subset keeps own|host above its q95 while cue-like stays near 0 -> not amplitude; intermediate in
+between -> graded with lock. Code: `a488_posthoc.py --e4`.
