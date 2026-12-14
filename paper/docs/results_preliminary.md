@@ -13350,3 +13350,31 @@ Within-tumour scatter of the cells' clocks is not detected in any compartment be
 lung); the test has power only for large per-cell amplitudes.
 <!-- src: paper/exploratory/A486_cell_synchrony/output/{power/power.csv,power/design.csv,score/tests.csv,score/per_cancer.csv} -->
 
+## A488 (scored 2026-12-14; BLIND for every programme relation; one scoring run, 4.6 min, after a scrambled code check): cancer cells' clock-output genes follow the cancer cells' own clock state with the healthy phase relation (H488.1 PASS), and also carry the patient's time (H488.2 PASS); the own-clock link holds with the patient's time held fixed, against phase-permuted programmes and in every leave-one-cancer-out set
+Programme Op: 115 genes rhythmic in >= 3 GTEx tissues (A100, phase-concordant, outside clock-like and responsive genes),
+103-110 measured per cancer. Pooled correlations (|rho|) with 200 matched companion programmes:
+| unit | cancers / patients | own (cross-half) | phase (h) | companion q95 | host | companion q95 (percentile) |
+|---|---|---|---|---|---|---|
+| tumour fibroblasts (positive control) | 10 / 238 | 0.342 | -0.76 | 0.191 | 0.302 | 0.291 (96th) |
+| cancer cells | 14 / 387 | 0.250 | -0.07 | 0.111 | 0.253 | 0.231 (99th) |
+Same-sample programme vs clock (descriptive): cancer cells 0.260 (phase -0.03 h), fibroblasts 0.372.
+- **E1 (post hoc, partials).** Cancer cells: own|host 0.203 (q95 0.110, above all 200; phase +0.48 h); host|own 0.239
+  (q95 0.216, 98.5th percentile). Fibroblasts: own|host 0.249 (q95 0.176); host|own 0.247 (q95 0.255, 89th).
+- **E2 (post hoc, robustness; cancer cells).** Phase-permuted programmes (200): own 0.250 vs q95 0.133, own|host 0.203
+  vs 0.135 (both above every permutation); responsive companions q95 0.114 / 0.118; core-loop clock 0.162 / 0.124;
+  leave-one-cancer-out own 0.234-0.284, own|host 0.185-0.226. GTEx lock classes: locked genes (40) own|host 0.166 (q95
+  0.096), cue-like genes (26) 0.007 (1.5th percentile); host|own 0.234 (96.5th) and 0.199 (78th).
+- **E3 (post hoc).** Locked minus cue-like own|host 0.159, class-label permutation p 0.025 (fibroblasts -0.021, p 0.62).
+- **E4 (post hoc, defined before E3 was seen).** Locked genes are louder in GTEx (median amplitude 0.165 vs 0.104). The
+  amplitude-nearest locked subset (26 genes, median 0.133) gives own|host 0.065 (69th percentile), not above its
+  companions, while the intermediate class (49 genes, 0.135) gives 0.164 (above all): the lock-class contrast is not
+  separated from amplitude; not read as a lock effect.
+**Reading.** In cancer cells, whose clock state is shared within the tumour (A486) and largely not set by the patient's
+time (A440), the genes that are clock outputs across human tissues follow that own clock state, beyond the patient's
+time, and keep their healthy phase relation to it (phase -0.07 h; phase-permuted programmes do not reach it). This is
+evidence from human tissue in vivo that the cell's own clock state times clock-output genes when it is dissociated from
+systemic time. The patient's time also reaches the outputs beyond the cells' clock (host|own, modest). Which outputs
+follow which timer (GTEx lock classes) is not separated from amplitude. Limits: tumour-level states, not shown to be
+oscillations (A446); a single, noisy host; one programme; post hoc parts labelled E.
+<!-- src: paper/exploratory/A488_cancer_outputs/output/{score,posthoc,posthoc_e2,posthoc_e3,posthoc_e4}/tests.csv -->
+

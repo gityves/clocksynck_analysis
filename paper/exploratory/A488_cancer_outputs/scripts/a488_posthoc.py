@@ -88,6 +88,8 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--e2", action="store_true")
+    ap.add_argument("--e3", action="store_true")
+    ap.add_argument("--e4", action="store_true")
     args = ap.parse_args()
     limit_threads(1)
     out = R.OUT / "posthoc"
@@ -114,6 +116,10 @@ def main():
     R._W.update(halves=halves, host=host, P=P, n_set=R.N_SET, k={c: i for i, c in enumerate(allc)}, classes=lock_classes(P))
     if args.e2:
         return e2(halves, args, t0)
+    if args.e3:
+        return e3(halves, args, t0)
+    if args.e4:
+        return e4(halves, args, t0)
     with Pool(args.jobs) as pool:
         res = pool.map(task, [(u, c) for u in halves for c in halves[u]], chunksize=1)
     per, rows = [], []
@@ -139,6 +145,110 @@ def main():
     pd.set_option("display.width", 250)
     print(T.round(3).T.to_string())
     print(pd.DataFrame(per).round(3).to_string(index=False))
+    print(f"done {(time.time() - t0) / 60:.1f} min")
+
+
+N_PERM_CL = 1000
+
+
+def class_perms(classes):
+    """j -> (locked genes, cue-like genes) under permuted labels of the 66 genes (sizes kept)."""
+    L, C = list(classes["locked"].gene), list(classes["cue_like"].gene)
+    g = np.array(L + C)
+    out = []
+    for j in range(N_PERM_CL):
+        p = np.random.default_rng([R.SEED, 9, j]).permutation(len(g))
+        out.append((set(g[p[:len(L)]]), set(g[p[len(L):]])))
+    return out
+
+
+def task_e3(t):
+    unit, c = t
+    limit_threads(1)
+    warnings.filterwarnings("ignore")
+    W = R._W
+    h, f, P = W["halves"][unit][c], W["host"][unit][c], W["P"]
+    genes = [g for g in h.genes if g in h.log_mean.index]
+    obs = {cl: partials(h, R.wf_of(Pc, genes), f) for cl, Pc in W["classes"].items()}
+    perm = []
+    for L, C in W["cperm"]:
+        perm.append((partials(h, R.wf_of(P[P.gene.isin(L)], genes), f), partials(h, R.wf_of(P[P.gene.isin(C)], genes), f)))
+    return unit, c, obs, perm
+
+
+def e3(halves, args, t0):
+    out = R.OUT / "posthoc_e3"
+    out.mkdir(parents=True, exist_ok=True)
+    R._W["cperm"] = class_perms(R._W["classes"])
+    with Pool(args.jobs) as pool:
+        res = pool.map(task_e3, [(u, c) for u in halves for c in halves[u]], chunksize=1)
+    by = {(u, c): (o, p) for u, c, o, p in res}
+    rows = []
+    for u in halves:
+        cs_ = list(halves[u])
+        w = np.array([halves[u][c].n for c in cs_], float)
+        for k, sign in (("own_given_host", 1), ("host_given_own", -1)):
+            D = sign * (pool_val([by[(u, c)][0]["locked"] for c in cs_], w, k) - pool_val([by[(u, c)][0]["cue_like"] for c in cs_], w, k))
+            Dp = np.array([sign * (pool_val([by[(u, c)][1][j][0] for c in cs_], w, k) - pool_val([by[(u, c)][1][j][1] for c in cs_], w, k))
+                           for j in range(N_PERM_CL)])
+            rows.append(dict(unit=u, readout=k, D="locked - cue_like" if sign == 1 else "cue_like - locked", observed=D,
+                             null_median=float(np.median(Dp)), null_q95=float(np.quantile(Dp, .95)),
+                             p=float((1 + np.sum(Dp >= D)) / (1 + len(Dp)))))
+    T = pd.DataFrame(rows)
+    T.to_csv(out / "tests.csv", index=False)
+    print(T.round(4).to_string(index=False))
+    print(f"done {(time.time() - t0) / 60:.1f} min")
+
+
+def e4_sets(P):
+    t = pd.read_csv(R.A100)
+    m = t[t.gene.isin(P.gene)].groupby("gene").lock.median()
+    Q = P.set_index("gene").join(m.rename("lock"))
+    L = Q[Q.lock >= 0.8].amp.copy()
+    C = Q[Q.lock < 0.5].amp.sort_values(ascending=False)
+    pick = []
+    for a in C:
+        g = (L.drop(pick) - a).abs().idxmin()
+        pick.append(g)
+    return {"locked_ampmatched": P[P.gene.isin(pick)], "intermediate": P[P.gene.isin(Q.index[(Q.lock >= 0.5) & (Q.lock < 0.8)])]}
+
+
+def task_e4(t):
+    unit, c = t
+    limit_threads(1)
+    warnings.filterwarnings("ignore")
+    W = R._W
+    h, f = W["halves"][unit][c], W["host"][unit][c]
+    genes = [g for g in h.genes if g in h.log_mean.index]
+    out = {}
+    for i, (cl, Pc) in enumerate(W["e4"].items()):
+        wc = R.wf_of(Pc, genes)
+        out[cl] = partials(h, wc, f)
+        out[f"{cl}_comp"] = [partials(h, w, f) for w in pseudo_waveforms(
+            h.log_mean, R.N_SET, np.random.default_rng([R.SEED, 10, S.UNITS.index(unit), W["k"][c], i]), wc, "matched")]
+    return unit, c, out
+
+
+def e4(halves, args, t0):
+    out = R.OUT / "posthoc_e4"
+    out.mkdir(parents=True, exist_ok=True)
+    R._W["e4"] = e4_sets(R._W["P"])
+    with Pool(args.jobs) as pool:
+        res = pool.map(task_e4, [(u, c) for u in halves for c in halves[u]], chunksize=1)
+    by = {(u, c): o for u, c, o in res}
+    rows = []
+    for u in halves:
+        cs_ = list(halves[u])
+        w = np.array([halves[u][c].n for c in cs_], float)
+        for cl, Pc in R._W["e4"].items():
+            for k in ("own_given_host", "host_given_own"):
+                o = pool_val([by[(u, c)][cl] for c in cs_], w, k)
+                cm = np.array([pool_val([by[(u, c)][f"{cl}_comp"][j] for c in cs_], w, k) for j in range(R.N_SET)])
+                rows.append(dict(unit=u, set=cl, genes=len(Pc), median_amp=float(Pc.amp.median()), readout=k, observed=o,
+                                 comp_median=float(np.median(cm)), comp_q95=float(np.quantile(cm, .95)), comp_pct=float(np.mean(cm < o))))
+    T = pd.DataFrame(rows)
+    T.to_csv(out / "tests.csv", index=False)
+    print(T.round(4).to_string(index=False))
     print(f"done {(time.time() - t0) / 60:.1f} min")
 
 
