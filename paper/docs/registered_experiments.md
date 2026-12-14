@@ -17027,3 +17027,38 @@ cancer clock (coupling about 0.33, as myeloid cells to the host, A447) and type 
 at 11 % and 25 %; the companion q95 is 0.30 because the two compartments of a patient share much non-clock
 structure); not scored. The immune-interface programme part (H497.2) is not run either. Code:
 `exploratory/A497_immune_timer/scripts/a497.py --stage power`.
+
+## A498 (2026-12-15, user: "Can we go the opposite way and try to see which genes follow the clock in the different cancer types? And then try to determine if they have something in common?" and "go ahead but if it is descriptive only I think this would still be valuable"; power stage and scrambled code checks run before this entry (statistics fixed after the checks: whitened per-gene statistic, correlation-aware set test, leave-one-gene-out clock-gene controls, phase clustering made descriptive); one scoring run; **NOT BLIND**: A488 (GTEx programme follows the own clock), A491, A496 (mouse classes at class level), A486, A441, the scrambled-check and power outputs; **BLIND**: every per-gene relation with a clock or host state in real cancer cells): which genes follow the cancer cells' own clock, and what do they have in common?
+**Per-gene screen (`A498_follower_genes/scripts/a498.py --stage score`).** A488 cancer-cell units (A486 halves, A441 full host
+f; 14 cancers, 387 patients). Genes with a mean summed count >= 10 per patient in a cancer; pooled over cancers for genes
+in >= 5 (15,784 genes in the check). Per cancer and gene: complex correlation of the gene (one half) with the 14-gene
+clock state (other half), both residualised on the host, both directions averaged (own|host); null from 200 patient
+permutations within stratum (half pairs moved together); statistic whitened by the 2 x 2 null covariance (T ~ Exp(1)).
+Pooled: T_phase (common phase across cancers, weights n; p = exp(-T)), T_any (sum over cancers, moment-matched Gamma),
+T_host (patient's time beyond the own clock); BH. Clock genes: positive controls, leave-one-gene-out clock state.
+**Power (blind, `output/power/`, 20 replicates; clock simulated at r 1.0, outputs injected).** Gene level: at the A488
+median amplitude (0.134), 0.9 % of injected genes reach q < 0.1 (high expression), 8 % at amplitude 0.2; false
+discovery proportion 0.03; null calibration 4.3 % at p < 0.05. Gene lists are therefore descriptive. Set level
+(competitive, matched background, permutation spread of the set mean): sets of 50 followers 1.00, 100 genes with half
+followers 0.95, 200 with 25 % 0.85, 500 with 20 % 0.85, 500 with 10 % 0.05; null sets 0-0.05.
+**Tests (`characterise.py`; set test = mean T_phase vs expression-matched background (expression decile x 5-9 / 10-14
+cancers), Gamma with the permutation variance of the set mean; BH within family).**
+- **H498.1 (primary): ChIP-Atlas BMAL1 (ARNTL) targets** (top 500 genes by average binding score, +-1 kb of TSS, 64
+  experiments) carry more own-clock following than matched genes: p < 0.05.
+- **H498.2 (family 1, regulation; BH q < 0.1 each):** ChIP-Atlas top-500 targets of CLOCK, NPAS2, BHLHE40, CRY1, DBP,
+  NR1D1; MSigDB c3 motif sets ARNT_01, ARNT_02, CACGTG_MYC_Q2 (E-box), DBP_Q6, HLF_01, TEF_Q6 (D-box), RORA1_01,
+  RORA2_01 (RORE), DBP / NR1D1 / RORA_TARGET_GENES; `CLOCK_LIKE` genes.
+- **H498.3 (family 2, rhythm; BH q < 0.1):** GTEx A100 rhythmic in >= 1 and >= 3 tissues, A488 programme (expected
+  positive, not blind), mouse clock-driven and system-driven (A496), responsive genes (expected negative).
+- **H498.4 (family 3, hallmarks; BH q < 0.1), descriptive family 4 (GO BP, 15-500 genes).**
+- **H498.5 (phase):** among the top 200 genes (p_phase) rhythmic in GTEx, the acrophase in cancer cells agrees with the
+  GTEx acrophase: mean cos(difference) above 10,000 shuffles of the GTEx phases, p < 0.05 (A488 / A491: healthy relation
+  kept). Descriptive: phase histogram, first and second harmonic resultants against random gene sets (biased on the
+  scrambled check: no verdict), the positive controls' rank and phase error.
+- Descriptive: gene lists (q < 0.1, q < 0.25, top 200; per cancer top 30), T_any and T_host lists, per-cancer set AUCs.
+**Readings.** H498.1 / H498.2 pass: followers share regulation by the clock's transcription factors (direct targets).
+Fail: not decided (ChIP from cell lines, motif sets broad; power only for sets with >= 20 % followers). H498.4: the
+pathways timed by the cancer clock. H498.5 pass: followers keep their healthy timing relative to the clock.
+Limits: the gene universe needs expression in >= 5 cancers (tissue-specific outputs missed); one 14-gene state per
+cancer; set tests are competitive (relative to the genome-wide level). Labels: C for H498.1 and H498.5, R for the
+families, E for anything chosen after the score. Code check: `--stage score --check` + `characterise.py check`.
