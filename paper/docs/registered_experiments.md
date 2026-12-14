@@ -16926,3 +16926,104 @@ cells (A488 E1, `output/posthoc/per_cancer.csv`) against A433 TCGA dS (tumour mi
 `A428_clock_levels_stress_cn/output/a433/per_cancer.csv`, design TCGA). Spearman rho with an exact-enumeration or
 10,000-permutation p (seed 488); prediction rho < 0 (more negative dS, larger share). 9 cancers expected: no
 verdict, effect size and direction only.
+
+## A493 (2026-12-14, user: "run the power stage for the tests, if you have reasonable power (let's say above 0.7) you can register and test them"; closed at the power stage, NOT scored; **BLIND**: every clock-gene statistic of the Bassez Pre / On cancer cells and fibroblasts): does the cancer cells' own clock state persist in the same tumour between two biopsies about a week apart (Bassez 2021 BIOKEY, Pre = core biopsy before anti-PD-1, On = surgery)?
+Design (power only): A486 machinery with half A = Pre, half B = On; 33 patients with >= 50 malignant cells (authors'
+labels) and >= 50 fibroblasts in both biopsies; stratum = cohort; cross-biopsy coherence C_x against matched and
+responsive companions and within-stratum permutations; a host-partialled version (fibroblast + endothelial host of each
+biopsy). Simulated clocks persistent (P), labile (L) or drifting (W) between biopsies, amplitude calibrated so that the
+single-biopsy C matches the A441 BRCA cancer-cell C (0.271). Decision rule fixed before the run: decidable if power
+>= 0.7 at the calibrated amplitude and false passes <= 0.1 under L (r 1.5). Result: not decidable (see results
+entry); not scored. Code: `exploratory/A493_tumour_persistence/scripts/a493.py --stage power`.
+
+## A494 (2026-12-14, user: "run the power stage for the tests, if you have reasonable power (let's say above 0.7) you can register and test them" (test 2 of 2026-12-14: do cancer cells of two sites of one patient share their own clock state?); data build (`A494_tumour_sites/scripts/build.py`, marker typing approved by the user, no clock statistic) and power stage run before this entry; one scoring run after a scrambled code check; **NOT BLIND**: A441 per-cancer C of cancer cells (used to calibrate the simulated amplitude), A447, A486, A488 (cancer cells keep an own clock state shared by a tumour's cells, which times outputs); the power note below; **BLIND**: every clock-gene statistic of the site-paired pseudobulks): do cancer cells at two tumour sites of the same patient, sampled at the same time, share their own clock state?
+**Why.** A486 shows the cancer-cell clock state is shared by the cells of one tumour sample. If it is a property of the
+cancer (clonal, or a parked state the cells carry) it should be shared across sites of the patient's cancer; if it
+is set locally (microenvironment, local cues), sites differ. A positive is informative; a negative is not (clonal
+divergence between sites, user 2026-12-14), so only a pass is read.
+**Data.** `A494_tumour_sites/output/cache/sites_<source>.parquet` (per patient x site x unit summed counts). Excluded
+before any clock statistic: COAD, HNSC, BLCA, SCLC (no coherent cancer-cell clock or no stroma, A441 / A447), fluid
+sites, and GSE239676 (5 of the 14 clock genes not in the deposited matrix). Per patient the two solid sites with the
+most cancer cells (>= 50 each). Units: OV (MSK SPECTRUM, 33 patients) and other (31 patients: lung_mixed 8, THCA 7,
+BRCA 5, kidney 5, STAD 4, PAAD 1, LUAD 1); strata = source x chemistry. Cancer cells: authors' malignant labels where
+given, else marker-rule epithelium (CNV-called malignant where calls exist for every sample of the patient).
+**Statistic.** Cross-site signed coherence C_x (A486 `c_cross`: leave-one-gene-out state on one site, gene from the
+other, both directions), per unit, pooled with patient weights. Null: 10,000 permutations of patients within stratum,
+gene by gene, each gene's site pair moved together. Companions: 200 matched and 200 responsive pseudo waveforms,
+pooled as the observed; q95 = max of the two families.
+**H494.1.** Pooled cancer-cell C_x above the companion q95 with permutation p < 0.05: cancer cells at two sites of a
+patient share a clock-shaped state.
+**Power (seen before this entry; `output/power/`).** Simulation on the real pairs with clock genes permuted (pairs moved
+together), a clock shared by both sites (P), independent (L) or drifting (W, sd pi/4), amplitude per unit calibrated
+to its A441 C: power 0.80 at the calibrated amplitude (P), false passes 0.09 (L, 1.5x). Host-partialled version
+(genes residualised on the fibroblast + endothelial host of both sites, 57 patients): power 0.545, not decidable.
+**Readings.** The two sites are sampled at the same time, so a clock state shared through the patient's time also
+gives C_x > 0. H494.1 pass reads "the cancer-cell clock state is shared across sites"; the host-partialled C_x,
+the cross-site C_x of fibroblasts (same pairs, >= 50 cells) and the cancer-cell coupling to the host are reported
+beside it (descriptive): only if the partialled C_x stays near the raw value (within its companion band) is the
+sharing worded "beyond the patient's time". H494.1 fail: not decided. Per unit (OV, other) descriptive; core loop
+descriptive. Limits: OV cancer cells weakly coherent (A441 C 0.27); 64 patients from 13 sources; author vs marker
+definitions of cancer cells; sites of disseminated ovarian cancer are not primary vs metastasis.
+Code: `exploratory/A494_tumour_sites/scripts/a494.py --stage score [--check]`. Label C for H494.1.
+
+## A495 (2026-12-14, user: "run the power stage for the tests, if you have reasonable power (let's say above 0.7) you can register and test them" (test 1 of 2026-12-14: synchronising cues and perturbations of the cancer-cell clock); power stage run before this entry; one scoring run after a scrambled code check; **NOT BLIND**: A441 (cancer-cell C per cancer, pooled 0.432), A410 / A411 / A444 (proliferation, lineage, division history do not set cancer-cell clock organisation), A433 / A436 (glucocorticoids), the cue scores and splits (non-clock genes, `output/power/cue_scores.csv`); **BLIND**: every clock-gene statistic of the cue groups): does a candidate synchronising cue or perturbation go with how strongly cancer cells carry their own clock state?
+**Why.** A shared own state not set by the patient's time needs a local synchroniser, a parked clock, or a regulator
+moving the clock genes together (A446 / A469); literature candidates act on the clock in cancer cells: acid / hypoxia
+suspends it through mTORC1 (Walton 2018), mTORC1 sustains clock translation, MYC and Wnt repress or uncouple it
+(Altman 2015, Chun 2022), TGF-beta couples peripheral oscillators (Finger 2021).
+**Units and cues.** A441 cancer-cell pseudobulks of the cancers entering A441 (15 cancers, 603 patients). Per patient a
+score from non-clock genes (clock, clock-like and responsive genes removed; genes above the 25th percentile of mean
+expression): mean standardised residual log expression of BUFFA_HYPOXIA_METAGENE (hypoxia), HALLMARK_MTORC1_SIGNALING
+(mtorc1), HALLMARK_WNT_BETA_CATENIN_SIGNALING (wnt), HALLMARK_MYC_TARGETS_V1 (myc); chr8q = mean residual of 8q
+protein-coding genes minus all autosomal genes (copy-gain proxy); tgfb_stroma = TGFB1-3 in the same patient's tumour
+fibroblasts (12 cancers, 462 patients). Within each cancer, split at the median (high / low).
+**Statistic.** Delta C = C(high) - C(low) (A441 signed coherence of the 14 clock genes, states residualised on the
+A441 strata with all patients of the cancer, then split), pooled over cancers with patient weights. Null: 5,000
+permutations of the cue labels within cancer x stratum, two-sided p. Specificity: |Delta C| of 200 matched and 200
+responsive pseudo waveforms on the same split; pass needs |Delta C| above the q95 of both families.
+**Power (seen; `output/power/`).** Simulation with clock genes permuted within stratum and a clock whose amplitude
+differs between groups (ratio 0.5): pass rate at p < 0.05 and specificity hypoxia 0.76, mtorc1 0.70, wnt 0.80, myc
+0.69, chr8q 0.67, tgfb_stroma 0.69; type I 0.01-0.08; ratio 0.75 0.13-0.24. Under a correction over three cues
+power falls to 0.54-0.57, so one primary is fixed on prior grounds:
+- **H495.1 (primary): hypoxia.** p < 0.05 and specific. Prediction (Walton 2018): Delta C < 0 (hypoxic tumours carry
+  less clock-shaped state); either sign is reported.
+- **H495.2, H495.3 (secondary, alpha 0.05 each, not corrected; family-wise false pass up to about 0.1):** mtorc1
+  (prediction Delta C > 0), wnt (prediction < 0).
+- Descriptive (power < 0.7): myc, chr8q, tgfb_stroma; per-cancer C(high), C(low).
+**Readings.** A pass says the cancer cells' own clock state is stronger or weaker with the cue (an association across
+patients; direction of causation not decided: a cue gene set can also be a clock output). Fail: no difference of
+ratio 0.5 at this power. Limits: median splits; cue scores from the same pseudobulks (depth and composition shared,
+companions on the same split control the generic part); coherence, not coupling, is compared (no host spread issue).
+Code: `exploratory/A495_cancer_clock_cues/scripts/a495.py --stage score [--check]`. Label C for H495.1; R for
+H495.2-3 (secondary).
+
+## A496 (2026-12-14, user: "run the power stage for the tests, if you have reasonable power (let's say above 0.7) you can register and test them" (test 3 of 2026-12-14: which outputs follow the cancer cells' own clock and which the patient's time); class definition (mouse data only) and power stage run before this entry; one scoring run after a scrambled code check; **NOT BLIND**: A488 and E1-E5 (the GTEx programme follows the own clock, own|host 0.203; lock-class contrast confounded by amplitude, E4), A491, the mouse classes (`output/classes/`); **BLIND**: every relation of a clock-driven or system-driven gene with a clock or host state in cancer cells): do outputs that need the local clock in mouse liver follow the cancer cells' own clock?
+**Classes (`classes.py`, Manella 2021 GSE159135, liver, ad libitum, ZT0-22 every 2 h, 2 mice per point).** Cosinor on
+log2 CPM per genotype; clock-driven: rhythmic in Alb-Cre controls (p < 0.01, half-amplitude >= 0.25 log2) and lost in
+hepatocyte Bmal1 KO (p > 0.05 or amplitude < 1/3); system-driven: rhythmic in both, KO amplitude >= 1/2, phase within
+3 h; expressed (mean log2 CPM >= 3); clock, clock-like, responsive genes removed; human symbol = upper-cased mouse
+symbol. Waveform in the human frame: amplitude x ln 2, acrophase + offset (GTEx minus mouse acrophase over 13 rhythmic
+clock genes: -2.91 h, resultant 0.92). 618 clock-driven, 66 system-driven; in every cancer's halves 453 and 52.
+CD = the 52 clock-driven genes of nearest mouse amplitude to the system-driven genes (A488 E4 rule).
+**Units and readouts.** The A488 cancer-cell units (A486 halves, A441 full host; 14 cancers, 387 patients); A488 E1
+partials own|host and host|own, pooled as A488 E1; 200 matched companion programmes per set (q95).
+- **H496.1 (primary):** own|host of CD above its companion q95: outputs that need the hepatocyte clock in mouse follow
+  the cancer cells' own clock beyond the patient's time (an independent, genetics-defined output set; A488 used GTEx).
+- Descriptive (power 0.30 for the class contrast): own|host and host|own of SD and of all 453 clock-driven genes;
+  D_own = own|host(CD) - own|host(SD) and D_host = host|own(SD) - host|own(CD) against 1,000 class-label
+  permutations; the phase of own|host (healthy relation: near 0); per cancer.
+**Power (seen; `output/power/`).** Random 52-gene subsets of the A488 programme (97 genes in every cancer): H496.1
+pass 0.82 (50 replicates); A488 subset vs the same genes with permuted acrophases: contrast pass 0.30.
+**Readings.** H496.1 pass: clock-target genes defined by mouse genetics follow the cancer clock (supports A488 with an
+independent gene set). Fail: not decided (liver outputs may not be outputs in these cells). Limits: liver-derived
+classes in other tissues; mouse-to-human transfer by symbol; ad libitum only.
+Code: `exploratory/A496_output_classes/scripts/{classes,a496}.py`. Label C for H496.1.
+
+## A497 (2026-12-14, user: "run the power stage for the tests, if you have reasonable power (let's say above 0.7) you can register and test them" (test 4 of 2026-12-14: who times the tumour's immune compartment); closed at the power stage, NOT scored; **BLIND**: every relation of a myeloid clock state with a cancer-cell clock state): do tumour myeloid cells follow the cancer cells' own clock beyond the patient's time?
+Design (power only): A486 cancer and myeloid halves of the same patients (14 cancers, 291 patients), A441 host; complex
+correlation of the myeloid and cancer-cell clock states, each residualised on the host, pooled; 200 matched companions
+applied to both units. Decision rule: decidable if power >= 0.7 when the myeloid clock shares 11 % of its phase with the
+cancer clock (coupling about 0.33, as myeloid cells to the host, A447) and type I <= 0.1. Result: not decidable (power 0
+at 11 % and 25 %; the companion q95 is 0.30 because the two compartments of a patient share much non-clock
+structure); not scored. The immune-interface programme part (H497.2) is not run either. Code:
+`exploratory/A497_immune_timer/scripts/a497.py --stage power`.
