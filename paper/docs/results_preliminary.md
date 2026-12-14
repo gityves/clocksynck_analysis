@@ -13433,3 +13433,24 @@ oscillations (A446); a single, noisy host; one programme; post hoc parts labelle
   coverage) is the likely cause; A488 stays unreplicated.
 <!-- src: paper/exploratory/A488_cancer_outputs/output/a492/{tests,per_cancer}.csv -->
 
+## A491 (scored 2026-12-14; BLIND; healthy stage 0.5 min, one scoring run 2.5 min after a scrambled check): outputs of the cancer's healthy cell of origin follow the cancer cells' own clock beyond the patient's time (H491.1 PASS, narrowly; H491.2 PASS without the A488 genes); unlike the pan-tissue programme they carry no patient time of their own
+- Healthy programmes (Census atlas, 100 host-following genes per cell type; `output/a491/healthy/gates.csv`):
+  cross-validated |rho| with the host vs companion q95: lung AT2 0.401 (0.277; 114 donors), breast luminal 0.505
+  (0.287; 265), colon absorptive 0.310 (0.258; 89), hepatocytes 0.405 (0.314; 40), proximal tubule 0.250 (0.239; 96):
+  gates pass; pancreatic ductal 0.051 (0.387; 35) fails (PAAD descriptive only). Clock-gene phase calibration R
+  0.815-0.942. Overlap with the 115 A488 genes: 0-4 per organ.
+- Cancer cells, gated cancers (BRCA, COAD, KIRC, LIHC, LUAD, lung_mixed; 161 patients):
+| programme | own\|host (phase) | matched q95 | phase-permuted q95 | own | host\|own (q95 matched) | host (q95) |
+|---|---|---|---|---|---|---|
+| healthy cell of origin | 0.180 (-0.88 h) | 0.168 | 0.168 | 0.226 | 0.185 (0.253) | 0.194 (0.254) |
+| same without A488 genes | 0.179 (-0.89 h) | 0.165 | 0.168 | 0.222 | 0.179 (0.254) | 0.200 (0.265) |
+| A488 pan-tissue (same cancers) | 0.334 (+0.29 h) | 0.168 | 0.215 | 0.380 | 0.282 (0.246) | 0.341 (0.244) |
+- With PAAD (194 patients): healthy own|host 0.152 (q95 0.160 / 0.152): not above.
+- Per cancer (healthy programme own|host, phase): lung_mixed 0.398 (0.0 h), KIRC 0.435 (+5.0 h), BRCA 0.321 (-1.2 h),
+  LIHC 0.314 (-3.5 h), LUAD 0.236 (-2.7 h), COAD 0.109 (-4.1 h); small units (13-59 patients), phases scattered.
+- Reading: the cell of origin's healthy output genes, learned as following body time in healthy tissue, follow the
+  cancer cells' own clock state when it is dissociated from body time, and show no direct link to the patient's
+  time (host|own inside companions); the pan-tissue A488 genes follow both. The pass is narrow (96th percentile, six
+  small cancers) and per-cancer phases spread; label C.
+<!-- src: paper/exploratory/A488_cancer_outputs/output/a491/{healthy/gates.csv,healthy/overlap.csv,score/tests.csv,score/per_cancer.csv} -->
+
