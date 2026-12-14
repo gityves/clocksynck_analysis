@@ -16711,3 +16711,23 @@ not decidable (limit 0.45 h). Core loop: gate fails (0.116 vs 0.129).
 stop if it fails).** Programme size 200 instead of 40 (same rule; `A487_N_OUT=200`, `output/power_n200/`): 137 genes
 kept; gate |r_N| 0.349 vs q95 0.161 (passes); SD of Delta 0.509 h (MDE 1.27 h), core 0.984 h: still above 0.45 h.
 **A487 is closed at the power stage: not decidable; H487.1 is not scored.**
+
+**A486 power note (2026-12-14, BLIND to every clock statistic of the real halves; `a486.py --stage power`, 62 min,
+`exploratory/A486_cell_synchrony/output/power/{design,power,decision,companion_q95}.csv`).** Build: 394 A441 patients
+with cell-level data; >= 50 cells per half: cancer cells 410 patient-units, fibroblasts 304; entering (cancers with
+>= 10 patients): cancer cells 14 cancers / 387 patients (median 157-2,516 cells per half by cancer), fibroblasts 10 /
+278. Code check on scrambled clock genes (`--check`): nothing passes, every pooled C within -0.06 to +0.02.
+Companion q95 (pooled, max of the two families): cancer C_x 0.045, C_d 0.051; fibroblasts 0.111, 0.099.
+Simulation (100 replicates; pass = p < 0.05 and above the companion q95):
+| scenario | cancer pass C_x | cancer pass C_d | cancer median C_sum (q90) | fibroblast pass C_x |
+|---|---|---|---|---|
+| S 0.25 | 0.06 | 0.09 | -0.062 (0.030) | 0.09 |
+| S 0.5 | 0.41 | 0.08 | 0.015 (0.142) | 0.63 |
+| S 1 | 1.00 | 0.04 | 0.333 (0.407) | 1.00 |
+| D 1 / 2 / 4 | 0.06 / 0.02 / 0.03 | 0.03 / 0.22 / 0.86 | -0.097 / -0.094 / -0.088 (q90 <= 0.032) | 0.02-0.04 |
+| P (R 0.5, r 1) | 0.50 | 0.04 | 0.058 (0.177) | 0.58 |
+**Decision (registered rule): H486.1 not decidable (0.41 < 0.8 at S 0.5; false pass 0.03 at D 4); H486.2 not
+decidable (0.22 at D 2). Both are reported descriptively.** Seen in the simulation itself (no real clock statistic):
+desynchronised cells, even at 4x the adult amplitude per cell, give a whole-pseudobulk C near or below 0 at these
+designs (q90 <= 0.03), whereas A441 observed 0.432: cell sampling of desynchronised clocks cannot produce the A441
+coherence; synchronised clocks at the adult amplitude give 0.33.
