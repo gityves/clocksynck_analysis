@@ -13530,3 +13530,45 @@ oscillations (A446); a single, noisy host; one programme; post hoc parts labelle
   pooled |rho| q95 of 0.298 (non-clock structure shared by two compartments of a patient), far above the simulated
   pooled |rho| (medians 0.054-0.071). The immune-interface part (H497.2) was not run.
 <!-- src: paper/exploratory/A497_immune_timer/output/power/{decision,power,design}.csv -->
+
+## A498 (scored 2026-12-15; BLIND; one run, 2.8 min, after scrambled checks): genes following the cancer cells' own clock include the BMAL1 targets (H498.1 PASS) and keep their healthy phase (H498.5 PASS), but the raw screen is dominated by a broad patient-level expression axis: 1,781 genes at q < 0.1, top genes at one phase (about 13 h), stress-responsive genes following (expected negative)
+- Screen: 14 cancers, 387 patients, 15,785 genes in >= 5 cancers. p_phase < 0.05 for 24 % of genes (scrambled check
+  4.8 %); q < 0.1: 1,781 (q < 0.25: 4,500). Per cancer (descriptive) the share at p < 0.05 runs from 0.5 % (LIHC) and
+  1.0 % (THCA) to 18.5 % (ESCA). Power stage: at A488 amplitudes single followers reach q < 0.1 in < 1 %, so a list
+  this long is not a list of clock outputs.
+- Positive controls (leave-one-gene-out state): DBP, NR1D1, NR1D2, PER3, TEF, CIART at the top (rank >= 99.9 %, phase
+  error -3.7 to +0.9 h vs GTEx); PER1 q 0.047; ARNTL, NPAS2, PER2, RORA not (q 0.49-0.87).
+- H498.1 PASS: ChIP-Atlas BMAL1 top-500 targets ratio 1.13 over matched genes, p 0.008 (family q 0.076).
+- Family 1 (q < 0.1): `CLOCK_LIKE` genes (ratio 1.41, q 0.010), ARNTL targets (q 0.076); not CLOCK, NPAS2, BHLHE40,
+  CRY1, DBP, NR1D1 ChIP sets nor the E-box / D-box / RORE motif sets (q >= 0.13).
+- Family 2: A488 programme 1.26 (q 1e-4), GTEx >= 3 tissues 1.22 (q 2e-4), mouse clock-driven 1.09 (q 0.053), GTEx >= 1
+  tissue 1.06 (q 0.0999); **responsive genes 1.80 (q 2e-4; registered as expected negative)**; mouse system-driven
+  not (q 0.24).
+- Family 3: HALLMARK_APICAL_SURFACE (q 0.072) only. Family 4 (descriptive): 218 GO terms at q < 0.1, led by miRNA
+  processing, cilium organisation and transport, mRNA transcription.
+- H498.5 PASS: top 200 genes, 66 rhythmic in GTEx; agreement mean cos 0.353 (p 1e-4). Descriptive: top-200
+  phases concentrated (first-harmonic R 0.74, random-set median 0.38; 175 of 200 between 8 and 16 h).
+<!-- src: paper/exploratory/A498_follower_genes/output/{score/summary.csv,score/genes_pooled.csv.gz,score/genes_per_cancer.csv.gz,characterise/{sets,phase,controls,phase_hist}.csv,power/{power,set_power,decision}.csv,check/summary.csv} -->
+
+**A498 post hoc E (2026-12-15, after the score; label E): the broad axis is the first one to three principal components of
+non-clock expression; removing them leaves a clock-specific follower signal (D-box and BMAL1 targets, clock-like genes,
+GTEx-rhythmic genes) and removes the stress genes.** Top principal components of patient-level non-clock expression
+(halves summed, per cancer) removed from genes and clock states (`a498.py --stage score --pcs K`):
+- PC1 (`posthoc_pc1.py`): 10-24 % of patient variance; |r| with log depth up to 0.78 (STAD), 0.73 (PRAD), 0.69 (lung);
+  |complex correlation| with the clock state 0.08 (HNSC) to 0.69 (THCA).
+- Minus 1 PC: q < 0.1 913 genes; top-200 phase cluster gone (R 0.10, random median 0.18); controls stronger (PER3 T 30.2,
+  NR1D2 27.2); DBP_Q6 motif ratio 1.15 (q 0.014), `CLOCK_LIKE` 1.40 (q 0.014), ARNTL ChIP 1.11 (q 0.081), CRY1 ChIP 1.11
+  (q 0.079); A488 1.37, GTEx >= 3 1.22, mouse clock-driven 1.15 (q 0.001); responsive 1.43 (q 0.010); GTEx agreement
+  0.331 (p 1e-4).
+- Minus 3 PCs: q < 0.1 626 genes; TEF_Q6 1.19 (q 0.008), DBP_Q6 1.14 (q 0.038), ARNTL ChIP 1.13 (q 0.038), `CLOCK_LIKE`
+  1.31 (q 0.053); A488 1.33, GTEx >= 3 1.19 (q 0.002); responsive 1.08 (q 0.36); agreement 0.248 (p 0.005). Hallmarks
+  (q < 0.1): apoptosis, p53, TNF-alpha / NF-kB, Notch, apical junction, complement. Top genes: epithelial
+  differentiation and EGFR / ERBB signalling (ITGB4, TNS4, SPINT1, KRT80, PRSS8, TGFA, SCEL, SPRY4) near 0-3 h.
+- Minus 10 PCs: degenerate (cancers with 10-13 patients; 15,334 per-cancer "hits"); not read.
+- Reading: genes regulated by the clock's own transcription factors (BMAL1 binding, D-box PAR-bZIP motifs), the
+  clock-like genes and genes rhythmic across healthy tissues follow the cancer cells' clock state, with their healthy
+  phase, beyond the generic patient-level axes; stress genes do not once those axes are removed. The rest of the long
+  list co-varies with the clock state along a cell-state axis (epithelial differentiation / EGFR after 3 PCs). Two
+  readings remain open (PI question Q24): the cancer clock state co-varies with epithelial state across patients, or
+  hospital-hours sampling makes the clock-state spread anisotropic so genes aligned with it dominate the ranking.
+<!-- src: paper/exploratory/A498_follower_genes/output/{posthoc/pc1.csv,score_pc1,score_pc3,score_pc10,characterise_score_pc1,characterise_score_pc3}/ -->

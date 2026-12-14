@@ -1224,3 +1224,19 @@ Per the registered reading, c stays reported without intervals (ranks, Δc, d*).
   stays (cancer files have ARNTL; malignant depth 4.3 clock UMI per cell, where D resolves gene-phase coherence). The
   six other per-cell files are not rebuilt. Basis: the dropped readouts rest on the ARNTL-zero files and were inconclusive; none is in the claims ledger. A203
   bears on donor-level precision, not on within-sample readouts such as D.
+
+## Q24 (2026-12-15): what is the axis along which most genes "follow" the cancer clock state (A498)?
+- **Finding** (results_preliminary A498 + post hoc E): the gene-level screen finds 1,781 followers of the cancer cells'
+  own clock state, far more than clock outputs could give (power stage: < 1 % per output). The top genes share one phase,
+  and stress-responsive genes follow. Removing the first 1-3 principal components of non-clock expression leaves a
+  clock-specific signal (BMAL1 targets, D-box motifs, clock-like and GTEx-rhythmic genes with their healthy phase) and
+  removes the stress genes. The remaining long list is led by epithelial differentiation / EGFR genes at one phase.
+- **Two readings:** (a) across patients the cancer clock state co-varies with an epithelial cell state (the "own clock"
+  partly reads differentiation); (b) hospital-hours sampling makes the spread of clock states anisotropic (an arc, not a
+  circle), so genes whose phase lies along that arc dominate any ranking.
+- **Bearing:** A486 / A488 use clock-shaped companions and are not changed by this, but the wording "outputs follow the
+  own clock" should say "clock-target genes" (supported after adjustment) rather than "many genes".
+- **Possible next tests (not registered):** distribution of clock-state phases across patients (arc vs circle) per
+  cancer; repeat A498 within a differentiation-matched subset; a timed dataset (Liang 2026 mouse 4T1, GEO) where the
+  phase spread is known.
+- **Nothing is paused.**

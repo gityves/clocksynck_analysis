@@ -107,10 +107,15 @@ def mahal(z, cv):
     return (b * z.real ** 2 - 2 * c * z.real * z.imag + a * z.imag ** 2) / det / 2
 
 
-def unit_arrays(h, f, cA, cB, ck, n_perm, seed, wf=BASE):
-    """cA, cB: gene counts (n x G); ck: (cA, cB) of the clock genes of `wf`.  Observed values, null covariances, null draws."""
+def unit_arrays(h, f, cA, cB, ck, n_perm, seed, wf=BASE, Z=None):
+    """cA, cB: gene counts (n x G); ck: (cA, cB) of the clock genes of `wf`.  Observed values, null covariances, null draws.
+    Z (post hoc E, n x K): patient scores removed from genes and clock states."""
     YA, YB = h.y(cA, cB)
     kA, kB = zstate_counts(h, *ck, wf)
+    if Z is not None:
+        Zc = Z - Z.mean(0)
+        H = Zc @ np.linalg.pinv(Zc)
+        YA, YB, kA, kB = YA - H @ YA, YB - H @ YB, kA - H @ kA, kB - H @ kB
     own, host, beta = gstats(YA, YB, kA, kB, f)
     rng = np.random.default_rng(seed)
     po, ph = np.empty((n_perm, YA.shape[1]), complex), np.empty((n_perm, YA.shape[1]), complex)
@@ -206,13 +211,18 @@ def task_score(t):
     h, f = _W["halves"][c], _W["host"][c]
     genes = universe(h)
     cA, cB = h.counts(genes)
-    d = unit_arrays(h, f, cA, cB, h.counts(BASE.genes), _W["n_perm"], [SEED, 1, _W["k"][c]])
+    Z = None
+    if _W.get("pcs"):  # post hoc E: top principal components of non-clock expression (patient level, halves summed)
+        yS = h.R @ np.log((cA + cB + 0.5) / (h.dA + h.dB)[:, None])
+        yS = (yS - yS.mean(0)) / (yS.std(0) + 1e-9)
+        Z = np.linalg.svd(yS, full_matrices=False)[0][:, :_W["pcs"]]
+    d = unit_arrays(h, f, cA, cB, h.counts(BASE.genes), _W["n_perm"], [SEED, 1, _W["k"][c]], Z=Z)
     # clock genes (positive controls): leave-one-gene-out clock state, as A486 c_cross
     for i, g in enumerate(BASE.genes):
         keep = [j for j in range(len(BASE.genes)) if j != i]
         wf = Waveform(tuple(BASE.genes[j] for j in keep), np.asarray(BASE.amp)[keep], np.asarray(BASE.psi)[keep], name="loo")
         gA, gB = h.counts([g])
-        e = unit_arrays(h, f, gA, gB, h.counts(wf.genes), _W["n_perm"], [SEED, 1, _W["k"][c]], wf)
+        e = unit_arrays(h, f, gA, gB, h.counts(wf.genes), _W["n_perm"], [SEED, 1, _W["k"][c]], wf, Z=Z)
         for k in ("own", "host", "beta", "s_own", "s_host"):
             d[k] = np.concatenate([d[k], e[k]])
         for k in ("cov_own", "cov_host"):
@@ -253,7 +263,7 @@ def task_power(t):
 def setup(args):
     halves, host = M.load_halves()
     cl = sorted(halves)
-    _W.update(halves=halves, host=host, k={c: i for i, c in enumerate(cl)}, n_perm=args.perms)
+    _W.update(halves=halves, host=host, k={c: i for i, c in enumerate(cl)}, n_perm=args.perms, pcs=getattr(args, "pcs", 0))
     return halves, cl, {c: float(halves[c].n) for c in cl}
 
 
@@ -337,7 +347,7 @@ def stage_power(args):
 
 
 def stage_score(args):
-    out = OUT / ("check" if args.check else "score")
+    out = OUT / (("check" if args.check else "score") + (f"_pc{args.pcs}" if args.pcs else ""))
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     halves, cl, w = setup(args)
@@ -383,6 +393,7 @@ def main():
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--reps", type=int, default=10)
     ap.add_argument("--perms", type=int, default=N_PERM)
+    ap.add_argument("--pcs", type=int, default=0, help="post hoc E: remove this many expression PCs")
     args = ap.parse_args()
     limit_threads(1)
     warnings.filterwarnings("ignore")
