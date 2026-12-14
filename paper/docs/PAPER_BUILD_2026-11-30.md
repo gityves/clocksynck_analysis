@@ -6,6 +6,8 @@ CSVs named in each entry's src comment. Numbers marked "lead" in part A were re-
 named; numbers marked "agent" were checked by the chapter agent (part B gives file and row). GTEx and phenotype values
 are aggregates only.
 
+**Addendum 2026-12-14:** `LEDGER_ADDENDUM_2026-12-14.md` (rows 5.3c, 5.6, 5.6b, 4.5b, 5.7 proposed; port list; pipeline readiness).
+
 ## A1. Label classes (one per claim, beside the registered verdict)
 
 - **C** confirmatory: registered before scoring, blind for the statistic.
