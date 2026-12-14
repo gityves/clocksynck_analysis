@@ -1,0 +1,14 @@
+cancer,sources,pts_ge2_sites,ge2_usable,ge2_usable_stroma,in_pool_ge2_usable,a447
+BLCA,GSE293189,7,0,0,0,not coherent
+BRCA,"bassez2021, frozensamples_34f5307e",43,33,33,31,unlisted
+COAD,"ERP149257, GSE144735, GSE178341",14,6,6,5,not coherent
+HNSC,GSE181919,5,3,1,0,not coherent
+LIHC,GSE125449,4,0,0,0,coherent
+LUAD,"GSE164789, GSE308103, combinedsamples_576f193c, thesinglecelllungc_1e6a6ef9",7,3,0,3,coherent
+OV,mskspectrumallcell_b252b015,40,36,36,36,not coherent
+PAAD,GSE155698,1,1,1,1,coherent
+SARC,GSE212527,1,1,1,1,unlisted
+STAD,"GSE167297, GSE183904",6,0,0,0,coherent
+THCA,"GSE184362, GSE191288",8,3,3,3,coherent
+kidney_unspecified,RCC_5af90777,7,5,3,3,unlisted
+lung_mixed,"ERP156718, GSE131907, GSE200972",13,2,0,0,coherent

@@ -1,0 +1,24 @@
+source,cancer,pts_ge2_sites,in_pool,labelled,ge2_usable,ge2_usable_stroma,sites,class,a447
+ERP149257,COAD,6,6,False,0,0,"Sample2a, Sample2b, Sample3a, Sample3b, Sample4a, Sample4b ...",region,not coherent
+ERP156718,lung_mixed,5,5,False,0,0,"Sample 1, Sample 11, Sample 12, Sample 13, Sample 14, Sample 15 ...",region,coherent
+GSE125449,LIHC,4,0,True,0,0,"S07_P02_LCP28, S11_P06_LCP29, S16_P10_LCP18, S21_P13_LCP37, S300_P02_LCP60, S305_P06_LCP56 ...",region,coherent
+GSE131907,lung_mixed,4,0,True,2,0,"PE, mLN, tL/B",metastasis/primary,coherent
+GSE144735,COAD,6,4,True,4,4,"border, tumour",region,not coherent
+GSE155698,PAAD,1,1,True,1,1,"PDAC_TISSUE_11A, PDAC_TISSUE_11B",region,coherent
+GSE164789,LUAD,2,1,False,0,0,"HYY-T1, HYY-T2, LRH-KT, LRH-T",region,coherent
+GSE167297,STAD,5,4,False,0,0,"deep, superficial",region,coherent
+GSE178341,COAD,2,1,True,2,2,"C130_TA, C130_TB, C171_TA, C171_TB",region,not coherent
+GSE181919,HNSC,5,0,True,3,1,"CA, LN, LP",metastasis/primary/region,not coherent
+GSE183904,STAD,1,0,False,0,0,"peritoneum metastasis, primary gastric",metastasis/primary,coherent
+GSE184362,THCA,5,2,False,0,0,"LeftLN, RightLN, SC, T",metastasis/primary,coherent
+GSE191288,THCA,3,3,True,3,3,"T1L, T1R, T2L, T2R, T3L, T3R",region,coherent
+GSE200972,lung_mixed,4,3,False,0,0,"P1-TI, P1-TM, P2-TI, P2-TM, P3-TI1, P3-TI2 ...",region,coherent
+GSE212527,SARC,1,1,True,1,1,"SRC242_biceps, SRC242_pectoralis",region,unlisted
+GSE293189,BLCA,7,2,False,0,0,"Tumor1, Tumor2, Tumor3",region,not coherent
+GSE308103,LUAD,1,1,False,0,0,"P7_LUAD, P7_LUAD-1",region,coherent
+RCC_5af90777,kidney_unspecified,7,4,True,5,3,"a, c, d, e",region,unlisted
+bassez2021,BRCA,42,33,True,33,33,"On, Pre",timepoint,unlisted
+combinedsamples_576f193c,LUAD,2,2,True,2,0,"lung, lymph node",metastasis/primary,coherent
+frozensamples_34f5307e,BRCA,1,0,True,0,0,"brain, liver",metastasis,unlisted
+mskspectrumallcell_b252b015,OV,40,40,True,36,36,"abdomen, colon, fallopian tube, intestine, large intestine, liver ...",metastasis/primary,not coherent
+thesinglecelllungc_1e6a6ef9,LUAD,2,2,True,1,0,"lung, lymph node",metastasis/primary,coherent

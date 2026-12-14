@@ -1,0 +1,388 @@
+source,cancer,patient,site,site_class,n_cancer,n_stroma,n_cells_total,note,in_pool,usable,stroma_ok
+GSE131907,lung_mixed,P1006,PE,metastasis,228.0,0.0,4884,"sample_origin: tLung / tL/B primary; mLN, mBrain, PE (pleural effusion) metastatic",False,True,False
+GSE131907,lung_mixed,P1006,tL/B,primary,1197.0,4.0,2303,"sample_origin: tLung / tL/B primary; mLN, mBrain, PE (pleural effusion) metastatic",False,True,False
+GSE131907,lung_mixed,P1011,PE,metastasis,81.0,0.0,2943,"sample_origin: tLung / tL/B primary; mLN, mBrain, PE (pleural effusion) metastatic",False,True,False
+GSE131907,lung_mixed,P1011,mLN,metastasis,204.0,10.0,3178,"sample_origin: tLung / tL/B primary; mLN, mBrain, PE (pleural effusion) metastatic",False,True,False
+GSE131907,lung_mixed,P1012,PE,metastasis,25.0,0.0,4224,"sample_origin: tLung / tL/B primary; mLN, mBrain, PE (pleural effusion) metastatic",False,False,False
+GSE131907,lung_mixed,P1012,mLN,metastasis,262.0,13.0,3115,"sample_origin: tLung / tL/B primary; mLN, mBrain, PE (pleural effusion) metastatic",False,True,False
+GSE131907,lung_mixed,P1013,PE,metastasis,47.0,0.0,4441,"sample_origin: tLung / tL/B primary; mLN, mBrain, PE (pleural effusion) metastatic",False,False,False
+GSE131907,lung_mixed,P1013,mLN,metastasis,381.0,0.0,3550,"sample_origin: tLung / tL/B primary; mLN, mBrain, PE (pleural effusion) metastatic",False,True,False
+GSE144735,COAD,KUL01,border,region,1102.0,268.0,2129,tumour core vs tumour border (border epithelium mostly non-malignant); cell types: Epithelial / Stromal,True,True,True
+GSE144735,COAD,KUL01,tumour,region,730.0,517.0,1922,tumour core vs tumour border (border epithelium mostly non-malignant); cell types: Epithelial / Stromal,True,True,True
+GSE144735,COAD,KUL19,border,region,218.0,497.0,3263,tumour core vs tumour border (border epithelium mostly non-malignant); cell types: Epithelial / Stromal,True,True,True
+GSE144735,COAD,KUL19,tumour,region,574.0,469.0,3128,tumour core vs tumour border (border epithelium mostly non-malignant); cell types: Epithelial / Stromal,True,True,True
+GSE144735,COAD,KUL21,border,region,740.0,475.0,1741,tumour core vs tumour border (border epithelium mostly non-malignant); cell types: Epithelial / Stromal,True,True,True
+GSE144735,COAD,KUL21,tumour,region,759.0,789.0,2149,tumour core vs tumour border (border epithelium mostly non-malignant); cell types: Epithelial / Stromal,True,True,True
+GSE144735,COAD,KUL28,border,region,17.0,203.0,406,tumour core vs tumour border (border epithelium mostly non-malignant); cell types: Epithelial / Stromal,False,False,True
+GSE144735,COAD,KUL28,tumour,region,40.0,248.0,428,tumour core vs tumour border (border epithelium mostly non-malignant); cell types: Epithelial / Stromal,False,False,True
+GSE144735,COAD,KUL30,border,region,190.0,202.0,766,tumour core vs tumour border (border epithelium mostly non-malignant); cell types: Epithelial / Stromal,True,True,True
+GSE144735,COAD,KUL30,tumour,region,68.0,297.0,552,tumour core vs tumour border (border epithelium mostly non-malignant); cell types: Epithelial / Stromal,True,True,True
+GSE144735,COAD,KUL31,border,region,545.0,120.0,1119,tumour core vs tumour border (border epithelium mostly non-malignant); cell types: Epithelial / Stromal,False,True,True
+GSE144735,COAD,KUL31,tumour,region,41.0,1.0,75,tumour core vs tumour border (border epithelium mostly non-malignant); cell types: Epithelial / Stromal,False,False,False
+GSE181919,HNSC,P15,CA,primary,59.0,533.0,1731,"CA carcinoma, LN lymph node, LP leukoplakia (premalignant)",False,True,True
+GSE181919,HNSC,P15,LP,region,72.0,1029.0,2228,"CA carcinoma, LN lymph node, LP leukoplakia (premalignant)",False,True,True
+GSE181919,HNSC,P22,CA,primary,107.0,16.0,1143,"CA carcinoma, LN lymph node, LP leukoplakia (premalignant)",False,True,False
+GSE181919,HNSC,P22,LN,metastasis,75.0,44.0,1260,"CA carcinoma, LN lymph node, LP leukoplakia (premalignant)",False,True,True
+GSE181919,HNSC,P38,CA,primary,81.0,65.0,1049,"CA carcinoma, LN lymph node, LP leukoplakia (premalignant)",False,True,True
+GSE181919,HNSC,P38,LN,metastasis,31.0,113.0,1656,"CA carcinoma, LN lymph node, LP leukoplakia (premalignant)",False,False,True
+GSE181919,HNSC,P46,CA,primary,297.0,25.0,1413,"CA carcinoma, LN lymph node, LP leukoplakia (premalignant)",False,True,True
+GSE181919,HNSC,P46,LN,metastasis,130.0,14.0,2612,"CA carcinoma, LN lymph node, LP leukoplakia (premalignant)",False,True,False
+GSE181919,HNSC,P59,CA,primary,41.0,6.0,2350,"CA carcinoma, LN lymph node, LP leukoplakia (premalignant)",False,False,False
+GSE181919,HNSC,P59,LN,metastasis,48.0,19.0,2676,"CA carcinoma, LN lymph node, LP leukoplakia (premalignant)",False,False,False
+GSE178341,COAD,C130,C130_TA,region,1259.0,26.0,2596,2 specimens of one patient; sorted fractions of one specimen are not sites,False,True,True
+GSE178341,COAD,C130,C130_TB,region,1970.0,34.0,4225,2 specimens of one patient; sorted fractions of one specimen are not sites,False,True,True
+GSE178341,COAD,C171,C171_TA,region,2202.0,123.0,10709,2 specimens of one patient; sorted fractions of one specimen are not sites,True,True,True
+GSE178341,COAD,C171,C171_TB,region,2663.0,113.0,5490,2 specimens of one patient; sorted fractions of one specimen are not sites,True,True,True
+GSE164789,LUAD,HYY,HYY-T1,region,,,4250,synchronous lesions (lesion column IAC / MIA) [no per-cell label: n_cancer / n_stroma not available without marker typing],False,False,False
+GSE164789,LUAD,HYY,HYY-T2,region,,,1472,synchronous lesions (lesion column IAC / MIA) [no per-cell label: n_cancer / n_stroma not available without marker typing],False,False,False
+GSE164789,LUAD,LRH,LRH-KT,region,,,4514,synchronous lesions (lesion column IAC / MIA) [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE164789,LUAD,LRH,LRH-T,region,,,4670,synchronous lesions (lesion column IAC / MIA) [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE167297,STAD,Pt1,deep,region,,,2234,superficial vs deep layer [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE167297,STAD,Pt1,superficial,region,,,2315,superficial vs deep layer [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE167297,STAD,Pt2,deep,region,,,2932,superficial vs deep layer [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE167297,STAD,Pt2,superficial,region,,,2757,superficial vs deep layer [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE167297,STAD,Pt3,deep,region,,,3309,superficial vs deep layer [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE167297,STAD,Pt3,superficial,region,,,4753,superficial vs deep layer [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE167297,STAD,Pt4,deep,region,,,2214,superficial vs deep layer [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE167297,STAD,Pt4,superficial,region,,,2831,superficial vs deep layer [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE167297,STAD,Pt5,deep,region,,,1392,superficial vs deep layer [no per-cell label: n_cancer / n_stroma not available without marker typing],False,False,False
+GSE167297,STAD,Pt5,superficial,region,,,1330,superficial vs deep layer [no per-cell label: n_cancer / n_stroma not available without marker typing],False,False,False
+GSE183904,STAD,NGCII538,peritoneum metastasis,metastasis,,,1677, [no per-cell label: n_cancer / n_stroma not available without marker typing],False,False,False
+GSE183904,STAD,NGCII538,primary gastric,primary,,,3363, [no per-cell label: n_cancer / n_stroma not available without marker typing],False,False,False
+GSE184362,THCA,PTC10,RightLN,metastasis,,,9130,T thyroid tumour; LN / SC metastasis [no per-cell label: n_cancer / n_stroma not available without marker typing],False,False,False
+GSE184362,THCA,PTC10,T,primary,,,22424,T thyroid tumour; LN / SC metastasis [no per-cell label: n_cancer / n_stroma not available without marker typing],False,False,False
+GSE184362,THCA,PTC11,RightLN,metastasis,,,7170,T thyroid tumour; LN / SC metastasis [no per-cell label: n_cancer / n_stroma not available without marker typing],False,False,False
+GSE184362,THCA,PTC11,SC,metastasis,,,7127,T thyroid tumour; LN / SC metastasis [no per-cell label: n_cancer / n_stroma not available without marker typing],False,False,False
+GSE184362,THCA,PTC2,LeftLN,metastasis,,,10414,T thyroid tumour; LN / SC metastasis [no per-cell label: n_cancer / n_stroma not available without marker typing],False,False,False
+GSE184362,THCA,PTC2,T,primary,,,5102,T thyroid tumour; LN / SC metastasis [no per-cell label: n_cancer / n_stroma not available without marker typing],False,False,False
+GSE184362,THCA,PTC3,LeftLN,metastasis,,,10923,T thyroid tumour; LN / SC metastasis [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE184362,THCA,PTC3,RightLN,metastasis,,,11670,T thyroid tumour; LN / SC metastasis [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE184362,THCA,PTC3,T,primary,,,7436,T thyroid tumour; LN / SC metastasis [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE184362,THCA,PTC5,RightLN,metastasis,,,6257,T thyroid tumour; LN / SC metastasis [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE184362,THCA,PTC5,T,primary,,,4477,T thyroid tumour; LN / SC metastasis [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE200972,lung_mixed,P1,P1-TI,region,,,8580,lesion regions I / M / S [no per-cell label: n_cancer / n_stroma not available without marker typing],False,False,False
+GSE200972,lung_mixed,P1,P1-TM,region,,,9300,lesion regions I / M / S [no per-cell label: n_cancer / n_stroma not available without marker typing],False,False,False
+GSE200972,lung_mixed,P2,P2-TI,region,,,10554,lesion regions I / M / S [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE200972,lung_mixed,P2,P2-TM,region,,,9927,lesion regions I / M / S [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE200972,lung_mixed,P3,P3-TI1,region,,,9474,lesion regions I / M / S [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE200972,lung_mixed,P3,P3-TI2,region,,,6590,lesion regions I / M / S [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE200972,lung_mixed,P3,P3-TM1,region,,,9186,lesion regions I / M / S [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE200972,lung_mixed,P3,P3-TM2,region,,,11373,lesion regions I / M / S [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE200972,lung_mixed,P4,P4-TI,region,,,4963,lesion regions I / M / S [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE200972,lung_mixed,P4,P4-TS1,region,,,3820,lesion regions I / M / S [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE200972,lung_mixed,P4,P4-TS2,region,,,5970,lesion regions I / M / S [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE293189,BLCA,12050,Tumor1,region,,,929,Tumor1/2/3 (libraries of one tumour merged) [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE293189,BLCA,12050,Tumor2,region,,,611,Tumor1/2/3 (libraries of one tumour merged) [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE293189,BLCA,20847,Tumor1,region,,,1781,Tumor1/2/3 (libraries of one tumour merged) [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE293189,BLCA,20847,Tumor2,region,,,1723,Tumor1/2/3 (libraries of one tumour merged) [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE293189,BLCA,20847,Tumor3,region,,,1933,Tumor1/2/3 (libraries of one tumour merged) [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE293189,BLCA,21217,Tumor1,region,,,1336,Tumor1/2/3 (libraries of one tumour merged) [no per-cell label: n_cancer / n_stroma not available without marker typing],False,False,False
+GSE293189,BLCA,21217,Tumor2,region,,,624,Tumor1/2/3 (libraries of one tumour merged) [no per-cell label: n_cancer / n_stroma not available without marker typing],False,False,False
+GSE293189,BLCA,21217,Tumor3,region,,,552,Tumor1/2/3 (libraries of one tumour merged) [no per-cell label: n_cancer / n_stroma not available without marker typing],False,False,False
+GSE293189,BLCA,21222,Tumor1,region,,,1305,Tumor1/2/3 (libraries of one tumour merged) [no per-cell label: n_cancer / n_stroma not available without marker typing],False,False,False
+GSE293189,BLCA,21222,Tumor2,region,,,1323,Tumor1/2/3 (libraries of one tumour merged) [no per-cell label: n_cancer / n_stroma not available without marker typing],False,False,False
+GSE293189,BLCA,21222,Tumor3,region,,,658,Tumor1/2/3 (libraries of one tumour merged) [no per-cell label: n_cancer / n_stroma not available without marker typing],False,False,False
+GSE293189,BLCA,21226,Tumor1,region,,,790,Tumor1/2/3 (libraries of one tumour merged) [no per-cell label: n_cancer / n_stroma not available without marker typing],False,False,False
+GSE293189,BLCA,21226,Tumor2,region,,,1382,Tumor1/2/3 (libraries of one tumour merged) [no per-cell label: n_cancer / n_stroma not available without marker typing],False,False,False
+GSE293189,BLCA,21226,Tumor3,region,,,843,Tumor1/2/3 (libraries of one tumour merged) [no per-cell label: n_cancer / n_stroma not available without marker typing],False,False,False
+GSE293189,BLCA,FG,Tumor1,region,,,2787,Tumor1/2/3 (libraries of one tumour merged) [no per-cell label: n_cancer / n_stroma not available without marker typing],False,False,False
+GSE293189,BLCA,FG,Tumor2,region,,,1661,Tumor1/2/3 (libraries of one tumour merged) [no per-cell label: n_cancer / n_stroma not available without marker typing],False,False,False
+GSE293189,BLCA,FG,Tumor3,region,,,499,Tumor1/2/3 (libraries of one tumour merged) [no per-cell label: n_cancer / n_stroma not available without marker typing],False,False,False
+GSE293189,BLCA,JM,Tumor1,region,,,678,Tumor1/2/3 (libraries of one tumour merged) [no per-cell label: n_cancer / n_stroma not available without marker typing],False,False,False
+GSE293189,BLCA,JM,Tumor2,region,,,914,Tumor1/2/3 (libraries of one tumour merged) [no per-cell label: n_cancer / n_stroma not available without marker typing],False,False,False
+GSE308103,LUAD,P7,P7_LUAD,region,,,10164,P7: two LUAD samples [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+GSE308103,LUAD,P7,P7_LUAD-1,region,,,10854,P7: two LUAD samples [no per-cell label: n_cancer / n_stroma not available without marker typing],True,False,False
+RCC_5af90777,kidney_unspecified,PD43824,a,region,472.0,86.0,9667,multi-region ccRCC (region a-e); cancer = Cell Ontology labels containing epithelial / carcinoma (proximal-tubule epithelium = ccRCC cells in this atlas; unverified),True,True,True
+RCC_5af90777,kidney_unspecified,PD43824,c,region,339.0,98.0,11639,multi-region ccRCC (region a-e); cancer = Cell Ontology labels containing epithelial / carcinoma (proximal-tubule epithelium = ccRCC cells in this atlas; unverified),True,True,True
+RCC_5af90777,kidney_unspecified,PD43824,d,region,293.0,16.0,6224,multi-region ccRCC (region a-e); cancer = Cell Ontology labels containing epithelial / carcinoma (proximal-tubule epithelium = ccRCC cells in this atlas; unverified),True,True,False
+RCC_5af90777,kidney_unspecified,PD43824,e,region,205.0,19.0,9403,multi-region ccRCC (region a-e); cancer = Cell Ontology labels containing epithelial / carcinoma (proximal-tubule epithelium = ccRCC cells in this atlas; unverified),True,True,False
+RCC_5af90777,kidney_unspecified,PD45814,a,region,17.0,8.0,3244,multi-region ccRCC (region a-e); cancer = Cell Ontology labels containing epithelial / carcinoma (proximal-tubule epithelium = ccRCC cells in this atlas; unverified),True,False,False
+RCC_5af90777,kidney_unspecified,PD45814,c,region,17.0,108.0,9201,multi-region ccRCC (region a-e); cancer = Cell Ontology labels containing epithelial / carcinoma (proximal-tubule epithelium = ccRCC cells in this atlas; unverified),True,False,True
+RCC_5af90777,kidney_unspecified,PD45814,d,region,10.0,2.0,2814,multi-region ccRCC (region a-e); cancer = Cell Ontology labels containing epithelial / carcinoma (proximal-tubule epithelium = ccRCC cells in this atlas; unverified),True,False,False
+RCC_5af90777,kidney_unspecified,PD45814,e,region,48.0,13.0,2442,multi-region ccRCC (region a-e); cancer = Cell Ontology labels containing epithelial / carcinoma (proximal-tubule epithelium = ccRCC cells in this atlas; unverified),True,False,False
+RCC_5af90777,kidney_unspecified,PD45815,a,region,447.0,92.0,2954,multi-region ccRCC (region a-e); cancer = Cell Ontology labels containing epithelial / carcinoma (proximal-tubule epithelium = ccRCC cells in this atlas; unverified),True,True,True
+RCC_5af90777,kidney_unspecified,PD45815,c,region,373.0,83.0,5091,multi-region ccRCC (region a-e); cancer = Cell Ontology labels containing epithelial / carcinoma (proximal-tubule epithelium = ccRCC cells in this atlas; unverified),True,True,True
+RCC_5af90777,kidney_unspecified,PD45815,d,region,5.0,7.0,1825,multi-region ccRCC (region a-e); cancer = Cell Ontology labels containing epithelial / carcinoma (proximal-tubule epithelium = ccRCC cells in this atlas; unverified),True,False,False
+RCC_5af90777,kidney_unspecified,PD45815,e,region,400.0,118.0,4661,multi-region ccRCC (region a-e); cancer = Cell Ontology labels containing epithelial / carcinoma (proximal-tubule epithelium = ccRCC cells in this atlas; unverified),True,True,True
+RCC_5af90777,kidney_unspecified,PD45816,a,region,157.0,361.0,5786,multi-region ccRCC (region a-e); cancer = Cell Ontology labels containing epithelial / carcinoma (proximal-tubule epithelium = ccRCC cells in this atlas; unverified),True,True,True
+RCC_5af90777,kidney_unspecified,PD45816,c,region,137.0,21.0,5273,multi-region ccRCC (region a-e); cancer = Cell Ontology labels containing epithelial / carcinoma (proximal-tubule epithelium = ccRCC cells in this atlas; unverified),True,True,True
+RCC_5af90777,kidney_unspecified,PD45816,d,region,257.0,70.0,7059,multi-region ccRCC (region a-e); cancer = Cell Ontology labels containing epithelial / carcinoma (proximal-tubule epithelium = ccRCC cells in this atlas; unverified),True,True,True
+RCC_5af90777,kidney_unspecified,PD45816,e,region,42.0,154.0,1910,multi-region ccRCC (region a-e); cancer = Cell Ontology labels containing epithelial / carcinoma (proximal-tubule epithelium = ccRCC cells in this atlas; unverified),True,False,True
+RCC_5af90777,kidney_unspecified,PD47171,a,region,22.0,2.0,3781,multi-region ccRCC (region a-e); cancer = Cell Ontology labels containing epithelial / carcinoma (proximal-tubule epithelium = ccRCC cells in this atlas; unverified),False,False,False
+RCC_5af90777,kidney_unspecified,PD47171,c,region,55.0,0.0,3961,multi-region ccRCC (region a-e); cancer = Cell Ontology labels containing epithelial / carcinoma (proximal-tubule epithelium = ccRCC cells in this atlas; unverified),False,True,False
+RCC_5af90777,kidney_unspecified,PD47171,d,region,89.0,3.0,3347,multi-region ccRCC (region a-e); cancer = Cell Ontology labels containing epithelial / carcinoma (proximal-tubule epithelium = ccRCC cells in this atlas; unverified),False,True,False
+RCC_5af90777,kidney_unspecified,PD47171,e,region,461.0,12.0,17786,multi-region ccRCC (region a-e); cancer = Cell Ontology labels containing epithelial / carcinoma (proximal-tubule epithelium = ccRCC cells in this atlas; unverified),False,True,False
+RCC_5af90777,kidney_unspecified,PD47172,a,region,4.0,1041.0,1719,multi-region ccRCC (region a-e); cancer = Cell Ontology labels containing epithelial / carcinoma (proximal-tubule epithelium = ccRCC cells in this atlas; unverified),False,False,True
+RCC_5af90777,kidney_unspecified,PD47172,c,region,4.0,1066.0,2351,multi-region ccRCC (region a-e); cancer = Cell Ontology labels containing epithelial / carcinoma (proximal-tubule epithelium = ccRCC cells in this atlas; unverified),False,False,True
+RCC_5af90777,kidney_unspecified,PD47172,d,region,1.0,176.0,2697,multi-region ccRCC (region a-e); cancer = Cell Ontology labels containing epithelial / carcinoma (proximal-tubule epithelium = ccRCC cells in this atlas; unverified),False,False,True
+RCC_5af90777,kidney_unspecified,PD47172,e,region,2.0,172.0,2895,multi-region ccRCC (region a-e); cancer = Cell Ontology labels containing epithelial / carcinoma (proximal-tubule epithelium = ccRCC cells in this atlas; unverified),False,False,True
+RCC_5af90777,kidney_unspecified,PD47512,a,region,78.0,0.0,2345,multi-region ccRCC (region a-e); cancer = Cell Ontology labels containing epithelial / carcinoma (proximal-tubule epithelium = ccRCC cells in this atlas; unverified),False,True,False
+RCC_5af90777,kidney_unspecified,PD47512,c,region,31.0,0.0,3236,multi-region ccRCC (region a-e); cancer = Cell Ontology labels containing epithelial / carcinoma (proximal-tubule epithelium = ccRCC cells in this atlas; unverified),False,False,False
+RCC_5af90777,kidney_unspecified,PD47512,d,region,66.0,1.0,3540,multi-region ccRCC (region a-e); cancer = Cell Ontology labels containing epithelial / carcinoma (proximal-tubule epithelium = ccRCC cells in this atlas; unverified),False,True,False
+RCC_5af90777,kidney_unspecified,PD47512,e,region,14.0,1.0,2453,multi-region ccRCC (region a-e); cancer = Cell Ontology labels containing epithelial / carcinoma (proximal-tubule epithelium = ccRCC cells in this atlas; unverified),False,False,False
+GSE125449,LIHC,P02,S07_P02_LCP28,region,0.0,0.0,100,two samples per patient from different sequencing sets (Set1/Set2); nature of the second sample not stated: region or lesion ambiguous,False,False,False
+GSE125449,LIHC,P02,S300_P02_LCP60,region,47.0,0.0,1351,two samples per patient from different sequencing sets (Set1/Set2); nature of the second sample not stated: region or lesion ambiguous,False,False,False
+GSE125449,LIHC,P06,S11_P06_LCP29,region,34.0,298.0,919,two samples per patient from different sequencing sets (Set1/Set2); nature of the second sample not stated: region or lesion ambiguous,False,False,True
+GSE125449,LIHC,P06,S305_P06_LCP56,region,82.0,0.0,121,two samples per patient from different sequencing sets (Set1/Set2); nature of the second sample not stated: region or lesion ambiguous,False,True,False
+GSE125449,LIHC,P10,S16_P10_LCP18,region,0.0,0.0,90,two samples per patient from different sequencing sets (Set1/Set2); nature of the second sample not stated: region or lesion ambiguous,False,False,False
+GSE125449,LIHC,P10,S351_P10_LCP34,region,43.0,92.0,215,two samples per patient from different sequencing sets (Set1/Set2); nature of the second sample not stated: region or lesion ambiguous,False,False,True
+GSE125449,LIHC,P13,S21_P13_LCP37,region,60.0,0.0,119,two samples per patient from different sequencing sets (Set1/Set2); nature of the second sample not stated: region or lesion ambiguous,False,True,False
+GSE125449,LIHC,P13,S355_P13_LCP42,region,34.0,0.0,456,two samples per patient from different sequencing sets (Set1/Set2); nature of the second sample not stated: region or lesion ambiguous,False,False,False
+GSE155698,PAAD,P11,PDAC_TISSUE_11A,region,2139.0,157.0,3650,11A / 11B = two samples of patient 11,True,True,True
+GSE155698,PAAD,P11,PDAC_TISSUE_11B,region,682.0,25.0,1614,11A / 11B = two samples of patient 11,True,True,True
+GSE191288,THCA,P1,T1L,region,350.0,1217.0,3399,T1L / T1R = left / right lobe (bilateral),True,True,True
+GSE191288,THCA,P1,T1R,region,385.0,489.0,3603,T1L / T1R = left / right lobe (bilateral),True,True,True
+GSE191288,THCA,P2,T2L,region,840.0,494.0,3952,T1L / T1R = left / right lobe (bilateral),True,True,True
+GSE191288,THCA,P2,T2R,region,84.0,335.0,3288,T1L / T1R = left / right lobe (bilateral),True,True,True
+GSE191288,THCA,P3,T3L,region,3491.0,172.0,4620,T1L / T1R = left / right lobe (bilateral),True,True,True
+GSE191288,THCA,P3,T3R,region,5013.0,215.0,6128,T1L / T1R = left / right lobe (bilateral),True,True,True
+GSE212527,SARC,SRC242,SRC242_biceps,region,1137.0,32.0,1432,biceps vs pectoralis (distinct muscle sites),True,True,True
+GSE212527,SARC,SRC242,SRC242_pectoralis,region,1622.0,122.0,2124,biceps vs pectoralis (distinct muscle sites),True,True,True
+combinedsamples_576f193c,LUAD,RU1144,lung,primary,1217.0,120.0,1519,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ,True,True,True
+combinedsamples_576f193c,LUAD,RU1144,lymph node,metastasis,2419.0,0.0,3046,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ,True,True,False
+combinedsamples_576f193c,LUAD,RU1181,lung,primary,1996.0,0.0,1996,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ,True,True,False
+combinedsamples_576f193c,LUAD,RU1181,lymph node,metastasis,2384.0,105.0,2849,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ,True,True,True
+frozensamples_34f5307e,BRCA,HTAPP-589,brain,metastasis,6846.0,304.0,7627,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ,False,True,True
+frozensamples_34f5307e,BRCA,HTAPP-589,liver,metastasis,0.0,465.0,1297,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ,False,False,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-002,omentum,metastasis,0.0,0.0,2741,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,False,False
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-002,ovary,primary,1561.0,622.0,4912,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-003,abdomen,metastasis,2839.0,2756.0,13102,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-003,omentum,metastasis,1275.0,981.0,4505,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-003,uterus,metastasis,1593.0,3319.0,8717,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-007,abdomen,metastasis,4662.0,116.0,13389,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-007,intestine,metastasis,2027.0,0.0,4589,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,False
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-007,omentum,metastasis,3354.0,229.0,7288,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-007,uterus,metastasis,1562.0,929.0,4590,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-008,intestine,metastasis,4458.0,48.0,9523,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-008,lymph node,metastasis,314.0,353.0,5197,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-008,omentum,metastasis,0.0,1338.0,5552,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,False,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-009,abdomen,metastasis,9391.0,1309.0,23050,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-009,intestine,metastasis,3138.0,300.0,7470,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-009,omentum,metastasis,4879.0,28.0,9816,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-009,ovary,primary,6263.0,249.0,15496,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-014,abdomen,metastasis,5422.0,1314.0,16632,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-014,intestine,metastasis,1692.0,154.0,5755,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-014,ovary,primary,3556.0,309.0,7242,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-022,abdomen,metastasis,0.0,0.0,4723,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,False,False
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-022,intestine,metastasis,3313.0,791.0,6977,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-022,uterus,metastasis,5806.0,610.0,16307,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-024,abdomen,metastasis,2524.0,2060.0,17277,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-024,omentum,metastasis,794.0,793.0,5276,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-025,intestine,metastasis,555.0,1647.0,4688,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-025,omentum,metastasis,1434.0,471.0,4248,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-025,ovary,primary,0.0,0.0,2695,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,False,False
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-026,abdomen,metastasis,79.0,4558.0,7678,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-026,intestine,metastasis,4432.0,602.0,9714,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-026,ovary,primary,2214.0,1686.0,7406,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-026,uterus,metastasis,3939.0,489.0,8509,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-036,abdomen,metastasis,0.0,0.0,1401,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,False,False
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-036,omentum,metastasis,2141.0,382.0,6043,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-036,uterus,metastasis,5150.0,551.0,15332,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-037,abdomen,metastasis,0.0,0.0,7476,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,False,False
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-037,omentum,metastasis,2243.0,758.0,6952,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-037,ovary,primary,2852.0,911.0,8039,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-041,abdomen,metastasis,2001.0,38.0,6809,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-041,omentum,metastasis,493.0,1624.0,6773,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-041,uterus,metastasis,1375.0,1261.0,8600,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-042,abdomen,metastasis,3094.0,2676.0,12298,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-042,musculature,metastasis,645.0,2926.0,6712,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-042,omentum,metastasis,248.0,2850.0,6164,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-045,abdomen,metastasis,0.0,0.0,6375,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,False,False
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-045,omentum,metastasis,0.0,0.0,4675,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,False,False
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-045,ovary,primary,3402.0,3739.0,16825,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-049,omentum,metastasis,1305.0,2545.0,7893,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-049,uterus,metastasis,924.0,2981.0,6771,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-050,abdomen,metastasis,0.0,0.0,4103,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,False,False
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-050,omentum,metastasis,1260.0,1298.0,4556,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-050,ovary,primary,2525.0,3575.0,13536,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-051,abdomen,metastasis,0.0,0.0,2510,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,False,False
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-051,intestine,metastasis,2144.0,247.0,2391,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-051,omentum,metastasis,2486.0,29.0,2515,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-051,uterus,metastasis,662.0,2483.0,5183,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-052,omentum,metastasis,2287.0,1047.0,7709,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-052,uterus,metastasis,662.0,2705.0,7784,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-053,musculature,metastasis,423.0,2809.0,7485,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-053,omentum,metastasis,447.0,3243.0,6315,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-053,ovary,primary,2388.0,4697.0,13806,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-054,abdomen,metastasis,0.0,0.0,1930,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,False,False
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-054,omentum,metastasis,70.0,3900.0,6340,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-054,ovary,primary,0.0,0.0,956,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,False,False
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-065,abdomen,metastasis,1893.0,1875.0,6297,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-065,fallopian tube,metastasis,8402.0,399.0,8835,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-065,omentum,metastasis,1519.0,582.0,5625,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-065,ovary,primary,4278.0,0.0,5567,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,False
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-067,large intestine,metastasis,894.0,332.0,1834,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-067,omentum,metastasis,483.0,379.0,1717,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-067,uterus,metastasis,34.0,0.0,3344,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,False,False
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-068,abdomen,metastasis,0.0,0.0,944,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,False,False
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-068,large intestine,metastasis,2580.0,4041.0,8704,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-068,omentum,metastasis,2188.0,413.0,4826,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-070,abdomen,metastasis,2822.0,1268.0,10166,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-070,liver,metastasis,811.0,4009.0,9061,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-070,omentum,metastasis,2992.0,1213.0,6829,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-071,abdomen,metastasis,4349.0,1656.0,13042,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-071,ovary,primary,5484.0,1801.0,11816,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-075,abdomen,metastasis,1937.0,239.0,3708,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-075,fallopian tube,metastasis,3317.0,1555.0,7575,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-075,omentum,metastasis,300.0,4081.0,6809,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-075,uterus,metastasis,1109.0,1910.0,5847,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-077,abdomen,metastasis,40.0,0.0,4696,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,False,False
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-077,colon,metastasis,1060.0,2641.0,9095,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-077,omentum,metastasis,0.0,0.0,3598,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,False,False
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-077,ovary,primary,840.0,4285.0,8063,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-080,abdomen,metastasis,4209.0,563.0,12072,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-080,omentum,metastasis,0.0,260.0,4060,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,False,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-080,uterus,metastasis,319.0,169.0,944,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-081,abdomen,metastasis,588.0,0.0,1106,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,False
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-081,omentum,metastasis,3004.0,416.0,6003,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-081,uterus,metastasis,6208.0,375.0,8927,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-082,intestine,metastasis,7524.0,2046.0,13723,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-082,omentum,metastasis,4129.0,410.0,6223,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-082,uterus,metastasis,3468.0,5248.0,17973,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-083,abdomen,metastasis,0.0,1478.0,7078,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,False,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-083,omentum,metastasis,4934.0,1252.0,9930,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-083,uterus,metastasis,6141.0,522.0,9663,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-090,intestine,metastasis,29.0,3799.0,6188,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,False,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-090,omentum,metastasis,205.0,4236.0,7593,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-105,abdomen,metastasis,113.0,1305.0,3657,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-105,musculature,metastasis,318.0,2763.0,5224,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-105,omentum,metastasis,2227.0,987.0,6993,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-105,urinary bladder,metastasis,256.0,4508.0,6258,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-107,abdomen,metastasis,1722.0,0.0,4098,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,False
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-107,intestine,metastasis,1515.0,425.0,4912,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-107,omentum,metastasis,2019.0,94.0,5376,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-107,uterus,metastasis,2151.0,68.0,5491,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-110,abdomen,metastasis,893.0,5194.0,10500,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-110,colon,metastasis,501.0,5188.0,9712,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-110,omentum,metastasis,1542.0,1358.0,7015,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-112,abdomen,metastasis,1479.0,333.0,6279,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-112,omentum,metastasis,2109.0,2392.0,4501,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-112,uterus,metastasis,1502.0,2314.0,7816,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-115,abdomen,metastasis,42.0,0.0,4363,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,False,False
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-115,omentum,metastasis,2343.0,1847.0,7932,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-115,ovary,primary,2164.0,6641.0,18158,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-116,abdomen,metastasis,1095.0,1487.0,7210,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-116,omentum,metastasis,485.0,3588.0,8017,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-116,ovary,primary,1411.0,2342.0,5933,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-116,paracolic gutter,metastasis,1513.0,2245.0,7999,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-118,abdomen,metastasis,2578.0,2080.0,9058,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+mskspectrumallcell_b252b015,OV,SPECTRUM-OV-118,uterus,metastasis,6176.0,1458.0,17726,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ; HGSOC peritoneal / omental / bowel sites = disseminated disease,True,True,True
+thesinglecelllungc_1e6a6ef9,LUAD,Maynard_Bivona_2020_TH179,lung,primary,113.0,76.0,1238,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ,True,True,True
+thesinglecelllungc_1e6a6ef9,LUAD,Maynard_Bivona_2020_TH179,lymph node,metastasis,0.0,121.0,927,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ,True,False,True
+thesinglecelllungc_1e6a6ef9,LUAD,Maynard_Bivona_2020_TH248,lung,primary,51.0,0.0,632,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ,True,True,False
+thesinglecelllungc_1e6a6ef9,LUAD,Maynard_Bivona_2020_TH248,lymph node,metastasis,241.0,0.0,618,organ of the sample (tissue_general); metastasis = organ other than the cancer's organ,True,True,False
+bassez2021,BRCA,BIOKEY_1,On,timepoint,991.0,2364.0,4094,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_1,Pre,timepoint,857.0,272.0,5695,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_10,On,timepoint,556.0,295.0,6134,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_10,Pre,timepoint,2583.0,434.0,4620,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_11,On,timepoint,259.0,70.0,3079,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,False,True,True
+bassez2021,BRCA,BIOKEY_11,Pre,timepoint,567.0,38.0,1561,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,False,True,True
+bassez2021,BRCA,BIOKEY_12,On,timepoint,295.0,339.0,4132,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_12,Pre,timepoint,1425.0,723.0,5788,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_13,On,timepoint,65.0,291.0,865,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_13,Pre,timepoint,68.0,1098.0,3363,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_14,On,timepoint,332.0,274.0,1061,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_14,Pre,timepoint,334.0,793.0,3173,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_15,On,timepoint,536.0,139.0,4644,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_15,Pre,timepoint,1200.0,473.0,3746,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_16,On,timepoint,1380.0,120.0,5706,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_16,Pre,timepoint,457.0,124.0,4216,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_17,On,timepoint,1343.0,1763.0,3495,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_17,Pre,timepoint,1915.0,720.0,2863,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_18,On,timepoint,330.0,962.0,3881,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_18,Pre,timepoint,212.0,727.0,1270,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_19,On,timepoint,774.0,737.0,3244,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_19,Pre,timepoint,643.0,1166.0,4101,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_2,On,timepoint,474.0,357.0,3562,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_2,Pre,timepoint,576.0,329.0,2574,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_20,On,timepoint,386.0,609.0,2735,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_20,Pre,timepoint,194.0,226.0,563,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_21,On,timepoint,3580.0,214.0,4026,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_21,Pre,timepoint,1318.0,366.0,2158,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_22,On,timepoint,286.0,1848.0,2234,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_22,Pre,timepoint,270.0,294.0,675,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_23,On,timepoint,1964.0,948.0,4694,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,False,True,True
+bassez2021,BRCA,BIOKEY_23,Pre,timepoint,32.0,82.0,153,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,False,False,True
+bassez2021,BRCA,BIOKEY_24,On,timepoint,1085.0,728.0,2476,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_24,Pre,timepoint,887.0,368.0,1900,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_25,On,timepoint,36.0,27.0,470,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,False,True
+bassez2021,BRCA,BIOKEY_25,Pre,timepoint,65.0,53.0,273,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_26,On,timepoint,5401.0,63.0,5660,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_26,Pre,timepoint,1467.0,183.0,1876,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_27,On,timepoint,192.0,942.0,1796,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_27,Pre,timepoint,408.0,1307.0,2697,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_28,On,timepoint,525.0,37.0,2688,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_28,Pre,timepoint,271.0,390.0,1604,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_29,On,timepoint,67.0,69.0,365,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_29,Pre,timepoint,348.0,213.0,967,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_3,On,timepoint,540.0,1590.0,2485,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_3,Pre,timepoint,437.0,2393.0,3564,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_30,On,timepoint,2383.0,297.0,3034,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_30,Pre,timepoint,3267.0,308.0,3740,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_31,On,timepoint,1065.0,210.0,3656,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,False,True,True
+bassez2021,BRCA,BIOKEY_31,Pre,timepoint,2247.0,45.0,3120,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,False,True,True
+bassez2021,BRCA,BIOKEY_32,On,timepoint,174.0,631.0,943,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,False,True,True
+bassez2021,BRCA,BIOKEY_32,Pre,timepoint,0.0,303.0,396,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,False,False,True
+bassez2021,BRCA,BIOKEY_33,On,timepoint,70.0,754.0,3528,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_33,Pre,timepoint,124.0,514.0,2711,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_34,On,timepoint,0.0,964.0,2991,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,False,False,True
+bassez2021,BRCA,BIOKEY_34,Pre,timepoint,0.0,141.0,368,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,False,False,True
+bassez2021,BRCA,BIOKEY_35,On,timepoint,668.0,307.0,4214,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_35,Pre,timepoint,4109.0,334.0,7790,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_36,On,timepoint,72.0,3675.0,6302,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,False,True,True
+bassez2021,BRCA,BIOKEY_36,Pre,timepoint,20.0,365.0,914,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,False,False,True
+bassez2021,BRCA,BIOKEY_37,On,timepoint,607.0,663.0,2120,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_37,Pre,timepoint,301.0,632.0,1827,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_38,On,timepoint,172.0,2266.0,2684,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_38,Pre,timepoint,116.0,346.0,582,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_39,On,timepoint,214.0,1095.0,1864,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,False,True,True
+bassez2021,BRCA,BIOKEY_39,Pre,timepoint,39.0,256.0,432,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,False,False,True
+bassez2021,BRCA,BIOKEY_4,On,timepoint,458.0,51.0,2922,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_4,Pre,timepoint,847.0,240.0,5322,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_40,On,timepoint,0.0,1079.0,1785,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,False,True
+bassez2021,BRCA,BIOKEY_40,Pre,timepoint,213.0,444.0,895,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_41,On,timepoint,1239.0,300.0,2009,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_41,Pre,timepoint,1925.0,449.0,3528,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_42,On,timepoint,298.0,1098.0,1793,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_42,Pre,timepoint,79.0,435.0,816,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_5,On,timepoint,0.0,89.0,801,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,False,False,True
+bassez2021,BRCA,BIOKEY_5,Pre,timepoint,209.0,82.0,2909,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,False,True,True
+bassez2021,BRCA,BIOKEY_6,On,timepoint,424.0,921.0,2449,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_6,Pre,timepoint,2912.0,1021.0,5297,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_7,On,timepoint,525.0,1176.0,2050,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_7,Pre,timepoint,561.0,108.0,783,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_8,On,timepoint,251.0,0.0,1157,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,False,True,False
+bassez2021,BRCA,BIOKEY_8,Pre,timepoint,25.0,0.0,324,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,False,False,False
+bassez2021,BRCA,BIOKEY_9,On,timepoint,254.0,234.0,928,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+bassez2021,BRCA,BIOKEY_9,Pre,timepoint,2059.0,385.0,3132,Pre vs On anti-PD1 biopsy of the same tumour; A401 used Pre only,True,True,True
+ERP156718,lung_mixed,Adenocarcinoma 02,Sample 1,region,,,7431,scBaseCount samples with distinct titles; arc_tissue e.g. lung; lung tumor central margin; lung tumor subpleural margin [no cell labels: n_cancer NA],True,False,False
+ERP156718,lung_mixed,Adenocarcinoma 02,Sample 2,region,,,4594,scBaseCount samples with distinct titles; arc_tissue e.g. lung; lung tumor central margin; lung tumor subpleural margin [no cell labels: n_cancer NA],True,False,False
+ERP156718,lung_mixed,Adenocarcinoma 02,Sample 3,region,,,3936,scBaseCount samples with distinct titles; arc_tissue e.g. lung; lung tumor central margin; lung tumor subpleural margin [no cell labels: n_cancer NA],True,False,False
+ERP156718,lung_mixed,Adenocarcinoma 02,Sample 4,region,,,8101,scBaseCount samples with distinct titles; arc_tissue e.g. lung; lung tumor central margin; lung tumor subpleural margin [no cell labels: n_cancer NA],True,False,False
+ERP156718,lung_mixed,Adenocarcinoma 02,Sample 5,region,,,3004,scBaseCount samples with distinct titles; arc_tissue e.g. lung; lung tumor central margin; lung tumor subpleural margin [no cell labels: n_cancer NA],True,False,False
+ERP156718,lung_mixed,Adenocarcinoma 04,Sample 15,region,,,6821,scBaseCount samples with distinct titles; arc_tissue e.g. lung; lung tumor central margin; lung tumor subpleural margin [no cell labels: n_cancer NA],True,False,False
+ERP156718,lung_mixed,Adenocarcinoma 04,Sample 16,region,,,6019,scBaseCount samples with distinct titles; arc_tissue e.g. lung; lung tumor central margin; lung tumor subpleural margin [no cell labels: n_cancer NA],True,False,False
+ERP156718,lung_mixed,Adenocarcinoma 04,Sample 17,region,,,7126,scBaseCount samples with distinct titles; arc_tissue e.g. lung; lung tumor central margin; lung tumor subpleural margin [no cell labels: n_cancer NA],True,False,False
+ERP156718,lung_mixed,Adenocarcinoma 06,Sample 18,region,,,6356,scBaseCount samples with distinct titles; arc_tissue e.g. lung; lung tumor central margin; lung tumor subpleural margin [no cell labels: n_cancer NA],True,False,False
+ERP156718,lung_mixed,Adenocarcinoma 06,Sample 19,region,,,6731,scBaseCount samples with distinct titles; arc_tissue e.g. lung; lung tumor central margin; lung tumor subpleural margin [no cell labels: n_cancer NA],True,False,False
+ERP156718,lung_mixed,Adenocarcinoma 06,Sample 20,region,,,4240,scBaseCount samples with distinct titles; arc_tissue e.g. lung; lung tumor central margin; lung tumor subpleural margin [no cell labels: n_cancer NA],True,False,False
+ERP156718,lung_mixed,Squamous cell carcinoma 03,Sample 23,region,,,2471,scBaseCount samples with distinct titles; arc_tissue e.g. lung; lung tumor central margin; lung tumor subpleural margin [no cell labels: n_cancer NA],True,False,False
+ERP156718,lung_mixed,Squamous cell carcinoma 03,Sample 24,region,,,3201,scBaseCount samples with distinct titles; arc_tissue e.g. lung; lung tumor central margin; lung tumor subpleural margin [no cell labels: n_cancer NA],True,False,False
+ERP156718,lung_mixed,Squamous cell carcinoma 03,Sample 6,region,,,5969,scBaseCount samples with distinct titles; arc_tissue e.g. lung; lung tumor central margin; lung tumor subpleural margin [no cell labels: n_cancer NA],True,False,False
+ERP156718,lung_mixed,Squamous cell carcinoma 03,Sample 7,region,,,7087,scBaseCount samples with distinct titles; arc_tissue e.g. lung; lung tumor central margin; lung tumor subpleural margin [no cell labels: n_cancer NA],True,False,False
+ERP156718,lung_mixed,Squamous cell carcinoma 07,Sample 11,region,,,7178,scBaseCount samples with distinct titles; arc_tissue e.g. lung; lung tumor central margin; lung tumor subpleural margin [no cell labels: n_cancer NA],True,False,False
+ERP156718,lung_mixed,Squamous cell carcinoma 07,Sample 12,region,,,5090,scBaseCount samples with distinct titles; arc_tissue e.g. lung; lung tumor central margin; lung tumor subpleural margin [no cell labels: n_cancer NA],True,False,False
+ERP156718,lung_mixed,Squamous cell carcinoma 07,Sample 13,region,,,6671,scBaseCount samples with distinct titles; arc_tissue e.g. lung; lung tumor central margin; lung tumor subpleural margin [no cell labels: n_cancer NA],True,False,False
+ERP156718,lung_mixed,Squamous cell carcinoma 07,Sample 14,region,,,3736,scBaseCount samples with distinct titles; arc_tissue e.g. lung; lung tumor central margin; lung tumor subpleural margin [no cell labels: n_cancer NA],True,False,False
+ERP149257,COAD,SC019,Sample2a,region,,,4010,scBaseCount samples with distinct titles; arc_tissue e.g. colon; colon (tumor and adjacent non-malignant tissue) [no cell labels: n_cancer NA],True,False,False
+ERP149257,COAD,SC019,Sample2b,region,,,4211,scBaseCount samples with distinct titles; arc_tissue e.g. colon; colon (tumor and adjacent non-malignant tissue) [no cell labels: n_cancer NA],True,False,False
+ERP149257,COAD,SC021,Sample3a,region,,,3313,scBaseCount samples with distinct titles; arc_tissue e.g. colon; colon (tumor and adjacent non-malignant tissue) [no cell labels: n_cancer NA],True,False,False
+ERP149257,COAD,SC021,Sample3b,region,,,2666,scBaseCount samples with distinct titles; arc_tissue e.g. colon; colon (tumor and adjacent non-malignant tissue) [no cell labels: n_cancer NA],True,False,False
+ERP149257,COAD,SC024,Sample4a,region,,,2987,scBaseCount samples with distinct titles; arc_tissue e.g. colon; colon (tumor and adjacent non-malignant tissue) [no cell labels: n_cancer NA],True,False,False
+ERP149257,COAD,SC024,Sample4b,region,,,4624,scBaseCount samples with distinct titles; arc_tissue e.g. colon; colon (tumor and adjacent non-malignant tissue) [no cell labels: n_cancer NA],True,False,False
+ERP149257,COAD,SC027,Sample5a,region,,,5034,scBaseCount samples with distinct titles; arc_tissue e.g. colon; colon (tumor and adjacent non-malignant tissue) [no cell labels: n_cancer NA],True,False,False
+ERP149257,COAD,SC027,Sample5b,region,,,4358,scBaseCount samples with distinct titles; arc_tissue e.g. colon; colon (tumor and adjacent non-malignant tissue) [no cell labels: n_cancer NA],True,False,False
+ERP149257,COAD,SC028,Sample6a,region,,,897,scBaseCount samples with distinct titles; arc_tissue e.g. colon; colon (tumor and adjacent non-malignant tissue) [no cell labels: n_cancer NA],True,False,False
+ERP149257,COAD,SC028,Sample6b,region,,,1453,scBaseCount samples with distinct titles; arc_tissue e.g. colon; colon (tumor and adjacent non-malignant tissue) [no cell labels: n_cancer NA],True,False,False
+ERP149257,COAD,SC030,Sample8a,region,,,1669,scBaseCount samples with distinct titles; arc_tissue e.g. colon; colon (tumor and adjacent non-malignant tissue) [no cell labels: n_cancer NA],True,False,False
+ERP149257,COAD,SC030,Sample8b,region,,,2210,scBaseCount samples with distinct titles; arc_tissue e.g. colon; colon (tumor and adjacent non-malignant tissue) [no cell labels: n_cancer NA],True,False,False

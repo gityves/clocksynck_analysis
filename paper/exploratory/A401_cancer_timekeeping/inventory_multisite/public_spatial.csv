@@ -1,0 +1,9 @@
+cancer,first_author,year,journal,doi,accession,access,assay,n_patients_multisite,sites,note1,type,counts_available,size_GB_if_known,notes
+HCC (multi-region Visium),,2025,,,GSE281759,open,10x Visium,4 patients with multiple sectors per primary tumour (17 samples; GEO text),tumour sectors,-,spatial,processed,unverified,VERIFIED GEO design text.
+kidney (ccRCC),Li (R.),2022,Cancer Cell,10.1016/j.ccell.2022.11.001,"CELLxGENE f7cecffa... (Visium datasets: 11 tumour-normal interface + 5 core sections, 8 patients per paper)",open,Visium,8 patients,core + interface,-,spatial,processed (h5ad),unverified,CELLxGENE lists 16 Visium datasets (verified).
+glioblastoma,,2024,,,GSE253080,open,10x Visium,"3 patients, 16 samples (GEO text); multi-region per patient",tumour regions,-,spatial,processed,unverified,VERIFIED GEO text.
+breast,,2022,,,GSE190811 / GSE225600,open,10x Visium,4 + 4 samples: primary and paired LN,"primary, LN",-,spatial,processed,unverified,
+colorectal liver metastasis,,2023,Sci Adv,,GSE225857,open,10x Visium (with scRNA),"6 patients (paired CRC and LM, FFPE)","primary, LM",-,spatial,processed,unverified,Spatial part sample counts unverified.
+breast metastasis,Klughammer,2024,Nat Med,10.1038/s41591-024-03215-z,CELLxGENE a96133de-e951-4e2d-ace6-59db8b3bfb1d,open,"Slide-seq (15 mets), also MERFISH/CODEX",one section per metastasis; patients with >=2 unverified,metastasis sites,-,spatial,processed,unverified,Slide-seq is low depth.
+glioblastoma,Mathur,,Cell,,not located,unverified,spatial,"10 patients, 103 spatially mapped samples (search snippet only)",multi-site core to periphery,-,spatial,unverified,unverified,Accession not found; check data-availability.
+liver metastasis CRC,,2023,,,GSE217414,open,10x Visium,"4 patients, liver metastases only",LM only,-,spatial,processed,unverified,Not multi-site.
