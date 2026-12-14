@@ -13395,3 +13395,41 @@ oscillations (A446); a single, noisy host; one programme; post hoc parts labelle
   patients. Per cancer (descriptive): within|host BRCA 0.123, LUAD 0.126, PRAD 0.157.
 <!-- src: paper/exploratory/A488_cancer_outputs/output/a489/{tests,per_cancer}.csv -->
 
+## A487 deviation 2 (scored 2026-12-14; BLIND for every lesional state; one scoring run, 1.4 min, after a scrambled check): psoriatic lesions' output genes do not sit at the lesion clock's phase (Delta interval excludes 0); the registered reading is "partial" (the interval also excludes the body-time value, lying beyond it), so by the deviation-2 rule this is an effect size, not a finding
+- 200-gene epidermal programme (137 kept), 9 series, 465 pairs, 14-gene clock: lesion clock offset D_K -1.544 h
+  (90 % -1.837 to -1.290), so body time predicts Delta = B = +1.544 h; observed Delta +2.490 h (90 % +1.615 to
+  +3.358); share f 1.61 (1.05 to 2.20; 0 = lesion clock, 1 = body time). Outputs track the clock in both skins
+  (|r| non-lesional 0.349, lesional 0.270; companion q95 0.161 / 0.127). Companions' Delta median +0.297 h
+  (q05 -8.4, q95 +9.6): the observed Delta is not a structural baseline. Between-skin output offset D_O +0.562 h,
+  inside the companions' band (-0.580 to +0.617).
+- Core loop (descriptive): D_K -1.092 h, Delta +3.770 h (2.378 to 5.191), f 3.45. Dermis programme (descriptive):
+  r_N 0.093, Delta unstable (+10.5 h).
+- Per series (14 genes): Delta between +1.47 and +3.74 h in the 6 series whose outputs track the clock (r_N >= 0.45:
+  GSE117468, GSE121212, GSE136757, GSE201827, GSE30999, GSE85034); the three series with r_N < 0.1 give -0.89 h
+  (GSE252029), +5.90 h (GSE268958) and +6.07 h (GSE197056).
+- Reading (registered rule): "partial", not a finding. Descriptively the lesion's outputs keep at least body time
+  and do not follow the delayed lesion clock; f > 1 (outputs earlier than non-lesional skin relative to body time) is
+  not interpreted: lesional composition shifts and inflammation-driven timing are not separated from it.
+<!-- src: paper/exploratory/A487_lesion_outputs/output/score_n200/{tests,per_series}.csv -->
+
+## A490 (closed at the power stage 2026-12-14; BLIND: no real cross-half moment computed): whether the cancer cells' shared clock-plane state has the bounded amplitude of an oscillation is not decidable: in the plane, shared variation that is not clock-shaped dominates the fourth moment
+- Simulation on the A486 halves (100 replicates per scenario, 3.4 min; `output/a490/power/`). With the clock genes'
+  half pairs permuted across patients (no clock structure), the noise-free plane variance m2 is already about 3.6
+  (cancer cells) and 2.3 (fibroblasts); a shared clock at the adult amplitude adds about 0.6. kappa medians: cancer
+  cells, r 1: ring 3.06, arc 3.48, variable-amplitude ring 3.02, isotropic Gaussian 3.09, one axis 2.95; tau (q05 of
+  the Gaussian) 2.345, below which fall 13 % of rings and 6 % of arcs (registered need >= 80 %). Fibroblasts: 10 %
+  and 1 %.
+- Reading: the state's shape is set by gene-level patient variation shared by both halves (each gene's own
+  between-patient differences), not by the clock-shaped part, which A486's C isolates by its gene phases but a moment
+  of the projected state cannot. A ring cannot be told from a blob at this design; H490.1 is not scored.
+<!-- src: paper/exploratory/A486_cell_synchrony/output/a490/power/{references,decision}.csv -->
+
+## A492 (scored 2026-12-14; BLIND for these units; one run, 0.1 min): the A489 patients' tumour fibroblasts carry a clearly readable clock coupled to the patient's time, so A489's failure lies in the output readout, not in the fibroblast clock
+- Fibroblasts (BRCA 69, LUAD 25, PRAD 18): signed coherence C 0.718 (companion q95 0.209); coupling to the
+  leave-fibroblasts-out host |rho| 0.604 (q95 0.269); per cancer C 0.668 / 0.841 / 0.736.
+- Cancer cells (descriptive; BRCA 88, LUAD 43, PRAD 24): C 0.360 (q95 0.161), |rho| with the host 0.345 (q95 0.201).
+- Reading: in these pseudobulk-only sources the clock is there; the 115-gene pan-tissue programme does not track it
+  (A489: 0.044 in fibroblasts). A source-level difference in the programme genes (annotation, chemistry, gene
+  coverage) is the likely cause; A488 stays unreplicated.
+<!-- src: paper/exploratory/A488_cancer_outputs/output/a492/{tests,per_cancer}.csv -->
+
