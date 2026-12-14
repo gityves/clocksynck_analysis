@@ -13315,3 +13315,16 @@ matched design.
   cannot separate time from a shared non-temporal state (A132b).
 - Code: `exploratory/A485_icu_output_phase/scripts/a485.py --stage power` (score stage implemented, gated, not run).
 <!-- src: paper/exploratory/A485_icu_output_phase/output/{power.csv,power_null.csv} -->
+
+## A487 (closed at the power stage 2026-12-14; BLIND: no lesional output or clock state read): whether psoriatic lesions' rhythmic output genes keep the lesion clock's phase or body time is not decidable in the nine discovery series
+- Output programme from Wu 2020 timed epidermis (20 men, 4 times; 2,777 genes rhythmic at q < 0.05). The registered
+  40-gene programme keeps 19 genes after removing lesion-induced levels; outputs track the clock across persons in
+  non-lesional skin only narrowly (|r_N| 0.171, companion q95 0.155) and the null SD of Delta is 0.835 h.
+- Deviation 1 (200 genes, 137 kept): outputs clearly track the clock in non-lesional skin (|r_N| 0.349 vs q95 0.161),
+  but the null SD of Delta is 0.509 h (MDE 1.27 h) against the registered limit 0.45 h needed to separate 0 from the
+  14-gene body-time value (about 1.5 h). Core loop 0.984 h.
+- Reading: bulk biopsies of 465 pairs cannot place the outputs between "lesion clock" and "body time". Seen on the way
+  (levels only, descriptive): about half of the strongest epidermal output genes are inflammation-induced in lesions.
+- Code: `exploratory/A487_lesion_outputs/scripts/{wu_outputs,a487}.py --stage power` (score stage implemented, not run).
+<!-- src: paper/exploratory/A487_lesion_outputs/output/{power,power_n200}/{power,programme_O}.csv -->
+

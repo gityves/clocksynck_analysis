@@ -16701,3 +16701,13 @@ read). Descriptive: core loop, D_O, G programme, a dermis-defined programme (sam
 **Limits.** Full-thickness biopsies vs an epidermis-defined programme; lesional inflammation changes cell composition
 (the exclusion rule takes out induced genes, not composition shifts); the time reference is the clock itself.
 Code: `exploratory/A487_lesion_outputs/scripts/{wu_outputs,a487}.py`. Label C for H487.1.
+
+**A487 power note (2026-12-14, BLIND to lesional states; `a487.py --stage power`, `output/power/power.csv`, 1.4 min).**
+Of the 40 output genes, 19 are kept: 17 change level by more than 1 log2 unit in lesions and 4 are absent from the
+series (inflammation and keratinocyte genes such as SPRR1A, KRT6C, GBP1, CCL2 lead the epidermal amplitude ranking).
+14-gene clock: gate |r_N| 0.171 vs companion q95 0.155 (passes narrowly); swap-null SD of Delta 0.835 h (MDE 2.08 h):
+not decidable (limit 0.45 h). Core loop: gate fails (0.116 vs 0.129).
+**A487 deviation 1 (2026-12-14, after the power note, before any lesional state is read; one pre-stated alternative,
+stop if it fails).** Programme size 200 instead of 40 (same rule; `A487_N_OUT=200`, `output/power_n200/`): 137 genes
+kept; gate |r_N| 0.349 vs q95 0.161 (passes); SD of Delta 0.509 h (MDE 1.27 h), core 0.984 h: still above 0.45 h.
+**A487 is closed at the power stage: not decidable; H487.1 is not scored.**
