@@ -90,6 +90,7 @@ def main():
     ap.add_argument("--e2", action="store_true")
     ap.add_argument("--e3", action="store_true")
     ap.add_argument("--e4", action="store_true")
+    ap.add_argument("--e5", action="store_true")
     args = ap.parse_args()
     limit_threads(1)
     out = R.OUT / "posthoc"
@@ -110,6 +111,7 @@ def main():
             if len(keep) < S.MIN_PATIENTS:
                 continue
             h = S.Halves(G[G.donor.isin(keep)])
+            R._W.setdefault("Gc", {})[c] = G[G.donor.isin(keep)] if unit == "cancer" else R._W.get("Gc", {}).get(c)
             f = np.array([fmap[d] for d in h.a.index])
             halves[unit][c], host[unit][c] = h, h.R @ f.real + 1j * (h.R @ f.imag)
     allc = sorted({c for u in halves.values() for c in u})
@@ -120,6 +122,8 @@ def main():
         return e3(halves, args, t0)
     if args.e4:
         return e4(halves, args, t0)
+    if args.e5:
+        return e5(halves, args, t0)
     with Pool(args.jobs) as pool:
         res = pool.map(task, [(u, c) for u in halves for c in halves[u]], chunksize=1)
     per, rows = [], []
@@ -249,6 +253,81 @@ def e4(halves, args, t0):
     T = pd.DataFrame(rows)
     T.to_csv(out / "tests.csv", index=False)
     print(T.round(4).to_string(index=False))
+    print(f"done {(time.time() - t0) / 60:.1f} min")
+
+
+def mresid(z, X):
+    """z minus its complex least-squares fit on the columns of X (with intercept)."""
+    X = np.column_stack([np.ones(len(z)), X])
+    b = np.linalg.lstsq(X, z, rcond=None)[0]
+    return z - X @ b
+
+
+def own_given(h, wfO, X, wfK=BASE):
+    kA, kB = R.zstate(h, wfK, "A"), R.zstate(h, wfK, "B")
+    oA, oB = R.zstate(h, wfO, "A"), R.zstate(h, wfO, "B")
+    return dict(own_given_host=(R.ccorr(mresid(oB, X), mresid(kA, X)) + R.ccorr(mresid(oA, X), mresid(kB, X))) / 2)
+
+
+def task_e5(t):
+    c = t
+    limit_threads(1)
+    warnings.filterwarnings("ignore")
+    W = R._W
+    h, hf, f, P = W["e5"][c]["h"], W["e5"][c]["hf"], W["e5"][c]["f"], W["P"]
+    genes = [g for g in h.genes if g in h.log_mean.index and g in hf.genes]
+    wfO = R.wf_of(P, genes)
+    def X_of(w):
+        return np.column_stack([f, R.zstate(hf, BASE, "S"), R.zstate(hf, w, "S")])
+    obs = dict(full=own_given(h, wfO, X_of(wfO))["own_given_host"], host_only=own_given(h, wfO, f[:, None])["own_given_host"])
+    k = W["k"][c]
+    comp = [own_given(h, w, X_of(w))["own_given_host"] for w in pseudo_waveforms(
+        h.log_mean.reindex(genes).dropna(), R.N_SET, np.random.default_rng([R.SEED, 11, k]), wfO, "matched")]
+    perm = []
+    for j in range(N_PERM_PH):
+        Pj = P.assign(acro_h=P.acro_h.to_numpy()[np.random.default_rng([R.SEED, 5, j]).permutation(len(P))])
+        wj = R.wf_of(Pj, genes)
+        perm.append(own_given(h, wj, X_of(wj))["own_given_host"])
+    return c, h.n, obs, comp, perm
+
+
+def e5(halves, args, t0):
+    out = R.OUT / "posthoc_e5"
+    out.mkdir(parents=True, exist_ok=True)
+    fib = S.load("fibroblast")
+    sets = {}
+    for c, h in halves["cancer"].items():
+        if c not in fib:
+            continue
+        hf_all = S.Halves(fib[c])
+        common = [d for d in h.a.index if d in set(hf_all.a.index)]
+        if len(common) < S.MIN_PATIENTS:
+            continue
+        G = R._W["Gc"][c]
+        hc = S.Halves(G[G.donor.isin(common)])
+        hf = S.Halves(fib[c][fib[c].donor.isin(common)])
+        fmap = dict(zip(h.a.index, R._W["host"]["cancer"][c]))
+        f = np.array([fmap[d] for d in hc.a.index])
+        assert list(hc.a.index) == list(hf.a.index)
+        sets[c] = dict(h=hc, hf=hf, f=f)
+    R._W["e5"] = sets
+    with Pool(args.jobs) as pool:
+        res = pool.map(task_e5, list(sets), chunksize=1)
+    w = np.array([n for _, n, *_ in res], float)
+    rows = [dict(cancer=c, patients=n, full_abs=abs(o["full"]), host_only_abs=abs(o["host_only"]),
+                 full_arg_h=np.angle(o["full"]) * 12 / np.pi) for c, n, o, cm, pm in res]
+    agg = lambda vals: abs(sum(wi * v for wi, v in zip(w, vals)) / w.sum())  # noqa: E731
+    o_full, o_host = agg([r[2]["full"] for r in res]), agg([r[2]["host_only"] for r in res])
+    cm = np.array([agg([r[3][j] for r in res]) for j in range(R.N_SET)])
+    pm = np.array([agg([r[4][j] for r in res]) for j in range(N_PERM_PH)])
+    T = pd.DataFrame([dict(cancers=len(res), patients=int(w.sum()), own_given_host_and_fibroblast=o_full,
+                           own_given_host_same_patients=o_host, comp_q95=float(np.quantile(cm, .95)), comp_pct=float(np.mean(cm < o_full)),
+                           perm_q95=float(np.quantile(pm, .95)), perm_pct=float(np.mean(pm < o_full)),
+                           arg_h=float(np.angle(sum(wi * r[2]["full"] for wi, r in zip(w, res))) * 12 / np.pi))])
+    T.to_csv(out / "tests.csv", index=False)
+    pd.DataFrame(rows).to_csv(out / "per_cancer.csv", index=False)
+    print(T.round(3).T.to_string())
+    print(pd.DataFrame(rows).round(3).to_string(index=False))
     print(f"done {(time.time() - t0) / 60:.1f} min")
 
 

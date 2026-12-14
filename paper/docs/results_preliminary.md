@@ -13376,7 +13376,15 @@ evidence from human tissue in vivo that the cell's own clock state times clock-o
 systemic time. The patient's time also reaches the outputs beyond the cells' clock (host|own, modest). Which outputs
 follow which timer (GTEx lock classes) is not separated from amplitude. Limits: tumour-level states, not shown to be
 oscillations (A446); a single, noisy host; one programme; post hoc parts labelled E.
-<!-- src: paper/exploratory/A488_cancer_outputs/output/{score,posthoc,posthoc_e2,posthoc_e3,posthoc_e4}/tests.csv -->
+- **E5 (post hoc, defined after A489).** Ambient stromal RNA: in the 9 cancers / 245 patients that also have a
+  tumour-fibroblast unit, own|host 0.180 becomes 0.160 when the same patient's fibroblast clock and programme states
+  are also removed (matched q95 0.126, 97.5th percentile; phase-permuted q95 0.151, 97th; phase +1.2 h): the own-clock
+  link is not carried by stromal RNA.
+- Per cancer (descriptive): the own correlation's phase lies within 3 h of the healthy relation in 11 of 14 cancers
+  (BRCA, CESC, COAD, KIRC, LIHC, LUAD, OV, PRAD, STAD, THCA, lung_mixed); ESCA +3.9 h, PAAD -4.4 h, HNSC -9.5 h.
+- A489 (independent pseudobulk-only patients) is not interpretable (its fibroblast control fails): A488 is not yet
+  replicated.
+<!-- src: paper/exploratory/A488_cancer_outputs/output/{score,posthoc,posthoc_e2,posthoc_e3,posthoc_e4,posthoc_e5}/tests.csv, score/per_cancer.csv -->
 
 ## A489 (scored 2026-12-14; BLIND; one scoring run, 0.3 min, after a scrambled code check): replication of A488 in patients outside the half-split set is not interpretable: the fibroblast positive control fails (H489.0 FAIL), and the cancer cells show no own-clock link (within|host 0.035, 10th percentile)
 - BRCA 88, LUAD 43, PRAD 24 patients (pseudobulk-only sources: Census, Wu / Pal, Bassez); fibroblasts 112.
