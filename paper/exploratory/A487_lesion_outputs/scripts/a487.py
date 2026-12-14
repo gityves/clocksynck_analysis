@@ -235,7 +235,7 @@ def stage_power(args):
 
 
 def stage_score(args):
-    out = OUT / ("check" if args.check else "score")
+    out = OUT / ("check" if args.check else "score" if N_OUT == 40 else f"score_n{N_OUT}")
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     data, means, O, derm, G = prepare()

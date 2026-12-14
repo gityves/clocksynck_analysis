@@ -16838,3 +16838,45 @@ f and on the same patient's fibroblast clock and programme states (summed halves
 averaged; pooled as A488 own); 200 matched companions and 200 phase-permuted programmes as A488 / E2. Beside it, the
 same patients without the fibroblast terms (E1 own|host). Reading: own|(host, fibroblast) above both q95 -> the
 own-clock relation is not ambient stromal RNA. Code: `a488_posthoc.py --e5`.
+
+**A487 deviation 2 (2026-12-14, user: "we already have some power if we are just lacking a cohort so you can register
+it a positive would settle it a negative wouldn't but we can always look at the effect size"; before any lesional
+state is read).** H487.1 is scored on the deviation-1 programme (200 genes, 137 kept; gate passed; swap-null SD of
+Delta 0.509 h, MDE 1.27 h) despite the 0.45 h limit, with an asymmetric reading: a decisive reading ("follows lesion
+clock": 90 % interval of Delta includes 0 and excludes B; "keeps body time": excludes 0 and includes B) is reported as
+the answer, checked against the companions' Delta as registered. "Partial" or "not decided" is not a finding: f and
+Delta are reported with their intervals as effect sizes only, and no direction is claimed. 14-gene clock decides; core
+loop descriptive. Run: `A487_N_OUT=200 a487.py --stage score` (scrambled `--check` first), output `score_n200/`.
+
+## A490 (2026-12-14, user: "Can we determine for the cancer results how round is this shared state or it is too noisy?" and "Yes go for it"; staged: power (simulation on real halves whose clock-gene structure is destroyed), then one scoring run if decidable; **NOT BLIND**: A446 (elongation iota of whole pseudobulks: a uniform-phase clock and one axis not separable; observed 0.552, leaning to one axis), A468 (withdrawn: at hospital hours an arc resembles one axis), A486 (cross-half C_x 0.434 = C_sum 0.440: a tumour-level state), A488; **BLIND**: every moment of the cross-half clock-plane states of cancer cells and fibroblasts): is the cancer cells' shared clock-plane state bounded in amplitude, as an oscillation seen at spread phases (ring or arc), or Gaussian-like, as a factor with clock-shaped loadings?
+**Why new.** A446 read elongation, which an arc (clustered phases) and one axis share. The half split gives the
+fourth moment of the tumour-level state without noise bias: with independent circular half noise, E[Re w] = E|z|^2
+and E[Re w^2] = E|z|^4 for w = zA conj(zB). An oscillation has nearly constant amplitude whatever its phase spread; a
+Gaussian factor has a tail.
+**Data.** A486 half-split pseudobulks (cancer cells 14 cancers / 387 patients; tumour fibroblasts 10 / 278 as the
+reference clock at hospital hours), 14-gene states residualised within stratum (A488 `zstate`).
+**Statistic.** kappa = sum_c n_c mean(Re w^2) / sum_c n_c mean(Re w)^2 (invariant to scale differences between
+cancers): ring 1, uniform arc after centring about 1.8, isotropic Gaussian 2, one-axis Gaussian 3. Descriptive:
+noise-free elongation eps = |sum_c n_c mean(zA zB)| / sum_c n_c mean(Re w); per-cancer kappa.
+**Power (`a490.py --stage power`, 100 replicates).** Real halves with each clock gene's half pair permuted across
+patients within stratum (A486 background), shared state injected in both halves with `thin_clock` at r 0.5 and 1
+(adult amplitude units): U ring, uniform phases; A arc, phases uniform over 8 h; V ring with log-normal amplitude
+(sd 0.5); G2 isotropic Gaussian; G1 one-axis Gaussian (E|m|^2 = 1 for all). tau = q05 of kappa under G2.
+Decidable at r if >= 80 % of U and of A replicates fall below tau. If not decidable at either r, A490 is closed at
+the power stage and only the references are reported.
+**H490.1.** Cancer cells' kappa < tau at the r whose simulated median pooled E|z|^2 (m2) is nearest the observed one
+(decidable required there): the shared state has the bounded amplitude of an oscillation. kappa >= tau: not decided
+(a Gaussian factor and a clock with variable amplitude across patients both fall there). Fibroblasts are read the
+same way as the reference (expected below tau if the readout works). Code check: `--stage score --check` (scrambled
+clock genes; no real value). Label C.
+**Limits.** Non-circular half noise or amplitude varying across patients pushes kappa up (only the lower side is
+informative); strata residualisation centres an arc.
+Code: `exploratory/A486_cell_synchrony/scripts/a490.py`; output `output/a490/`.
+
+## A492 (2026-12-14, user: "For 3 this is weird does it mean that the CAF do not always have a functioning dampened clock?" and "Yes go for it"; one scoring run; **NOT BLIND**: A489 (programme vs clock in these fibroblasts 0.044, control failed), A441 per-cancer fibroblast values over all patients; **BLIND**: the clock coherence and host coupling of exactly the A489 units): do the A489 patients' tumour fibroblasts carry a readable clock?
+Units: the A489 fibroblasts (BRCA 69, LUAD 25, PRAD 18) and cancer cells (descriptive), A489 residualisation and hosts.
+Readouts: A441 signed coherence C of the 14 clock genes; |rho| of the clock state with the host f (loo host for
+fibroblasts); each patient-weighted over cancers against 200 matched companions (seed [492, unit, cancer]).
+Reading: fibroblast C above companion q95 -> their clock is readable and the A489 failure lies in the output readout
+in these sources; C not above -> these fibroblast pseudobulks do not show a readable clock (uninformative about the
+CAF clock itself: a failed gate is not "no clock"). Code: `exploratory/A488_cancer_outputs/scripts/a492.py`.
