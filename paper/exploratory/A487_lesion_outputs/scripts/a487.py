@@ -36,6 +36,7 @@ SEED = 487
 N_SET, N_SWAP, N_BOOT = 200, 10_000, 2000
 MAX_LFC, MIN_GENES = 1.0, 15
 N_OUT = int(__import__("os").environ.get("A487_N_OUT", 40))  # deviation 1 (2026-12-14): 200
+PROG = __import__("os").environ.get("A487_PROG", "wu")  # post hoc E6 (2026-12-14): "a488", the A488 pan-tissue programme
 H = P.HOURS
 WF14, CORE = M.WF14, M.READOUTS["core"]
 
@@ -90,6 +91,17 @@ def programme(fits: pd.DataFrame, lfc: pd.Series, n=N_OUT, q=0.05):
     f = fits[(fits.q < q) & ~fits.gene.isin(excl)].sort_values("amp_log2", ascending=False).head(n).copy()
     f["lfc"] = f.gene.map(lfc)
     f["kept"] = f.lfc.abs().le(MAX_LFC)  # genes absent from every series (lfc NaN) are not kept
+    return f
+
+
+def a488_programme(lfc: pd.Series) -> pd.DataFrame:
+    """A488 programme (GTEx genes rhythmic in >= 3 tissues, phase resultant >= 0.8; A487 E6), with the A487 level rule."""
+    sys.path.insert(0, str(PAPER / "exploratory/A488_cancer_outputs/scripts"))
+    import a488  # noqa: E402
+    g = a488.programme()
+    f = pd.DataFrame(dict(gene=g.gene, amp_log2=g.amp.to_numpy(float) / np.log(2), acrophase_h=g.acro_h.to_numpy(float)))
+    f["lfc"] = f.gene.map(lfc)
+    f["kept"] = f.lfc.abs().le(MAX_LFC)
     return f
 
 
@@ -198,7 +210,7 @@ def prepare():
     data, means = load()
     fits = pd.read_csv(OUT / "wu/fits_epidermis.csv")
     lfc = level_lfc(data)
-    O = programme(fits, lfc)
+    O = programme(fits, lfc) if PROG == "wu" else a488_programme(lfc)
     derm = programme(pd.read_csv(OUT / "wu/fits_dermis.csv"), lfc)
     prog = pd.read_csv(OUT / "wu/programmes.csv")
     G = prog[(prog.programme == "G") & (prog.q < 0.05)].copy()
@@ -235,7 +247,7 @@ def stage_power(args):
 
 
 def stage_score(args):
-    out = OUT / ("check" if args.check else "score" if N_OUT == 40 else f"score_n{N_OUT}")
+    out = OUT / ("check" if args.check else "score_a488" if PROG == "a488" else "score" if N_OUT == 40 else f"score_n{N_OUT}")
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     data, means, O, derm, G = prepare()

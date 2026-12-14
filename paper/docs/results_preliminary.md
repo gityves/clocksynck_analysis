@@ -13454,3 +13454,22 @@ oscillations (A446); a single, noisy host; one programme; post hoc parts labelle
   small cancers) and per-cancer phases spread; label C.
 <!-- src: paper/exploratory/A488_cancer_outputs/output/a491/{healthy/gates.csv,healthy/overlap.csv,score/tests.csv,score/per_cancer.csv} -->
 
+## A487 post hoc E6 (2026-12-14; label E; one run, 1.4 min): with the pan-tissue clock-target genes (A488 programme), psoriatic lesions' outputs follow the lesion clock (14-gene reading "follows lesion clock"); the high-amplitude epidermal genes of deviation 2 do not: the psoriasis result depends on which outputs are read
+- Programme: 115 A488 genes, 107 kept (5 change level > 1 log2 in lesions, 3 absent); gate |r_N| 0.514 (companion
+  q95 0.176), |r_L| 0.376.
+- 14-gene clock: D_K -1.544 h (B = +1.544 h); Delta +0.138 h (90 % -0.392 to +0.612); f 0.09 (-0.25 to 0.40):
+  includes 0, excludes B. Companions' Delta median +0.340 h (q05 -7.6, q95 +8.8). Between-skin output offset D_O
+  -0.402 h (companion band -0.432 to +0.411).
+- Core loop (descriptive): D_K -1.092 h; Delta +0.628 h (0.032 to 1.163), f 0.58 (0.03 to 1.06): between the two.
+- Per series (14 genes): Delta within +-1.5 h of 0 in 7 of 9 (GSE136757 +4.75 h, GSE85034 -2.10 h).
+- Beside deviation 2 (high-amplitude epidermal genes, 137 kept: Delta +2.490 h, f 1.61): clock-target genes keep
+  the lesion clock's phase, high-amplitude (largely inflammation- and systemically-timed) genes keep body time or
+  beyond. Post hoc and defined after deviation 2; label E.
+<!-- src: paper/exploratory/A487_lesion_outputs/output/score_a488/{tests,per_series,programme_O}.csv -->
+
+## A488 post hoc E6 (2026-12-14; descriptive, label E): the cancer cells' own-clock share of outputs leans larger where tumours lose more of the glucocorticoid-target programme, not beyond chance (Spearman rho -0.367, exact p 0.168, 9 cancers)
+- share = |own|host| / (|own|host| + |host|own|) (A488 E1) vs A433 TCGA dS: THCA 0.894 (-1.092), LUAD 0.744
+  (-0.929), STAD 0.702 (-1.069), ESCA 0.684 (-0.766), BRCA 0.662 (-1.189), KIRC 0.630 (+0.253), COAD 0.429
+  (-1.418), PRAD 0.420 (-0.056), LIHC 0.303 (-0.180). Direction as predicted; small units (10-65 patients).
+<!-- src: paper/exploratory/A488_cancer_outputs/output/posthoc/e6_share_vs_gc.csv -->
+
