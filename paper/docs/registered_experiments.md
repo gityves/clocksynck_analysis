@@ -16808,3 +16808,24 @@ without replacement (26 genes); own|host and host|own with 200 matched companion
 cancer]); (ii) the intermediate class (0.5 <= lock < 0.8; 49 genes, median amplitude 0.135), same readouts. Reading:
 the matched locked subset keeps own|host above its q95 while cue-like stays near 0 -> not amplitude; intermediate in
 between -> graded with lock. Code: `a488_posthoc.py --e4`.
+
+## A489 (2026-12-14, replication of A488 in independent patients, on the user's instruction of 2026-12-14 ("try to see if it leads to somewhere interesting"); one scoring run; **NOT BLIND**: A488 and E1-E4 (cancer cells' outputs follow their own clock state with the healthy phase relation, own|host 0.203; same-sample programme vs clock 0.260 = cross-half 0.250), A441 per-cancer C of the cancer cells (BRCA 0.271, LUAD 0.730, PRAD 0.272, all patients), A440; **BLIND**: every programme state of the patients below and every relation of it to a clock or host state): do cancer cells' clock-output genes follow their own clock state in patients not used by A486 / A488?
+
+**Data.** The A441 patients outside the A486 half-split set (sources with pseudobulks only: Census, Wu / Pal, Bassez;
+deduplicated by A401), cancer-cell pseudobulks of the A441 cache (`output/a441/cache/mal_<cancer>.parquet`), cancers
+with >= 10 such patients that have an A441 host: BRCA (88), LUAD (43), PRAD (24) before the host requirement.
+Residualisation on one-hot stratum within cancer (A441). Tumour fibroblasts of the same patients (leave-fibroblasts-
+out host), positive control.
+**Readouts (same sample; no halves exist).** Programme Op of A488 (genes with a mean per cancer). within|host = complex
+correlation of the programme state with the 14-gene clock state of the same pseudobulk after both are residualised on
+the host f (A488 E1); within (no adjustment) and host (programme vs f) beside it. Pooled as A488 (complex with weights
+n for within and within|host; magnitudes for host). Counting noise of different genes is independent, so it does
+not couple the two states; a same-sample structure common to gene sets is what the companions carry.
+**Nulls.** 200 matched companion programmes (seed [489, unit, cancer]) and 200 phase-permuted programmes (Op acrophases
+permuted among its genes, seed [489, 5, j], the same permutation in every cancer).
+**Hypotheses.** H489.0 (control): fibroblast within above its companion q95. H489.1: cancer-cell within|host above the
+q95 of both the matched companions and the phase-permuted programmes. Readings: pass -> the A488 own-clock timing of
+outputs replicates in independent patients and sources; fail with the control passing -> not replicated at this size
+(about 150 patients, 3 cancers); control failing -> not interpreted. Descriptive: per cancer, the phase of within|host,
+host.
+Code: `exploratory/A488_cancer_outputs/scripts/a489.py`. Label C for H489.1.
