@@ -17062,3 +17062,37 @@ pathways timed by the cancer clock. H498.5 pass: followers keep their healthy ti
 Limits: the gene universe needs expression in >= 5 cancers (tissue-specific outputs missed); one 14-gene state per
 cancer; set tests are competitive (relative to the genome-wide level). Labels: C for H498.1 and H498.5, R for the
 families, E for anything chosen after the score. Code check: `--stage score --check` + `characterise.py check`.
+
+## A499 (2026-12-15, user: "Can this be used to prove that the full clock is present and not only daytime?" and "go ahead"; power stage run before this entry, two designs (percentile bootstrap: power 0.61 / 0.66, kept in `output/power_v1_percentile/`; then robust z with simulation-calibrated critical values and a pooled host); **SEEN before registration**: A486 per-unit C_x, A498 post hoc E 2 (shape of the host-residualised cancer clock states over patients, long axis on the projection's imprecise axis) and E 3; **NOT SEEN**: this statistic on real data for any unit): do cancer cells' clock states cover the whole cycle across patients, while the host cells of the same tumours cover a daytime arc?
+**Rationale.** A follower screen cannot tell a full cycle from a daytime arc (a gene peaking at psi and one at psi + 12 h
+use the same state direction). The shape of the clock-state covariance can: across a full circle both state
+components vary equally; across a daytime arc of surgical hours one direction dominates. Host cells are sampled at
+surgery (daytime); a detached cancer clock should not be.
+**Statistic (`A499_clock_isotropy/scripts/a499.py`).** Per unit and cancer: clock-gene log expression of the A486 half
+pseudobulks, residualised on strata, first principal component of non-clock expression removed (A498 post hoc E);
+cross-half covariance over gene pairs i != j only (each gene's own patient-level variation excluded); weighted least
+squares (weights 1 / (v_i v_j)) of C_ij on a_i a_j [cos(psi_i - psi_j), cos(psi_i + psi_j), sin(psi_i + psi_j)]
+(14-gene GTEx waveform) gives alpha (mean state variance) and mu = beta + i gamma (anisotropy, complex). Pooled over
+unit-cancers by patients, mu as a complex number (the frame is clock time: a common daytime arc adds up). Isotropy
+index iota = |mu| / alpha: 0 full circle, 1 a line (uniform 10-h arc 0.80 before noise). Groups: cancer cells (A488
+units, 14 cancers, 387 patients); host = fibroblasts (10 cancers) + endothelial cells (14 cancers). Patient bootstrap
+(2,000) within unit-cancer, groups independent; z = estimate / robust (MAD) bootstrap SD.
+**Power (`output/power/`, 200 replicates per scenario).** Real halves with clock genes permuted across patients within
+stratum, plus a shared clock (`thin_clock`) with one amplitude per unit calibrated to its observed A486 C_x (cancer 1.25,
+fibroblast 2.5, endothelial 2.0; full circle; arcs keep r, conservative for the host). Critical values from the null
+scenarios (larger 95th percentile): z1 2.169, z2 2.555; H499.2 reference iota_ref = 0.75 (median cancer iota under a
+12-h arc). Cancer circle + host 10-h arc: H499.1 0.705, H499.2 0.755. Cancer 10-h / 12-h arc + host 10-h arc: H499.1
+0.05 / 0.045, H499.2 0.05 / 0.03. Both circles: H499.1 0.000.
+**Tests.**
+- **H499.1 (primary):** iota_host - iota_cancer > 0: z1 > 2.169, with both gates (alpha bootstrap 5 % quantile > 0 in
+  each group).
+- **H499.2:** cancer states spread wider than a 12-h arc: (0.75 - iota_cancer) / robust SD > 2.555, cancer gate.
+- Secondary (descriptive, same z): host = fibroblasts only, endothelial only; cancer genes residualised on the host
+  state (A441 full f); 0 and 3 principal components removed. Per-cancer iota and anisotropy axis (descriptive).
+**Readings.** Both pass: the cancer clocks cover more than half the cycle across patients while the host cells of the
+same tumours are confined to a daytime arc (a full, detached cycle, not a daytime clock). H499.2 passes alone: cancer
+clocks wider than 12 h, host not shown narrower. H499.1 alone: cancer more isotropic than host, extent not bounded.
+Fail: not decided (power about 0.7; arc width of the host unknown). A host index near 0 would say the host is not
+daytime-confined (wide surgery hours or chronotype), not that the method fails. Limits: the index is estimated through
+the 14-gene geometry (imprecise axis 2.8 / 14.8 h); leakage of non-clock patient axes is reduced (1 PC), not excluded;
+the state shape measured is that of patients, not of cells. Labels: C for H499.1 and H499.2; R for the secondaries.
