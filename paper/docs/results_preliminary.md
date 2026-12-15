@@ -13594,3 +13594,11 @@ followers should appear at every phase (bimodal, as clock outputs in tissues), n
   clock-specific evidence is the set level (BMAL1, D-box, clock-like, GTEx-rhythmic) and the controls, whose phases
   (DBP, TEF, NR1D1/2, PER3, CIART 4-7 h) lie near the precise axis.
 <!-- src: paper/exploratory/A498_follower_genes/output/posthoc/{state_shape,pc1_direction,gene_phases}.csv; loading anisotropy from a498.BASE -->
+
+**A498 post hoc E 3 (2026-12-15, user's question; label E): the leak does not carry A486.** The cross-half signed
+coherence of the cancer clock genes (A486 C_x: each gene's phase on the other half's leave-one-out state, scored against
+its healthy phase, which a one-signed leak cannot produce) is 0.434 pooled (n-weighted, 387 patients), 0.372 with the
+first principal component of non-clock expression removed from both halves and 0.420 with three removed
+(`posthoc_cx.py`; descriptive, no null). Per cancer the strong ones stay (ESCA 0.79 / 0.60 / 0.74, LUAD 0.72 / 0.70 /
+0.71, lung 0.71 / 0.73 / 0.80); BRCA and COAD stay low.
+<!-- src: paper/exploratory/A498_follower_genes/output/posthoc/cx_pcs.csv -->
