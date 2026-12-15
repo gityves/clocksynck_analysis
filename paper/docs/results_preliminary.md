@@ -13622,3 +13622,19 @@ first principal component of non-clock expression removed from both halves and 0
   shown more isotropic than the host, and its spread is not bounded beyond 12 h. A full detached cancer cycle is
   neither shown nor excluded.
 <!-- src: paper/exploratory/A499_clock_isotropy/output/{score/groups.csv,score/tests.csv,score/per_cancer.csv,power/power.csv} -->
+
+## A500 (scored 2026-12-15; one run after registration): H500.1 and H500.2 pass, H500.3 fails, so signed C stays the stage-1 test. The likelihood ratio is as powerful on average, is more powerful in hospital hours, is less powerful when a common shift is present, and has fewer false positives on non-clock axes
+- **H500.1 PASS (calibration).** Highest false-positive rate over N1 / N2a / N2b: C 0.070 (N1, n 10), LR 0.040. With
+  a common shift the LR call never fires at n >= 20 (0.000 in N2a / N2b): conservative.
+- **H500.2 PASS (specificity).** Largest LR - C over N3 / N4: 0.025 (N4, n 20). One random non-clock axis (N3): C
+  0.050-0.100 (0.100 at n 40), LR 0.025-0.060; LR with the per-gene null only 0.065-0.170 (the acrophase null
+  removes most of it). Responsive pulse (N4): C 0.020-0.050, LR 0.015-0.060.
+- **H500.3 FAIL (power).** Mean power over the 28 clock cells: C 0.674, LR 0.677 (paired difference 0.003, range
+  -0.165 to +0.155; sign test p 0.143). By design: round the clock (A1), equal (differences within +-0.05); hospital
+  hours (A2), LR higher (amplitude 1.0: 0.775 vs 0.620 at n 20; 1.5: 0.780 vs 0.630 at n 10); clock with a common
+  shift (A3), LR lower (0.455 vs 0.600 at n 20; 0.695 vs 0.860 at n 40).
+- **Decision (registered).** C stays in stage 1; no real result changes.
+- **Post hoc (E, not tested).** The LR losses in A3 and its zero rate in N2 have one source: the common shift inflates
+  each gene's variance v, which is the null covariance used for whitening, so the plane signal is diluted. A null
+  covariance estimated off the offset direction (v from Q-projected data) may remove the loss. Not tested.
+<!-- src: paper/exploratory/A500_pattern_likelihood/output/{rates.csv,tests.csv,replicates.csv} -->
