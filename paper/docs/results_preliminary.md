@@ -13572,3 +13572,25 @@ GTEx-rhythmic genes) and removes the stress genes.** Top principal components of
   readings remain open (PI question Q24): the cancer clock state co-varies with epithelial state across patients, or
   hospital-hours sampling makes the clock-state spread anisotropic so genes aligned with it dominate the ranking.
 <!-- src: paper/exploratory/A498_follower_genes/output/{posthoc/pc1.csv,score_pc1,score_pc3,score_pc10,characterise_score_pc1,characterise_score_pc3}/ -->
+**A498 post hoc E 2 (2026-12-15, user's question; label E): the one-phase cluster comes from the geometry of the clock
+projection, not from timing.** If cancer clock states are detached from host time they should cover the circle, and
+followers should appear at every phase (bimodal, as clock outputs in tissues), not near 13 h. `posthoc_geometry.py`:
+- **Clock projection.** The 14-gene waveform's amplitudes lie mostly along the 8.8 h / 20.8 h axis (DBP / PER vs
+  ARNTL; loading anisotropy 0.58): the state is 3.8 times less precise along the orthogonal 2.8 h / 14.8 h axis.
+- **State shape (host-residualised own states).** Elongated in every cancer and both halves (|m2| 0.39-0.80; isotropic
+  medians at the same n 0.15-0.38), long axis 1.5-6.5 h (most 2-4.5 h), i.e. the projection's imprecise axis; no
+  one-sided arc (R1 0.02-0.24). Spread along a line, not an arc: reading (b) of Q24 as written (daytime arc) is
+  withdrawn.
+- **PC1 direction.** PC1 of non-clock expression is mostly one-signed (54-82 % of genes load positively) and moves the
+  state by |rho| 0.11-0.55; genes that rise with it get phases 9-17.5 h in 10 of 14 cancers (COAD 13.9, ESCA 10.9, OV
+  17.5; PAAD 5.1, BRCA 23.8, HNSC 1.3, lung 1.1).
+- **Gene phases.** Raw screen: q < 0.1 R1 0.62 at 13.1 h (78 % in 8-16 h; all genes R1 0.37). Minus 1 PC: R1 0.12;
+  minus 3 PCs: R1 0.16. What remains is axial along 2-3 h / 14-15 h (R2 0.38-0.52), the same axis as the scrambled
+  check (all genes R2 0.36, axis 2.5 h; top 200 R2 0.30), not the clock-gene axis (8.8 h / 20.8 h).
+- **Reading.** A one-signed non-clock axis leaks into the clock state mostly along its imprecise direction, which gives
+  every gene rising with it one phase (unimodal: an anisotropic but detached clock gives axial, never one-sided, phase
+  preference). The PC adjustment removes the one-sided part, but the long post-adjustment list (including the
+  epithelial / EGFR genes near 0-3 h) still sits on the imprecise axis, so it is read as leakage, not as followers. The
+  clock-specific evidence is the set level (BMAL1, D-box, clock-like, GTEx-rhythmic) and the controls, whose phases
+  (DBP, TEF, NR1D1/2, PER3, CIART 4-7 h) lie near the precise axis.
+<!-- src: paper/exploratory/A498_follower_genes/output/posthoc/{state_shape,pc1_direction,gene_phases}.csv; loading anisotropy from a498.BASE -->

@@ -1231,12 +1231,16 @@ Per the registered reading, c stays reported without intervals (ranks, Δc, d*).
   and stress-responsive genes follow. Removing the first 1-3 principal components of non-clock expression leaves a
   clock-specific signal (BMAL1 targets, D-box motifs, clock-like and GTEx-rhythmic genes with their healthy phase) and
   removes the stress genes. The remaining long list is led by epithelial differentiation / EGFR genes at one phase.
-- **Two readings:** (a) across patients the cancer clock state co-varies with an epithelial cell state (the "own clock"
-  partly reads differentiation); (b) hospital-hours sampling makes the spread of clock states anisotropic (an arc, not a
-  circle), so genes whose phase lies along that arc dominate any ranking.
+- **Update (post hoc E 2, user's question):** the one-phase cluster is not timing. The clock-state projection is 3.8x
+  less precise along 2.8 h / 14.8 h (clock-gene amplitudes lie along 8.8 h / 20.8 h); patient states are elongated
+  along that axis in every cancer (a line, not a daytime arc: reading (b) withdrawn); a mostly one-signed PC1 leaks into
+  it, giving genes rising with PC1 one phase. After 1-3 PCs the remaining list is axial on the same imprecise axis as the
+  scrambled check, so it reads as leakage; the epithelial / EGFR genes (reading (a)) are not taken as followers either.
+- **Remaining question:** rescore followers on the component along the precise 8.8 h / 20.8 h axis only (leakage
+  suppressed, followers near 2.8 / 14.8 h lose power), as a new registered amendment with its own power stage?
 - **Bearing:** A486 / A488 use clock-shaped companions and are not changed by this, but the wording "outputs follow the
   own clock" should say "clock-target genes" (supported after adjustment) rather than "many genes".
-- **Possible next tests (not registered):** distribution of clock-state phases across patients (arc vs circle) per
-  cancer; repeat A498 within a differentiation-matched subset; a timed dataset (Liang 2026 mouse 4T1, GEO) where the
+- **Possible next tests (not registered; the arc-vs-circle check is done, post hoc E 2):**
+  repeat A498 within a differentiation-matched subset; a timed dataset (Liang 2026 mouse 4T1, GEO) where the
   phase spread is known.
 - **Nothing is paused.**
