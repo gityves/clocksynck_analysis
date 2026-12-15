@@ -17096,3 +17096,43 @@ Fail: not decided (power about 0.7; arc width of the host unknown). A host index
 daytime-confined (wide surgery hours or chronotype), not that the method fails. Limits: the index is estimated through
 the 14-gene geometry (imprecise axis 2.8 / 14.8 h); leakage of non-clock patient axes is reduced (1 PC), not excluded;
 the state shape measured is that of patients, not of cells. Labels: C for H499.1 and H499.2; R for the secondaries.
+
+## A500 (2026-12-15, user: "Could not we just compute the likelihood of our counts model generating these counts (maybe need to marginalize over the phases (easy), the means (easy) and the amplitudes (less easy)), and compare this with a shuffled or other null version?" and "Yes" to a simulation comparison before any change; simulation only, no real data scored; **SEEN**: the 2026-11-10 common-shift simulation (METHOD.md: unsigned coherence fails, signed C holds), one timing run of C on one simulated data set): should the within-compartment clock test (stage 1, signed coherence C) be replaced by a likelihood ratio?
+**Rationale.** Stage 1 asks whether one compartment's clock genes covary between donors with the clock's phase
+relations. Its validity comes from the per-gene permutation null, so any statistic calibrated on that null is valid; the
+statistics differ in power and in what non-clock structure passes. C (leave-one-gene-out phase agreement) is hard to
+explain. A marginal likelihood is standard and would make stage 1 parallel to stage 2 (one statistic, two nulls).
+**Statistic LR (`A500_pattern_likelihood/scripts/a500.py`).** Log fractions x (zero counts at 0.5), centred per gene
+within strata; projected on an orthonormal basis Q (G x (G-1)) of the complement of the all-ones vector, u_d = Q'x_d,
+which removes each sample's offset common to the genes exactly. Null: u_d ~ N(0, A), A = Q' diag(v) Q, v_g the
+variance of gene g across donors (biological plus counting noise; invariant under the per-gene permutation).
+Alternative: u_d ~ N(0, A + tau^2 W_Q W_Q'), W_Q = Q'W, W_g = a_g (cos psi_g, sin psi_g) the GTEx waveform: a clock
+state s_d ~ N(0, tau^2 I_2), i.e. phase uniform and amplitude Rayleigh, marginalised in closed form. With L = chol(A),
+M = L^-1 W_Q, eigenpairs (lambda_j, U_j) of M M' (j = 1, 2) and c_j = U_j' L^-1 S L^-T U_j (S the sample covariance
+of u, dof n - strata): LR = max_{tau^2 >= 0} dof * sum_j [tau^2 lambda_j c_j / (1 + tau^2 lambda_j) - log(1 + tau^2
+lambda_j)] (grid of 400 log-spaced tau^2 plus 0). Two nulls, 1,000 permutations each: (i) per-gene permutation within
+strata (do the genes covary in the plane?), p_gene; (ii) the same data with acrophases permuted across genes,
+amplitudes kept (is the covariation clock-shaped?), p_shape. LR call: p_gene < 0.05 and p_shape < 0.05.
+Comparator: signed C (`stages.coherence_test`, 1,000 per-gene permutations), call p_C < 0.05. Secondary: LR with
+p_gene only.
+**Simulation (`clocksync.simulate.simulate`, one compartment, one stratum, 200 replicates per cell, seed 500).**
+Gene-level noise SD 0.35 (GTEx-like); depth 3e6 with per-donor binomial thinning (factor exp(N(-0.6, 0.5)), capped
+at 1); n = 10, 20, 40, 70 donors. Null scenarios (no clock): N1 noise only; N2a / N2b common shift of the clock genes
+per sample, SD 0.2 / 0.5; N3 one non-clock axis, per-gene loadings N(0, 0.3^2) drawn per replicate (random direction,
+partly in the plane); N4 responsive pulse, loading 0.4 on PER1, PER2, NR1D1. Clock scenarios: A1 clock sampled round
+the clock, amplitude 0.5 / 1.0 / 1.5 global units; A2 the same in hospital hours (08-18 h, jitter 1 h); A3 amplitude
+1.0, hospital hours, with common shift SD 0.2.
+**Tests (cells = scenario x n; rates with binomial 95 % intervals).**
+- **H500.1 (calibration):** false-positive rate at alpha 0.05 <= 0.08 (0.05 + 2 binomial SE) in every N1 / N2 cell,
+  for each statistic.
+- **H500.2 (specificity):** in N3 and N4, the LR call's false-positive rate exceeds C's by no more than 0.05 in every
+  cell.
+- **H500.3 (power):** over the 28 A cells, the LR call's power exceeds C's on average (mean paired difference over
+  replicates > 0, sign test over cells p < 0.05).
+**Decision.** LR replaces C in stage 1 only if H500.1, H500.2 and H500.3 pass; otherwise C stays and the result is
+reported in METHOD.md. Fails of H500.2 with H500.3 passing: report the trade-off to the user (no change). Descriptive:
+p_gene-only call rates (what the shape null buys), power by window, the N3 rate against the axis's in-plane share.
+Limits: Gaussian on log fractions with a donor-common covariance (heteroscedastic depth enters the variance; validity
+from the permutations); isotropic state prior (a daytime arc is misspecified: power, not validity); a non-clock axis
+lying in the plane is a narrow-window clock for every untimed test (not simulated). Labels: C for H500.1-3; E for
+anything after scoring.
