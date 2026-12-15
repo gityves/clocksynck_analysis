@@ -13602,3 +13602,23 @@ first principal component of non-clock expression removed from both halves and 0
 (`posthoc_cx.py`; descriptive, no null). Per cancer the strong ones stay (ESCA 0.79 / 0.60 / 0.74, LUAD 0.72 / 0.70 /
 0.71, lung 0.71 / 0.73 / 0.80); BRCA and COAD stay low.
 <!-- src: paper/exploratory/A498_follower_genes/output/posthoc/cx_pcs.csv -->
+
+## A499 (scored 2026-12-15; one run after registration): both tests fail, not decided. The host cells of the tumours do not show a daytime arc in this statistic (pooled host iota 0.19, close to the simulated full circle), so the contrast that would have shown a full detached cancer cycle has no daytime reference
+- **Groups (1 PC removed).** Cancer: alpha 0.266 (5 % bootstrap 0.084, gate passed), iota 0.466 (robust SD 0.216),
+  axis 4.6 h. Host (fibroblast + endothelial, 24 unit-cancers, 567 patients): alpha 0.752 (0.586), iota 0.194 (0.070),
+  axis 1.8 h. Fibroblasts alone 0.181, endothelial 0.320. Power-stage medians: full circle 0.08 (host) / 0.23
+  (cancer); 10-h arc 0.77 / 1.01.
+- **H499.1 FAIL:** iota_host - iota_cancer = -0.272, z -1.21 (critical 2.169). Secondaries all negative: fibroblasts
+  -0.285 (z -1.21), endothelial -0.146 (z -0.60), 0 PCs -0.431 (z -1.38), 3 PCs -0.183 (z -1.15); cancer genes
+  residualised on the host: cancer gate fails (alpha 0.114, 5 % -0.019).
+- **H499.2 FAIL:** iota_cancer 0.466 vs the 12-h arc reference 0.750: z 1.31 (critical 2.555).
+- **Descriptive (per cancer).** Host unit-cancers are individually anisotropic (fibroblast iota 0.13-0.89) but their
+  axes scatter over clock time (fibroblasts 1.8-9.7 h), so the pooled complex anisotropy cancels; under the simulated
+  daytime arc the axes align. Cancer alpha <= 0 in COAD, KIRC and OV; per-cancer cancer iota unstable (0.46 to 8.4).
+- **Reading.** Not decided. Registered reading for a host index near 0: the host is not daytime-confined in this
+  statistic. Possible reasons, not separated here: surgery hours plus between-patient phase differences wider than the
+  10-h arc simulated; between-patient amplitude variation (radial spread, not in the simulation) filling the thin
+  direction of an arc; different surgery schedules per dataset (per-cancer axes not aligned). The cancer group is not
+  shown more isotropic than the host, and its spread is not bounded beyond 12 h. A full detached cancer cycle is
+  neither shown nor excluded.
+<!-- src: paper/exploratory/A499_clock_isotropy/output/{score/groups.csv,score/tests.csv,score/per_cancer.csv,power/power.csv} -->
