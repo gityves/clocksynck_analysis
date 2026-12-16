@@ -13784,3 +13784,22 @@ H506.1-3 would fail for this reason alone; no hypothesis was scored. Options ret
   flag, "detached" requires not shape-limited, coupling contrasts get the capture flag; then the A478 E3 calls are
   re-read. No change made here.
 <!-- src: paper/exploratory/A507_shape_robust_calls/output/{single,single_cells,contrast,contrast_cells,tests}.csv -->
+
+## A508 results (2026-12-16): single-sample clock-plane center, GTEx scout. **No room (registered rule)**
+Source: `paper/exploratory/A508_single_sample_center/output/{per_tissue,summary}.csv` (git-ignored; aggregates only).
+Deviation: the registered rule (non-CNS, >= 100 fast donors, Whole Blood and Testis out) gives 16 primary tissues, not
+15 (Esophagus - Muscularis, 101 donors, was miscounted); Pituitary counted with the CNS (13 secondary).
+- **Primary (16 tissues), medians over tissues.** Phase error with the population center (M0) 2.55 h; with the predicted
+  center (M1) 2.26 h; gain 0.19 h (< 0.25 h: "no room"), interval above 0 in 5 / 16 (Adipose - Subcutaneous 0.47, Breast
+  0.65, Esophagus - Mucosa 0.65, Heart - Left Ventricle 0.62, Lung 0.58 h); gain <= 0.06 h in Liver, Thyroid, Nerve,
+  Esophagus - Muscularis, and negative in Adipose - Visceral (-0.13 h).
+- The in-plane offset is large and isotropic: mean |c|^2 2.17 amplitude units (radial 1.13, tangential 1.07), and
+  non-rhythmic genes predict a fair part of it (cross-fitted R2 0.31). But the mean is carried by samples far off the
+  circle, whose phase is lost either way, so the median error moves little.
+- Keeping the rhythmic genes changes nothing (R2 0.33, gain 0.18 h): the center model does not leak time.
+- **CNS (secondary, 13).** R2 0.62, M0 3.0 h -> M1 2.4 h, gain 0.53 h, interval above 0 in 9 / 13: low clock amplitude
+  and large, predictable offsets (post-mortem / tissue-state variation), so the model helps where the clock is weakest.
+**Reading (E).** In peripheral tissues a population center already gives about what one sample allows (2.5 h against
+recorded time, which itself carries chronotype and record error); a predicted center gains about 10 min in the median
+tissue, up to 40 min in five. Not a project on its own; it could be an optional correction for single-sample readouts
+in low-amplitude compartments (CNS-like), which is where it helps.
