@@ -13671,3 +13671,24 @@ first principal component of non-clock expression removed from both halves and 0
   compartments with two of them null. LR' on the core loop (without PER1, PER2, NR1D1) in liver: p 0.0115 (C core
   0.009 in A478). The A500 LR (no offset correction) in liver: p 0.054. Heart: LR' p_gene 0.044 but p_shape 0.147.
 <!-- src: paper/exploratory/A502_fetal_likelihood/output/{stage1.csv,check.csv,tests.csv}; A478 output/{e2b_fetal,fetal_adrenal}/pattern.csv -->
+
+## A503 stage A (scored 2026-12-16; one run after registration): the shape-tolerance check fails calibration. H503.1, H503.2 and H503.4 FAIL, H503.3 passes; by the registered rule stage B (fetal) is not run
+13,200 simulated data sets (66 cells x 200).
+- **H503.1 FAIL (correct shape).** Misfit rate among detected GTEx-shaped clocks up to 0.503 (amplitude 1.0, hospital
+  hours, n 70); 0.000-0.155 in the other cells. It rises with n: 0.015 / 0.141 / 0.503 at n 20 / 40 / 70 (amplitude
+  1.0, hospital); 0.000 / 0.103 / 0.155 round the clock.
+- **H503.2 FAIL (tolerated shapes).** Up to 0.603 (amplitude 1.0, hospital, n 70); 0.290 round the clock at n 70.
+- **H503.3 PASS (reversed genes).** With five genes reversed, "projection applicable" at most 0.010 in the four
+  registered cells. Mostly because detection already fails (LR' detects 0.030-0.050 of them); among the few detected,
+  0.778-1.000 are flagged. Three reversed genes: detected 0.255-0.415, flagged 0.721-0.940 of detected at n 70.
+  Amplitude x3 / /3 on five genes: flagged 0.898-0.955 at n 70.
+- **H503.4 FAIL (non-clock axis).** A correct clock plus one random non-clock axis is flagged in 0.104-0.830 of
+  detected replicates (0.830 at amplitude 1.0, n 70).
+- **Decision (registered).** The check is too strict as built; stage B not run; no change proposed.
+- **Post hoc (E), `A503_shape_tolerance/scripts/diag_bootstrap.py`.** The statistic is not at fault alone: on correct
+  clocks at n 70, M on the simulated data has median 0.882 (hospital) / 0.402 (round the clock), its Gaussian bootstrap
+  0.382 / 0.229 (60 data sets). The Gaussian null (Gaussian state, homoscedastic gene noise, no counting or per-donor
+  depth noise) underestimates the misfit a correct clock produces, and the gap grows with n. A null from the count
+  simulator at the fitted design would be the candidate fix (new registration). Independently, H503.4 shows that any
+  non-clock axis in the clock genes raises M: a calibrated check would still flag compartments with such axes.
+<!-- src: paper/exploratory/A503_shape_tolerance/output/{sim_rates.csv,sim_tests.csv,sim_replicates.csv}; diag printed, not saved -->
