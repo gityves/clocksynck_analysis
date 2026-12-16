@@ -17136,3 +17136,29 @@ Limits: Gaussian on log fractions with a donor-common covariance (heteroscedasti
 from the permutations); isotropic state prior (a daytime arc is misspecified: power, not validity); a non-clock axis
 lying in the plane is a narrow-window clock for every untimed test (not simulated). Labels: C for H500.1-3; E for
 anything after scoring.
+
+## A501 (2026-12-16, user: "Yes go ahead" to registering the offset-corrected likelihood ratio; simulation only, no real data scored; **SEEN**: all A500 results (rates.csv, tests.csv), which motivated the correction (A500 E))
+Does the stage-1 likelihood ratio match or beat signed C once each sample's offset common to the genes is removed before
+the null is built?
+**Rationale (from A500, post hoc E).** The A500 LR removes the per-sample offset from the observed data (projection Q)
+but not from (i) the per-gene variances v used for whitening, computed on x before projection, nor (ii) the per-gene
+permutation, which shuffles donors independently per gene and so turns a shared offset into independent per-gene
+noise that the projection no longer removes. The permutation null is then inflated relative to the observed
+statistic: conservative (LR false-positive rate 0.000 in N2 at n >= 20) and less powerful under a common shift (A3).
+**Statistic LR' (`A501_pattern_likelihood_offset/scripts/a501.py`).** As A500 LR, but x is first centred per sample
+across the 14 genes (x_d <- x_d - mean_g x_dg; this keeps the per-gene centring within strata and leaves u = Q'x, hence
+the observed S, unchanged). v and both permutation nulls are computed on the centred x. Call: p_gene < 0.05 and
+p_shape < 0.05. The A500 LR is recomputed on the same data sets as a paired control; C as in A500.
+**Simulation.** Identical to A500 (12 scenarios, n = 10, 20, 40, 70, 200 replicates per cell, 1,000 permutations per
+null) with a new seed (501): the data sets are new draws.
+**Tests.**
+- **H501.1 (calibration):** LR' false-positive rate <= 0.08 in every N1 / N2 cell.
+- **H501.2 (specificity):** in N3 and N4, LR' false-positive rate exceeds C's by no more than 0.05 in every cell.
+- **H501.3 (power):** over the 28 A cells, LR' power exceeds C's on average (mean difference > 0, one-sided sign test
+  over cells p < 0.05; ties dropped), as H500.3.
+- **H501.4 (mechanism):** in A3 (4 cells pooled), LR' calls more replicates than the A500 LR on the same data
+  (one-sided exact McNemar on discordant replicates, p < 0.05).
+**Decision.** LR' replaces C in stage 1 if H501.1-3 pass (then a methods/code change is proposed to the user, not made
+automatically). H501.4 alone passing: the A500 explanation is supported, no change. Otherwise C stays. Descriptive:
+LR' vs LR in every cell, N2 rates, LR' p_gene-only rates. Limits as A500. Labels: C for H501.1-4; E for anything
+after scoring.
