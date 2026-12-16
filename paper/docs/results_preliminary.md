@@ -13764,3 +13764,23 @@ clock, 0.55-0.57 in hospital hours. The clock is 0.18-0.19 of a compartment's cl
 variance, spread over 12 directions, and one compartment separates it from gene noise only through a noise model.
 H506.1-3 would fail for this reason alone; no hypothesis was scored. Options returned to the user (see conversation).
 <!-- src: paper/exploratory/A506_shape_equivalence/output/diag_bias.csv -->
+
+## A507 (scored 2026-12-16; one run after registration, 43 + 36 min): the template-free rules pass (H507.1-4 PASS); a coupled clock of the wrong shape is no longer called detached, real losses of coupling keep their calls
+5,600 one-arm and 2,400 two-arm simulated data sets (amplitude 2.0; n 70 / 300; round the clock / hospital hours).
+- **H507.1 PASS.** 3 / 5 reversed genes, coupled: the old rule (coupling upper < 0.30) calls 0.185-0.260 / 0.460-0.620
+  of them detached; the new rule 0.000-0.010 / 0.000-0.005. Of the old-rule detached, 0.95-1.00 / 0.99-1.00 are
+  shape-limited. Median capture 0.480-0.505 / 0.198-0.307 (correct shape 1.000), vol_ratio 0.835-0.891 / 0.826-0.885
+  (correct 0.859-0.912): the host-coupled variation is still there, off the plane.
+- **H507.2 PASS.** Detached own clocks: kept 0.995-1.000 (median vol_ratio 0.000). Partial coupling (psi 4.0, coupling
+  0.120-0.218): kept 1.000 in every cell (57-200 old-rule detached per cell).
+- **H507.3 PASS.** Correct and plausible shapes: shape-limited 0.000 in every cell (plausible median capture 0.978-0.990).
+- **H507.4 PASS.** Shape change in one arm (3 reversed genes): "less coupled" in 0.500-0.900, of which 0.99-1.00 flagged.
+  Real loss (partial): called in 0.995-1.000, flagged 0.000-0.015. Null: flag 0.000-0.015.
+- **Descriptive.** Amplitude x3 or /3 on 5 genes: capture 0.762-0.776, shape-limited 0.455-0.605, while coupling is not
+  lowered (0.553-0.704 vs correct 0.517-0.679) and no replicate is called detached: the flag is conservative for
+  amplitude distortions (it warns where coupling is in fact fine); a coupling contrast against such an arm would be
+  flagged "shape changed".
+- **Decision (registered).** The rules are proposed to the user for compass: shape-limited replaces the "low capture"
+  flag, "detached" requires not shape-limited, coupling contrasts get the capture flag; then the A478 E3 calls are
+  re-read. No change made here.
+<!-- src: paper/exploratory/A507_shape_robust_calls/output/{single,single_cells,contrast,contrast_cells,tests}.csv -->
