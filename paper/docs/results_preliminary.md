@@ -13751,3 +13751,16 @@ first principal component of non-clock expression removed from both halves and 0
   bootstrap lower bound crosses 1/3 in 5-8 % of data sets; a 2.5 % lower quantile, or the tolerance on e alone set at
   the panel's largest e, would likely fix it (untested; chosen after seeing results).
 <!-- src: paper/exploratory/A504_stage_gates/output/{s3_cells.csv,tests_s3.csv,s3_replicates.csv} -->
+
+## A506 (2026-12-16): WITHDRAWN before scoring; the registered single-compartment delta is not estimable at realistic sample sizes
+Not run with the registered seed. A smoke test (seed 0, 1 replicate per cell) called correct shapes "violates", and a
+pre-scoring diagnostic (`A506_shape_equivalence/scripts/diag_bias.py`, seed 0, 20 replicates per cell) shows why: the
+estimator is consistent but its noise bias dominates. Correct shape (true delta 0), median delta-hat (factor loadings) at
+n 40 / 70 / 300 / 2000: 0.585 / 0.540 / 0.258 / 0.102 round the clock, 0.714 / 0.615 / 0.435 / 0.199 in hospital hours;
+the trace estimator (sample covariance minus the factor model's noise diagonal) is no better (0.565 / 0.534 / 0.264 /
+0.100; 0.708 / 0.623 / 0.412 / 0.187). With 1 reversed gene (true 0.31-0.47) the estimates are 0.42 at n 300 round the
+clock, 0.55-0.57 in hospital hours. The clock is 0.18-0.19 of a compartment's clock-gene variance round the clock and
+0.12-0.13 in hospital hours at this design: an off-plane share at the tolerance (delta0 0.35) is about 2 % of the
+variance, spread over 12 directions, and one compartment separates it from gene noise only through a noise model.
+H506.1-3 would fail for this reason alone; no hypothesis was scored. Options returned to the user (see conversation).
+<!-- src: paper/exploratory/A506_shape_equivalence/output/diag_bias.csv -->
