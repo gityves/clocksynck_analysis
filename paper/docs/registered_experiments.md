@@ -17356,3 +17356,27 @@ flag; detached requires not shape-limited; coupling contrasts get the capture fl
 Limits: fixed-host bootstrap (host uncertainty not propagated); in-plane shape errors keep capture near 1 and are not
 seen (they move offsets; A504b bound); the vol_ratio uses the anchors as reference. Labels: C for H507.1-4; E after
 scoring.
+
+## A508 (2026-12-16, user: "Let's scout in gtex if it works", after proposing a single-sample extension that predicts a sample's own clock-plane center from the non-rhythmic transcriptome; **SEEN**: GTEx fast-death counts per tissue only; no clock or transcriptome readout of this design has been computed): is a sample's offset from the population center in the clock plane large, and can non-rhythmic genes predict it? **Feasibility scout, descriptive**
+**Data.** GTEx v10 fast deaths (Hardy 1-2) with recorded time of death (`common.gtex.load`, all genes). Primary tissues:
+the 15 non-CNS tissues with >= 100 such donors, Whole Blood and Testis excluded (no core clock / weak rhythm); the CNS
+tissues with >= 100 donors are reported as secondary. log2(CPM + 1); genes with mean CPM >= 1 in the training fold.
+**Readouts (`A508_single_sample_center/scripts/a508.py`; 5-fold cross-fitting by donor, 5 repeats, seed 508).** In the
+training fold: per clock gene (14) a cosinor on the recorded time, y_g = m_g + a_g cos t + b_g sin t, with weights
+1/residual variance; clock plane L = [a b]. A sample's in-plane coordinate u = weighted LS projection of (y - m) on L, in
+amplitude units (the oscillation is (cos t, sin t), radius 1). Center offset c = u - (cos t, sin t).
+Center model: ridge (RidgeCV) of c on the first 30 PCs of the non-clock genes after removing the 10 % with the highest
+cosinor R^2 in the training fold, plus log depth. Held-out donors:
+- in-plane offset size: s2 = mean |c|^2, split into radial and tangential parts (relative to (cos t, sin t));
+- R2_center = cross-fitted R^2 of c (both coordinates pooled);
+- single-sample phase: M0 = angle(u) (population center), M1 = angle(u - predicted c); error = circular |phase - t| (h),
+  median per tissue; gain = M0 - M1, donor bootstrap 90 % interval (1,000 draws, errors averaged over repeats).
+**Secondary.** The same center model on all non-clock genes (rhythmic ones kept: upper bound with time leakage); CNS
+tissues.
+**Decision (registered, primary tissues).** Worth a project: median gain >= 0.5 h and gain interval above 0 in >= half
+the tissues. No room: median gain < 0.25 h; read with s2 and its split (offsets mostly tangential = phase / time-record
+noise, which no center model removes; radial or isotropic = center or amplitude). In between: report, no project.
+Limits: the recorded time of death is not the internal phase (chronotype, record error), so error has a floor that is
+not the method's; one sample per donor and tissue, so center and measurement noise are not separated.
+**Controlled access:** time of death and per-donor values stay in memory; only per-tissue aggregates are written.
+Labels: D (descriptive scout); E after scoring.
