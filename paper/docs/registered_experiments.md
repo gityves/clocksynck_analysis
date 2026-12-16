@@ -17326,3 +17326,33 @@ labelled). **Decision.** H506.1-3 pass: the equivalence verdict is proposed to t
 clocksync, beside detection (LR' or C); no change made here. Limits: independent gene noise is assumed (correlated noise
 is indistinguishable from a factor in one compartment); in-plane shape errors that keep the plane are not seen;
 responsive programmes without measured markers still raise delta. Labels: C for H506.1-3; E for anything after scoring.
+
+## A507 (2026-12-16, user: "Yes go ahead" to validating, in simulation, shape-robust coupling calls built on the template-free readouts before any compass change; **SEEN**: A504b (misshaped coupled clocks lose coupling: x0.5 with 3 reversed genes, x0.3 with 5), A506 withdrawn, the A478 E3 template-free readouts of the malignant compartments (looked at 2026-12-16, post hoc: STAD malignant volume 0.037 vs its stroma 1.10-2.33, capture 1.00; capture < 0.8 in BRCA, CESC, ESCA, LIHC, PAAD malignant), a design pilot (seed 777, 6 replicates per cell: coupled target coupling at n 70 0.40-0.47 at amplitude 1.5, 0.52-0.67 at 2.0, 0.71-0.82 at 3.0; amplitude 1.0 gives anchors 0.01-0.14), a code check (seed 0, two data sets: the script's template-free volume ratio and capture equal clocksync's `Dataset.template_free`)): do the template-free volume and capture stop a coupled clock of the wrong shape from being called detached or less coupled, without touching real losses of coupling?
+**Readouts (`A507_shape_robust_calls/scripts/a507.py`).** Target T on the host of three anchors (as A504b: `_hosts`,
+`on_host`). Coupling as compass reads it; template-free volume and capture as `Study.template_free` on the same host;
+vol_ratio = sqrt(volume of T / mean volume of the anchors, each on its leave-one-out host). Donor bootstrap of T on the
+fixed host, 200 draws: coupling_hi (97.5 %), capture_hi (one-sided 95 %), vol_ratio_lo (one-sided 5 %).
+**Rules.** Shape-limited: capture_hi < 0.8 and vol_ratio_lo > 0.25. Detached (old): coupling_hi < 0.30 (A469 bound;
+the stage-1 condition is not simulated, which counts more replicates); detached (new): old and not shape-limited.
+Contrast (two independent arms, each with its own anchors and T): "less coupled" if the 2.5 % quantile of coupling_A -
+coupling_B > 0; flagged "shape changed" if the one-sided 95 % upper limit of capture_B - capture_A < 0 (bootstraps paired
+by draw index).
+**Simulation (`clocksync.simulate`: anchors as A504b, z 1, 0.7 at +1 h, 1.2 at -1 h; target z 0.8 at +2 h; amplitude 2.0;
+own noise psi 0.05; gene noise 0.35; depth 3e6; per-sample shift 0.2; round the clock / hospital hours 08-18 h with 1 h
+jitter; n 70 and 300; 200 replicates per cell; seed 507).** One arm, targets: correct; plausible (one of the 31 shapes);
+3 or 5 random genes reversed; amplitude x3 or /3 on 5 genes (descriptive); detached (own clock at random phase per donor,
+`coupled=False`); partial (correct shape, own noise psi 4.0: true coupling about 0.14). Two arms (A correct; B): null
+(B correct), shape (B 3 reversed genes, coupled as A), loss (B partial).
+**Tests (a rate "exceeds" a bound when its Wilson 95 % lower limit is above it; conditional rates scored where >= 20
+replicates qualify).**
+- **H507.1 (misshaped clocks not called detached):** 3 and 5 reversed genes: new detached does not exceed 0.05 in any cell,
+  and >= 0.80 of the old-rule detached replicates are shape-limited.
+- **H507.2 (real low coupling kept):** detached and partial: >= 0.95 of the old-rule detached replicates stay detached.
+- **H507.3 (no false alarms):** correct and plausible: shape-limited does not exceed 0.05 in any cell.
+- **H507.4 (contrasts):** shape: >= 0.80 of the "less coupled" calls flagged; loss: flagged calls do not exceed 0.05;
+  null: the flag does not exceed 0.05 (every window x n).
+**Decision.** H507.1-4 pass: the rules are proposed to the user for compass (shape-limited replaces the "low capture"
+flag; detached requires not shape-limited; coupling contrasts get the capture flag), then the A478 E3 calls are re-read.
+Limits: fixed-host bootstrap (host uncertainty not propagated); in-plane shape errors keep capture near 1 and are not
+seen (they move offsets; A504b bound); the vol_ratio uses the anchors as reference. Labels: C for H507.1-4; E after
+scoring.
