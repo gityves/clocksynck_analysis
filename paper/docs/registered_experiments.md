@@ -17241,3 +17241,25 @@ failed gate is uninformative beyond that bound, never "not shared".
 **Descriptive.** Pairing z; the shared-state iota (`stages.iota`, 200 bootstraps) where computable; the same gate,
 bound and iota for the heart-kidney pair (the pair carrying the four-organ pass), to contrast a shared line with a
 shared clock. Labels: C for H505.1; E for anything after scoring.
+
+## A504a (2026-12-16, user: "Yes" to registering the stage-2 additions now and developing the stage-3 wobble gate further before registering it (A504b); **SEEN**: A505 (fetal heart-kidney pass carried by one fetus, shared state a line), the A504 design pilot (simulation only, 8 replicates per cell, seed 504: line turning | pass 0-0.14, outlier leverage | pass 0.80-1.00, clock leverage 0)): do two additions to stage 2 tell a shared clock from a shared line and from a single-donor artefact?
+**Additions (`A504_stage_gates/scripts/a504.py`, `stage2`).** (1) The gate on the anchors only (where anchors are fixed;
+a free host uses every compartment). (2) Verdict "shared and turning" only when the shared-state iota's bootstrap 95 %
+upper limit is < 1 (`stages.iota`, 200 bootstraps; else "shared, a line not excluded"). (3) Leverage: after a pass, the
+gate is recomputed with each donor left out (200 permutations); "carried by one donor" if any single removal loses the
+pass.
+**Simulation (`clocksync.simulate`, three anchor compartments, gene noise 0.35, depth 3e6, per-sample shift 0.2, own
+noise psi 0.05; n 40, 70; round the clock / hospital hours 08-18 h with 1 h jitter; 200 replicates per cell; gate 500
+permutations; seed 5041, fresh draws).** Scenarios: clock (shared clock, amplitude 1.0); line (no clock; one shared
+donor-level axis along a random direction of the clock plane, plus N(0, 0.1^2) per-gene off-plane loadings, the fetal
+case); outlier (no clock; one donor deviates by 3 global units along a random clock-plane direction, plus N(0, 0.1^2),
+in every compartment).
+**Tests (cells with >= 20 gate passes).**
+- **H504a.1:** shared line, round the clock: "turning" rate among passes <= 0.05 in every cell.
+- **H504a.2:** shared clock, round the clock: "turning" rate among passes >= 0.80 in every cell.
+- **H504a.3:** outlier: "carried by one donor" among passes >= 0.80 in every cell; shared clock: <= 0.10 in every cell
+  (both windows).
+**Stage B (descriptive).** The additions on the A478 four-organ fetal design (free host): gate, iota verdict, leverage.
+**Decision.** H504a.1-3 pass: the additions are proposed to the user for clocksync's stage 2 (no change made here).
+Descriptive: hospital-hours turning rates (expected undecided), gate pass rates, line leverage. Labels: C for
+H504a.1-3; E for anything after scoring.
