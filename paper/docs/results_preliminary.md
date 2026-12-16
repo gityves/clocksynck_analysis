@@ -13638,3 +13638,23 @@ first principal component of non-clock expression removed from both halves and 0
   each gene's variance v, which is the null covariance used for whitening, so the plane signal is diluted. A null
   covariance estimated off the offset direction (v from Q-projected data) may remove the loss. Not tested.
 <!-- src: paper/exploratory/A500_pattern_likelihood/output/{rates.csv,tests.csv,replicates.csv} -->
+
+## A501 (scored 2026-12-16; one run after registration): H501.1-4 all pass. Removing each sample's common offset before the null is built makes the likelihood ratio (LR') calibrated, no less specific than C, and more powerful than C; the A500 shift loss is recovered. Per the registered rule, the switch is proposed to the user, not yet made
+- **H501.1 PASS (calibration).** Highest LR' false-positive rate over N1 / N2a / N2b: 0.055 (C on the same data
+  0.060). The A500 LR, recomputed on the same data, is again 0.000 in every N2 cell at n >= 20 (conservative).
+- **H501.2 PASS (specificity).** Largest LR' - C over N3 / N4: 0.030. Non-clock axis (N3): C 0.055-0.100, LR'
+  0.035-0.070.
+- **H501.3 PASS (power).** Mean power over the 28 clock cells: C 0.669, A500 LR 0.672, LR' 0.708 (mean difference
+  LR' - C 0.040; LR' higher in 22 cells, lower in 1, equal in 5; sign test p 2.9e-6; range -0.025 to +0.160). By
+  design (mean LR' - C): round the clock 0.021, hospital hours 0.041, clock with a common shift 0.091 (A3: 0.695 vs
+  0.575 at n 20; 0.460 vs 0.330 at n 10).
+- **H501.4 PASS (mechanism).** In A3, LR' calls 161 replicates the A500 LR misses and the reverse 7 (exact McNemar p
+  1.8e-39); mean LR' - LR over the A3 cells 0.192.
+- **Decision (registered).** LR' qualifies to replace C in stage 1. Proposed to the user; no code or methods change
+  made.
+- **Descriptive (E).** The per-gene null alone is not calibrated for LR': p_gene-only false-positive rate up to 0.175
+  (N2a, n 70) and 0.115 in pure noise (N1, n 70), vs at most 0.05 for the A500 LR. Likely cause (not tested): centring
+  each sample across genes ties the genes of one sample together, so per-gene shuffling is no longer exact; per-donor
+  depth adds a common scale. The registered call needs both nulls, and the acrophase null keeps it at <= 0.055, so a
+  switch must keep both nulls.
+<!-- src: paper/exploratory/A501_pattern_likelihood_offset/output/{rates.csv,tests.csv,replicates.csv} -->
