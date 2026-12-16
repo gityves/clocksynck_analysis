@@ -17162,3 +17162,23 @@ null) with a new seed (501): the data sets are new draws.
 automatically). H501.4 alone passing: the A500 explanation is supported, no change. Otherwise C stays. Descriptive:
 LR' vs LR in every cell, N2 rates, LR' p_gene-only rates. Limits as A500. Labels: C for H501.1-4; E for anything
 after scoring.
+
+## A502 (2026-12-16, user: "Let's first test it on the real fetal data" before any switch from C to LR'; **SEEN**: the A478 fetal stage-1 results by C (E2b pooled organs: liver and lung clock-shaped, heart and kidney not, bounds 0.75; fetal adrenal clock-shaped), A500 / A501 simulations): does the offset-corrected likelihood ratio LR' (A501) give the same stage-1 calls as signed C on the real fetal data?
+**Data and input.** The two A478 fetal rows, unchanged: `e2b_fetal` (pooled fetal heart, kidney, liver, lung; stratum
+cohort; clock genes adjusted for age_weeks) and `fetal_adrenal` (del Valle; stratum stage; adjusted for stage and sex;
+pattern only). The stage-1 table is captured exactly as compass passes it to its stage 1 (A478 loaders, paper mode,
+seed 0; `A502_fetal_likelihood/scripts/a502.py` intercepts `compass._pattern_stage` and stops there).
+**Check (before scoring).** C and p_C recomputed on the captured tables with compass's call (`stages.pattern`, 2,000
+permutations, seed 0) must equal A478 `pattern.csv`; otherwise the capture is wrong and nothing is scored.
+**Statistic.** LR' as in A501 (each sample centred across the 14 genes; whitening variances and both nulls on the
+centred data), 2,000 permutations per null, seed 502. p_LR' = max(p_gene, p_shape) (both nulls must reject), BH over
+the compartments of each run as compass does for C; call: adjusted p < 0.05.
+**Test.**
+- **H502.1 (agreement):** the LR' call equals the C call in all five fetal compartments (heart, kidney, liver, lung,
+  adrenal).
+**Decision.** Pass: switching stage 1 to LR' changes no fetal call; reported to the user with the switch proposal.
+Fail: the compartments that flip are reported with both statistics; the user decides; no biological reading of a flip
+is made here (it would be post hoc). Descriptive: p_gene, p_shape, LR' of each compartment; LR' on the core loop
+(without PER1, PER2, NR1D1); the A500 LR. Limits: five compartments, one data set family, so agreement is weak evidence
+of equivalence; the heart and kidney bounds (0.75 global units) mean LR' could detect them only if it is markedly more
+powerful there. Labels: C for H502.1; E for anything after scoring.
