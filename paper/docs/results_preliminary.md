@@ -13692,3 +13692,24 @@ first principal component of non-clock expression removed from both halves and 0
   simulator at the fitted design would be the candidate fix (new registration). Independently, H503.4 shows that any
   non-clock axis in the clock genes raises M: a calibrated check would still flag compartments with such axes.
 <!-- src: paper/exploratory/A503_shape_tolerance/output/{sim_rates.csv,sim_tests.csv,sim_replicates.csv}; diag printed, not saved -->
+
+## A505 (scored 2026-12-16; one run after registration, then one post hoc check): H505.1 FAILS, uninformative: fetal liver and lung share only 12 fetuses and the gate excludes nothing. The four-organ E2b gate pass rests on heart-kidney, i.e. on 6 fetuses and in practice on one of them
+- **Capture check passed.** Four-organ gate recomputed: pairing p 0.000999, acrophase p 0.007992 (A478 equal).
+- **H505.1 FAIL (liver-lung).** Pairing p 0.561, acrophase p 0.455, pairing z -0.33. Detection bound: nothing
+  excluded (detection rate 0 at 0.1-1.0 global units, 0.50 at 1.5, 0.45 at 2.0; 80 % never reached). Shared-state
+  iota 0.77 (90 % 0.51-2.50): undecided. Uninformative: no statement on whether the two organs share time.
+- **Heart-kidney (descriptive).** Gate passes (pairing p 0.0010, acrophase p 0.0130, z 28.6); shared-state iota 0.99
+  (90 % 0.91-1.06; a clock at this design 0.0016): a line, not a turning clock. The registered bound (0.1, the
+  smallest size) is meaningless here: the bound injects on data that already pass, so every size is detected (design
+  error of the registration; compass computes the bound only after a failed gate).
+- **Post hoc (E), `scripts/loo_heart_kidney.py`.** Only 6 fetuses carry both organs (roost 2, Cardoso-Moreira 4); the
+  two roost fetuses change nothing when left out (z 30.4). Leaving out Cardoso-Moreira i12520 (19 weeks, near the
+  cohort maximum of 20; the other three 11-16 weeks) removes the pass: pairing p 0.099, acrophase p 0.151, z 1.08;
+  leaving out any other fetus keeps it (z 21.1-34.7). The A478 E2b "shared time" is one late fetus's heart and kidney
+  deviating together along one axis, consistent with a residual developmental trend after the linear age adjustment
+  (not tested). Earlier wording that the fetal organs share a time is withdrawn (it was in conversation only; the docs
+  already read "no evidence for or against a shared clock", A-entry at line ~2624).
+- **Didactic use.** (i) stage 1 and stage 2 answer different questions: organs with a clock pattern need not share time
+  and a passed gate need not come from them; (ii) a passed gate with a line-like shared state (iota near 1) is not a
+  shared clock; (iii) gate results should be checked for single-donor leverage when few donors carry the pair.
+<!-- src: paper/exploratory/A505_fetal_liver_lung_gate/output/{gate.csv,bound_rates.csv,loo_heart_kidney.csv}; ages from natexp/fetal_organs_pooled/samples.csv (public) -->
