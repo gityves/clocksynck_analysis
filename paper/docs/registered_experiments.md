@@ -17290,3 +17290,39 @@ other three). **Decision.** H504b.1-3 pass: the gate is proposed to the user for
 Descriptive: design-limited rates, b_design values, rates by shape. Limits: the gate tests the in-plane map only (the
 off-plane loss is the existing capture readout); alignment assumes anchors differ conformally. Labels: C for
 H504b.1-3; E for anything after scoring.
+
+## A506 (2026-12-16, user: "yes let's register it", after objecting that stage 1's call tips with sample size ("from a given point violations should not become significant") and that a non-clock axis is already judged by the responsive gene-set companions ("we should avoid testing this twice"); **SEEN**: A500-A505, A504a/b results, A461 (off-plane T^2 rejects most GTEx tissues), the population delta of the shapes below, computed for this registration without simulated data (31 real shapes 0.05-0.34, median 0.12; amplitude x3 or /3 on 5 genes 0.21-0.67; 1 / 3 / 5 reversed genes 0.11-0.88 / 0.32-1.00 / 0.50-0.99; similar in both windows)): can one compartment's shape be judged against a fixed tolerance, with a verdict that converges with n instead of tipping?
+**Statistic (`A506_shape_equivalence/scripts/a506.py`).** One compartment, no host, no times. x = log((counts + 0.5) /
+depth), centred per gene within strata. Responsive axis (no double testing): when the marker genes FKBP5, TSC22D3,
+ZBTB16, DDIT4, KLF9, KLF15 are in the table, each clock gene's x is regressed on the donor's marker score (mean of the
+markers' centred x) and the residuals are used. Factor analysis with 3 factors (two for the clock, one for the per-sample
+shift common to all genes; `sklearn.decomposition.FactorAnalysis`, independent gene noise) gives the signal covariance
+S = L L^T; with C the gene-centring matrix and P the projector on the gene-centred reference plane,
+delta^2 = 1 - tr(P C S C) / tr(C S C): the share of the compartment's between-donor clock-gene signal outside the
+reference plane. Interval: 200 donor bootstraps, 5 % and 95 % percentiles (one-sided 95 % limits). Tolerance
+delta0 = 0.35, the largest deviation among the 31 real shapes (GTEx peripheral tissues and mouse, A503 panel), whose
+compass readouts are within margins (A504b). Verdict: "conforms" if delta_hi < delta0, "violates" if delta_lo > delta0,
+else "undecided".
+**Simulation (single compartment, as `clocksync.simulate`: gene noise 0.35, own noise psi 0.05, per-sample shift 0.2,
+depth 3e6 with per-donor binomial thinning exp(N(-0.6, 0.5)) capped at 1 (as A500), amplitude 1.0; round the clock /
+hospital hours 08-18 h with 1 h jitter; n 20, 40, 70, 300; 200 replicates per cell, seed 506).** Shapes: correct;
+plausible (one of the 31 per replicate); 1, 2, 3, 5 random genes reversed (+12 h); amplitude x3 or /3 on 5 random genes;
+gc (correct clock plus a donor-level responsive axis, N(0,1) per donor, loading 0.4 PER1, 0.2 PER2, 0.3 NR1D1 and 0.5 on
+each of the six markers, which are simulated at log rate -9). True delta per replicate: the population delta of its shape
+and window (analytic, from the shape's loadings and the window's state covariance; gc: that of the clock, 0).
+**Tests (per window x n; delta bands of true delta, a band scored where it has >= 30 replicates; a rate "exceeds" a
+bound when its Wilson 95 % lower limit is above it).**
+- **H506.1 (error control):** true delta in [0.35, 0.50) and in [0.50, 1]: "conforms" does not exceed 0.05; true delta in
+  [0, 0.20) and in [0.20, 0.35): "violates" does not exceed 0.05.
+- **H506.2 (convergence):** at n 300, correct and plausible replicates with true delta <= 0.28: "conforms" >= 0.80;
+  reversed replicates with true delta >= 0.44: "violates" >= 0.80 (both windows); and for both groups the correct-verdict
+  rate does not fall with n (each step >= the previous minus 0.03).
+- **H506.3 (no double testing):** gc, with the marker regression: "violates" does not exceed 0.05 in any cell, and
+  "conforms" at n 300 >= the correct shape's minus 0.10 (both windows).
+**Descriptive.** gc without the marker regression; verdict rates by shape and n; median delta-hat - delta (bias).
+**Stage B (descriptive, only if H506.1 and H506.2 pass).** The A502 captured fetal stage-1 tables (E2b organs, fetal
+adrenal): delta, interval and verdict per organ (marker regression where the markers are in the table, else without,
+labelled). **Decision.** H506.1-3 pass: the equivalence verdict is proposed to the user as stage 1's shape readout in
+clocksync, beside detection (LR' or C); no change made here. Limits: independent gene noise is assumed (correlated noise
+is indistinguishable from a factor in one compartment); in-plane shape errors that keep the plane are not seen;
+responsive programmes without measured markers still raise delta. Labels: C for H506.1-3; E for anything after scoring.
