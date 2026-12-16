@@ -17263,3 +17263,30 @@ in every compartment).
 **Decision.** H504a.1-3 pass: the additions are proposed to the user for clocksync's stage 2 (no change made here).
 Descriptive: hospital-hours turning rates (expected undecided), gate pass rates, line leverage. Labels: C for
 H504a.1-3; E for anything after scoring.
+
+## A504b (2026-12-16, user: "Yes" to developing the stage-3 wobble gate in simulation before registering it; **SEEN**: the A504 / A504b design pilots, simulation only (seeds 504 and 777, 8-25 replicates per cell; final pilot: correct and plausible shapes "distorted" 0.00 in every cell, "adequate" 0.72-0.84 at amplitude 1.5, round the clock, n 70; hospital hours mostly "design-limited"; 3 reversed genes "distorted" 0.20-0.36 round the clock), A505, A504a's registration): does the wobble gate say "adequate" when compass's readouts are right and avoid it when they are biased?
+**Gate (`A504_stage_gates/scripts/a504.py`, `wobble_gate`).** Per compartment k and donor shared with >= 2 other
+anchors: k's projected state s, the host state h = mean of the other anchors' states after aligning each anchor to the
+common frame by its conformal coefficient (amplitude, offset) on the mean of the others; all centred within intercept
+group. 2 x 2 map of s on h with the host's noise removed by the method of moments (noise covariance of h from the
+aligned anchors' disagreement), written s = z h + w conj(h); e = |w| / |z| after removing the target-noise floor of
+|w|^2 and |z|^2 (OLS variances). Host anisotropy rho (|mean h^2| / mean |h|^2, noise removed). Consequences: offset
+bias bound b = e rho (h), coupling cap 1 / (1 + e^2). Donor bootstrap (200; 2,000 on real data). Verdict: rho > 0.5:
+"design-limited" (w is aliased into z; reported bound b_design = 0.252 rho, 0.252 the largest e of the 31 plausible
+shapes); else "adequate" if the 95 % upper bounds give b <= 0.5 h and e <= 1/3 (cap >= 0.9: half of compass's 1 h offset
+margin, 1 - its 0.10 coupling margin); "distorted" if the 5 % lower bounds give e > 1/3 or b > 0.5 h; else "undecided".
+**Simulation.** Three anchors differing in amplitude and offset (z = 1, 0.7 at +1 h, 1.2 at -1 h), target z = 0.8 at
++2 h, own noise psi 0.05, gene noise 0.35, depth 3e6, per-sample shift 0.2; amplitude 1.0 / 1.5; n 40 / 70; round the
+clock / hospital hours (08-18 h, jitter 1 h); target shapes: correct; plausible (one of the 31 panel shapes per
+replicate, common shift removed, amplitudes rescaled); 3 or 5 random genes reversed; 5 genes with amplitude x3 or /3.
+200 replicates per cell (40 cells), seed 5042. Truth per cell from compass's own readout of the target (`on_host`):
+"biased" if |circular mean offset error| > 0.5 h or mean coupling / that of the correct shape in the same design < 0.9.
+**Tests.**
+- **H504b.1 (no false alarms):** in every unbiased cell, "distorted" <= 0.05.
+- **H504b.2 (no false reassurance):** in every biased cell, "adequate" <= 0.10.
+- **H504b.3 (useful):** correct shape, amplitude 1.5, round the clock, n 70: "adequate" >= 0.50.
+**Stage B (descriptive, after scoring).** The gate on the A478 four-organ fetal design (free host, each organ against the
+other three). **Decision.** H504b.1-3 pass: the gate is proposed to the user for compass stage 3 (no change made here).
+Descriptive: design-limited rates, b_design values, rates by shape. Limits: the gate tests the in-plane map only (the
+off-plane loss is the existing capture readout); alignment assumes anchors differ conformally. Labels: C for
+H504b.1-3; E for anything after scoring.

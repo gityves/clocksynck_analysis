@@ -40,12 +40,14 @@ from common.cli import parser  # noqa: E402
 
 OUT = HERE.parent / "output"
 ALPHA, B_TOL_H, CAP_TOL = 0.05, 0.5, 0.9
+RHO_MAX, E_PLAUSIBLE = 0.5, 0.252  # host anisotropy beyond which w is not estimated; largest e of the plausible panel
 ANCHORS = ("A1", "A2", "A3")
 TAU, DEPTH, PSI = 0.35, 3e6, 0.05
 NS = (40, 70)
 WINDOWS = {"day": ((0.0, 24.0), 0.0), "hospital": ((8.0, 18.0), 1.0)}
 TRUE_OFFSET_H, TRUE_GAIN = 2.0, 0.8
 AMPS = (1.0, 1.5)
+ANCHOR_Z = (1.0, 0.7 * np.exp(1j / HOURS), 1.2 * np.exp(-1j / HOURS))  # anchors differ in amplitude and offset (+-1 h)
 S3_SHAPES = ("correct", "plausible", "reversed3", "reversed5", "amp5")
 S2_SCEN = ("clock", "line", "outlier")
 N_BOOT, GATE_PERM, LOO_PERM, IOTA_BOOT = 200, 500, 200, 200
@@ -79,22 +81,41 @@ def _map(S, F, Vsum):
 
 
 def host_states(d, k: str, anchors) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray]:
-    """Per donor shared by k and >= 1 anchor (k excluded): k's states, the anchors' mean states and their measurement
-    covariance, all centred within intercept group (compartment | stratum)."""
+    """Per donor shared by k and >= 2 other anchors: k's states, the anchors' mean state and its noise covariance,
+    centred within intercept group (compartment | stratum). Each anchor is first aligned to the common frame by its
+    conformal coefficient on the mean of the other anchors (amplitude and offset; noise-free in expectation for the
+    ratio), so that anchors that differ in amplitude or offset do not count as noise. The noise covariance of the mean
+    is estimated from the aligned anchors' disagreement: sum_a (b_a - F)(b_a - F)' / (m (m - 1)) per donor."""
     beta = d.beta.copy()
     for u in np.unique(d.group):
         j = d.group == u
         beta[j] -= beta[j].mean(0)
-    use = [a for a in anchors if a != k]
-    tk = pd.DataFrame(beta[d.compartment == k], index=d.resection[d.compartment == k]).groupby(level=0).mean()
-    ia = np.isin(d.compartment, use)
-    fa = pd.DataFrame(beta[ia], index=d.resection[ia])
-    va = pd.DataFrame(d.V[ia].reshape(-1, 4), index=d.resection[ia])
-    cnt = fa.groupby(level=0).size()
-    F = fa.groupby(level=0).mean()
-    V = va.groupby(level=0).sum().div(cnt ** 2, axis=0)
+    use = [a for a in anchors if a != k and np.any(d.compartment == a)]
+    c = beta[:, 0] + 1j * beta[:, 1]
+    st = {a: pd.Series(c[d.compartment == a], index=d.resection[d.compartment == a]).groupby(level=0).mean()
+          for a in use}
+    for a in use:  # conformal alignment on the mean of the others
+        others = pd.concat([st[o] for o in use if o != a], axis=1).mean(axis=1)
+        x = others.reindex(st[a].index).dropna()
+        y = st[a].loc[x.index]
+        za = np.vdot(x.to_numpy(), y.to_numpy()) / np.vdot(x.to_numpy(), x.to_numpy())
+        st[a] = st[a] / za
+    A_ = pd.concat(st, axis=1)
+    cnt = A_.notna().sum(1)
+    A_ = A_[cnt >= 2]
+    F = A_.mean(axis=1)
+    dev = A_.sub(F, axis=0)
+    m = cnt[cnt >= 2].to_numpy(float)
+    vxx = (dev.apply(np.real) ** 2).sum(1).to_numpy() / (m * (m - 1))
+    vyy = (dev.apply(np.imag) ** 2).sum(1).to_numpy() / (m * (m - 1))
+    vxy = (dev.apply(np.real) * dev.apply(np.imag)).sum(1).to_numpy() / (m * (m - 1))
+    V = np.stack([np.stack([vxx, vxy], -1), np.stack([vxy, vyy], -1)], -2)
+    tk = pd.Series(c[d.compartment == k], index=d.resection[d.compartment == k]).groupby(level=0).mean()
     don = tk.index.intersection(F.index)
-    return tk.loc[don].to_numpy(), F.loc[don].to_numpy(), V.loc[don].to_numpy().reshape(-1, 2, 2), don.to_numpy()
+    pos = pd.Series(np.arange(len(F)), index=F.index)[don].to_numpy()
+    S = np.column_stack([tk.loc[don].to_numpy().real, tk.loc[don].to_numpy().imag])
+    Fm = np.column_stack([F.to_numpy().real, F.to_numpy().imag])[pos]
+    return S, Fm, V[pos], don.to_numpy()
 
 
 def wobble_gate(d, k: str, anchors, n_boot: int, rng) -> dict:
@@ -114,6 +135,7 @@ def wobble_gate(d, k: str, anchors, n_boot: int, rng) -> dict:
             ws.append((wb.real, wb.imag))
     bs = np.array(bs)
     e_hi, b_hi = float(np.quantile(bs[:, 0], 0.95)), float(np.quantile(bs[:, 1], 0.95))
+    e_lo, b_lo = float(np.quantile(bs[:, 0], 0.05)), float(np.quantile(bs[:, 1], 0.05))
     p_w = np.nan
     if np.isfinite(e) and len(ws) > 10:
         C = np.cov(np.array(ws).T)
@@ -121,15 +143,17 @@ def wobble_gate(d, k: str, anchors, n_boot: int, rng) -> dict:
         p_w = float(chi2.sf(v @ np.linalg.pinv(C) @ v, 2))
     b = e * rho * HOURS if np.isfinite(e) else np.nan
     e_tol = np.sqrt(1.0 / CAP_TOL - 1.0)
-    if not np.isfinite(e):
+    if np.isfinite(rho) and rho > RHO_MAX:
+        verdict = "design-limited"  # w is aliased into z: the offset bias is bounded by the plausible shapes only
+    elif not np.isfinite(e):
         verdict = "undecided"
     elif b_hi <= B_TOL_H and e_hi <= e_tol:
         verdict = "adequate"
-    elif p_w < ALPHA and (e > e_tol or b > B_TOL_H):
+    elif e_lo > e_tol or b_lo > B_TOL_H:
         verdict = "distorted"
     else:
         verdict = "undecided"
-    return dict(n_shared=len(S), e=e, e_hi=e_hi, rho=rho, b_h=b, b_hi=b_hi, cap=1.0 / (1.0 + e ** 2),
+    return dict(n_shared=len(S), b_design_h=E_PLAUSIBLE * rho * HOURS, e=e, e_lo=e_lo, e_hi=e_hi, rho=rho, b_h=b, b_lo=b_lo, b_hi=b_hi, cap=1.0 / (1.0 + e ** 2),
                 cap_lo=1.0 / (1.0 + e_hi ** 2), p_w=p_w, wobble=verdict,
                 z_rot_h=float(np.angle(z) * HOURS) if np.isfinite(e) else np.nan)
 
@@ -176,7 +200,7 @@ def s3_one(task) -> dict:
     rng = np.random.default_rng([seed, 3, S3_SHAPES.index(shape), int(amp * 10), list(WINDOWS).index(window), n, rep])
     g = gtex()
     label, shift, gain = target_shape(shape, rng, list(g.genes), plausible_shapes() if shape == "plausible" else None)
-    comps = {a: sim.Compartment(z=1.0, psi=PSI) for a in ANCHORS}
+    comps = {a: sim.Compartment(z=za, psi=PSI) for a, za in zip(ANCHORS, ANCHOR_Z)}
     comps["T"] = sim.Compartment(z=TRUE_GAIN * np.exp(1j * TRUE_OFFSET_H / HOURS), psi=PSI, gene_shift_h=shift,
                                  gene_gain=gain)
     t = simulate(comps, n, window, rng, amplitude=amp)
@@ -251,43 +275,24 @@ def summary(out: Path) -> None:
                            coupling=g.coupling.mean(), adequate=g.wobble.apply(lambda v: (v == "adequate").mean()),
                            distorted=g.wobble.apply(lambda v: (v == "distorted").mean()),
                            undecided=g.wobble.apply(lambda v: (v == "undecided").mean()),
+                           design_limited=g.wobble.apply(lambda v: (v == "design-limited").mean()),
                            median_e=g.e.median(), median_rho=g.rho.median())).reset_index()
     ref = c3[c3["shape"] == "correct"].set_index(["amp", "window", "n"]).coupling
     c3["coupling_ratio"] = [r.coupling / ref[(r.amp, r.window, r.n)] for r in c3.itertuples()]
     c3["biased"] = (c3.offset_bias_h.abs() > B_TOL_H) | (c3.coupling_ratio < CAP_TOL)
     c3.to_csv(out / "s3_cells.csv", index=False)
-    s2 = pd.read_csv(out / "s2_replicates.csv")
-    g2 = s2.groupby(["scenario", "window", "n"])
-    c2 = pd.DataFrame(dict(reps=g2.size(), passes=g2.passes.mean(), n_pass=g2.passes.sum(),
-                           turning_given_pass=g2.apply(lambda e: e.turning[e.passes].mean()),
-                           leverage_given_pass=g2.apply(lambda e: e.leverage[e.passes].astype(float).mean()))).reset_index()
-    c2.to_csv(out / "s2_cells.csv", index=False)
     unb, bia = c3[~c3.biased], c3[c3.biased]
     good = c3[(c3["shape"] == "correct") & (c3.amp == 1.5) & (c3.window == "day") & (c3.n == 70)]
-    day = c2[(c2.window == "day") & (c2.n_pass >= 20)]
-    line, clock, outl = (day[day.scenario == s] for s in ("line", "clock", "outlier"))
-    clock_all = c2[(c2.scenario == "clock") & (c2.n_pass >= 20)]
-    outl_all = c2[(c2.scenario == "outlier") & (c2.n_pass >= 20)]
     tests = pd.DataFrame([
-        dict(test="H504.1", stat="max distorted rate, unbiased cells", value=unb.distorted.max(), cells=len(unb),
+        dict(test="H504b.1", stat="max distorted rate, unbiased cells", value=unb.distorted.max(), cells=len(unb),
              passes=bool(len(unb) and unb.distorted.max() <= 0.05)),
-        dict(test="H504.2", stat="max adequate rate, biased cells", value=bia.adequate.max() if len(bia) else np.nan,
+        dict(test="H504b.2", stat="max adequate rate, biased cells", value=bia.adequate.max() if len(bia) else np.nan,
              cells=len(bia), passes=bool(len(bia) == 0 or bia.adequate.max() <= 0.10)),
-        dict(test="H504.3", stat="adequate rate, correct shape, amplitude 1.5, day, n 70", value=float(good.adequate.iloc[0]),
-             cells=1, passes=bool(good.adequate.iloc[0] >= 0.5)),
-        dict(test="H504.4", stat="max turning | pass, shared line, day", value=line.turning_given_pass.max(),
-             cells=len(line), passes=bool(len(line) == 0 or line.turning_given_pass.max() <= 0.05)),
-        dict(test="H504.5", stat="min turning | pass, shared clock, day", value=clock.turning_given_pass.min(),
-             cells=len(clock), passes=bool(len(clock) and clock.turning_given_pass.min() >= 0.80)),
-        dict(test="H504.6", stat="min leverage | pass (outlier); max leverage | pass (clock)",
-             value=f"{outl_all.leverage_given_pass.min():.3f}; {clock_all.leverage_given_pass.max():.3f}",
-             cells=len(outl_all) + len(clock_all),
-             passes=bool((len(outl_all) == 0 or outl_all.leverage_given_pass.min() >= 0.80)
-                         and clock_all.leverage_given_pass.max() <= 0.10)),
+        dict(test="H504b.3", stat="adequate rate, correct shape, amplitude 1.5, round the clock, n 70",
+             value=float(good.adequate.iloc[0]), cells=1, passes=bool(good.adequate.iloc[0] >= 0.5)),
     ])
-    tests.to_csv(out / "tests.csv", index=False)
+    tests.to_csv(out / "tests_s3.csv", index=False)
     print(c3.round(3).to_string(index=False))
-    print(c2.round(3).to_string(index=False))
     print(tests.to_string(index=False))
 
 
@@ -358,6 +363,7 @@ if __name__ == "__main__":
     reps = a.subsample if a.subsample is not None else a.reps
     seed = 5041 + a.seed  # A504a registered run: fresh draws (the pilot used 504)
     if a.stage == "s3":
+        seed = 5042 + a.seed  # A504b registered run (the pilots used 504 and 777)
         _run(s3_one, [(s, am, w, n, r, seed) for s in S3_SHAPES for am in AMPS for w in WINDOWS for n in NS
                        for r in range(reps)],
              a.jobs, out / "s3_replicates.csv")
