@@ -17227,3 +17227,17 @@ H503.4 fail alone: reported as a limit (weak or over-sensitive check). Limits: G
 ring-shaped state enter only through second moments: calibration is what stage A checks); the tolerance is the panel's
 spread, which contains estimation noise of the tissue fits (generous). Labels: C for H503.1-4 and the stage-B rule; E
 for anything after scoring.
+
+## A505 (2026-12-16, user: "Yes go ahead but run the test even if it has low power, it will be used as a didactic tool anyway", after the A478 E2b reading was corrected: the stage-2 gate passed on all four fetal organs, driven by heart and kidney (no own pattern), with a shared state compatible with a line (iota 0.98, 90 % 0.75-1.14); **SEEN**: all A478 E2b outputs (stage 1-3), A502, the liver-lung overlap: 12 fetuses (cao2020 6, roost 5, encode_cshl 1)): do the two clock-shaped fetal organs of the pooled E2b design, liver and lung, share a clock-shaped time? Didactic; power-limited by design.
+**Input.** The A478 `e2b_fetal` stage-1 table as captured in A502 (strata cohort, adjusted for age_weeks), restricted to
+liver and lung; the host is both (free host). Capture check: the four-organ gate recomputed with compass's call must
+equal A478 (pairing p 0.000999, acrophase p 0.00799).
+**Test (`A505_fetal_liver_lung_gate/scripts/a505.py`).** `Dataset.gate` (pairing null: donor labels permuted within
+compartment and stratum; acrophase null), 1,000 permutations, seed 0; pass: both p < 0.05.
+- **H505.1:** the liver-lung gate passes.
+**Run regardless of power (user).** Reported with its detection bound (`stages.bound`, injected shared clock, 50
+replicates x 200 permutations, around the clock, the compass gate-bound settings), computed on the same table. A
+failed gate is uninformative beyond that bound, never "not shared".
+**Descriptive.** Pairing z; the shared-state iota (`stages.iota`, 200 bootstraps) where computable; the same gate,
+bound and iota for the heart-kidney pair (the pair carrying the four-organ pass), to contrast a shared line with a
+shared clock. Labels: C for H505.1; E for anything after scoring.
