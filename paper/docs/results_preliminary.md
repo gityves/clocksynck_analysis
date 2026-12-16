@@ -13658,3 +13658,16 @@ first principal component of non-clock expression removed from both halves and 0
   depth adds a common scale. The registered call needs both nulls, and the acrophase null keeps it at <= 0.055, so a
   switch must keep both nulls.
 <!-- src: paper/exploratory/A501_pattern_likelihood_offset/output/{rates.csv,tests.csv,replicates.csv} -->
+
+## A502 (scored 2026-12-16; one run after registration): H502.1 FAILS by one compartment. LR' agrees with C in 4 of 5 fetal compartments; fetal liver is clock-shaped by C (BH p 0.030) but not by LR' (BH p 0.063)
+- **Check passed.** C and p_C recomputed on the captured stage-1 tables equal A478 `pattern.csv` in all five
+  compartments.
+- **Calls (p_LR' = max of the two nulls, BH within run; C BH-adjusted from A478).** Adrenal: C 0.0025, LR' 0.0010,
+  both clock-shaped. Lung: C 0.030, LR' 0.020, both. Liver: C 0.030, LR' 0.063 (p_gene 0.0065, p_shape 0.0315;
+  raw max 0.0315, second of four in the BH ranking): C only. Heart: C 0.545, LR' 0.196; kidney: C 0.764, LR' 0.253;
+  neither.
+- **Decision (registered).** The flip is reported; no biological reading of it. The user decides on the switch.
+- **Descriptive (E).** In liver both LR' nulls reject at 0.05 before adjustment; the call is lost through BH over four
+  compartments with two of them null. LR' on the core loop (without PER1, PER2, NR1D1) in liver: p 0.0115 (C core
+  0.009 in A478). The A500 LR (no offset correction) in liver: p 0.054. Heart: LR' p_gene 0.044 but p_shape 0.147.
+<!-- src: paper/exploratory/A502_fetal_likelihood/output/{stage1.csv,check.csv,tests.csv}; A478 output/{e2b_fetal,fetal_adrenal}/pattern.csv -->

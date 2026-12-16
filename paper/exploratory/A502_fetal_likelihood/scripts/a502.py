@@ -9,15 +9,17 @@ nulls, 2,000 permutations each), LR' on the core loop and the A500 LR are scored
 """
 from __future__ import annotations
 
+import importlib
 import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-import clocksync.compass as K
 from clocksync import stages as G
 from clocksync.config import limit_threads
+
+K = importlib.import_module("clocksync.compass")  # the module (clocksync.compass is also the function)
 
 HERE = Path(__file__).resolve().parent
 EXP = HERE.parents[1]
