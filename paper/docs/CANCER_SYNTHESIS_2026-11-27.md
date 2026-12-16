@@ -425,3 +425,38 @@ Colon: Chun 2022 (Sci Adv) matched normal / tumour colon organoids, tumour organ
 clock-gene correlations lost in the same patients' tumours: consistent with A445. Opposite direction to note: Damato
 2025 (Cancer Cell), glioblastoma clocks entrain to the host through glucocorticoids. No paper links mitotic age to clock
 coherence. The search could not read several full texts; "first" claims stay "to our knowledge".
+
+## 10. Does the cancer cells' own clock tick? (2026-12-16, discussion with the user after A498 / A499)
+
+**Claim proposed for the chapter.** Cancer cells keep a ticking clock of their own, loosely or not at all set by the
+patient's time. The evidence that it ticks is indirect (no timed human tumour data) but the alternative needs a hold
+that has not been found.
+- **Clock-shaped states are not resting states.** A clock that stops by itself (damping, loss of BMAL1 activity) settles
+  at its low-amplitude centre, where clock genes vary between patients without the clock's phase relations. Cancer
+  cells instead vary between patients with the 14-gene healthy relations (A441: C 0.432 vs tumour fibroblasts 0.806,
+  above matched and responsive companions). A state on the cycle moves unless an input holds it; holding each tumour at
+  a different point of the cycle would need a patient-specific cue, and the cues tested do not set the state (A495:
+  hypoxia, mTORC1, Wnt all fail).
+- **Outputs follow with healthy offsets.** Clock outputs follow the cancer state with the healthy phase relation
+  (A488 H488.1; A498 set level: BMAL1 ChIP targets, D-box motifs, phase agreement with GTEx 0.353). Healthy offsets
+  include the delays of a moving system (an output peaks hours after its driver); a clock held still would let them
+  settle onto the current drive. Supporting, not decisive (phase estimates are coarse).
+- **Shared within a tumour, different between patients** (A486: cross-half C_x 0.434, half-difference C_d 0.038): cells
+  of a tumour share one state. Needed for, but on its own not specific to, ticking.
+- **Detached = not set by the patient, not independent of it.** After removing the patient's time cancer cells keep 0.76
+  of their clock-shaped coherence vs 0.53 for tumour fibroblasts (A441 post hoc), and their coupling to the stromal host
+  is 0.162 (A447), at the same host spread as the stroma. Some patient time remains (A488 H488.2). A clock that ticks
+  but is loosely pulled by the patient has offsets clustered around the patient's phase: its spread across patients is
+  wider than the host's without having to cover the whole cycle.
+
+**Spread over the cycle (A499, not decided).** Under hospital hours the host states are centred on a misplaced centre
+(the mean of a daytime arc, not the clock's centre), so some stretching along the arc is expected (user, 2026-12-16).
+A499 asked whether the host cells of the same tumours show this daytime stretch and the cancer cells do not: both tests
+fail. The pooled host index is 0.194 (close to the simulated full circle) because per-cancer host stretches point to
+scattered clock times (fibroblasts 1.8-9.7 h); the cancer index 0.466 (robust SD 0.216) fits both a full circle and a
+12-h arc. Stretch of the cancer states seen in A498 post hoc E2 lies on the imprecise axis of the 14-gene projection
+(2.8 / 14.8 h), so it is not by itself evidence of a daytime arc.
+
+**Open.** The clock's speed (period) and whether it ticks continuously or is reset by events (stress, surgery) need
+timed tumour data (Liang 2026 mouse 4T1, timed). Wording to avoid until then: "a free-running clock covering the full
+cycle".

@@ -1238,6 +1238,11 @@ Per the registered reading, c stays reported without intervals (ranks, Δc, d*).
   scrambled check, so it reads as leakage; the epithelial / EGFR genes (reading (a)) are not taken as followers either.
 - **Remaining question:** rescore followers on the component along the precise 8.8 h / 20.8 h axis only (leakage
   suppressed, followers near 2.8 / 14.8 h lose power), as a new registered amendment with its own power stage?
+- **Does it tick? (2026-12-16, with the user; CANCER_SYNTHESIS §10):** proposed claim "cancer cells keep a ticking
+  clock of their own, loosely or not at all set by the patient's time". Argument: clock-shaped states with healthy
+  relations are not resting states (a stopped clock collapses to its centre), outputs follow with healthy offsets, no
+  cue holds the state (A495). A499 (spread over the cycle, cancer vs host) is not decided; detachment rests on the
+  stromal contrast at the same host spread, not on full coverage. PI: agree with the wording?
 - **Bearing:** A486 / A488 use clock-shaped companions and are not changed by this, but the wording "outputs follow the
   own clock" should say "clock-target genes" (supported after adjustment) rather than "many genes".
 - **Possible next tests (not registered; the arc-vs-circle check is done, post hoc E 2):**
