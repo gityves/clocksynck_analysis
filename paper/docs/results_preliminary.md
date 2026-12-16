@@ -13713,3 +13713,41 @@ first principal component of non-clock expression removed from both halves and 0
   and a passed gate need not come from them; (ii) a passed gate with a line-like shared state (iota near 1) is not a
   shared clock; (iii) gate results should be checked for single-donor leverage when few donors carry the pair.
 <!-- src: paper/exploratory/A505_fetal_liver_lung_gate/output/{gate.csv,bound_rates.csv,loo_heart_kidney.csv}; ages from natexp/fetal_organs_pooled/samples.csv (public) -->
+
+## A504a (scored 2026-12-16; one run after registration): H504a.1-3 all PASS. The shared-state iota verdict tells a shared clock from a shared line round the clock, and leave-one-donor-out leverage catches single-donor passes without flagging clean clocks
+2,400 simulated data sets (12 cells x 200), three anchors.
+- **H504a.1 PASS.** Shared in-plane line, round the clock: "turning" among gate passes 0.042 (n 40) / 0.026 (n 70)
+  (the gate passes 0.945-0.960 of them: the acrophase null does not stop a line in the clock plane).
+- **H504a.2 PASS.** Shared clock, round the clock: "turning" 0.980 / 1.000. In hospital hours 0.220 / 0.290 (expected:
+  a line and a narrowly sampled clock are not told apart).
+- **H504a.3 PASS.** Outlier donor: "carried by one donor" among passes 0.924-0.958 (gate passes 0.590-0.700); shared
+  clock: 0.000 in every cell; shared line: 0.016-0.059 (descriptive).
+- **Stage B, fetal four-organ design (descriptive).** Gate passes (pairing p 0.0020, acrophase p 0.0220, 500
+  permutations; z 17.0); iota 0.98 (upper limit 1.19): "shared, a line not excluded"; carried by one donor (one removal
+  loses the pass; lowest leave-one-out z 0.46). Both additions flag the E2b pass as A505 found by hand.
+- **Decision (registered).** The three additions are proposed to the user for clocksync's stage 2.
+<!-- src: paper/exploratory/A504_stage_gates/output/{s2_cells.csv,tests_s2.csv,s2_replicates.csv,fetal_s2.csv} -->
+
+## A504b (scored 2026-12-16; one run after registration): H504b.1 and H504b.2 FAIL narrowly, H504b.3 passes. The wobble gate never raises a false alarm on correct or plausible shapes (<= 0.020) but does on five genes with x3 amplitudes (up to 0.075, readouts unbiased), and passes one biased cell (3 reversed genes, 0.160)
+8,000 simulated data sets (40 cells x 200).
+- **H504b.1 FAIL (0.075 > 0.05).** "Distorted" in unbiased cells: correct 0.000-0.020, plausible 0.000-0.015; the
+  failures are amplitude x3 / /3 on five genes round the clock (0.055-0.075 in four cells). Their readouts are unbiased
+  by the registered criterion (offset bias -0.043 to +0.018 h, coupling 1.03-1.17 x that of the correct shape).
+- **H504b.2 FAIL (0.160 > 0.10).** "Adequate" in biased cells: 0.000-0.040 except 3 reversed genes, amplitude 1.5,
+  round the clock, n 70 (0.160). These cells are biased through coupling (about half that of the correct shape: 0.291 vs
+  0.540), not through offset (+0.164 h).
+- **H504b.3 PASS.** Correct shape, amplitude 1.5, round the clock, n 70: "adequate" 0.800 (plausible shapes 0.760).
+- **Descriptive.** Hospital hours: "design-limited" 0.55-0.96 of data sets (host anisotropy > 0.5); where decided,
+  "distorted" <= 0.05 in every hospital cell. Harmful shapes round the clock: "distorted" 0.215-0.570, mostly
+  "undecided" otherwise.
+- **Stage B, fetal (descriptive).** Each organ shares only 6-10 fetuses with >= 2 of the other organs (heart 6,
+  kidney 6, liver 10, lung 9); the noise-corrected map is not estimable (host noise exceeds its spread) for every organ:
+  "undecided" throughout. The fetal design cannot inform the shape question.
+- **Decision (registered).** Not proposed as built.
+- **Post hoc (E).** (i) The H504b.2 cells lose coupling through capture (clock variance pushed off the plane lowers the
+  target's in-plane gain against its own noise), which an in-plane map cannot see; the registration listed the
+  off-plane loss as a limit. A gate that combines the wobble with the capture readout would address it (untested).
+  (ii) The H504b.1 failures come from a real but sub-tolerance distortion (x3 amplitudes: median e 0.196-0.250) whose
+  bootstrap lower bound crosses 1/3 in 5-8 % of data sets; a 2.5 % lower quantile, or the tolerance on e alone set at
+  the panel's largest e, would likely fix it (untested; chosen after seeing results).
+<!-- src: paper/exploratory/A504_stage_gates/output/{s3_cells.csv,tests_s3.csv,s3_replicates.csv} -->
