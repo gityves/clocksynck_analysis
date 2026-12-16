@@ -17182,3 +17182,48 @@ is made here (it would be post hoc). Descriptive: p_gene, p_shape, LR' of each c
 (without PER1, PER2, NR1D1); the A500 LR. Limits: five compartments, one data set family, so agreement is weak evidence
 of equivalence; the heart and kidney bounds (0.75 global units) mean LR' could detect them only if it is markedly more
 powerful there. Labels: C for H502.1; E for anything after scoring.
+
+## A503 (2026-12-16, user: "Yes" to a two-step stage 1, detection by LR' then a tolerance check of the waveform shape: "the test should also be not to stringent in the sense that slightly different acrophases/amplitude ratio still projects to a plan from which the parameters extracted are not too wrong (as tested with baboons and mouse)"; staged: simulation (stage A) gates the fetal reading (stage B); **SEEN**: A500-A502 (fetal C and LR' calls; the heart per-gene agreements and GC look, post hoc), the A460 shape panel and its deviations from the global waveform (computed for this registration: RMS acrophase deviation 0.27-2.54 h, median 0.64 h; SD of log amplitude ratio 0.06-0.43; 31 shapes)): can stage 1 tell a clock the reference projection describes (within the deviations known to be harmless) from a clock whose gene relations are wrong?
+**Rationale.** Detection (LR' or C) rejects "no clock structure" but does not show that the fixed waveform describes
+the clock: a partly misshapen clock can pass it, and the projection then reads wrong parameters. An exact-shape test is
+too strict (every real compartment differs slightly from GTEx; A41: a species reference reads no better). The check is
+therefore one-sided against a tolerance: is the misfit larger than plausible shapes produce at the same design?
+**Tolerance set.** `waveform.panel()` (the A460 set: 30 GTEx peripheral-tissue waveforms, no brain, testis or blood)
+plus `waveform.mouse()`: 31 shapes, amplitudes rescaled to the global norm. Fixed now; not tuned.
+**Misfit statistic M (`A503_shape_tolerance/scripts/a503.py`).** x log fractions centred per gene within strata, then
+per sample across genes; W_c the GTEx design centred across genes. State s_d = x_d W_c (W_c'W_c)^-1; for each gene g,
+the leave-g-out state s_d^(-g) and the regression of x_dg on it, beta_g (2-vector). Phi = cov(s) (weights the state
+directions the design samples: a hospital-hours line down-weights the unsampled direction, so phases there are not
+required). kappa = sum_g w_g beta_g' Phi W_g / sum_g w_g W_g' Phi W_g, w_g = 1 / residual variance of gene g. M =
+sum_g w_g (beta_g - kappa W_g)' Phi (beta_g - kappa W_g) / sum_g w_g kappa^2 W_g' Phi W_g (relative error of the
+per-gene parameters the projection implies; kappa <= 0 counts as misfit).
+**Tolerance null (parametric bootstrap, 500 draws).** Gaussian data at the compartment's design: n and strata as
+observed, state covariance Phi_true = cov(s) minus its noise part (clipped PSD), gene noise = residual variances,
+generated with a shape drawn uniformly from the tolerance set per draw; M* computed with the GTEx waveform as on the
+data. p_fit = (1 + #{M* >= M}) / (1 + 500). Misfit call: p_fit < 0.05. Stage 1 verdict: detection (LR', both nulls,
+A501) and no misfit = "projection applicable"; detection and misfit = "clock-like, shape outside tolerance"; no
+detection = as now (uninformative, bound).
+**Stage A, simulation (`clocksync.simulate`, one compartment, gene noise 0.35, depth 3e6 with A500 thinning, 200
+replicates per cell, detection 1,000 permutations per null, seed 503).** Grid: amplitude 1.0 / 1.5; round the clock /
+hospital hours (08-18 h, jitter 1 h); n 20, 40, 70. Generating shapes: F0 GTEx global; F1 one tolerance shape per
+replicate, left out of that replicate's bootstrap set; F2r5 five random genes reversed (+12 h); F2r3 three genes
+reversed; F2a five random genes with amplitude x3 or /3 (random direction per gene); F3 GTEx clock plus one non-clock
+axis (per-gene loadings N(0, 0.3^2), as A500 N3), round the clock only.
+- **H503.1 (correct shape passes):** F0 misfit rate among detected replicates <= 0.08 in every cell with >= 40
+  detected.
+- **H503.2 (tolerated shapes pass):** F1 misfit rate among detected <= 0.10 in every cell with >= 40 detected.
+- **H503.3 (reversed genes caught):** F2r5, amplitude 1.5, n 40 and 70, both windows: rate of "projection applicable"
+  (detected and no misfit) <= 0.20 in each of the 4 cells.
+- **H503.4 (not too stringent with a non-clock axis):** F3 misfit rate among detected <= 0.15 in every cell with >= 40
+  detected.
+Descriptive: F2r3, F2a; misfit rates by window; detection rates per shape; the strict variant (bootstrap with the
+GTEx shape only).
+**Stage B, fetal (only if H503.1 and H503.2 pass).** The A502 captured tables; M and p_fit (2,000 draws, seed 503) for
+the five compartments; verdict per compartment by the rule above. Heart and kidney (not detected) get M and p_fit as
+descriptive only. No pass/fail (no truth); reported to the user.
+**Decision.** H503.1-4 pass: the two-step stage 1 (LR' + tolerance check) is proposed to the user for clocksync and the
+methods; no change made here. H503.1 or H503.2 fail: the check is too strict as built; stage B is not run. H503.3 or
+H503.4 fail alone: reported as a limit (weak or over-sensitive check). Limits: Gaussian bootstrap (count noise and a
+ring-shaped state enter only through second moments: calibration is what stage A checks); the tolerance is the panel's
+spread, which contains estimation noise of the tissue fits (generous). Labels: C for H503.1-4 and the stage-B rule; E
+for anything after scoring.
