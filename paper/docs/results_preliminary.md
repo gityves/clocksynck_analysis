@@ -13803,3 +13803,10 @@ Deviation: the registered rule (non-CNS, >= 100 fast donors, Whole Blood and Tes
 recorded time, which itself carries chronotype and record error); a predicted center gains about 10 min in the median
 tissue, up to 40 min in five. Not a project on its own; it could be an optional correction for single-sample readouts
 in low-amplitude compartments (CNS-like), which is where it helps.
+
+### A507 rules implemented in compass (2026-12-17)
+clocksync: `Dataset.template_free(shape_boot=...)` (fixed-host donor bootstrap; matches the A507 script exactly on
+three simulated data sets); reading flag "shape-limited" replaces "low capture"; "detached" requires not
+shape-limited; coupling calls get the flag "shape changed" (flag only, the call is kept). Inventory of every compass
+test, its role (withholds a call or flags it) and the overlaps: `paper/docs/COMPASS_TESTS_2026-12-17.md`.
+A478 E3 cancer calls not yet re-read.
