@@ -4,7 +4,7 @@ The designs and loaders are the A470 / A475 ones, imported unchanged; only their
 below (mode "paper", outputs in output/<name>/ through `to_dir`, wall time in output/timing.csv). Rows whose A475
 script called compass at module level (2.3, 5.1, 5.3b) are rebuilt here from the same loaders and filters.
 
-    python rerun.py <row> [--jobs 4] [--caliper 0.2] [--only NAME ...]
+    python rerun.py <row> [--jobs 4] [--caliper 0.2] [--only NAME ...] [--out output_a507]
 rows: c1 c1_free c2 c3 c4 e1 e2a e2b (public file route) e3 e4 e5 (--cond) e5_auto (--cond) e6 organs age muther_skin muther_lcl wu
       lesion (--gse) fetal_adrenal p51 p23 (--only organ ...) p53b (--only cancer ...)
 With --caliper the run is the matched-within-caliper companion of an unbalanced design (name suffix "_cal02").
@@ -148,7 +148,7 @@ def e2b():
 
 
 def main():
-    global JOBS, CALIPER, MODE
+    global JOBS, CALIPER, MODE, OUT
     ap = argparse.ArgumentParser()
     ap.add_argument("row")
     ap.add_argument("--jobs", type=int, default=4)
@@ -157,8 +157,11 @@ def main():
     ap.add_argument("--cond", default="t2d")
     ap.add_argument("--gse")
     ap.add_argument("--only", nargs="*")
+    ap.add_argument("--out", help="output folder name beside output/ (paper mode; default output)")
     a = ap.parse_args()
     JOBS, CALIPER, MODE = a.jobs, a.caliper, a.mode
+    if a.out:
+        OUT = OUT.parent / a.out
     limit_threads(1 if JOBS > 1 else 4)
     warnings.filterwarnings("ignore", category=UserWarning, message=".*rule stamp.*")
     OUT.mkdir(exist_ok=True)

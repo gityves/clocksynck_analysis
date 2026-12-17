@@ -13810,3 +13810,19 @@ three simulated data sets); reading flag "shape-limited" replaces "low capture";
 shape-limited; coupling calls get the flag "shape changed" (flag only, the call is kept). Inventory of every compass
 test, its role (withholds a call or flags it) and the overlaps: `paper/docs/COMPASS_TESTS_2026-12-17.md`.
 A478 E3 cancer calls not yet re-read.
+
+### A478 E3 re-read with the A507 rules (2026-12-17; clocksync 133ba3b, paper mode, seed 0)
+Output `paper/exploratory/A478_full_rerun/output_a507/` (per cancer, and `e3_shape_calls.csv`); old reading in `output/`.
+- No detached call changed. STAD malignant stays detached (capture 1.000, upper 0.883; volume ratio 0.148, lower
+  0.142; coupling upper 0.284). Coupling upper bounds identical to the old reading in every cancer.
+- Shape-limited (new flag), none of them detached before: BRCA malignant (capture 0.637, upper 0.748; volume ratio
+  0.360, lower 0.305; coupling upper 0.174; not detached because pattern p_adj 0.051), PAAD (0.531 / 0.646; 0.612 /
+  0.471), PRAD (1.000 / 0.800; 0.479 / 0.513).
+- PRAD's flag is a bootstrap artefact candidate: its upper capture limit (0.800) is below its estimate (1.000) and its
+  lower volume limit (0.513) above its estimate (0.479). Resampled donors repeat rows, and the noise correction of the
+  template-free fit does not see repeats, so draws read lower capture and higher volume; in A507 this shift was small
+  at the simulated strength (correct shape: capture 0.992-0.999 vs upper 0.987-0.998), but the simulations had no
+  weak, correctly shaped coupled compartment. Not a call change (PRAD is not clock-shaped: pattern p_adj 0.133).
+- HNSC now fails the gate (pairing p 0.122, acrophase p 0.023, 16 donors, 2 anchors; old: 0.032 / 0.001). Cause: the
+  anchors-only gate (A504a, clocksync d18e318); the old gate included the malignant compartment. Its reading (malignant
+  coupling upper 0.635, not detached) is no longer made. A failed gate is uninformative.
