@@ -230,3 +230,43 @@ intensive care and tumour stroma as inward arrows; psoriasis and brain death as 
   adenocarcinoma, the intensive-care order limit (A349; the text must state it wherever intensive care is "on time").
 - **Volume range.** Organ gains span about threefold across the 25 peripheral tissues without whole blood and testis,
   ninefold with them (plan §10, derived from the A104 table): write "threefold" for solid tissues.
+
+## Version 4 (2026-12-17; user: "modify the abstract", after noting that the paper reports departures, not only stability; not agreed with the PI)
+
+### Summary (150 words)
+
+> Misalignment between organ clocks may contribute to disease but has never been measured within the same people. Reading each tissue against the person's other tissues needs no sampling times. Across [N] donors, organs and their clock-carrying cells share one ordered body time but express it at different volumes. In four mammals, louder organs follow it more closely. Organs act as damped oscillators differing mainly in drive strength. Disease mostly changes volume, not time: intensive care and tumour stroma lower it, whereas diabetes and ageing, predicted from mice to desynchronise organs, change neither detectably. Time itself moves in three states. Psoriatic lesions run about 1 h behind uninvolved skin. Tumour stroma keeps the patient's time; cancer cells keep their own clock, read by their output genes and only loosely set by it. Brain-dead donors' organs share a clock in a new order. Before birth, the adrenal already carries a clock-like organisation.
+
+### Highlights (85 characters or fewer)
+
+1. Untimed human tissue reveals each organ's circadian time and volume
+2. Organ clocks differ mainly in how strongly the body drives them, not in their noise
+3. Disease changes clock volume; psoriasis, cancer cells and brain death move time
+4. Tumour stroma keeps the patient's time; cancer cells keep a clock of their own
+
+### Changes from version 3, with sources
+
+- **Framing.** A stable reference with departures: "one ordered body time" and the sentence "Time itself moves in three
+  states" replace the closing list, so that the Summary does not read as a null paper.
+- **Cancer cells** (cancer synthesis §10):
+  - Old wording: "cancer cells' coordinated clock genes do not [keep the patient's time]".
+  - New wording: "keep their own clock, read by their output genes and only loosely set by it".
+  - Clock-consistent covariation: A441 (C 0.432).
+  - Outputs follow the cancer cells' own state with the healthy phase relation: A488 H488.1. They also carry the
+    patient's time (H488.2), hence "loosely", not "not at all".
+  - The cell-of-origin outputs follow it beyond the patient's time: A491 H491.1 (narrow pass).
+  - Bound on coupling to the patient's time: A427 P3 (0.34).
+  - That the clock ticks is indirect, and A499 is not decided. Do not write "free-running", "covering the full cycle"
+    or "detached at every phase".
+  - Lung adenocarcinoma stays the text exception.
+- **Tumour stroma.** Rests on A387 as before. The timed breast bulk (A200: tumour alone 0.517, normal 0.528 against
+  the surgery hour) goes into the text as timed support for the tumour bulk. It does not resolve the cancer cells.
+- **Psoriatic output genes stay out of the Summary.** The registered reading (A487 deviation 2) is "partial": the
+  high-amplitude epidermal genes keep body time or beyond. Clock-target genes follow the lesion clock only in a post
+  hoc analysis (A487 E6, label E). Text only, with the label.
+- **Oscillator sentence shortened** ("differing mainly in drive strength"). "Not in their own noise" was dropped for
+  length and can be restored in place of the fetal sentence. Still not claimed for four mammals (mouse intermediate,
+  A397 / A425).
+- Unchanged from version 3: diabetes and ageing (A164 / A306 / A231 / A373; A450 obesity caveat), psoriasis "about
+  1 h" (A183 / A347 / A451), brain death "a new order" (A317), fetal adrenal (A328 / A340 / A438), and
+  "clock-carrying cells" (lymphocytes carry no readable clock).
