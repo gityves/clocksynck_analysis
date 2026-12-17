@@ -13838,3 +13838,11 @@ Output `paper/exploratory/A478_full_rerun/output_a507/p53b_*`, table `p53b_shape
   shape-limited flag is not usable on these data until the interval is fixed.
 - No compartment is called detached in p53b (STAD malignant coupling upper 0.30 here vs 0.284 in E3; anchors differ
   in their own design).
+
+### Erratum A507 H507.4 (2026-12-17): the null arm was not scored; scored now, unchanged PASS
+`pd.read_csv` read the scenario label "null" as missing, so the summary dropped the 800 null-contrast rows and H507.4
+was scored on the shape and loss arms only. Fixed (`keep_default_na=False`, a507.py and a509.py); summary rerun on
+the same contrast.csv (no new simulation). Null arm (both arms correct shape): shape flag 0.010 (day 70), 0.000
+(day 300), 0.005 (hospital 70), 0.000 (hospital 300) of 200, none above 0.05; H507.4 stays PASS
+(A507 output/tests.csv). The same bug stopped the A509 contrast run (and a float/array bug at weak signal, mean
+anchor volume <= 0); both fixed, run resumed from its saved rows (per-task seeds, so identical to a fresh run).

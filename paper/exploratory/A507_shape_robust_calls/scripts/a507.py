@@ -191,7 +191,7 @@ def wilson_lo(k: int, n: int, z: float = 1.959964) -> float:
 
 
 def summary(out: Path) -> None:
-    s = pd.read_csv(out / "single.csv")
+    s = pd.read_csv(out / "single.csv", keep_default_na=False, na_values=[""])
     s = s[s.get("error").isna()] if "error" in s else s
     cells = s.groupby(["scenario", "window", "n"]).agg(
         reps=("rep", "size"), coupling=("coupling", "median"), coupling_hi=("coupling_hi", "median"),
@@ -228,7 +228,7 @@ def summary(out: Path) -> None:
         det.append(f"{k} {w} {n}: {d.shape_limited.mean():.3f}")
     tests.append(dict(test="H507.3", passes=ok, detail="; ".join(det)))
 
-    c = pd.read_csv(out / "contrast.csv")
+    c = pd.read_csv(out / "contrast.csv", keep_default_na=False, na_values=[""])
     c = c[c.get("error").isna()] if "error" in c else c
     cc = c.groupby(["scenario", "window", "n"]).agg(
         reps=("rep", "size"), coupling_a=("coupling_a", "median"), coupling_b=("coupling_b", "median"),

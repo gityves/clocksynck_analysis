@@ -48,7 +48,7 @@ def readouts(ds, rng) -> dict:
         i, j = A.host_rows(d, a, hs[a])
         vols.append(_template_free(y_all[i], hs[a].f[j], d.stratum[i], X)[0])
     va = float(np.mean(vols))
-    ratio = lambda v: np.sqrt(np.maximum(np.asarray(v, float), 0.0) / va) if va > 0 else np.nan  # noqa: E731
+    ratio = lambda v: np.sqrt(np.maximum(np.asarray(v, float), 0.0) / va) if va > 0 else np.full(np.shape(v), np.nan)  # noqa: E731
     h = hs["T"]
     i, j = A.host_rows(d, "T", h)
     y, f, q = y_all[i], h.f[j], d.stratum[i]
@@ -143,11 +143,16 @@ def run(fn, kinds, jobs, reps, seed, path):
     tasks = [(k, w, a, n, r, seed) for k in kinds for w in WINDOWS for a, n in DESIGNS for r in range(reps)]
     tasks.sort(key=lambda t: -t[3])
     rows, t0 = [], time.time()
+    if path.exists():  # resume: every task has its own seed, so a resumed run equals a fresh one
+        rows = pd.read_csv(path, keep_default_na=False, na_values=[""]).to_dict("records")
+        done = {(r["scenario"], r["window"], float(r["amplitude"]), int(r["n"]), int(r["rep"])) for r in rows}
+        tasks = [t for t in tasks if (t[0], t[1], float(t[2]), t[3], t[4]) not in done]
+        print(f"{path.name}: resuming, {len(rows)} rows kept, {len(tasks)} to run", flush=True)
     with Pool(jobs, initializer=_init) as pool:
         for i, row in enumerate(pool.imap_unordered(fn, tasks, chunksize=2)):
             rows.append(row)
             if (i + 1) % 200 == 0 or i + 1 == len(tasks):
-                print(f"{path.name}: {i + 1}/{len(tasks)}, {(time.time() - t0) / 60:.1f} min", flush=True)
+                print(f"{path.name}: {len(rows)} rows, {i + 1}/{len(tasks)} this run, {(time.time() - t0) / 60:.1f} min", flush=True)
                 pd.DataFrame(rows).to_csv(path, index=False)
 
 
@@ -157,7 +162,7 @@ def exceeds(x, bound) -> bool:
 
 
 def summary(out: Path) -> None:
-    s = pd.read_csv(out / "single.csv")
+    s = pd.read_csv(out / "single.csv", keep_default_na=False, na_values=[""])
     s = s[s["error"].isna()] if "error" in s else s
     g = ["scenario", "window", "amplitude", "n"]
     s["inside"] = (s.vol_ratio_lo <= s.vol_ratio + 1e-12) & (s.capture_hi >= s.capture - 1e-12)
@@ -197,7 +202,7 @@ def summary(out: Path) -> None:
         det.append(f"{key}: kept {kept:.3f} of {len(old)}")
     tests.append(dict(test="H509.3", passes=ok, detail="; ".join(det)))
 
-    c = pd.read_csv(out / "contrast.csv")
+    c = pd.read_csv(out / "contrast.csv", keep_default_na=False, na_values=[""])
     c = c[c["error"].isna()] if "error" in c else c
     cc = c.groupby(g).agg(reps=("rep", "size"), coupling_a=("coupling_a", "median"), coupling_b=("coupling_b", "median"),
                           capture_a=("capture_a", "median"), capture_b=("capture_b", "median"),
