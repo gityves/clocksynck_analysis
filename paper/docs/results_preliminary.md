@@ -13826,3 +13826,15 @@ Output `paper/exploratory/A478_full_rerun/output_a507/` (per cancer, and `e3_sha
 - HNSC now fails the gate (pairing p 0.122, acrophase p 0.023, 16 donors, 2 anchors; old: 0.032 / 0.001). Cause: the
   anchors-only gate (A504a, clocksync d18e318); the old gate included the malignant compartment. Its reading (malignant
   coupling upper 0.635, not detached) is no longer made. A failed gate is uninformative.
+
+### A478 p53b (all cell classes per cancer) re-read with the A507 rules (2026-12-17; clocksync 133ba3b, paper mode)
+Output `paper/exploratory/A478_full_rerun/output_a507/p53b_*`, table `p53b_shape_calls.csv`. Descriptive, post hoc.
+- Gate fails in BLCA (10 donors) and HNSC (16): nothing read.
+- Anchors (fibroblast, endothelial, mural): capture median 0.89 (0.72-1.00 over 37 anchor readings).
+- Non-anchors flagged shape-limited: 20 of 52, far above the A507 false-flag rate (0.000 for correct and plausible
+  shapes). In 8 of the 20 the bootstrap interval lies outside its own estimate (e.g. PAAD T/NK volume ratio 0.00,
+  lower limit 0.45; THCA B/plasma 0.17, lower 0.62); 17 of 89 readings overall. The fixed-host donor bootstrap with
+  repeated donors inflates the volume and lowers capture at these designs (10-112 donors, weak signal): the
+  shape-limited flag is not usable on these data until the interval is fixed.
+- No compartment is called detached in p53b (STAD malignant coupling upper 0.30 here vs 0.284 in E3; anchors differ
+  in their own design).
