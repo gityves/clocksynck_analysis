@@ -17380,3 +17380,38 @@ Limits: the recorded time of death is not the internal phase (chronotype, record
 not the method's; one sample per donor and tissue, so center and measurement noise are not separated.
 **Controlled access:** time of death and per-donor values stay in memory; only per-tissue aggregates are written.
 Labels: D (descriptive scout); E after scoring.
+
+## A509 (2026-12-17, user: "yes" to registering a fix of the A507 bootstrap and re-reading the malignant calls; **SEEN**: A507 results; the A478 E3 and p53b re-reads with the A507 rules (shape-limited fires on 20 of 52 non-anchor compartments; in 8 the interval excludes its own estimate, e.g. PAAD T/NK volume ratio 0.00, lower limit 0.45; PRAD malignant capture 1.00, upper limit 0.80); in the A507 simulation output, capture_hi < capture in 0.51-0.83 of correct / partial / plausible replicates (gaps small at amplitude 2.0) and vol_ratio_lo > vol_ratio in 0.34-0.39 of detached ones): does a donor bootstrap without repeated donors give shape-limited calls that hold at small n and weak signal?
+**Diagnosis.** Resampling donors with replacement repeats rows; the template-free fit's noise correction (2 x residual
+variance / df) does not see repeats, so draws read extra volume (in every direction, so capture falls). The bias grows as
+the signal weakens and n falls, which is where the real compartments sit (10-112 donors).
+**Interval (candidate).** Half-sampling: B = 200 subsets of m = floor(n / 2) of the target's donors without replacement,
+host fixed. For a statistic with variance proportional to 1/n, a half-sample deviation d = theta* - theta_hat has the
+variance of theta_hat, so no rescaling. Reverse-percentile (basic) limits: capture_hi = capture - q05(d) (clipped to
+[0, 1]), vol_ratio_lo = vol_ratio - q95(d), on the vol_ratio scale (anchors' mean volume fixed, as A507). Rules unchanged:
+shape-limited = capture_hi < 0.8 and vol_ratio_lo > 0.25; detached = coupling_hi < 0.30 and not shape-limited (coupling
+interval unchanged: compass's with-replacement donor bootstrap, `on_host_drawn`). Contrast: arms half-sampled
+independently, draws paired by index; upper limit of capture_B - capture_A = (estimate) - q05(d_B - d_A); "shape
+changed" if < 0. The A507 interval (percentile, with replacement, same coupling draws) is computed on the same data sets
+for comparison (descriptive).
+**Simulation (`A509_half_sample_shape/scripts/a509.py`; the A507 generator and scenarios unchanged, seed 509, 200
+replicates per cell).** Amplitude 2.0 at n 20, 40, 70, 300; amplitude 1.0 (weak) at n 20, 40, 70; round the clock and
+hospital hours. One arm: correct, plausible, reversed3, reversed5, amp5 (descriptive), detached, partial. Two arms: null,
+shape, loss (as A507).
+**Tests (a rate "exceeds" a bound when its Wilson 95 % lower limit is above it; conditional rates where >= 20 replicates
+qualify).**
+- **H509.1 (no false flags):** correct and plausible: shape-limited does not exceed 0.05 in any cell.
+- **H509.2 (misshaped clocks not called detached):** reversed3 and reversed5 at amplitude 2.0, n 70 and 300 (the A507
+  cells): new detached does not exceed 0.05 and >= 0.80 of old-rule detached are shape-limited. Other cells descriptive.
+- **H509.3 (real low coupling kept):** detached and partial: >= 0.95 of old-rule detached stay detached, every cell.
+- **H509.4 (contrasts):** null and loss: the flag (null) / flagged calls (loss) do not exceed 0.05 in any cell; shape:
+  >= 0.80 of "less coupled" calls flagged at amplitude 2.0, n 70 and 300 (other cells descriptive).
+- **H509.5 (interval sanity):** correct, plausible, detached, partial: vol_ratio_lo <= vol_ratio and capture_hi >=
+  capture in >= 0.99 of replicates (finite values), every cell.
+Descriptive: the A507 interval's false-flag rate in the same cells (does the diagnosis hold).
+**Decision.** H509.1, 3, 4 and 5 pass: clocksync's `template_free(shape_boot=...)` switches to half-sampling, and the
+A478 E3 and p53b runs are re-read (descriptive; the malignant calls reported per cancer); H509.2 failing alone keeps the
+rule as safe but weak (reported). H509.1 or H509.3 failing: the shape-limited condition leaves the detached rule and the
+flag; capture and volume are printed without a rule; reported to the user.
+Limits: fixed host (host uncertainty not propagated); half-sampling assumes a statistic with variance ~ 1/n, which a
+ratio near its bound (capture near 1, volume near 0) only approximates. Labels: C for H509.1-5; E after scoring.
