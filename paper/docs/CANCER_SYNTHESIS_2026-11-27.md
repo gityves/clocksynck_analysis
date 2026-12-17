@@ -429,8 +429,10 @@ coherence. The search could not read several full texts; "first" claims stay "to
 ## 10. Does the cancer cells' own clock tick? (2026-12-16, discussion with the user after A498 / A499)
 
 **Claim proposed for the chapter.** Cancer cells keep a ticking clock of their own, loosely or not at all set by the
-patient's time. The evidence that it ticks is indirect (no timed human tumour data) but the alternative needs a hold
-that has not been found.
+patient's time. The evidence that it ticks is indirect, but the alternative needs a hold that has not been found.
+The only timed human tumour data are bulk (GSE233242 breast, 42 patients, recorded surgery hour 08-18 h; A200): the
+tumour bulk follows the hour as well as the normal tissue (Spearman 0.517 vs 0.528). That shows the tumour bulk
+(stroma included) keeps the patient's time; it does not resolve the cancer cells' own clock.
 - **Clock-shaped states are not resting states.** A clock that stops by itself (damping, loss of BMAL1 activity) settles
   at its low-amplitude centre, where clock genes vary between patients without the clock's phase relations. Cancer
   cells instead vary between patients with the 14-gene healthy relations (A441: C 0.432 vs tumour fibroblasts 0.806,
