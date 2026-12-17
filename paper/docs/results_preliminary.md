@@ -13846,3 +13846,26 @@ the same contrast.csv (no new simulation). Null arm (both arms correct shape): s
 (day 300), 0.005 (hospital 70), 0.000 (hospital 300) of 200, none above 0.05; H507.4 stays PASS
 (A507 output/tests.csv). The same bug stopped the A509 contrast run (and a float/array bug at weak signal, mean
 anchor volume <= 0); both fixed, run resumed from its saved rows (per-task seeds, so identical to a fresh run).
+
+## A509 (scored 2026-12-17; runs 13:23-16:03, two resumed after code fixes, see A507 erratum): half-sampling fixes the shape-limited interval. **H509.1-5 PASS**
+Source: `A509_half_sample_shape/output/{tests,single_cells,contrast_cells}.csv`. 200 replicates per cell.
+- **H509.1 PASS (no false flags).** Correct and plausible shapes: shape-limited 0.000-0.025 per cell (highest:
+  correct, hospital, amplitude 1.0, n 40). With the A507 interval (descriptive, same data): 0.225-0.405 at amplitude
+  1.0, n 20; 0.055-0.205 at n 40; 0.000-0.055 at n 70; <= 0.025 at amplitude 2.0. The diagnosis holds: the
+  with-replacement bootstrap false-flags at weak signal and small n; half-sampling does not.
+- **H509.2 PASS (registered cells, amplitude 2.0, n 70 and 300).** New detached 0.000-0.025 (old 0.230-0.570);
+  0.90-1.00 of old-rule detached are shape-limited. Descriptive: at amplitude 2.0, n 20-40, new detached
+  0.000-0.025. At amplitude 1.0 the protection is partial: misshaped clocks still called detached in 0.050-0.355
+  (old 0.225-0.940; A507 interval 0.005-0.135, bought with its false flags above).
+- **H509.3 PASS (real low coupling kept).** Detached and partial: 0.956-1.000 of old-rule detached stay detached
+  (lowest: detached, hospital, amplitude 1.0, n 20, 113 calls); partial at amplitude 2.0, day, n 20 has 14 calls
+  (below the 20 needed, not scored).
+- **H509.4 PASS (contrasts).** Null flag 0.000-0.070 (none exceeds 0.05 by its Wilson lower limit; 0.070 at
+  hospital, amplitude 1.0, n 20); loss flagged calls 0.000-0.073 of calls (n 20). Shape: 1.00 of "less coupled"
+  calls flagged at amplitude 2.0, n 70 and 300; descriptive 0.50-0.98 at smaller n or amplitude 1.0.
+- **H509.5 PASS (interval sanity).** vol_ratio_lo <= vol_ratio and capture_hi >= capture in 0.994-1.000 of
+  replicates per cell (the A507 interval failed this in 0.34-0.83 of some cells).
+**Reading.** Half-sampling removes the false flags at small n and weak signal and keeps every real loss of coupling.
+The price: at weak signal a misshaped clock is caught less often (still called detached up to 0.355 of the time), so a
+weak-signal detached call remains a candidate, not proof of a lost clock. **Decision (registered):** clocksync's
+`template_free(shape_boot=...)` switches to half-sampling; the A478 E3 and p53b runs are re-read.
