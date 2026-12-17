@@ -13869,3 +13869,26 @@ Source: `A509_half_sample_shape/output/{tests,single_cells,contrast_cells}.csv`.
 The price: at weak signal a misshaped clock is caught less often (still called detached up to 0.355 of the time), so a
 weak-signal detached call remains a candidate, not proof of a lost clock. **Decision (registered):** clocksync's
 `template_free(shape_boot=...)` switches to half-sampling; the A478 E3 and p53b runs are re-read.
+
+### A478 E3 and p53b re-read with the A509 intervals (2026-12-17; clocksync 7748a20, paper mode; descriptive, as registered)
+Source: `A478_full_rerun/output_a509/{e3,p53b}_shape_calls.csv` (old columns from `output_a507`). Gate unchanged:
+BLCA and HNSC fail it (anchors-only gate, A504a), so they have no reading.
+- **The over-firing is gone.** p53b non-anchor compartments flagged shape-limited: 1 of 52 (A507 interval: 20 of 52);
+  intervals that exclude their own estimate: 0 of 89 (before: 17). The one flag: LUAD myeloid (61 donors, capture
+  0.455, upper 0.764; volume ratio 0.658, lower 0.456; coupling upper 0.537, so not a detached candidate). E3: no
+  compartment shape-limited (before: BRCA, PAAD, PRAD malignant).
+- **Detached calls unchanged.** E3: STAD malignant stays detached (capture 1.000; volume ratio 0.148, lower -0.343;
+  coupling upper 0.284; pattern p_adj 0.043). p53b: none (STAD malignant coupling upper 0.296, pattern p_adj 0.055,
+  so C is not significant there; the STAD call sits at both cutoffs, as before).
+- **Capture is wide for weak or small compartments.** In p53b, 0.538 of non-anchor compartments with a finite value
+  have capture_hi 1.000. Malignant cells (p53b; capture, upper limit, volume ratio and its lower limit):
+  BRCA 0.618, 1.000, 0.372, 0.157 (112 donors); PAAD 0.531, 1.000, 0.637, 0.301; ESCA 0.752, 1.000, 0.547, 0.276;
+  LUAD 0.812, 1.000, 0.702, 0.587; lung_mixed 0.935, 1.000, 0.677, 0.231; PRAD 1.000, 1.000, 0.479, 0.058;
+  STAD 1.000, 1.000, 0.149, -0.355; THCA 1.000, 1.000, 0.262, -0.266; CESC 0.437, 0.875, 0.810, 0.387 (20 donors);
+  LIHC 0.337, 0.674 (17 donors, no anchor volume); KIRC 0.893, 1.000 (19, no anchor volume); COAD and OV: no
+  template-free volume (volume ratio 0.000). A low point capture (BRCA, PAAD, CESC, LIHC) is therefore not a
+  demonstrated shape change: the data cannot exclude a reference-shaped clock in any malignant compartment.
+**Reading.** With the corrected interval, no malignant call depends on shape: no malignant compartment is
+shape-limited, and the single detached call (STAD, E3 only) has a reference-shaped clock (capture 1.000) with a volume
+indistinguishable from 0. Whether low point captures (BRCA, PAAD, CESC, LIHC) reflect a rewired clock is not decided
+at these sample sizes (post hoc reading).
