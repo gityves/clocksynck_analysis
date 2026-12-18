@@ -17448,3 +17448,25 @@ kept).
 flips (more than a tenth of the compartments, or any change of a dataset's gate by its anchor set) are reported to the user
 before anything is rewritten. Limits: compartments with few donors have low power in both statistics; the detection bounds
 are not recomputed (they would change with LR'). Labels: C (audit, no test); E for any reading after scoring.
+
+## A511 (2026-12-18, lead prompt `prompts/missing_analyses_2026-12-18.md` test 1, storyline 2026-12-18 test 1; audit, not a hypothesis; **SEEN**: A510 (stage-1 flips, the 7 runs whose anchor set changes, the anchors in and out), every A478 output of those runs, the A479 outputs; nothing of the reruns below): full compass reruns of the runs whose anchor set changes under LR'
+**Rationale.** A510 listed seven A478 runs whose anchor set changes when stage 1 is LR' (c4_colon_C-DC, c4_colon_R-DC,
+e1_icu_timed, e2a_ibd_rectum, e6_brain_death, p23_colon, p23_heart). Their gate, coupling, offsets, contrasts, detection
+bounds and iota depend on the anchors, so their compass words are not known under the current code. A510 audited only the
+A478 runs; the A479 disease-scan runs (IBD, the storyline's 563 paired lesions) were not captured.
+**Part A (the seven runs).** `A478_full_rerun/scripts/rerun.py` unchanged (rows `c4 --only colon`, `e1`, `e1 --caliper 0.2`
+(the caliper companion follows its base run), `e2a --only ibd_rectum`, `e6`, `p23 --only colon heart`), paper mode, seed 0,
+current clocksync (LR' stage 1, A504a stage 2, A507 / A509 shape rules; commit recorded per run), outputs in
+`A478_full_rerun/output_a511/`. Detection bounds and iota are those compass computes under LR'.
+**Part B (A479 stage-1 capture).** The A510 interception (`A510_stage1_lr/scripts/a510.py`, generalised to a base folder
+argument, nothing else changed) applied to every A479 score run (`A479_disease_scan/scripts/scan.py score`, with and without
+caliper as scored). Any A479 run whose anchor set changes is rerun in full as in Part A (outputs
+`A479_disease_scan/output_a511/`); the others keep their A479 reading.
+**Outputs.** `output_a511/words.csv`: per run and compartment, A478 (or A479) against rerun: stage-1 call, anchor status,
+gate (pass, pairing z against companion q95), shared iota verdict, per-compartment shared-time word, detached and
+shape-limited, and per contrast compartment the manifestation word, the call per axis and the detection limits; the
+contrast-level body summary (shared rhythm) for e1 and the arrangement D_rho and p for e6. Every changed word is listed.
+**Decision (audit).** No verdict is tested. Changes are attributed to the anchor set where the anchor set differs and,
+for runs where it does not, to the code changes since A478 (A504a, A507, A509). Stop and ask (PI_QUESTIONS.md) if the
+intensive-care shared rhythm is no longer "quieter" (sign or call), if the brain-death arrangement changes direction, or
+if the IBD rectum or any A479 primary changes its word. Labels: C (audit); any reading of a change is E.
