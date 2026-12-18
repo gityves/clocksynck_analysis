@@ -1,0 +1,3 @@
+protocol,n_samples,n_blocks,r2_time_from_scores
+Sleep Extension,221,24,0.3050155909094846
+Sleep Restriction,217,24,0.3445446614032557

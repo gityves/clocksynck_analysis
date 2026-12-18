@@ -14068,3 +14068,26 @@ GTEx fast deaths with a time of death and a body host (A234), T2D cases with up 
 - Consequence for the paper: the untimed readout's blind spot (a shift of the whole body against the wall clock) cannot
   be closed for chronic disease with post-mortem times of death at GTEx sizes; state it as a limit.
 <!-- src: paper/exploratory/A519_external_alignment/output/power.csv; code scripts/a519.py -->
+
+## A520 (scored 2026-12-18; descriptive, one run, seconds): most of living blood's time-of-day signal is carried by leukocyte composition (median retained amplitude 0.30); PER1-3 keep their rhythm after composition is removed, NR1D1 / NR1D2 / RORA do not
+GSE39445 living whole blood every ~3 h, sleep extension (primary; 221 samples, 24 subject blocks) and restriction (217,
+24). Cosinor with block intercepts; six leukocyte-subset marker scores.
+- **Composition scores are rhythmic** (extension): neutrophil (amplitude 0.67 SD, peak 14.4 h, p < 1e-4), NK (0.67 SD,
+  13.2 h), T cell (0.51 SD, 2.0 h), B cell (0.19 SD, 1.0 h, p 0.014); monocyte and eosinophil not (p 0.31, 0.20).
+  Restriction alike. The six scores alone explain R^2 0.31 (extension) / 0.35 (restriction) of clock time (cos, sin).
+- **Time genes.** 9,890 of 19,541 genes rhythmic at BH q < 0.05 (extension; 8,882 restriction). Retained amplitude
+  after the scores are regressed out: **median 0.297** (IQR 0.18-0.48; top 200: 0.188); 16.9 % stay rhythmic at q < 0.05.
+  Restriction: 0.251 (top 200 0.154; 1.5 % stay).
+- **Clock genes (extension; retained share, raw q).** PER1 0.90, PER2 0.90, PER3 0.83 (all q < 1e-3, rhythmic after
+  adjustment, peaks 7.2-7.4 h); CRY1 0.95 (not rhythmic raw); DBP 0.60; NR1D2 0.44; NR1D1 0.27; RORA 0.25; ARNTL 0.21
+  (q 0.087). Restriction: PER1 0.69, PER2 0.97, PER3 0.78; NR1D1 0.25, NR1D2 0.23, RORA 0.16.
+- **Reading (pre-specified wording; D).** Median retained share <= 0.5: "most of living blood's time-of-day signal is
+  carried by leukocyte composition". The §2 sentence may stay, with one qualification: the PER genes keep a
+  composition-free morning rhythm (peaks about 7 h, as the cortisol rise; PER1 / PER2 are glucocorticoid targets), while
+  the nuclear-receptor arm (NR1D1, NR1D2, RORA) and ARNTL rhythms are mostly composition. This is consistent with A376 /
+  archive A35 (blood reads clock time through a mix of composition and a hormone-driven PER signal) and with blood having
+  no coherent core clock.
+- **Limits (registered).** Composition rhythms are themselves circadian, so adjustment also removes any rhythm that
+  covaries with them for other reasons: the retained share is a lower bound on composition-free rhythm. Marker scores, not
+  counts; arrays; sleep protocols, not free-living conditions.
+<!-- src: paper/exploratory/A520_blood_composition/output/{scores,summary,clock_genes,time_from_scores}.csv, genes.csv.gz; code scripts/a520.py -->
