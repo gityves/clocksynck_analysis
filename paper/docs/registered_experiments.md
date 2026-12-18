@@ -17758,3 +17758,26 @@ proposed for change). Clock genes reported separately (their retained share says
 signal). Limit (registered): composition rhythms are themselves circadian, so regressing them out also removes any gene
 rhythm that covaries with them for other reasons; the retained share is a lower bound on composition-free rhythm.
 **Code.** `paper/exploratory/A520_blood_composition/scripts/a520.py`; `output/`. Labels: D.
+
+## A521 (2026-12-18, lead prompt test 14, the A460 stage-2 suggestion; staged: power note on the reverse control (no lesional profile computed), then one scoring run; **NOT BLIND**: A347, A460 stage 2 (core delay FRAGILE by the registered rule: lost under brain, blood or testis profiles; tipping |r|* 0.42 core, 0.90 on 14 genes; non-lesional anisotropy rho 0.64 / 0.51; user decision 2026-12-03), A518 (delay survives composition); **BLIND**: the lesion's measured amplitude profile, its ellipticity and every offset read with it): what is the psoriatic lesion's own clock-gene amplitude profile, measured untimed, and does the core-loop delay hold under it?
+**Measurement.** A347 psoriasis series (9, 465 pairs). Per series: non-lesional centred complex states h (A347 projector,
+global waveform) and their measurement variances v; lesional log expression per clock gene (natural log of counts / depth
++ 0.5, or the series' log values x ln 2 for arrays), centred within series. Per gene, the complex loading c_g on h by
+least squares corrected for the noise in h (errors in variables: Sigma_hh - mean(v)/2 I). Each series' loading vector
+scaled to unit norm (removes the series' scale), pooled as the n-weighted mean over series. The measured profile is the
+waveform with amplitudes |c_g| and the global acrophases (S_amp, A460 `normalised`; primary) or with arg c_g too (S_full,
+descriptive), on the core loop (11 genes; primary) and on 14 genes. Its ellipticity e against the global waveform:
+A460 `ellipticity`. Uncertainty: 1,000 patient bootstraps within series (seed [521, 1]).
+**Reverse control (method check; and the power note).** The same measurement with the roles exchanged: non-lesional genes on
+the lesional state. It measures the non-lesional profile with an equally noisy partner.
+- **H521.1.** Core: the lesion's measured S_amp ellipticity has a 90 % bootstrap upper bound < 0.42 (A460 tipping value).
+  Pass: "the lesion's own amplitude profile lies in the range where the core delay holds".
+- **H521.2.** Core: lesions read with their measured S_amp profile (non-lesional with the global one; A460 `diff_pairs`),
+  A347 weights, 2,000 swaps (seed [521, 2]): pooled offset one-sided p < 0.05 and offset <= -0.479 h (A460's pass rule).
+**Power note (`output/power.csv`, before scoring).** Bootstrap SD of the reverse control's core ellipticity; decidable when
+1.645 SD < 0.21 (half the tipping value). Not decidable: H521.1 reported "not decidable"; H521.2 still scored (it does not
+need the interval).
+**Readings.** H521.1 and H521.2 pass: the core caveat of A460 is closed by measurement (R). H521.1 fails (upper bound >= 0.42):
+the measured lesion profile is too uncertain or too distorted to close it; the caveat stands as worded. Descriptive: 14 genes,
+S_full, the reverse control's e, atopic dermatitis.
+**Code.** `paper/exploratory/A521_lesion_profile/scripts/a521.py --stage power|score` (imports `a347`, `a460`). Labels: R.
