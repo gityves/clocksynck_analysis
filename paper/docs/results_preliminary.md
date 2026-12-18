@@ -14047,3 +14047,24 @@ Eight marker panels behave as expected in lesions (lesional minus non-lesional, 
   of the lesion's own cells, not keratinocyte state from keratinocyte clock).
 - Supports the §5 sentence that psoriatic lesions run late (A347, A451) and answers the reviewer question on composition.
 <!-- src: paper/exploratory/A518_psoriasis_composition/output/{power.csv,score/adjusted.csv,score/dose.csv,score/verdicts.csv,score/panels.csv}; code scripts/a518.py -->
+
+## A519 power note (2026-12-18; label-permutation nulls only, no contrast computed): a whole-body shift against external time in T2D is not decidable in GTEx fast deaths (MDE 2.1 h against the registered 1 h); not scored
+GTEx fast deaths with a time of death and a body host (A234), T2D cases with up to 3 A164-matched controls.
+
+| design | host | matched sets | cases / controls | null SD (h) | MDE 80 % (h) |
+|---|---|---|---|---|---|
+| T2D (H519.1) | body | 55 | 55 / 133 | 0.754 | 2.11 |
+| T2D | brain | 44 | 44 / 115 | 0.995 | 2.79 |
+| obesity | body | 41 | 41 / 41 | 0.971 | 2.72 |
+| obesity | brain | 34 | 34 / 34 | 1.522 | 4.26 |
+
+- **Not decidable** (registered: decidable when MDE <= 1.0 h; the 1 h equivalence is not reachable either, 1.645 SD =
+  1.24 h). The scatter of the host phase around the recorded hour of death (A234: Fisher-Lee about 0.38) limits any
+  external-alignment contrast at these sizes; A234's age slope was decidable because age is continuous over 233 donors.
+- **Ageing** (prompt test 17, second part): not re-tested, as registered. A234 already estimated it in these donors, and no
+  gene-set companion can make an external-alignment readout clock-specific (hosts on non-clock gene sets carry no time
+  of day). The A234 lead stays as it is (R, "not clock-specific" in the sense that its specificity rests on the
+  direction check alone).
+- Consequence for the paper: the untimed readout's blind spot (a shift of the whole body against the wall clock) cannot
+  be closed for chronic disease with post-mortem times of death at GTEx sizes; state it as a limit.
+<!-- src: paper/exploratory/A519_external_alignment/output/power.csv; code scripts/a519.py -->

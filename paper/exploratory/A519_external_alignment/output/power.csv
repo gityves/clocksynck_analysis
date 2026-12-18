@@ -1,0 +1,5 @@
+design,host,n_sets,n_cases,n_controls,null_sd_h,mde_80_h,decidable,equivalence_reachable
+t2d,body,55,55,133,0.7542874211017552,2.112004779084914,False,False
+t2d,brain,44,44,115,0.9950840872182425,2.7862354442110786,False,False
+obesity,body,41,41,41,0.9706785216038927,2.7178998604908995,False,False
+obesity,brain,34,34,34,1.5216935553135884,4.260741954878047,False,False
