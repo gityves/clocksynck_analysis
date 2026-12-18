@@ -17803,3 +17803,25 @@ to fibroblasts (`A_mal`, 14 genes).
 purity" (R; the bulk-cell link moves from a ranking to a registered association). Fail with n >= 8: the classes do not
 rank bulk pairing beyond purity at this number of cancers (not "no link": the power at rho 0.67 is about 0.6).
 **Code.** `paper/exploratory/A522_classes_bulk/scripts/a522.py` (reads A513 outputs). Labels: R (H522.1), D (rest).
+
+## A523 (2026-12-18, lead prompt test 8; two parts, each one scoring run; **NOT BLIND**: A488 (cancer cells: own cross-half 0.250 vs companion q95 0.111; fibroblasts 0.342 vs 0.191), A489 (pseudobulk-only replication not interpretable: fibroblast control failed), A492, A498 (top 1-3 non-clock PCs leak into the clock state; set-level clock evidence survives 3 PCs), A517b; the independent-cohort inventory (`A488_cancer_outputs/inventory_independent.md`, counts only); **BLIND**: every A488 readout after PC removal and every readout of the new breast half-splits): does "clock-output genes follow the cancer cells' own clock" survive the patient-level axes, and does it replicate in independent patients?
+**Part A (PC-removal check, A488 data).** `a488.py --stage score --pcs K`: in each cancer, the top K principal components of
+patient-level non-clock expression (both halves summed, log CPM, residualised within stratum as A486, standardised) are
+projected out of every half's log expression before the clock and programme states are formed, for the programme and for
+its 200 matched companions alike (A498 E form). K = 3 primary, K = 1 sensitivity.
+- **H523.1.** Cancer cells, K = 3: pooled own (cross-half) correlation above the companions' 95th percentile. Positive
+  control: fibroblasts, K = 3, the same (if it fails, H523.1 is not interpreted).
+**Part B (independent patients, breast).** Half-split units (A486 rules: random halves of a patient's cells, >= 50 cells per
+half, >= 10 patients) built for the breast tumours outside A488 with cell-level data: Bassez 2021 (pre-treatment), Wu
+GSE176078, Pal GSE161529, Navin TNBC (author malignant labels; inferCNV where stored); patients overlapping A488 or each
+other (a401 origin-key rule) removed; host = A441-style posterior over the patient's stromal anchors (fibroblast,
+endothelial, mural), fitted on these patients. Readouts and companions as A488 (K = 0 primary, K = 3 descriptive).
+- **H523.2.** Fibroblast control: own above the companion q95 (pass required to read H523.3).
+- **H523.3.** Cancer cells: own above the companion q95.
+- **Power note (Part B, before its score).** Patients per unit after the half rules; decidable when >= 30 cancer-cell
+  patients (A488's breast had 19; its pooled own 0.250 at 387 patients over 14 cancers). Fewer: descriptive only.
+**Readings.** H523.1 pass: the A488 link is not the patient-level axis (supports moving A488 towards the main text, with Part
+B). H523.3 pass with the control: replicated in independent patients (R). Control fails again: as A489, not interpretable
+(the breast sources then fail on the programme readout itself).
+**Code.** `A488_cancer_outputs/scripts/a488.py --pcs K` (Part A); Part B: an A486 build extension for the four breast
+sources (`A488_cancer_outputs/scripts/a523_build.py`), then `a488.py` on those halves. Labels: R.
