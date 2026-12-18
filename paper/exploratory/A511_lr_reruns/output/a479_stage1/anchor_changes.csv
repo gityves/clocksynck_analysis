@@ -1,0 +1,12 @@
+run,anchor,p_C_adj,p_LR_adj,dropped_C,dropped_LR,dropped_by_C,dropped_by_LR
+ckd_kpmp,kidney:myeloid,0.1227957449846505,0.0299850074962518,True,False,stage 1,
+ckd_kpmp_cal02,kidney:myeloid,0.1227957449846505,0.0299850074962518,True,False,stage 1,
+gse266616,gut:myeloid,0.0695652173913043,0.0079960019990005,True,False,stage 1,
+heart_myocarditis,heart:neuron,0.0626353489921705,0.006663334999167,True,False,stage 1,
+heart_myocarditis_cal02,heart:neuron,0.0626353489921705,0.006663334999167,True,False,stage 1,
+ia_crohn,ileum:epithelial,0.1393303348325837,0.0106196901549225,True,False,stage 1,
+ia_crohn_cal02,ileum:epithelial,0.1393303348325837,0.0106196901549225,True,False,stage 1,
+lung_hlca_fibrotic,lung:DC,0.024287856071964,0.143236074270557,False,True,,stage 1
+lung_hlca_fibrotic,lung:EC_capillary,0.1484257871064467,0.040888646585798,True,False,stage 1,
+lung_natri_ild,lung:DC,0.0143774266712797,0.0875715988159766,False,True,,stage 1
+lung_natri_ild_cal02,lung:DC,0.0143774266712797,0.0875715988159766,False,True,,stage 1

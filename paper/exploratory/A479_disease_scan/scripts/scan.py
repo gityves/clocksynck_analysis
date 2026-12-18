@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 import sys
 import time
@@ -23,7 +24,7 @@ import warnings
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE.parent / "output"
+OUT = Path(os.environ["A479_OUT"]) if "A479_OUT" in os.environ else HERE.parent / "output"  # A511: A479_OUT=output_a511
 PAPER = HERE.parents[2]
 sys.path.insert(0, str(PAPER))
 sys.path.insert(0, str(PAPER / "common/datasets/_bulk_common"))
