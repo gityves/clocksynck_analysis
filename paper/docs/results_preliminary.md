@@ -14204,3 +14204,37 @@ cells' LR' p and on p_shared. Classes in the registered order (first that applie
 - **Reading.** The bulk-cell link stays a descriptive ranking (A401, z-scored couplings), not a registered association.
   §7's sentence that bulk pairing follows the cancer cells is proposed for removal or for "descriptively, in A401".
 <!-- src: paper/exploratory/A522_classes_bulk/output/{units,tests,signs,by_class}.csv; code scripts/a522.py -->
+
+## A523 (scored 2026-12-18; one group run, 10 min; BLIND for every readout below): the A488 link survives the patient-level expression axes (H523.1 PASS); the independent breast replication is not interpretable because its fibroblast control fails again (H523.2 FAIL, as A489)
+Pooled cross-half ("own") correlation of the A488 programme with the clock state of the other half, against 200 matched
+companion programmes (q95). Scrambled check with K = 3 (genes permuted across patients): cancer 0.079 vs q95 0.113,
+fibroblast 0.065 vs 0.096 (null, as required).
+
+| run | unit | cancers | patients | own | companion q95 | percentile | host / q95 | within / q95 |
+|---|---|---|---|---|---|---|---|---|
+| A488 (K 0, reference) | cancer | 14 | 387 | 0.250 | 0.111 | 1.00 | 0.253 / 0.231 | 0.260 / 0.120 |
+| | fibroblast | 10 | 238 | 0.342 | 0.191 | 1.00 | 0.302 / 0.291 | 0.372 / 0.213 |
+| **Part A, K 3 (primary)** | cancer | 14 | 387 | **0.240** | 0.106 | 1.00 | 0.249 / 0.207 | 0.255 / 0.109 |
+| | fibroblast | 10 | 238 | **0.328** | 0.148 | 1.00 | 0.251 / 0.247 | 0.347 / 0.163 |
+| Part A, K 1 | cancer | 14 | 387 | 0.240 | 0.104 | 1.00 | 0.261 / 0.225 | 0.248 / 0.110 |
+| | fibroblast | 10 | 238 | 0.355 | 0.165 | 1.00 | 0.305 / 0.259 | 0.397 / 0.187 |
+| **Part B, K 0 (primary)** | cancer | BRCA | 85 | 0.118 | 0.236 | 0.53 | 0.102 / 0.192 | 0.115 / 0.252 |
+| | fibroblast | BRCA | 65 | **0.190** | 0.248 | 0.82 | 0.345 / 0.270 | 0.220 / 0.283 |
+| Part B, K 3 | cancer | BRCA | 85 | 0.199 | 0.232 | 0.89 | 0.059 / 0.191 | 0.199 / 0.248 |
+| | fibroblast | BRCA | 65 | 0.115 | 0.235 | 0.60 | 0.297 / 0.224 | 0.132 / 0.279 |
+| Part B without Navin | cancer | BRCA | 58 | 0.150 | 0.257 | 0.57 | 0.187 / 0.275 | 0.152 / 0.268 |
+| | fibroblast | BRCA | 46 | 0.140 | 0.260 | 0.50 | 0.313 / 0.322 | 0.157 / 0.298 |
+
+- **H523.1 PASS.** With three non-clock expression PCs projected out of every half (programme and companions alike), cancer
+  cells keep 0.240 (A488 0.250) against a companion q95 of 0.106; the fibroblast control passes (0.328 vs 0.148). K 1: same.
+  The A488 link is not carried by the patient-level axes that leak into the clock state (A498). Label R.
+- **H523.2 FAIL; H523.3 not interpreted.** In the 85 independent breast patients with a host (134 built; host needs >= 2
+  anchor classes), the fibroblast programme does not follow the fibroblasts' own clock beyond the companions (0.190 vs
+  0.248, percentile 0.82), while the fibroblast clock does share the host (host 0.345 vs q95 0.270). By registration, the
+  cancer-cell readout (0.118 vs 0.236) is not read. Without Navin (unverifiable overlap) the same.
+- **Reading.** Two independent tries at a cell-level replication (A489 pseudobulks, A523 breast half-splits) fail on the
+  positive control, not on cancer cells: in one cancer at ~65-85 patients the programme readout does not reach its
+  companions even in fibroblasts (A488's breast alone: 19 patients; its pass is pooled over 14 cancers). A488 stays
+  pooled, PC-robust and unreplicated in independent patients: supplement-level (R), with "not replicated: positive
+  control fails in the one independent cancer available" stated.
+<!-- src: paper/exploratory/A488_cancer_outputs/output/{score,score_pc1,score_pc3,check_pc3,a523/score,a523/score_pc3,a523_noNavin/score}/tests.csv; a523/counts.csv; code scripts/a488.py --pcs, scripts/a523_build.py, scripts/a523_run.sh -->
