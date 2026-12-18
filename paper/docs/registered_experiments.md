@@ -17781,3 +17781,25 @@ need the interval).
 the measured lesion profile is too uncertain or too distorted to close it; the caveat stands as worded. Descriptive: 14 genes,
 S_full, the reverse control's e, atopic dermatitis.
 **Code.** `paper/exploratory/A521_lesion_profile/scripts/a521.py --stage power|score` (imports `a347`, `a460`). Labels: R.
+
+## A522 (2026-12-18, lead prompt test 6, registered before A513 is scored; one scoring run after A513; **NOT BLIND**: A138 H138.4 bulk pairing (10 TCGA cancers) and H138.8 (purity: per-cancer low − high D), A401 (four blind additions STAD 0.263, ESCA 0.512, LUSC 0.279, HNSC 0.259; H401.1 FAIL for the composition index; descriptive z_mal vs pairing rho 0.667 on 8 cancers; cancer-cell loudness A_mal), A423 purified couplings, A478 / A509 E3 compass couplings; **BLIND**: every A513 per-cancer reading (class, cancer-cell coupling and anchor couplings) and every relation below): do the cancer-cell classes predict bulk pairing at equal purity?
+**Units.** Cancers with an A513 reading (gate passes, >= 20 cancer-cell patients not required here) and an H138.4 / A401
+bulk pairing: expected BRCA, COAD, ESCA, KIRC, LIHC, LUAD, PRAD, STAD, THCA (HNSC and BLCA if A513 reads them). Purity: median
+TCGA ABSOLUTE purity of the cancer's primaries (`A401.../output/power/purity.csv`).
+**Readouts.** c_mal = A513 compass coupling of `tumour:epi_high` (point estimate); c_str = median A513 coupling of the
+anchors (tumour fibroblast, endothelial, mural) on their leave-one-out hosts; L = A401 D401 cancer-cell loudness relative
+to fibroblasts (`A_mal`, 14 genes).
+- **H522.1.** Spearman of c_mal with bulk pairing, partial for median purity (ranks of both residualised on the rank of
+  purity), > 0 with exact one-sided permutation p < 0.05 over cancers (all n! orders up to 10, else 100,000 draws, seed
+  522). Decidable when n >= 8 (critical rho about 0.64 at n = 8); otherwise descriptive.
+- **Forward model (descriptive, D).** Bulk pairing predicted per cancer as P_k = (p L c_mal + (1 − p) c_str) / (p L + (1 −
+  p)) (purity p, clock-mRNA weight L of cancer cells against stroma), its Spearman with the observed pairing reported; and
+  the sign of dP / dp (= sign(c_mal − c_str), weighted by L) against the H138.8 per-cancer low − high purity D for the cancers
+  with |D| >= 0.05 (PRAD +0.33, KIRC +0.19, LIHC −0.19, THCA −0.15, LUAD −0.11): D > 0 (pairing higher at low purity) is
+  predicted when c_str > c_mal. Count of agreements out of 5 reported (no test: 5 signs).
+- **Classes (descriptive).** Pairing by A513 class (coupled / detached / other).
+- **ESCA tension (descriptive).** ESCA bulk pairing 0.512 (13 pairs) against its A513 class; stated, not resolved.
+**Readings.** H522.1 pass: "cancer types whose cancer cells share the patient's time pair with the patient in bulk, at equal
+purity" (R; the bulk-cell link moves from a ranking to a registered association). Fail with n >= 8: the classes do not
+rank bulk pairing beyond purity at this number of cancers (not "no link": the power at rho 0.67 is about 0.6).
+**Code.** `paper/exploratory/A522_classes_bulk/scripts/a522.py` (reads A513 outputs). Labels: R (H522.1), D (rest).
