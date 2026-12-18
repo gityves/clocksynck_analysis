@@ -10,6 +10,7 @@ Each entry: date, question, what is on hold until it is answered, the evidence (
 - **New 2026-11-13:** results A245-A256 and what they change are summarised in `REVIEW_2026-11-10.md` §6; decisions asked there:
   the luminal A row after A224, whether to request ages (Wu 2020) and TwinsUK phenotypes (MuTHER), whether A243 is run (Q32),
   and the wording of the cancer chapter (Q24) after the synthesis in the ledger addendum of 2026-11-12.
+- **Q45** (below, new 2026-12-18): the psoriatic core-loop delay depends on the lesion's measured clock shape (A521); 14 genes robust. Wording?
 - **Q44** (below, new 2026-11-23): mechanism of lost loudness at the cell level: may we use the lab's single-cell clock / cell-cycle time-lapse data? And the abstract revision after the story audit.
 - **Q42** (below, new 2026-11-19): section 6 two-axis checks scored or closed (A328-A334b); decide S1 timed control, A333 power run, D3 remainder, cell-mechanism follow-up.
 - **Q41** (below, new 2026-11-19): Cell Article with brain death as the climax, or Cell Resource? Brain-death checks done (A325, A327, Task 2-3, B1, B4), lymphocyte bound (A326).
@@ -41,6 +42,23 @@ Each entry: date, question, what is on hold until it is answered, the evidence (
 - **Phase 8** (naming, scorecard, figure regeneration, hardening, tutorials, METHOD/CHANGELOG update): PI.
 - **Closed 2026-11-01:** Q21, Q22, A136 (registered). **Closed 2026-10-31:** Q8, Q13, Q16, Q17, Q18, Q19, Q20, and the
   A121 and A135 placements.
+
+### Q45 (2026-12-18): the psoriatic core-loop delay depends on the lesion's measured clock shape (A521)
+**Finding.** A521 measured the psoriatic lesion's own clock-gene amplitude profile untimed (loadings on the paired
+non-lesional state, 465 pairs). Its distortion is mild (core ellipticity 0.27, below A460's 0.42 tipping value), but:
+- read with that profile (non-lesional skin on the global waveform, the registered H521.2), the core delay reverses
+  (+0.92 h). Non-lesional and atopic skin share most of the distortion, so this read mixes "skin vs GTEx" with "lesion vs
+  skin";
+- post hoc, each arm on its own measured profile: core -0.12 h (S_amp, n.s.) or -0.47 h (S_full), the same as atopic
+  lesions (-0.11 / -0.40 h); on a shared skin profile the core delay stays (-0.68 to -1.03 h);
+- on 14 genes the delay holds under every read (-0.96 to -1.53 h) and stays 0.8-1.3 h beyond atopic lesions.
+**Question.** The abstract says "its lesions run 1 to 1.5 h late ... more than atopic lesions", and §5 / Figure 5g use
+"about 1 h (core loop)". Proposed wording: lead with the 14-gene delay ("about 1.5 h late, more than atopic lesions"); state
+the core loop as "late under a shared skin clock shape (0.7-1.0 h), not resolved from atopic lesions once the lesion's own
+measured shape is used". Or keep A460's user decision (2026-12-03) and report A521 as a caveat. Which?
+**On hold.** Any change to the psoriasis wording in the storyline, abstract or Figure 5 (not changed by the agent).
+Nothing else is paused. Evidence: results_preliminary A521 (`src` there), A460 stage 2, A347, A518 (composition: the
+delay is not a mixture).
 
 ### Q44 (2026-11-23): a cell-level mechanism for lost loudness, and the revised abstract
 **Question.**

@@ -14091,3 +14091,45 @@ GSE39445 living whole blood every ~3 h, sleep extension (primary; 221 samples, 2
   covaries with them for other reasons: the retained share is a lower bound on composition-free rhythm. Marker scores, not
   counts; arrays; sleep protocols, not free-living conditions.
 <!-- src: paper/exploratory/A520_blood_composition/output/{scores,summary,clock_genes,time_from_scores}.csv, genes.csv.gz; code scripts/a520.py -->
+
+## A521 (scored 2026-12-18; one run after the power note, plus a post hoc read; BLIND for the lesion profile and every offset read with it): the lesion's measured amplitude profile is mildly distorted (core ellipticity 0.27, 90 % 0.21-0.34, below the 0.42 tipping value: H521.1 PASS), but re-reading lesions with it reverses the core-loop delay (+0.92 h: H521.2 FAIL); non-lesional skin shares most of the distortion, and with each arm read on its own measured profile the core delay shrinks to -0.12 to -0.47 h, at the atopic level; the 14-gene delay holds (-1.17 h)
+A347 series (psoriasis 9 / 465 pairs; AD descriptive). Per-gene loadings of lesional expression on the paired non-lesional
+state (errors-in-variables corrected), pooled over series; reverse control = non-lesional genes on the lesional state. The
+reverse phases match the global acrophases (agreement 0.65 core, 0.69 on 14 genes; conjugate -0.21 / -0.24), so the
+measurement recovers the clock's shape.
+
+| | psoriasis core | psoriasis 14 genes | AD core | AD 14 genes |
+|---|---|---|---|---|
+| ellipticity of the lesion profile, S_amp (90 %) | **0.273 (0.206-0.340)** | 0.177 (0.143-0.221) | 0.078 | 0.053 |
+| ellipticity of the reverse (non-lesional) profile | 0.032 | 0.031 | 0.103 | 0.062 |
+| offset, global waveform (A347) | -0.958 (p < 1e-3) | -1.507 | -0.205 (0.086) | -0.256 (0.025) |
+| **lesions on measured S_amp, non-lesional on global (H521.2)** | **+0.915 (p 1.0)** | -0.964 (< 1e-3) | +0.854 (1.0) | +0.007 (0.51) |
+| lesions on measured S_full, non-lesional on global | -0.525 (0.001) | -1.287 (< 1e-3) | -0.090 (0.30) | -0.232 (0.038) |
+
+- **H521.1 PASS; H521.2 FAIL.** The registered readings cover "both pass" and "H521.1 fails"; this mixed outcome is not
+  covered, so no registered wording applies.
+- **What the profiles show.** Lesional and non-lesional skin depart from the GTEx global waveform in the same way: the
+  BMAL1 arm is weaker and the PER3 / DBP / TEF / CIART arm stronger (core relative amplitudes: ARNTL 0.25 lesional, 0.34
+  non-lesional, 0.61 global; CIART 0.59, 0.55, 0.33; NR1D2 0.30, 0.20, 0.15). AD lesions show the same pattern (ARNTL
+  0.38, CIART 0.50). H521.2 reads lesions with the measured skin-like profile but non-lesional skin with the global one,
+  so it reads a skin-against-GTEx difference as a lesion effect: AD moves by the same +1.06 h as psoriasis (+1.87 h).
+- *Post hoc (E; `a521.py --stage posthoc`, chosen after seeing H521.2): each arm read on its own measured profile.*
+
+| read | psoriasis core | psoriasis 14 | AD core | AD 14 |
+|---|---|---|---|---|
+| each on its own measured profile, S_amp | -0.118 (p 0.29) | -1.168 (< 1e-3) | -0.112 (0.32) | -0.276 (0.021) |
+| each on its own measured profile, S_full | -0.466 (0.001) | -1.175 (< 1e-3) | -0.396 (0.009) | -0.418 (0.001) |
+| both on the non-lesional measured profile, S_amp | -1.026 (< 1e-3) | -1.529 (< 1e-3) | -0.205 (0.19) | -0.253 (0.028) |
+| both on the non-lesional measured profile, S_full | -0.682 (< 1e-3) | -1.162 (< 1e-3) | -0.293 (0.059) | -0.278 (0.028) |
+
+- **Reading (E, for the PI).** On 14 genes the psoriatic delay is robust to every profile read here (-0.96 to -1.53 h) and
+  stays 0.8-1.3 h beyond AD. On the core loop the delay depends on the lesion's own profile. With a shared skin profile it
+  stays (-0.68 to -1.03 h). With the lesion's measured profile it falls to -0.12 h (S_amp, not significant) or -0.47 h
+  (S_full), the same as AD (-0.11 / -0.40 h). The measured lesion profile differs from non-lesional skin mainly in the
+  BMAL1-arm genes (ARNTL, NPAS2 lower) and NR1D2 / TEF higher: a lesion-specific change of the clock's shape on the core
+  loop. The core-loop "about 1 h" and "more than atopic lesions on the core loop" are therefore not robust to the
+  lesion's measured shape. The 14-gene statements are. PI question Q45.
+- **Limits.** The measured loadings carry estimation noise that inflates small amplitudes (both arms alike); profiles are
+  pooled over series; S_full phases come from the same pairs whose offset is read (the common rotation is removed by
+  `normalised`, gene-specific phase differences are not).
+<!-- src: paper/exploratory/A521_lesion_profile/output/{power.csv,score/tests.csv,score/profiles.csv,score/verdicts.csv,score/posthoc_own_profiles.csv}; code scripts/a521.py -->

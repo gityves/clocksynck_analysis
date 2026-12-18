@@ -1,0 +1,17 @@
+disease,readout,profile,read,offset_h,p_delay
+psoriasis,core,S_amp,each own,-0.11829517848316647,0.2898550724637681
+psoriasis,core,S_amp,both non-lesional profile,-1.0255486382866938,0.0004997501249375312
+psoriasis,core,S_full,each own,-0.4663319571607685,0.0009995002498750624
+psoriasis,core,S_full,both non-lesional profile,-0.6820312652339277,0.0004997501249375312
+psoriasis,14,S_amp,each own,-1.168239147900212,0.0004997501249375312
+psoriasis,14,S_amp,both non-lesional profile,-1.5288576352926746,0.0004997501249375312
+psoriasis,14,S_full,each own,-1.174629881980051,0.0004997501249375312
+psoriasis,14,S_full,both non-lesional profile,-1.1622605471208083,0.0004997501249375312
+atopic_dermatitis,core,S_amp,each own,-0.11186817846908025,0.32233883058470764
+atopic_dermatitis,core,S_amp,both non-lesional profile,-0.20456456067357803,0.18640679660169915
+atopic_dermatitis,core,S_full,each own,-0.395720187335695,0.008995502248875561
+atopic_dermatitis,core,S_full,both non-lesional profile,-0.29312124815664653,0.05897051474262868
+atopic_dermatitis,14,S_amp,each own,-0.27594638795741955,0.02148925537231384
+atopic_dermatitis,14,S_amp,both non-lesional profile,-0.25311118927737314,0.02798600699650175
+atopic_dermatitis,14,S_full,each own,-0.41816062505852647,0.0014992503748125937
+atopic_dermatitis,14,S_full,both non-lesional profile,-0.27817147220436783,0.02798600699650175

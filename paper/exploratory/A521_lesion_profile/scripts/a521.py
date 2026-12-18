@@ -152,12 +152,39 @@ def score():
     print(R.round(3).T.to_string(), "\nH521.1", h1, "H521.2", h2)
 
 
+def posthoc():
+    """Post hoc (E): each arm read with its own measured profile (lesions: lesional genes on the non-lesional state;
+    non-lesional skin: the reverse measurement), S_amp and S_full; same weights and swaps as the score stage."""
+    b = A.builder()
+    rows = []
+    for d, dis in enumerate(A.DISEASES):
+        data = A.pairs_all(dis, b)
+        sizes = {k: len(v[0]) for k, v in data.items()}
+        rng = np.random.default_rng([521, 2, d])
+        F = {k: rng.random((N_SWAP, m)) < 0.5 for k, m in sizes.items()}
+        Fid = {k: np.zeros((1, m), bool) for k, m in sizes.items()}
+        for ro, base in READOUTS.items():
+            w = A.weights_of(data, base, d, ro, 1000)
+            les = measured_waveforms(base, profile(data, base))
+            non = measured_waveforms(base, profile(data, base, reverse=True))
+            for j, kind in enumerate(("S_amp", "S_full")):
+                for label, (wc, wr) in (("each own", (les[j], non[j])), ("both non-lesional profile", (non[j], non[j]))):
+                    pr = {k: E.diff_pairs(*data[k], wc, wr) for k in data}
+                    o = A.offsets(pr, w, Fid)[0]
+                    rows.append(dict(disease=dis, readout=ro, profile=kind, read=label, offset_h=o,
+                                     p_delay=ST.perm_p(A.offsets(pr, w, F), o, "less", tie=0.0)))
+            print(dis, ro, flush=True)
+    R = pd.DataFrame(rows)
+    R.to_csv(OUT / "score" / "posthoc_own_profiles.csv", index=False)
+    print(R.round(3).to_string(index=False))
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", choices=["power", "score"], required=True)
+    ap.add_argument("--stage", choices=["power", "score", "posthoc"], required=True)
     a = ap.parse_args()
     limit_threads()
-    power() if a.stage == "power" else score()
+    {"power": power, "score": score, "posthoc": posthoc}[a.stage]()
 
 
 if __name__ == "__main__":
