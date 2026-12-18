@@ -17738,3 +17738,23 @@ H519.1 is decidable when MDE <= 1.0 h; the equivalence is reachable when 1.645 S
 p, Fisher-Lee per arm, balance).
 **Code.** `paper/exploratory/A519_external_alignment/scripts/a519.py --stage power|score` (imports `compute_a234` and
 `matched_label`). Labels: R.
+
+## A520 (2026-12-18, lead prompt test 11, condition met: §2 states "its time signal is diurnal cell composition"; descriptive, one run; **NOT BLIND**: archive A32 (marker-score rhythms in this series) and A35 (the blood clock reads clock time), A376 (post-mortem blood: little time in either layer); **BLIND**: every composition-adjusted rhythm): how much of living blood's time-of-day signal is leukocyte composition?
+**Data.** GSE39445 (Moller-Levet 2013; `datasets/blood_timed_gse39445`, `gene_matrix(alias=True)`): living whole blood
+every ~3 h, 26 subjects x 2 sleep protocols; primary: the sleep-extension protocol (control); restriction descriptive.
+Expression log2, centred within block (subject x protocol).
+**Composition scores (fixed now).** Mean of within-block-centred, gene-standardised log2 over the markers present:
+neutrophil FCGR3B, CXCR2, CSF3R, FPR1, MNDA; monocyte CD14, LYZ, CSF1R, FCN1, VCAN; T cell CD3E, CD3D, CD2, LCK, CD28;
+B cell MS4A1, CD79A, CD19, CD22; NK GNLY, NKG7, KLRD1, PRF1, KLRF1; eosinophil CLC, IL5RA, CCR3, SIGLEC8.
+**Readouts.** Cosinor (cos, sin of clock time, block intercepts) per gene: amplitude, acrophase, F-test p (BH over genes).
+(1) Rhythm of each composition score. (2) Time genes: BH q < 0.05 in the primary protocol. For each, amplitude after the
+six scores are regressed out within block (scores and gene residualised on block intercepts; gene regressed on scores; cosinor
+on the residual): retained share = amplitude_adjusted / amplitude_raw. Summaries: median retained share over the time
+genes, over the top 200, and per clock gene (14). (3) R^2 of clock time (cos, sin) on the six scores (how much clock time
+composition alone predicts).
+**Pre-specified wording.** Median retained share over the time genes <= 0.5: "most of living blood's time-of-day signal is
+carried by leukocyte composition" (the §2 sentence may stay, D). > 0.5: "composition carries part of it" (the sentence is
+proposed for change). Clock genes reported separately (their retained share says whether blood has a composition-free clock
+signal). Limit (registered): composition rhythms are themselves circadian, so regressing them out also removes any gene
+rhythm that covaries with them for other reasons; the retained share is a lower bound on composition-free rhythm.
+**Code.** `paper/exploratory/A520_blood_composition/scripts/a520.py`; `output/`. Labels: D.
