@@ -1266,4 +1266,5 @@ Per the registered reading, c stays reported without intervals (ranks, Δc, d*).
 - **Possible next tests (not registered; the arc-vs-circle check is done, post hoc E 2):**
   repeat A498 within a differentiation-matched subset; a timed dataset (Liang 2026 mouse 4T1, GEO) where the
   phase spread is known.
+- **Update 2026-12-18 (A517b, registered, R):** genes whose healthy phase lies on the imprecise axis (2.8 / 14.8 h; 438 GTEx-rhythmic genes) follow the cancer cells' clock state with the sign of their healthy phase (strength-weighted agreement 0.22, sign-flip null p 1e-4; 2.8 h genes at 2.9 h, 14.8 h genes at 17.4 h). A one-axis artefact cannot do this: the cancer-cell covariance turns like a clock. The 'precise-axis only' rescore asked above is no longer needed for that question.
 - **Nothing is paused.**
