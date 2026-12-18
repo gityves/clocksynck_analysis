@@ -13966,3 +13966,29 @@ NOT BLIND to the A498 screens and post hoc E / E2; BLIND for the agreement on an
   14-15 h in healthy tissues with opposite loadings on it; genes rhythmic in one or two tissues carry noisy healthy
   phases. Label R (E for the half-window split).
 <!-- src: paper/exploratory/A517_orthogonal_followers/output/{power.csv,broad/power.csv,broad/tests.csv,broad/split_by_centre.csv,broad/genes_score_pc3.csv,broad/genes_score_pc1.csv}; code scripts/a517.py -->
+
+## A514 and A515 power notes (2026-12-18; swap / permutation nulls only, no estimate computed): neither the tumour-stroma split (H514.1, H514.2) nor the GC-deficit trend (H515.1) is decidable; not scored
+Genome-wide pseudobulks of the 34 A387 cohorts rebuilt from cells (`A514_tumour_stroma_split/scripts/{tables,build_tables}.py`;
+34 / 34 equal `a387.cohort_table` on rows, the 14 clock-gene counts, cells and depth; pooled on the 10,723 genes present in
+every cohort). Paired moments (`clocksync.moments.paired_contrast`), host = adjacent-normal endothelium + mural (fibroblast
+pair) or fibroblasts + mural (endothelial pair), 2,000 within-patient swaps.
+
+| pair | patients (both arms, host) | volume null SD | MDE (2.49 SD) | needed | log psi 90 % half-width | needed |
+|---|---|---|---|---|---|---|
+| tumour vs normal fibroblast (primary) | 57 | 0.337 | 0.838 | 0.446 | 0.485 | < 0.203 |
+| tumour vs normal endothelium | 73 | 0.231 | 0.576 | 0.446 | 0.732 | < 0.203 |
+
+- **H514.1 and H514.2: not decidable** (registered rule). The paired split asks more of the data than A387's loudness: only
+  patients with both fibroblast arms and a normal endothelial or mural host enter (57), and each arm's own noise is read
+  separately. Even the full A387 loss (0.80, log z2 -0.446) would be found with power below 80 %.
+- **H515.1: not decidable.** Permutation SD of the paired volume trend 0.303 (MDE 0.754 against 0.446) on all 57
+  fibroblast-pair patients (the patients with a deficit are a subset, so the true MDE is at least this). The null depends
+  only on the patients and strata, so it was computed with a random exposure; no deficit was read
+  (`a515_power.py`).
+- **Reading.** Whether the tumour stroma is quieter by a lost drive or by added own noise stays open, and so does its link
+  with the GC deficit. The §6 wording "at lower volume" rests on A387 (loudness 0.80, 0.63-0.98) and the A478 p51 compass
+  reading; the oscillator-frame split is not available for the tumour.
+- **Code added to clocksync (reusable):** `moments.paired_contrast` (two compartments of the same donors, within-donor swap
+  null; exposure trend with the exposure permuted among the donors read, fixed 2026-12-18 so that an exposure given for a
+  subset of donors works).
+<!-- src: paper/exploratory/A514_tumour_stroma_split/output/{power.csv,a515/power.csv,tables/check.csv} -->

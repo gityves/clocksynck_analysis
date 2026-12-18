@@ -26,9 +26,13 @@ GENES = list(CLOCK_GENES)
 PB_COLUMNS = ["donor", "compartment", "stratum", "n_cells", "depth"] + GENES
 
 
-def standard(pb: pd.DataFrame, extra=()) -> pd.DataFrame:
-    """Standard column order (optional columns only if present), sorted by donor and compartment."""
+def standard(pb: pd.DataFrame, extra=(), genome: bool = False) -> pd.DataFrame:
+    """Standard column order (optional columns only if present), sorted by donor and compartment. `genome`: also keep
+    every other gene column (genome-wide tables, missing counts 0)."""
     cols = [c for c in PB_COLUMNS if c in pb] + [c for c in extra if c in pb]
+    if genome:
+        cols += [c for c in pb.columns if c not in cols]
+        pb = pb.fillna({c: 0 for c in cols[len(PB_COLUMNS):]})
     return pb[cols].sort_values(["donor", "compartment"]).reset_index(drop=True)
 
 
@@ -43,6 +47,20 @@ def clock_adata(X, symbols, depth, obs: pd.DataFrame, genes=GENES) -> ad.AnnData
     obs["depth"] = np.asarray(depth, float)
     obs.index = obs.index.astype(str)
     return ad.AnnData(X.astype(np.float64), obs=obs, var=pd.DataFrame(index=[canonical(g) for g in genes]))
+
+
+def genome_adata(X, symbols, depth, obs: pd.DataFrame) -> ad.AnnData:
+    """Cells x all-genes AnnData (sparse) from a cells x all-genes count matrix: symbols canonicalised
+    (`clocksync.genes.canonical`), aliases and duplicated symbols summed, `depth` as in `clock_adata`. The genome-wide
+    counterpart of `clock_adata`, for builders called with `genes="all"`."""
+    sym = pd.Index([canonical(g) for g in np.asarray(symbols).astype(str)])
+    codes, uniq = sym.factorize()
+    X = sp.csr_matrix(X)
+    M = sp.csr_matrix((np.ones(len(codes)), (np.arange(len(codes)), codes)), shape=(len(codes), len(uniq)))
+    obs = obs.copy()
+    obs["depth"] = np.asarray(depth, float)
+    obs.index = obs.index.astype(str)
+    return ad.AnnData((X @ M).astype(np.float64).tocsr(), obs=obs, var=pd.DataFrame(index=uniq))
 
 
 def read_legacy(path, donor="donor_id", compartment="cell_type", extra=()) -> pd.DataFrame:

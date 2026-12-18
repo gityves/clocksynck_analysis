@@ -31,13 +31,14 @@ from __future__ import annotations
 import sys
 from pathlib import Path
 
+import numpy as np
 import pandas as pd
 
 HERE = Path(__file__).resolve()
 sys.path[:0] = [str(HERE.parents[1]), str(Path(__file__).resolve().parents[3])]
 import clocksync as cs  # noqa: E402
 from common.paths import DATA  # noqa: E402
-from natexp_common import GENES, clock_adata, compare, standard, sum_tables  # noqa: E402
+from natexp_common import GENES, clock_adata, compare, genome_adata, standard, sum_tables  # noqa: E402
 
 from cancer_common import studies as S  # noqa: E402
 
@@ -84,11 +85,17 @@ def donor_table(pb: pd.DataFrame, study: str, cancer: str) -> pd.DataFrame:
 
 
 def build(study: str, cnv: bool = True, donors: list | None = None, where: str | None = None,
-          calls: pd.Series | None = None, compartment_rule: bool = True) -> tuple[pd.DataFrame, pd.DataFrame]:
+          calls: pd.Series | None = None, compartment_rule: bool = True, genes: str = "clock",
+          compartments: list | None = None) -> tuple[pd.DataFrame, pd.DataFrame]:
     """(pseudobulk, donors) of one cohort from the counts. `cnv`: split the tumour epithelium by the stored copy-number
     calls (`calls=` to pass others, e.g. `studies.calls(study)` indexed by (sample, barcode)); `donors`: restrict to
     these patients (checks); `where`: GEO only, 'obs_column=value' subset (sensitivity analyses);
-    `compartment_rule=False` skips the cohort-level rule on compartments (meaningless on a slice of patients)."""
+    `compartment_rule=False` skips the cohort-level rule on compartments (meaningless on a slice of patients).
+    `genes="all"`: genome-wide pseudobulks (canonical symbols, duplicates summed; depth is the same library size as
+    the clock table, so the 14 clock columns equal those of `genes="clock"` up to duplicated symbols).
+    `compartments`: only cells of these labels are summed (needs `compartment_rule=False`: the rule counts them all);
+    keeps genome-wide tables of a few compartments small."""
+    assert genes in ("clock", "all") and (compartments is None or not compartment_rule)
     us, cancer = S.units(study, where)
     if donors is not None:
         us = [u for u in us if u[1] in set(donors)]
@@ -100,11 +107,17 @@ def build(study: str, cnv: bool = True, donors: list | None = None, where: str |
         X, _genes, umi, comp, barcodes, sym = load()
         lab = _labels(comp, kind, sample, barcodes, calls if cnv else None)
         obs = pd.DataFrame({"donor": patient, "compartment": lab}, index=pd.Index(barcodes).astype(str))
-        t = cs.pseudobulk(clock_adata(X, sym, umi, obs), donor="donor", compartment="compartment", depth="depth",
+        if compartments is not None:
+            k = np.flatnonzero(np.isin(lab, list(compartments)))
+            if not len(k):
+                continue
+            X, umi, obs = X[k], np.asarray(umi)[k], obs.iloc[k]
+        ad_ = genome_adata(X, sym, umi, obs) if genes == "all" else clock_adata(X, sym, umi, obs)
+        t = cs.pseudobulk(ad_, donor="donor", compartment="compartment", depth="depth", genes=genes,
                           min_cells=1)
         parts.append(t.assign(stratum=chem))
     pb = _filter(sum_tables(parts, keys=("donor", "compartment", "stratum")), compartment_rule)
-    return standard(pb), donor_table(pb, study, cancer)
+    return standard(pb, genome=genes == "all"), donor_table(pb, study, cancer)
 
 
 def _read_legacy(study: str, cnv: bool) -> pd.DataFrame:
