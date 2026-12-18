@@ -13937,3 +13937,32 @@ at these sample sizes (post hoc reading).
   cells). The reading of the 7 runs above is the A478 reading. Labels: C (audit); the 14 threshold flips and the
   reading of any flip are E.
 <!-- src: paper/exploratory/A510_stage1_lr/output/{runs.csv,flips.csv,anchor_changes.csv,detached_changes.csv,detached_changes_a509.csv,checks.csv,*/stage1.csv,*/meta.json,*/a502_check.csv}; A478 output/*/{pattern.csv,anchors.csv,reading.csv}, output_a509/*/reading.csv -->
+
+## A517 and A517b (scored 2026-12-18; one run each on the stored A498 per-gene estimates, seconds): genes whose healthy phase lies on the projection's imprecise axis follow the cancer cells' clock with their own healthy sign (H517b.1 PASS); with the A488 programme alone the test was not decidable (A517)
+NOT BLIND to the A498 screens and post hoc E / E2; BLIND for the agreement on any phase-defined gene subset.
+- **A517 (programme genes): not decidable, not scored.** 6 programme genes have a healthy phase within +-1.5 h of 2.8 or
+  14.8 h (41 near 8.8 / 20.8 h): null SD 0.276, MDE 0.688 against the 0.248 needed (`output/power.csv`). Clock outputs
+  shared across tissues sit near the precise axis, which is why the projection is anisotropic.
+- **A517b (every GTEx-rhythmic gene, registered after the A517 power note only).** Strength-weighted agreement of the
+  follower phase with the healthy phase; null: healthy phase shifted by 12 h at random per gene (10,000 draws).
+
+| run | set | genes | A | null SD | p |
+|---|---|---|---|---|---|
+| minus 3 PCs (primary) | O (2.8 / 14.8 h) | 438 | **0.220** | 0.048 | 0.0001 |
+| minus 3 PCs | P (8.8 / 20.8 h; positive control) | 1,221 | 0.059 | 0.016 | 0.0003 |
+| minus 1 PC | O | 438 | 0.246 | 0.047 | 0.0001 |
+| minus 1 PC | P | 1,221 | 0.067 | 0.017 | 0.0003 |
+
+- **H517b.1 PASS, P517b PASS** (power: MDE 0.120 for O, decidable at the optimistic value 0.248, not at the pessimistic
+  0.065). Reading (registered): genes on the axis the 14-gene projection reads worst, and where non-clock leakage lands
+  (A498 E2), follow the cancer cells' clock state with the sign of their healthy phase. A one-axis artefact is symmetric
+  under the sign flip and cannot do this: the cancer-cell covariance turns like a clock, supporting the A441 coherence as a
+  clock (§7).
+- *Post hoc (E), per half-window (`split_by_centre.csv`, minus 3 PCs):* genes at 2.8 h follow at 2.9 h (201 genes, A
+  0.277), genes at 14.8 h at 17.4 h (237, A 0.163): both signs agree, as a turning clock requires. Minus 1 PC: 4.9 h and
+  15.1 h (A 0.187 and 0.303). The precise-axis agreement is lower (0.05-0.06 after 3 PCs), the reverse of what the
+  projection's precision alone predicts; not explained here.
+- **Limit.** The null excludes an axial artefact, not a non-clock programme whose genes happen to peak at 2-3 h and at
+  14-15 h in healthy tissues with opposite loadings on it; genes rhythmic in one or two tissues carry noisy healthy
+  phases. Label R (E for the half-window split).
+<!-- src: paper/exploratory/A517_orthogonal_followers/output/{power.csv,broad/power.csv,broad/tests.csv,broad/split_by_centre.csv,broad/genes_score_pc3.csv,broad/genes_score_pc1.csv}; code scripts/a517.py -->
