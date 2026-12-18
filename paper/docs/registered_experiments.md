@@ -17470,3 +17470,23 @@ contrast-level body summary (shared rhythm) for e1 and the arrangement D_rho and
 for runs where it does not, to the code changes since A478 (A504a, A507, A509). Stop and ask (PI_QUESTIONS.md) if the
 intensive-care shared rhythm is no longer "quieter" (sign or call), if the brain-death arrangement changes direction, or
 if the IBD rectum or any A479 primary changes its word. Labels: C (audit); any reading of a change is E.
+
+## A512 (2026-12-18, lead prompt `prompts/missing_analyses_2026-12-18.md` test 16, storyline 2026-12-18 test 16; audit, not a hypothesis; NOT BLIND: every A403 / A403c / A426 / A427 P5 statistic was seen): A403, A403c and A426 after the lung de-duplication
+**Rationale.** The RP erratum of 2026-12-01 ("Not rerun, affected") found 14 copies in A403's LUAD unit (5 Kim, Wu P9 / P28,
+7 HTA8) and A426 R1 candidates that are LuCA copies of patients A403 scored (Wu LUSC; eligible units P1, P4, P18, P25, P41).
+The storyline's S6 per-cancer hot / cold forest (descriptive after the registered pooled FAIL) needs the de-duplicated numbers.
+**Design.** The scripts unchanged except: (1) the pool is `a401.pool_sources` with the fixed `a401.dedup` (as every
+post-erratum A401 run); the two pool-size asserts of `a403_a405_score.py` (574 loud patients, 51 slim sources) are replaced
+by a check that the pool differs from the pre-erratum one by de-duplication removals only (`pool/pool_diff.csv`); (2) A426
+replication candidates whose `a401.origin_key` equals that of an A403 patient are not eligible (the same rule as the A401
+pool; the A426 id rule for non-lung sources unchanged); (3) every output goes to new folders (`score_a403_a405_a512/`,
+`a403c_a512/`, `a426_a512/`; caches rebuilt there, the pre-erratum ones untouched). Same seeds, settings, companions
+(200 matched + 200 narrow responsive pseudo-hosts), permutations (A403 10,000 shuffles; A426 10,000) and covariates.
+A404 / A405 run in the same script and are reported beside (not part of the storyline). A427 P5 (colder-louder pooled
+across A403c and A426) is recomputed from the new per-cancer inputs with the A427 code.
+**Outputs.** `A512/compare.csv`: before / after for H403.1 (slope, p, Holm, companion q05 both families), H403.2, the
+A403 per-cancer slopes, A403c phase-free slope and per-cancer slopes, H426.1 (slope, p, companion q05) and its per-cancer
+rows, A427 P5 pooled (estimate, interval, I^2), patient counts per cancer.
+**Decision (audit).** If no registered verdict changes (H403.1 FAIL, H403.2 FAIL, H426.1 FAIL, P5 "bounded absent"),
+the S6 forest is drawn from the post-erratum per-cancer rows. A verdict that changes is reported to the user before any
+text changes (stop and ask). Labels: C (audit); the forest stays D.
