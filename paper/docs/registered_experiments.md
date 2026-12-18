@@ -17661,3 +17661,12 @@ covariance turns like a clock, beyond a one-axis artefact (supports A441 coheren
 the pessimistic value): a one-axis artefact is not excluded and the follower evidence rests on the precise axis. Fail
 without that power: not decided.
 **Code.** `paper/exploratory/A517_orthogonal_followers/scripts/a517.py`; `output/`. Labels: R.
+
+## A517b (2026-12-18, follow-up of A517 after its power note only; **SEEN**: A517 `output/power.csv` (6 programme genes in O, 41 in P; MDE 0.69 against 0.248: H517.1 not decidable, not scored), counts and null SDs of the broad set below; no agreement on any real gene set has been computed): the A517 test on every GTEx-rhythmic gene
+**Change from A517 (only this).** Genes: every gene of the A100 table (rhythmic in >= 1 of the 12 GTEx tissues; healthy
+phase = circular mean of its tissue acrophases), clock genes excluded, with an A498 pooled estimate. Power (from
+`output/broad/power.csv`): O 438 genes, null SD 0.048, MDE 0.120 (pc3); P 1,221 genes, MDE 0.041. Decidable at the
+optimistic value (0.248), not powered for the pessimistic one (0.065). Genes rhythmic in one or two tissues carry noisier
+healthy phases, which lowers the expected A; this is accepted.
+**Hypotheses, null, readings:** as A517 (H517b.1 on O, P517b on P, pc3 primary, pc1 sensitivity). A fail is "not shown"
+(power only for the optimistic value), never "one axis".
