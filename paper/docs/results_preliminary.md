@@ -13892,3 +13892,48 @@ BLCA and HNSC fail it (anchors-only gate, A504a), so they have no reading.
 shape-limited, and the single detached call (STAD, E3 only) has a reference-shaped clock (capture 1.000) with a volume
 indistinguishable from 0. Whether low point captures (BRCA, PAAD, CESC, LIHC) reflect a rewired clock is not decided
 at these sample sizes (post hoc reading).
+
+## A510 (scored 2026-12-18; audit, no hypothesis test; one run of `A510_stage1_lr/scripts/a510.py`, 75 runs, about 40 min on 4 lanes): the switch of compass stage 1 from signed C to LR' changes 32 of 666 stage-1 calls, the anchor set of 7 runs and one detached call
+- **Captures and checks (all passed before anything was read).** 75 of the 80 A478 compass folders were captured at the
+  stage-1 call (paper mode, seed 0); the other five are the three `_cal02` companions (their A478 `pattern.csv` equals the
+  base run's, max |C difference| 0), `e6_brain_death_serial_stream` (same C and compartments as `e6_brain_death` on the shared
+  rows) and `p52_pool` (a pool, no run): they follow their base runs. The captured compartments and donor counts equal A478
+  `pattern.csv` in all 75. On the fetal rows (`e2b_fetal`, `fetal_adrenal`) LR', p_gene, p_shape (A502 seed convention) and
+  the recomputed C and p_C equal A502 / A478 to 8e-17 (`output/*/a502_check.csv`). The anchor drop and A472 check,
+  emulated with the A478 C pattern, reproduce each run's A478 final anchors in all 71 runs that have anchors; `_detached`
+  on the A478 pattern reproduces the A478 detached column in all 70 runs that have one (`output/checks.csv`).
+- **Stage 1 (`output/runs.csv`, `flips.csv`).** 666 compartments in 75 runs; clock-shaped by C 519, by LR' 521; both 504.
+  Flips: 15 C only, 17 LR' only (32, 4.8 %; 23 of the 75 runs have at least one; 16 of the 32 are initial anchors).
+  14 of the 32 flips have an adjusted p between 0.04 and 0.06 under C or LR'. Per run: C only: c4 colon C-DC (lymphatic_EC
+  0.023 -> 0.093, secretory 0.006 -> 0.305), e1 Whole Blood (0.019 -> 0.093), e2a IBD rectum myeloid (0.002 -> 0.170), e2a
+  breast plasma (0.025 -> 0.174), e2b liver (0.030 -> 0.055; A502, seed 502, gave 0.063), e3 PAAD malignant (0.049 ->
+  0.059), e6 Whole Blood (0.031 -> 0.438), p23 heart mast cell (0.009 -> 0.103), p23 lung lymphocytes (0.025 -> 0.064),
+  p53b COAD T_NK (0.041 -> 0.525) and myeloid (0.019 -> 0.238), p53b LIHC myeloid (0.042 -> 0.123), p53b LUAD T_NK
+  (0.025 -> 0.323), p53b PRAD myeloid (0.047 -> 0.062). LR' only: c4 colon R-DC secretory (0.070 -> 0.020), e3 BRCA
+  malignant (0.051 -> 0.011), e3 PRAD malignant (0.133 -> 0.013), e3 STAD mural (0.210 -> 0.003), p23 colon colonocyte,
+  enterocyte, transit amplifying (all 0.053 -> 0.011-0.015), p23 heart atrial myocyte (0.053 -> 0.017), p23 liver
+  lymphocytes (0.312 -> 0.013), p53b BRCA malignant (0.117 -> 0.024), CESC T_NK (0.174 -> 0.047), PRAD malignant (0.204 ->
+  0.019), STAD malignant (0.055 -> 0.049) and mural (0.347 -> 0.004), THCA endothelial, malignant, mural (0.053 / 0.062 /
+  0.053 -> 0.0035). Every value is in `output/flips.csv` (C and LR' adjusted p, p_gene, p_shape). No biological reading
+  of a flip is made (post hoc).
+- **Anchors whose drop status changes (`output/anchor_changes.csv`; 10 anchors in 7 runs).** Dropped by LR' (stage 1) and
+  kept in A478: c4 colon C-DC lymphatic_EC and secretory; e1 Whole Blood; e2a IBD rectum myeloid; e6 Whole Blood; p23 heart
+  mast cell. Kept by LR' and dropped in A478: c4 colon R-DC secretory; p23 colon enterocyte and transit amplifying; p23 heart
+  atrial myocyte. In every case the anchors left are at least 3.
+- **Runs whose anchor set changes (need a full compass rerun; listed, not rerun).** c4_colon_C-DC (8 -> 6 anchors),
+  c4_colon_R-DC (4 -> 5), e1_icu_timed (15 -> 14: Whole Blood out; the `_cal02` companion follows), e2a_ibd_rectum (5 -> 4),
+  e6_brain_death (12 -> 11: Whole Blood out; `e6_brain_death_serial_stream` follows), p23_colon (3 -> 5; the A478 set
+  was absorptive, epithelial cell, goblet; the rotation check also differs: colonocyte and fibroblast dropped), p23_heart
+  (20 -> 20: atrial myocyte in, mast cell out). Their gate, coupling, offsets and every later stage depend on the anchors:
+  whether a gate verdict changes is not decided here. The other 68 runs keep their anchor set exactly; the 8 `e5_*` runs
+  and every E3 / p53b run are among them.
+- **Detached calls (`output/detached_changes.csv`, `detached_changes_a509.csv`).** One change in 73 runs with a reading:
+  p53b STAD malignant, not detached by A478 / A509 and detached with LR' (p 0.0549 -> 0.0490, above the companion gene
+  sets both ways, coupling interval and shape-limited column unchanged, anchor set unchanged); it sits at the
+  threshold (14 of the 32 flips are within 0.04-0.06). No detached call is lost. E3 STAD malignant (the A509 detached
+  call) is unchanged.
+- **Not recomputed (limits).** The detection bounds (not-detected compartments) and the per-compartment iota were not
+  re-evaluated; the bound of a not-detected compartment changes with the statistic's power (A501: LR' is higher in 22 of 28
+  cells). The reading of the 7 runs above is the A478 reading. Labels: C (audit); the 14 threshold flips and the
+  reading of any flip are E.
+<!-- src: paper/exploratory/A510_stage1_lr/output/{runs.csv,flips.csv,anchor_changes.csv,detached_changes.csv,detached_changes_a509.csv,checks.csv,*/stage1.csv,*/meta.json,*/a502_check.csv}; A478 output/*/{pattern.csv,anchors.csv,reading.csv}, output_a509/*/reading.csv -->
