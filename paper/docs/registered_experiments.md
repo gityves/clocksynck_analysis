@@ -17415,3 +17415,36 @@ rule as safe but weak (reported). H509.1 or H509.3 failing: the shape-limited co
 flag; capture and volume are printed without a rule; reported to the user.
 Limits: fixed host (host uncertainty not propagated); half-sampling assumes a statistic with variance ~ 1/n, which a
 ratio near its bound (capture near 1, volume near 0) only approximates. Labels: C for H509.1-5; E after scoring.
+
+## A510 (2026-12-18, user decision: stage 1 of `clocksync.compass` switches from signed C to the offset-corrected likelihood ratio LR' and C leaves compass outputs; audit of consequences, not a hypothesis about biology; **SEEN**: A500-A502 results, including the A502 fetal liver flip (C only, LR' BH p 0.063) and the A478 stage-1 tables by C): what does the switch change on the A478 data?
+**Rationale.** After A501 (LR' calibrated, no less specific than C, more powerful) the user asked for LR' as the only stage-1
+statistic. Stage 1 feeds three downstream rules: the anchor drop (anchors without a detected pattern are dropped when at
+least 3 remain; the A472 per-anchor check then re-tests the rotation edges among the remaining anchors), the detached call
+(needs clock-shaped and above the companion gene sets), and the gate (run on the anchors). This audit lists which of them
+change on the data already read. It is an audit of consequences: no flip is given a biological reading (post hoc).
+**Data and input.** Every compass run of A478 (the 80 output folders with a `pattern.csv`; the loaders and designs of
+`A478_full_rerun/scripts/rerun.py` unchanged; the `_cal02` companions only if their stage-1 table differs from the base
+run's) plus the fetal rows A502 used (`e2b_fetal`, `fetal_adrenal`, already among them). The stage-1 table is captured
+exactly as compass passes it to its stage 1 (`A510_stage1_lr/scripts/a510.py` intercepts `compass._pattern_stage`, paper
+mode, seed 0), as A502 did, so no full compass rerun is made.
+**Statistic.** clocksync's `stages.likelihood_test` (LR' of A501 as written in the Methods: log fractions centred per gene
+within strata and per sample across the clock genes; whitening variances and both nulls on the centred data; 2,000
+permutations per null; p = max(p_gene, p_shape), add-one; BH over the compartments of a run; clock-shaped at adjusted p <
+0.05), run through compass's own `_pattern_stage` (core loop, gene-set companions with LR' on each companion set, the
+95th-percentile rule), with the detection bounds and the per-compartment iota not recomputed (they do not enter the
+consequences below). Before scoring: on `e2b_fetal` and `fetal_adrenal` the captured table must reproduce the A502
+`stage1.csv` p_gene, p_shape and LR' for the same seed convention (A502 seed 502), and the C recomputed from the captured
+tables must equal A478 `pattern.csv`; otherwise nothing is scored. The anchor emulation (the compass code of the anchor drop
+and the A472 check, run on the captured table, initial anchors and C pattern) must reproduce each run's A478
+`anchors.csv` anchor column, and `_detached` on the A478 `pattern.csv` must reproduce the A478 `reading.csv` detached
+column; runs where it does not are listed and excluded from the consequences.
+**Outputs (descriptive; no hypothesis test).** (1) per run and compartment: C call (A478 `pattern.csv`: p_C_adj,
+`pattern`) and LR' call (p_LR_adj), the flips each way (C only, LR' only); (2) the anchors whose drop status changes; (3)
+the detached calls that change (LR' pattern and gene-set rule, A478 coupling interval, shape-limited and anchor columns
+unchanged); (4) the runs whose anchor set changes, which would need a full compass rerun (listed, not rerun: the gate,
+coupling and every later stage depend on the anchors); the detached comparison for those runs is provisional (A478 reading
+kept).
+**Decision.** None to be made from the result: the code switch is already decided; the audit reports what moves. Many
+flips (more than a tenth of the compartments, or any change of a dataset's gate by its anchor set) are reported to the user
+before anything is rewritten. Limits: compartments with few donors have low power in both statistics; the detection bounds
+are not recomputed (they would change with LR'). Labels: C (audit, no test); E for any reading after scoring.
