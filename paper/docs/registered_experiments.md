@@ -17612,3 +17612,26 @@ descriptive), since a sample-composition effect could reach both.
 **Across cancer types (descriptive).** Per cancer, the paired fibroblast volume contrast (A514) against the mean deficit,
 Spearman over cancers with >= 5 patients.
 **Code and outputs.** `A514_tumour_stroma_split/scripts/a515.py`; `output/a515/`. Labels: R.
+
+## A516 (2026-12-18, lead prompt test 15 (storyline §4: "if the liver is to stay in the text, it needs a registered re-test that is robust to composition and uses LR'"); one scoring run; **NOT BLIND**: A243 (liver C 0.583, Holm 0.025), A438 (liver C 0.583 -> 0.426 under the marker-class adjustment, just above the responsive q95 0.412; every sensitivity below it), A502 / A510 (liver LR' p_gene 0.0065, p_shape 0.0315, BH over four compartments 0.063; LR' core 0.0115), the A438 composition tables; **BLIND**: every LR' of the liver under a composition adjustment and every gene-set rank under it): does the fetal liver carry the clock's pattern once composition is removed, read by LR'?
+**Unit.** The A243 / A438 pooled fetal liver (`liver:all`: 35 fetuses, 3 cohorts), the E2b file (`natexp/fetal_organs_pooled`,
+its sample sheet), liver rows only. One compartment, so one test (no BH over organs: the liver is the registered
+hypothesis here; the A502 adjustment over four organs belonged to the pooled-organ run).
+**Composition columns (A438, fixed then).** Primary: the 3 leading principal components of the liver marker-class scores
+(`A438.../output/power/composition_c_liver.csv`, `primary_pc1-3`). Sensitivities: s2 (3 leading genome components,
+`s2_pc1-3`), s1 (every class score, descriptive), s3 (5 genome components, descriptive).
+**Readout.** `cs.compass` (current clocksync, LR' stage 1) on the liver rows, `stratum="cohort"`, `adjust=["age_weeks",
+"age_weeks2", <composition columns>]` (the A243 age polynomial and the composition columns regressed out of each clock
+gene; counting noise not modelled, as compass flags), `anchors=None`, paper mode, seed 0; stage 1 with its gene-set
+companions (matched and responsive; compass rule: above the 95th percentile of both). Reference (descriptive): the same
+without composition columns.
+- **H516.1.** With the primary columns, the liver is clock-shaped (LR' p < 0.05) and beats both gene-set families.
+- **H516.2 (robustness, deciding for the storyline).** The same with s2 (genome components, which also catch unnamed
+  composition such as the erythroid / hepatoblast ratio).
+**Readings.** H516.1 and H516.2 pass: the liver carries the clock's pattern beyond composition and joins the adrenal and
+lung (R). H516.1 passes, H516.2 fails: clock-shaped after the named classes, not separated from broader composition
+(stays out of the main text, as now). H516.1 fails: out (as now); "the covariation cannot be separated from composition at
+this size", never "the liver has no clock".
+**Power.** A438's power stage for this unit (C with 3 composition-sized columns, clock at 0.75 of adult amplitude: pass
+0.995; at 0.5: 0.345); LR' is at least as powerful as C (A501: higher in 22 of 28 cells). Decidable at 0.75.
+**Code.** `paper/exploratory/A516_fetal_liver/scripts/a516.py`; `output/`. Labels: R.
