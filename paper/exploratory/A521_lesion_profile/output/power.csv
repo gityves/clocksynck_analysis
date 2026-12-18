@@ -1,0 +1,3 @@
+readout,control,boot_sd_e,half_width90,decidable,reverse_phase_agreement_c,reverse_phase_agreement_conj
+core,reverse (non-lesional genes on lesional state),0.03560182176722125,0.05856499680707896,True,0.6445799668917244,-0.20556457510685736
+14,reverse (non-lesional genes on lesional state),0.02020578791657212,0.033238521122761135,True,0.6904244157780596,-0.24357371530997923
