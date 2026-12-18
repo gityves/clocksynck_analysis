@@ -17550,3 +17550,65 @@ on 14 genes and not on the core is "not decided: precision or the removed genes"
 **Code and outputs.** `paper/exploratory/A513_cancer_classes/scripts/a513.py`; outputs in `output/` (per-cancer compass
 folders, per-cohort folders, `classes.csv`, `pool.csv`, `pool_cohorts.csv`, `inputs.csv`). Labels: per-cancer classes R;
 LUAD E; the pooled statement R.
+
+## A514 (2026-12-18, lead prompt `prompts/missing_analyses_2026-12-18.md` test 3; staged: power note on the swap nulls (no estimate written), then one scoring run; **NOT BLIND**: A387 (tumour fibroblasts on the normal-stroma host: loudness 0.80 (0.63-0.98) on 14 genes, 0.69 core, offset -0.07 h; endothelium 0.82), the A478 p51 compass reading ("quieter"), A412 (intensive care: shared rhythm down, own noise unchanged, kappa -0.05); **BLIND**: every own-noise value of a tumour compartment against its normal counterpart, every paired moment contrast and every gene-set family value): tumour stroma: a lost drive or a noisier clock?
+**Prediction (oscillator frame, §3; written now).** A damped tissue oscillator whose drive weakens loses shared rhythm S = z2 V
+at unchanged own noise psi ("quieter", as intensive care, A412). A damaged clock adds own noise ("noisier", not yet seen in
+the paper). Tumour fibroblasts: S lower, psi unchanged.
+**Data.** The 34 A387 tumour / adjacent-normal single-cell cohorts (A227 tables, A149 rules), genome-wide pseudobulks with the
+A387 rows exactly (`A514_tumour_stroma_split/scripts/tables.py`, checked against `a387.cohort_table` on the 14 clock genes,
+cells and depth; cohorts that cannot be built genome-wide are listed). Strata: cohort x chemistry (the A387 strata).
+**Readout (`clocksync.moments.paired_contrast`, clocksync 8244878).** Pairs: tumour:fibroblast vs adjacent_normal:fibroblast
+(primary), tumour:endothelial vs adjacent_normal:endothelial (secondary, descriptive). Both arms of a pair are read on one
+host per patient that excludes the pair's reference: for fibroblasts the clock host (`Dataset.host`) of adjacent-normal
+endothelium + mural cells; for endothelium, of adjacent-normal fibroblasts + mural cells (K2 host: the same states for the
+clock and every family). Patients with both compartments and a host. Style fit4 (net of counting noise; axes coupling,
+volume = log z2 contrast = log S contrast, noise (change of own-noise variance in counting-noise units), offset, shared,
+variance), and style fit (own noise as log psi, for the equivalence). Null: case and reference swapped within each patient
+(2,000 draws, seed 514, the same draws for every plane). Families (compass K11 defaults): 200 off-plane planes of the
+clock genes (`moments.off_plane`, seed [514, 41]) and 200 responsive gene sets (`pairwise.companions(..., "responsive")`,
+seed [514, 7]).
+**Rules (compass stage 4, A476 K10 / K11, applied to the paired rows).** Volume beats the families when its |z| exceeds the
+95th percentile of |z| of both families and the clock's "shared" z has the volume's sign. Own noise beats them when its
+estimate lies beyond both families' 95th percentile (5th for a decrease) of the change of total target variance.
+- **H514.1 (quieter).** Fibroblast volume z < -1.645 (one-sided) and the volume beats the families.
+- **H514.2 (own noise).** "Steady": the fit-style log psi contrast's 90 % interval (estimate +- 1.645 SD of the swap null)
+  lies within +-log 1.5 (compass noise margin); "noisier": the fit4 noise estimate is positive and beats the families
+  (K11); otherwise "undecided".
+- **Readings.** H514.1 pass + steady: "quieter by a lost drive", as intensive care; the frame's prediction holds in the
+  tumour (registered, R). H514.1 pass + noisier: "quieter and noisier" (a first manifestation of noisier). H514.1 fail:
+  the stroma's lower volume (A387) is not confirmed as a clock-specific loss of shared rhythm by the paired split; the §6
+  title wording ("at lower volume") is proposed for change (PI_QUESTIONS), not changed.
+**Power note (before scoring; written to `output/power.csv`, no estimate).** From the swap nulls: SD of the volume and noise
+axes (fit4) and of log psi (fit) for both pairs; MDE volume = 2.49 SD (one-sided 5 %, 80 %); the expected volume change if
+A387's loudness holds: 2 log 0.80 = -0.446 (14 genes). H514.1 is decidable when MDE <= 0.446; H514.2 "steady" is decidable
+when 1.645 SD(log psi) < log 1.5 / 2 (a half-margin interval at no change). A non-decidable hypothesis is reported "not
+decidable" and not scored.
+**Descriptive.** Coupling contrast; offset contrast; endothelial pair; core loop (the same on the core waveform; by the
+gene-drop rule, any 14-vs-core difference is "not decided: precision or the removed genes"); per cancer type estimates
+(forest); median depth of each arm (counting noise is netted, depth reported).
+**Code and outputs.** `paper/exploratory/A514_tumour_stroma_split/scripts/a514.py --stage power|score`; `output/`.
+Labels: R (A387 seen).
+
+## A515 (2026-12-18, lead prompt test 4; staged as A514 (power on the permutation null, then one scoring run); **NOT BLIND**: A439 (pooled fibroblast GC deficit -0.557, per cancer values), A387, A436 (responsiveness against coupling: FAIL); **BLIND**: every relation of a patient's GC deficit with any clock readout): does the fibroblasts' glucocorticoid-target deficit go with their quieter clock?
+**Exposure.** Per patient, the A439 fibroblast deficit: dGC = mean over FKBP5, TSC22D3, ZBTB16, KLF9, DUSP1 of the log2 CPM
+difference tumour fibroblasts minus adjacent-normal fibroblasts (A439 `record`, D3f), adjusted for the immediate-early
+difference as A439 does (residual of dGC on dIEG within cohort); deficit = -residual (larger = weaker GC signal in the
+tumour). Patients of the A514 fibroblast pair with a deficit.
+**Readout.** `paired_contrast(..., exposure=deficit)`: the trend of the paired tumour-minus-normal fibroblast contrast with
+the deficit (high- minus low-exposure weighted moments), A514 host, families and rules; null: the deficit permuted across
+patients within stratum (2,000 draws, seed 515).
+- **H515.1.** The paired volume trend is negative (larger deficit, quieter tumour fibroblasts): z < -1.645 and beats the
+  families (K10 / K11 volume rule).
+- **Readings.** Pass: the weaker GC signal goes with the quieter stroma within patients (an association; it does not say
+  which causes which). Fail with power: the two tumour-bed features are not linked at the patient level; the §6 paragraph
+  keeps them as separate observations.
+**Power note (before scoring).** The permutation SD of the volume trend; MDE = 2.49 SD; registered as decidable when MDE <=
+0.446 (the size of the whole A387 tumour-normal loss, i.e. the deficit range would carry the entire loss); else "not
+decidable".
+**Covariates.** Cohort is the stratum. Cancer type: per-cancer trends shown descriptively. Purity does not enter a
+within-patient fibroblast contrast; the tumour sample's cancer-cell share (cells) is reported against the deficit (Spearman,
+descriptive), since a sample-composition effect could reach both.
+**Across cancer types (descriptive).** Per cancer, the paired fibroblast volume contrast (A514) against the mean deficit,
+Spearman over cancers with >= 5 patients.
+**Code and outputs.** `A514_tumour_stroma_split/scripts/a515.py`; `output/a515/`. Labels: R.
