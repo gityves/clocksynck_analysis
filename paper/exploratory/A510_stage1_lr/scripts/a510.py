@@ -10,12 +10,15 @@ reproduce A478 anchors.csv) and with the LR' pattern; `compass._detached` is app
     python a510.py <rerun row> [rerun args]        e.g.  python a510.py e3  |  python a510.py e5 --cond obese --jobs 1
     python a510.py summary                          -> output/{flips.csv,anchor_changes.csv,detached_changes.csv,
                                                               runs.csv,checks.csv}
+    A510_BASE=<A479 output> A510_OUT=<folder> python a510.py a479 <design> [--caliper 0.2]   (A511 part B: the A479
+                                                              scan designs, compared with their own output folder)
 Outputs per run: output/<name>/stage1.csv, output/<name>/meta.json. Nothing here writes to A478 output/.
 """
 from __future__ import annotations
 
 import importlib
 import json
+import os
 import sys
 import time
 import warnings
@@ -31,8 +34,8 @@ K = importlib.import_module("clocksync.compass")  # the module (clocksync.compas
 
 HERE = Path(__file__).resolve().parent
 EXP = HERE.parents[1]
-OUT = HERE.parent / "output"
-A478 = EXP / "A478_full_rerun" / "output"
+OUT = Path(os.environ.get("A510_OUT", HERE.parent / "output"))
+A478 = Path(os.environ.get("A510_BASE", EXP / "A478_full_rerun" / "output"))  # the run folders compared with (A511: A479)
 sys.path.insert(0, str(EXP / "A478_full_rerun" / "scripts"))
 import rerun as R  # noqa: E402
 
@@ -226,6 +229,17 @@ if __name__ == "__main__":
         raise SystemExit
     limit_threads(1)
     warnings.filterwarnings("ignore", category=UserWarning, message=".*rule stamp.*")
+    if sys.argv[1] == "a479":  # A511 part B: one A479 design, as scan.py score builds it
+        sys.path.insert(0, str(EXP / "A479_disease_scan" / "scripts"))
+        import scan as S
+        name, cal = sys.argv[2], (float(sys.argv[sys.argv.index("--caliper") + 1]) if "--caliper" in sys.argv else None)
+        kw = S.DESIGNS[name]()
+        kw.update(S.REGISTERED.get(name, {}))
+        data_ = kw.pop("data")
+        if cal is not None:
+            kw["match_caliper"] = cal
+        make_run()(name + (f"_cal{int(round(cal * 10)):02d}" if cal is not None else ""), data_, **kw)
+        raise SystemExit
     R.run = make_run()
     R.legacy_friction = lambda *a, **k: None  # the A470 loaders' friction notes: not written here
     argv = [a for a in sys.argv[1:] if a != "--force"]

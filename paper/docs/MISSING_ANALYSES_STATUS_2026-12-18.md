@@ -1,0 +1,28 @@
+# Missing analyses of the 2026-12-18 storyline: status
+
+Lead prompt: `prompts/missing_analyses_2026-12-18.md`. Test numbers as in the storyline's "New tests, in one list".
+Updated as tests are registered and scored; verdicts and numbers only from RP entries (`results_preliminary.md`).
+
+| test | amendment | state | verdict | label | storyline sentence it serves or changes | undecided |
+|---|---|---|---|---|---|---|
+| 1 LR' reruns (audit) | A511 | E1 (intensive care) done: shared rhythm -0.640, beyond both families: "quieter" stands; 5 reruns and part B (A479 capture) still running | pending | C | Figure 5 words: intensive care, brain death, IBD rectum | |
+| 16 A403 / A426 after de-duplication (audit) | A512 | reruns running (subagent) | pending | C | S6 hot / cold forest | |
+| 2 per-cancer classes | A513 | 13 of 14 per-cancer compass runs done; then cohort pools and scoring | pending | R (LUAD E) | §7 classes, Table 7.1, the "detached" sentence of the abstract | |
+| 3 tumour stroma: drive or noise | A514 | power note | not decidable (57 paired patients; volume MDE 0.84 vs 0.446 needed; log psi half-width 0.48 vs 0.20) | | §6 "quieter": rests on A387 / A478 p51 as before; the oscillator split is not available for tumours | drive vs noise |
+| 4 GC deficit vs stromal loudness | A515 | power note | not decidable (MDE >= 0.75 vs 0.446) | | §6 GC paragraph: the deficit and the quieter stroma stay separate observations | link |
+| 6 classes vs bulk pairing | | after test 2 | | | §7 bulk-cell link | |
+| 7 BRCA ER split; OV | OV in A513 | BRCA: outside A170 only 4 of 23 patients are ER-low (malignant ESR1 < 10 CPM): not decidable, not registered | | | §7 BRCA stays ambiguous | BRCA |
+| 8 A488 replication | | inventory of independent cell-level cohorts running (subagent) | | | A488 main text or supplement | |
+| 9 orthogonal-phase followers | A517 / A517b | scored | A517 not decidable (6 programme genes); A517b PASS: genes on the imprecise axis follow with their healthy sign (A 0.22, p 1e-4) | R | §7 the cancer-cell coherence is a turning clock, not a one-axis artefact (Q24 updated) | |
+| 10 psoriasis composition | A518 | scored | H518.1 PASS (core -1.197 h after composition, beyond both families); H518.2 FAIL with power (no infiltrate dose, D +0.05 h) | R | §5 "a shift of the same cells, not a composition or infiltrate mixture" | keratinocyte state vs clock |
+| 14 lesion amplitude profile | A521 | scored + post hoc | H521.1 PASS (lesion ellipticity 0.27 < 0.42); H521.2 FAIL (core delay reverses with the measured lesion profile); post hoc: each arm on its own profile, core -0.12 / -0.47 h, = atopic; 14 genes -1.17 h | R / E | §5 core-loop "about 1 h" not robust to the lesion's measured shape; 14 genes robust. **PI question Q45** (wording on hold) | core-loop wording |
+| 15 fetal liver | A516 | scored | H516.1 PASS, H516.2 PASS (LR' p 0.0085 / 0.008 under composition, beyond both families); post hoc: without composition and with linear age only, not beyond responsive sets | R | §4: proposed "the liver joins the adrenal and lung once composition is removed" (storyline currently drops it) | age-model dependence without composition |
+| 17 external alignment | A519 | power note | not decidable (T2D 55 sets, MDE 2.1 h vs 1 h); ageing not re-tested (no gene-set companion can make it clock-specific) | | Discussion limit: a whole-body shift against the wall clock cannot be closed at GTEx sizes | |
+| 11 blood composition | A520 | scored (descriptive) | median retained rhythm 0.30 after composition (<= 0.5): "most of living blood's time-of-day signal is leukocyte composition"; PER1-3 keep 83-90 % | D | §2 blood sentence may stay, qualified by the composition-free PER rhythm | |
+| 5 GC mechanism | | not run: condition (a named mechanism) does not hold in the storyline | | | | |
+| 12, 13 | | not for this run (data-limited; outward-facing) | | | | |
+
+Code added to the pipeline (clocksync, reusable): `moments.paired_contrast` (two compartments of the same donors;
+within-donor swap null; exposure trend permuted among the donors read); compass stage 1 no longer stops on a compartment
+the LR' test cannot read (NaN detection bound). Genome-wide pseudobulks for the 34 A387 cohorts
+(`A514_tumour_stroma_split/output/tables/`, built by `cancer_sc.build(genes="all")`).
