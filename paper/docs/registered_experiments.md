@@ -17709,3 +17709,32 @@ adjusted reading, descriptive.
 readout, MDE = 2.49 SD; label-null SD of D per readout, MDE. H518.1 is decidable when MDE <= 0.479 h (half the core
 offset); H518.2 as above.
 **Code.** `paper/exploratory/A518_psoriasis_composition/scripts/a518.py --stage power|score` (imports `a347`). Labels: R.
+
+## A519 (2026-12-18, lead prompt test 17; staged: power note on the label null (no observed contrast), then one scoring run; **NOT BLIND**: A234 (body host − time of death advances +0.64 h per decade; pseudo-clock companion uninformative: pseudo hosts carry no time of day), A235 (metabolic organs not shifted against the body in T2D, MDE 0.37 h), A164 / A306 (T2D coupling unchanged); **BLIND**: every T2D or obesity contrast of host − time of death): is the whole body shifted against external time in type 2 diabetes?
+**Why.** The untimed readout cancels a shift of the whole body against the clock on the wall; only the recorded hour of
+death can see one. Mouse high-fat feeding advances peripheral clocks by hours; A235 excluded an organ-against-body shift in
+T2D, not a whole-body one.
+**Data.** GTEx fast deaths (Hardy 1-2) of A234 (`compute_a234.load`): body host (the 12 A234 body tissues, donors with
+>= 5), Δ = host phase − time of death after the D234.0 orientation (`compute_a234.deltas`, H234.1 series). T2D from the
+protected phenotypes (`matched_label.protected`): cases t2d = 1, controls t2d = 0; A164 matching (`match_ratio`: up to 3
+controls per case, exact sex and Hardy class, age caliper 5 y, nearest age then ischaemic time).
+**Estimator.** δ (h) maximises Σ_sets |Σ_{d in set} exp(i (Δ_d − δ x_d))| (x = 1 case, 0 control; the A234 profile
+estimator with matched sets as strata, grid then bounded refinement, |δ| <= 6 h); δ > 0 = cases advanced against external
+time. Null: case label permuted within matched set (10,000 draws, seed from "A519"); two-sided p.
+- **H519.1.** T2D: |δ| beyond the null (p < 0.05).
+- **Equivalence (registered with A235's margin).** If the 90 % interval (δ ± 1.645 null SD) lies within ±1 h: "a
+  whole-body shift of an hour or more is excluded in T2D".
+**Specificity.** Gene-set companions cannot serve an external-alignment readout (A234: hosts on non-clock gene sets carry
+no time of day, so their δ sits at the estimator bound); specificity rests on (a) D-check: the host follows time of death
+in each arm separately (Fisher-Lee > 0 in cases and in matched controls), else the arm is "not readable"; (b) balance:
+standardised differences of age, BMI, ischaemic time, Hardy and sex after matching reported (BMI is not matched: obesity
+and T2D are not separated, as A235).
+**Descriptive.** Obesity (BMI >= 30 vs 18.5-25, both without T2D; same matching); the brain host (A234 H234.3 series) for
+T2D; Hardy 2 only. Ageing: not re-tested (A234 already estimated it in these donors; no companion can make it
+clock-specific, see Specificity); the handoff states this.
+**Power note (before scoring; `output/power.csv`).** Null SD of δ, MDE = 2.80 SD (two-sided 5 %, 80 %), counts per arm.
+H519.1 is decidable when MDE <= 1.0 h; the equivalence is reachable when 1.645 SD < 1 h.
+**Controlled access.** Times of death, exact age, T2D and BMI stay in memory; outputs are aggregates only (counts, δ, SD,
+p, Fisher-Lee per arm, balance).
+**Code.** `paper/exploratory/A519_external_alignment/scripts/a519.py --stage power|score` (imports `compute_a234` and
+`matched_label`). Labels: R.
