@@ -1,0 +1,2 @@
+variant,n,LR,p_gene,p_shape,p_LR,pattern,beats_gene_sets,gene_sets_readable,p_LR_core,LR_matched_q95,LR_matched_beaten,LR_responsive_q95,LR_responsive_beaten
+posthoc_age_linear,35,6.628921858769761,0.0004997501249375312,0.0069965017491254375,0.0069965017491254375,clock-shaped,False,True,0.02498750624687656,5.772388829656484,191,8.038667135878205,185

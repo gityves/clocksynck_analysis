@@ -13992,3 +13992,27 @@ pair) or fibroblasts + mural (endothelial pair), 2,000 within-patient swaps.
   null; exposure trend with the exposure permuted among the donors read, fixed 2026-12-18 so that an exposure given for a
   subset of donors works).
 <!-- src: paper/exploratory/A514_tumour_stroma_split/output/{power.csv,a515/power.csv,tables/check.csv} -->
+
+## A516 (scored 2026-12-18; one run, 2 min; BLIND for every composition-adjusted LR'): the fetal liver is clock-shaped by LR' and beyond both gene-set families once composition is removed, with the named classes and with genome components (H516.1 PASS, H516.2 PASS); its lead over the responsive sets depends on the age model
+35 fetal livers (3 cohorts), compass stage 1 (LR', paper mode, seed 0), `stratum="cohort"`, adjusted for age + age^2 and
+the composition columns (A438).
+
+| variant | adjust (besides age + age^2) | LR' | p (max of two nulls) | core p | matched q95 | responsive q95 | call |
+|---|---|---|---|---|---|---|---|
+| reference (descriptive) | none | 8.95 | 0.0025 | 0.0145 | 4.24 | 7.25 | clock-shaped, beyond sets |
+| **primary (H516.1)** | 3 marker-class PCs | 9.63 | **0.0085** | 0.025 | 4.21 | 1.74 | **PASS** |
+| **s2 (H516.2)** | 3 genome PCs | 11.59 | **0.0080** | 0.0155 | 4.35 | 1.82 | **PASS** |
+| s1 (descriptive) | 7 class scores | 13.25 | 0.0080 | 0.019 | 5.66 | 3.88 | clock-shaped, beyond sets |
+| s3 (descriptive) | 5 genome PCs | 10.67 | 0.0070 | 0.0305 | 4.56 | 1.83 | clock-shaped, beyond sets |
+
+- **Reading (registered).** The liver carries the clock's pattern beyond composition, read by LR', and joins the adrenal
+  and lung (R). Composition removal lowers the responsive companions (q95 7.25 -> 1.7-3.9) and leaves the clock's LR'
+  as high or higher, so the clock genes' covariation is not the composition axis that the responsive genes follow.
+- *Post hoc (E): why A502 called the liver "not clock-shaped".* A502 read the liver in the four-organ run (BH over four
+  compartments, 0.063) with linear age only. Liver alone with linear age only (`a516.py --posthoc`): LR' 6.63, p 0.007
+  (clock-shaped), but below the responsive q95 (8.04): not beyond the gene sets. The age^2 term (registered here, as A243)
+  removes curvature that the responsive genes share. So the liver call depends on the age model when composition is not
+  removed, and does not once it is: every composition variant beats both families. The pooled-organ BH is a separate
+  difference (one registered compartment here).
+- Limits: 35 fetuses; counting noise not modelled after adjustment (compass flag); the composition columns are A438's.
+<!-- src: paper/exploratory/A516_fetal_liver/output/{calls.csv,posthoc.csv,primary/,s2/}; code scripts/a516.py -->
