@@ -55,7 +55,15 @@ from clocksync.genes import canonical  # noqa: E402
 
 OUT = U.OUT / "power_a402_a405"
 import os  # noqa: E402
-CACHE = U.OUT / os.environ.get("A402_CACHE", "cache_a402_a405")  # a402b: own cache with extra genes (env reaches the loky workers)
+CACHE_UNTAGGED = U.OUT / os.environ.get("A402_CACHE", "cache_a402_a405")  # a402b: own cache with extra genes (env reaches the loky workers)
+CACHE = U.tagged(CACHE_UNTAGGED)  # tagged run: new cache folder; the untagged one is read (never written) when a file is missing
+
+
+def cache_file(name):
+    """Cache file to read / write: the (tagged) cache's own file, else the untagged cache's file of a tagged run (read only; its
+    rows are filtered to the current donors by the caller, so patients removed by the de-duplication cannot enter)."""
+    f = CACHE / name
+    return CACHE_UNTAGGED / name if U.SUFFIX and not f.exists() and (CACHE_UNTAGGED / name).exists() else f
 MALT, META, BASE, CORE, ANCH = U.MALT, U.META, U.BASE, U.CORE, U.ANCH
 IMMUNE_HOT = ["CD8A", "GZMB", "IFNG", "CXCL9", "CXCL10", "PRF1"]
 IMMUNE = ["tumour:myeloid", "tumour:T_NK", "tumour:B_plasma"]
@@ -101,7 +109,7 @@ def slim_a388(study, patients, mal):
     warnings.filterwarnings("ignore")
     import compute_a226 as K226
     K226.install()
-    f = CACHE / f"slim_{study}.parquet"
+    f = cache_file(f"slim_{study}.parquet")
     if f.exists():
         return study, pd.read_parquet(f), ""
     try:
@@ -139,16 +147,17 @@ def slim_a388(study, patients, mal):
         G["compartment"] = G.compartment.where(G.compartment != "tumour:epithelial", MALT)
         G = G[G.n_cells >= U.MIN_CELLS].reset_index(drop=True)
         CACHE.mkdir(parents=True, exist_ok=True)
-        G.to_parquet(f)
+        G.to_parquet(CACHE / f.name)
         return study, G, ""
     except Exception as e:  # noqa: BLE001
         return study, None, f"{type(e).__name__}: {e}"[:300]
 
 
 def slim_parquet(s, donors):
-    f = CACHE / f"slim_{s}.parquet"
+    f = cache_file(f"slim_{s}.parquet")
     if f.exists():
-        return pd.read_parquet(f)
+        G = pd.read_parquet(f)
+        return G[G.donor.isin(donors)].reset_index(drop=True) if U.SUFFIX else G
     if s in U.GEO_CANCER:
         G, _ = U.build_geo(s, True, NEEDED)
     elif s == "bassez2021":
@@ -157,7 +166,7 @@ def slim_parquet(s, donors):
         G, _ = U.build_census(s, True, NEEDED)
     G = G[G.donor.isin(donors)].reset_index(drop=True)
     CACHE.mkdir(parents=True, exist_ok=True)
-    G.to_parquet(f)
+    G.to_parquet(CACHE / f.name)
     return G
 
 
@@ -171,6 +180,8 @@ def load_slim(sources, donors, f388, args):
     for s in a388:
         r = B.cohort_table(s, None, 1)
         mals[s] = r[2] if not isinstance(r, str) else None
+        if mals[s] is None:  # never drop a cohort silently
+            errs.append(dict(source=s, error=f"cohort_table: {r}"[:300]))
     res = Parallel(n_jobs=args.genome_jobs)(
         delayed(slim_a388)(s, [d.split("|", 1)[1] for d in donors[donors.source == s].donor], mals[s]) for s in a388 if mals[s])
     for s, g, e in res:

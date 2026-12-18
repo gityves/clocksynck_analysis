@@ -7,6 +7,7 @@ Same pool, hosts, loudness, readouts and covariates as A403 / A403b.
   C2  A403b statistics (pooled and per cancer) with loudness replaced by its C1 residual (pseudo-hosts likewise)
                                                                                      -> output/a403c/c2.csv
     python a403c.py [--jobs 12] [--genome-jobs 4]                       (long: paper/common/run.sh)
+A401_OUT_SUFFIX=_a512: outputs to `a403c_a512/`, reads `score_a403_a405_a512/`, pool asserts replaced by `S.check_pool` (A512).
 """
 from __future__ import annotations
 
@@ -23,7 +24,7 @@ import a403b as B
 from a402_a405 import BASE, META, U, cs, log, trim, centred, cancer_hosts, loudness_frame, load_slim, readouts
 from clocksync.config import limit_threads
 
-OUT = U.OUT / "a403c"
+OUT = U.tagged(U.OUT / "a403c")
 N_SET = 200
 
 
@@ -99,14 +100,19 @@ def main():
     frames.clear()
     trim()
     loud = loudness_frame(hosts)
-    assert len(hosts) == 12 and len(loud) == 574, "pool differs from A403"
+    assert len(hosts) == 12, "number of cancer hosts differs from A403"
+    if not U.SUFFIX:
+        assert len(loud) == 574, "pool differs from A403"
     slim, errs = load_slim(sources, donors, f388, args)
-    assert len(slim) == 51 and errs.empty
+    if U.SUFFIX:
+        S.check_pool(donors, loud, slim, errs)
+    else:
+        assert len(slim) == 51 and errs.empty
     ro = readouts(slim, loud)
     df = loud.merge(ro.drop(columns="cohort"), on="donor").merge(S.covariates(hosts), on="donor", how="left")
     df["cohort"] = df.donor.str.split("|").str[0]
     rep = B.slope(df, "immune_hot", B.BASECOV)[0]
-    a403 = pd.read_csv(U.OUT / "score_a403_a405" / "a403_tests.csv").query("adjusted and readout == 'immune_hot'").slope.iloc[0]
+    a403 = pd.read_csv(S.OUT / "a403_tests.csv").query("adjusted and readout == 'immune_hot'").slope.iloc[0]
     assert abs(rep - a403) < 1e-9, (rep, a403)
     log(f"A403 reproduced ({rep:.4f}); table {len(df)} patients")
 

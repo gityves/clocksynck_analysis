@@ -189,6 +189,34 @@ def z_table(df: pd.DataFrame, cancer, z, extra=None) -> pd.DataFrame:
     return t
 
 
+def p5_readouts(c2_path: Path, per_cancer_426: Path) -> dict:
+    """P5 colder-louder (and A403c alone) from an A403c `c2.csv` and an A426 score `per_cancer.csv` (defaults of `build_readouts`;
+    A512 points them at the `_a512` folders)."""
+    R = {}
+    # P5 colder-louder: phase-free slope of loudness on the immune-hot score; inverse-variance combination of A403c and A426
+    c2 = pd.read_csv(c2_path)
+    c2 = c2[(c2.readout == "immune_hot") & (c2.loudness == "phase_free") & (c2.cancer != "pooled")]
+    b = pd.read_csv(per_cancer_426)
+    b = b[(b.readout == "immune_hot") & (b.cancer != "pooled")]
+    m = c2[["cancer", "slope", "boot_sd", "matched_median", "matched_q05", "matched_q95", "patients"]].merge(
+        b[["cancer", "slope", "boot_sd", "patients"]], on="cancer", how="outer", suffixes=("_403", "_426"))
+    w3, w6 = 1 / m.boot_sd_403 ** 2, 1 / m.boot_sd_426 ** 2
+    ws = w3.fillna(0) + w6.fillna(0)
+    m["effect"] = (w3.fillna(0) * m.slope_403.fillna(0) + w6.fillna(0) * m.slope_426.fillna(0)) / ws
+    m["se"] = 1 / np.sqrt(ws)
+    m["n"] = m.patients_403.fillna(0) + m.patients_426.fillna(0)
+    m["comp_mu"] = m.matched_median
+    m["comp_sd"] = (m.matched_q95 - m.matched_q05) / (2 * Z95)
+    both = m[["cancer", "effect", "se", "comp_mu", "comp_sd", "n", "slope_403", "slope_426", "boot_sd_403", "boot_sd_426"]]
+    R["P5_colder_louder"] = dict(table=both, role="primary", direction=-1, scale="slope of phase-free loudness on immune-hot (SD units)",
+                                 z_companion="approx", source=f"{c2_path} (A403c, immune_hot phase_free) combined by inverse variance with "
+                                                              f"{per_cancer_426} (A426 blind replication)")
+    a = m.dropna(subset=["slope_403"]).assign(effect=lambda d: d.slope_403, se=lambda d: d.boot_sd_403, n=lambda d: d.patients_403)
+    R["P5_colder_louder_A403c_alone"] = dict(table=a[["cancer", "effect", "se", "comp_mu", "comp_sd", "n"]], role="beside", direction=-1,
+                                             scale="slope (A403c only, post hoc discovery)", z_companion="approx", source=f"{c2_path}")
+    return R
+
+
 def build_readouts() -> dict:
     """name -> dict(table (cancer, effect, se, [companion median/sd/z]), role, direction, scale, source, companion set info)."""
     R = {}
@@ -236,27 +264,7 @@ def build_readouts() -> dict:
         R["P4_epithelium_as_labelled" + sfx] = dict(table=z_table(q, "cancer", "z_mal", {"n": "patients"}), role=role, direction=1,
                                                     scale="z vs 200 matched sets", z_companion="direct",
                                                     source=f"{A401 / 'score/per_cancer.csv'} (readout {rd}, z_mal)", sets=("a401", rd, None))
-    # P5 colder-louder: phase-free slope of loudness on the immune-hot score; inverse-variance combination of A403c and A426
-    c2 = pd.read_csv(A401 / "a403c" / "c2.csv")
-    c2 = c2[(c2.readout == "immune_hot") & (c2.loudness == "phase_free") & (c2.cancer != "pooled")]
-    b = pd.read_csv(A401 / "a426" / "score" / "per_cancer.csv")
-    b = b[(b.readout == "immune_hot") & (b.cancer != "pooled")]
-    m = c2[["cancer", "slope", "boot_sd", "matched_median", "matched_q05", "matched_q95", "patients"]].merge(
-        b[["cancer", "slope", "boot_sd", "patients"]], on="cancer", how="outer", suffixes=("_403", "_426"))
-    w3, w6 = 1 / m.boot_sd_403 ** 2, 1 / m.boot_sd_426 ** 2
-    ws = w3.fillna(0) + w6.fillna(0)
-    m["effect"] = (w3.fillna(0) * m.slope_403.fillna(0) + w6.fillna(0) * m.slope_426.fillna(0)) / ws
-    m["se"] = 1 / np.sqrt(ws)
-    m["n"] = m.patients_403.fillna(0) + m.patients_426.fillna(0)
-    m["comp_mu"] = m.matched_median
-    m["comp_sd"] = (m.matched_q95 - m.matched_q05) / (2 * Z95)
-    both = m[["cancer", "effect", "se", "comp_mu", "comp_sd", "n", "slope_403", "slope_426", "boot_sd_403", "boot_sd_426"]]
-    R["P5_colder_louder"] = dict(table=both, role="primary", direction=-1, scale="slope of phase-free loudness on immune-hot (SD units)",
-                                 z_companion="approx", source=f"{A401 / 'a403c/c2.csv'} (A403c, immune_hot phase_free) combined by inverse variance with "
-                                                              f"{A401 / 'a426/score/per_cancer.csv'} (A426 blind replication)")
-    a = m.dropna(subset=["slope_403"]).assign(effect=lambda d: d.slope_403, se=lambda d: d.boot_sd_403, n=lambda d: d.patients_403)
-    R["P5_colder_louder_A403c_alone"] = dict(table=a[["cancer", "effect", "se", "comp_mu", "comp_sd", "n"]], role="beside", direction=-1,
-                                             scale="slope (A403c only, post hoc discovery)", z_companion="approx", source=f"{A401 / 'a403c/c2.csv'}")
+    R.update(p5_readouts(A401 / "a403c" / "c2.csv", A401 / "a426" / "score" / "per_cancer.csv"))
     # P6 proliferation and gain (A424): reported, not re-tested
     h = pd.read_csv(A304 / "a424" / "score" / "per_cancer.csv")
     R["P6_prolif_gain_A424"] = dict(table=pd.DataFrame(dict(cancer=h.cancer, effect=h.slope_prolif, se=h.se_prolif, n=h.n)), role="reported",

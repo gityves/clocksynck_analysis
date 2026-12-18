@@ -17,6 +17,10 @@ Same pooled tumour table, P401 cancers, tumour-stroma hosts and slim tables as t
 
     python a403_a405_score.py [--jobs 20] [--genome-jobs 4] [--smoke]          (long: paper/common/run.sh)
 
+A401_OUT_SUFFIX=_a512 (A512 audit, pool with the fixed de-duplication): outputs to `score_a403_a405_a512/` (smoke:
+`score_a403_a405_smoke_a512/`), the slim caches to `cache_a402_a405_a512/`, and the pool-size asserts below are replaced by
+`check_pool`. Statistics, seeds and settings are unchanged.
+
 --smoke: a code check on a small pool with readouts shuffled within cohort (A403), the immune rows' donor labels permuted
 within stratum (A404) and the expansion labels and on-treatment patient labels shuffled (A405): no target value is printed.
 """
@@ -35,10 +39,37 @@ from a402_a405 import (ANCH, BASE, CORE, IMMUNE, MALT, META, MDE_K, U, M, cs, lo
                        cancer_hosts, loudness_frame, load_slim, readouts, a387_immune_table)
 from clocksync.config import limit_threads
 
-OUT = U.OUT / "score_a403_a405"
+OUT = U.tagged(U.OUT / "score_a403_a405")
 N_PERM = 10_000
 ROUT = ("immune_hot", "prolif", "tnk_share", "myeloid_share")
 HYP = {"immune_hot": "H403.1", "prolif": "H403.2", "tnk_share": "descriptive", "myeloid_share": "descriptive"}
+
+
+SNAPSHOT_COUNTS = U.DATA / "_snapshots" / "a401_pre_dedup_2026-12-01" / "A401_cancer_timekeeping" / "power" / "counts.csv"
+POOL_DIFF = U.OUT / "dedup_erratum" / "pool" / "pool_diff.csv"
+
+
+def check_pool(donors, loud, slim=None, errs=None):
+    """Tagged (post-erratum) runs: the pool differs from the pre-erratum one only by the de-duplication removals.
+    `donors`: the pool donors of the cancers analysed. Per cancer, patients = pre-erratum count (snapshot `power/counts.csv`)
+    minus the removals of `pool/pool_diff.csv`; no removed donor remains; the patients with a host are the old 574 minus
+    those removals (and never more). Logs the new counts (patients, hosts, slim tables)."""
+    diff = pd.read_csv(POOL_DIFF)
+    assert set(diff.change) == {"removed"}, "pool_diff.csv lists more than removals"
+    old = pd.read_csv(SNAPSHOT_COUNTS).set_index("cancer").patients
+    cut = diff.groupby("cancer").size()
+    new = donors.groupby("cancer").donor.nunique()
+    exp = (old.reindex(new.index) - cut.reindex(new.index).fillna(0)).astype(int)
+    log("pool per cancer (before / removed / after):\n" + pd.DataFrame(
+        dict(before=old.reindex(new.index), removed=cut.reindex(new.index).fillna(0).astype(int), after=new)).to_string())
+    assert (new == exp).all(), f"pool counts differ from pre-erratum minus removals:\n{pd.DataFrame(dict(new=new, expected=exp))}"
+    assert not set(diff.donor) & set(donors.donor), "a removed donor is still in the pool"
+    n_cut = int(cut.reindex(new.index).fillna(0).sum())
+    assert 574 - n_cut <= len(loud) <= 574, f"{len(loud)} patients with a host (574 before, {n_cut} removed in these cancers)"
+    log(f"pool check ok: {len(donors)} patients ({n_cut} removed by de-duplication in these cancers), {len(loud)} with a host (574 before)"
+        + (f", {len(slim)} slim sources (51 before)" if slim is not None else ""))
+    if slim is not None:
+        assert errs is None or errs.empty, "slim table errors"
 
 
 def holm(p):
@@ -370,7 +401,7 @@ def main():
     ap.add_argument("--smoke", action="store_true")
     args = ap.parse_args()
     limit_threads(1)
-    out = OUT.parent / ("score_a403_a405_smoke" if args.smoke else OUT.name)
+    out = U.tagged(OUT.parent / "score_a403_a405_smoke") if args.smoke else OUT
     out.mkdir(parents=True, exist_ok=True)
     t0 = time.time()
     n_set, n_boot, n_perm = (6, 20, 50) if args.smoke else (200, 500, 1000)
@@ -388,11 +419,18 @@ def main():
     loud = loudness_frame(hosts)
     log(f"hosts: {len(hosts)} cancers, {len(loud)} patients with a host")
     if not args.smoke:
-        assert len(hosts) == 12 and len(loud) == 574, "pool differs from the power stage"
+        assert len(hosts) == 12, "number of cancer hosts differs from the power stage"
+        if U.SUFFIX:
+            check_pool(donors, loud)
+        else:
+            assert len(loud) == 574, "pool differs from the power stage"
     slim, errs = load_slim(sources, donors, f388, args)
     log(f"slim tables: {len(slim)} sources, errors: {len(errs)}")
     if not args.smoke:
-        assert len(slim) == 51 and errs.empty, "slim tables differ from the power stage"
+        if U.SUFFIX:
+            check_pool(donors, loud, slim, errs)
+        else:
+            assert len(slim) == 51 and errs.empty, "slim tables differ from the power stage"
     # A403
     ro = readouts(slim, loud)
     df = loud.merge(ro.drop(columns="cohort"), on="donor").merge(covariates(hosts), on="donor", how="left")

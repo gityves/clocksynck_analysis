@@ -26,6 +26,7 @@ from __future__ import annotations
 
 import argparse
 import itertools
+import os
 import re
 import sys
 import time
@@ -52,6 +53,14 @@ from clocksync.genes import canonical  # noqa: E402
 
 OUT = HERE.parents[1] / "output"
 CACHE = OUT / "cache"
+# Output-folder tag (A512 audit): `A401_OUT_SUFFIX=_a512` sends the outputs and caches of the scripts that call `tagged` to new
+# folders (`score_a403_a405_a512`, ...) and activates their post-erratum pool checks. Unset = the original behaviour.
+SUFFIX = os.environ.get("A401_OUT_SUFFIX", "")
+
+
+def tagged(path: Path) -> Path:
+    """`path` with the output suffix appended to its folder name (unchanged when no suffix is set)."""
+    return path.with_name(path.name + SUFFIX)
 DATA = Path("/mnt/max8tb/data/CoPhaser_data/cancer_circadian")
 GEO = DATA / "geo_tumour_a401"
 CEN = DATA / "cellxgene_tumour_a401"

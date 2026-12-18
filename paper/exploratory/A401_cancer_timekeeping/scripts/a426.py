@@ -27,6 +27,10 @@ patients A403 did not score, 48 CRC-atlas donors, Navin TNBC, GSE312983) with th
   --smoke        code check on a few small sources, 6 pseudo-hosts, 200 permutations; the readout is shuffled within stratum in both
                  stages and nothing observed is written.
 
+A401_OUT_SUFFIX=_a512 (A512 audit, score stage only): outputs to `a426_a512/`, cache `a426_cache_a512/` (rebuilt on the pool with the
+fixed de-duplication), A403c reference read from `a403c_a512/`; replication candidates with the origin key of an A403 patient are not
+eligible (`a426_data.overlap_with_a403`, listed in `origin_removed.csv`).
+
     python a426.py --stage power [--jobs 4] [--genome-jobs 2] [--smoke]       (long: paper/common/run.sh)
 """
 from __future__ import annotations
@@ -53,8 +57,8 @@ import a426_data as D  # noqa: E402
 import clocksync as cs  # noqa: E402
 from clocksync.config import limit_threads  # noqa: E402
 
-OUT = U.OUT / "a426"
-CACHE = D.DATA / "a426_cache"
+OUT = U.tagged(U.OUT / "a426")
+CACHE = U.tagged(D.DATA / "a426_cache")
 BASE, META, ANCH, MALT = U.BASE, U.META, U.ANCH, U.MALT
 IMMUNE_HOT = W.IMMUNE_HOT
 COVS = ["n_anchor", "log_depth"]
@@ -78,6 +82,10 @@ def a403_pool(args, out):
     p401 = pd.read_csv(U.OUT / "power" / "p401.csv")
     cancers = [c for c in p401[(p401.readout.astype(str) == "14") & p401.p401_pass].cancer if c in set(donors.cancer) and c != "unspecified"]
     donors = donors[donors.cancer.isin(cancers)].reset_index(drop=True)
+    if U.SUFFIX and not args.smoke:  # A512: only de-duplication removals differ from the pre-erratum pool
+        removed = set(pd.read_csv(S.POOL_DIFF).donor)
+        assert not removed & set(donors.donor), "a removed donor is still in the A403 pool"
+        log("A403 pool (de-duplicated), patients per cancer: " + ", ".join(f"{c} {n}" for c, n in donors.groupby("cancer").size().items()))
     ids = set(donors.donor)
     anch = {s: g[g.donor.isin(ids) & g.compartment.isin(ANCH)].reset_index(drop=True) for s, g in frames.items()}
     res = ({s: g for s, g in anch.items() if len(g)}, donors[["donor", "source", "cancer"]])
@@ -90,11 +98,18 @@ def a403_pool(args, out):
 
 # ---- replication side -------------------------------------------------------------------------------------------------------
 
-def replication(args):
+def replication(args, d403=None, out=None):
     """Eligible replication patients: unit rule (>= 2 stromal classes, >= 50 immune cells), no duplicate id, source measures the 14
-    clock genes. Returns (all-compartment frames of eligible patients, patients table, sources table)."""
+    clock genes. Returns (all-compartment frames of eligible patients, patients table, sources table). `d403` (tagged runs): the
+    A403 donors of the de-duplicated pool; candidates with the origin key of one of them are not eligible (`out/origin_removed.csv`)."""
     frames, pat, srcs = D.load_replication(only=SMOKE_SOURCES if args.smoke else None, verbose=log)
-    pat = D.overlap_with_a403(pat)
+    pat = D.overlap_with_a403(pat, a403_donors=d403)
+    if d403 is not None:
+        gone = pat[pat.origin_overlap]
+        log(f"origin-key rule: {len(gone)} replication candidates are copies of A403 patients ({int(gone.unit.sum())} were units)\n"
+            + gone[["donor", "cancer", "unit", "id_overlap_note"]].to_string(index=False))
+        if out is not None:
+            gone.drop(columns=[c for c in ("nid",) if c in gone]).to_csv(out / "origin_removed.csv", index=False)
     pat["eligible"] = pat.unit & ~pat.id_overlap
     ok = set(pat.donor[pat.eligible])
     frames = {s: f[f.donor.isin(ok)].reset_index(drop=True) for s, f in frames.items()}
@@ -242,7 +257,7 @@ def analytic_null_sd(un):
 def setup(args, out):
     """Union tables of the cancers that enter, the replication table of their patients and the gates of the new cancers."""
     anch403, d403 = a403_pool(args, out)
-    frames, pat, srcs = replication(args)
+    frames, pat, srcs = replication(args, d403 if U.SUFFIX else None, out)
     srcs.to_csv(out / "sources.csv", index=False)
     rep = pat[pat.eligible]
     a403_cancers = set(d403.cancer)
@@ -404,7 +419,7 @@ def stage_score(args):
         rows += B3.per_cancer(df, rd, COVS, {}, f"a426{rd}", loud_col="loud_pf")
     per = pd.DataFrame(rows)
     per.to_csv(out / "per_cancer.csv", index=False)
-    c2 = pd.read_csv(U.OUT / "a403c" / "c2.csv")
+    c2 = pd.read_csv(C3.OUT / "c2.csv")
     a = c2[(c2.cancer == "pooled") & (c2.loudness == "phase_free") & (c2.readout == "immune_hot")].iloc[0]
     r = per[(per.cancer == "pooled") & (per.readout == "immune_hot")].iloc[0]
     w = np.array([1 / a.boot_sd ** 2, 1 / r.boot_sd ** 2])

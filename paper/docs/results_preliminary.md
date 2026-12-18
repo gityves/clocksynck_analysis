@@ -14276,3 +14276,27 @@ To restore `output/` exactly, the 10 runs would be rerun at the A479 clocksync c
 **Reading (C).** The LR' switch leaves every storyline word in place; the intensive-care, brain-death and IBD-rectum stop
 conditions are not met. One descriptive supplement row softens (myocarditis endothelium).
 <!-- src: paper/exploratory/A511_lr_reruns/output/{words.csv,changes.csv,a479_report_changes.csv,a479_stage1/*.csv}; A478_full_rerun/output_a511/*/body.csv; A479_disease_scan/output/report.csv, output_a511/report.csv; code A511_lr_reruns/scripts/{words.py,capture_a479.sh,a479_full.sh} -->
+
+## A512 (scored 2026-12-18; audit, label C; three reruns on the de-duplicated pool: A403 / A404 / A405 62 min, A403c 83 min, A426 20 min; NOT BLIND): after the lung de-duplication no registered verdict changes; A403's adjusted slope weakens and is no longer beyond its matched companions, the A403c phase-free slope stays significant, P5 stays "bounded absent"
+Pool: LUAD 82 -> 68, LUSC 14 -> 7, all other cancers unchanged; 574 -> 560 patients with a host; 51 slim sources (checked
+against the pre-erratum snapshot minus `pool_diff.csv`). A426: 7 LuCA copies of Wu 2021 LUSC removed (origin-key rule; 5
+units), LUSC does not enter A426 either way (H426.1 n 222 unchanged).
+
+| item | before | after | verdict |
+|---|---|---|---|
+| H403.1 slope, adjusted (n 529 -> 515) | -0.102 (p 0.025, Holm 0.050) | -0.086 (p 0.062, Holm 0.124) | FAIL -> FAIL |
+| matched / responsive companion q05 | -0.088 / -0.098 | -0.094 / -0.100 | beyond matched: yes -> no |
+| H403.1 slope, unadjusted | -0.105 (p 0.018) | -0.101 (p 0.026) | descriptive |
+| A403 LUAD immune-hot slope (adjusted) | -0.186 (n 81) | -0.081 (n 67) | the copies carried LUAD's slope |
+| H403.2 (prolif) | -0.022 (Holm 0.318) | -0.017 (Holm 0.354) | FAIL -> FAIL |
+| H404.1; H404.2 coupling (n 455 -> 441) | 0.369 | 0.373, not above both q95 | unchanged |
+| A403c phase-free pooled slope | -0.126 (90 % -0.218 to -0.033; p 0.006) | -0.106 (-0.199 to -0.009; p 0.020) | beyond matched q05 (-0.103), no longer beyond responsive q05 (-0.107) |
+| H426.1 (n 222, 15 strata) | -0.016 (p 0.41) | -0.017 (p 0.40) | FAIL -> FAIL |
+| A427 P5 pooled (11 cancers) | -0.112 (95 % -0.226 to 0.003; HKSJ p 0.054) | -0.100 (-0.218 to 0.018; p 0.089) | bounded absent -> bounded absent |
+
+- **Reading (C).** The storyline's S6 row "A403 FAIL (Holm 0.0504); blind replication FAIL; bounded absent" stands with
+  updated numbers (Holm 0.124; P5 -0.100, HKSJ p 0.089); the "not rerun after the lung de-duplication erratum" caveat can
+  be dropped. A403's near-miss was partly LUAD copies: the LUAD slope halves without them. The A403c phase-free slope
+  (post hoc discovery) weakens to the edge of its responsive companions; its bootstrap SD grows by half (0.056 -> 0.083).
+  A descriptive A404 item (myeloid share, adjusted) crosses p 0.05 (0.090 -> 0.043); not read.
+<!-- src: paper/exploratory/A512_dedup_audit/output/{compare.csv,pool_counts.csv,p5_per_readout.csv,p5_per_cancer.csv,README.md}; A401_cancer_timekeeping/output/{score_a403_a405_a512,a403c_a512,a426_a512/score}; code A512_dedup_audit/scripts/compare.py and A401 scripts under A401_OUT_SUFFIX=_a512 -->
