@@ -1,0 +1,4 @@
+compartment,anchor_patients_ge50_cells
+tumour:endothelial,90
+tumour:fibroblast,96
+tumour:mural,40

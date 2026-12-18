@@ -17825,3 +17825,11 @@ B). H523.3 pass with the control: replicated in independent patients (R). Contro
 (the breast sources then fail on the programme readout itself).
 **Code.** `A488_cancer_outputs/scripts/a488.py --pcs K` (Part A); Part B: an A486 build extension for the four breast
 sources (`A488_cancer_outputs/scripts/a523_build.py`), then `a488.py` on those halves. Labels: R.
+
+### A523 Part B power note (2026-12-18; build counts only, no clock statistic computed; `A488_cancer_outputs/output/a523/{counts,anchor_counts,dedup}.csv`)
+Half-split units built by `a523_build.py` (A486 half rule and seed; author malignant labels; A149 / A426 sample median UMI >=
+1,500): cancer cells 134 patients (Bassez pre-treatment 30, Wu 17, Pal 20, Navin 67), fibroblasts 74; patients with >= 2
+anchor classes 63 (cancer) / 65 (fibroblast). Decidable (>= 30). Deviations from A486, fixed now: no inferCNV filter (no
+stored per-cell calls for these sources; author malignant labels instead); stroma labels by the authors (Pal: A388 marker
+rule). **Added before scoring (sensitivity, descriptive):** the same readout without Navin, whose generic ids (P1-P101) and
+missing study metadata leave overlap with the other sources or A488 unverifiable. Run with `A486_CACHE=<a523 cache>`.

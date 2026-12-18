@@ -1,0 +1,11 @@
+source,unit,patients_all,patients_ge50_per_half,median_cells_per_half,median_cells_total,median_depth_total,patients_with_2plus_anchor_classes
+GSE161529,cancer,21,20,1644.25,3288.5,19603916.5,8
+GSE161529,fibroblast,21,10,130.0,260.0,1283067.0,6
+GSE176078,cancer,17,17,529.0,1058.0,13919347.0,11
+GSE176078,fibroblast,22,15,116.0,232.0,2007116.0,14
+Navin,cancer,97,67,231.5,463.0,15275515.0,20
+Navin,fibroblast,29,21,188.0,376.0,3932166.0,19
+bassez2021,cancer,36,30,304.75,609.5,4090930.0,24
+bassez2021,fibroblast,38,28,135.5,271.0,1548986.5,26
+ALL_after_dedup,cancer,171,134,324.75,649.5,12584403.0,63
+ALL_after_dedup,fibroblast,110,74,149.5,299.0,1978045.0,65

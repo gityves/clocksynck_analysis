@@ -16,6 +16,7 @@ Input: `build.py` (random half-splits, `output/cache/half_<source>.parquet`); A4
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 import time
 import warnings
@@ -39,6 +40,7 @@ from clocksync.simulate import thin_clock  # noqa: E402
 from common import development as dev  # noqa: E402
 
 OUT = HERE.parents[1] / "output"
+CACHE = Path(os.environ["A486_CACHE"]) if "A486_CACHE" in os.environ else OUT / "cache"
 BASE, CORE = U.BASE, U.CORE
 SEED = 486
 MIN_HALF, MIN_PATIENTS = 50, 10
@@ -59,10 +61,11 @@ def log(*a):
 def load(unit: str) -> dict[str, pd.DataFrame]:
     """{cancer: rows (two per patient, halves A / B)} of one unit: patients with >= MIN_HALF cells per half, cancers with
     >= MIN_PATIENTS patients, genes measured in every source of the cancer."""
-    donors = pd.read_csv(A401 / "output/a441/cache/donors.csv")
+    cache = CACHE  # A486_CACHE=<dir> (A523): another half-split cache, with its own donors.csv (donor, source, cancer)
+    donors = pd.read_csv((cache / "donors.csv") if "A486_CACHE" in os.environ else A401 / "output/a441/cache/donors.csv")
     cancer_of = dict(zip(donors.donor, donors.cancer))
     frames = []
-    for f in sorted((OUT / "cache").glob("half_*.parquet")):
+    for f in sorted(cache.glob("half_*.parquet")):
         if f.name.endswith("_patients.csv"):
             continue
         g = pd.read_parquet(f)
