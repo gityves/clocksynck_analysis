@@ -14238,3 +14238,41 @@ fibroblast 0.065 vs 0.096 (null, as required).
   pooled, PC-robust and unreplicated in independent patients: supplement-level (R), with "not replicated: positive
   control fails in the one independent cancer available" stated.
 <!-- src: paper/exploratory/A488_cancer_outputs/output/{score,score_pc1,score_pc3,check_pc3,a523/score,a523/score_pc3,a523_noNavin/score}/tests.csv; a523/counts.csv; code scripts/a488.py --pcs, scripts/a523_build.py, scripts/a523_run.sh -->
+
+## A511 (scored 2026-12-18; audit, label C; 7 A478 reruns, 45 A479 stage-1 captures, 10 A479 full reruns): under LR' stage 1 no storyline word changes: intensive care stays "quieter", the brain-death arrangement is unchanged, the IBD rectum keeps its words, and no A479 primary is touched; one descriptive A479 row (myocarditis heart endothelium "louder") becomes "undecided"
+**Part A (A478, `A478_full_rerun/output_a511/`; word table `A511_lr_reruns/output/words.csv`, changes `changes.csv`).**
+
+| run | anchor change | words that change (beyond fields new since A478) |
+|---|---|---|
+| e1 intensive care | Whole Blood out (not detected under LR') | none: shared rhythm -0.640 (-0.987 to -0.294; A478 -0.634), "quieter (unbalanced: ischaemic time)" as in the storyline; moment z -4.41 beyond both families |
+| e1 caliper 0.2 | Whole Blood out | none: -0.611 (-1.088 to -0.134), "moves with gene sets: not called" (as A478; ischaemic time balanced, 0.008) |
+| e6 brain death | Whole Blood out | arrangement unchanged (D_rho raw +0.75, corrected +0.81, permutation p 0.065); offsets 24.2 (p 0.037; A478 24.3, 0.033), not significant after Holm as before; one noise call (Artery - Tibial) equivalent -> undecided |
+| e2a IBD rectum | rectum:myeloid out | none in the contrast; gate becomes clock-specific (was "not clock-specific") |
+| c4 colon C-DC / R-DC | lymphatic EC, secretory out (C-DC); secretory in (R-DC) | stage-1 calls of those compartments only; R-DC gate becomes clock-specific |
+| p23 colon / heart (atlas, descriptive) | colon + enterocyte, transit amplifying; heart + atrial myocyte | several stage-1 calls and shared-time words of single cell types (listed in changes.csv) |
+
+**Part B (A479).** The stage-1 capture (`A511_lr_reruns/output/a479_stage1/`; anchor emulation reproduces A479 in all 45
+runs; detached rule in 43, 2 without a reading) changes the anchor set in 11 runs (6 designs: ckd_kpmp, gse266616,
+heart_myocarditis, ia_crohn with caliper companions; lung_hlca_fibrotic; lung_natri_ild with companion). None is an A479
+primary (P1-P6: crohn_inflamed, taurus_groups, gut_pooled), so no primary can change. Full reruns of 10
+(`A479_disease_scan/output_a511/`, `report.csv` by the A479 `report.py`): 420 report rows compared on status, call and
+manifestation (`A511_lr_reruns/output/a479_report_changes.csv`): 19 change, of which one is a word that was used:
+- **heart_myocarditis, heart endothelium**: "louder (unbalanced: age)" -> "undecided". Estimates barely move (volume
+  log ratio 1.23 -> 1.26, p 0.001) but the gene-set q95 rises (3.95 -> 4.88, heart neuron now kept as anchor) and the
+  volume no longer beats it ("moves with gene sets"). Storyline §5 supplementary list (A479 forest) mentions it: proposed
+  "louder, but not beyond gene sets under LR' (A511)".
+- The others swap "undecided" and "non-estimable (both at boundary)" for single compartments (kidney interstitial, lung
+  capillary EC; one AT2 volume undecided -> moves with gene sets) or body noise wording.
+- lung_hlca_fibrotic and ia_crohn_cal02 (not in either report.csv): every contrast not estimable (control-arm gate fails);
+  nothing called, as in A479.
+
+**Data-handling erratum.** The first launch of the A479 full reruns wrote into `A479_disease_scan/output/` (the output
+root is built in `run_design`, not from the module constant that the override set); the 10 original A479 folders of those
+runs were overwritten and are not recoverable (gitignored, no copy). Their registered words survive in
+`A479_disease_scan/output/report.csv` (2026-12-12, untouched; used above), the A479 score logs and the stage-1 capture
+(old pattern and anchors). The rerun folders were moved to `output_a511/`; `scan.py` now writes there under `A479_OUT`.
+To restore `output/` exactly, the 10 runs would be rerun at the A479 clocksync commit (recorded in the score logs).
+
+**Reading (C).** The LR' switch leaves every storyline word in place; the intensive-care, brain-death and IBD-rectum stop
+conditions are not met. One descriptive supplement row softens (myocarditis endothelium).
+<!-- src: paper/exploratory/A511_lr_reruns/output/{words.csv,changes.csv,a479_report_changes.csv,a479_stage1/*.csv}; A478_full_rerun/output_a511/*/body.csv; A479_disease_scan/output/report.csv, output_a511/report.csv; code A511_lr_reruns/scripts/{words.py,capture_a479.sh,a479_full.sh} -->

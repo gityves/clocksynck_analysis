@@ -382,7 +382,7 @@ def run(name, power=False, mode="paper", caliper=None):
     data_ = kw.pop("data")
     if caliper is not None:
         kw["match_caliper"] = caliper
-    base = HERE.parent / ("output_power" if power else "output")
+    base = HERE.parent / "output_power" if power else OUT
     tag = name + (f"_cal{int(round(caliper * 10)):02d}" if caliper is not None else "") + \
         ("_fast" if mode == "fast" and not power else "")
     out = base / tag

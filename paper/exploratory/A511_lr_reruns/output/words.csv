@@ -1,0 +1,689 @@
+source,run,item,field,old,new,changed
+A478_full_rerun,c4_colon_C-DC,B,detached,False,False,False
+A478_full_rerun,c4_colon_C-DC,B,pattern,not detected,not detected,False
+A478_full_rerun,c4_colon_C-DC,B,shape_limited,,False,True
+A478_full_rerun,c4_colon_C-DC,B,shared_time,no shared time detected (uninformative),no shared time detected (uninformative),False
+A478_full_rerun,c4_colon_C-DC,DC,detached,False,False,False
+A478_full_rerun,c4_colon_C-DC,DC,pattern,not detected,not detected,False
+A478_full_rerun,c4_colon_C-DC,DC,shape_limited,,False,True
+A478_full_rerun,c4_colon_C-DC,DC,shared_time,no shared time detected (uninformative),no shared time detected (uninformative),False
+A478_full_rerun,c4_colon_C-DC,T,detached,False,False,False
+A478_full_rerun,c4_colon_C-DC,T,pattern,not detected,not detected,False
+A478_full_rerun,c4_colon_C-DC,T,shape_limited,,False,True
+A478_full_rerun,c4_colon_C-DC,T,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,c4_colon_C-DC,colonocyte,detached,False,False,False
+A478_full_rerun,c4_colon_C-DC,colonocyte,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,c4_colon_C-DC,colonocyte,shape_limited,,False,True
+A478_full_rerun,c4_colon_C-DC,colonocyte,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,c4_colon_C-DC,endothelial,detached,False,False,False
+A478_full_rerun,c4_colon_C-DC,endothelial,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,c4_colon_C-DC,endothelial,shape_limited,,False,True
+A478_full_rerun,c4_colon_C-DC,endothelial,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,c4_colon_C-DC,fibroblast,detached,False,False,False
+A478_full_rerun,c4_colon_C-DC,fibroblast,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,c4_colon_C-DC,fibroblast,shape_limited,,False,True
+A478_full_rerun,c4_colon_C-DC,fibroblast,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,c4_colon_C-DC,lymphatic_EC,detached,False,False,False
+A478_full_rerun,c4_colon_C-DC,lymphatic_EC,pattern,clock-shaped,not detected,True
+A478_full_rerun,c4_colon_C-DC,lymphatic_EC,shape_limited,,False,True
+A478_full_rerun,c4_colon_C-DC,lymphatic_EC,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,c4_colon_C-DC,macrophage,detached,False,False,False
+A478_full_rerun,c4_colon_C-DC,macrophage,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,c4_colon_C-DC,macrophage,shape_limited,,False,True
+A478_full_rerun,c4_colon_C-DC,macrophage,shared_time,no shared time detected (uninformative),no shared time detected (uninformative),False
+A478_full_rerun,c4_colon_C-DC,plasma,detached,False,False,False
+A478_full_rerun,c4_colon_C-DC,plasma,pattern,not detected,not detected,False
+A478_full_rerun,c4_colon_C-DC,plasma,shape_limited,,False,True
+A478_full_rerun,c4_colon_C-DC,plasma,shared_time,no shared time detected (uninformative),no shared time detected (uninformative),False
+A478_full_rerun,c4_colon_C-DC,run,anchors,colonocyte;endothelial;fibroblast;lymphatic_EC;macrophage;secretory;smooth_muscle;stem,colonocyte;endothelial;fibroblast;macrophage;smooth_muscle;stem,True
+A478_full_rerun,c4_colon_C-DC,run,gate,passes,passes,False
+A478_full_rerun,c4_colon_C-DC,run,gate_specificity,clock-specific,clock-specific,False
+A478_full_rerun,c4_colon_C-DC,secretory,detached,False,False,False
+A478_full_rerun,c4_colon_C-DC,secretory,pattern,clock-shaped,not detected,True
+A478_full_rerun,c4_colon_C-DC,secretory,shape_limited,,False,True
+A478_full_rerun,c4_colon_C-DC,secretory,shared_time,no shared time detected after Benjamini-Hochberg over compartments (uninformative),no shared time detected after Benjamini-Hochberg over compartments (uninformative),False
+A478_full_rerun,c4_colon_C-DC,smooth_muscle,detached,False,False,False
+A478_full_rerun,c4_colon_C-DC,smooth_muscle,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,c4_colon_C-DC,smooth_muscle,shape_limited,,False,True
+A478_full_rerun,c4_colon_C-DC,smooth_muscle,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,c4_colon_C-DC,stem,detached,False,False,False
+A478_full_rerun,c4_colon_C-DC,stem,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,c4_colon_C-DC,stem,shape_limited,,False,True
+A478_full_rerun,c4_colon_C-DC,stem,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,c4_colon_R-DC,B,detached,False,False,False
+A478_full_rerun,c4_colon_R-DC,B,pattern,not detected,not detected,False
+A478_full_rerun,c4_colon_R-DC,B,shape_limited,,False,True
+A478_full_rerun,c4_colon_R-DC,B,shared_time,no shared time detected (uninformative),no shared time detected (uninformative),False
+A478_full_rerun,c4_colon_R-DC,DC,detached,False,False,False
+A478_full_rerun,c4_colon_R-DC,DC,pattern,not detected,not detected,False
+A478_full_rerun,c4_colon_R-DC,DC,shape_limited,,False,True
+A478_full_rerun,c4_colon_R-DC,DC,shared_time,no shared time detected (uninformative),no shared time detected (uninformative),False
+A478_full_rerun,c4_colon_R-DC,T,detached,False,False,False
+A478_full_rerun,c4_colon_R-DC,T,pattern,not detected,not detected,False
+A478_full_rerun,c4_colon_R-DC,T,shape_limited,,False,True
+A478_full_rerun,c4_colon_R-DC,T,shared_time,no shared time detected (uninformative),no shared time detected (uninformative),False
+A478_full_rerun,c4_colon_R-DC,colonocyte,detached,False,False,False
+A478_full_rerun,c4_colon_R-DC,colonocyte,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,c4_colon_R-DC,colonocyte,shape_limited,,False,True
+A478_full_rerun,c4_colon_R-DC,colonocyte,shared_time,no shared time detected (uninformative),no shared time detected after Benjamini-Hochberg over compartments (uninformative),True
+A478_full_rerun,c4_colon_R-DC,endothelial,detached,False,False,False
+A478_full_rerun,c4_colon_R-DC,endothelial,pattern,not detected,not detected,False
+A478_full_rerun,c4_colon_R-DC,endothelial,shape_limited,,False,True
+A478_full_rerun,c4_colon_R-DC,endothelial,shared_time,no shared time detected (uninformative),no shared time detected (uninformative),False
+A478_full_rerun,c4_colon_R-DC,fibroblast,detached,False,False,False
+A478_full_rerun,c4_colon_R-DC,fibroblast,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,c4_colon_R-DC,fibroblast,shape_limited,,False,True
+A478_full_rerun,c4_colon_R-DC,fibroblast,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,c4_colon_R-DC,lymphatic_EC,detached,False,False,False
+A478_full_rerun,c4_colon_R-DC,lymphatic_EC,pattern,not detected,not detected,False
+A478_full_rerun,c4_colon_R-DC,lymphatic_EC,shape_limited,,False,True
+A478_full_rerun,c4_colon_R-DC,lymphatic_EC,shared_time,no shared time detected (uninformative),no shared time detected (uninformative),False
+A478_full_rerun,c4_colon_R-DC,macrophage,detached,False,False,False
+A478_full_rerun,c4_colon_R-DC,macrophage,pattern,not detected,not detected,False
+A478_full_rerun,c4_colon_R-DC,macrophage,shape_limited,,False,True
+A478_full_rerun,c4_colon_R-DC,macrophage,shared_time,no shared time detected (uninformative),no shared time detected (uninformative),False
+A478_full_rerun,c4_colon_R-DC,plasma,detached,False,False,False
+A478_full_rerun,c4_colon_R-DC,plasma,pattern,not detected,not detected,False
+A478_full_rerun,c4_colon_R-DC,plasma,shape_limited,,False,True
+A478_full_rerun,c4_colon_R-DC,plasma,shared_time,no shared time detected (uninformative),no shared time detected (uninformative),False
+A478_full_rerun,c4_colon_R-DC,run,anchors,colonocyte;fibroblast;smooth_muscle;stem,colonocyte;fibroblast;secretory;smooth_muscle;stem,True
+A478_full_rerun,c4_colon_R-DC,run,gate,passes,passes,False
+A478_full_rerun,c4_colon_R-DC,run,gate_specificity,not clock-specific,clock-specific,True
+A478_full_rerun,c4_colon_R-DC,secretory,detached,False,False,False
+A478_full_rerun,c4_colon_R-DC,secretory,pattern,not detected,clock-shaped,True
+A478_full_rerun,c4_colon_R-DC,secretory,shape_limited,,False,True
+A478_full_rerun,c4_colon_R-DC,secretory,shared_time,no shared time detected (uninformative),no shared time detected (uninformative),False
+A478_full_rerun,c4_colon_R-DC,smooth_muscle,detached,False,False,False
+A478_full_rerun,c4_colon_R-DC,smooth_muscle,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,c4_colon_R-DC,smooth_muscle,shape_limited,,False,True
+A478_full_rerun,c4_colon_R-DC,smooth_muscle,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,c4_colon_R-DC,stem,detached,False,False,False
+A478_full_rerun,c4_colon_R-DC,stem,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,c4_colon_R-DC,stem,shape_limited,,False,True
+A478_full_rerun,c4_colon_R-DC,stem,shared_time,no shared time detected after Benjamini-Hochberg over compartments (uninformative),no shared time detected after Benjamini-Hochberg over compartments (uninformative),False
+A478_full_rerun,e1_icu_timed,Adipose - Subcutaneous,call_coupling,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Adipose - Subcutaneous,call_noise,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Adipose - Subcutaneous,call_offset,equivalent,equivalent,False
+A478_full_rerun,e1_icu_timed,Adipose - Subcutaneous,call_volume,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Adipose - Subcutaneous,detached,False,False,False
+A478_full_rerun,e1_icu_timed,Adipose - Subcutaneous,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e1_icu_timed,Adipose - Subcutaneous,shape_limited,,False,True
+A478_full_rerun,e1_icu_timed,Adipose - Subcutaneous,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,e1_icu_timed,Adipose - Subcutaneous,status,ok,ok,False
+A478_full_rerun,e1_icu_timed,Adipose - Visceral (Omentum),call_coupling,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Adipose - Visceral (Omentum),call_noise,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Adipose - Visceral (Omentum),call_offset,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Adipose - Visceral (Omentum),call_volume,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Adipose - Visceral (Omentum),detached,False,False,False
+A478_full_rerun,e1_icu_timed,Adipose - Visceral (Omentum),pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e1_icu_timed,Adipose - Visceral (Omentum),shape_limited,,False,True
+A478_full_rerun,e1_icu_timed,Adipose - Visceral (Omentum),shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,e1_icu_timed,Adipose - Visceral (Omentum),status,ok,ok,False
+A478_full_rerun,e1_icu_timed,Artery - Tibial,call_coupling,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Artery - Tibial,call_noise,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Artery - Tibial,call_offset,equivalent,equivalent,False
+A478_full_rerun,e1_icu_timed,Artery - Tibial,call_volume,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Artery - Tibial,detached,False,False,False
+A478_full_rerun,e1_icu_timed,Artery - Tibial,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e1_icu_timed,Artery - Tibial,shape_limited,,False,True
+A478_full_rerun,e1_icu_timed,Artery - Tibial,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,e1_icu_timed,Artery - Tibial,status,ok,ok,False
+A478_full_rerun,e1_icu_timed,Brain - Cerebellum,call_coupling,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Brain - Cerebellum,call_noise,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Brain - Cerebellum,call_offset,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Brain - Cerebellum,call_volume,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Brain - Cerebellum,detached,False,False,False
+A478_full_rerun,e1_icu_timed,Brain - Cerebellum,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e1_icu_timed,Brain - Cerebellum,shape_limited,,False,True
+A478_full_rerun,e1_icu_timed,Brain - Cerebellum,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,e1_icu_timed,Brain - Cerebellum,status,ok,ok,False
+A478_full_rerun,e1_icu_timed,Brain - Cortex,call_coupling,down,down,False
+A478_full_rerun,e1_icu_timed,Brain - Cortex,call_noise,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Brain - Cortex,call_offset,down,down,False
+A478_full_rerun,e1_icu_timed,Brain - Cortex,call_volume,down,down,False
+A478_full_rerun,e1_icu_timed,Brain - Cortex,detached,False,False,False
+A478_full_rerun,e1_icu_timed,Brain - Cortex,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e1_icu_timed,Brain - Cortex,shape_limited,,False,True
+A478_full_rerun,e1_icu_timed,Brain - Cortex,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,e1_icu_timed,Brain - Cortex,status,ok,ok,False
+A478_full_rerun,e1_icu_timed,Esophagus - Mucosa,call_coupling,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Esophagus - Mucosa,call_noise,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Esophagus - Mucosa,call_offset,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Esophagus - Mucosa,call_volume,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Esophagus - Mucosa,detached,False,False,False
+A478_full_rerun,e1_icu_timed,Esophagus - Mucosa,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e1_icu_timed,Esophagus - Mucosa,shape_limited,,False,True
+A478_full_rerun,e1_icu_timed,Esophagus - Mucosa,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,e1_icu_timed,Esophagus - Mucosa,status,ok,ok,False
+A478_full_rerun,e1_icu_timed,Heart - Atrial Appendage,call_coupling,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Heart - Atrial Appendage,call_noise,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Heart - Atrial Appendage,call_offset,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Heart - Atrial Appendage,call_volume,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Heart - Atrial Appendage,detached,False,False,False
+A478_full_rerun,e1_icu_timed,Heart - Atrial Appendage,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e1_icu_timed,Heart - Atrial Appendage,shape_limited,,False,True
+A478_full_rerun,e1_icu_timed,Heart - Atrial Appendage,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,e1_icu_timed,Heart - Atrial Appendage,status,ok,ok,False
+A478_full_rerun,e1_icu_timed,Lung,call_coupling,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Lung,call_noise,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Lung,call_offset,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Lung,call_volume,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Lung,detached,False,False,False
+A478_full_rerun,e1_icu_timed,Lung,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e1_icu_timed,Lung,shape_limited,,False,True
+A478_full_rerun,e1_icu_timed,Lung,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,e1_icu_timed,Lung,status,ok,ok,False
+A478_full_rerun,e1_icu_timed,Muscle - Skeletal,call_coupling,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Muscle - Skeletal,call_noise,equivalent,equivalent,False
+A478_full_rerun,e1_icu_timed,Muscle - Skeletal,call_offset,equivalent,equivalent,False
+A478_full_rerun,e1_icu_timed,Muscle - Skeletal,call_volume,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Muscle - Skeletal,detached,False,False,False
+A478_full_rerun,e1_icu_timed,Muscle - Skeletal,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e1_icu_timed,Muscle - Skeletal,shape_limited,,False,True
+A478_full_rerun,e1_icu_timed,Muscle - Skeletal,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,e1_icu_timed,Muscle - Skeletal,status,ok,ok,False
+A478_full_rerun,e1_icu_timed,Nerve - Tibial,call_coupling,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Nerve - Tibial,call_noise,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Nerve - Tibial,call_offset,equivalent,equivalent,False
+A478_full_rerun,e1_icu_timed,Nerve - Tibial,call_volume,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Nerve - Tibial,detached,False,False,False
+A478_full_rerun,e1_icu_timed,Nerve - Tibial,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e1_icu_timed,Nerve - Tibial,shape_limited,,False,True
+A478_full_rerun,e1_icu_timed,Nerve - Tibial,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,e1_icu_timed,Nerve - Tibial,status,ok,ok,False
+A478_full_rerun,e1_icu_timed,Pituitary,call_coupling,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Pituitary,call_noise,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Pituitary,call_offset,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Pituitary,call_volume,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Pituitary,detached,False,False,False
+A478_full_rerun,e1_icu_timed,Pituitary,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e1_icu_timed,Pituitary,shape_limited,,False,True
+A478_full_rerun,e1_icu_timed,Pituitary,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,e1_icu_timed,Pituitary,status,ok,ok,False
+A478_full_rerun,e1_icu_timed,Skin - Not Sun Exposed (Suprapubic),call_coupling,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Skin - Not Sun Exposed (Suprapubic),call_noise,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Skin - Not Sun Exposed (Suprapubic),call_offset,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Skin - Not Sun Exposed (Suprapubic),call_volume,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Skin - Not Sun Exposed (Suprapubic),detached,False,False,False
+A478_full_rerun,e1_icu_timed,Skin - Not Sun Exposed (Suprapubic),pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e1_icu_timed,Skin - Not Sun Exposed (Suprapubic),shape_limited,,False,True
+A478_full_rerun,e1_icu_timed,Skin - Not Sun Exposed (Suprapubic),shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,e1_icu_timed,Skin - Not Sun Exposed (Suprapubic),status,ok,ok,False
+A478_full_rerun,e1_icu_timed,Skin - Sun Exposed (Lower leg),call_coupling,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Skin - Sun Exposed (Lower leg),call_noise,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Skin - Sun Exposed (Lower leg),call_offset,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Skin - Sun Exposed (Lower leg),call_volume,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Skin - Sun Exposed (Lower leg),detached,False,False,False
+A478_full_rerun,e1_icu_timed,Skin - Sun Exposed (Lower leg),pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e1_icu_timed,Skin - Sun Exposed (Lower leg),shape_limited,,False,True
+A478_full_rerun,e1_icu_timed,Skin - Sun Exposed (Lower leg),shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,e1_icu_timed,Skin - Sun Exposed (Lower leg),status,ok,ok,False
+A478_full_rerun,e1_icu_timed,Thyroid,call_coupling,down,down,False
+A478_full_rerun,e1_icu_timed,Thyroid,call_noise,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Thyroid,call_offset,equivalent,equivalent,False
+A478_full_rerun,e1_icu_timed,Thyroid,call_volume,down,down,False
+A478_full_rerun,e1_icu_timed,Thyroid,detached,False,False,False
+A478_full_rerun,e1_icu_timed,Thyroid,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e1_icu_timed,Thyroid,shape_limited,,False,True
+A478_full_rerun,e1_icu_timed,Thyroid,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,e1_icu_timed,Thyroid,status,ok,ok,False
+A478_full_rerun,e1_icu_timed,Whole Blood,call_coupling,moves with gene sets,moves with gene sets,False
+A478_full_rerun,e1_icu_timed,Whole Blood,call_noise,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Whole Blood,call_offset,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Whole Blood,call_volume,undecided,undecided,False
+A478_full_rerun,e1_icu_timed,Whole Blood,detached,False,False,False
+A478_full_rerun,e1_icu_timed,Whole Blood,pattern,clock-shaped,not detected,True
+A478_full_rerun,e1_icu_timed,Whole Blood,shape_limited,,False,True
+A478_full_rerun,e1_icu_timed,Whole Blood,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,e1_icu_timed,Whole Blood,status,ok,ok,False
+A478_full_rerun,e1_icu_timed,body,amplitude (spread-free),descriptive: median log z2 ratio (permutation p 0.346; not in the family),descriptive: median log z2 ratio (permutation p 0.201; not in the family),True
+A478_full_rerun,e1_icu_timed,body,body amplitude (timed),"not determinable: the recorded times do not track the host's phase in every arm (fast R 0.64 (p 0.000999, 79 donors), ventilated R 0.16 (p 0.0829, 79 donors); p","not determinable: the recorded times do not track the host's phase in every arm (fast R 0.65 (p 0.000999, 79 donors), ventilated R 0.16 (p 0.0859, 79 donors); p",True
+A478_full_rerun,e1_icu_timed,body,coupling (d*),steady (within margins),steady (within margins),False
+A478_full_rerun,e1_icu_timed,body,offsets (joint),"needs equal coverage, not met here (host spreads differ 1.9-fold: a sampling-window difference or a body-wide amplitude change, not separable here)","needs equal coverage, not met here (host spreads differ 1.9-fold: a sampling-window difference or a body-wide amplitude change, not separable here)",False
+A478_full_rerun,e1_icu_timed,body,own noise,steady (within margins),steady (within margins),False
+A478_full_rerun,e1_icu_timed,body,shared rhythm,quieter,quieter (unbalanced: ischaemic_h),True
+A478_full_rerun,e1_icu_timed,run,anchors,Adipose - Subcutaneous;Adipose - Visceral (Omentum);Artery - Tibial;Brain - Cerebellum;Brain - Cortex;Esophagus - Mucosa;Heart - Atrial Appendage;Lung;Muscle - Skeletal;Nerve - Tibial;Pituitary;Skin - Not Sun Exposed (Suprapubic);Skin - Sun Exposed (Lower leg);Thyroid;Whole Blood,Adipose - Subcutaneous;Adipose - Visceral (Omentum);Artery - Tibial;Brain - Cerebellum;Brain - Cortex;Esophagus - Mucosa;Heart - Atrial Appendage;Lung;Muscle - Skeletal;Nerve - Tibial;Pituitary;Skin - Not Sun Exposed (Suprapubic);Skin - Sun Exposed (Lower leg);Thyroid,True
+A478_full_rerun,e1_icu_timed,run,gate,passes,passes,False
+A478_full_rerun,e1_icu_timed,run,gate_specificity,clock-specific,clock-specific,False
+A478_full_rerun,e1_icu_timed_cal02,Adipose - Subcutaneous,call_coupling,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Adipose - Subcutaneous,call_noise,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Adipose - Subcutaneous,call_offset,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Adipose - Subcutaneous,call_volume,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Adipose - Subcutaneous,detached,False,False,False
+A478_full_rerun,e1_icu_timed_cal02,Adipose - Subcutaneous,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e1_icu_timed_cal02,Adipose - Subcutaneous,shape_limited,,False,True
+A478_full_rerun,e1_icu_timed_cal02,Adipose - Subcutaneous,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,e1_icu_timed_cal02,Adipose - Subcutaneous,status,ok,ok,False
+A478_full_rerun,e1_icu_timed_cal02,Adipose - Visceral (Omentum),call_coupling,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Adipose - Visceral (Omentum),call_noise,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Adipose - Visceral (Omentum),call_offset,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Adipose - Visceral (Omentum),call_volume,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Adipose - Visceral (Omentum),detached,False,False,False
+A478_full_rerun,e1_icu_timed_cal02,Adipose - Visceral (Omentum),pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e1_icu_timed_cal02,Adipose - Visceral (Omentum),shape_limited,,False,True
+A478_full_rerun,e1_icu_timed_cal02,Adipose - Visceral (Omentum),shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,e1_icu_timed_cal02,Adipose - Visceral (Omentum),status,ok,ok,False
+A478_full_rerun,e1_icu_timed_cal02,Artery - Tibial,call_coupling,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Artery - Tibial,call_noise,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Artery - Tibial,call_offset,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Artery - Tibial,call_volume,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Artery - Tibial,detached,False,False,False
+A478_full_rerun,e1_icu_timed_cal02,Artery - Tibial,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e1_icu_timed_cal02,Artery - Tibial,shape_limited,,False,True
+A478_full_rerun,e1_icu_timed_cal02,Artery - Tibial,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,e1_icu_timed_cal02,Artery - Tibial,status,ok,ok,False
+A478_full_rerun,e1_icu_timed_cal02,Brain - Cerebellum,call_coupling,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Brain - Cerebellum,call_noise,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Brain - Cerebellum,call_offset,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Brain - Cerebellum,call_volume,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Brain - Cerebellum,detached,False,False,False
+A478_full_rerun,e1_icu_timed_cal02,Brain - Cerebellum,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e1_icu_timed_cal02,Brain - Cerebellum,shape_limited,,False,True
+A478_full_rerun,e1_icu_timed_cal02,Brain - Cerebellum,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,e1_icu_timed_cal02,Brain - Cerebellum,status,ok,ok,False
+A478_full_rerun,e1_icu_timed_cal02,Brain - Cortex,call_coupling,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Brain - Cortex,call_noise,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Brain - Cortex,call_offset,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Brain - Cortex,call_volume,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Brain - Cortex,detached,False,False,False
+A478_full_rerun,e1_icu_timed_cal02,Brain - Cortex,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e1_icu_timed_cal02,Brain - Cortex,shape_limited,,False,True
+A478_full_rerun,e1_icu_timed_cal02,Brain - Cortex,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,e1_icu_timed_cal02,Brain - Cortex,status,ok,ok,False
+A478_full_rerun,e1_icu_timed_cal02,Esophagus - Mucosa,call_coupling,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Esophagus - Mucosa,call_noise,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Esophagus - Mucosa,call_offset,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Esophagus - Mucosa,call_volume,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Esophagus - Mucosa,detached,False,False,False
+A478_full_rerun,e1_icu_timed_cal02,Esophagus - Mucosa,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e1_icu_timed_cal02,Esophagus - Mucosa,shape_limited,,False,True
+A478_full_rerun,e1_icu_timed_cal02,Esophagus - Mucosa,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,e1_icu_timed_cal02,Esophagus - Mucosa,status,ok,ok,False
+A478_full_rerun,e1_icu_timed_cal02,Heart - Atrial Appendage,call_coupling,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Heart - Atrial Appendage,call_noise,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Heart - Atrial Appendage,call_offset,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Heart - Atrial Appendage,call_volume,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Heart - Atrial Appendage,detached,False,False,False
+A478_full_rerun,e1_icu_timed_cal02,Heart - Atrial Appendage,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e1_icu_timed_cal02,Heart - Atrial Appendage,shape_limited,,False,True
+A478_full_rerun,e1_icu_timed_cal02,Heart - Atrial Appendage,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,e1_icu_timed_cal02,Heart - Atrial Appendage,status,ok,ok,False
+A478_full_rerun,e1_icu_timed_cal02,Lung,call_coupling,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Lung,call_noise,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Lung,call_offset,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Lung,call_volume,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Lung,detached,False,False,False
+A478_full_rerun,e1_icu_timed_cal02,Lung,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e1_icu_timed_cal02,Lung,shape_limited,,False,True
+A478_full_rerun,e1_icu_timed_cal02,Lung,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,e1_icu_timed_cal02,Lung,status,ok,ok,False
+A478_full_rerun,e1_icu_timed_cal02,Muscle - Skeletal,call_coupling,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Muscle - Skeletal,call_noise,equivalent,equivalent,False
+A478_full_rerun,e1_icu_timed_cal02,Muscle - Skeletal,call_offset,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Muscle - Skeletal,call_volume,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Muscle - Skeletal,detached,False,False,False
+A478_full_rerun,e1_icu_timed_cal02,Muscle - Skeletal,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e1_icu_timed_cal02,Muscle - Skeletal,shape_limited,,False,True
+A478_full_rerun,e1_icu_timed_cal02,Muscle - Skeletal,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,e1_icu_timed_cal02,Muscle - Skeletal,status,ok,ok,False
+A478_full_rerun,e1_icu_timed_cal02,Nerve - Tibial,call_coupling,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Nerve - Tibial,call_noise,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Nerve - Tibial,call_offset,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Nerve - Tibial,call_volume,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Nerve - Tibial,detached,False,False,False
+A478_full_rerun,e1_icu_timed_cal02,Nerve - Tibial,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e1_icu_timed_cal02,Nerve - Tibial,shape_limited,,False,True
+A478_full_rerun,e1_icu_timed_cal02,Nerve - Tibial,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,e1_icu_timed_cal02,Nerve - Tibial,status,ok,ok,False
+A478_full_rerun,e1_icu_timed_cal02,Pituitary,call_coupling,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Pituitary,call_noise,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Pituitary,call_offset,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Pituitary,call_volume,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Pituitary,detached,False,False,False
+A478_full_rerun,e1_icu_timed_cal02,Pituitary,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e1_icu_timed_cal02,Pituitary,shape_limited,,False,True
+A478_full_rerun,e1_icu_timed_cal02,Pituitary,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,e1_icu_timed_cal02,Pituitary,status,ok,ok,False
+A478_full_rerun,e1_icu_timed_cal02,Skin - Not Sun Exposed (Suprapubic),call_coupling,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Skin - Not Sun Exposed (Suprapubic),call_noise,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Skin - Not Sun Exposed (Suprapubic),call_offset,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Skin - Not Sun Exposed (Suprapubic),call_volume,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Skin - Not Sun Exposed (Suprapubic),detached,False,False,False
+A478_full_rerun,e1_icu_timed_cal02,Skin - Not Sun Exposed (Suprapubic),pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e1_icu_timed_cal02,Skin - Not Sun Exposed (Suprapubic),shape_limited,,False,True
+A478_full_rerun,e1_icu_timed_cal02,Skin - Not Sun Exposed (Suprapubic),shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,e1_icu_timed_cal02,Skin - Not Sun Exposed (Suprapubic),status,ok,ok,False
+A478_full_rerun,e1_icu_timed_cal02,Skin - Sun Exposed (Lower leg),call_coupling,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Skin - Sun Exposed (Lower leg),call_noise,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Skin - Sun Exposed (Lower leg),call_offset,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Skin - Sun Exposed (Lower leg),call_volume,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Skin - Sun Exposed (Lower leg),detached,False,False,False
+A478_full_rerun,e1_icu_timed_cal02,Skin - Sun Exposed (Lower leg),pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e1_icu_timed_cal02,Skin - Sun Exposed (Lower leg),shape_limited,,False,True
+A478_full_rerun,e1_icu_timed_cal02,Skin - Sun Exposed (Lower leg),shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,e1_icu_timed_cal02,Skin - Sun Exposed (Lower leg),status,ok,ok,False
+A478_full_rerun,e1_icu_timed_cal02,Thyroid,call_coupling,down,down,False
+A478_full_rerun,e1_icu_timed_cal02,Thyroid,call_noise,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Thyroid,call_offset,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Thyroid,call_volume,moves with gene sets,moves with gene sets,False
+A478_full_rerun,e1_icu_timed_cal02,Thyroid,detached,False,False,False
+A478_full_rerun,e1_icu_timed_cal02,Thyroid,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e1_icu_timed_cal02,Thyroid,shape_limited,,False,True
+A478_full_rerun,e1_icu_timed_cal02,Thyroid,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,e1_icu_timed_cal02,Thyroid,status,ok,ok,False
+A478_full_rerun,e1_icu_timed_cal02,Whole Blood,call_coupling,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Whole Blood,call_noise,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Whole Blood,call_offset,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Whole Blood,call_volume,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,Whole Blood,detached,False,False,False
+A478_full_rerun,e1_icu_timed_cal02,Whole Blood,pattern,clock-shaped,not detected,True
+A478_full_rerun,e1_icu_timed_cal02,Whole Blood,shape_limited,,False,True
+A478_full_rerun,e1_icu_timed_cal02,Whole Blood,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,e1_icu_timed_cal02,Whole Blood,status,ok,ok,False
+A478_full_rerun,e1_icu_timed_cal02,body,amplitude (spread-free),descriptive: median log z2 ratio (permutation p 0.7; not in the family),descriptive: median log z2 ratio (permutation p 0.582; not in the family),True
+A478_full_rerun,e1_icu_timed_cal02,body,body amplitude (timed),"not determinable: the recorded times do not track the host's phase in every arm (fast R 0.66 (p 0.000999, 45 donors), ventilated R 0.20 (p 0.0839, 45 donors); p","not determinable: the recorded times do not track the host's phase in every arm (fast R 0.66 (p 0.000999, 45 donors), ventilated R 0.20 (p 0.0909, 45 donors); p",True
+A478_full_rerun,e1_icu_timed_cal02,body,coupling (d*),undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,body,offsets (joint),"needs equal coverage, not met here (host spreads differ 1.8-fold: a sampling-window difference or a body-wide amplitude change, not separable here)","needs equal coverage, not met here (host spreads differ 1.8-fold: a sampling-window difference or a body-wide amplitude change, not separable here)",False
+A478_full_rerun,e1_icu_timed_cal02,body,own noise,undecided,undecided,False
+A478_full_rerun,e1_icu_timed_cal02,body,shared rhythm,moves with gene sets: not called,moves with gene sets: not called,False
+A478_full_rerun,e1_icu_timed_cal02,run,anchors,Adipose - Subcutaneous;Adipose - Visceral (Omentum);Artery - Tibial;Brain - Cerebellum;Brain - Cortex;Esophagus - Mucosa;Heart - Atrial Appendage;Lung;Muscle - Skeletal;Nerve - Tibial;Pituitary;Skin - Not Sun Exposed (Suprapubic);Skin - Sun Exposed (Lower leg);Thyroid;Whole Blood,Adipose - Subcutaneous;Adipose - Visceral (Omentum);Artery - Tibial;Brain - Cerebellum;Brain - Cortex;Esophagus - Mucosa;Heart - Atrial Appendage;Lung;Muscle - Skeletal;Nerve - Tibial;Pituitary;Skin - Not Sun Exposed (Suprapubic);Skin - Sun Exposed (Lower leg);Thyroid,True
+A478_full_rerun,e1_icu_timed_cal02,run,gate,passes,passes,False
+A478_full_rerun,e1_icu_timed_cal02,run,gate_specificity,clock-specific,clock-specific,False
+A478_full_rerun,e2a_ibd_rectum,rectum:B,detached,False,False,False
+A478_full_rerun,e2a_ibd_rectum,rectum:B,pattern,not detected,not detected,False
+A478_full_rerun,e2a_ibd_rectum,rectum:B,shape_limited,,False,True
+A478_full_rerun,e2a_ibd_rectum,rectum:B,shared_time,no shared time detected (uninformative),no shared time detected (uninformative),False
+A478_full_rerun,e2a_ibd_rectum,rectum:T,detached,False,False,False
+A478_full_rerun,e2a_ibd_rectum,rectum:T,pattern,not detected,not detected,False
+A478_full_rerun,e2a_ibd_rectum,rectum:T,shape_limited,,False,True
+A478_full_rerun,e2a_ibd_rectum,rectum:T,shared_time,no shared time detected (uninformative),no shared time detected (uninformative),False
+A478_full_rerun,e2a_ibd_rectum,rectum:colonocyte,detached,False,False,False
+A478_full_rerun,e2a_ibd_rectum,rectum:colonocyte,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e2a_ibd_rectum,rectum:colonocyte,shape_limited,,True,True
+A478_full_rerun,e2a_ibd_rectum,rectum:colonocyte,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,e2a_ibd_rectum,rectum:myeloid,detached,False,False,False
+A478_full_rerun,e2a_ibd_rectum,rectum:myeloid,pattern,clock-shaped,not detected,True
+A478_full_rerun,e2a_ibd_rectum,rectum:myeloid,shape_limited,,False,True
+A478_full_rerun,e2a_ibd_rectum,rectum:myeloid,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,e2a_ibd_rectum,rectum:plasma,detached,False,False,False
+A478_full_rerun,e2a_ibd_rectum,rectum:plasma,pattern,not detected,not detected,False
+A478_full_rerun,e2a_ibd_rectum,rectum:plasma,shape_limited,,False,True
+A478_full_rerun,e2a_ibd_rectum,rectum:plasma,shared_time,no shared time detected (uninformative),no shared time detected (uninformative),False
+A478_full_rerun,e2a_ibd_rectum,rectum:secretory,detached,False,False,False
+A478_full_rerun,e2a_ibd_rectum,rectum:secretory,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e2a_ibd_rectum,rectum:secretory,shape_limited,,False,True
+A478_full_rerun,e2a_ibd_rectum,rectum:secretory,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,e2a_ibd_rectum,rectum:stem,detached,False,False,False
+A478_full_rerun,e2a_ibd_rectum,rectum:stem,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e2a_ibd_rectum,rectum:stem,shape_limited,,True,True
+A478_full_rerun,e2a_ibd_rectum,rectum:stem,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,e2a_ibd_rectum,rectum:stromal,detached,False,False,False
+A478_full_rerun,e2a_ibd_rectum,rectum:stromal,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e2a_ibd_rectum,rectum:stromal,shape_limited,,False,True
+A478_full_rerun,e2a_ibd_rectum,rectum:stromal,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,e2a_ibd_rectum,run,anchors,rectum:colonocyte;rectum:myeloid;rectum:secretory;rectum:stem;rectum:stromal,rectum:colonocyte;rectum:secretory;rectum:stem;rectum:stromal,True
+A478_full_rerun,e2a_ibd_rectum,run,gate,passes,passes,False
+A478_full_rerun,e2a_ibd_rectum,run,gate_specificity,not clock-specific,clock-specific,True
+A478_full_rerun,e6_brain_death,Adipose - Subcutaneous,call_coupling,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Adipose - Subcutaneous,call_noise,equivalent,equivalent,False
+A478_full_rerun,e6_brain_death,Adipose - Subcutaneous,call_offset,equivalent,equivalent,False
+A478_full_rerun,e6_brain_death,Adipose - Subcutaneous,call_volume,equivalent,equivalent,False
+A478_full_rerun,e6_brain_death,Adipose - Subcutaneous,detached,False,False,False
+A478_full_rerun,e6_brain_death,Adipose - Subcutaneous,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e6_brain_death,Adipose - Subcutaneous,shape_limited,,False,True
+A478_full_rerun,e6_brain_death,Adipose - Subcutaneous,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,e6_brain_death,Adipose - Subcutaneous,status,ok,ok,False
+A478_full_rerun,e6_brain_death,Adipose - Visceral (Omentum),call_coupling,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Adipose - Visceral (Omentum),call_noise,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Adipose - Visceral (Omentum),call_offset,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Adipose - Visceral (Omentum),call_volume,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Adipose - Visceral (Omentum),detached,False,False,False
+A478_full_rerun,e6_brain_death,Adipose - Visceral (Omentum),pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e6_brain_death,Adipose - Visceral (Omentum),shape_limited,,False,True
+A478_full_rerun,e6_brain_death,Adipose - Visceral (Omentum),shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,e6_brain_death,Adipose - Visceral (Omentum),status,ok,ok,False
+A478_full_rerun,e6_brain_death,Artery - Tibial,call_coupling,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Artery - Tibial,call_noise,equivalent,undecided,True
+A478_full_rerun,e6_brain_death,Artery - Tibial,call_offset,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Artery - Tibial,call_volume,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Artery - Tibial,detached,False,False,False
+A478_full_rerun,e6_brain_death,Artery - Tibial,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e6_brain_death,Artery - Tibial,shape_limited,,False,True
+A478_full_rerun,e6_brain_death,Artery - Tibial,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,e6_brain_death,Artery - Tibial,status,ok,ok,False
+A478_full_rerun,e6_brain_death,Esophagus - Mucosa,call_coupling,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Esophagus - Mucosa,call_noise,equivalent,equivalent,False
+A478_full_rerun,e6_brain_death,Esophagus - Mucosa,call_offset,equivalent,equivalent,False
+A478_full_rerun,e6_brain_death,Esophagus - Mucosa,call_volume,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Esophagus - Mucosa,detached,False,False,False
+A478_full_rerun,e6_brain_death,Esophagus - Mucosa,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e6_brain_death,Esophagus - Mucosa,shape_limited,,False,True
+A478_full_rerun,e6_brain_death,Esophagus - Mucosa,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,e6_brain_death,Esophagus - Mucosa,status,ok,ok,False
+A478_full_rerun,e6_brain_death,Heart - Atrial Appendage,call_coupling,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Heart - Atrial Appendage,call_noise,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Heart - Atrial Appendage,call_offset,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Heart - Atrial Appendage,call_volume,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Heart - Atrial Appendage,detached,False,False,False
+A478_full_rerun,e6_brain_death,Heart - Atrial Appendage,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e6_brain_death,Heart - Atrial Appendage,shape_limited,,False,True
+A478_full_rerun,e6_brain_death,Heart - Atrial Appendage,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,e6_brain_death,Heart - Atrial Appendage,status,ok,ok,False
+A478_full_rerun,e6_brain_death,Lung,call_coupling,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Lung,call_noise,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Lung,call_offset,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Lung,call_volume,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Lung,detached,False,False,False
+A478_full_rerun,e6_brain_death,Lung,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e6_brain_death,Lung,shape_limited,,False,True
+A478_full_rerun,e6_brain_death,Lung,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,e6_brain_death,Lung,status,ok,ok,False
+A478_full_rerun,e6_brain_death,Muscle - Skeletal,call_coupling,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Muscle - Skeletal,call_noise,equivalent,equivalent,False
+A478_full_rerun,e6_brain_death,Muscle - Skeletal,call_offset,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Muscle - Skeletal,call_volume,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Muscle - Skeletal,detached,False,False,False
+A478_full_rerun,e6_brain_death,Muscle - Skeletal,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e6_brain_death,Muscle - Skeletal,shape_limited,,False,True
+A478_full_rerun,e6_brain_death,Muscle - Skeletal,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,e6_brain_death,Muscle - Skeletal,status,ok,ok,False
+A478_full_rerun,e6_brain_death,Nerve - Tibial,call_coupling,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Nerve - Tibial,call_noise,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Nerve - Tibial,call_offset,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Nerve - Tibial,call_volume,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Nerve - Tibial,detached,False,False,False
+A478_full_rerun,e6_brain_death,Nerve - Tibial,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e6_brain_death,Nerve - Tibial,shape_limited,,False,True
+A478_full_rerun,e6_brain_death,Nerve - Tibial,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,e6_brain_death,Nerve - Tibial,status,ok,ok,False
+A478_full_rerun,e6_brain_death,Skin - Not Sun Exposed (Suprapubic),call_coupling,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Skin - Not Sun Exposed (Suprapubic),call_noise,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Skin - Not Sun Exposed (Suprapubic),call_offset,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Skin - Not Sun Exposed (Suprapubic),call_volume,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Skin - Not Sun Exposed (Suprapubic),detached,False,False,False
+A478_full_rerun,e6_brain_death,Skin - Not Sun Exposed (Suprapubic),pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e6_brain_death,Skin - Not Sun Exposed (Suprapubic),shape_limited,,False,True
+A478_full_rerun,e6_brain_death,Skin - Not Sun Exposed (Suprapubic),shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,e6_brain_death,Skin - Not Sun Exposed (Suprapubic),status,ok,ok,False
+A478_full_rerun,e6_brain_death,Skin - Sun Exposed (Lower leg),call_coupling,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Skin - Sun Exposed (Lower leg),call_noise,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Skin - Sun Exposed (Lower leg),call_offset,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Skin - Sun Exposed (Lower leg),call_volume,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Skin - Sun Exposed (Lower leg),detached,False,False,False
+A478_full_rerun,e6_brain_death,Skin - Sun Exposed (Lower leg),pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e6_brain_death,Skin - Sun Exposed (Lower leg),shape_limited,,False,True
+A478_full_rerun,e6_brain_death,Skin - Sun Exposed (Lower leg),shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,e6_brain_death,Skin - Sun Exposed (Lower leg),status,ok,ok,False
+A478_full_rerun,e6_brain_death,Thyroid,call_coupling,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Thyroid,call_noise,equivalent,equivalent,False
+A478_full_rerun,e6_brain_death,Thyroid,call_offset,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Thyroid,call_volume,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Thyroid,detached,False,False,False
+A478_full_rerun,e6_brain_death,Thyroid,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,e6_brain_death,Thyroid,shape_limited,,False,True
+A478_full_rerun,e6_brain_death,Thyroid,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,e6_brain_death,Thyroid,status,ok,ok,False
+A478_full_rerun,e6_brain_death,Whole Blood,call_coupling,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Whole Blood,call_noise,equivalent,equivalent,False
+A478_full_rerun,e6_brain_death,Whole Blood,call_offset,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Whole Blood,call_volume,undecided,undecided,False
+A478_full_rerun,e6_brain_death,Whole Blood,detached,False,False,False
+A478_full_rerun,e6_brain_death,Whole Blood,pattern,clock-shaped,not detected,True
+A478_full_rerun,e6_brain_death,Whole Blood,shape_limited,,True,True
+A478_full_rerun,e6_brain_death,Whole Blood,shared_time,"shared, not clock-shaped","shared, not clock-shaped",False
+A478_full_rerun,e6_brain_death,Whole Blood,status,ok,ok,False
+A478_full_rerun,e6_brain_death,body,amplitude (spread-free),descriptive: median log z2 ratio (permutation p 0.701; not in the family),descriptive: median log z2 ratio (permutation p 0.98; not in the family),True
+A478_full_rerun,e6_brain_death,body,coupling (d*),steady (within margins),steady (within margins),False
+A478_full_rerun,e6_brain_death,body,offsets (joint),not significant after Holm over the body-wide statistics,not significant after Holm over the body-wide statistics,False
+A478_full_rerun,e6_brain_death,body,order vs fast (D_rho),"descriptive (D_rho raw +0.75, corrected +0.81, permutation p 0.0647; not calibrated: the order test is the arrangement between the arms). D_rho: how much less t","descriptive (D_rho raw +0.75, corrected +0.81, permutation p 0.0647; not calibrated: the order test is the arrangement between the arms). D_rho: how much less t",False
+A478_full_rerun,e6_brain_death,body,own noise,steady (within margins),steady (within margins),False
+A478_full_rerun,e6_brain_death,body,shared rhythm,"absolute amplitude not determinable: phase spread too low to separate a body-wide amplitude change from the sampling window (host anisotropy 0.32 vs 0.42, both ","absolute amplitude not determinable: phase spread too low to separate a body-wide amplitude change from the sampling window (host anisotropy 0.32 vs 0.38, both ",True
+A478_full_rerun,e6_brain_death,run,anchors,Adipose - Subcutaneous;Adipose - Visceral (Omentum);Artery - Tibial;Esophagus - Mucosa;Heart - Atrial Appendage;Lung;Muscle - Skeletal;Nerve - Tibial;Skin - Not Sun Exposed (Suprapubic);Skin - Sun Exposed (Lower leg);Thyroid;Whole Blood,Adipose - Subcutaneous;Adipose - Visceral (Omentum);Artery - Tibial;Esophagus - Mucosa;Heart - Atrial Appendage;Lung;Muscle - Skeletal;Nerve - Tibial;Skin - Not Sun Exposed (Suprapubic);Skin - Sun Exposed (Lower leg);Thyroid,True
+A478_full_rerun,e6_brain_death,run,gate,passes,passes,False
+A478_full_rerun,e6_brain_death,run,gate_specificity,not clock-specific,not clock-specific,False
+A478_full_rerun,p23_colon,absorptive,detached,False,False,False
+A478_full_rerun,p23_colon,absorptive,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,p23_colon,absorptive,shape_limited,,False,True
+A478_full_rerun,p23_colon,absorptive,shared_time,no shared time detected after Benjamini-Hochberg over compartments (uninformative),"shared, not beyond gene sets",True
+A478_full_rerun,p23_colon,colonocyte,detached,False,False,False
+A478_full_rerun,p23_colon,colonocyte,pattern,not detected,clock-shaped,True
+A478_full_rerun,p23_colon,colonocyte,shape_limited,,False,True
+A478_full_rerun,p23_colon,colonocyte,shared_time,no shared time detected (uninformative),no shared time detected (uninformative),False
+A478_full_rerun,p23_colon,crypt stem,detached,False,False,False
+A478_full_rerun,p23_colon,crypt stem,pattern,not detected,not detected,False
+A478_full_rerun,p23_colon,crypt stem,shape_limited,,False,True
+A478_full_rerun,p23_colon,crypt stem,shared_time,"shared, not beyond gene sets","shared, not clock-shaped",True
+A478_full_rerun,p23_colon,enterocyte,detached,False,False,False
+A478_full_rerun,p23_colon,enterocyte,pattern,not detected,clock-shaped,True
+A478_full_rerun,p23_colon,enterocyte,shape_limited,,False,True
+A478_full_rerun,p23_colon,enterocyte,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,p23_colon,epithelial cell,detached,False,False,False
+A478_full_rerun,p23_colon,epithelial cell,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,p23_colon,epithelial cell,shape_limited,,False,True
+A478_full_rerun,p23_colon,epithelial cell,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,p23_colon,fibroblast,detached,False,False,False
+A478_full_rerun,p23_colon,fibroblast,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,p23_colon,fibroblast,shape_limited,,False,True
+A478_full_rerun,p23_colon,fibroblast,shared_time,no shared time detected (uninformative),no shared time detected (uninformative),False
+A478_full_rerun,p23_colon,goblet,detached,False,False,False
+A478_full_rerun,p23_colon,goblet,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,p23_colon,goblet,shape_limited,,False,True
+A478_full_rerun,p23_colon,goblet,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,p23_colon,lymphocytes,detached,False,False,False
+A478_full_rerun,p23_colon,lymphocytes,pattern,not detected,not detected,False
+A478_full_rerun,p23_colon,lymphocytes,shape_limited,,True,True
+A478_full_rerun,p23_colon,lymphocytes,shared_time,no shared time detected (uninformative),no shared time detected (uninformative),False
+A478_full_rerun,p23_colon,macrophage,detached,False,False,False
+A478_full_rerun,p23_colon,macrophage,pattern,not detected,not detected,False
+A478_full_rerun,p23_colon,macrophage,shape_limited,,False,True
+A478_full_rerun,p23_colon,macrophage,shared_time,no shared time detected (uninformative),shares the host's time beyond gene sets,True
+A478_full_rerun,p23_colon,mast cell,detached,False,False,False
+A478_full_rerun,p23_colon,mast cell,pattern,not detected,not detected,False
+A478_full_rerun,p23_colon,mast cell,shape_limited,,False,True
+A478_full_rerun,p23_colon,mast cell,shared_time,not read: no host shares enough donors,not read: no host shares enough donors,False
+A478_full_rerun,p23_colon,run,anchors,absorptive;epithelial cell;goblet,absorptive;enterocyte;epithelial cell;goblet;transit amplifying,True
+A478_full_rerun,p23_colon,run,gate,passes,passes,False
+A478_full_rerun,p23_colon,run,gate_specificity,not clock-specific,not clock-specific,False
+A478_full_rerun,p23_colon,stem cell,detached,False,False,False
+A478_full_rerun,p23_colon,stem cell,pattern,not detected,not detected,False
+A478_full_rerun,p23_colon,stem cell,shape_limited,,False,True
+A478_full_rerun,p23_colon,stem cell,shared_time,"shared, not beyond gene sets","shared, not clock-shaped",True
+A478_full_rerun,p23_colon,transit amplifying,detached,False,False,False
+A478_full_rerun,p23_colon,transit amplifying,pattern,not detected,clock-shaped,True
+A478_full_rerun,p23_colon,transit amplifying,shape_limited,,False,True
+A478_full_rerun,p23_colon,transit amplifying,shared_time,shares the host's time beyond gene sets,"shared, not beyond gene sets",True
+A478_full_rerun,p23_heart,Schwann cell,detached,False,False,False
+A478_full_rerun,p23_heart,Schwann cell,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,p23_heart,Schwann cell,shape_limited,,False,True
+A478_full_rerun,p23_heart,Schwann cell,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,p23_heart,adipocyte,detached,False,False,False
+A478_full_rerun,p23_heart,adipocyte,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,p23_heart,adipocyte,shape_limited,,False,True
+A478_full_rerun,p23_heart,adipocyte,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,p23_heart,arterial EC,detached,False,False,False
+A478_full_rerun,p23_heart,arterial EC,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,p23_heart,arterial EC,shape_limited,,False,True
+A478_full_rerun,p23_heart,arterial EC,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,p23_heart,atrial myocyte,detached,False,False,False
+A478_full_rerun,p23_heart,atrial myocyte,pattern,not detected,clock-shaped,True
+A478_full_rerun,p23_heart,atrial myocyte,shape_limited,,False,True
+A478_full_rerun,p23_heart,atrial myocyte,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,p23_heart,capillary EC,detached,False,False,False
+A478_full_rerun,p23_heart,capillary EC,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,p23_heart,capillary EC,shape_limited,,False,True
+A478_full_rerun,p23_heart,capillary EC,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,p23_heart,cardiomyocyte,detached,False,False,False
+A478_full_rerun,p23_heart,cardiomyocyte,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,p23_heart,cardiomyocyte,shape_limited,,False,True
+A478_full_rerun,p23_heart,cardiomyocyte,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,p23_heart,endocardial cell,detached,False,False,False
+A478_full_rerun,p23_heart,endocardial cell,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,p23_heart,endocardial cell,shape_limited,,False,True
+A478_full_rerun,p23_heart,endocardial cell,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,p23_heart,endothelial cell,detached,False,False,False
+A478_full_rerun,p23_heart,endothelial cell,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,p23_heart,endothelial cell,shape_limited,,False,True
+A478_full_rerun,p23_heart,endothelial cell,shared_time,shares the host's time beyond gene sets,"shared, not beyond gene sets",True
+A478_full_rerun,p23_heart,fibroblast,detached,False,False,False
+A478_full_rerun,p23_heart,fibroblast,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,p23_heart,fibroblast,shape_limited,,False,True
+A478_full_rerun,p23_heart,fibroblast,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,p23_heart,lymphatic EC,detached,False,False,False
+A478_full_rerun,p23_heart,lymphatic EC,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,p23_heart,lymphatic EC,shape_limited,,False,True
+A478_full_rerun,p23_heart,lymphatic EC,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,p23_heart,lymphocytes,detached,False,False,False
+A478_full_rerun,p23_heart,lymphocytes,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,p23_heart,lymphocytes,shape_limited,,False,True
+A478_full_rerun,p23_heart,lymphocytes,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,p23_heart,macrophage,detached,False,False,False
+A478_full_rerun,p23_heart,macrophage,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,p23_heart,macrophage,shape_limited,,False,True
+A478_full_rerun,p23_heart,macrophage,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,p23_heart,mast cell,detached,False,False,False
+A478_full_rerun,p23_heart,mast cell,pattern,clock-shaped,not detected,True
+A478_full_rerun,p23_heart,mast cell,shape_limited,,False,True
+A478_full_rerun,p23_heart,mast cell,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,p23_heart,mesothelial cell,detached,False,False,False
+A478_full_rerun,p23_heart,mesothelial cell,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,p23_heart,mesothelial cell,shape_limited,,False,True
+A478_full_rerun,p23_heart,mesothelial cell,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,p23_heart,mural cell,detached,False,False,False
+A478_full_rerun,p23_heart,mural cell,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,p23_heart,mural cell,shape_limited,,False,True
+A478_full_rerun,p23_heart,mural cell,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,p23_heart,myeloid cell,detached,False,False,False
+A478_full_rerun,p23_heart,myeloid cell,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,p23_heart,myeloid cell,shape_limited,,False,True
+A478_full_rerun,p23_heart,myeloid cell,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,p23_heart,neural cell,detached,False,False,False
+A478_full_rerun,p23_heart,neural cell,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,p23_heart,neural cell,shape_limited,,False,True
+A478_full_rerun,p23_heart,neural cell,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,p23_heart,neuron,detached,False,False,False
+A478_full_rerun,p23_heart,neuron,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,p23_heart,neuron,shape_limited,,False,True
+A478_full_rerun,p23_heart,neuron,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,p23_heart,pericyte,detached,False,False,False
+A478_full_rerun,p23_heart,pericyte,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,p23_heart,pericyte,shape_limited,,False,True
+A478_full_rerun,p23_heart,pericyte,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,p23_heart,run,anchors,Schwann cell;adipocyte;arterial EC;capillary EC;cardiomyocyte;endocardial cell;endothelial cell;fibroblast;macrophage;mast cell;mesothelial cell;mural cell;myeloid cell;neural cell;neuron;pericyte;smooth muscle cell;vascular EC;venous EC;ventricular myocyte,Schwann cell;adipocyte;arterial EC;atrial myocyte;capillary EC;cardiomyocyte;endocardial cell;endothelial cell;fibroblast;macrophage;mesothelial cell;mural cell;myeloid cell;neural cell;neuron;pericyte;smooth muscle cell;vascular EC;venous EC;ventricular myocyte,True
+A478_full_rerun,p23_heart,run,gate,passes,passes,False
+A478_full_rerun,p23_heart,run,gate_specificity,clock-specific,clock-specific,False
+A478_full_rerun,p23_heart,smooth muscle cell,detached,False,False,False
+A478_full_rerun,p23_heart,smooth muscle cell,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,p23_heart,smooth muscle cell,shape_limited,,False,True
+A478_full_rerun,p23_heart,smooth muscle cell,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,p23_heart,vascular EC,detached,False,False,False
+A478_full_rerun,p23_heart,vascular EC,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,p23_heart,vascular EC,shape_limited,,False,True
+A478_full_rerun,p23_heart,vascular EC,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False
+A478_full_rerun,p23_heart,venous EC,detached,False,False,False
+A478_full_rerun,p23_heart,venous EC,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,p23_heart,venous EC,shape_limited,,False,True
+A478_full_rerun,p23_heart,venous EC,shared_time,"shared, not beyond gene sets","shared, not beyond gene sets",False
+A478_full_rerun,p23_heart,ventricular myocyte,detached,False,False,False
+A478_full_rerun,p23_heart,ventricular myocyte,pattern,clock-shaped,clock-shaped,False
+A478_full_rerun,p23_heart,ventricular myocyte,shape_limited,,False,True
+A478_full_rerun,p23_heart,ventricular myocyte,shared_time,shares the host's time beyond gene sets,shares the host's time beyond gene sets,False

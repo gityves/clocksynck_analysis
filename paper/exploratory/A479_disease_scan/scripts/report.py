@@ -14,6 +14,7 @@ seen data), E (other rows of a primary design, and the registered secondary desi
 from __future__ import annotations
 
 import json
+import os
 import warnings
 import sys
 from pathlib import Path
@@ -23,7 +24,7 @@ import pandas as pd
 from scipy.stats import norm
 
 HERE = Path(__file__).resolve().parent
-OUT = HERE.parent / "output"
+OUT = Path(os.environ["A479_OUT"]) if "A479_OUT" in os.environ else HERE.parent / "output"  # A511: A479_OUT=output_a511
 sys.path.insert(0, str(HERE))
 from scan import PRIMARIES  # noqa: E402
 

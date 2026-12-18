@@ -5,7 +5,7 @@ Updated as tests are registered and scored; verdicts and numbers only from RP en
 
 | test | amendment | state | verdict | label | storyline sentence it serves or changes | undecided |
 |---|---|---|---|---|---|---|
-| 1 LR' reruns (audit) | A511 | E1 (intensive care) done: shared rhythm -0.640, beyond both families: "quieter" stands; 5 reruns and part B (A479 capture) still running | pending | C | Figure 5 words: intensive care, brain death, IBD rectum | |
+| 1 LR' reruns (audit) | A511 | scored | no storyline word changes: intensive care "quieter" (-0.640), brain-death arrangement unchanged (D_rho +0.81), IBD rectum unchanged; no A479 primary touched; myocarditis endothelium "louder" -> "undecided" (gene-set q95 rises) | C | Figure 5 words stand; §5 supplement list: myocarditis endothelium softened | 10 A479 original folders overwritten (erratum; words kept in report.csv) |
 | 16 A403 / A426 after de-duplication (audit) | A512 | reruns running (subagent) | pending | C | S6 hot / cold forest | |
 | 2 per-cancer classes | A513 | scored | ESCA detached (c 0.05, upper 0.26; beyond both families); STAD unresolved (upper 0.32); PAAD coupled; LUAD, lung mixed, THCA, LIHC unresolved; BRCA, OV, COAD, CESC unpatterned; KIRC, PRAD not beyond gene sets; HNSC not readable; pool heterogeneous (c 0.12, I^2 0.58) | R (LUAD E) | §7 / Table 7.1: "detached" holds with ESCA; STAD moves from detached to unresolved; OV unpatterned | STAD |
 | 3 tumour stroma: drive or noise | A514 | power note | not decidable (57 paired patients; volume MDE 0.84 vs 0.446 needed; log psi half-width 0.48 vs 0.20) | | §6 "quieter": rests on A387 / A478 p51 as before; the oscillator split is not available for tumours | drive vs noise |
