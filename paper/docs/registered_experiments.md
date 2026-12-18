@@ -17490,3 +17490,63 @@ rows, A427 P5 pooled (estimate, interval, I^2), patient counts per cancer.
 **Decision (audit).** If no registered verdict changes (H403.1 FAIL, H403.2 FAIL, H426.1 FAIL, P5 "bounded absent"),
 the S6 forest is drawn from the post-erratum per-cancer rows. A verdict that changes is reported to the user before any
 text changes (stop and ask). Labels: C (audit); the forest stays D.
+
+## A513 (2026-12-18, lead prompt `prompts/missing_analyses_2026-12-18.md` test 2 (OV part of test 7 folded in), storyline 2026-12-18 test 2; staged: the power note below (A509 simulations only, no new statistic), then one scoring run; **NOT BLIND**: the per-cancer A423 purified couplings and 90 % intervals (c_HIGH; Table 7.1), A447 coherence, the A478 E3 / p53b compass readings of the loosely labelled `tumour:malignant` (A509 intervals, A510 LR' flips), A427 P3, A388; **BLIND**: every compass statistic of the purified target (LR' pattern, gene-set ranks, coupling interval, shape intervals, shared time), the per-cohort runs and the pools): a registered per-cancer classification of purified cancer cells, and the pooled cross-cancer statement
+**Why.** Table 7.1's classes (coupled, detached, unresolved, not beyond gene sets, unpatterned) were assembled post hoc
+from A447, A423 and A478 E3 / A509, on two units (purified halves on the A401 tumour-stroma fit; loosely labelled cells in
+compass) and two intervals that disagree (ESCA: A423 upper 0.21, compass 0.364). One design and one interval decide here.
+**Units.** Per cancer, purified cancer cells = the A423 HIGH half (`tumour:epi_high`, more aberrant half of each patient's
+tumour epithelium; >= 50 cells; `A401.../output/a423/cache/split_*.parquet`, genome-wide), with the tumour fibroblast,
+endothelial and mural pseudobulks of the same patients from the de-duplicated E3 frames
+(`A470_compass_port_check/output/e3_frames/<cancer>.parquet`; their strata, cohort x chemistry, replace the split cache's).
+Patients with an epi_high row and >= 1 stromal class; anchors = the stromal classes with >= 5 patients (>= 2 needed); a
+cancer is read when >= 10 patients have epi_high and >= 2 compartments. From the A423 counts that is BRCA 23, CESC 20, COAD
+70, ESCA 65, HNSC 13, KIRC 19, LIHC 14, LUAD 25, OV 44, PAAD 33, PRAD 18, STAD 29, THCA 16, lung_mixed 35 (14 cancers;
+BLCA, kidney_unspecified, unspecified have 8); exact counts after the stromal join are reported.
+**Readout.** `cs.compass(table, anchors=<stroma>, stratum="stratum", sampling="hospital hours", mode="paper", seed=0)` per
+cancer (current clocksync: LR' stage 1 with core loop and gene-set companions, A504a gate, coupling interval, A509
+half-sample shape intervals, `detached` rule). **The compass coupling interval of this run governs** (the A423 bootstrap
+and the A478 E3 interval are superseded for the class words; both are shown beside).
+**Classes (per cancer, for `tumour:epi_high`; first that applies).**
+1. *not readable*: the stage-2 gate fails on the stroma anchors (uninformative, never "decoupled").
+2. *unpatterned*: not clock-shaped, i.e. q >= 0.05 with q = BH over the read cancers of the target's raw LR' p (p_LR); the
+   compass detection bound is reported beside.
+3. *not beyond gene sets*: clock-shaped (q < 0.05) but not above the companion gene sets (compass `beats_gene_sets`).
+4. *shape-limited*: clock-shaped beyond gene sets but shape-limited (A509): unresolved for coupling.
+5. *detached*: clock-shaped (q < 0.05), beyond gene sets, coupling 95 % upper bound < 0.30, not shape-limited, not an
+   anchor (compass's rule with the cross-cancer q in place of the within-run adjustment).
+6. *coupled*: clock-shaped beyond gene sets and sharing the host's time beyond gene sets (compass `shared_time` "shares the
+   host's time beyond gene sets", with its p_shared BH-adjusted over the read cancers < 0.05).
+7. *unresolved*: clock-shaped beyond gene sets, neither detached nor coupled.
+**Multiplicity.** The pattern and shared-time p are BH-adjusted across the read cancers (above). The coupling upper bound is
+per cancer (95 %), not family-wise; the expected number of false detached calls among coupled clocks is taken from the
+power note.
+**Power note (from the A509 simulations, `A509_half_sample_shape/output/single_cells.csv`, hospital hours).** Detached own
+clock (true c 0): called detached in 0.54-0.67 of replicates at n 20 and 0.96-1.00 at n 40-70 (amplitude 1.0 / 2.0).
+Correct coupled clock at amplitude 2.0 (anchors couple about 0.5-0.7, the regime of the tumour stroma: A447 fibroblast c
+0.31-0.77): false detached 0.000 at n 20-300. At amplitude 1.0 (anchors couple 0.01-0.14, a weak design) a coupled clock
+reads c 0.09-0.15 and is called detached in 0.18-0.54. Hence, registered now: (i) "detached" is read only when the anchors'
+median compass coupling in that cancer is >= 0.40 (the amplitude-2 regime); otherwise the word is "detached, weak design"
+(reported, not a class); (ii) at n < 20 (HNSC, LIHC, THCA, PRAD, KIRC) a detached clock is missed in about 0.4 of
+cases, so a class other than detached there does not exclude detachment ("not decidable for detachment").
+**Pooled cross-cancer statement (registered headline candidate).** `cs.pool` over the per-cancer runs whose gate passes:
+for `tumour:epi_high`, "detached (pooled)" needs the pool clock-shaped (Stouffer of the runs' pattern p < 0.05 and of the
+runs' gene-set p < 0.05 in every family), pooled random-effects coupling with 95 % upper bound < 0.30 and I^2 <= 0.5.
+If "detached (pooled)" holds, it is the registered §7 headline ("pooled, cancer cells keep a coherent clock bounded below
+0.30 coupling to the patient's time") and the per-cancer classes are its detail. If I^2 > 0.5 ("heterogeneous"), the
+headline is the per-cancer classes ("cancer types differ"); if the pool is not clock-shaped or its upper bound is >= 0.30,
+the cross-cancer statement is not made.
+**Per-cancer pool across cohorts (sensitivity).** Within each cancer, one compass run per cohort with >= 10 purified
+patients and >= 2 anchor classes, pooled with `cs.pool` where >= 2 cohorts qualify (from the A423 counts: ESCA, COAD);
+"detached (pooled)" by the same rule. Reported beside; it does not change the class (cohort runs are smaller).
+**OV (test 7 folded in).** OV's class is read here; "detached" for OV needs the pattern beyond gene sets like any cancer.
+**Readings stated now.** STAD detached: the §7 "detached" sentence becomes registered (R: the unit and threshold were
+chosen knowing A423 / E3). STAD or ESCA not detached: the storyline reports the registered class instead. No cancer
+detached and no "detached (pooled)": the abstract's "in some cancers cancer cells keep a clock detached" is not supported
+by a registered reading: stop and ask (PI_QUESTIONS). LUAD coupled: stays E (subgroup chosen after seeing it); LUAD not
+coupled: the E exception is withdrawn. A failed gate is never "decoupled".
+**Core loop.** The target's core-loop pattern (LR_core) is reported per cancer; no class depends on it; a class that holds
+on 14 genes and not on the core is "not decided: precision or the removed genes" for the core.
+**Code and outputs.** `paper/exploratory/A513_cancer_classes/scripts/a513.py`; outputs in `output/` (per-cancer compass
+folders, per-cohort folders, `classes.csv`, `pool.csv`, `pool_cohorts.csv`, `inputs.csv`). Labels: per-cancer classes R;
+LUAD E; the pooled statement R.
