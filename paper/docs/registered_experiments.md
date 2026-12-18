@@ -17635,3 +17635,29 @@ this size", never "the liver has no clock".
 **Power.** A438's power stage for this unit (C with 3 composition-sized columns, clock at 0.75 of adult amplitude: pass
 0.995; at 0.5: 0.345); LR' is at least as powerful as C (A501: higher in 22 of 28 cells). Decidable at 0.75.
 **Code.** `paper/exploratory/A516_fetal_liver/scripts/a516.py`; `output/`. Labels: R.
+
+## A517 (2026-12-18, lead prompt test 9; one scoring run on stored per-gene estimates; **NOT BLIND**: the A498 follower screens (raw, minus 1 / 3 / 10 PCs: per-gene pooled follower acrophase, strength, p), A498 post hoc E and E2 (the 14-gene projection is precise along the 8.8 / 20.8 h axis and 3.8 times less precise along 2.8 / 14.8 h; leakage of non-clock axes lands on the imprecise axis; post-adjustment phases axial along 2-3 / 14-15 h; top-200 agreement with GTEx 0.248 after 3 PCs), A100 GTEx phases; **BLIND**: the agreement statistic below on any gene subset defined by healthy phase): do genes whose healthy phase lies on the projection's imprecise axis follow the cancer cells' clock with their own healthy phase?
+**Logic.** A one-axis regulator (or leakage) moves cancer-cell clock states along one line; genes riding on it get one of
+two opposite phases on that line, whatever their healthy phase. A clock that turns makes a gene follow with its own healthy
+phase. Genes with healthy phase near 2.8 h and near 14.8 h sit on the same (imprecise, leakage-prone) axis but at opposite
+signs: only a turning clock separates them by sign.
+**Data.** A498 `output/score_pc3/genes_pooled.csv.gz` (14 cancers, 387 patients; top 3 principal components of
+non-clock expression removed, the A498 E adjustment; primary) and `score_pc1` (sensitivity); per gene the pooled follower
+acrophase `acro_h` and strength `R_abs`. Healthy phase: A100 GTEx acrophase (circular mean over tissues, as A498
+`characterise.py`), genes rhythmic in >= 3 tissues, clock genes excluded (the A488 programme rule for "clock outputs").
+**Sets.** O (orthogonal): healthy phase within +-1.5 h of 2.8 h or 14.8 h. P (precise axis; positive control): within
++-1.5 h of 8.8 h or 20.8 h.
+**Statistic.** A = sum_g R_abs,g cos(acro_g - healthy_g) / sum_g R_abs,g (strength-weighted agreement). Null: each gene's
+healthy phase shifted by 12 h with probability 1/2 (10,000 draws, seed 517): an axial artefact is symmetric under it, a
+turning clock is not. One-sided p = (1 + #{null >= A}) / (1 + draws).
+- **H517.1.** A_O > 0 with p < 0.05 (pc3).
+- **Positive control (P517).** A_P > 0 with p < 0.05 (pc3); if P517 fails, H517.1 is not interpreted.
+**Power note (computed first, written to `power.csv`, no A on any real set printed).** The sign-flip null SD of A_O;
+MDE = 2.49 SD. Expected A_O under a clock: the A498 pc3 top-200 agreement (0.248) times the precision ratio of the
+orthogonal axis (1 / 3.8 in amplitude units, so 0.065) is the pessimistic value, 0.248 the optimistic. H517.1 is decidable
+when MDE <= 0.248; it is "powered for the pessimistic value" when MDE <= 0.065.
+**Readings.** H517.1 pass (and P517 pass): orthogonal-phase outputs follow with their healthy sign: the cancer-cell
+covariance turns like a clock, beyond a one-axis artefact (supports A441 coherence as a clock; §7). Fail with power (MDE <=
+the pessimistic value): a one-axis artefact is not excluded and the follower evidence rests on the precise axis. Fail
+without that power: not decided.
+**Code.** `paper/exploratory/A517_orthogonal_followers/scripts/a517.py`; `output/`. Labels: R.
