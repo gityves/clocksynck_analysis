@@ -26,3 +26,28 @@ Code added to the pipeline (clocksync, reusable): `moments.paired_contrast` (two
 within-donor swap null; exposure trend permuted among the donors read); compass stage 1 no longer stops on a compartment
 the LR' test cannot read (NaN detection bound). Genome-wide pseudobulks for the 34 A387 cohorts
 (`A514_tumour_stroma_split/output/tables/`, built by `cancer_sc.build(genes="all")`).
+
+## Proposed storyline changes (not written into `STORYLINE_2026-12-18.md`: it carries another session's uncommitted edits)
+Title and abstract unchanged, except where a PI question is open.
+- **Abstract, psoriasis (on hold, PI Q45).** "psoriatic lesions run about an hour late" rests on the 14 genes (-1.17 h
+  with the lesion's own profile); on the core loop the delay is not robust to the lesion's measured shape (A521). Options in
+  Q45.
+- **Abstract, cancer.** "in some cancers, cancer cells keep a clock detached from the patient's" stands with oesophageal
+  cancer as the registered example (A513); stomach becomes "unresolved".
+- **§4.** Add: "the liver joins the adrenal cortex and lung once cell composition is removed" (A516, R), with the post hoc
+  dependence on the age model stated.
+- **§5.** "a shift of the same cells, not a composition or infiltrate mixture" (A518, R). Myocarditis endothelium in the
+  supplement list: "louder, not beyond gene sets under LR'" (A511).
+- **§6.** Tumour stroma drive vs noise and GC deficit vs loudness: not decidable (A514, A515); keep them as separate
+  observations. S6 hot / cold row: Holm 0.124, P5 -0.100 (p 0.089); drop the erratum caveat (A512).
+- **§7 / Table 7.1.** Classes as in the A513 RP table (ESCA detached; PAAD coupled; STAD, LUAD, lung mixed, THCA, LIHC
+  unresolved; BRCA, OV, COAD, CESC unpatterned; KIRC, PRAD not beyond gene sets; HNSC not readable); bulk-cell link
+  descriptive only (A522 FAIL; ESCA tension stated); orthogonal followers (A517b PASS) support a turning cancer-cell clock;
+  A488 PC-robust (A523 Part A) but not replicated in independent breast patients (control fails, Part B): supplement.
+- **§2 blood.** "most of living blood's time-of-day signal is leukocyte composition; PER1-3 keep most of theirs" (A520, D).
+- **Discussion limit.** A whole-body shift against the wall clock cannot be closed at GTEx sizes (A519).
+
+## Closing state (2026-12-18, 22:00)
+All tests of the lead prompt are registered and scored or closed with a power note; no job is running. Open: PI Q45
+(psoriasis wording); restoring the 10 overwritten A479 output folders (A511 erratum) is optional (about 1.5 h at the
+A479 clocksync commit), pending the user's choice. Time used: about 12 h of the 60 h budget.
