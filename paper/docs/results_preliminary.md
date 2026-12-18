@@ -14174,3 +14174,33 @@ cells' LR' p and on p_shared. Classes in the registered order (first that applie
   registered "coupled" cancer. BRCA and OV are unpatterned on purified cells (OV: the pooled reading the storyline asked for
   is "unpatterned", not "detached"). Proposed Table 7.1 classes: as in the table above (R).
 <!-- src: paper/exploratory/A513_cancer_classes/output/{classes.csv,pool.csv,pool_pattern.csv,pool_summary.txt,summary.txt,cohort/*/summary.txt}; code scripts/a513.py -->
+
+## A522 (scored 2026-12-18; one run, seconds, after A513): the cancer-cell couplings do not rank bulk pairing at equal purity (H522.1 FAIL, partial rho 0.26, exact p 0.26, 9 cancers); the purity forward model does not predict it either, and the detached cancer (ESCA) pairs most strongly in bulk
+9 cancers with an A513 reading and an H138.4 / A401 bulk pairing (HNSC: A513 gate fails).
+
+| cancer | A513 class | c_mal | anchors' c | bulk pairing | median purity | L (A401) | forward P |
+|---|---|---|---|---|---|---|---|
+| ESCA | detached | 0.048 | 0.585 | 0.512 | 0.61 | 0.545 | 0.338 |
+| LIHC | unresolved | 0.251 | n/a | 0.489 | 0.72 | 0.668 | n/a |
+| LUAD | unresolved | 0.475 | 0.638 | 0.488 | 0.45 | 0.529 | 0.589 |
+| PRAD | not beyond gene sets | 0.330 | n/a | 0.427 | 0.61 | 0.691 | n/a |
+| KIRC | not beyond gene sets | 0.303 | n/a | 0.425 | 0.56 | 0.390 | n/a |
+| BRCA | unpatterned | 0.000 | 0.654 | 0.321 | 0.59 | 0.313 | 0.451 |
+| THCA | unresolved | 0.381 | 0.580 | 0.300 | 0.68 | 0.848 | 0.452 |
+| STAD | unresolved | 0.097 | 0.671 | 0.263 | 0.52 | 0.315 | 0.525 |
+| COAD | unpatterned | 0.012 | 0.790 | 0.206 | 0.66 | 0.102 | 0.661 |
+
+- **H522.1 FAIL** (decidable, n 9): partial Spearman (purity) 0.258, exact one-sided p 0.26; raw Spearman 0.25. Registered
+  reading: the classes do not rank bulk pairing beyond purity at this number of cancers (not "no link"; power at rho 0.67
+  about 0.6). The A401 descriptive ranking (z_mal, rho 0.667 on 8 cancers) is not reproduced with the purified
+  couplings.
+- **Forward model (D).** Spearman of the predicted pairing with the observed -0.66 (6 cancers with anchor couplings; KIRC,
+  LIHC, PRAD have two anchor classes, whose leave-one-out couplings are not read). Purity signs: 2 computable (THCA, LUAD),
+  0 agree; PRAD / KIRC (the A138 positive signs) not computable. The model, with stroma couplings that barely vary (0.58-0.79),
+  ranks cancers by their low-L, low-c_mal cancer cells, the reverse of the data.
+- **ESCA tension (stated).** The one registered detached cancer has the highest bulk pairing (0.512, 13 pairs, p 0.035).
+  Bulk pairing in ESCA must then run through the non-malignant compartments or through a shared component the per-cancer
+  couplings do not see; with 13 pairs it is the least precise pairing in the table.
+- **Reading.** The bulk-cell link stays a descriptive ranking (A401, z-scored couplings), not a registered association.
+  §7's sentence that bulk pairing follows the cancer cells is proposed for removal or for "descriptively, in A401".
+<!-- src: paper/exploratory/A522_classes_bulk/output/{units,tests,signs,by_class}.csv; code scripts/a522.py -->
