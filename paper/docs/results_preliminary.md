@@ -14016,3 +14016,34 @@ the composition columns (A438).
   difference (one registered compartment here).
 - Limits: 35 fetuses; counting noise not modelled after adjustment (compass flag); the composition columns are A438's.
 <!-- src: paper/exploratory/A516_fetal_liver/output/{calls.csv,posthoc.csv,primary/,s2/}; code scripts/a516.py -->
+
+## A518 (scored 2026-12-18; one run, 2 min, after the power note; BLIND for every composition score and adjusted or split offset): the psoriatic delay survives composition adjustment and does not grow with the infiltrate: a shift of the same cells, not a composition or infiltrate mixture (H518.1 PASS, clock-specific; H518.2 FAIL with power)
+A347 psoriasis, 9 series, 465 pairs; the unadjusted reading reproduces A347 exactly (core -0.958 h, 14 genes -1.507 h).
+Eight marker panels behave as expected in lesions (lesional minus non-lesional, every series: psoriatic keratinocyte
++1.03 to +1.79 SD, proliferation +1.09 to +1.64, T cells +0.81 to +1.58, myeloid +0.15 to +0.59; `score/panels.csv`).
+
+| readout | covariates | pooled offset (h) | swap p | null SD | q matched | q responsive |
+|---|---|---|---|---|---|---|
+| core | none (A347) | -0.958 | < 1e-4 | 0.154 | | |
+| **core** | **3 panel PCs (H518.1)** | **-1.197** | < 1e-4 | 0.170 | < 1e-6 | < 1e-6 |
+| core | all 8 panels (s1) | -1.149 | < 1e-4 | 0.174 | < 1e-6 | < 1e-6 |
+| 14 genes | none (A347) | -1.507 | < 1e-4 | 0.201 | | |
+| 14 genes | 3 panel PCs | -1.681 | < 1e-4 | 0.213 | < 1e-6 | < 1e-6 |
+| 14 genes | all 8 panels | -1.728 | < 1e-4 | 0.218 | < 1e-6 | < 1e-6 |
+
+| readout | offset, high infiltrate (h) | low infiltrate (h) | D = high - low | label p (D < 0) | MDE |
+|---|---|---|---|---|---|
+| **core (H518.2)** | -0.967 | -1.017 | **+0.05** | 0.56 | 0.84 |
+| 14 genes | -1.260 | -1.725 | +0.47 | 0.93 | 0.75 |
+
+- **H518.1 PASS** (core, primary: p < 1e-4, 125 % of the unadjusted delay; beats both families) and **H518.2 FAIL with
+  power** (MDE 0.84 h <= 0.958 h). Registered reading: **a shift of the same cells, not a composition or infiltrate
+  mixture** (R). Removing composition does not shrink the delay; it grows by 0.2-0.25 h on both readouts. Lesions with more
+  infiltrate than their pair are not later than those with less (on 14 genes they lean earlier, the opposite of a late
+  infiltrate clock).
+- **Limits.** Marker scores, not deconvolved fractions (A148: bulk deconvolution failed its acceptance check); the dose
+  split is at the series median of the T-cell + myeloid difference, so a mixture effect confined to the top few lesions
+  could be missed; an altered keratinocyte state is part of "the same cells" (the test separates mixture from a shift
+  of the lesion's own cells, not keratinocyte state from keratinocyte clock).
+- Supports the §5 sentence that psoriatic lesions run late (A347, A451) and answers the reviewer question on composition.
+<!-- src: paper/exploratory/A518_psoriasis_composition/output/{power.csv,score/adjusted.csv,score/dose.csv,score/verdicts.csv,score/panels.csv}; code scripts/a518.py -->
