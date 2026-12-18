@@ -1,0 +1,15 @@
+clocksync pool of 13 runs: BRCA, CESC, COAD, ESCA, KIRC, LIHC, LUAD, OV, PAAD, PRAD, STAD, THCA, lung_mixed
+
+1. Pattern (runs clock-shaped / above the gene sets / read; median adjusted p):
+   tumour:endothelial           13 / 11 / 13; p 0.001
+   tumour:epi_high              9 / 7 / 13; p 0.015
+   tumour:fibroblast            11 / 11 / 13; p 0.001
+   tumour:mural                 13 / 11 / 13; p 0.0015
+
+2. Shared time: gate passes in 13 of 13 runs; pooled pairing z 25.56 vs gene sets 17.93: clock-specific
+
+3. Reading (coupling c pooled over runs, random effects; 95 % interval; spread between runs):
+   tumour:endothelial           c 0.63 (0.55-0.70); I2 0.00; 10 runs: anchor in some runs (not read as detached)
+   tumour:epi_high              c 0.12 (0.05-0.19); I2 0.58; 13 runs: heterogeneous (I2 0.58): read per run
+   tumour:fibroblast            c 0.62 (0.55-0.69); I2 0.00; 10 runs: anchor in some runs (not read as detached)
+   tumour:mural                 c 0.72 (0.61-0.83); I2 0.54; 10 runs: anchor in some runs (not read as detached)

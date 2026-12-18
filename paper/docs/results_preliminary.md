@@ -14133,3 +14133,44 @@ measurement recovers the clock's shape.
   pooled over series; S_full phases come from the same pairs whose offset is read (the common rotation is removed by
   `normalised`, gene-specific phase differences are not).
 <!-- src: paper/exploratory/A521_lesion_profile/output/{power.csv,score/tests.csv,score/profiles.csv,score/verdicts.csv,score/posthoc_own_profiles.csv}; code scripts/a521.py -->
+
+## A513 (scored 2026-12-18; 14 per-cancer compass runs and 3 cohort runs, then one scoring run; BLIND for every purified cancer-cell compass reading): registered classes of purified cancer cells: oesophageal cancer cells are detached; stomach is unresolved (coupling upper bound 0.32); pancreatic cancer cells share the patient's time; breast, ovary, colorectal and cervix are unpatterned; the cross-cancer pool is heterogeneous
+Purified cancer cells (`tumour:epi_high`, A423) with the tumour stroma of the same patients (E3 frames), compass per cancer
+(LR', paper mode, hospital hours, seed 0; anchors = stromal classes with >= 5 patients). Cross-cancer BH on the cancer
+cells' LR' p and on p_shared. Classes in the registered order (first that applies).
+
+| cancer | n | q LR' (core p) | beyond gene sets | coupling c (90 % upper) | anchors' median c | shared time | **class** | note |
+|---|---|---|---|---|---|---|---|---|
+| ESCA | 65 | 0.0035 (0.0005) | yes | 0.048 (0.256) | 0.585 | none detected | **detached** | |
+| STAD | 29 | 0.028 (0.016) | yes | 0.097 (0.321) | 0.671 | none detected | **unresolved** | upper bound just above 0.30 |
+| PAAD | 33 | 0.028 (0.017) | yes | 0.171 (0.469) | 0.767 | beyond gene sets (q 0.0065) | **coupled** | |
+| LUAD | 25 | 0.0035 (0.002) | yes | 0.475 (0.675) | 0.638 | shared, not beyond gene sets | **unresolved** | q_shared 0.0065 |
+| lung mixed | 35 | 0.0056 (0.002) | yes | 0.222 (0.504) | 0.622 | none detected | unresolved | |
+| THCA | 16 | 0.0052 (0.001) | yes | 0.381 (0.748) | 0.580 | none detected | unresolved | n < 20 |
+| LIHC | 14 | 0.029 (0.035) | yes | 0.251 (0.722) | n/a | none detected | unresolved | n < 20 |
+| KIRC | 19 | 0.0052 (0.001) | no | 0.303 (0.584) | n/a | shared, not beyond | not beyond gene sets | n < 20 |
+| PRAD | 18 | 0.021 (0.0045) | no | 0.330 (0.751) | n/a | none detected | not beyond gene sets | n < 20 |
+| BRCA | 23 | 0.37 (0.40) | no | 0.000 (0.237) | 0.654 | none detected | **unpatterned** | |
+| OV | 44 | 0.28 (0.066) | no | 0.010 (0.125) | 0.526 | none detected | **unpatterned** | |
+| COAD | 70 | 0.14 (0.14) | no | 0.012 (0.159) | 0.790 | none detected | **unpatterned** | |
+| CESC | 20 | 0.095 (0.24) | no | 0.147 (0.388) | 0.597 | none detected | unpatterned | shape-limited |
+| HNSC | 13 | 0.14 | no | | | | not readable (gate fails) | |
+
+- **Pooled across cancers (`cs.pool`, 13 runs).** Cancer cells c 0.12 (95 % 0.05-0.19), I^2 0.58: "heterogeneous, read
+  per run" (the registered headline rule needs I^2 <= 0.5); pattern pooled p 8e-14, beyond both families (matched p 4e-4,
+  responsive p 0.004). Stroma: fibroblasts c 0.62 (0.55-0.69), endothelium 0.63 (0.55-0.70), mural 0.72 (0.61-0.83).
+  The shared-time gate passes in 13 of 13 runs (pooled pairing z 25.6 vs gene sets 17.9).
+- **Per-cohort sensitivity (cohorts >= 10 patients).** ESCA GSE160269 (49): gate fails, uninformative; ESCA SRP567887 (14,
+  independent patients): cancer cells clock-shaped (LR' BH p 0.004), c 0.00 (upper 0.32), no shared time detected:
+  consistent with detached, not decided at n 14. COAD GSE178341 (26): cancer cells not detected (p 0.18). COAD GSE132465:
+  one anchor class only, not read. No per-cancer cohort pool could be formed (fewer than two readable cohorts).
+- **Against the earlier intervals (descriptive).** A423 purified bootstrap and the A478 E3 / A509 compass on loose labels
+  agree on direction: ESCA purified 0.049 (upper 0.21), E3 0.151 (0.364); STAD purified 0.097 (0.33), E3 0.071 (0.284,
+  E3 "detached"). STAD's class changes from "detached" (Table 7.1) to "unresolved" because the purified upper bound
+  (0.321) sits just above the 0.30 threshold.
+- **Reading (registered).** At least one cancer is detached (ESCA), so the stop condition is not met. The abstract's "in
+  some cancers, cancer cells keep a clock detached from the patient's" holds with ESCA as the registered example; STAD is
+  unresolved, not detached; LUAD is not called coupled (shares time, not beyond the gene sets: stays E); PAAD is the one
+  registered "coupled" cancer. BRCA and OV are unpatterned on purified cells (OV: the pooled reading the storyline asked for
+  is "unpatterned", not "detached"). Proposed Table 7.1 classes: as in the table above (R).
+<!-- src: paper/exploratory/A513_cancer_classes/output/{classes.csv,pool.csv,pool_pattern.csv,pool_summary.txt,summary.txt,cohort/*/summary.txt}; code scripts/a513.py -->

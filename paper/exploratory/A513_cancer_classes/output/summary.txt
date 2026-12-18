@@ -1,0 +1,32 @@
+             n   gate      q_LR  beats_gene_sets  coupling  coupling_lo  coupling_hi  anchor_median_c  shape_limited  q_shared                 class                                                         notes
+cancer                                                                                                                                                                                                            
+BRCA        23   True  0.367816            False  0.000000     0.000000     0.236837         0.653763            0.0  0.305195           unpatterned                                          core loop p_LR 0.404
+CESC        20   True  0.095152            False  0.147273     0.000000     0.387899         0.596589            1.0  0.594805           unpatterned                                          core loop p_LR 0.238
+COAD        70   True  0.136114            False  0.012238     0.000000     0.159398         0.790152            0.0  0.608225           unpatterned                                          core loop p_LR 0.137
+ESCA        65   True  0.003498             True  0.048466     0.000000     0.256317         0.584739            0.0  0.608225              detached                                         core loop p_LR 0.0005
+HNSC        13  False  0.138764            False       NaN          NaN          NaN              NaN            NaN       NaN          not readable                                          core loop p_LR 0.106
+KIRC        19   True  0.005247            False  0.302539     0.041844     0.584311              NaN            0.0  0.090909  not beyond gene sets   not decidable for detachment (n < 20); core loop p_LR 0.001
+LIHC        14   True  0.028763             True  0.250935     0.000000     0.722213              NaN            0.0  0.227273            unresolved   not decidable for detachment (n < 20); core loop p_LR 0.035
+LUAD        25   True  0.003498             True  0.475090     0.183753     0.674781         0.638276            0.0  0.006494            unresolved                                          core loop p_LR 0.002
+OV          44   True  0.280398            False  0.009955     0.000000     0.124700         0.526339            0.0  0.930070           unpatterned                                          core loop p_LR 0.066
+PAAD        33   True  0.027986             True  0.170603     0.011182     0.469232         0.766888            0.0  0.006494               coupled                                         core loop p_LR 0.0165
+PRAD        18   True  0.020990            False  0.329686     0.001861     0.750799              NaN            0.0  0.243043  not beyond gene sets  not decidable for detachment (n < 20); core loop p_LR 0.0045
+STAD        29   True  0.027986             True  0.096702     0.000000     0.320584         0.670749            0.0  0.341991            unresolved                                         core loop p_LR 0.0155
+THCA        16   True  0.005247             True  0.381255     0.000000     0.748269         0.579686            0.0  0.172078            unresolved   not decidable for detachment (n < 20); core loop p_LR 0.001
+lung_mixed  35   True  0.005597             True  0.222443     0.056245     0.504076         0.622067            0.0  0.227273            unresolved                                          core loop p_LR 0.002
+
+clocksync pool of 13 runs: BRCA, CESC, COAD, ESCA, KIRC, LIHC, LUAD, OV, PAAD, PRAD, STAD, THCA, lung_mixed
+
+1. Pattern (runs clock-shaped / above the gene sets / read; median adjusted p):
+   tumour:endothelial           13 / 11 / 13; p 0.001
+   tumour:epi_high              9 / 7 / 13; p 0.015
+   tumour:fibroblast            11 / 11 / 13; p 0.001
+   tumour:mural                 13 / 11 / 13; p 0.0015
+
+2. Shared time: gate passes in 13 of 13 runs; pooled pairing z 25.56 vs gene sets 17.93: clock-specific
+
+3. Reading (coupling c pooled over runs, random effects; 95 % interval; spread between runs):
+   tumour:endothelial           c 0.63 (0.55-0.70); I2 0.00; 10 runs: anchor in some runs (not read as detached)
+   tumour:epi_high              c 0.12 (0.05-0.19); I2 0.58; 13 runs: heterogeneous (I2 0.58): read per run
+   tumour:fibroblast            c 0.62 (0.55-0.69); I2 0.00; 10 runs: anchor in some runs (not read as detached)
+   tumour:mural                 c 0.72 (0.61-0.83); I2 0.54; 10 runs: anchor in some runs (not read as detached)

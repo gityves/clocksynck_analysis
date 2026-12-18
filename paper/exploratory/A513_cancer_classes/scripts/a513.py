@@ -171,7 +171,12 @@ def _row(d: Path) -> dict:
 
 def classify(df: pd.DataFrame) -> pd.DataFrame:
     """Registered classes (first that applies), with BH over the read cancers on the target's raw LR' p and p_shared."""
-    df = df.copy()
+    df = df.copy().infer_objects()  # rows were transposed: restore numeric / boolean columns
+    for c in df.columns:
+        if df[c].dtype == object:
+            num = pd.to_numeric(df[c], errors="coerce")
+            if num.notna().sum() == df[c].notna().sum():
+                df[c] = num
     df["q_LR"] = multipletests(df.p_LR, method="fdr_bh")[1]
     ok = df.p_shared.notna() & df.gate
     df["q_shared"] = np.nan
