@@ -17670,3 +17670,42 @@ optimistic value (0.248), not powered for the pessimistic one (0.065). Genes rhy
 healthy phases, which lowers the expected A; this is accepted.
 **Hypotheses, null, readings:** as A517 (H517b.1 on O, P517b on P, pc3 primary, pc1 sensitivity). A fail is "not shown"
 (power only for the optimistic value), never "one axis".
+
+## A518 (2026-12-18, lead prompt test 10; staged: power note on the swap / label nulls (no adjusted or split offset computed), then one scoring run; **NOT BLIND**: A347 (psoriasis core -0.958 h, 14 genes -1.507 h, per-series offsets), A460 stage 2 (amplitude profiles), A160 (keratinocyte-only reading not testable), A438 (fetal composition adjustment, its marker-PC form); **BLIND**: every composition score, every composition-adjusted offset and every infiltrate-split offset): is the psoriatic delay a shift of the same cells or a mixture shift?
+**Question.** A lesion's bulk clock state mixes keratinocytes with an immune infiltrate and an altered keratinocyte state.
+Two mixture routes could produce a delay without any cell running late: (i) composition varying across patients in step
+with the clock state (removed by adjusting for composition, the A438 form); (ii) a delayed infiltrate clock, whose weight
+grows with the infiltrate (then the delay grows with the infiltrate).
+**Data and baseline.** A347 psoriasis: 9 gated series, 465 pairs, `a347.pairs_all` (every gene), A347 states
+(`complex_pairs`, one projector per series), A347 weights (1 / se^2, recomputed as A347 does), A347 swap stream
+([347, 99, 0], 10,000 draws). The unadjusted reading must reproduce A347 (core -0.958 h, 14 genes -1.507 h).
+**Composition scores (fixed now).** Per sample, mean of within-series z-scored expression (log2 CPM + 1 for counts,
+the series' log2 values for arrays) over the markers present (>= 2 per panel, else the panel is dropped in that series):
+psoriatic keratinocyte KRT16, KRT6A, KRT17, S100A7, DEFB4A, SERPINB4; differentiated keratinocyte KRT1, KRT10, LOR, FLG,
+LCE2B; basal keratinocyte KRT5, KRT14, KRT15; T cell CD3E, CD3D, CD2, CD247; myeloid CD14, CD68, LYZ, CD163, C1QA;
+fibroblast COL1A1, COL1A2, DCN, LUM; endothelial PECAM1, VWF, CDH5, CLDN5; proliferation MKI67, TOP2A, CCNB1, CDK1.
+**Adjustment (route i).** Per series and readout, the complex states of both arms (2n rows) regressed on a condition
+intercept plus composition covariates (least squares, complex response); the covariate part is removed, the residual
+states enter the A347 pooled offset and its swap null unchanged (the states are linear in log expression, so this equals
+adjusting the clock genes as compass `adjust` does). Primary: the first 3 principal components of the panel scores
+(pooled over both arms within series; A438 "primary"); sensitivity s1: all panel scores.
+- **H518.1 (adjusted delay).** Core loop (A347: the core decides wording): adjusted pooled offset one-sided swap p < 0.05
+  (delay) and at least half the unadjusted core offset; 14 genes reported the same way. Specificity: the A347 matched and
+  responsive families (seeds [347, 0, f], 200 sets, 2,000 calibration swaps) read on the same adjusted states; q < 0.05
+  for both families required for "clock-specific".
+**Dose (route ii).** Infiltrate score = mean of the T-cell and myeloid panel scores; per patient, lesional minus
+non-lesional. Within each series patients split at the median into high and low; pooled offset per half (A347 weights);
+D = offset_high - offset_low. Null: high / low labels permuted within series (2,000 draws, seed [518, 2]); one-sided p for
+D < 0.
+- **H518.2 (mixture dose).** D < 0 with p < 0.05 on the core loop. Pass: the delay grows with the infiltrate, a mixture
+  route is not excluded. Fail with power (MDE = 2.49 SD of the label null <= the unadjusted core offset 0.958 h): the delay
+  does not scale with the infiltrate. Fail without power: not decided.
+**Readings.** H518.1 pass and H518.2 fail with power: "a shift of the same cells, not a composition or infiltrate
+mixture" (registered wording, R). H518.1 pass and H518.2 pass: "the delay survives composition adjustment but grows with
+the infiltrate: a mixture with a late infiltrate clock is not excluded". H518.1 fail: "the psoriatic delay may be a
+composition shift" (the §5 wording is proposed for change in PI_QUESTIONS, not changed). Atopic dermatitis: the same
+adjusted reading, descriptive.
+**Power note (before scoring, `output/power.csv`).** Swap-null SD of the adjusted pooled offset (primary covariates) per
+readout, MDE = 2.49 SD; label-null SD of D per readout, MDE. H518.1 is decidable when MDE <= 0.479 h (half the core
+offset); H518.2 as above.
+**Code.** `paper/exploratory/A518_psoriasis_composition/scripts/a518.py --stage power|score` (imports `a347`). Labels: R.
