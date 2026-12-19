@@ -32,8 +32,12 @@ Title and abstract unchanged, except where a PI question is open.
 - **Abstract, psoriasis (Q45 answered by the user, 2026-12-19).** "psoriatic lesions run about 1.5 h late, more than
   atopic lesions" (14 genes); §5 / Figure 5g core loop: "late under a shared skin profile (0.7-1.0 h), fragile to the
   lesion's own measured profile (A521)".
-- **Abstract, cancer.** "in some cancers, cancer cells keep a clock detached from the patient's" stands with oesophageal
-  cancer as the registered example (A513); stomach becomes "unresolved".
+- **Abstract, cancer (A513, A524, A525; 2026-12-19).** "in some cancers, cancer cells keep a clock detached" rests on ESCA
+  alone; "partly detached" is not supported as registered (A524 H524.3: only ESCA's deficit is clock-specific). What holds
+  in all 10 cancers read: cancer cells share less with the patient than their fibroblasts (A524 H524.1, -0.35, Z -5.8),
+  not specific to the clock plane (H524.2 FAIL). Proposed: "cancer cells loosen the link to the patient that their stroma
+  keeps, up to a detached clock in oesophageal cancer". The ESCA bulk-pairing tension is within the precision of 13
+  pairs (A525), and bulk (adenocarcinoma) and single-cell (squamous) ESCA are largely different tumour types.
 - **§4.** Add: "the liver joins the adrenal cortex and lung once cell composition is removed" (A516, R), with the post hoc
   dependence on the age model stated.
 - **§5.** "a shift of the same cells, not a composition or infiltrate mixture" (A518, R). Myocarditis endothelium in the
