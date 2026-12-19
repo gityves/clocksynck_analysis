@@ -942,8 +942,8 @@ The lung de-duplication erratum is already applied: post-erratum A441 and A447 v
 - **Not called specific to the clock plane.** Planes of the clock genes with their circadian geometry removed
   (off-plane) reach the same Z in 8.5 % of draws (H524.2 FAIL); the responsive gene sets do not (0.5th percentile). In
   estimate units the clock loses more than 98 % of off-plane planes, which are more precise but have less to lose
-  (post hoc, D). The systemic cue still reaches the cancer cells: glucocorticoid and immediate-early targets share the
-  patient's state as well as in fibroblasts.
+  (post hoc, D). The weaker glucocorticoid signal of the tumour bed (§6) is common to cancer cells and fibroblasts, so
+  it cancels in this paired contrast; the cancer-cell-specific lower NR3C1 does not set coupling (A436).
 - **Not counting depth.** Cancer-cell pseudobulks are deeper than fibroblasts in 9 of 10 cancers.
 - **Range.** From lung adenocarcinoma (-0.072, z -0.73) to ovary (-0.659), breast (-0.658) and colorectal (-0.800).
 

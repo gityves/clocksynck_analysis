@@ -14373,8 +14373,12 @@ without fibroblasts). By the original power rule the pool is not decidable (MDE 
     H524.2 fails on Z because the off-plane estimates are more precise (median SE 0.041 against 0.061), not because
     they lose as much. The registered reading stands; the comparison in estimate units is descriptive, and it does not
     correct for the families' lower baseline coupling (less to lose).
-  - *The systemic cue reaches the cancer cells.* The responsive sets (glucocorticoid and immediate-early targets) share
-    the patient's state as well in cancer cells as in fibroblasts (per-cancer medians -0.17 to +0.04).
+  - *Responsive sets.* Glucocorticoid and immediate-early genes, drawn into the clock's geometry, show no contrast
+    (per-cancer medians -0.17 to +0.04). This does not show that the cue reaches cancer cells as well as fibroblasts:
+    the programme's level is lower in both (A439: cancer cells -0.533, fibroblasts -0.557), and the families' baseline
+    coupling, which bounds what they can lose, is not read here. A bed-wide deficit common to both compartments cancels
+    in this paired contrast and cannot explain it; the cancer-cell-specific lower NR3C1 (A433, A439 D) does not set
+    coupling (A436 H436.2 FAIL, MDE 0.111).
   - *Two routes, by axis* (fit4, clock, z): own variance rises in CESC (noise z 2.12), ESCA (2.40), OV (2.52) and BRCA
     (1.97), with the shared component also falling in the last three (z -3.40, -3.17, -2.65); in COAD, STAD, PAAD and
     LUAD the shared component falls (z -2.02, -1.88, -1.65, -1.87) without more own variance (noise z -0.85 to 0.58).
