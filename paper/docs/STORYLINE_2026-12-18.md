@@ -65,7 +65,8 @@ to a detached clock in oesophageal cancer. Only brain death reorders the organs.
 1. **Cancer.** v4 read "cancer cells keep their own clock, read by their output genes and only loosely set by it". It
    now reads in two layers (A513, A524; 2026-12-19):
    - in every cancer read, cancer cells share less with the patient than the fibroblasts of the same tumours, a loss
-     that is not specific to the clock plane (A524);
+     that is not shown to be specific to the clock plane (A524 H524.2), though larger than in 98 % of off-plane planes
+     in estimate units (post hoc);
    - beyond it, the registered classes (A513): detached in oesophageal (squamous) cancer; coupled in pancreatic cancer;
      no readable clock in colorectal, breast and ovarian cancer; gastric cancer and lung adenocarcinoma unresolved.
 
@@ -112,7 +113,7 @@ to a detached clock in oesophageal cancer. Only brain death reorders the organs.
 | 4 | Before birth the adrenal cortex and lung carry the clock's pattern; the heart and kidney do not | unpatterned to patterned | 4 |
 | 5 | Systemic disease and inflamed gut keep internal synchrony; psoriatic lesions break it locally; only brain death reorders the organs | steady, quieter (in order), shifted, reordered | 5 |
 | 6 | The tumour as a whole keeps the patient's time: bulk pairing, stroma in phase at lower volume, a weaker glucocorticoid signal across the tumour bed | steady phase, quieter | 6 |
-| 7 | Within tumours synchrony breaks locally: cancer cells loosen the link to the patient that their stroma keeps, up to a detached clock in oesophageal cancer | looser than stroma (not clock-specific); coupled, detached, unpatterned | 7 |
+| 7 | Within tumours synchrony breaks locally: cancer cells loosen the link to the patient that their stroma keeps, up to a detached clock in oesophageal cancer | looser than stroma (not shown clock-specific); coupled, detached, unpatterned | 7 |
 
 ## The compass: one reading for every context
 
@@ -975,11 +976,15 @@ The lung de-duplication erratum is already applied: post-erratum A441 and A447 v
 - **Breast cancer** pairs in bulk through its stroma (fibroblasts C 0.748, c 0.712); its cancer cells are unpatterned.
 - **Purity** does not change pairing overall (A138 H138.8).
 
-*The disengagement is general.*
-- **Not clock-specific.** At a common spread, the cancer cells' loss of coupling relative to healthy parenchyma is matched
-  by random gene sets (A453). Within the same tumours, the deficit against fibroblasts is matched by the clock genes'
-  off-plane variation (A524). The clock is one case of a broader disengagement from the patient's shared state, while
-  the clock genes stay coherent between patients.
+*Part of a broader disengagement; clock specificity undecided.*
+- **Against healthy parenchyma (A453).** At a common spread, random gene sets lose as much as the clock genes (M -0.346
+  against a companion median of -0.356): here the loss is general, not only "not shown beyond".
+- **Against the same tumours' fibroblasts (A524).** The clock genes' loss is not shown to be clock-specific (H524.2 FAIL:
+  off-plane planes reach its Z in 8.5 % of draws). In estimate units it is larger than in 98 % of off-plane planes
+  (median -0.099) and in every responsive set (median -0.032), post hoc and without correcting for the families'
+  lower baseline coupling. Undecided, not absent.
+- **Wording.** "Not shown to be clock-specific", never "not clock-specific" or "the clock genes in general", for
+  A524. The clock genes stay coherent between patients.
 - **Not explained by** proliferation, lineage retention, division history, or hypoxia, mTORC1 and Wnt activity (A410,
   A411, A444, A495), nor, within cancer types, by how much tumour-private variation a patient's cancer cells carry
   (A526, MDE 0.094). Across types, the cancers with more private variation (ESCA, OV, BRCA, CESC) are those whose loss
@@ -1085,8 +1090,9 @@ Size: full A4, 7 panels.
   - rho 0.667, descriptive.
   - Points sized by patients and marked with the sign of each cancer's purity slope (A138 H138.8).
 - f. Forest plot. Per cancer, cancer cells minus their fibroblasts at a common spread, with the off-plane and responsive
-  families (A524). Beside it, dot plot over a gene-set distribution. Loss of shared state of cancer cells relative to healthy parenchyma at a
-  common spread, clock against random gene sets (A453). The disengagement is general.
+  families (A524), in estimate units and in Z. Beside it, dot plot over a gene-set distribution: loss of shared state
+  of cancer cells relative to healthy parenchyma at a common spread, clock against random gene sets, which lose as much
+  (A453).
 - g. Forest plot. Pooled cancer-cell coherence and coupling (A441, A388, A427 P3) beside the per-cancer intervals. Pooling
   hides the coupled and the detached cancers.
 
@@ -1192,10 +1198,11 @@ places health, development and disease on the same few axes:
 - **A weaker glucocorticoid signal.** The whole tumour bed shows a weaker glucocorticoid-target programme, in stroma as
   much as in cancer cells. In cancer cells this programme tracks the lower PER1.
 - **Cancer cells are where tumours depart.** Pooled over 15 cancers, their clock genes stay coherent between
-  patients but follow the patient's time only weakly, as part of a general disengagement from the tumour's shared
-  state.
-- **Against their own fibroblasts**, cancer cells share less with the patient in every cancer read, a loss of
-  person-level covariation that the clock genes' off-plane variation shows too (A524).
+  patients but follow the patient's time only weakly. Against healthy parenchyma random genes lose as much (A453);
+  against their own fibroblasts the clock genes lose more than most other planes, without a registered call of
+  specificity (A524).
+- **Against their own fibroblasts**, cancer cells share less with the patient in every cancer read (A524); whether
+  the loss is specific to the clock is undecided.
 - **Cancer by cancer**, the compass separates behaviours that pooling hides:
   - pancreatic cancer cells keep the patient's time, and lung adenocarcinoma ones lose the least (E);
   - oesophageal squamous cancer cells keep a coherent clock detached from it;

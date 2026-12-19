@@ -14332,7 +14332,7 @@ Excess = statistic minus the mean of its own pairing null; 2,000 patient bootstr
   to bulk pairing.
 <!-- src: paper/exploratory/A522_classes_bulk/output/a525/{tests,histology,bootstrap}.csv; code scripts/a525.py -->
 
-## A524 (scored 2026-12-19; one run after the power note and deviation 2; BLIND for every paired contrast): cancer cells share less with the patient than the fibroblasts of the same tumours, in every cancer read (pooled coupling contrast -0.35, Z -5.8: H524.1 PASS), but the deficit is not specific to the clock plane (8.5th percentile of off-plane planes: H524.2 FAIL); oesophageal cancer is the one cancer whose deficit is clock-specific (H524.3: 1 cancer)
+## A524 (scored 2026-12-19; one run after the power note and deviation 2; BLIND for every paired contrast): cancer cells share less with the patient than the fibroblasts of the same tumours, in every cancer read (pooled coupling contrast -0.35, Z -5.8: H524.1 PASS), but the deficit is not shown specific to the clock plane (8.5th percentile of off-plane planes: H524.2 FAIL); oesophageal cancer is the one cancer whose deficit is clock-specific (H524.3: 1 cancer)
 Purified cancer cells minus tumour fibroblasts, same patients, both read on a host of endothelium and mural cells
 (`moments.paired_contrast`, fit4 coupling at the common host spread, net of counting noise; 2,000 within-patient swaps;
 200 off-plane planes, 200 responsive sets). 10 cancers, 244 patients (KIRC, LIHC, PRAD, HNSC: fewer than two host anchors
@@ -14353,13 +14353,15 @@ without fibroblasts). By the original power rule the pool is not decidable (MDE 
 | **pooled** | 244 | | **-0.353 (0.061)** | **-5.82** | | off-plane 8.5th pct (q05 Z -6.50); responsive 0.5th pct | |
 
 - **H524.1 PASS; H524.2 FAIL; H524.3: one cancer (ESCA).** Every cancer leans the same way (10 of 10 negative; BH q < 0.05
-  in 6). Off-plane planes (the clock genes with their circadian geometry removed) show most of the same deficit, so what
-  cancer cells lose against their stroma is shared person-level variation of the clock genes in general, not the clock
-  plane in particular; the responsive gene sets do not.
+  in 6). Off-plane planes (the clock genes with their circadian geometry removed) reach the clock's Z in 8.5 % of
+  draws, so specificity to the clock plane is not shown; the responsive gene sets do not reach it. [Corrected
+  2026-12-19: the first version read this as "shared person-level variation of the clock genes in general"; in
+  estimate units the off-plane planes lose much less (post hoc note below), so specificity is undecided, not absent.]
 - **Descriptive: endothelium as the reference** (host fibroblasts + mural): same direction in all 10 (-0.035 LUAD to
   -0.868 COAD; z -0.23 to -3.42).
 - **Reading (registered).** H524.1 passes, H524.2 fails: "cancer cells share less with the patient than their stroma,
-  not specific to the clock"; no detachment wording from the pool. Abstract wording rule (H524.3 = 1): name the cancer:
+  not specific to the clock" (the registered branch text; written as "not shown to be specific to the clock", since a
+  failed specificity test does not show its absence, see the correction above); no detachment wording from the pool. Abstract wording rule (H524.3 = 1): name the cancer:
   oesophageal cancer cells are detached from the patient's time (A513, and clock-specific here). "In some cancers,
   malignant cells are partly detached" is not supported as registered: the other cancers' deficits are either not
   clock-specific or in cancers without a readable clock pattern (unpatterned cells are never called detached).

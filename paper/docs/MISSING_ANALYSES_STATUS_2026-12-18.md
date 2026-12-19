@@ -35,7 +35,8 @@ Title and abstract unchanged, except where a PI question is open.
 - **Abstract, cancer (A513, A524, A525; 2026-12-19).** "in some cancers, cancer cells keep a clock detached" rests on ESCA
   alone; "partly detached" is not supported as registered (A524 H524.3: only ESCA's deficit is clock-specific). What holds
   in all 10 cancers read: cancer cells share less with the patient than their fibroblasts (A524 H524.1, -0.35, Z -5.8),
-  not specific to the clock plane (H524.2 FAIL). Proposed: "cancer cells loosen the link to the patient that their stroma
+  not shown specific to the clock plane (H524.2 FAIL on Z; in estimate units larger than in 98 % of off-plane planes,
+  post hoc). Proposed: "cancer cells loosen the link to the patient that their stroma
   keeps, up to a detached clock in oesophageal cancer". The ESCA bulk-pairing tension is within the precision of 13
   pairs (A525), and bulk (adenocarcinoma) and single-cell (squamous) ESCA are largely different tumour types.
 - **§4.** Add: "the liver joins the adrenal cortex and lung once cell composition is removed" (A516, R), with the post hoc
