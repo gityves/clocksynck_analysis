@@ -14132,6 +14132,9 @@ measurement recovers the clock's shape.
 - **Limits.** The measured loadings carry estimation noise that inflates small amplitudes (both arms alike); profiles are
   pooled over series; S_full phases come from the same pairs whose offset is read (the common rotation is removed by
   `normalised`, gene-specific phase differences are not).
+- **Decision (user, 2026-12-19; Q45 answered).** The paper leads with the 14-gene delay (about 1.5 h, beyond atopic
+  lesions); the core loop is reported as late under a shared skin profile (0.7-1.0 h) and fragile to the lesion's own
+  measured profile. Supersedes A347's core-loop wording rule for psoriasis.
 <!-- src: paper/exploratory/A521_lesion_profile/output/{power.csv,score/tests.csv,score/profiles.csv,score/verdicts.csv,score/posthoc_own_profiles.csv}; code scripts/a521.py -->
 
 ## A513 (scored 2026-12-18; 14 per-cancer compass runs and 3 cohort runs, then one scoring run; BLIND for every purified cancer-cell compass reading): registered classes of purified cancer cells: oesophageal cancer cells are detached; stomach is unresolved (coupling upper bound 0.32); pancreatic cancer cells share the patient's time; breast, ovary, colorectal and cervix are unpatterned; the cross-cancer pool is heterogeneous
