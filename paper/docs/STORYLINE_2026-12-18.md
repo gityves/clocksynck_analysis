@@ -63,10 +63,11 @@ to a detached clock in oesophageal cancer. Only brain death reorders the organs.
    reference and the mechanism; §3 ends with two routes to desynchrony (systemic, local), and §5-§7 ask which one
    disease takes.
 1. **Cancer.** v4 read "cancer cells keep their own clock, read by their output genes and only loosely set by it". It
-   now reads per cancer:
-   - detached in some cancers (gastric formally, oesophageal near the threshold);
-   - coupled in lung adenocarcinoma;
-   - no readable clock in colorectal cancer.
+   now reads in two layers (A513, A524; 2026-12-19):
+   - in every cancer read, cancer cells share less with the patient than the fibroblasts of the same tumours, a loss
+     that is not specific to the clock plane (A524);
+   - beyond it, the registered classes (A513): detached in oesophageal (squamous) cancer; coupled in pancreatic cancer;
+     no readable clock in colorectal, breast and ovarian cancer; gastric cancer and lung adenocarcinoma unresolved.
 
    Pooled, cancer cells are coherent but weakly coupled, so "decoupled" is not a pan-cancer statement. The output-gene
    result (A488) moves to the supplement: A489, its replication, is not interpretable.
@@ -74,8 +75,8 @@ to a detached clock in oesophageal cancer. Only brain death reorders the organs.
    - The lung is added (A243; clock-shaped by LR' as well, A502).
    - The liver is dropped: it is fragile to the composition model (A438) and not clock-shaped by LR' (A502).
    - The heart and kidney negatives are stated; both were powered (A243).
-3. **Where synchrony breaks.** Locally in two places (psoriatic lesions shifted; cancer cells detached in some
-   cancers) and globally in one non-physiological state (brain death reordered).
+3. **Where synchrony breaks.** Locally in two places (psoriatic lesions shifted; cancer cells looser than their
+   stroma, detached in oesophageal cancer) and globally in one non-physiological state (brain death reordered).
 
 **Wording limits for the new sentences.**
 - **"Local, not systemic" and "resists disease".**
@@ -91,7 +92,9 @@ to a detached clock in oesophageal cancer. Only brain death reorders the organs.
   - the coupling upper bound is below 0.30;
   - the shape is not limiting (A507, A509).
 
-  It is called formally in one cancer: STAD in the A478 E3 run, and also in the p53b run under LR' (A510). Never call a
+  It is called in one cancer on purified cancer cells: oesophageal (A513), the one cancer whose deficit against its
+  fibroblasts is also clock-specific (A524). Gastric cancer, detached on loose labels (A478 E3; p53b under LR', A510),
+  is unresolved on purified cells (upper bound 0.321). Never call a
   failed gate or a failed specificity test "decoupled".
 - **"Behave as damped oscillators".** The frame is E; its tests are C.
 - **"Change neither detectably".** These are equivalence statements at stated limits.
@@ -109,7 +112,7 @@ to a detached clock in oesophageal cancer. Only brain death reorders the organs.
 | 4 | Before birth the adrenal cortex and lung carry the clock's pattern; the heart and kidney do not | unpatterned to patterned | 4 |
 | 5 | Systemic disease and inflamed gut keep internal synchrony; psoriatic lesions break it locally; only brain death reorders the organs | steady, quieter (in order), shifted, reordered | 5 |
 | 6 | The tumour as a whole keeps the patient's time: bulk pairing, stroma in phase at lower volume, a weaker glucocorticoid signal across the tumour bed | steady phase, quieter | 6 |
-| 7 | Within tumours synchrony breaks locally: cancer cells keep the patient's time in some cancers, a detached clock in others, or none | coupled, detached, unpatterned | 7 |
+| 7 | Within tumours synchrony breaks locally: cancer cells loosen the link to the patient that their stroma keeps, up to a detached clock in oesophageal cancer | looser than stroma (not clock-specific); coupled, detached, unpatterned | 7 |
 
 ## The compass: one reading for every context
 
@@ -126,10 +129,10 @@ the answer pattern, not a separate test. Manifestations are neither stages of a 
 
 | manifestation | what moves | where the paper shows it (section) |
 |---|---|---|
-| unpatterned | no clock to read | fetal heart and kidney (§4); tissue lymphocytes (§2); colorectal cancer cells, a loss because their adjacent epithelium is patterned (§7) |
+| unpatterned | no clock to read | fetal heart and kidney (§4); tissue lymphocytes (§2); colorectal, breast and ovarian cancer cells (A513); in colorectal a loss, because the adjacent epithelium is patterned (§7) |
 | quieter | shared rhythm falls, own noise stays | intensive care, a lost drive (§5); tumour stroma, not yet split into shared rhythm and own noise (§6) |
 | noisier | own noise rises | not seen at our limits |
-| detached | clock genes coherent between persons but not following the person's time | gastric cancer cells formally, oesophageal near the threshold (§7) |
+| detached | clock genes coherent between persons but not following the person's time | oesophageal (squamous) cancer cells (A513; clock-specific against fibroblasts, A524); gastric unresolved (§7) |
 | steady | nothing, at stated limits | chronic disease, ageing, non-psoriatic lesions, gut disease cell atlases (§5) |
 | shifted | the compartment keeps the body's time at an offset | psoriatic lesions about 1 h late (§5); night-shift muscle, the positive control, partial (§3) |
 | reordered | the organs' arrangement | brain death (§5) |
@@ -610,7 +613,7 @@ do not.** Size: 3/4 to full A4, 7 panels.
   - Inflamed against non-inflamed biopsies (TAURUS): body coupling steady (+0.033, +0.008 to +0.058); endothelial and
     mural primaries exclude a knockout-sized change; mural offset -0.06 h (-0.67 to +0.55).
   - Limits: the Crohn's stem coupling primary rests on an ileum host that is not clock-specific; the TAURUS fibroblast
-    offset stays undecided (95 % interval to -1.03 h); the IBD rectum compass run awaits the LR' rerun.
+    offset stays undecided (95 % interval to -1.03 h); the IBD rectum keeps its words under LR' (A511).
 - **Other cell atlases.** The scan calls no primary change in heart and liver atlases either (A479, descriptive).
 - **The obesity lean.** After RIN rematching, d* is -0.122 (-0.209 to -0.036). The equivalence is not decidable
   (A450), and the lean cannot be split into drive, own noise or offset (A455).
@@ -915,7 +918,7 @@ phase at lower volume in a bed with a weaker glucocorticoid signal.** Size: full
 
 The lung de-duplication erratum is already applied: post-erratum A441 and A447 values are used throughout.
 
-### 7. Within tumours synchrony breaks locally: cancer cells keep the patient's time in some cancers, a detached clock in others, or none
+### 7. Within tumours synchrony breaks locally: cancer cells loosen the link to the patient that their stroma keeps, up to a detached clock in oesophageal cancer
 
 **What we show.**
 
@@ -932,43 +935,49 @@ The lung de-duplication erratum is already applied: post-erratum A441 and A447 v
   - sites of one patient's tumour share it (cross-site 0.267; A494), but not beyond the patient's time: with the host
     partialled out, 0.190 is within the gene sets.
 
-*Per cancer, the compass separates behaviours that pooling hides* (Table 7.1; the classes are assembled post hoc and
-are descriptive until registered, test 1):
-- **Coupled.**
-  - Lung adenocarcinoma cancer cells keep the patient's time beyond matched genes (purified c 0.555, 0.31-0.69; E).
-  - Kidney clear-cell, thyroid and mixed lung cancer cells are coupled above zero (0.303, 0.387, 0.222; intervals
-    exclude 0), but within the gene sets.
-- **Detached.**
-  - Gastric cancer cells are clock-shaped and follow the patient's time at most weakly. This is the formal compass
-    call: coupling upper bound 0.284, shape not limiting (A478 E3, A509). The p53b run calls it under LR' too (A510).
-  - Oesophageal cancer cells are the most coherent of all (C 0.812), with purified coupling 0.049 (0-0.21). They are
-    detached by that interval, but not by compass's own (upper bound 0.364).
-- **No readable clock.** Colorectal cancer cells are unpatterned (C 0.016). The adjacent normal epithelium (0.743) and
-  the copy-number-normal tumour epithelium (0.632) of the same cohorts are patterned (A445). The loss belongs to the
-  cancer cells.
-- **In between.**
-  - Liver and cervical cancer cells are patterned, with coupling unresolved.
-  - Breast, ovarian, prostate and pancreatic cancer cells are not beyond the gene sets (A447). Under LR', breast and
-    prostate become clock-shaped and pancreatic drops out (A510).
-  - Head and neck and bladder cancers are not readable (16 and 10 patients).
+*Against their own stroma, cancer cells share less with the patient in every cancer* (A524, registered):
+- **The paired contrast.** Purified cancer cells minus the fibroblasts of the same tumours, both read on an endothelium
+  and mural host at a common spread, net of counting noise: -0.353 (SE 0.061, Z -5.8) over 10 cancers and 244 patients;
+  negative in all 10, BH q < 0.05 in 6 (H524.1 PASS). With endothelium as the reference, the same direction in all 10 (D).
+- **Not specific to the clock plane.** The clock genes with their circadian geometry removed (off-plane planes) lose
+  about as much (8.5th percentile; H524.2 FAIL). The responsive gene sets lose less (0.5th percentile). What cancer cells
+  drop is person-level covariation of the clock genes in general.
+- **Not counting depth.** Cancer-cell pseudobulks are deeper than fibroblasts in 9 of 10 cancers.
+- **Range.** From lung adenocarcinoma (-0.072, z -0.73) to ovary (-0.659), breast (-0.658) and colorectal (-0.800).
 
-*Across cancer types, a tumour's bulk time follows its cancer cells.*
-- **Ranks.** A tumour's bulk pairing with the patient ranks with its cancer cells' standardised coupling (rho 0.667 over
-  8 cancers; descriptive, A401).
-- **Bulk structure.** Cancers whose cancer cells keep time are those whose tumours keep a clock-shaped structure in bulk
-  (H401.2, rho 0.659, fragile under leave-one-cancer-out).
-- **Composition index.** The registered composition index does not rank the cancers (H401.1 FAIL).
-- **Two tensions remain.**
-  - Breast cancer pairs in bulk through its stroma (fibroblasts C 0.748, c 0.712), while its cancer cells are
-    ambiguous.
-  - Purity does not change pairing overall (A138 H138.8). Its per-cancer signs fit lung adenocarcinoma and thyroid
-    (high-purity tumours pair more: the cancer cells carry the time) and prostate (the stroma carries it), but not
-    kidney.
+*Per cancer, the registered classes* (A513: purified cancer cells, LR', Table 7.1):
+- **Detached.** Oesophageal cancer cells are clock-shaped (BH q 0.0035) and beyond both gene-set families, with
+  coupling 0.048 (upper 0.256) against anchors at 0.585. Their deficit against fibroblasts is the one beyond both
+  families (A524 H524.3). The single-cell patients come mostly from a squamous cohort (GSE160269), so this is an
+  oesophageal squamous result (A525).
+- **Coupled.** Pancreatic cancer cells share the patient's time beyond the gene sets (c 0.171, upper 0.469).
+- **Unresolved.**
+  - Gastric cancer cells: coupling 0.097, upper bound 0.321, just above the 0.30 threshold. On loose labels the compass
+    called them detached (A478 E3; p53b under LR', A510).
+  - Lung adenocarcinoma: shares time (c 0.475) but not beyond the gene sets, and is the closest to its fibroblasts
+    (A524). Stays E.
+  - Mixed lung, thyroid and liver (the last two n < 20).
+- **No readable clock.** Colorectal, breast, ovarian and cervical cancer cells are unpatterned on purified cells (cervix
+  shape-limited). In the colon the loss belongs to the cancer cells: the adjacent normal epithelium (C 0.743) and the
+  copy-number-normal tumour epithelium (0.632) of the same cohorts are patterned (A445).
+- **Not beyond the gene sets or not readable.** Kidney clear-cell and prostate (n < 20); head and neck (gate fails).
+- **Pooled.** Cancer-cell coupling 0.12 (95 % 0.05-0.19) against fibroblasts 0.62 (0.55-0.69); I² 0.58, read per
+  cancer.
+
+*Bulk pairing does not follow the cancer cells' class* (A522, A525):
+- **No rank at equal purity.** The purified couplings do not rank bulk pairing (partial rho 0.26, 9 cancers; H522.1
+  FAIL). The A401 ranking on loose labels (rho 0.667, 8 cancers) stays descriptive.
+- **Oesophageal cancer.** Detached in its cancer cells, it pairs most in bulk (0.512, 13 pairs). This is within the
+  precision of 13 pairs (minus gastric +0.15, 90 % -0.18 to +0.44; H525.1), and the bulk pairs are mostly
+  adenocarcinoma (10 of 13) while the single-cell call is squamous: not two readings of one tumour.
+- **Breast cancer** pairs in bulk through its stroma (fibroblasts C 0.748, c 0.712); its cancer cells are unpatterned.
+- **Purity** does not change pairing overall (A138 H138.8).
 
 *The disengagement is general.*
 - **Not clock-specific.** At a common spread, the cancer cells' loss of coupling relative to healthy parenchyma is matched
-  by random gene sets (A453). The clock is one case of a broader disengagement from the tumour's shared state, while the
-  clock genes stay coherent between patients.
+  by random gene sets (A453). Within the same tumours, the deficit against fibroblasts is matched by the clock genes'
+  off-plane variation (A524). The clock is one case of a broader disengagement from the patient's shared state, while
+  the clock genes stay coherent between patients.
 - **Not explained by** proliferation, lineage retention, division history, or hypoxia, mTORC1 and Wnt activity (A410,
   A411, A444, A495).
 - **Outputs (supplement).** Where cancer cells keep a clock of their own, their pan-tissue clock outputs follow it with
@@ -992,20 +1001,20 @@ are descriptive until registered, test 1):
 - Bulk pairing: A138; blind additions from A401.
 - Fibroblasts C / c: A447.
 
-| cancer | n (cells / purified) | coherence C (beyond gene sets) | E3 pattern p_adj; LR' (A510) | purified c (90 %) | compass c upper | detached | bulk pairing | fibroblasts C / c | class (descriptive) |
+| cancer | n (cells / purified) | coherence C (beyond gene sets) | E3 pattern p_adj; LR' (A510) | purified c (90 %) | compass c upper | detached | bulk pairing | fibroblasts C / c | class (A513, registered) |
 |---|---|---|---|---|---|---|---|---|---|
-| LUAD | 68 / 25 | 0.732 (yes) | 0.0015 | 0.555 (0.31-0.69), beyond matched q95 0.515 | 0.428 | no | 0.49 | 0.892 / 0.452 | coupled (E) |
-| KIRC | 19 / 19 | 0.556 (yes) | 0.014 | 0.303 (0.08-0.58) | 0.641 | no | 0.43 | n/a | coupled, within gene sets |
-| THCA | 17 / 16 | 0.425 (yes; p 0.054) | 0.041 | 0.387 (0.12-0.70) | 0.717 | no | 0.30 | 0.758 / 0.547 | coupled, within gene sets |
-| lung mixed | 35 / 35 | 0.744 (yes) | 0.001 | 0.222 (0.06-0.45) | 0.513 | no | n/a | 0.899 / 0.461 | coupled, within gene sets |
-| STAD | 29 / 29 | 0.461 (yes) | 0.043; p53b run detached under LR' | 0.097 (0-0.33) | 0.284 | **yes** | 0.263 (34 pairs, p 0.10) | 0.901 / 0.596 | detached |
-| ESCA | 67 / 65 | 0.812 (yes) | 0.0007 | 0.049 (0-0.21) | 0.364 | no | 0.512 (13 pairs, p 0.035) | 0.914 / 0.623 | detached candidate |
-| LIHC | 17 / 14 | 0.667 (yes) | 0.002 | 0.254 (0-0.64) | 0.662 | no | 0.49 | n/a | patterned, coupling unresolved |
-| CESC | 20 / 20 | 0.657 (yes) | 0.0025 | 0.147 (0-0.30) | 0.462 | no | n/a | 0.854 / 0.597 | patterned, coupling unresolved |
-| BRCA | 112 / 23 | 0.271 (no; 86th percentile) | 0.051; clock-shaped under LR' (0.011) | 0.000 (0-0.23) | 0.174 | no | 0.32 | 0.748 / 0.712 | not beyond gene sets; bulk time through the stroma |
-| OV | 47 / 44 | 0.275 (no) | 0.064 | 0.016 (0-0.13) | 0.114 | no | n/a | 0.740 / 0.529 | not beyond gene sets; would read detached if patterned |
-| PRAD | 42 / 18 | 0.272 (no) | 0.133; clock-shaped under LR' (0.013) | 0.330 (0-0.65) | 0.456 | no | 0.43 | 0.710 / 0.308 | not beyond gene sets |
-| PAAD | 33 / 33 | 0.392 (no) | 0.049; not clock-shaped under LR' (0.059) | 0.171 (0.04-0.38) | 0.463 | no | n/a | 0.866 / 0.771 | not beyond gene sets |
+| LUAD | 68 / 25 | 0.732 (yes) | 0.0015 | 0.555 (0.31-0.69), beyond matched q95 0.515 | 0.428 | no | 0.49 | 0.892 / 0.452 | unresolved; coupled E |
+| KIRC | 19 / 19 | 0.556 (yes) | 0.014 | 0.303 (0.08-0.58) | 0.641 | no | 0.43 | n/a | not beyond gene sets (n < 20) |
+| THCA | 17 / 16 | 0.425 (yes; p 0.054) | 0.041 | 0.387 (0.12-0.70) | 0.717 | no | 0.30 | 0.758 / 0.547 | unresolved (n < 20) |
+| lung mixed | 35 / 35 | 0.744 (yes) | 0.001 | 0.222 (0.06-0.45) | 0.513 | no | n/a | 0.899 / 0.461 | unresolved |
+| STAD | 29 / 29 | 0.461 (yes) | 0.043; p53b run detached under LR' | 0.097 (0-0.33) | 0.284 | **yes** | 0.263 (34 pairs, p 0.10) | 0.901 / 0.596 | unresolved (detached on loose labels) |
+| ESCA | 67 / 65 | 0.812 (yes) | 0.0007 | 0.049 (0-0.21) | 0.364 | no | 0.512 (13 pairs, p 0.035) | 0.914 / 0.623 | **detached** |
+| LIHC | 17 / 14 | 0.667 (yes) | 0.002 | 0.254 (0-0.64) | 0.662 | no | 0.49 | n/a | unresolved (n < 20) |
+| CESC | 20 / 20 | 0.657 (yes) | 0.0025 | 0.147 (0-0.30) | 0.462 | no | n/a | 0.854 / 0.597 | unpatterned (shape-limited) |
+| BRCA | 112 / 23 | 0.271 (no; 86th percentile) | 0.051; clock-shaped under LR' (0.011) | 0.000 (0-0.23) | 0.174 | no | 0.32 | 0.748 / 0.712 | unpatterned; bulk time through the stroma |
+| OV | 47 / 44 | 0.275 (no) | 0.064 | 0.016 (0-0.13) | 0.114 | no | n/a | 0.740 / 0.529 | unpatterned |
+| PRAD | 42 / 18 | 0.272 (no) | 0.133; clock-shaped under LR' (0.013) | 0.330 (0-0.65) | 0.456 | no | 0.43 | 0.710 / 0.308 | not beyond gene sets (n < 20) |
+| PAAD | 33 / 33 | 0.392 (no) | 0.049; not clock-shaped under LR' (0.059) | 0.171 (0.04-0.38) | 0.463 | no | n/a | 0.866 / 0.771 | coupled |
 | COAD | 71 / 70 | 0.016 (no) | 0.314 | 0.011 (0-0.13) | 0.130 | no | 0.21 | 0.714 / 0.731 | unpatterned; adjacent epithelium patterned (A445) |
 | HNSC | 16 / 13 | 0.101 (no) | gate fails | 0.326 (0-0.69) | n/a | n/a | 0.259 (43 pairs, p 0.065) | 0.649 / 0.000 | not readable |
 | BLCA | 10 / 8 | -0.070 (no) | gate fails | 0.000 (0-1.00) | n/a | n/a | 0.52 | n/a | not readable |
@@ -1016,6 +1025,8 @@ Notes on Table 7.1:
 - **Two coupling intervals.** The purified coupling (A423, tumour-stroma host, 90 % bootstrap) and the compass upper
   bound (A478 E3, half-sample interval) come from different hosts and intervals, so they can disagree, as for ESCA.
   Test 1 settles this.
+- **Classes** are the registered A513 readings (purified cancer cells, LR'); the columns before them are the earlier
+  loose-label and A423 values.
 - **Purity signs** (A138 H138.8, low minus high purity): PRAD +0.33, KIRC +0.19, LIHC -0.19, THCA -0.15, LUAD -0.11;
   the others are within +-0.05.
 
@@ -1036,6 +1047,10 @@ Notes on Table 7.1:
 | A401 H401.1, H401.2, descriptive | bulk pairing against a composition index; cancer-cell excess coupling against the bulk clock-shaped share; against bulk pairing | H401.1 FAIL (rho 0.024); H401.2 PASS, rho 0.659 (p 0.043; leave-one-cancer-out 0.536-0.703, fragile); z_mal against bulk pairing rho 0.667 (p 0.042, D) | R / D | 7e |
 | A448 | bulk coherence against cancer-cell coherence across types | rho 0.323 (-0.203 to 0.705), 14 types, not beyond the gene sets | E | S7 |
 | A453 | loss of shared state of cancer cells at a common spread, clock against gene sets | M -0.337 (-0.409 to -0.218) vs gene-set median -0.353; per pair COAD -0.76 to LUAD +0.12 | C (FAIL, powered) | 7f |
+| A524 | cancer cells minus fibroblasts of the same tumours, at a common spread, against off-plane and responsive families | -0.353 (SE 0.061, Z -5.8), 10 of 10 negative (H524.1 PASS); off-plane 8.5th percentile (H524.2 FAIL); clock-specific in ESCA only (H524.3) | C | 7a, 7f |
+| A513 | registered per-cancer classes, purified cancer cells | ESCA detached; PAAD coupled; STAD, LUAD, lung mixed, THCA, LIHC unresolved; BRCA, OV, COAD, CESC unpatterned; pooled c 0.12, I² 0.58 | R | 7a, 7b |
+| A522 | classes rank bulk pairing at equal purity | partial rho 0.26 (H522.1 FAIL, 9 cancers) | R | S7 |
+| A525 | ESCA bulk pairing tension | ESCA minus STAD excess +0.15 (-0.18 to +0.44): within precision; bulk adenocarcinoma, single-cell squamous | R | S7 |
 | A410, A411, A444, A495 | proliferation, lineage retention, division history; hypoxia, mTORC1, Wnt | none sets coupling (all FAIL with power) | C | S7 |
 | A446, A490, A499 | running clock or one axis; roundness; isotropy | not decided | D | S7 |
 | A488 | outputs follow the cancer cells' own clock against the patient's | own 0.250 (q95 0.111), phase -0.07 h; host 0.253 (q95 0.231); own given host 0.203 | C | S7 |
@@ -1044,8 +1059,8 @@ Notes on Table 7.1:
 | A496 | mouse clock-driven outputs in cancer cells | FAIL | C | S7 |
 | A498 (and post hoc E2, E3) | gene-level follower screen | BMAL1 targets and healthy phases PASS; the raw list is dominated by a patient-level axis (PC1-3); the one-phase cluster is leakage (E); PI Q24 open | R / E | S7 |
 
-**Figure 7. Within tumours synchrony breaks locally: cancer cells range from keeping the patient's time to keeping a
-detached clock of their own, or none, while their stroma keeps the patient's phase.**
+**Figure 7. Within tumours synchrony breaks locally: cancer cells loosen the link to the patient that their stroma
+keeps, up to a detached clock in oesophageal cancer; some carry none.**
 Size: full A4, 7 panels.
 - a. Scatterplot. Per cancer, cancer-cell coherence C (x, with the gene-set q95) against purified coupling c (y, 90 %
   intervals).
@@ -1054,8 +1069,8 @@ Size: full A4, 7 panels.
   - A dashed line marks c = 0.30, the detached threshold.
   - LR' changes marked with arrows.
   - Sources: Table 7.1 (A447, A423, A478 E3, A509, A510).
-- b. Three compasses, one per behaviour: lung adenocarcinoma (coupled), gastric cancer (detached, with oesophageal
-  beside it), colorectal cancer (unpatterned). Cancer cells in blue against the tumour's stroma host; fibroblasts in
+- b. Three compasses, one per behaviour: pancreatic cancer (coupled), oesophageal cancer (detached), colorectal cancer
+  (unpatterned) (A513). Cancer cells in blue against the tumour's stroma host; fibroblasts in
   grey (A447, A423, A478 E3).
 - c. Bar chart. Colon: coherence of cancer cells, adjacent normal epithelium and copy-number-normal tumour epithelium
   (A445).
@@ -1065,7 +1080,8 @@ Size: full A4, 7 panels.
   - Bulk pairing from A138, with STAD and ESCA added blind (A401).
   - rho 0.667, descriptive.
   - Points sized by patients and marked with the sign of each cancer's purity slope (A138 H138.8).
-- f. Dot plot over a gene-set distribution. Loss of shared state of cancer cells relative to healthy parenchyma at a
+- f. Forest plot. Per cancer, cancer cells minus their fibroblasts at a common spread, with the off-plane and responsive
+  families (A524). Beside it, dot plot over a gene-set distribution. Loss of shared state of cancer cells relative to healthy parenchyma at a
   common spread, clock against random gene sets (A453). The disengagement is general.
 - g. Forest plot. Pooled cancer-cell coherence and coupling (A441, A388, A427 P3) beside the per-cancer intervals. Pooling
   hides the coupled and the detached cancers.
@@ -1091,7 +1107,7 @@ Size: full A4, 7 panels.
   - Replication attempt (A489, A492).
 
 **Tests for §7.**
-1. **Register the per-cancer classification** before the classes enter the main text. Readings: purified cancer cells,
+1. **Done (A513).** Register the per-cancer classification before the classes enter the main text. Readings: purified cancer cells,
    compass with LR' and the half-sample shape interval, and the pooled per-cancer reading across cohorts
    (`cs.pool`, "detached (pooled)": clock-shaped pool, no anchor, pooled upper bound < 0.30, I² <= 0.5). This decides:
    - STAD and ESCA as detached;
@@ -1102,7 +1118,7 @@ Size: full A4, 7 panels.
      time is carried by the stroma.
    - OV: the coupling upper bound is 0.114 with a pattern p of 0.064, so OV would read detached if patterned; a pooled
      reading decides.
-3. **Bulk against classes.**
+3. **Done (A522 FAIL, A525 within precision).** Bulk against classes.
    - Register whether the classes predict bulk pairing at equal purity, using the four blind additions (STAD 0.263, ESCA
      0.512 on 13 pairs: a tension to state).
    - Build a within-cancer purity forward model: pairing against purity, from compartment couplings and clock-mRNA
@@ -1158,8 +1174,8 @@ places health, development and disease on the same few axes:
 - **Local breaks.**
   - Psoriatic lesions run about an hour behind the patient's uninvolved skin. This holds in nine of nine series, in
     held-out series and in a blind cohort, unlike atopic and other chronic lesions.
-  - In some cancers, cancer cells keep a clock of their own, detached from the patient's time, while the stroma beside
-    them keeps it.
+  - Cancer cells share less with the patient than the stroma beside them, in every cancer read; in oesophageal cancer
+    they keep a clock of their own, detached from the patient's time.
 - **One global break.** Brain-dead donors' organs keep a shared clock of unchanged volume in a different order. The
   difference was found post hoc and has been re-tested in registered amendments since.
 
@@ -1174,12 +1190,12 @@ places health, development and disease on the same few axes:
 - **Cancer cells are where tumours depart.** Pooled over 15 cancers, their clock genes stay coherent between
   patients but follow the patient's time only weakly, as part of a general disengagement from the tumour's shared
   state.
+- **Against their own fibroblasts**, cancer cells share less with the patient in every cancer read, a loss of
+  person-level covariation that the clock genes' off-plane variation shows too (A524).
 - **Cancer by cancer**, the compass separates behaviours that pooling hides:
-  - lung adenocarcinoma cancer cells keep the patient's time;
-  - gastric cancer cells, and oesophageal ones near the threshold, keep a coherent clock detached from it;
-  - colorectal cancer cells carry no readable clock, although their adjacent epithelium does.
-
-  A tumour's bulk pairing with the patient ranks with its cancer cells' coupling.
+  - pancreatic cancer cells keep the patient's time, and lung adenocarcinoma ones lose the least (E);
+  - oesophageal squamous cancer cells keep a coherent clock detached from it;
+  - colorectal, breast and ovarian cancer cells carry no readable clock, although colorectal adjacent epithelium does.
 
 **Why desynchrony is local.** In health, organs behave as damped oscillators driven by systemic cues, differing in how
 strongly the drive reaches them. Disease could therefore desynchronise organs systemically, by changing a cue that
@@ -1223,8 +1239,8 @@ central clock cannot be known in these donors, and donor management confounds it
   - Three mechanisms fit: poor delivery through abnormal vasculature, local cortisol inactivation, or lower receptor.
     The data do not decide between them.
   - Responsiveness to glucocorticoids does not itself set coupling (A436).
-- **Chronotherapy** assumes that tumours keep the patient's time. Bulk tissue and stroma do. Cancer cells do in some
-  cancers (lung adenocarcinoma) and not in others (gastric, colorectal). Timing treatment by the body's clock may
+- **Chronotherapy** assumes that tumours keep the patient's time. Bulk tissue and stroma do. Cancer cells keep it less than
+  their stroma everywhere, and not at all in oesophageal and colorectal cancer. Timing treatment by the body's clock may
   therefore reach the stroma everywhere but the cancer cells only where they are coupled. This hypothesis follows from
   the per-cancer reading. No clock readout predicted outcome (A191-A198).
 
@@ -1275,17 +1291,19 @@ PI.
 
 ## New tests, in one list (priority order)
 
-None of these is registered or run. Each needs an amendment, committed before scoring.
+Written 2026-12-18. Several have since been registered and scored (A511-A525; see
+`MISSING_ANALYSES_STATUS_2026-12-18.md`); rows 2, 6 and 7 (OV) are marked. Each new one needs an amendment, committed
+before scoring.
 
 | # | test | section | what it decides | needed for |
 |---|---|---|---|---|
 | 1 | Full compass reruns of the 7 runs whose anchor set changes under LR' (A510); detection bounds and iota recomputed under LR' | §1, §5 | the compass words for intensive care (E1 timed) and brain death (E6), colon and heart atlases, IBD rectum | Figure 5 (blocking); an audit rerun, not a hypothesis |
-| 2 | Registered per-cancer classification: purified cancer cells, LR', half-sample shape interval, pooled reading across cohorts ("detached (pooled)") | §7 | STAD and ESCA detached, LUAD coupled; the two coupling intervals | Figure 7a-b (blocking for class words in the main text) |
+| 2 | Registered per-cancer classification: purified cancer cells, LR', half-sample shape interval, pooled reading across cohorts ("detached (pooled)") | §7 | done (A513): ESCA detached, STAD and LUAD unresolved, PAAD coupled | Figure 7a-b (blocking for class words in the main text) |
 | 3 | Tumour against normal fibroblasts split into shared rhythm and own noise (A412 design, K11 gene sets) | §6 | whether tumour stroma is quieter by a lost drive (as intensive care) or noisier | the link between §6 and §3 / §5 (recommended) |
 | 4 | Fibroblast glucocorticoid-target deficit against fibroblast loudness ratio, across patients and cancer types | §6 | whether the weaker signal goes with the quieter stroma | the glucocorticoid paragraph (recommended) |
 | 5 | Why the signal is weaker: HSD11B2 / HSD11B1 by compartment, the deficit against perfusion proxies (hypoxia, abnormal endothelium), NR3C1 | §6 | delivery (vasculature) against local inactivation against receptor | needed only if a mechanism is named |
-| 6 | Classes predict bulk pairing at equal purity (with the 4 blind additions); within-cancer purity forward model | §7 | the bulk-cell link beyond a descriptive ranking; the KIRC purity sign; the ESCA bulk tension | recommended |
-| 7 | BRCA ER split outside A170; OV pooled reading | §7 | the ambiguous cancers (BRCA, OV) | recommended |
+| 6 | Classes predict bulk pairing at equal purity (with the 4 blind additions); within-cancer purity forward model | §7 | done: no rank (A522 FAIL); ESCA tension within precision (A525) | recommended |
+| 7 | BRCA ER split outside A170; OV pooled reading | §7 | OV done: unpatterned (A513); BRCA ER split open | recommended |
 | 8 | A488 independent cell-level replication; principal-component-removal check | §7 | whether "outputs follow the cancer cells' own clock" can enter the main text | needed before A488 leaves the supplement |
 | 9 | Orthogonal-phase follower test (genes near 2.8 / 14.8 h against the 8.8 / 20.8 h clock axis) | §7 | one-axis artefact against clock in cancer-cell covariance | recommended (reviewer) |
 | 10 | Composition-adjusted psoriatic delay (marker scores, as in A438) | §5 | shift of the same cells against a mixture shift | recommended (reviewer) |
