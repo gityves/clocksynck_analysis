@@ -14309,3 +14309,25 @@ units), LUSC does not enter A426 either way (H426.1 n 222 unchanged).
   (post hoc discovery) weakens to the edge of its responsive companions; its bootstrap SD grows by half (0.056 -> 0.083).
   A descriptive A404 item (myeloid share, adjusted) crosses p 0.05 (0.090 -> 0.043); not read.
 <!-- src: paper/exploratory/A512_dedup_audit/output/{compare.csv,pool_counts.csv,p5_per_readout.csv,p5_per_cancer.csv,README.md}; A401_cancer_timekeeping/output/{score_a403_a405_a512,a403c_a512,a426_a512/score}; code A512_dedup_audit/scripts/compare.py and A401 scripts under A401_OUT_SUFFIX=_a512 -->
+
+## A525 (scored 2026-12-19; one run, 0.5 min; BLIND for the bootstraps and the adenocarcinoma-only pairing): oesophageal cancer's high bulk pairing is within the precision of its 13 pairs (ESCA minus STAD excess +0.15, 90 % -0.18 to +0.44: H525.1 "within precision"); the bulk pairs are mostly adenocarcinoma while the single-cell cohorts behind the "detached" call are mostly squamous
+Bulk pairing of TCGA tumour vs matched normal (A138 H138.4 / A401 path, reproduced exactly: ESCA 0.5121, null mean 0.2586).
+Excess = statistic minus the mean of its own pairing null; 2,000 patient bootstraps per cancer.
+
+| | pairs | statistic | null mean | excess (90 %) |
+|---|---|---|---|---|
+| STAD | 34 | 0.263 | 0.156 | 0.107 (-0.056 to 0.310) |
+| ESCA | 13 | 0.512 | 0.259 | 0.254 (-0.002 to 0.489) |
+| **ESCA minus STAD (H525.1)** | | | | **0.146 (-0.182 to 0.436): within precision** |
+| ESCA adenocarcinoma only (D) | 10 | 0.607 | 0.300 | 0.307 (p 0.027) |
+
+- **Histology (D).** TCGA ESCA bulk pairs: 10 adenocarcinoma, 3 squamous (ICD-O-3), 11 of 13 in the lower third. Single-cell
+  ESCA patients (E3 frame): GSE160269 51 (an oesophageal squamous carcinoma cohort), SRP567887 14 (gastro-oesophageal
+  junction; mixed, poorly labelled), SRP327758 2. The A513 "detached" call rests mostly on squamous carcinomas; the bulk
+  pairing mostly on adenocarcinomas, which also carry it on their own (10 pairs, p 0.027).
+- **Reading (registered).** "Within precision": at 13 pairs ESCA's bulk pairing is not resolved from that of gastric
+  cancer, whose cancer cells are not coupled either (A513 STAD c 0.097, unresolved). The A522 tension is stated as within
+  the precision of 13 bulk pairs, with the histology mismatch beside it: the bulk and single-cell ESCA samples are largely
+  different tumour types, so they are not two readings of one tumour. No wording that detached cancer cells contribute
+  to bulk pairing.
+<!-- src: paper/exploratory/A522_classes_bulk/output/a525/{tests,histology,bootstrap}.csv; code scripts/a525.py -->
