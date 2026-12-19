@@ -14367,4 +14367,17 @@ without fibroblasts). By the original power rule the pool is not decidable (MDE 
   more aberrant half (A423). Depth does not explain the deficit: cancer-cell pseudobulks are deeper than fibroblasts in
   9 of 10 cancers (median 3.1-46 vs 1.4-23 million; BRCA the exception, 7.6 vs 15.4 million), and the fit is net of
   counting noise.
+- **POST HOC (2026-12-19, user question on mechanism; D, from the stored `moments.csv`, no new run).**
+  - *Size against the families.* Pooled with the same inverse-variance weights, the clock's contrast (-0.353) is larger
+    than 98 % of off-plane planes (median -0.099, q05 -0.260) and than every responsive set (median -0.032, q05 -0.108).
+    H524.2 fails on Z because the off-plane estimates are more precise (median SE 0.041 against 0.061), not because
+    they lose as much. The registered reading stands; the comparison in estimate units is descriptive, and it does not
+    correct for the families' lower baseline coupling (less to lose).
+  - *The systemic cue reaches the cancer cells.* The responsive sets (glucocorticoid and immediate-early targets) share
+    the patient's state as well in cancer cells as in fibroblasts (per-cancer medians -0.17 to +0.04).
+  - *Two routes, by axis* (fit4, clock, z): own variance rises in CESC (noise z 2.12), ESCA (2.40), OV (2.52) and BRCA
+    (1.97), with the shared component also falling in the last three (z -3.40, -3.17, -2.65); in COAD, STAD, PAAD and
+    LUAD the shared component falls (z -2.02, -1.88, -1.65, -1.87) without more own variance (noise z -0.85 to 0.58).
+    "Noisier" (dilution by private variation) against "quieter" (a smaller imprint of the patient's state); 10 cancers
+    of 10-55 patients, post hoc.
 <!-- src: paper/exploratory/A513_cancer_classes/output/a524/{power,per_cancer,tests,moments,descriptive_coupling,depth}.csv; code scripts/a524.py -->
