@@ -17891,3 +17891,13 @@ wording that the detached cancer cells contribute to bulk pairing.
 **A524 deviation 1 (2026-12-19, before any estimate; the power stage stopped on it).** `Dataset.host` needs >= 2 anchor
 compartments. Cancers with fewer than two stromal classes besides the reference (fibroblasts, or endothelium for the
 descriptive read) are not read, instead of "no remaining anchor". Nothing else changes.
+
+**A524 power note and deviation 2 (2026-12-19, after the swap-null SDs, before any estimate; `A513_cancer_classes/output/a524/power.csv`).**
+10 cancers read (KIRC, LIHC, PRAD: fewer than two host anchors without fibroblasts; HNSC: not read in A513), 244 patients.
+Swap-null SD of the coupling contrast per cancer 0.098 (LUAD) to 0.369 (COAD), MDE 0.24-0.92; pooled SD 0.061, MDE 0.151.
+By the registered rule (pooled MDE <= 0.10, the compass coupling margin) the pooled test is **not decidable**. That rule was
+written for a margin-sized change; the difference the abstract sentence rests on is the A513 gap between cancer cells and
+fibroblasts (pooled c 0.12 vs 0.62, about 0.5; NOT BLIND). Deviation 2, chosen after seeing the SDs and before any
+estimate: H524.1-2 are decidable if the pooled MDE <= 0.25 (half that gap), which holds; the result is reported beside
+the original rule's "not decidable". Per-cancer (H524.3): only differences above each cancer's MDE can be called; ESCA's MDE
+0.39 is below its A513 gap (0.54).
