@@ -939,9 +939,11 @@ The lung de-duplication erratum is already applied: post-erratum A441 and A447 v
 - **The paired contrast.** Purified cancer cells minus the fibroblasts of the same tumours, both read on an endothelium
   and mural host at a common spread, net of counting noise: -0.353 (SE 0.061, Z -5.8) over 10 cancers and 244 patients;
   negative in all 10, BH q < 0.05 in 6 (H524.1 PASS). With endothelium as the reference, the same direction in all 10 (D).
-- **Not specific to the clock plane.** The clock genes with their circadian geometry removed (off-plane planes) lose
-  about as much (8.5th percentile; H524.2 FAIL). The responsive gene sets lose less (0.5th percentile). What cancer cells
-  drop is person-level covariation of the clock genes in general.
+- **Not called specific to the clock plane.** Planes of the clock genes with their circadian geometry removed
+  (off-plane) reach the same Z in 8.5 % of draws (H524.2 FAIL); the responsive gene sets do not (0.5th percentile). In
+  estimate units the clock loses more than 98 % of off-plane planes, which are more precise but have less to lose
+  (post hoc, D). The systemic cue still reaches the cancer cells: glucocorticoid and immediate-early targets share the
+  patient's state as well as in fibroblasts.
 - **Not counting depth.** Cancer-cell pseudobulks are deeper than fibroblasts in 9 of 10 cancers.
 - **Range.** From lung adenocarcinoma (-0.072, z -0.73) to ovary (-0.659), breast (-0.658) and colorectal (-0.800).
 
