@@ -1,0 +1,26 @@
+census_tissue,n_donor_datasets_epi,n_fib,n_endo,n_mural,n_all_four,n_epi_fib_endo,n_epi_fib,n_datasets_all_four,epi_types
+stomach,53,14,12,4,4,6,14,1,BEST4+ enterocyte;enterocyte;epithelial cell;epithelial cell of esophagus;foveolar cell of stomach;glandular cell of esophagus;mesenchymal stem cell;mucous neck cell of gastric gland;parietal cell;pep
+esophagus,20,10,14,5,2,7,7,2,basal cell;cord blood hematopoietic stem cell;cycling basal cell;enterocyte;epithelial cell;epithelial cell of esophagus;epithelial cell of stratum germinativum of esophagus;foveolar cell of stomach;g
+esophagogastric junction,8,0,1,0,0,0,0,0,enterocyte;epithelial cell of esophagus;foveolar cell of stomach;glandular cell of esophagus;mucous neck cell of gastric gland;parietal cell;peptic cell;stem cell
+fallopian tube,23,22,18,21,18,18,22,4,ciliated epithelial cell;epithelial cell;fallopian tube secretory epithelial cell;peg cell;secretory cell;stratified epithelial cell
+ovary,8,26,22,20,6,8,8,2,epithelial cell;glandular secretory epithelial cell;ovarian surface epithelial cell
+uterus,22,22,19,12,11,18,22,4,basal cell;ciliated cell;ciliated epithelial cell;enterocyte;epithelial cell;epithelial cell of uterus;epithelial fate stem cell;glandular secretory epithelial cell;kidney loop of Henle epithelial cel
+prostate gland,11,7,11,8,7,7,7,3,basal cell;basal cell of prostate epithelium;basal epithelial cell of prostatic duct;enterocyte;epithelial cell;epithelial cell of prostate;epithelial cell of urethra;luminal cell of prostate epitheli
+bladder organ,9,9,6,7,6,6,9,2,basal cell;bladder urothelial cell;cord blood hematopoietic stem cell;epithelial cell
+urinary bladder,1,1,1,1,0,0,0,0,basal cell of urothelium;intermediate cell of urothelium;umbrella cell of urothelium
+thyroid gland (endocrine gland),2,1,2,2,1,1,1,1,cord blood hematopoietic stem cell;enterocyte;epithelial cell;kidney loop of Henle epithelial cell;thyroid follicular cell
+exocrine gland,29,28,24,7,7,23,28,2,acinar cell of salivary gland;basal cell;duct epithelial cell;epithelial cell;luminal epithelial cell of mammary gland;progenitor cell of mammary luminal epithelium
+skin of body,34,173,29,37,23,23,26,5,basal cell;basal cell of epidermis;epithelial cell;epithelial cell of sweat gland;hair follicular keratinocyte;keratinocyte;stem cell of epidermis;suprabasal keratinocyte
+respiratory system,67,30,40,21,19,26,30,5,acinar cell;airway submucosal gland duct basal cell;basal cell;basal cell of epithelium of bronchus;ciliated cell;enterocyte;epithelial cell;epithelial cell of lower respiratory tract;hematopoietic st
+nose,35,0,1,0,0,0,0,0,acinar cell;basal cell of epithelium of trachea;ciliated cell;duct epithelial cell;epithelial cell of lower respiratory tract;glandular secretory epithelial cell;keratinizing barrier epithelial cell;k
+colon,110,45,27,15,7,12,21,3,BEST4+ colonocyte;BEST4+ enterocyte;colon epithelial cell;colonocyte;early colonocyte;enterocyte;enterocyte of epithelium of large intestine;epithelial cell;gut absorptive cell;intestinal crypt stem c
+large intestine,51,25,22,7,7,15,21,3,BEST4+ colonocyte;BEST4+ enterocyte;colon epithelial cell;colonocyte;cord blood hematopoietic stem cell;early colonocyte;enterocyte;enterocyte of epithelium of large intestine;epithelial cell;glandula
+intestine,12,7,0,0,0,0,7,0,BEST4+ enterocyte;colonocyte;enterocyte;gut absorptive cell;intestinal crypt stem cell;intestinal crypt stem cell of colon;intestinal epithelial cell;mesenchymal stem cell;paneth cell;transit amplifyi
+small intestine,72,42,36,7,3,5,10,2,BEST4+ enterocyte;colonocyte;enterocyte;enterocyte of epithelium of small intestine;enterocyte of epithelium proper of duodenum;enterocyte of epithelium proper of ileum;enterocyte of epithelium proper
+pancreas,42,28,22,0,0,19,27,0,acinar cell;basal cell;enterocyte;epithelial cell;epithelial cell of exocrine pancreas;pancreatic acinar cell;pancreatic ductal cell
+liver,66,12,50,0,0,8,8,0,centrilobular region hepatocyte;cord blood hematopoietic stem cell;enterocyte;epithelial cell;epithelial cell of exocrine pancreas;hematopoietic stem cell;hepatocyte;midzonal region hepatocyte;peripor
+kidney,134,21,104,33,13,20,21,1,columnar/cuboidal epithelial cell;cord blood hematopoietic stem cell;embryonic stem cell;enterocyte;epithelial cell;epithelial cell of early distal convoluted tubule;epithelial cell of proximal tubule
+lung,203,119,160,67,58,113,119,13,acinar cell;airway submucosal gland collecting duct epithelial cell;airway submucosal gland duct basal cell;basal cell;bronchial epithelial cell;ciliated cell;cord blood hematopoietic stem cell;entero
+breast,296,292,275,229,221,264,280,5,basal cell;luminal adaptive secretory precursor cell of mammary gland;luminal epithelial cell of mammary gland;luminal hormone-sensing cell of mammary gland;mammary gland epithelial cell;progenitor ce
+tongue,5,4,4,4,4,4,4,1,basal cell;stratified squamous epithelial cell
+mucosa (gingiva),17,17,19,18,16,16,16,1,keratinocyte

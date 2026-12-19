@@ -17955,3 +17955,45 @@ read with that caveat.
 Procedural note: a scoring run was launched before this note was committed (the commit had failed on an ignored path);
 it was stopped by PID after 35 s, while still loading tables, with no output written and nothing printed (jobs.tsv
 "interrupted"). Scoring is relaunched after this commit.
+
+## A529 (2026-12-20, user: "Yes you can go for cancer cell lines and download some if needed", after the discussion of what the cancer cells' shared clock state is (stable tumour-level property, an own cycle, or a cue-driven state; A441, A446, A486, A494); staged: data and counts, then a power note (companion families and simulated clocks on the real design, no real clock-gene statistic), then one scoring run; **NOT BLIND**: A441 per-cancer C of tumour cancer cells (ESCA 0.812, LUAD 0.730, LIHC 0.667, CESC 0.657, KIRC 0.556, STAD 0.461, PAAD 0.356, BRCA 0.271, OV 0.275, COAD 0.016, HNSC 0.101), A446 (iota), A255 (a lymphoblastoid line showed no clock-shaped covariance); **BLIND**: every clock-gene statistic of any cell line): do cultured cancer cell lines, with no host and harvested at unrelated times, carry the clock-shaped covariation that tumour cancer cells carry between patients?
+**Why this separates the readings.** The tumour cancer cells share a clock-shaped state between random halves (A486) and across sites (A494) that
+is largely not the patient's time (A440). Two explanations are open: a stable property of the clone (any position along the clock axis set
+by dosage, differentiation, epigenetic state), or cells kept in step at a phase of their own at the time of sampling. A cell line has no host
+and its lines are harvested at unrelated times, so a covariation of clock genes across lines that has the clock's phase relations is carried
+by something that persists in culture (a per-line state, or a shared culture reset, see limits). Its absence would favour a state that needs
+the tumour context.
+**Units.** DepMap 24Q2 Public (figshare 25880521, CC BY 4.0, md5 checked, `$SCCC_DATA/depmap_24q2/`), the default RNA profile per model
+(`OmicsDefaultModelProfiles`), expected gene counts (`OmicsExpressionGenesExpectedCountProfile`), depth = sum over all genes. One unit =
+one `OncotreeLineage` with >= 20 profiles; stratum = library type (stranded / unstranded, `OmicsProfiles`). Primary pool: solid lineages
+(Lung, CNS/Brain, Skin, Bowel, Esophagus/Stomach, Ovary/Fallopian Tube, Breast, Head and Neck, Soft Tissue, Pancreas, Kidney, Bone, Biliary
+Tract, Uterus, Peripheral Nervous System, Bladder/Urinary Tract, Liver, Pleura, Cervix). Reference units, never in the pool: Lymphoid,
+Myeloid (suspension lines; A255 lymphoblastoid), Fibroblast. Frames: `A529_cell_lines/output/units/`, built by `build_units.py`.
+**Statistic (A441, unchanged code).** 14-gene signed coherence C (`clocksync.decompose.signed_coherence`, waveform `BASE`), counts residualised
+on stratum, per lineage; pooled by line number; null = per-gene permutation of lines within stratum (10,000 draws, pooled with the same
+weights); companions = 200 matched and 200 responsive pseudo-waveform sets (non-clock genes), pooled with the same weights; seed 529.
+**Tests.**
+- **H529.1 (primary).** Pooled C of the solid lineages: permutation p < 0.05 and above both companion q95. Scored only if the power rule holds.
+- **H529.2 (descriptive).** Lineage C of the cell lines against the A441 tumour cancer-cell C of the matched cancers (Lung: LUAD/LUSC/lung_mixed;
+  Bowel: COAD; Esophagus/Stomach: ESCA/STAD; Ovary: OV; Breast: BRCA; Pancreas: PAAD; Kidney: KIRC; Liver: LIHC; Cervix: CESC; Head and Neck:
+  HNSC; Bladder: BLCA; patient-weighted mean where a lineage matches several cancers); Spearman rho and exact p. Matched pairs ~ 11, so descriptive.
+- **H529.3 (sensitivities, descriptive; only if H529.1 passes).** (a) counts additionally residualised on log depth and a proliferation
+  score (z-mean of the HALLMARK_G2M_CHECKPOINT genes, clock genes removed); (b) stratum = library type x growth pattern (adherent /
+  suspension / organoid); (c) stratum = library type x onboarded medium; (d) per lineage C with matched and responsive q95.
+- **H529.4 (reference, descriptive).** The same statistic on Lymphoid, Myeloid and Fibroblast units, each beside its companions.
+**Power and decidability (fixed now).** Power note on the real design: simulated counts (A441 `simulate_counts`: each clock gene's log fraction
+permuted across lines within stratum, then a clock of uniformly random phase per line at amplitude scale s x the waveform's, binomial
+thinning), 200 replicates per scenario, scenarios s = 0, 0.25, 0.5, 1; same test as H529.1. H529.1 is scored only if the pooled pass rate
+at s = 0.5 is >= 0.8 (as A441); the type I rate at s = 0 is reported. If not decidable it is reported as a power note and not scored.
+**Readings.**
+- H529.1 passes: "cultured cancer cell lines, without a host and harvested at unrelated times, carry a clock-shaped covariation between
+  lines": the state persists in culture. It is a stable per-line property or a shared culture reset; H529.2 and H529.3 speak to the
+  second (no lineage ordering shared with the tumours, or a dependence on growth pattern or medium, would favour a culture effect). It does
+  not show that the line's cells cycle.
+- H529.1 fails with power: "not shown in cell lines": the tumours' state is not carried by the lines at this size; the stable-clone reading
+  loses support and a tumour-context or synchrony reading gains it (not decided: culture may erase the state). Never "lines have no clock".
+- Lymphoid, Myeloid and Fibroblast units are descriptive references (a failed gate is uninformative).
+**Limits.** Lines are clonal derivatives with hundreds of passages, not tumours; time since the last medium change and confluence at harvest
+are unknown and could act as a shared pseudo-time; lineages mix subtypes (squamous and adeno oesophagus, small cell and non-small cell
+lung); line-to-line clock variation includes culture-adaptation differences; bulk lines, not single cells (the within-line synchrony of A486
+cannot be read).
