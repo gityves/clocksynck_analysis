@@ -17870,3 +17870,24 @@ median depth and cell numbers per arm.
 **Limits.** Fibroblasts are themselves host anchors in A513 (here excluded from the host); single-host cancers rest on one
 stromal class; cancer-cell pseudobulks are the more aberrant half (A423).
 **Code.** `paper/exploratory/A513_cancer_classes/scripts/a524.py --stage power|score`. Labels: R (H524.1-3).
+
+## A525 (2026-12-19, user: "You can run them", the A522 ESCA tension; one scoring run; **NOT BLIND**: A401 / A522 bulk pairing (ESCA 0.512, 13 pairs, null mean 0.259, p 0.035; STAD 0.263, 34 pairs, null mean 0.155, p 0.104), A513 (ESCA cancer cells detached, c 0.048; STAD unresolved, c 0.097), the histology counts of a read-only scout (TCGA ESCA pairs: 10 adenocarcinoma, 3 squamous by ICD-O-3; single-cell ESCA: GSE160269 squamous (49 of the 65 A513 patients), SRP567887 mixed and poorly labelled); **BLIND**: every bootstrap below and the adenocarcinoma-only pairing): is oesophageal cancer's high bulk pairing, beside detached cancer cells, a real tension or within the precision of 13 pairs?
+**Data and statistic.** The A138 H138.4 / A401 bulk pairing of TCGA tumour vs matched normal (recount3, `_shared.tcga_builder`,
+`pair_frames`; `q3_lib.corr_stat` on `paired.cohort_states`), ESCA and STAD. Excess = statistic minus the mean of its own
+pairing null (the null mean grows as n shrinks: 0.259 at 13 pairs, 0.155 at 34).
+**H525.1 (precision).** Patient bootstrap (2,000 per cancer, seeds [525, 1, k]; null mean kept at its original n) of the
+excess for ESCA and STAD, and of the difference ESCA minus STAD (independent draws). "Within precision" if the 90 %
+interval of the difference includes 0: ESCA's bulk pairing is then not resolved from that of gastric cancer, whose cancer
+cells are not coupled either (A513 STAD c 0.097), and the tension is not a finding. "Tension stands" if it excludes 0
+(ESCA above STAD).
+**Descriptive.** (1) Histology: share of adenocarcinoma among the bulk pairs and of squamous carcinoma among the A513
+single-cell ESCA patients (by cohort label). (2) ESCA adenocarcinoma pairs only (10, ICD-O-3 8140/3, 8480/3): statistic,
+null mean and p (10,000 permutations, seed [525, 2]); the 3 squamous pairs are below the 10-pair floor and not read.
+**Reading.** "Within precision": the A522 tension is stated as within the precision of 13 bulk pairs. "Tension stands":
+stated as open, with the histology mismatch (bulk adenocarcinoma vs single-cell squamous) as the leading explanation; no
+wording that the detached cancer cells contribute to bulk pairing.
+**Code.** `paper/exploratory/A522_classes_bulk/scripts/a525.py`. Labels: R (H525.1), D (descriptive).
+
+**A524 deviation 1 (2026-12-19, before any estimate; the power stage stopped on it).** `Dataset.host` needs >= 2 anchor
+compartments. Cancers with fewer than two stromal classes besides the reference (fibroblasts, or endothelium for the
+descriptive read) are not read, instead of "no remaining anchor". Nothing else changes.
