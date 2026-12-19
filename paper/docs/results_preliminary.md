@@ -14135,6 +14135,12 @@ measurement recovers the clock's shape.
 - **Decision (user, 2026-12-19; Q45 answered).** The paper leads with the 14-gene delay (about 1.5 h, beyond atopic
   lesions); the core loop is reported as late under a shared skin profile (0.7-1.0 h) and fragile to the lesion's own
   measured profile. Supersedes A347's core-loop wording rule for psoriasis.
+- **Limit added 2026-12-19 (user).** The registration did not cite A460 stage 1: under hospital hours, an untimed shape
+  estimate on GTEx was attenuated and noisy (complex r 0.48 against the timed truth, |slope| 0.57; V460.1 FAIL) and did
+  not track per-tissue anisotropy (r -0.10); over the full day it was recovered (0.78). A521's loadings are a different
+  estimator (per-gene regression on the paired state), checked only by the reverse control (core phase agreement 0.65),
+  never against a planted truth at clinic biopsy hours. The measured profile, its ellipticity and every offset read with
+  it are of uncertain accuracy; this adds to the reasons for the Q45 answer.
 <!-- src: paper/exploratory/A521_lesion_profile/output/{power.csv,score/tests.csv,score/profiles.csv,score/verdicts.csv,score/posthoc_own_profiles.csv}; code scripts/a521.py -->
 
 ## A513 (scored 2026-12-18; 14 per-cancer compass runs and 3 cohort runs, then one scoring run; BLIND for every purified cancer-cell compass reading): registered classes of purified cancer cells: oesophageal cancer cells are detached; stomach is unresolved (coupling upper bound 0.32); pancreatic cancer cells share the patient's time; breast, ovary, colorectal and cervix are unpatterned; the cross-cancer pool is heterogeneous
