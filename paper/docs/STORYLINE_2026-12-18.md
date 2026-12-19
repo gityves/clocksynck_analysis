@@ -39,7 +39,7 @@
 
 **Title** (chosen by the user on 2026-12-18). *Circadian desynchrony in human disease is local, not systemic*
 
-**Summary** (163 words). The temporal organisation of organ clocks is thought to be altered in human disease. However,
+**Summary** (166 words; cancer sentence after A524 / A525, 2026-12-19). The temporal organisation of organ clocks is thought to be altered in human disease. However,
 whether and how these clocks become desynchronised within individuals remains unknown. We developed an approach to
 measure internal circadian synchrony from post-mortem and surgical samples taken in hospital hours. In health, organs
 share one ordered body time, whose clock pattern is present before birth in the adrenal cortex and lung. In four
@@ -47,14 +47,14 @@ mammals, louder organs follow it more closely, as expected if systemic cues driv
 could then desynchronise organs systemically, by altering cues that organs rely on to different degrees, or locally.
 We find that diabetes, ageing and inflammatory bowel disease, often proposed to desynchronise organ clocks, leave
 synchrony intact, and intensive care quiets organ clocks without reordering them. Instead, desynchrony is local:
-psoriatic lesions run about an hour late, and in some cancers, cancer cells keep a clock detached from the patient's
-while their stroma keeps it. Only brain death reorders the organs.
+psoriatic lesions run about an hour late, and cancer cells loosen the link to the patient that their stroma keeps, up
+to a detached clock in oesophageal cancer. Only brain death reorders the organs.
 
 **Highlights** (optional, at most 85 characters each).
 - Each tissue is read against the person's own clock, even in hospital-hours samples
 - Organs share one body time; louder ones follow it more closely, as driven oscillators
 - Chronic disease, ageing and intensive care keep the organs' circadian order
-- Desynchrony is local: psoriatic lesions and, in some cancers, the cancer cells
+- Desynchrony is local: psoriatic lesions, and cancer cells but not their stroma
 
 **Changes from abstract v4 (2026-12-17).**
 0. **Framing.** The paper now argues one claim: internal synchrony is preserved through systemic disease and breaks
