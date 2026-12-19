@@ -14331,3 +14331,40 @@ Excess = statistic minus the mean of its own pairing null; 2,000 patient bootstr
   different tumour types, so they are not two readings of one tumour. No wording that detached cancer cells contribute
   to bulk pairing.
 <!-- src: paper/exploratory/A522_classes_bulk/output/a525/{tests,histology,bootstrap}.csv; code scripts/a525.py -->
+
+## A524 (scored 2026-12-19; one run after the power note and deviation 2; BLIND for every paired contrast): cancer cells share less with the patient than the fibroblasts of the same tumours, in every cancer read (pooled coupling contrast -0.35, Z -5.8: H524.1 PASS), but the deficit is not specific to the clock plane (8.5th percentile of off-plane planes: H524.2 FAIL); oesophageal cancer is the one cancer whose deficit is clock-specific (H524.3: 1 cancer)
+Purified cancer cells minus tumour fibroblasts, same patients, both read on a host of endothelium and mural cells
+(`moments.paired_contrast`, fit4 coupling at the common host spread, net of counting noise; 2,000 within-patient swaps;
+200 off-plane planes, 200 responsive sets). 10 cancers, 244 patients (KIRC, LIHC, PRAD, HNSC: fewer than two host anchors
+without fibroblasts). By the original power rule the pool is not decidable (MDE 0.151 > 0.10); decidable under deviation 2.
+
+| cancer | n | A513 class | contrast (SD) | z | BH q | beyond off-plane / responsive | partly detached (H524.3) |
+|---|---|---|---|---|---|---|---|
+| ESCA | 55 | detached | -0.598 (0.158) | -3.79 | 0.0007 | yes / yes | **yes** |
+| OV | 37 | unpatterned | -0.659 (0.200) | -3.29 | 0.0025 | yes / yes | no (unpatterned) |
+| CESC | 16 | unpatterned | -0.494 (0.203) | -2.44 | 0.025 | no / yes | no |
+| BRCA | 17 | unpatterned | -0.658 (0.290) | -2.27 | 0.029 | no / yes | no |
+| COAD | 29 | unpatterned | -0.800 (0.369) | -2.17 | 0.030 | no / yes | no |
+| STAD | 22 | unresolved | -0.398 (0.208) | -1.92 | 0.046 | no / no | no |
+| PAAD | 25 | coupled | -0.472 (0.328) | -1.44 | 0.108 | no / yes | no |
+| THCA | 10 | unresolved | -0.288 (0.238) | -1.21 | 0.126 | no / no | no |
+| lung mixed | 13 | unresolved | -0.400 (0.330) | -1.21 | 0.126 | no / no | no |
+| LUAD | 20 | unresolved | -0.072 (0.098) | -0.73 | 0.233 | no / no | no |
+| **pooled** | 244 | | **-0.353 (0.061)** | **-5.82** | | off-plane 8.5th pct (q05 Z -6.50); responsive 0.5th pct | |
+
+- **H524.1 PASS; H524.2 FAIL; H524.3: one cancer (ESCA).** Every cancer leans the same way (10 of 10 negative; BH q < 0.05
+  in 6). Off-plane planes (the clock genes with their circadian geometry removed) show most of the same deficit, so what
+  cancer cells lose against their stroma is shared person-level variation of the clock genes in general, not the clock
+  plane in particular; the responsive gene sets do not.
+- **Descriptive: endothelium as the reference** (host fibroblasts + mural): same direction in all 10 (-0.035 LUAD to
+  -0.868 COAD; z -0.23 to -3.42).
+- **Reading (registered).** H524.1 passes, H524.2 fails: "cancer cells share less with the patient than their stroma,
+  not specific to the clock"; no detachment wording from the pool. Abstract wording rule (H524.3 = 1): name the cancer:
+  oesophageal cancer cells are detached from the patient's time (A513, and clock-specific here). "In some cancers,
+  malignant cells are partly detached" is not supported as registered: the other cancers' deficits are either not
+  clock-specific or in cancers without a readable clock pattern (unpatterned cells are never called detached).
+- **Limits.** Small units (10-55 patients); single-host-pair design (endothelium + mural); cancer-cell pseudobulks are the
+  more aberrant half (A423). Depth does not explain the deficit: cancer-cell pseudobulks are deeper than fibroblasts in
+  9 of 10 cancers (median 3.1-46 vs 1.4-23 million; BRCA the exception, 7.6 vs 15.4 million), and the fit is net of
+  counting noise.
+<!-- src: paper/exploratory/A513_cancer_classes/output/a524/{power,per_cancer,tests,moments,descriptive_coupling,depth}.csv; code scripts/a524.py -->
