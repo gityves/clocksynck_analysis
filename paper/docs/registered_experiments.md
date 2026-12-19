@@ -17946,3 +17946,12 @@ reported as a power note.
 - H526.1 passes, H526.2 fails: "the loss grows with private variation, but not through own noise" (no dilution wording).
 - H526.1 fails, decidable: "private variation does not set the loss within cancer types, beyond the MDE"; the noisier
   route stays a cross-cancer description.
+
+**A526 power note (2026-12-19, before any estimate; `a526.py --stage power`, exposure-permutation nulls only).** 10
+cancers, 244 patients with both arms. Pooled null SD of the coupling trend 0.0376, MDE 0.094 <= 0.30: H526.1 decidable
+(per cancer 0.17 LUAD to 0.56 CESC). The own-noise axis is on per-cancer scales that differ by up to 50-fold (null SD
+0.46 THCA to 24.4 CESC), so its inverse-variance pool is carried by THCA and LUAD; H526.2 is scored as registered and
+read with that caveat.
+Procedural note: a scoring run was launched before this note was committed (the commit had failed on an ignored path);
+it was stopped by PID after 35 s, while still loading tables, with no output written and nothing printed (jobs.tsv
+"interrupted"). Scoring is relaunched after this commit.
