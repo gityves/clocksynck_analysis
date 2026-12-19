@@ -17901,3 +17901,48 @@ fibroblasts (pooled c 0.12 vs 0.62, about 0.5; NOT BLIND). Deviation 2, chosen a
 estimate: H524.1-2 are decidable if the pooled MDE <= 0.25 (half that gap), which holds; the result is reported beside
 the original rule's "not decidable". Per-cancer (H524.3): only differences above each cancer's MDE can be called; ESCA's MDE
 0.39 is below its A513 gap (0.54).
+
+## A526 (2026-12-19, user: "Yes go ahead", after the A524 post hoc decomposition (noisier vs quieter routes); staged: power note on the exposure-permutation nulls (no estimate written), then one scoring run; **NOT BLIND**: A524 (every per-cancer and pooled contrast, its axes: own noise up in CESC, ESCA, OV, BRCA; shared part down in COAD, STAD, PAAD, LUAD; families in estimate units), A513, A486, A494, A436, A439; **BLIND**: every relation of the exposure below with any contrast, and the exposure's distribution per cancer): do patients whose cancer cells carry more tumour-private expression variation lose more of the patient's shared clock state relative to their fibroblasts?
+**Hypothesis (dilution).** Each tumour's clone sets its own levels of many genes (A486: tumour-level; A494: shared across
+sites, at gene-set level). This private variation, not shared with the host, dilutes the cancer cells' share of the
+patient's state. Prediction: within a cancer type, the larger a patient's private deviation, the lower the cancer cells'
+coupling relative to the same patient's fibroblasts, and the higher their own noise.
+
+**Units.** As A524 (primary): per cancer, purified cancer cells (`tumour:epi_high`) and tumour fibroblasts of the same
+patients, both read on the A513 anchors without fibroblasts (`Dataset.host`, >= 2 anchors), `paired_contrast` style fit4,
+seed 526. Same cancers as A524 (10); a patient enters with a finite exposure.
+
+**Exposure (per patient, cancer-cell pseudobulk; fixed before any computation).**
+- Genes: the table's genome-wide columns, minus `CLOCK_LIKE` and `RESPONSIVE_GENES` (`clocksync._core.controls`), with
+  mean CP10k >= 1 over the cancer's epi_high rows. CP10k on the sum of the table's gene columns.
+- y = log1p(CP10k); deviation d = y minus its stratum mean (A513 strata), only in strata with >= 3 epi_high patients
+  (others: no exposure).
+- Counting variance per gene, delta method: v = (1e4 / L) * m / (1 + m)^2, with L the row's library size and m the stratum
+  mean CP10k.
+- Private magnitude A = mean over genes of (d^2 - v). `paired_contrast(exposure=A)` ranks it; null: A permuted within
+  stratum, 2,000 draws.
+
+**Tests** (fibroblast reference; pooled over cancers by inverse variance of the null SDs; Holm over the two).
+- **H526.1** the trend of the coupling contrast (cancer minus fibroblast; high- minus low-exposure) is negative: pooled
+  Z < -1.645 (one-sided).
+- **H526.2** the trend of the own-noise contrast is positive: pooled Z > 1.645.
+- **Specificity (descriptive, not a gate).** The same trend on the 200 off-plane planes and 200 responsive sets (A524
+  families, same permutations): pooled-Z percentile of the clock. Dilution predicts a general effect, so a trend shared
+  by the families is the hypothesis's own prediction, not a failure; "clock-specific" only if beyond both q05.
+- **Per cancer (descriptive).** Trend, SD, z.
+
+**Sensitivities (descriptive).** s1: A residualised on log library size and log n_cells of the cancer-cell pseudobulk
+(within cancer, OLS). s2: relative magnitude A_cancer minus A_fibroblast (fibroblast A on the same genes, same rule).
+**Cross-cancer (descriptive, D).** Spearman of each cancer's median A (and median A_cancer minus A_fibroblast) with its
+A524 contrast (10 cancers).
+
+**Power and decidability (fixed now).** Power note: the pooled null SD of the H526.1 trend; MDE = 2.49 SD. Decidable if
+MDE <= 0.30, about 40 % of the range of the A524 per-cancer contrasts (-0.07 to -0.80). If not decidable: not scored,
+reported as a power note.
+
+**Readings.**
+- H526.1 and H526.2 pass: "patients whose cancer cells carry more private variation lose more of the patient's state:
+  dilution by tumour-private variation" (clock-specific only by the specificity rule).
+- H526.1 passes, H526.2 fails: "the loss grows with private variation, but not through own noise" (no dilution wording).
+- H526.1 fails, decidable: "private variation does not set the loss within cancer types, beyond the MDE"; the noisier
+  route stays a cross-cancer description.
