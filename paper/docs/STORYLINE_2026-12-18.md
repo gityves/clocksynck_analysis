@@ -39,10 +39,10 @@
 
 **Title** (chosen by the user on 2026-12-18). *Circadian desynchrony in human disease is local, not systemic*
 
-**Summary** (170 words; cancer sentence after A524 / A525, psoriasis after Q45, 2026-12-19). The temporal organisation of organ clocks is thought to be altered in human disease. However,
+**Summary** (171 words; cancer sentence after A524 / A525, psoriasis after Q45, fetal liver after A516, 2026-12-19). The temporal organisation of organ clocks is thought to be altered in human disease. However,
 whether and how these clocks become desynchronised within individuals remains unknown. We developed an approach to
 measure internal circadian synchrony from post-mortem and surgical samples taken in hospital hours. In health, organs
-share one ordered body time, whose clock pattern is present before birth in the adrenal cortex and lung. In four
+share one ordered body time, whose clock pattern is present before birth in the adrenal cortex, lung and liver. In four
 mammals, louder organs follow it more closely, as expected if systemic cues drive damped tissue oscillators. Disease
 could then desynchronise organs systemically, by altering cues that organs rely on to different degrees, or locally.
 We find that diabetes, ageing and inflammatory bowel disease, often proposed to desynchronise organ clocks, leave
@@ -75,7 +75,7 @@ to a detached clock in oesophageal cancer. Only brain death reorders the organs.
 2. **Before birth.**
    - The lung is added (A243; clock-shaped by LR' as well, A502).
    - The liver was dropped (fragile to the composition model, A438; not clock-shaped by LR', A502); the registered
-     re-test with composition removed brings it back (A516, R; the abstract wording is the user's decision).
+     re-test with composition removed brings it back (A516, R; named in the abstract, user 2026-12-19).
    - The heart and kidney negatives are stated; both were powered (A243).
 3. **Where synchrony breaks.** Locally in two places (psoriatic lesions shifted; cancer cells looser than their
    stroma, detached in oesophageal cancer) and globally in one non-physiological state (brain death reordered).
@@ -111,7 +111,7 @@ to a detached clock in oesophageal cancer. Only brain death reorders the organs.
 | 1 | Reading each tissue against the person's own clock measures internal synchrony, even in hospital-hours samples | the reading itself | 1 |
 | 2 | Organs and their structural cells share one ordered body time at different volumes; persons differ in volume | reference on every axis; lymphocytes unpatterned | 2 |
 | 3 | Louder organs follow body time more closely; organs behave as damped oscillators driven by systemic cues, so disease could desynchronise them systemically (a changed cue, organs shifting by their reliance on it) or locally | coupling, volume; quieter and shifted as positive controls | 3 |
-| 4 | Before birth the adrenal cortex and lung carry the clock's pattern; the heart and kidney do not | unpatterned to patterned | 4 |
+| 4 | Before birth the adrenal cortex, lung and liver carry the clock's pattern; the heart and kidney do not | unpatterned to patterned | 4 |
 | 5 | Systemic disease and inflamed gut keep internal synchrony; psoriatic lesions break it locally; only brain death reorders the organs | steady, quieter (in order), shifted, reordered | 5 |
 | 6 | The tumour as a whole keeps the patient's time: bulk pairing, stroma in phase at lower volume, a weaker glucocorticoid signal across the tumour bed | steady phase, quieter | 6 |
 | 7 | Within tumours synchrony breaks locally: cancer cells loosen the link to the patient that their stroma keeps, up to a detached clock in oesophageal cancer | looser than stroma (not shown clock-specific); coupled, detached, unpatterned | 7 |
@@ -583,8 +583,7 @@ do not.** Size: 3/4 to full A4, 7 panels.
 - The wording waits for the PI (Q43).
 - No timed fetal sample exists (open question, Discussion).
 - A484, the postnatal cortex, is not reported (user decision, 2026-12-12).
-- **Done (A516, R):** the liver re-test robust to composition, under LR', passes. Whether the abstract names it beside
-  the adrenal cortex and lung is a decision for the user (Decisions).
+- **Done (A516, R):** the liver re-test robust to composition, under LR', passes. The abstract names it (user, 2026-12-19).
 
 ### 5. Systemic disease keeps internal synchrony, psoriatic lesions break it locally, and only brain death reorders the organs
 
@@ -1363,9 +1362,7 @@ before scoring.
 5. **Per-cancer classes**: settled, registered in A513 (2026-12-18).
 6. **A488 (outputs)**: supplement (A523: PC-robust, not replicated in independent breast patients).
 7. **PI question Q24**: the A498 patient-level axis, cell state against hospital-hours anisotropy.
-8. **The fetal liver in the abstract** (A516 PASS): add it beside the adrenal cortex and lung ("present before birth in
-   the adrenal cortex, lung and liver"), or keep it in §4 only, given its age-model dependence without composition
-   removal.
+8. **The fetal liver in the abstract**: added (user, 2026-12-19; A516 PASS).
 
 ---
 
