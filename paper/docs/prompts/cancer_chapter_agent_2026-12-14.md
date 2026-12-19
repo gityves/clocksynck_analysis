@@ -65,38 +65,12 @@ Whether an output stage enters compass (decision A11) is the user's.
 
 ## Open questions worth discussing (each would need a registration; either outcome should be news)
 
-1. **Replication of A488** in patients outside the A486 half-split cohort, from a source whose programme genes are
-   measured. Start with an inventory (metadata only) of tumour single-cell cohorts not yet used.
-2. **Stromal split.** Matrix / stromal genes of the A488 programme vs the rest, each against expression-matched
-   companions; own|host in cancer cells. If the non-stromal part still follows the cancer clock, the result is not
-   ambient or stromal-like expression.
-3. **LUAD, the aligned case.** Where cancer cells keep the patient's time, do their outputs follow it as they follow
+1. **LUAD, the aligned case.** Where cancer cells keep the patient's time, do their outputs follow it as they follow
    the own clock elsewhere? Check power first (LUAD patient counts in A486 / A488).
-4. **Which outputs.** Gene classes within the programme (GTEx lock classes are confounded by amplitude, A488 E4):
+2. **Which outputs.** Gene classes within the programme (GTEx lock classes are confounded by amplitude, A488 E4):
    is there a registered, amplitude-matched way to ask which outputs follow the own clock vs the patient?
    Chronotherapy relevance (drug targets among them) is a discussion point, not a test, unless the user asks.
-5. **Per-cancer heterogeneity** of the own-clock link (A488 per cancer; A491 phases scattered): descriptive unless
+3. **Per-cancer heterogeneity** of the own-clock link (A488 per cancer; A491 phases scattered): descriptive unless
    powered.
-6. **Port** A486 / A488 / A491 onto compass host states so the chapter's numbers come from one pipeline (consistency
+4. **Port** A486 / A488 / A491 onto compass host states so the chapter's numbers come from one pipeline (consistency
    check, label as A470 / A475 / A478).
-
-## Rules that bite in this chapter
-
-- Pre-register every test in `paper/docs/registered_experiments.md` and commit before computing its statistic.
-  Amendment numbers are shared with parallel sessions: `grep -n "^## A49[0-9]\|^## A5[0-9][0-9]"` right before you
-  append (A492 was the last on 2026-12-14). Anything chosen after seeing a result is post hoc, label E.
-- Power stage before scoring; a scrambled code check before the scoring run; one scoring run.
-- A failed gate or control is uninformative, never "decoupled" or "no clock". Every contrast needs a specificity
-  companion (matched and responsive gene sets, or phase-permuted programmes for output tests).
-- Coupling scales with host spread: compare across groups only at a common spread (d*) or on z2 / psi.
-- Gene drops (core loop vs 14 genes, programme splits): attribute an effect to removed genes only if the paired
-  difference excludes 0 (CLAUDE.md).
-- Covariates that can change rhythm strength (cohort, chemistry, purity) must be balanced or stratified, not only
-  regressed.
-- Labels: C / R / D / E as ledger A1; the registered blind test sets a row's label, post hoc robustness parts are E
-  beside it (user, 2026-12-14).
-- Long jobs through `RUN_CAP_GB=.. RUN_LOG_NAME=.. paper/common/run.sh`; at most 6 workers per amendment, 16 in total,
-  ~120 GB summed caps. Never pgrep / pkill by pattern. Downloads are untrusted (`python -I`).
-- Results to `results_preliminary.md` with a src comment; commit with the attribution lines and push `main`.
-- Do not edit the plan, abstract or figures, and do not start Phase 8: propose wording to the user. Outward-facing
-  actions (emails to data owners, access requests) are drafts for the user.

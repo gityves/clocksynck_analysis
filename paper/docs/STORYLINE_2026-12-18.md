@@ -39,12 +39,13 @@
 
 **Title** (chosen by the user on 2026-12-18). *Circadian desynchrony in human disease is local, not systemic*
 
-**Summary** (150 words). Organ clocks are thought to desynchronise in human disease, but this has not been measured
-within people. We developed an approach to measure internal circadian synchrony from post-mortem and surgical samples
-taken in hospital hours. In health, organs share one ordered body time, whose clock pattern is present before birth in
-the adrenal cortex and lung. In four mammals, louder organs follow it more closely, as expected if systemic cues drive
-damped tissue oscillators. Disease could then desynchronise organs systemically, by altering cues that organs rely on
-to different degrees, or locally. We find that diabetes and ageing, often proposed to desynchronise organs, leave
+**Summary** (163 words). The temporal organisation of organ clocks is thought to be altered in human disease. However,
+whether and how these clocks become desynchronised within individuals remains unknown. We developed an approach to
+measure internal circadian synchrony from post-mortem and surgical samples taken in hospital hours. In health, organs
+share one ordered body time, whose clock pattern is present before birth in the adrenal cortex and lung. In four
+mammals, louder organs follow it more closely, as expected if systemic cues drive damped tissue oscillators. Disease
+could then desynchronise organs systemically, by altering cues that organs rely on to different degrees, or locally.
+We find that diabetes, ageing and inflammatory bowel disease, often proposed to desynchronise organ clocks, leave
 synchrony intact, and intensive care quiets organ clocks without reordering them. Instead, desynchrony is local:
 psoriatic lesions run about an hour late, and in some cancers, cancer cells keep a clock detached from the patient's
 while their stroma keeps it. Only brain death reorders the organs.
@@ -106,7 +107,7 @@ while their stroma keeps it. Only brain death reorders the organs.
 | 2 | Organs and their structural cells share one ordered body time at different volumes; persons differ in volume | reference on every axis; lymphocytes unpatterned | 2 |
 | 3 | Louder organs follow body time more closely; organs behave as damped oscillators driven by systemic cues, so disease could desynchronise them systemically (a changed cue, organs shifting by their reliance on it) or locally | coupling, volume; quieter and shifted as positive controls | 3 |
 | 4 | Before birth the adrenal cortex and lung carry the clock's pattern; the heart and kidney do not | unpatterned to patterned | 4 |
-| 5 | Systemic disease keeps internal synchrony; psoriatic lesions break it locally; only brain death reorders the organs | steady, quieter (in order), shifted, reordered | 5 |
+| 5 | Systemic disease and inflamed gut keep internal synchrony; psoriatic lesions break it locally; only brain death reorders the organs | steady, quieter (in order), shifted, reordered | 5 |
 | 6 | The tumour as a whole keeps the patient's time: bulk pairing, stroma in phase at lower volume, a weaker glucocorticoid signal across the tumour bed | steady phase, quieter | 6 |
 | 7 | Within tumours synchrony breaks locally: cancer cells keep the patient's time in some cancers, a detached clock in others, or none | coupled, detached, unpatterned | 7 |
 
@@ -580,9 +581,12 @@ do not.** Size: 3/4 to full A4, 7 panels.
 **What we show.** The same compass reads every context, against the expectation of §3.
 - The systemic route is not seen. Chronic disease and ageing change nothing at stated limits; organ offsets stay
   within about 0.4-0.8 h, and the metabolic organs (liver, adipose, muscle: the feeding-cue case) do not move in
-  diabetes (+0.02 h, -0.25 to 0.30; A235). Intensive care lowers the
-  shared rhythm but keeps phase and order: a systemic change of drive strength, not of timing.
-- Synchrony breaks locally, in psoriatic lesions (a local cue, visible at transcription).
+  diabetes (+0.02 h, -0.25 to 0.30; A235). Inflammatory bowel disease does not move the gut: 563 paired lesions keep
+  the patient's time within about half an hour (A479). Intensive care lowers the shared rhythm but keeps phase and
+  order: a systemic change of drive strength, not of timing.
+- Synchrony breaks locally, in psoriatic lesions (a local cue, visible at transcription). Inflamed gut and psoriatic
+  skin are both inflamed barrier tissues: one runs about an hour late, the other does not move, so the local break is
+  specific to the lesion, not a general effect of inflammation.
 - Brain death is the one global break, in a non-physiological state.
 
 **Steady.** Chronic disease leaves organ clocks steady at stated limits:
@@ -597,9 +601,17 @@ do not.** Size: 3/4 to full A4, 7 panels.
 - **Volume.** A loss beyond 10 % is excluded in five of seven conditions (A382).
 - **Ageing.** After death-type matching, old donors keep the volume of young ones (1.038, 0.995-1.083; outputs 1.030;
   A373) and their coupling and offsets (A231).
-- **Cell atlases.** The compass disease scan of gut, heart and liver cell atlases calls no primary change and excludes a
-  knockout-sized change in four of six primaries (A479). Pooled gut lesions keep their core-loop time (-0.16 h, -0.48
-  to +0.16).
+- **Inflammatory bowel disease (A479, registered compass scan).**
+  - Paired gut lesions against the same patient's non-lesional tissue, pooled over 4 series and 563 pairs (blind
+    primary): core-loop offset -0.16 h (-0.48 to +0.16), 14-gene offset -0.32 h (-0.67 to +0.02). Neither shifts; a
+    shift beyond about half an hour, half the psoriatic delay, is excluded.
+  - Crohn's disease against matched healthy donors (117 / 117, descriptive): epithelial offsets equivalent (enterocyte
+    +0.29 h, secretory -0.23 h, stem +0.06 h); body coupling +0.006 (-0.040 to +0.053), steady.
+  - Inflamed against non-inflamed biopsies (TAURUS): body coupling steady (+0.033, +0.008 to +0.058); endothelial and
+    mural primaries exclude a knockout-sized change; mural offset -0.06 h (-0.67 to +0.55).
+  - Limits: the Crohn's stem coupling primary rests on an ileum host that is not clock-specific; the TAURUS fibroblast
+    offset stays undecided (95 % interval to -1.03 h); the IBD rectum compass run awaits the LR' rerun.
+- **Other cell atlases.** The scan calls no primary change in heart and liver atlases either (A479, descriptive).
 - **The obesity lean.** After RIN rematching, d* is -0.122 (-0.209 to -0.036). The equivalence is not decidable
   (A450), and the lean cannot be split into drive, own noise or offset (A455).
 
@@ -637,7 +649,7 @@ do not.** Size: 3/4 to full A4, 7 panels.
 - **Other lesions keep time.** Chronic lesions of periodontitis, osteoarthritis and carotid plaque keep their person's
   time (+0.01 h, MDE 0.69 h; A254).
 
-**In one sentence.** Synchrony holds in chronic disease and ageing (steady) and in intensive care (quieter, order
+**In one sentence.** Synchrony holds in chronic disease, ageing and inflammatory bowel disease (steady) and in intensive care (quieter, order
 kept), breaks locally in psoriatic lesions (shifted), and breaks globally only after brain death (reordered). Tumour
 stroma (§6) joins "quieter, phase kept".
 
@@ -684,8 +696,8 @@ stroma (§6) joins "quieter, phase kept".
 | A115, A160 | uninvolved psoriatic skin against healthy skin; keratinocytes | uninvolved skin runs late (-1.81 h, D); keratinocytes not resolved (MDE > 1.7 h) | D | S5 |
 | A487 (deviation 2), E6s | do the lesion's outputs follow the lesion clock? | partial (Delta +2.49 h excludes the lesion clock, beyond body time); clock-target genes follow the lesion clock, epidermal high-amplitude genes keep body time | R / E | S5 |
 
-**Figure 5. Systemic disease keeps internal synchrony and psoriatic lesions break it locally: steady in chronic disease
-and ageing, quieter but in order in intensive care, shifted in psoriatic lesions, reordered only after brain death.** Size: full A4, 8 panels.
+**Figure 5. Systemic disease keeps internal synchrony and psoriatic lesions break it locally: steady in chronic disease,
+ageing and inflamed gut, quieter but in order in intensive care, shifted in psoriatic lesions, reordered only after brain death.** Size: full A4, 8 panels.
 - a. Multi-axis forest plot. Chronic conditions (T2D, obesity, hypertension, ischaemic heart disease, COPD, depression,
   smoking), each with its equivalence margin, on four axes (A164, A233, A235, A379, A380, A382):
   - coupling d*, with obesity shown after RIN rematching (A450);
@@ -704,9 +716,9 @@ and ageing, quieter but in order in intensive care, shifted in psoriatic lesions
   (A317, A336, A318). Inset: volume ratio with the +-0.357 equivalence band (A315, A335).
 - g. Forest plot. Psoriatic delay per series (nine series), on the core loop and 14 genes; held-out series and the blind
   cohort marked (A347, A451, A183).
-- h. Dot plot. Lesion against own-tissue offset by lesion type (psoriasis, atopic dermatitis, periodontitis,
-  osteoarthritis, carotid plaque), with the psoriatic band and each MDE. The inflamed gut pooled core offset is added
-  (A254, A347, A479 P6).
+- h. Dot plot. Lesion against own-tissue offset by lesion type, inflamed gut (563 pairs) beside psoriasis, then atopic
+  dermatitis, periodontitis, osteoarthritis and carotid plaque, with the psoriatic band and each MDE (A254, A347, A479
+  P6). Two inflamed barrier tissues: one shifts, one does not.
 
 **Figure S5. Systemic states and lesions, details (free format, two pages).**
 - **Intensive care.**
@@ -1137,7 +1149,8 @@ places health, development and disease on the same few axes:
 
 **Disease: synchrony holds through systemic states and breaks locally.**
 - **Steady.** Diabetes, hypertension, ischaemic heart disease, smoking and ageing leave coupling, phase, arrangement and
-  volume steady within about an hour and 10 %. Diabetes and ageing are among the conditions mice predict to
+  volume steady within about an hour and 10 %. Inflamed gut keeps the patient's time within about half an hour across
+  563 paired lesions, in living biopsies, which answers the post-mortem objection to the GTEx negatives. Diabetes and ageing are among the conditions mice predict to
   desynchronise organs. Obesity keeps phase, arrangement and volume, but its coupling leans lower and is not decidable.
   A compass scan of gut, heart and liver cell atlases calls no change.
 - **Quieter, in order.** Intensive care lowers clock volume by removing drive: the shared rhythm falls about twofold,
