@@ -17833,3 +17833,40 @@ anchor classes 63 (cancer) / 65 (fibroblast). Decidable (>= 30). Deviations from
 stored per-cell calls for these sources; author malignant labels instead); stroma labels by the authors (Pal: A388 marker
 rule). **Added before scoring (sensitivity, descriptive):** the same readout without Navin, whose generic ids (P1-P101) and
 missing study metadata leave overlap with the other sources or A488 unverifiable. Run with `A486_CACHE=<a523 cache>`.
+
+## A524 (2026-12-19, user: "You can run them", after the A513 / A522 discussion of the abstract's cancer sentence; staged: power note on the swap nulls (no estimate written), then one scoring run; **NOT BLIND**: A513 (per-cancer classes; cancer-cell couplings c and the anchors' median c of every cancer; pooled cancer cells 0.12 vs fibroblasts 0.62, I^2 0.58), A423, A441, A492 (cancer cells C 0.360 vs fibroblasts 0.718), A460 stage 3 (cancer-cell coherence deficit robust to the amplitude profile); **BLIND**: every paired cancer-cell minus fibroblast contrast below, on the clock and on every gene-set family): do cancer cells follow the patient's time less closely than the fibroblasts of the same tumours, per cancer and pooled, and beyond what non-clock planes share?
+**Why.** A513 compares cancer-cell and stromal couplings read in one compass run but not as a paired contrast, and its pool
+is heterogeneous (read per run). The abstract's cancer sentence (user, 2026-12-19: "in some cancers malignant cells are
+partly detached from patient time") needs a registered per-cancer contrast with the same patients, the same host and
+counting noise removed.
+**Data.** The A513 compass inputs (`A513_cancer_classes/scripts/a513.py`, `table(cancer, split_high())`): purified cancer cells
+`tumour:epi_high` and the tumour stroma of the same patients, E3 strata; genome-wide. Cancers: the 13 read in A513 (HNSC
+included only if >= 10 patients have both arms and a host). Case `tumour:epi_high`, reference `tumour:fibroblast`.
+**Host.** Per cancer, `cs.Dataset(t, anchors=H, waveform=gtex(), mixed_strata=True).host()` with H = the A513 anchors
+minus fibroblasts (endothelial, mural with >= 5 patients); a cancer with no remaining anchor is not read. Both arms are
+read on this host (fibroblasts are not in it).
+**Statistic.** `clocksync.moments.paired_contrast` (style "fit4": coupling at the common host spread, net of counting
+noise), case minus reference, within-patient swap null (2,000 draws, seed 524), on the clock (GTEx waveform), 200
+off-plane planes (`moments.off_plane`, seed [524, 41]) and 200 responsive sets (`pairwise.companions`, seed [524, 7]),
+same swaps for every waveform. Per cancer: estimate e_k, swap SD s_k, z_k = e_k / s_k, one-sided p_k = Phi(z_k).
+Pooled: inverse-variance mean E = sum(e_k / s_k^2) / sum(1 / s_k^2), Z = E sqrt(sum 1 / s_k^2); each family set pooled with
+the same weights (its own e and s per cancer).
+**Power note (before scoring; `output/a524/power.csv`).** Per cancer and pooled swap-null SD of the coupling contrast;
+MDE = 2.49 SD (one-sided 5 %, 80 %). Pooled decidable if MDE <= 0.10 (compass coupling margin); per-cancer MDE reported.
+**Hypotheses.**
+- **H524.1** (pooled): Z < -1.645 (cancer cells less coupled than fibroblasts).
+- **H524.2** (pooled, clock-specific): Z below the 5th percentile of the pooled Z of each family (off-plane and responsive).
+- **H524.3** (per cancer; defines "some cancers"): a cancer is "partly detached" if its cancer cells are clock-shaped
+  beyond gene sets in A513 (LR' q < 0.05 and beyond both families) and its paired contrast has BH q < 0.05 (one-sided, over
+  the cancers read) with z_k below the 5th percentile of both families' z for that cancer. ESCA (A513 detached) is
+  counted if it qualifies.
+**Readings.** H524.1 and H524.2 pass: "cancer cells follow the patient's time less closely than their stroma" (R).
+H524.1 passes, H524.2 fails: "cancer cells share less with the patient than their stroma, not specific to the clock" (no
+detachment wording from the pool). Abstract wording from H524.3: >= 2 cancers qualify: "in some cancers, malignant cells
+are partly detached from the patient's time"; 1: name it; 0: the sentence rests on A513's ESCA "detached" only.
+Unpatterned cancers (A513) are reported but never called detached (no readable clock).
+**Descriptive.** Each cancer with endothelium as the reference (host without endothelium); volume and own-noise axes;
+median depth and cell numbers per arm.
+**Limits.** Fibroblasts are themselves host anchors in A513 (here excluded from the host); single-host cancers rest on one
+stromal class; cancer-cell pseudobulks are the more aberrant half (A423).
+**Code.** `paper/exploratory/A513_cancer_classes/scripts/a524.py --stage power|score`. Labels: R (H524.1-3).
