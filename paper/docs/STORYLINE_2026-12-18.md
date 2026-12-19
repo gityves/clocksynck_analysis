@@ -981,7 +981,9 @@ The lung de-duplication erratum is already applied: post-erratum A441 and A447 v
   off-plane variation (A524). The clock is one case of a broader disengagement from the patient's shared state, while
   the clock genes stay coherent between patients.
 - **Not explained by** proliferation, lineage retention, division history, or hypoxia, mTORC1 and Wnt activity (A410,
-  A411, A444, A495).
+  A411, A444, A495), nor, within cancer types, by how much tumour-private variation a patient's cancer cells carry
+  (A526, MDE 0.094). Across types, the cancers with more private variation (ESCA, OV, BRCA, CESC) are those whose loss
+  came with more own noise (D).
 - **Outputs (supplement).** Where cancer cells keep a clock of their own, their pan-tissue clock outputs follow it with
   the healthy phase relation, beyond the patient's time (A488). The output genes of their healthy cell of origin follow
   it too, with no link of their own to the patient's time (A491, a narrow pass). A replication is not interpretable

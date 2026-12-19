@@ -14385,3 +14385,36 @@ without fibroblasts). By the original power rule the pool is not decidable (MDE 
     "Noisier" (dilution by private variation) against "quieter" (a smaller imprint of the patient's state); 10 cancers
     of 10-55 patients, post hoc.
 <!-- src: paper/exploratory/A513_cancer_classes/output/a524/{power,per_cancer,tests,moments,descriptive_coupling,depth}.csv; code scripts/a524.py -->
+
+## A526 (scored 2026-12-19; one run after the power note, 10.5 min; BLIND for every exposure relation): within cancer types, patients whose cancer cells carry more tumour-private variation do not lose more of the patient's state (H526.1 FAIL, decidable: coupling trend +0.059, SE 0.038, MDE 0.094); own noise rises with it (H526.2 PASS, Holm 0.011), but not beyond the gene sets and not after depth adjustment; across cancer types, private variation is largest where the A524 loss is noisier (descriptive)
+Units as A524 (10 cancers, 244 patients; fibroblast reference, endothelium + mural host). Exposure: private magnitude A of
+each patient's cancer-cell pseudobulk (1,889-2,800 genes per cancer, clock-like and responsive genes removed; deviation
+from the stratum mean, net of counting variance). Trend = high- minus low-exposure cancer-minus-fibroblast contrast;
+null: exposure permuted within stratum (2,000 draws).
+
+| axis | exposure | pooled trend (SE) | Z | families (pct off / responsive) |
+|---|---|---|---|---|
+| coupling | A (primary) | +0.059 (0.038) | +1.57 | 79.5 / 71 |
+| coupling | A residualised on depth, cells (s1) | +0.042 (0.042) | +1.01 | |
+| coupling | A cancer minus A fibroblast (s2) | +0.020 (0.036) | +0.56 | |
+| own noise | A (primary) | +0.833 (0.328) | +2.54 | 76.5 / 95 |
+| own noise | s1 | +0.274 (0.296) | +0.93 | |
+| own noise | s2 | +0.532 (0.272) | +1.95 | |
+| shared (D) | A | +0.478 (0.144) | +3.31 | |
+
+- **H526.1 FAIL (decidable).** The trend has the wrong sign; the one-sided 95 % bound excludes a dilution loss beyond
+  about 0.003, and the MDE is 0.094. Per cancer: negative only in BRCA (-0.172), ESCA (-0.176) and LUAD (-0.052), all
+  |z| < 1.4; positive in PAAD (+0.329, z 2.25) and THCA (+0.310, z 2.24).
+- **H526.2 PASS (Holm 0.011)**, read with the power-note caveat (the noise pool is carried by THCA and LUAD, whose
+  scales are smallest). It is not clock-specific (76th / 95th percentile) and shrinks to z 0.93 once A is residualised on
+  depth and cell number: private variation adds own noise to every gene set, as expected, partly through pseudobulk size.
+- **Cross-cancer (D, 10 cancers).** Cancer-cell private magnitude is 2.5-5.8 times the fibroblasts' in every cancer
+  (median A 0.046 THCA to 0.138 ESCA; fibroblasts 0.018-0.030). It is largest in ESCA (0.138), OV (0.116), lung mixed
+  (0.112), BRCA (0.109), CESC (0.109) and STAD (0.108), and smallest in THCA (0.046), LUAD (0.076), COAD (0.080) and PAAD
+  (0.089). Spearman with the A524 contrast -0.50 (p 0.14); relative magnitude -0.43 (p 0.21).
+- **Reading (registered: H526.1 fails, decidable).** "Private variation does not set the loss within cancer types, beyond
+  the MDE"; the noisier route stays a cross-cancer description: cancer types whose cancer cells carry more private
+  variation are the ones whose loss came with more own noise in A524 (ESCA, OV, BRCA, CESC), but within a cancer type
+  the patients with more private variation keep as much of the patient's state. Dilution is not the mechanism at the
+  patient level.
+<!-- src: paper/exploratory/A513_cancer_classes/output/a526/{power,trends,pooled,tests,per_cancer,exposure_by_cancer,cross_cancer}.csv; code scripts/a526.py -->
