@@ -27,7 +27,7 @@ within-donor swap null; exposure trend permuted among the donors read); compass 
 the LR' test cannot read (NaN detection bound). Genome-wide pseudobulks for the 34 A387 cohorts
 (`A514_tumour_stroma_split/output/tables/`, built by `cancer_sc.build(genes="all")`).
 
-## Proposed storyline changes (not written into `STORYLINE_2026-12-18.md`: it carries another session's uncommitted edits)
+## Proposed storyline changes (written into `STORYLINE_2026-12-18.md` on 2026-12-19; the fetal liver in the abstract stays a decision, storyline Decisions 8)
 Title and abstract unchanged, except where a PI question is open.
 - **Abstract, psoriasis (Q45 answered by the user, 2026-12-19).** "psoriatic lesions run about 1.5 h late, more than
   atopic lesions" (14 genes); §5 / Figure 5g core loop: "late under a shared skin profile (0.7-1.0 h), fragile to the

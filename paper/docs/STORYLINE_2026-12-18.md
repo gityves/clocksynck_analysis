@@ -39,7 +39,7 @@
 
 **Title** (chosen by the user on 2026-12-18). *Circadian desynchrony in human disease is local, not systemic*
 
-**Summary** (166 words; cancer sentence after A524 / A525, 2026-12-19). The temporal organisation of organ clocks is thought to be altered in human disease. However,
+**Summary** (170 words; cancer sentence after A524 / A525, psoriasis after Q45, 2026-12-19). The temporal organisation of organ clocks is thought to be altered in human disease. However,
 whether and how these clocks become desynchronised within individuals remains unknown. We developed an approach to
 measure internal circadian synchrony from post-mortem and surgical samples taken in hospital hours. In health, organs
 share one ordered body time, whose clock pattern is present before birth in the adrenal cortex and lung. In four
@@ -47,7 +47,7 @@ mammals, louder organs follow it more closely, as expected if systemic cues driv
 could then desynchronise organs systemically, by altering cues that organs rely on to different degrees, or locally.
 We find that diabetes, ageing and inflammatory bowel disease, often proposed to desynchronise organ clocks, leave
 synchrony intact, and intensive care quiets organ clocks without reordering them. Instead, desynchrony is local:
-psoriatic lesions run about an hour late, and cancer cells loosen the link to the patient that their stroma keeps, up
+psoriatic lesions run about 1.5 h late, more than atopic lesions, and cancer cells loosen the link to the patient that their stroma keeps, up
 to a detached clock in oesophageal cancer. Only brain death reorders the organs.
 
 **Highlights** (optional, at most 85 characters each).
@@ -74,7 +74,8 @@ to a detached clock in oesophageal cancer. Only brain death reorders the organs.
    result (A488) moves to the supplement: A489, its replication, is not interpretable.
 2. **Before birth.**
    - The lung is added (A243; clock-shaped by LR' as well, A502).
-   - The liver is dropped: it is fragile to the composition model (A438) and not clock-shaped by LR' (A502).
+   - The liver was dropped (fragile to the composition model, A438; not clock-shaped by LR', A502); the registered
+     re-test with composition removed brings it back (A516, R; the abstract wording is the user's decision).
    - The heart and kidney negatives are stated; both were powered (A243).
 3. **Where synchrony breaks.** Locally in two places (psoriatic lesions shifted; cancer cells looser than their
    stroma, detached in oesophageal cancer) and globally in one non-physiological state (brain death reordered).
@@ -135,7 +136,7 @@ the answer pattern, not a separate test. Manifestations are neither stages of a 
 | noisier | own noise rises | not seen at our limits |
 | detached | clock genes coherent between persons but not following the person's time | oesophageal (squamous) cancer cells (A513; clock-specific against fibroblasts, A524); gastric unresolved (§7) |
 | steady | nothing, at stated limits | chronic disease, ageing, non-psoriatic lesions, gut disease cell atlases (§5) |
-| shifted | the compartment keeps the body's time at an offset | psoriatic lesions about 1 h late (§5); night-shift muscle, the positive control, partial (§3) |
+| shifted | the compartment keeps the body's time at an offset | psoriatic lesions about 1.5 h late on 14 genes (§5); night-shift muscle, the positive control, partial (§3) |
 | reordered | the organs' arrangement | brain death (§5) |
 | dispersed (not read) | the cells of one tissue disagree in phase | Discussion |
 
@@ -200,7 +201,7 @@ the answer pattern, not a separate test. Manifestations are neither stages of a 
 | A336 | core-loop re-read of 47 statistics (trio-drop rule) | no statistic "carried by the trio" except the A306 hypertension gain | R | S1 |
 | A476 (K4-K6) | gene-set families without a host fitted on random genes (off-plane plus responsive, fit-free moments) | K6 passes H476.1-4 and H476.7; compass default since 2026-12-10 (K11) | calibration (K4 registered; K5-K6 post hoc, user waiver) | Methods |
 | A500, A501 | stage-1 statistic in simulation: signed C against LR' | LR' false positives <= 0.055; mean power 0.708 vs C 0.669 (higher in 22 of 28 cells) | C (simulation) | S1 |
-| A510 | consequences of switching to LR' on the A478 data (audit) | 32 of 666 stage-1 calls flip; the anchor set changes in 7 runs; one detached call added (p53b STAD) | audit | S1; reruns pending |
+| A510 | consequences of switching to LR' on the A478 data (audit) | 32 of 666 stage-1 calls flip; the anchor set changes in 7 runs; one detached call added (p53b STAD) | audit | S1; reruns done (A511: no storyline word changes) |
 | A507, A509 | shape-limited rule; donor half-sample interval | H509.1-5 PASS; false shape flags 20/52 before, 1/52 after | C (calibration) | S1 |
 | A354 | a high clock-gene correlation between cell types without a clock (Bmal1 knockout aorta) | knockout pairs reach 0.63-0.75; with the clock intact every pair beats both gene-set families | R | S1 (why gene sets) |
 | A342, A343, A344 | untimed pre-mRNA lead against the timed lead; acute dexamethasone input | skin and muscle leads recovered untimed; dexamethasone appears in pre-mRNA first (fat D +1.934) | R / C | S1 |
@@ -250,7 +251,9 @@ Size: full A4 page, 8 panels.
   - Adipose biopsies over the day (A113).
 
 **Tests for §1.** The method claims need no new test. Pending (not new hypotheses):
-1. Full compass reruns of the seven runs whose anchor set changes under LR' (A510): c4 colon C-DC and R-DC,
+1. **Done (A511, audit C): no storyline word changes** (intensive care stays "quieter", -0.640; the brain-death
+   arrangement is unchanged, D_rho +0.81; the IBD rectum keeps its words; myocarditis heart endothelium "louder" becomes
+   "undecided"). Full compass reruns of the seven runs whose anchor set changes under LR' (A510): c4 colon C-DC and R-DC,
    e1_icu_timed, e2a ibd rectum, e6_brain_death, p23 colon, p23 heart. Detection bounds and iota are recomputed under
    LR' at the same time.
 2. Methods text for LR', K11 and the half-sample shape interval.
@@ -284,8 +287,9 @@ Packaging (API, tests, tutorials: Phase 8) waits for the PI.
   - Persons with a higher glucocorticoid-target state at death have a quieter shared clock (A360, A361). Violent
     fast deaths do not show this link (A367, underpowered), so it reads as agonal.
 - **Exceptions.**
-  - Whole blood carries little time in either layer (A376), the expected exception: its time signal is diurnal cell
-    composition.
+  - Whole blood carries little time in either layer (A376), the expected exception: most of living blood's time-of-day
+    signal is leukocyte composition (median retained share 0.30 after composition; A520, D). PER1-3 keep 83-90 % of
+    theirs, a composition-free morning rhythm.
   - The brain's lower coupling is not specific to the clock genes (A263).
 - **Compass.** This section is the reference on every axis:
   - pattern: organs and structural cells are patterned, lymphocytes are not;
@@ -321,6 +325,7 @@ Packaging (API, tests, tutorials: Phase 8) waits for the PI.
 | A360, A361 | higher glucocorticoid-target state, quieter shared clock (deaths with a terminal phase) | -0.235 (-0.352 to -0.109); core -0.184, below all 400 gene sets | C | 2h |
 | A367 H367.2, A386 | the glucocorticoid link in violent fast deaths and in sheep | reverses in violent deaths (+0.225; not decidable, power 0.24); not seen in sheep at the GTEx size | D / C | 2h legend, S2 |
 | A376 | post-mortem time-of-death signal, by layer | blood carries little in either layer; the clock leads the responsive layer in 19 of 19 other tissues | R | S2 (blood) |
+| A520 | living blood: time-of-day genes against leukocyte composition | median retained share 0.297 (IQR 0.18-0.48); PER1 0.90, PER2 0.90, PER3 0.83 | D | S2 (blood) |
 | A263, A289 | the brain's lower coupling is specific to the clock genes | no: matched and responsive sets drop as much (clock at the 75th / 88th percentile); the barrier does not explain it | R | S2 |
 | A296, A299 | the human adrenal's place in the organ map | +4.42 h from the other organs on its whole clock; moves with the steroidogenic score (-1.10 h per SD) | R | S2 (optional) |
 
@@ -365,9 +370,8 @@ full A4, 8 panels.
   - Sheep (A385b-d, A386).
 
 **Tests for §2.** The claims as worded need no new test. Two sentences need care before they enter the text:
-1. **Blood.** Its time signal being diurnal composition is the user's reading (archive A32 / A35). No formal composition
-   analysis exists in this repository. Either run a descriptive check (blood time-of-death genes against leukocyte
-   composition markers) or keep the sentence in the Discussion as a hypothesis.
+1. **Blood. Done (A520, D):** most of living blood's time-of-day signal is leukocyte composition; the PER genes keep
+   theirs.
 2. **Organ gains** are measured post mortem only (A355 FAIL in living pairs), and the text says so. Living organ-level
    data (STARNET) would test it; that is an outward-facing request, so the user decides.
 
@@ -505,8 +509,9 @@ in intensive care, or by more own noise.
   - LR' agrees (A502).
 - **The lung** carries the pattern too (C 0.530; LR' BH p 0.020; A243, A502). Its glucocorticoid-responsive signal
   layer keeps the clock's phase relations (A307), and its core loop alone is borderline (A269).
-- **The liver** passes by C, but it is fragile to the composition model (A438) and not clock-shaped by LR' (A502). It
-  is reported as not robust.
+- **The liver** joins once cell composition is removed: clock-shaped by LR' and beyond both gene-set families with
+  marker-class and genome components (A516, R; p 0.0085 and 0.0080). Without composition removal the call depends on
+  the age model (A502, A516 post hoc E), which is why A438 and A502 read it as fragile.
 - **Heart and kidney.** Both are unpatterned (heart C 0.032 over 72 fetuses; kidney 0.017), at designs that exclude a
   clock of half (heart) or three quarters (kidney) of the adult size (A243, A240). The same organs pass after birth
   (A237-A239 controls).
@@ -530,6 +535,7 @@ in intensive care, or by more own noise.
 | A244 | cortex against medulla | cortex C 0.608 (Holm 0.0075); medulla -0.048 (FAIL, powered at the adult size) | R | 4d |
 | A340 | two-dimensional turn against a single slow factor (iota) | del Valle 14 genes iota 0.414 (line q05 0.974); core 0.555; liver 0.677 | C | 4e |
 | A438 | cell composition explains the covariation | adrenal 0.592 to 0.584, core 0.803 to 0.806 (robust); liver 0.583 to 0.426, lost under broader models | C | 4e, S4 |
+| A516 | fetal liver under LR', composition removed | LR' p 0.0085 (marker PCs), 0.0080 (genome PCs), beyond both families; depends on the age model without composition removal (E) | R | 4b, S4 |
 | A502 | LR' against C in the fetal compartments | adrenal BH p 0.0010, lung 0.020 (both clock-shaped); liver C 0.030 vs LR' 0.063 (C only); heart and kidney neither | registered audit | 4b marker |
 | A243 | pooled open cohorts: lung, liver, heart, kidney | lung 0.530 (Holm 0.026), liver 0.583 (Holm 0.025), heart 0.032 (n 72), kidney 0.017 (n 53) | R | 4b |
 | A240, A243 power | detection bounds of the negatives | heart: half the adult size excluded (pass 0.800 at 0.5); kidney: three quarters (0.995 at 0.75) | C (calibration) | 4b |
@@ -561,7 +567,7 @@ do not.** Size: 3/4 to full A4, 7 panels.
 - g. Bar chart. The fetal lung's signal layer (W, L) against gene sets, with the cortex and liver beside it (A307).
 
 **Figure S4. Fetal details and limits (free format).**
-- **Liver.** Composition sensitivities (A438) and the LR' flip (A502).
+- **Liver.** Composition sensitivities (A438), the LR' flip (A502) and the composition-removed re-test (A516).
 - **Limits.**
   - Leave-one-fetus-out of the four-organ gate (A505).
   - Organs of one fetus (A241).
@@ -577,8 +583,8 @@ do not.** Size: 3/4 to full A4, 7 panels.
 - The wording waits for the PI (Q43).
 - No timed fetal sample exists (open question, Discussion).
 - A484, the postnatal cortex, is not reported (user decision, 2026-12-12).
-- If the liver is to stay in the text, it needs a registered re-test that is robust to composition and uses LR'.
-  Otherwise it stays "not robust".
+- **Done (A516, R):** the liver re-test robust to composition, under LR', passes. Whether the abstract names it beside
+  the adrenal cortex and lung is a decision for the user (Decisions).
 
 ### 5. Systemic disease keeps internal synchrony, psoriatic lesions break it locally, and only brain death reorders the organs
 
@@ -589,7 +595,7 @@ do not.** Size: 3/4 to full A4, 7 panels.
   the patient's time within about half an hour (A479). Intensive care lowers the shared rhythm but keeps phase and
   order: a systemic change of drive strength, not of timing.
 - Synchrony breaks locally, in psoriatic lesions (a local cue, visible at transcription). Inflamed gut and psoriatic
-  skin are both inflamed barrier tissues: one runs about an hour late, the other does not move, so the local break is
+  skin are both inflamed barrier tissues: one runs about 1.5 h late, the other does not move, so the local break is
   specific to the lesion, not a general effect of inflammation.
 - Brain death is the one global break, in a non-physiological state.
 
@@ -641,15 +647,23 @@ do not.** Size: 3/4 to full A4, 7 panels.
   descriptive).
 
 **Shifted.** Compared here: psoriatic lesions against the same patient's uninvolved skin.
-- **Size.** Pooled over nine series, the lesions run -0.96 h on the core loop (-1.51 h on 14 genes), with nine of nine
-  series negative (A347).
+- **Size.** Pooled over nine series, the lesions run -1.51 h on 14 genes (-0.96 h on the core loop), with nine of nine
+  series negative (A347). The paper leads with the 14 genes (user, Q45, 2026-12-19).
 - **Replication.**
   - Held-out series: -0.907 h, p 0.002 (A451).
   - A blind cohort: core -1.00 h, at the line (A183, A335).
-- **Specificity.** They run later than atopic lesions, by 0.75 h on the core loop (A347).
+- **Specificity.** They run later than atopic lesions, by 1.25 h on 14 genes (0.75 h on the core loop; A347).
 - **Robustness.**
   - The delay is present in pre-mRNA (A345).
   - It holds under every peripheral-tissue amplitude profile (A460, by the user's decision).
+  - **Composition.** It survives adjustment for keratinocyte-state, proliferation and infiltrate scores (core -1.197 h,
+    14 genes -1.681 h, beyond both families) and does not grow with the infiltrate: a shift of the same cells, not a
+    mixture (A518 H518.1 PASS, H518.2 FAIL with power; R).
+  - **The lesion's own profile.** On 14 genes the delay holds when the lesion is read on its own measured amplitude
+    profile (-1.17 h). The core loop does not: it reverses under the registered read and shrinks to the atopic level
+    with each arm on its own profile (A521, R / E). That untimed profile estimate is unreliable under hospital hours
+    (A460 stage 1), so the core loop is "late under a shared skin profile (0.7-1.0 h), fragile to the lesion's own
+    measured profile".
 - **Other lesions keep time.** Chronic lesions of periodontitis, osteoarthritis and carotid plaque keep their person's
   time (+0.01 h, MDE 0.69 h; A254).
 
@@ -692,6 +706,8 @@ stroma (§6) joins "quieter, phase kept".
 | A347 | psoriasis pooled over nine series (465 pairs) | core -0.958 h (q 1.9e-10); 14 genes -1.507 h; 9 of 9 series negative | R | 5g |
 | A451 | psoriasis, held-out series, core loop | -0.907 h, p 0.002; 5 of 6 negative | R | 5g |
 | A183, A335 part 1b | blind single-centre cohort | 14 genes -1.453 h (not clock-specific by the percentile rule: matched 5.5th percentile); core -1.002 h, at the line | C | 5g |
+| A518 | psoriatic delay after composition adjustment; dependence on the infiltrate | core -1.197 h, 14 genes -1.681 h, beyond both families (PASS); no infiltrate dose (FAIL with power) | R | 5g, S5 |
+| A521 | the lesion's own measured amplitude profile | ellipticity 0.27 (< 0.42, PASS); core delay reverses under it (FAIL); own-profile core -0.12 to -0.47 h; 14 genes -1.17 h | R / E | S5 |
 | A347 H347.1-4 | psoriatic against atopic lesions | -1.251 h (14 genes), -0.753 h (core); atopic core -0.205 h (MDE 0.37) | R | 5h |
 | A460 stage 2 | robustness of the delay to the lesion's amplitude profile | 14 genes robust (59 of 59 profiles); core holds under every peripheral profile; FRAGILE by the registered rule (brain, blood, testis profiles); not downgraded (user decision, 2026-12-03) | R, with the user's decision | S5 |
 | A345 | delay in pre-mRNA | -2.44 h (-4.35 to -1.05); equality with the mRNA delay not shown | R | S5 |
@@ -743,13 +759,14 @@ ageing and inflamed gut, quieter but in order in intensive care, shifted in psor
 - **Chronic disease.**
   - Gain and departure (A306).
   - The obesity lean (A450, A455).
-  - The A479 forest of every design: Crohn's, TAURUS, heart, MASLD; heart endothelial loudness up in myocarditis, marked
-    "unbalanced: age".
+  - The A479 forest of every design: Crohn's, TAURUS, heart, MASLD; heart endothelial loudness in myocarditis is
+    "undecided" under LR' (A511; was "louder", marked "unbalanced: age").
   - Single-cell disease rows (A165, A167, A230).
   - CHIRAL's age result under matching (A101b).
 - **Psoriasis.**
   - Pre-mRNA delay (A345).
-  - Amplitude-profile robustness (A460).
+  - Amplitude-profile robustness (A460) and the lesion's own profile (A521).
+  - Composition adjustment and infiltrate dose (A518).
   - The calibration rule (A308, E).
   - Uninvolved skin (A115).
   - Keratinocytes not resolved (A160).
@@ -757,15 +774,14 @@ ageing and inflamed gut, quieter but in order in intensive care, shifted in psor
 
 **Tests for §5.**
 1. **Needed before the figure is final.**
-   - Rerun e1_icu_timed and e6_brain_death under LR'. Whole Blood leaves both anchor sets (A510).
-   - Then re-read the compass E1 and E6 words.
+   - **Done (A511):** e1_icu_timed and e6_brain_death rerun under LR'; the E1 and E6 words stand.
 2. **Decision for the PI.** Which brain-death reading the paper leads with: A317 (registered, PASS) or compass E6
    (p 0.065, descriptive). Both are reported side by side (A475 decision 3). No new test is needed unless the rerun
    changes the reading.
-3. **Psoriasis composition (recommended).** Re-read the delay after composition adjustment, using marker scores for
+3. **Done (A518 PASS).** Psoriasis composition (recommended). Re-read the delay after composition adjustment, using marker scores for
    keratinocyte states and infiltrates as A438 did for the fetal adrenal. A mixture shift could carry part of the
    delay: A148's deconvolution failed and A160 could not resolve keratinocytes. A reviewer will ask.
-4. **Optional.** An untimed estimate of the lesion's own amplitude profile (suggested in A460) would settle the
+4. **Done (A521; Q45 answered: 14 genes lead).** An untimed estimate of the lesion's own amplitude profile (suggested in A460) would settle the
    core-loop profile caveat.
 
 The rest of §5 needs no new test.
@@ -848,7 +864,8 @@ The rest of §5 needs no new test.
 | A427 P2 (after the lung de-duplication erratum) | the stroma shares one state across cancer types | pooled z 2.93 (2.02-3.85), prediction interval 0.26-5.60, I² 0.56; 9 of 13 beyond the gene sets (not BRCA, PAAD, LIHC, HNSC); core loop 1.42 (0.76-2.08), 2 of 13 (STAD, THCA) | R | 6e |
 | A227, A271, A404 | myeloid and T/NK cells keep the patient's state | beyond matched genes, not beyond the narrow responsive family (passes the broad one, A320) | C / R | S6 |
 | A402b, A402c | tumour composition follows the stromal clock phase | no: a 3-fold rhythm is excluded, a 2-fold rhythm is not | R | S6 |
-| A403, A426, A427 P5 | louder stroma, colder tumours | A403 FAIL (Holm 0.0504); blind replication FAIL; bounded absent. Not rerun after the lung de-duplication erratum (A403's LUAD unit holds copies; A426 was not fully independent of A403): check before citing any number | C | S6 (descriptive, per cancer, after the check) |
+| A403, A426, A427 P5 (A512 after de-duplication) | louder stroma, colder tumours | A403 FAIL (Holm 0.124; no longer beyond matched companions); A403c phase-free -0.106 (p 0.020); blind replication FAIL; P5 bounded absent (-0.100, p 0.089) | C | S6 (descriptive, per cancer) |
+| A514, A515 (power notes) | tumour stroma: lost drive or noisier; GC deficit against stromal loudness | not decidable (57 paired patients; volume MDE 0.84 against 0.446; GC MDE >= 0.75) | | §6 limits |
 | A221 | clock-gene levels in tumour against adjacent normal tissue (13 TCGA projects) | L -0.330 (Holm 0.010); PER1 -1.07, PER3 -0.74, TEF -0.74, CRY2 -0.67, RORA -0.67; NPAS2 +0.30, NR1D1 +0.38, CIART +0.47 (n.s.) | C | 6f |
 | A428, A430 | PER1 and RORA deficits after stress, copy number, purity and sampling time | PER1 -0.607 (stress share 36 %, copy number 11 %); RORA -0.576; PER3 not robust to purity; sampling share PER1 14 %, RORA 8 % | R | S6 |
 | A431, A432 | PER1 in cancer cells against adjacent epithelium; an environment effect on epithelium | -0.664 (17 cohorts, 145 patients); within the same sample -0.260 (n.s.); an environment effect of 0.40 excluded | R | S6 |
@@ -891,7 +908,7 @@ phase at lower volume in a bed with a weaker glucocorticoid signal.** Size: full
   - Immune compartments (A227, A271, A404).
   - Composition-rhythm bound (A402b, A402c).
   - Louder stroma, colder tumours, per cancer type: descriptive, after the registered pooled FAIL (A403, A426, A427 P5;
-    user rule, 2026-11-27), and only after the de-duplication check (test 5).
+    user rule, 2026-11-27); de-duplication checked (A512).
 - **Outcome.** No clock readout predicts outcome (A191-A198, A427).
 
 **Tests for §6.**
@@ -901,20 +918,24 @@ phase at lower volume in a bed with a weaker glucocorticoid signal.** Size: full
    - Reading: a lost drive (as in intensive care) if own noise is unchanged, a damaged clock ("noisier") if own noise
      rises.
    - This links §6 to §3 and §5 and is the one missing piece of the "quieter" claim.
+   - **Not decidable (A514 power note):** 57 paired patients, volume MDE 0.84 against 0.446 needed. "Quieter" rests on
+     A387 / A478 as before; the split is not available for tumours.
 2. **Weaker glucocorticoid signal against quieter stroma.**
    - Design: across patients and cancer types, test the fibroblasts' glucocorticoid-target deficit (A439) against
      their loudness ratio (A387).
    - A436 tested responsiveness against coupling, not the deficit against volume.
+   - **Not decidable (A515 power note,** MDE >= 0.75): the deficit and the quieter stroma stay separate observations.
 3. **Why the signal is weaker.** Three readouts, registered before scoring:
    - local inactivation: HSD11B2 and HSD11B1 by compartment;
    - delivery, the vasculature hypothesis: the deficit against perfusion proxies per patient (hypoxia score, an
      abnormal-endothelium signature);
    - receptor: NR3C1.
 
-   The paper can state the deficit (R) without these. Its interpretation needs them.
+   The paper can state the deficit (R) without these. Its interpretation needs them. Not run: the storyline names no
+   mechanism.
 4. **Core-loop pairing at the line.** No new test: by the gene-drop rule, this is "not decided: precision or the removed
    genes".
-5. **Hot and cold after the erratum.** A403 and A426 were not rerun after the lung de-duplication (A403's LUAD unit holds
+5. **Done (A512): no verdict changes.** Hot and cold after the erratum. A403 and A426 were not rerun after the lung de-duplication (A403's LUAD unit holds
    copies of 14 patients). Rerun or check them before the per-cancer forest enters S6 (an audit, not a hypothesis).
 
 The lung de-duplication erratum is already applied: post-erratum A441 and A447 values are used throughout.
@@ -1064,6 +1085,8 @@ Notes on Table 7.1:
 | A446, A490, A499 | running clock or one axis; roundness; isotropy | not decided | D | S7 |
 | A488 | outputs follow the cancer cells' own clock against the patient's | own 0.250 (q95 0.111), phase -0.07 h; host 0.253 (q95 0.231); own given host 0.203 | C | S7 |
 | A491 | outputs of the healthy cell of origin (learned in the Census atlas, 5 organs) follow the cancer cells' own clock (6 cancers, 161 patients) | own given host 0.180 (matched q95 0.168), phase -0.88 h; host given own within companions; narrow (96th percentile), per-cancer phases spread | C | S7 |
+| A523 | A488 after patient-level axes; independent breast replication | Part A cancer 0.240 vs q95 0.106 after 3 PCs (PASS); Part B fibroblast control fails (0.190 vs 0.248), not interpretable | R | S7 |
+| A517b | orthogonal-phase followers (genes on the projection's imprecise axis) | A 0.220, p 0.0001 (438 genes): they follow with their healthy sign | R | S7 |
 | A489, A492 | replication in pseudobulk-only patients | not interpretable: the output-programme readout failed, while the fibroblast clock is readable (C 0.718) | D | S7 |
 | A496 | mouse clock-driven outputs in cancer cells | FAIL | C | S7 |
 | A498 (and post hoc E2, E3) | gene-level follower screen | BMAL1 targets and healthy phases PASS; the raw list is dominated by a patient-level axis (PC1-3); the one-phase cluster is leakage (E); PI Q24 open | R / E | S7 |
@@ -1133,9 +1156,11 @@ Size: full A4, 7 panels.
      0.512 on 13 pairs: a tension to state).
    - Build a within-cancer purity forward model: pairing against purity, from compartment couplings and clock-mRNA
      weights. It resolves the purity tension (the KIRC sign).
-4. **A488 before the main text.** An independent cell-level replication, and the principal-component-removal check
+4. **Done (A523): PC-robust (Part A PASS), not replicated** (the independent breast control fails); A488 stays in the
+   supplement. A488 before the main text. An independent cell-level replication, and the principal-component-removal check
    (the A498 lesson).
-5. **Shape against covariance.** An orthogonal-phase follower test: genes near 2.8 / 14.8 h against the clock genes'
+5. **Done (A517b PASS):** the cancer-cell coherence is a turning clock, not a one-axis artefact. Shape against
+   covariance. An orthogonal-phase follower test: genes near 2.8 / 14.8 h against the clock genes'
    8.8 / 20.8 h axis. It separates a one-axis artefact from a clock in the cancer cells' covariance.
 6. **The LUAD exception.** It stays E until an independent cohort reaches the needed size (T3: 10 unseen patients
    against about 25 needed).
@@ -1182,7 +1207,7 @@ places health, development and disease on the same few axes:
 - **Quieter, in order.** Intensive care lowers clock volume by removing drive: the shared rhythm falls about twofold,
   the organs' own noise stays, and their order is kept. Volume is a separate axis from synchrony.
 - **Local breaks.**
-  - Psoriatic lesions run about an hour behind the patient's uninvolved skin. This holds in nine of nine series, in
+  - Psoriatic lesions run about 1.5 h behind the patient's uninvolved skin, more than atopic lesions. This holds in nine of nine series, in
     held-out series and in a blind cohort, unlike atopic and other chronic lesions.
   - Cancer cells share less with the patient than the stroma beside them, in every cancer read; in oesophageal cancer
     they keep a clock of their own, detached from the patient's time.
@@ -1286,9 +1311,11 @@ The pattern was collected post hoc, so the paper raises it as a question.
 - **Coupling** is attenuated by about 10 %, so groups are compared at a common host spread.
 - **The core loop.** Several readouts are at the line on the core loop. These read "not decided: precision or the
   removed genes", never "carried by PER1, PER2 and NR1D1".
-- **The LR' switch** still requires seven reruns, including the intensive-care timed and brain-death runs.
-- **Tumour classes.** The per-cancer classes are descriptive until registered, and the lung-adenocarcinoma exception is
-  exploratory.
+- **The LR' switch** was audited in seven reruns; no storyline word changes (A511).
+- **Tumour classes.** The per-cancer classes are registered (A513) on small units (10-65 patients); the
+  lung-adenocarcinoma exception is exploratory.
+- **Whole body against external time.** At GTEx sizes a shift of the whole body against the wall clock in chronic
+  disease cannot be tested (A519: MDE 2.1 h against 1 h needed).
 - **GTEx times of death** are controlled access, so only aggregates are reported.
 - **Internal, not external, time.** A change that shifted all cues together would move the whole body against external
   time without separating the organs. The readout cancels such a common shift by design, so "local, not systemic"
@@ -1308,22 +1335,22 @@ before scoring.
 
 | # | test | section | what it decides | needed for |
 |---|---|---|---|---|
-| 1 | Full compass reruns of the 7 runs whose anchor set changes under LR' (A510); detection bounds and iota recomputed under LR' | §1, §5 | the compass words for intensive care (E1 timed) and brain death (E6), colon and heart atlases, IBD rectum | Figure 5 (blocking); an audit rerun, not a hypothesis |
+| 1 | Full compass reruns of the 7 runs whose anchor set changes under LR' (A510); detection bounds and iota recomputed under LR' | §1, §5 | the compass words for intensive care (E1 timed) and brain death (E6), colon and heart atlases, IBD rectum | Figure 5 (blocking); an audit rerun, not a hypothesis; **done (A511): no word changes** |
 | 2 | Registered per-cancer classification: purified cancer cells, LR', half-sample shape interval, pooled reading across cohorts ("detached (pooled)") | §7 | done (A513): ESCA detached, STAD and LUAD unresolved, PAAD coupled | Figure 7a-b (blocking for class words in the main text) |
-| 3 | Tumour against normal fibroblasts split into shared rhythm and own noise (A412 design, K11 gene sets) | §6 | whether tumour stroma is quieter by a lost drive (as intensive care) or noisier | the link between §6 and §3 / §5 (recommended) |
-| 4 | Fibroblast glucocorticoid-target deficit against fibroblast loudness ratio, across patients and cancer types | §6 | whether the weaker signal goes with the quieter stroma | the glucocorticoid paragraph (recommended) |
-| 5 | Why the signal is weaker: HSD11B2 / HSD11B1 by compartment, the deficit against perfusion proxies (hypoxia, abnormal endothelium), NR3C1 | §6 | delivery (vasculature) against local inactivation against receptor | needed only if a mechanism is named |
+| 3 | Tumour against normal fibroblasts split into shared rhythm and own noise (A412 design, K11 gene sets) | §6 | whether tumour stroma is quieter by a lost drive (as intensive care) or noisier | the link between §6 and §3 / §5 (recommended); **not decidable (A514)** |
+| 4 | Fibroblast glucocorticoid-target deficit against fibroblast loudness ratio, across patients and cancer types | §6 | whether the weaker signal goes with the quieter stroma | the glucocorticoid paragraph (recommended); **not decidable (A515)** |
+| 5 | Why the signal is weaker: HSD11B2 / HSD11B1 by compartment, the deficit against perfusion proxies (hypoxia, abnormal endothelium), NR3C1 | §6 | delivery (vasculature) against local inactivation against receptor | needed only if a mechanism is named; **not run (no mechanism named)** |
 | 6 | Classes predict bulk pairing at equal purity (with the 4 blind additions); within-cancer purity forward model | §7 | done: no rank (A522 FAIL); ESCA tension within precision (A525) | recommended |
 | 7 | BRCA ER split outside A170; OV pooled reading | §7 | OV done: unpatterned (A513); BRCA ER split open | recommended |
-| 8 | A488 independent cell-level replication; principal-component-removal check | §7 | whether "outputs follow the cancer cells' own clock" can enter the main text | needed before A488 leaves the supplement |
-| 9 | Orthogonal-phase follower test (genes near 2.8 / 14.8 h against the 8.8 / 20.8 h clock axis) | §7 | one-axis artefact against clock in cancer-cell covariance | recommended (reviewer) |
-| 10 | Composition-adjusted psoriatic delay (marker scores, as in A438) | §5 | shift of the same cells against a mixture shift | recommended (reviewer) |
-| 11 | Blood time genes against leukocyte composition (descriptive) | §2 | whether the blood exception can be stated as composition | needed only if stated in Results |
+| 8 | A488 independent cell-level replication; principal-component-removal check | §7 | whether "outputs follow the cancer cells' own clock" can enter the main text | needed before A488 leaves the supplement; **done (A523): PC-robust, not replicated** |
+| 9 | Orthogonal-phase follower test (genes near 2.8 / 14.8 h against the 8.8 / 20.8 h clock axis) | §7 | one-axis artefact against clock in cancer-cell covariance | recommended (reviewer); **done (A517b PASS)** |
+| 10 | Composition-adjusted psoriatic delay (marker scores, as in A438) | §5 | shift of the same cells against a mixture shift | recommended (reviewer); **done (A518 PASS)** |
+| 11 | Blood time genes against leukocyte composition (descriptive) | §2 | whether the blood exception can be stated as composition | needed only if stated in Results; **done (A520, D)** |
 | 12 | LUAD independent cohort (T3: 10 unseen patients against about 25 needed) | §7 | the LUAD exception (now E) | data-limited |
 | 13 | Living organ-level data (STARNET) | §2 | organ volumes and coupling in living organs | outward-facing: the user decides |
-| 14 | Untimed lesion amplitude profile (A460 suggestion) | §5 | the core-loop profile caveat of the psoriatic delay | optional |
-| 15 | Fetal liver re-test, robust to composition and using LR' | §4 | whether the liver joins adrenal and lung | optional |
-| 16 | A403 / A426 rerun or check after the lung de-duplication | §6 | whether the hot / cold forest can be shown per cancer | needed before S6 shows it; an audit, not a hypothesis |
+| 14 | Untimed lesion amplitude profile (A460 suggestion) | §5 | the core-loop profile caveat of the psoriatic delay | optional; **done (A521; Q45: 14 genes lead)** |
+| 15 | Fetal liver re-test, robust to composition and using LR' | §4 | whether the liver joins adrenal and lung | optional; **done (A516 PASS)** |
+| 16 | A403 / A426 rerun or check after the lung de-duplication | §6 | whether the hot / cold forest can be shown per cancer | needed before S6 shows it; an audit, not a hypothesis; **done (A512): no verdict changes** |
 
 ## Decisions for the user and the PI
 
@@ -1333,10 +1360,12 @@ before scoring.
    (A475 decision 3). Open questions Q41 and Q43 cover brain-death and fetal wording.
 4. **The tumour chapter: two main figures** (6 and 7) inside the seven-figure limit, with lesions merged into Figure 5.
    The alternative is to split Figure 5 and give the tumours one denser figure.
-5. **Per-cancer classes before test 2 is registered**: label them descriptive in the main text, or wait for the
-   registration.
-6. **A488 (outputs)**: supplement now, main text only after test 8.
+5. **Per-cancer classes**: settled, registered in A513 (2026-12-18).
+6. **A488 (outputs)**: supplement (A523: PC-robust, not replicated in independent breast patients).
 7. **PI question Q24**: the A498 patient-level axis, cell state against hospital-hours anisotropy.
+8. **The fetal liver in the abstract** (A516 PASS): add it beside the adrenal cortex and lung ("present before birth in
+   the adrenal cortex, lung and liver"), or keep it in §4 only, given its age-model dependence without composition
+   removal.
 
 ---
 
