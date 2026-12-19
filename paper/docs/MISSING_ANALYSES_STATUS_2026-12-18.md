@@ -15,7 +15,7 @@ Updated as tests are registered and scored; verdicts and numbers only from RP en
 | 8 A488 replication | A523 | scored | H523.1 PASS (cancer 0.240 vs q95 0.106 after 3 PCs; control passes); Part B (85 independent breast patients): fibroblast control fails (0.190 vs 0.248), cancer readout not interpreted | R | A488 stays supplement: PC-robust, not replicated (control fails in the one independent cancer) | why the programme control fails per cancer |
 | 9 orthogonal-phase followers | A517 / A517b | scored | A517 not decidable (6 programme genes); A517b PASS: genes on the imprecise axis follow with their healthy sign (A 0.22, p 1e-4) | R | §7 the cancer-cell coherence is a turning clock, not a one-axis artefact (Q24 updated) | |
 | 10 psoriasis composition | A518 | scored | H518.1 PASS (core -1.197 h after composition, beyond both families); H518.2 FAIL with power (no infiltrate dose, D +0.05 h) | R | §5 "a shift of the same cells, not a composition or infiltrate mixture" | keratinocyte state vs clock |
-| 14 lesion amplitude profile | A521 | scored + post hoc | H521.1 PASS (lesion ellipticity 0.27 < 0.42); H521.2 FAIL (core delay reverses with the measured lesion profile); post hoc: each arm on its own profile, core -0.12 / -0.47 h, = atopic; 14 genes -1.17 h | R / E | §5 core-loop "about 1 h" not robust to the lesion's measured shape; 14 genes robust. **PI question Q45** (wording on hold) | core-loop wording |
+| 14 lesion amplitude profile | A521 | scored + post hoc | H521.1 PASS (lesion ellipticity 0.27 < 0.42); H521.2 FAIL (core delay reverses with the measured lesion profile); post hoc: each arm on its own profile, core -0.12 / -0.47 h, = atopic; 14 genes -1.17 h | R / E | §5 core-loop "about 1 h" not robust to the lesion's measured shape; 14 genes robust. **Q45 answered 2026-12-19**: lead with 14 genes | core-loop wording |
 | 15 fetal liver | A516 | scored | H516.1 PASS, H516.2 PASS (LR' p 0.0085 / 0.008 under composition, beyond both families); post hoc: without composition and with linear age only, not beyond responsive sets | R | §4: proposed "the liver joins the adrenal and lung once composition is removed" (storyline currently drops it) | age-model dependence without composition |
 | 17 external alignment | A519 | power note | not decidable (T2D 55 sets, MDE 2.1 h vs 1 h); ageing not re-tested (no gene-set companion can make it clock-specific) | | Discussion limit: a whole-body shift against the wall clock cannot be closed at GTEx sizes | |
 | 11 blood composition | A520 | scored (descriptive) | median retained rhythm 0.30 after composition (<= 0.5): "most of living blood's time-of-day signal is leukocyte composition"; PER1-3 keep 83-90 % | D | §2 blood sentence may stay, qualified by the composition-free PER rhythm | |
@@ -29,9 +29,9 @@ the LR' test cannot read (NaN detection bound). Genome-wide pseudobulks for the 
 
 ## Proposed storyline changes (not written into `STORYLINE_2026-12-18.md`: it carries another session's uncommitted edits)
 Title and abstract unchanged, except where a PI question is open.
-- **Abstract, psoriasis (on hold, PI Q45).** "psoriatic lesions run about an hour late" rests on the 14 genes (-1.17 h
-  with the lesion's own profile); on the core loop the delay is not robust to the lesion's measured shape (A521). Options in
-  Q45.
+- **Abstract, psoriasis (Q45 answered by the user, 2026-12-19).** "psoriatic lesions run about 1.5 h late, more than
+  atopic lesions" (14 genes); §5 / Figure 5g core loop: "late under a shared skin profile (0.7-1.0 h), fragile to the
+  lesion's own measured profile (A521)".
 - **Abstract, cancer.** "in some cancers, cancer cells keep a clock detached from the patient's" stands with oesophageal
   cancer as the registered example (A513); stomach becomes "unresolved".
 - **§4.** Add: "the liver joins the adrenal cortex and lung once cell composition is removed" (A516, R), with the post hoc
@@ -48,6 +48,5 @@ Title and abstract unchanged, except where a PI question is open.
 - **Discussion limit.** A whole-body shift against the wall clock cannot be closed at GTEx sizes (A519).
 
 ## Closing state (2026-12-18, 22:00)
-All tests of the lead prompt are registered and scored or closed with a power note; no job is running. Open: PI Q45
-(psoriasis wording); restoring the 10 overwritten A479 output folders (A511 erratum) is optional (about 1.5 h at the
-A479 clocksync commit), pending the user's choice. Time used: about 12 h of the 60 h budget.
+All tests of the lead prompt are registered and scored or closed with a power note; no job is running. Q45 answered
+(2026-12-19: 14 genes lead). The 10 overwritten A479 output folders (A511 erratum) are not restored (user, 2026-12-19). Time used: about 12 h of the 60 h budget.
