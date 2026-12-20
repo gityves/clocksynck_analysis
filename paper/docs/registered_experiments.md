@@ -18380,3 +18380,24 @@ combined share 0.061 (q95 0.174), residual C_x passes in 1.00. Fibroblasts: plan
 residual passes 1.00, but a 5-6 % leftover of the large fibroblast state still passes the clock-shape test (0.38-0.56 under a fully
 explained planted state), so for fibroblasts only the shares are read, not the residual C_x.
 **A537 outcome (2026-12-20):** patient's time 0.30 of the cancer cells' shared state (beyond generic), other blocks none beyond generic, residual C_x 0.407 clock-shaped beyond companions; fibroblast control passes (B3 0.54).
+
+## A538 (2026-12-20, user "Yes" to testing clonal vs tumour-level origin of the shared state, after A537; staged: feasibility (subclone calling, counts; no clock statistic), then power note, then one scoring run; **NOT BLIND**: A486, A537 (patient's time 0.30, rest tumour-private), A423 (the more / less aberrant split mixes normal epithelium, so it is not used), A444, A494; **BLIND**: every subclone-split clock statistic): is the tumour-private shared clock state of cancer cells carried by the clone (subclones of one tumour differ) or set at tumour level (subclones share it as fully as random halves)?
+**Units.** Malignant cells only (copy-number called, per-cell inferred profiles), patients whose malignant cells split into >= 2
+copy-number subclones of >= 50 cells each, with distinct profiles (subclone calling rule fixed in the feasibility stage before any
+clock statistic). Per patient: pseudobulk of subclone 1 and subclone 2; reference: random halves of the same malignant cells, drawn
+within subclone so that both halves have the subclone mix of the tumour and the cell numbers of the subclone pseudobulks.
+**Statistic.** Centred template-signed cross-pseudobulk covariance T and C_x (A486 / A537 definitions) for the subclone pair and for
+the random-half pair; D = C_x(random halves) - C_x(subclones) and the centred ratio R = T_sub / T_half; paired bootstrap over
+patients within strata (2,000); companions: the same D and R for 200 matched + 200 responsive pseudo-waveform sets (subclones differ
+in expression generically, which lowers every gene set's cross-subclone covariance).
+**Readings (fixed now).**
+- D > 0 with p < 0.05 and above both companion q95 (or R below the companions' q05): "the shared state follows the clone: subclones
+  of one tumour carry different clock states (a heritable, clonal component)".
+- R's 90 % interval inside (0.8, 1.25) and D not beyond companions: "subclones share the state as fully as random halves: it is set
+  at tumour level (local cue, synchrony or tumour-specific entrainment phase), not by the clone".
+- Otherwise: not decided.
+**Power (before scoring).** Clock genes permuted across patients, then planted (a) a tumour-level shared state (same in both
+subclones), (b) a clonal state (independent per subclone, same total size); decidable if (b) gives the clonal reading in >= 0.8 and
+(a) the tumour-level reading in >= 0.8, at the observed A486 size.
+**Limits.** Expression-based subclones are coarse; subclones also differ in programmes (companions and A537 blocks as sensitivity);
+patients with one detectable clone are not informative.
