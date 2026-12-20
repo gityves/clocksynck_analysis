@@ -18060,6 +18060,8 @@ under S, so even a fully static state would often leave the Sanger profiles with
 in 0.16 (S) / 0.125 (H) of replicates. Companion q95: C_S 0.276 / 0.220, C_x 0.256 / 0.211 (matched / responsive). Mean C_x under H is
 negative (-0.227: unrelated lines in small factor levels after centring; the row-permutation null shares it). Reported as a power note;
 the descriptive run is registered but likely uninformative (P530.0).
+**A530 closed (2026-12-20, user decision):** reported as a power note only; the descriptive run is not done (P530.0 passes 0.35
+under a fully static state, so a real run would mostly be uninformative). No clock-gene statistic of a Sanger profile was computed.
 
 ## A531 (2026-12-20, same user instruction; staged: labels and counts (lesion and dosage distribution among the A529 lines, no expression), then a power note (planted shifts, no real relation), then one scoring run; **NOT BLIND**: A529 (one axis at -42 deg, activator / RORE genes against E-box targets; PC loadings), A528 inventory (TCGA lesion prevalence, labels only); **BLIND**: every relation between a clock-gene lesion or copy number and expression in the lines): do static changes of clock-network dosage move a line along the clock-shaped axis, in the direction set by which arm is changed?
 **Why.** The arrest states of the clock sit at the two ends of the activator / E-box-target axis: BMAL1 loss leaves E-box targets low,
@@ -18194,6 +18196,17 @@ lead read from the whole plane state is pulled to 0 whatever the clock does.
 cross-covariances only (same-gene spliced x unspliced terms removed) is unbiased (ESCA cancer C1 median 1.44 h, C0.6 0.65 h, S0 0.04 h;
 pooled 1.28 / 0.50 / -0.46 h) but imprecise (median 90 % width 6.1 h ESCA, 3.8 h pooled; stroma 3.4 / 2.0 h); H1 passes 0.11 / 0.29 at C1.
 Neither estimator decides A533 at these sizes. Not adopted (a new amendment, after the user's decision).
+
+**A533 closed (2026-12-20, user decision "Yes go ahead"):** not decidable by its power note; no descriptive run (the matched estimate is
+pulled to 0 by construction in cancer cells, and the between-gene estimate would carry a 4-6 h interval). No real unspliced statistic
+of any tumour compartment was computed.
+
+**A532 amendment (2026-12-20, user decision; before the A532 power note and before any unspliced statistic of a line).** Primary
+estimator = the between-gene lead (`clocksync.lead.offdiag_lead`: sum_i zu_i conj(zs_i) minus the same-gene spliced x unspliced terms;
+spliced thinned to the unspliced level as the matched estimator; gate by permuting unspliced rows within stratum; bootstrap interval).
+Reason: the A533 diagnosis (own variation shared by a gene's two count types pulls the whole-state lead to 0 when the clock-shaped
+part is small; the lines' plane variance is not above companions either, A529 post hoc E). The registered matched and per-gene
+estimators are reported beside it. Tests, thresholds, scenarios and decidability rules of A532 are unchanged, applied to the primary.
 
 ## A534 (2026-12-20, user: "Yes but as you said not sure we can make it work during the hospital hours, we don't want to have too many false negative too", after the A533 diagnosis (cancer-cell clock-plane variance not above gene-permuted copies, stroma 0.34); staged: statistic in clocksync with synthetic tests, then calibration on timed GTEx including hospital-hours subsets (decides usability and false-negative rates), then a detection-limit note on each target unit, then one scoring run; **NOT BLIND**: A441 (C cancer 0.432, fibroblasts 0.806), A499 (iota host 0.19, cancer 0.466), A513 / A524 couplings, A529 post hoc E (lines: plane variance 1.08 against companion medians 1.34 / 1.53; ratio 0.117), the A533 spliced diagnosis (excess over permuted copies: cancer -0.03 ESCA / -0.17 pooled, stroma 0.34 / 0.27; point estimates of the tumour readout below are therefore seen in a simpler form); **BLIND**: every statistic below on GTEx, on the fibroblast lines, the per-axis readouts and companion-referenced values on any unit, and every paired contrast): is there organised clock-shaped variance of real size, and in one or two dimensions, beyond what each gene's own variation and generic co-regulation give, and can this be read without false negatives in hospital-hours designs?
 **Why.** C (signed coherence) reads the sign pattern of clock-gene covariances and is passed by weak echoes of the clock's wiring
