@@ -18413,3 +18413,14 @@ split driven by depth or batch would make the "subclones" one clone and bias the
 152; stored-call (copy-number called malignant) patients only, against normal epithelium driving a split in marker-defined patients
 (which would bias towards "clonal"). Readings and power rule as registered; if the primary set is not decidable, the 152 set is
 reported descriptively.
+
+**A538 power note (2026-12-20; simulation only; `A538_subclones/scripts/{build_pseudobulks,a538_power}.py`, 100 replicates per
+scenario; `output/power/{power,decision,replicates,companions}.csv`).** Not decidable on either set, asymmetrically. Pseudobulks: four
+per patient with equal cells (n_s = smaller subclone, median 335); singleton strata dropped (primary 36 patients in 9 strata, all 141
+in 20). Clonal reading: 0.91 (primary) / 0.92 (all) under a clonal state, false alarm 0.08 / 0.04 under a tumour-level state.
+Tumour-level reading: 0.03 / 0.00 under a tumour-level state (R 90 % interval median width 0.78 / 1.28 against the 0.45-wide window).
+A weaker criterion checked on the stored replicates (R lower bound > 0.3 and D not beyond companions) reaches only 0.65 / 0.53, so no
+tumour-level criterion is powered; none is adopted. **Descriptive run (registered fallback; reading fixed now):** one run on the
+primary and the 152 set after a scrambled code check; clonal reading as registered => "the shared state follows the clone (power 0.91;
+a tumour-level state gives this in 4-8 % of simulations)"; otherwise "not decided: a tumour-level origin cannot be shown at these
+sizes". Stored-call sensitivity reported beside.
