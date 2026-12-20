@@ -18145,3 +18145,19 @@ at C1 on the stroma counts. Decidable as A532; otherwise power note and descript
 **Limits.** 10x unspliced reads come mostly from priming inside introns, so long-intron genes (NPAS2, RORA, CLOCK) dominate and short
 genes (DBP, NR1D1, PER1) are thin; barcode-match losses; ESCA cohorts are mainly squamous; scBaseCount's STARsolo annotation differs from
 the authors' processing.
+
+**A532 / A533 power-note settings (2026-12-20, fixed before any power run; data stage counts only).** Simulation on the real counts of
+each unit and compartment: each clock gene's spliced and unspliced log fractions permuted across samples within stratum, jointly for the
+two count types of a gene (A441 `simulate_counts` logic), then a planted clock-plane change by binomial thinning (`clocksync.simulate.
+thin_clock`) at amplitude scale s x the waveform's (s = 1 decides, as A529's detection limit; s = 0.5 reported). Cycling scenarios
+(C1, C0.6): uniform random phase per sample, the unspliced state rotated forward by the lead, the same amplitude in both count types;
+a phase-concentrated variant (all samples near one phase, amplitude varying: the handling-synchrony geometry) reported beside it, not
+deciding. Static scenarios: S0, one axis at the A529 angle (-42 deg), a ~ N(0, 1) per sample, applied identically to both count types;
+S0', the same with a random half of the genes shifted in the spliced counts only. Power runs use the matched estimator with 5 thinning
+replicates, 1,000 permutations and 500 bootstrap resamples (scoring keeps 20 / 10,000 / 2,000); strata, groups and covariates as in
+scoring (A533: source x chemistry; stroma = fibroblast + endothelial counts summed per patient; paired cancer - stroma difference on
+shared bootstrap indices). A532: DBP leaves the 14 genes (845 bp of direct intron < 1 kb, `A532_ccle_lead/output/inventory/
+gene_regions.csv`); counts are fragments (coverage / mapped read-pair length, recount3's rule); GTEx skin = the 606 samples of the GTEx
+analysis freeze (SMAFRZE RNASEQ). A533 data stage: 221 patients with both compartments >= 50 cells, ESCA 65 (5' 51, 3' 14;
+`A533_tumour_lead/output/inventory/patients_by_cancer_chemistry.csv`); short genes carry almost no unspliced counts (ESCA cancer cells:
+DBP 3.5, CIART 4.1, NR1D1 18.9 per patient; NPAS2 4,849), and stromal unspliced counts are 10-30 times lower than the cancer cells'.
