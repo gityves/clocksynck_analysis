@@ -18322,3 +18322,4 @@ interval not computed for companion sets), reported as quantiles. Readings:
 - Otherwise: "not decided" (a wide interval or a lead near 0 cannot be told from a clock below adult amplitude). H532.2 is reported but
   cannot pass (power note).
 Lineage and fibroblast leads are descriptive only (fibroblast power at adult amplitude 0.24).
+**A532 outcome (2026-12-20):** P532.0 PASS (skin 2.04 h), H532.1 PASS (CCLE 0.61 h, 0.43 to 0.80), H532.2 cannot pass; read as fixed: suggestive of cycling, not conclusive.
