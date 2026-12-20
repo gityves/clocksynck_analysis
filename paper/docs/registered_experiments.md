@@ -18424,3 +18424,4 @@ tumour-level criterion is powered; none is adopted. **Descriptive run (registere
 primary and the 152 set after a scrambled code check; clonal reading as registered => "the shared state follows the clone (power 0.91;
 a tumour-level state gives this in 4-8 % of simulations)"; otherwise "not decided: a tumour-level origin cannot be shown at these
 sizes". Stored-call sensitivity reported beside.
+**A538 outcome (2026-12-20):** clonal reading met in primary (D 0.362) and all (0.435) by the registered rule; not reproduced in the copy-number-called guard (D -0.024, 16 patients); not attributed to the clone (normal-epithelium split not excluded).

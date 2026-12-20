@@ -68,6 +68,9 @@ class Data:
     def __init__(self, which: str):
         P = pd.read_csv(PB / "patients.csv")
         keep = set(P[P.robust].donor) if which == "primary" else set(P.donor)
+        if which == "stored":  # A538 score: stored copy-number-called patients among the 152
+            F = pd.read_csv(OUT / "feasibility/patients.csv")
+            keep = set(F[F.calls_stored & F.donor.isin(set(P.donor))].donor)
         parts = []
         for f in sorted(PB.glob("pb_*.parquet")):
             g = pd.read_parquet(f)
