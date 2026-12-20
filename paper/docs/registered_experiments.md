@@ -17997,3 +17997,16 @@ at s = 0.5 is >= 0.8 (as A441); the type I rate at s = 0 is reported. If not dec
 are unknown and could act as a shared pseudo-time; lineages mix subtypes (squamous and adeno oesophagus, small cell and non-small cell
 lung); line-to-line clock variation includes culture-adaptation differences; bulk lines, not single cells (the within-line synchrony of A486
 cannot be read).
+
+**A529 power note (2026-12-20, before any clock-gene statistic of a line; `a529.py --stage power`, 22 min, 4 workers, scrambled code check first).**
+19 solid lineages, 1,175 lines (the default RNA profile per model; Lung 204 to Cervix 20). Simulated uniform-phase clock, pooled pass rate
+(permutation p < 0.05 and above both companion q95): s = 0 **0.000** (p < 0.05 in 0.06, so the null is calibrated), s = 0.25 **0.005**, s = 0.5
+**0.065**, s = 1 **1.000**. Pooled companion q95 0.016 (matched) / 0.024 (responsive). By the registered rule (>= 0.8 at s = 0.5) **H529.1 is not
+decidable and is not scored**. Reading of the power curve: the design detects a clock of the full adult amplitude in every replicate and
+a half-amplitude one almost never, because the lines' own between-line variation of the clock genes is large against the planted
+signal. Consequence fixed now, before the descriptive run below: a positive pooled C (p < 0.05, above both q95) would show a clock-shaped
+covariation at about adult amplitude or more; a null would be uninformative below that (never "no clock in lines").
+**Descriptive run (A486 precedent: not decidable by the registered power rule, so read descriptively; chosen after the power stage, before any
+line statistic).** The statistic, units, seeds and companions are those registered; `a529.py --stage score --force-descriptive` reports H529.1
+(pooled and per lineage), H529.2 (matched lineages against the A441 per-cancer C, plain covariate, 14 genes), and the reference units H529.4.
+No verdict is written for H529.1; H529.3 sensitivities are run only if the pooled C is above both q95.
