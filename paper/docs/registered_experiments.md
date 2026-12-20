@@ -18161,3 +18161,18 @@ gene_regions.csv`); counts are fragments (coverage / mapped read-pair length, re
 analysis freeze (SMAFRZE RNASEQ). A533 data stage: 221 patients with both compartments >= 50 cells, ESCA 65 (5' 51, 3' 14;
 `A533_tumour_lead/output/inventory/patients_by_cancer_chemistry.csv`); short genes carry almost no unspliced counts (ESCA cancer cells:
 DBP 3.5, CIART 4.1, NR1D1 18.9 per patient; NPAS2 4,849), and stromal unspliced counts are 10-30 times lower than the cancer cells'.
+
+**A533 power note (2026-12-20; simulation only, `a533_power.py`, 200 replicates; `A533_tumour_lead/output/power/{power,decision}.csv`).**
+Not decidable, at s = 1 or 0.5, for ESCA or pooled. s = 1: P533.0 (stroma, C1) passes 0.255 (ESCA) / 0.610 (pooled); H533.1 passes
+0.245 / 0.360 at C1 and 0.035 / 0.035 at S0, 0.075 / 0.085 at S0'; H533.2 passes 0.010 / 0.245 at S0 and 0.035 / 0.240 at C0.6. The
+planted 1.27 h lead is estimated at a median 0.25 h (ESCA cancer, C1; stroma 0.32 h): the matched estimator is pulled toward 0.
+**Diagnosis (after the power note, before any real unspliced statistic).**
+(1) Simulation only: the per-gene estimator does not recover the lead either (ESCA cancer C1 median 0.19 h, interval width 2.0 h,
+H1 pass 0.01; `a533_power_pergene.py`, `output/power_pergene/summary.csv`).
+(2) Spliced counts only (not blind; A441 scored them; post hoc E, `a533_spliced_share.py`): the clock-plane variance of the cancer
+cells' spliced state is not above that of gene-permuted copies (excess share -0.03 ESCA, -0.17 pooled), while the stroma's is (0.34 /
+0.27). The cancer cells' clock-shaped covariation is therefore a consistent sign pattern of small magnitude beside each gene's own
+variation. That own variation is shared by a gene's spliced and unspliced counts and projects into the plane without rotation, so a
+lead read from the whole plane state is pulled to 0 whatever the clock does. As registered, A533 is not decidable; an estimator that
+reads the lead from between-gene cross-covariances only (unspliced of one gene against spliced of the others) would remove that shared
+own variation; it is not adopted here (a new amendment, after the user's decision).
