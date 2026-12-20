@@ -4,6 +4,7 @@ harvest times) carry the clock-shaped covariation of tumour cancer cells?  The A
   --stage power  companions (non-clock genes) and simulated clocks on the REAL design (clock genes permuted, then a uniform-phase clock at
                  scale s); no real clock-gene statistic of any line is computed.       -> output/power/{companions,power,decision}.csv
   --stage score  H529.1-4 (refused unless H529.1 is decidable in power/decision.csv, or --force-descriptive).  -> output/score/
+  --stage sens   H529.3 sensitivities.
   --check        scrambles every clock gene across lines within stratum (code check, no real value) and uses few permutations.
 
     RUN_CAP_GB=30 paper/common/run.sh paper/exploratory/A529_cell_lines/scripts/a529.py --stage power --jobs 4
@@ -141,11 +142,45 @@ def arrays(names, k0, n_perm, scramble=False, strat=None, extra=None):
     return arr
 
 
+G2M = None
+
+
 def prolif_extra(G):
-    """log depth and the z-mean of the HALLMARK_G2M genes (clock genes removed), from the frame's own counts."""
-    from common import development as dev  # noqa: F401
-    import a166_lib  # noqa: F401
-    return None
+    """Columns (log depth, z-mean log fraction of the HALLMARK_G2M genes, clock genes removed) of the frame's own counts (A529 H529.3a)."""
+    global G2M
+    if G2M is None:
+        sys.path.insert(0, str(PAPER / "exploratory" / "A166_metabric" / "scripts"))
+        import a166_lib as L
+        G2M = [g for g in L.sh.hallmark_g2m() if g not in BASE.genes]
+    g = [x for x in G2M if x in G.columns]
+    y = np.log((G[g].to_numpy(float) + 0.5) / G.depth.to_numpy(float)[:, None])
+    z = ((y - y.mean(0)) / y.std(0)).mean(1)
+    return np.column_stack([np.log(G.depth.to_numpy(float)), z])
+
+
+def stage_sens(args):
+    """H529.3 (registered, run because the pooled C is above both q95): (a) depth + proliferation score, (b) library x growth pattern,
+    (c) library x medium (media with < 10 lines overall -> 'other')."""
+    out = OUT / ("sens_check" if args.check else "sens"); out.mkdir(parents=True, exist_ok=True)
+    n_perm = 200 if args.check else N_PERM_SCORE
+    lin = lineages(SOLID)
+    m = pd.read_csv(UNITS / "models.csv").set_index("ModelID")
+    gp = m.GrowthPattern.fillna("unknown").astype(str)
+    med = m.OnboardedMedia.fillna("unknown").astype(str)
+    med = med.where(med.map(med.value_counts()) >= 10, "other")
+    designs = {"a_depth_prolif": dict(extra=prolif_extra),
+               "b_growth": dict(strat=(m.stratum + "|" + gp).to_dict()),
+               "c_medium": dict(strat=(m.stratum + "|" + med).to_dict())}
+    rows, per = [], []
+    for name, kw in designs.items():
+        log(f"design {name}")
+        arr = arrays(lin, 200, n_perm, scramble=args.check, **kw)
+        r = A.pooled_test(arr, lin); r["design"] = name; rows.append(r)
+        per += [dict(design=name, lineage=l, n=arr[l]["n"], C=arr[l]["C"], p=A.pval(arr[l]["C"], arr[l]["null"]),
+                     matched_q95=float(np.quantile(arr[l]["matched"], .95)), responsive_q95=float(np.quantile(arr[l]["responsive"], .95))) for l in lin]
+        pd.DataFrame(rows).to_csv(out / "tests.csv", index=False); pd.DataFrame(per).to_csv(out / "per_lineage.csv", index=False)
+    log("sensitivities\n" + pd.DataFrame(rows).round(4).T.to_string())
+    log(f"growth pattern counts {gp.value_counts().to_dict()}; media {med.value_counts().to_dict()}")
 
 
 def stage_score(args):
@@ -190,13 +225,13 @@ def stage_score(args):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--stage", required=True, choices=["power", "score"])
+    ap.add_argument("--stage", required=True, choices=["power", "score", "sens"])
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--force-descriptive", action="store_true")
     args = ap.parse_args()
     limit_threads(1)
-    (stage_power if args.stage == "power" else stage_score)(args)
+    {"power": stage_power, "score": stage_score, "sens": stage_sens}[args.stage](args)
 
 
 if __name__ == "__main__":
