@@ -18173,6 +18173,8 @@ H1 pass 0.01; `a533_power_pergene.py`, `output/power_pergene/summary.csv`).
 cells' spliced state is not above that of gene-permuted copies (excess share -0.03 ESCA, -0.17 pooled), while the stroma's is (0.34 /
 0.27). The cancer cells' clock-shaped covariation is therefore a consistent sign pattern of small magnitude beside each gene's own
 variation. That own variation is shared by a gene's spliced and unspliced counts and projects into the plane without rotation, so a
-lead read from the whole plane state is pulled to 0 whatever the clock does. As registered, A533 is not decidable; an estimator that
-reads the lead from between-gene cross-covariances only (unspliced of one gene against spliced of the others) would remove that shared
-own variation; it is not adopted here (a new amendment, after the user's decision).
+lead read from the whole plane state is pulled to 0 whatever the clock does.
+(3) Simulation only (`a533_power_offdiag.py`, 100 replicates, `output/power_offdiag/summary.csv`): a lead read from between-gene
+cross-covariances only (same-gene spliced x unspliced terms removed) is unbiased (ESCA cancer C1 median 1.44 h, C0.6 0.65 h, S0 0.04 h;
+pooled 1.28 / 0.50 / -0.46 h) but imprecise (median 90 % width 6.1 h ESCA, 3.8 h pooled; stroma 3.4 / 2.0 h); H1 passes 0.11 / 0.29 at C1.
+Neither estimator decides A533 at these sizes. Not adopted (a new amendment, after the user's decision).
