@@ -18365,3 +18365,17 @@ the residual C_x passing in >= 0.8; otherwise descriptive.
 **Limits.** Expression-based copy number also carries arm-level expression programmes; no mutation calls; no sampling times; a
 programme that follows a running clock is absorbed as if it explained it (direction not identified); B* is an upper bound, not an
 explanation.
+
+**A537 power note and corrections (2026-12-20; simulation only, clock genes permuted before planting; `A537_shared_state/scripts/
+{blocks,a537_power}.py`, 100 replicates per scenario, 10.6 min; `output/power/{power,decision,replicates,calibration}.csv`).**
+Decidable for cancer cells and the fibroblast control. Corrections fixed here, before any real residualised statistic:
+(1) share = 1 - (T_resid - T0) / (T_raw - T0), T0 the mean T over 500 within-stratum gene-wise permutations of the unit's own halves
+(the leave-one-gene-out T has a null mean near -0.05, so the registered uncentred share overshoots 1: planted block 1.20-1.26);
+(2) fibroblast control = 245 patients (A486 fibroblast halves within the 387 set, cancers with >= 10 patients; registered 260);
+(3) the B1 burden is the variance of the 39-arm profile (the A423 score is not stored numerically); there are 12 clock-gene arms;
+(4) B* loadings use both halves (not cross-fitted): descriptive upper bound only. Cancer cells, planted state at the observed size:
+planted programme block share 0.983 (q10-q90 0.879-1.137; random-block q95 0.576), planted host block 0.976 (0.836-1.161; q95 0.067),
+both beyond generic and >= 0.7 in 1.00 of replicates; combined 0.974 / 0.959, residual C_x then passes in 0.02; independent state:
+combined share 0.061 (q95 0.174), residual C_x passes in 1.00. Fibroblasts: planted blocks 0.935 / 0.954; independent: combined 0.174,
+residual passes 1.00, but a 5-6 % leftover of the large fibroblast state still passes the clock-shape test (0.38-0.56 under a fully
+explained planted state), so for fibroblasts only the shares are read, not the residual C_x.
