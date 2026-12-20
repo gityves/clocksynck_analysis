@@ -18259,3 +18259,15 @@ with rung-1 pass >= 0.8.
 carry more own variation (copy number, clonal programmes), which raises their s_MDE (stage 2 reports it); thinning equalises counting
 noise, not biological own variation; GTEx is post-mortem bulk tissue, not tumour compartments; rung 2 inherits the projection's
 unevenness (bimodal clock-gene phases), handled by the companion and per-axis permutation references.
+
+**A534 stage-1 settings (2026-12-20, before any GTEx readout; donor counts per tissue not yet looked at).** Data: the project's GTEx
+loader (`paper/common/gtex.py`, v10 counts, v8 time of death; the same tissues as named, mapped to its tissue labels: oesophagus =
+mucosa, colon = transverse), in place of the recount3 gene sums (same donors, the loader the GTEx results use). Donors: fast deaths
+(Hardy 1-2) as everywhere in the GTEx results; where a tissue x design has fewer than 1.2 n donors, all Hardy classes with Hardy as a
+stratum (reported); where still fewer, that tissue x design is not computed and the "7 of 10" rule becomes 70 % of the computed tissues
+(at least 5, else the design is "not calibrated"). Hospital hours = local time of death 08:00-18:00. Run sizes: 200 subsamples per
+tissue x design x condition for the permutation readouts (1,000 draws); companion sets (100 matched + 100 responsive, 200 draws each)
+on the first 100 of them, so pass rates (which need the companions) are over 100 subsamples. Condition (d): the static axis is planted
+on gene-permuted copies by thinning (as `clocksync.simulate` / A533 `thin_clock`) at the A529 axis (-42 deg), with a standard-normal
+score per sample scaled so its plane variance equals that of a uniform-phase cycle at the waveform amplitude. Output aggregates only
+(per tissue x design x condition rates and quantiles); no per-donor row is written.
