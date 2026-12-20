@@ -18194,3 +18194,46 @@ lead read from the whole plane state is pulled to 0 whatever the clock does.
 cross-covariances only (same-gene spliced x unspliced terms removed) is unbiased (ESCA cancer C1 median 1.44 h, C0.6 0.65 h, S0 0.04 h;
 pooled 1.28 / 0.50 / -0.46 h) but imprecise (median 90 % width 6.1 h ESCA, 3.8 h pooled; stroma 3.4 / 2.0 h); H1 passes 0.11 / 0.29 at C1.
 Neither estimator decides A533 at these sizes. Not adopted (a new amendment, after the user's decision).
+
+## A534 (2026-12-20, user: "Yes but as you said not sure we can make it work during the hospital hours, we don't want to have too many false negative too", after the A533 diagnosis (cancer-cell clock-plane variance not above gene-permuted copies, stroma 0.34); staged: statistic in clocksync with synthetic tests, then calibration on timed GTEx including hospital-hours subsets (decides usability and false-negative rates), then a detection-limit note on each target unit, then one scoring run; **NOT BLIND**: A441 (C cancer 0.432, fibroblasts 0.806), A499 (iota host 0.19, cancer 0.466), A513 / A524 couplings, A529 post hoc E (lines: plane variance 1.08 against companion medians 1.34 / 1.53; ratio 0.117), the A533 spliced diagnosis (excess over permuted copies: cancer -0.03 ESCA / -0.17 pooled, stroma 0.34 / 0.27; point estimates of the tumour readout below are therefore seen in a simpler form); **BLIND**: every statistic below on GTEx, on the fibroblast lines, the per-axis readouts and companion-referenced values on any unit, and every paired contrast): is there organised clock-shaped variance of real size, and in one or two dimensions, beyond what each gene's own variation and generic co-regulation give, and can this be read without false negatives in hospital-hours designs?
+**Why.** C (signed coherence) reads the sign pattern of clock-gene covariances and is passed by weak echoes of the clock's wiring
+(A529, A533). A clock of real size adds variance to the clock plane through covariances; a static network state does too, but along one
+axis; a cycle seen at spread phases adds it along both axes. This defines a ladder: wiring (C), organised size (rung 1), two dimensions
+(rung 2), direction of time (alignment or pre-mRNA lead; not here). Failing a rung is "not shown", never "no clock".
+**Statistic (one clocksync function, synthetic tests first).** Per unit: 14-gene log fractions (waveform `BASE`), residualised on strata,
+projected (`clocksync.paired.projector`); 2 x 2 covariance of the plane states, real (S_r) and under per-gene permutation of samples
+within stratum (S_p, the genes' own variation, 1,000 draws). Organised covariance O = S_r - mean S_p; rung-1 readout R1 = tr O / tr mean S_p
+(organised over own variance); rung-2 readout R2 = smaller eigenvalue of O / tr mean S_p. Nulls: the permutation draws (p for R1 and R2).
+Specificity: R1 and R2 of 200 matched and 200 responsive pseudo-waveform sets (`clocksync.paired.pseudo_waveforms`), each with its own
+permutation baseline. Rung passes: p < 0.05 and above both companion q95.
+**Stage 1, calibration (decides usability; before any target unit is read).** GTEx v8 tissues with time of death in the local recount3
+gene sums (breast, lung, kidney, liver, thyroid, prostate, colon, stomach, oesophagus, uterus; `$SCCC_DATA/gtex_recount3/`), aggregates
+only. For each tissue, 200 random subsamples at n = 65 and n = 179 (the A533 ESCA and pooled sizes), drawn (a) from all donors and (b)
+from deaths at 08-18 h (the hospital-hours arc), and the same from (c) gene-permuted copies (false positives) and (d) gene-permuted
+copies with a planted static one-axis state of adult size (rung 2 false positives). Usability rules:
+- rung 1 usable at a design if it passes in >= 0.8 of the (b) subsamples in at least 7 of the 10 tissues and in <= 0.05 of (c);
+- rung 2 usable at a design if it passes in >= 0.8 of (a) and <= 0.1 of (d); its pass rate in (b) is reported: if < 0.8, rung 2 is not
+  applied to hospital-hours units (it is "not assessable" there, not failed).
+**Stage 2, detection limit per target unit (simulation only).** Each unit's clock genes permuted within stratum, then a planted clock
+by thinning at s = 0.25, 0.5, 0.75, 1 x the waveform amplitude, phases uniform (and over a 10 h arc), 200 replicates: s_MDE = smallest s
+with rung-1 pass >= 0.8.
+**Stage 3, tests (one scoring run).**
+- **H534.1 (tumours, paired; A533 units: ESCA primary, pooled secondary).** Reference = stroma (fibroblast + endothelial). Cancer-cell
+  counts thinned to the stromal depth per patient and gene (20 replicates averaged) so both carry comparable counting noise. Read:
+  stroma rung 1; cancer rung 1; paired difference R1_cancer - R1_stroma with 2,000 bootstrap resamples of patients within stratum.
+- **H534.2 (cultured lines).** Reference = Fibroblast lines (39). Cancer lines = A529 solid pool, 200 random subsamples of 39 lines
+  (stratified by lineage) for the comparison at equal n, plus the full pool. Rungs 1 and 2 in each; difference of R1 (subsample
+  distribution against the fibroblast bootstrap interval).
+**Readings (fixed now).**
+- A target's rung 1 is read as negative ("no organised clock-shaped variance above s_MDE") only if (i) s_MDE <= 0.5, (ii) the same-sample
+  reference passes rung 1, and (iii) rung 1 is usable at that design (stage 1). Otherwise "not decided".
+- H534.1: stroma passes, cancer fails under these conditions, and the paired difference excludes 0: "in the same tumours, the stroma
+  carries organised clock-shaped variance and the cancer cells do not, above a clock of s_MDE x adult amplitude; the cancer cells keep
+  the sign pattern of the clock's wiring (A441) without a rhythm of that size".
+- H534.2: the same contrast between fibroblast and cancer lines: "the contrast survives the loss of host and tissue".
+- Rung 2 is read only where usable (stage 1); a pass in the reference and a failure in the target (with rung 1 passing) reads as "a
+  one-dimensional state" (static or phase-clustered), not as "no cycle".
+**Limits.** Size depends on the phase spread of the samples, which is why every negative needs a same-sample reference; cancer cells
+carry more own variation (copy number, clonal programmes), which raises their s_MDE (stage 2 reports it); thinning equalises counting
+noise, not biological own variation; GTEx is post-mortem bulk tissue, not tumour compartments; rung 2 inherits the projection's
+unevenness (bimodal clock-gene phases), handled by the companion and per-axis permutation references.
