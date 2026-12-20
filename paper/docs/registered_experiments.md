@@ -18401,3 +18401,15 @@ subclones), (b) a clonal state (independent per subclone, same total size); deci
 (a) the tumour-level reading in >= 0.8, at the observed A486 size.
 **Limits.** Expression-based subclones are coarse; subclones also differ in programmes (companions and A537 blocks as sensitivity);
 patients with one detectable clone are not informative.
+
+**A538 feasibility and primary set (2026-12-20; no clock statistic computed; `A538_subclones/output/feasibility/{patients,summary}.csv`,
+rule in `output/notes.md`).** Stored calls carry no subclone label; per-cell inferCNV-like profiles recomputed (clock genes, genes
+within 5 Mb, clock-like and GTEx-rhythmic genes excluded). Rule (fixed): PCA 10 components, k-means k = 2-4 by silhouette; accept if
+>= 2 clusters of >= 50 cells, the two largest differ by >= 0.1 over a contiguous same-sign run >= 10 Mb, silhouette >= 0.15. 152 of
+387 patients qualify (median subclone sizes 724.5 / 336; ESCA 38, OV 28, PAAD 16, CESC 14, LUAD 13, lung mixed 12); 77 carry a depth
+confound and 15 a sample / batch confound. **Primary set (fixed now, before any clock statistic): the robust tier, 46 patients**
+(both subclones >= 100 cells, median-UMI ratio within 1/1.5-1.5 and |corr(PC1, log UMI)| <= 0.5, subclone-sample NMI < 0.3), because a
+split driven by depth or batch would make the "subclones" one clone and bias the reading towards "tumour level". Sensitivities: all
+152; stored-call (copy-number called malignant) patients only, against normal epithelium driving a split in marker-defined patients
+(which would bias towards "clonal"). Readings and power rule as registered; if the primary set is not decidable, the 152 set is
+reported descriptively.
