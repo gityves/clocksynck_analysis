@@ -18282,3 +18282,19 @@ sets add as much plane variance as the clock genes in breast and colon. Rung 2 i
 0.16-0.35 of subsamples in every tissue (post hoc, not investigated by the agent: the minimum eigenvalue of a rank-one state plus noise
 is pushed up relative to a null without organised variance, so the R2 null is too lenient against one-axis states).
 **A534 closed (2026-12-20, user decision):** not usable at stage 1; no revised rung-2 amendment. Tumour readings keep the wording: cancer cells carry the clock's covariance pattern but not the host's time; whether it reflects a running clock is not decided (neither absence nor presence is shown).
+
+## A535 (2026-12-20, user: "this seems to be a better test to determine if a clock is present, no? What does it give for the fetal organs?", after A534 stage 1 and the post hoc comparison of tumour cancer cells, stroma and GTEx on R1; one run; **NOT BLIND**: fetal C and LR' calls (A243, A244, A478, A502), the fetal hormone-response readings (A264, A266, A269, A307), A534 GTEx rates at n = 65 and 179, tumour R1 (post hoc); **BLIND**: R1 of every fetal compartment, the GTEx reference at the fetal sizes): do the fetal compartments carry clock-plane variance organised beyond each gene's own variation, of the size adult tissues show at hospital hours?
+**Units.** The five A478 fetal compartments exactly as compass passes them to stage 1 (captured by the A502 `capture`: adrenal 32,
+lung 38, liver 41, kidney 53, heart 72 fetuses; their strata). Statistic: `clocksync.organised.organised_variance` (R1, p1; 2,000
+draws, within strata), 14-gene `BASE` waveform as compass passes it; core loop (without PER1, PER2, NR1D1) as a sensitivity.
+Companion values (100 matched + 100 responsive) reported, not used for the call (A534: the companion bar is not usable).
+**Reference.** GTEx at hospital hours (08:00-18:00 deaths; A534 stage-1 loader and Hardy fallback rule), 200 subsamples per tissue at
+each fetal n, R1 and p1: the adult reference range = the pooled 5th-95th percentiles over the tissues computed, and per tissue.
+**Readings (fixed now).** Per compartment, at alpha 0.05 (BH over the five):
+- p1 significant and R1 at or above the adult pooled 5th percentile at that n: "organised clock-plane variance of adult size";
+- p1 significant, R1 below it: "organised, smaller than adult tissues at hospital hours";
+- p1 not significant: "not detected" when the GTEx detection rate at that n (share p1 < 0.05, median over tissues) is >= 0.8, else
+  "not decided".
+R1 measures size beyond own variation; it is not clock-specific (companions also show it in some tissues) and a hormone-driven
+response or static network state also adds it, so a positive reads "a clock-shaped state of real size", never "a running clock";
+the clock-specific part stays with C. Agreement with the C calls is reported (H535.1, descriptive: R1 call = C call in each of the five).
