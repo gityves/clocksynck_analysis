@@ -18298,3 +18298,4 @@ each fetal n, R1 and p1: the adult reference range = the pooled 5th-95th percent
 R1 measures size beyond own variation; it is not clock-specific (companions also show it in some tissues) and a hormone-driven
 response or static network state also adds it, so a positive reads "a clock-shaped state of real size", never "a running clock";
 the clock-specific part stays with C. Agreement with the C calls is reported (H535.1, descriptive: R1 call = C call in each of the five).
+**A535 outcome (2026-12-20):** lung and adrenal adult size; liver, kidney, heart not detected (adult detection 0.99-1.00 at these n); H535.1 4 of 5 agree with C (liver differs). Results entry in results_preliminary.md.
