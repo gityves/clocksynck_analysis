@@ -18281,3 +18281,4 @@ the companion bar, not the permutation null (share p1 < 0.05 at 08-18 h: 1.00 in
 sets add as much plane variance as the clock genes in breast and colon. Rung 2 is not specific: a planted static axis passes it in
 0.16-0.35 of subsamples in every tissue (post hoc, not investigated by the agent: the minimum eigenvalue of a rank-one state plus noise
 is pushed up relative to a null without organised variance, so the R2 null is too lenient against one-axis states).
+**A534 closed (2026-12-20, user decision):** not usable at stage 1; no revised rung-2 amendment. Tumour readings keep the wording: cancer cells carry the clock's covariance pattern but not the host's time; whether it reflects a running clock is not decided (neither absence nor presence is shown).
