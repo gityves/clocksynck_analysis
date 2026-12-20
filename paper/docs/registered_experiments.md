@@ -18052,6 +18052,15 @@ alone is descriptive. (2) Counts: RSEM expected counts in both institutes (the q
 counts as a sensitivity. Power rule, companions and readings unchanged. At 126 lines the power note may well find A530 not decidable
 (A529 needed full adult amplitude at 1,175 lines); it is then reported as a power note with a descriptive run, as registered.
 
+**A530 power note (2026-12-20; simulation only, Sanger clock genes permuted within the lineage factor before planting;
+`A530_institutes/scripts/a530_power.py`, 200 replicates per scenario, 10.2 min; `output/power/{power,decision,companions}.csv`).**
+Not decidable. 126 lines, 12-level lineage factor; real Broad C_B 0.348. H530.1 passes 0.73 under S (needs 0.8) and 0.00 under H;
+H530.2 fires in 0.775 of H replicates (needs 0.8) and 0.00 of S (threshold: Q's 5th percentile under S, 0.705). P530.0 passes only 0.35
+under S, so even a fully static state would often leave the Sanger profiles without a detected state at 126 lines. Q undefined (C_S <= 0)
+in 0.16 (S) / 0.125 (H) of replicates. Companion q95: C_S 0.276 / 0.220, C_x 0.256 / 0.211 (matched / responsive). Mean C_x under H is
+negative (-0.227: unrelated lines in small factor levels after centring; the row-permutation null shares it). Reported as a power note;
+the descriptive run is registered but likely uninformative (P530.0).
+
 ## A531 (2026-12-20, same user instruction; staged: labels and counts (lesion and dosage distribution among the A529 lines, no expression), then a power note (planted shifts, no real relation), then one scoring run; **NOT BLIND**: A529 (one axis at -42 deg, activator / RORE genes against E-box targets; PC loadings), A528 inventory (TCGA lesion prevalence, labels only); **BLIND**: every relation between a clock-gene lesion or copy number and expression in the lines): do static changes of clock-network dosage move a line along the clock-shaped axis, in the direction set by which arm is changed?
 **Why.** The arrest states of the clock sit at the two ends of the activator / E-box-target axis: BMAL1 loss leaves E-box targets low,
 CRY / PER loss leaves them high (constitutive BMAL1 activity). If dosage moves lines along this axis as predicted, static network states
@@ -18087,6 +18096,13 @@ repressor-loss lines (`lesion_totals.csv`); the lesion-class means are not repor
 so the two dosages are partly confounded by arm-level copy number; both stay in one model as registered, and the arm-matched companions
 reproduce the same sharing (each companion gene is matched to its clock gene's arm). DepMap names ARNTL "BMAL1" in the mutation matrix
 (alias mapped).
+
+**A531 power note (2026-12-20; simulation only, R permuted within lineage before planting; `A531_dosage/scripts/a531_power.py`,
+200 replicates, 2,000 permutations, 200 arm-matched companion sets; `output/power/{power,decision}.csv`).** Decidable: at 0.25 SD of R per
+SD of dosage, H531.1 passes 1.00 (activator planted alone or with the repressor) and H531.2 1.00 (repressor alone or together); type I
+at b = 0: H531.1 0.020, H531.2 0.015 (p < 0.05 alone 0.060 / 0.065); a planted activator effect alone gives H531.2 0.025, a repressor
+effect alone H531.1 0.020. The arm-matched companions absorb part of a planted effect (activator q95 0.128 at b = 0, 0.550 planted),
+as arm-level copy number predicts. Same decision with dosage scaled by its within-lineage SD.
 
 ## A532 (2026-12-20, same user instruction, after the user's suggestion to use spliced / unspliced counts; staged: data and counts (recount3 coverage of the CCLE runs and of the GTEx control; per-gene mean spliced / unspliced counts only), then a power note (planted lead and planted static states on the real design), then one scoring run; **NOT BLIND**: A529, A337 (timed lead median 1.27 h, range 0.61-3.00; untimed recovered at n >= 20-36, not at n = 12), A342 (untimed skin lead 1.19 / 1.41 h on direct introns), A328b / A339 (extra-Poisson intronic noise widens intervals 1.6-2.9 times); **BLIND**: every unspliced clock-gene statistic of any CCLE run and of the GTEx control): does the lines' clock-shaped state carry a pre-mRNA lead, as a cycling population would, or none, as a static state would?
 **Why.** In a cycling population pre-mRNA runs ahead of mature mRNA by about the mRNA lifetime: the unspliced clock-plane state is rotated
