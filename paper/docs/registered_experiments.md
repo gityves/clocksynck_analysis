@@ -18379,3 +18379,4 @@ both beyond generic and >= 0.7 in 1.00 of replicates; combined 0.974 / 0.959, re
 combined share 0.061 (q95 0.174), residual C_x passes in 1.00. Fibroblasts: planted blocks 0.935 / 0.954; independent: combined 0.174,
 residual passes 1.00, but a 5-6 % leftover of the large fibroblast state still passes the clock-shape test (0.38-0.56 under a fully
 explained planted state), so for fibroblasts only the shares are read, not the residual C_x.
+**A537 outcome (2026-12-20):** patient's time 0.30 of the cancer cells' shared state (beyond generic), other blocks none beyond generic, residual C_x 0.407 clock-shaped beyond companions; fibroblast control passes (B3 0.54).

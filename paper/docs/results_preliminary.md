@@ -14498,3 +14498,21 @@ Split-gene lead (primary; 50 splits, 10,000 permutations within stratum, 2,000 b
 ## A536 (inventory 2026-12-20; labels only, no expression read): a known-rhythmic vs known-arrhythmic calibration of the cancer lines is not feasible
 Reporter / time-course rhythmicity calls for human cancer lines extracted from the literature (Nat Commun 2024, MSB 2025, Relógio 2014, Cell Cycle 2019, Cancers 2020, PNAS 2023 and others; per-row sources and confidence in `line_labels.csv`): 28 lines (13 rhythmic, 9 weak or damped, 4 arrhythmic, 2 conflicting). With a recount3 CCLE run: 20 (9 rhythmic, 7 weak or damped, 3 arrhythmic: Huh7, MDA-MB-231, CHP212; 1 conflict, MCF7). Three arrhythmic lines cannot support a between-group comparison of across-line readouts; adding the per-line calls readable only from figures (MSB 2025 Fig. 3C, the neuroblastoma panel's supplement) would not bring the arrhythmic group near a usable size. Calls mix assays, synchronisation and definitions of "rhythmic". By the user's criterion (the lines are useful only as a calibration against known-oscillating lines), the cell-line results leave the paper's argument; A529 / A532 stay in the docs.
 <!-- src: paper/exploratory/A536_rhythmic_lines/output/{line_labels,line_labels_matched,lines_consensus,summary}.csv; scripts/{build_labels,match_labels}.py -->
+
+## A537 (scored 2026-12-20; one run, 2 min, after the power note and a scrambled code check): the patient's time accounts for about 30 % of the clock-shaped state a tumour's cancer cells share; copy-number proxies, cancer-cell programmes and technical factors account for none beyond random gene sets; a clock-shaped shared state remains (residual C_x 0.407, beyond companions)
+Readout: centred share of the template-signed cross-half covariance T explained by each block (cross-fitted, within strata), 90 % bootstrap; generic-absorption null: 200 random blocks of equal size. Code check (clock genes scrambled): T_raw = T0, residual C_x null-like for every block.
+| unit | block | share (90 %) | random q50 / q95 | beyond generic |
+|---|---|---|---|---|
+| cancer cells (387) | B1 copy number (arm proxies, burden) | -0.009 (-0.070 to 0.042) | 0.034 / 0.086 | no |
+| | B2 programmes (13 scores) | 0.061 (-0.018 to 0.127) | 0.073 / 0.130 | no |
+| | **B3 patient's time (stroma anchors)** | **0.296 (0.222 to 0.375)** | 0.016 / 0.046 | **yes** |
+| | B4 technical | 0.021 (-0.006 to 0.049) | 0.036 / 0.084 | no |
+| | B1-B4 combined | 0.291 (0.196 to 0.376) | 0.129 / 0.202 | yes |
+| | B* (10 PCs, upper bound) | 0.124 (0.037 to 0.198) | 0.066 / 0.128 | no |
+| fibroblasts (245; control) | B3 | 0.537 (0.459 to 0.606) | 0.027 / 0.075 | yes |
+| | combined | 0.719 (0.667 to 0.766) | 0.435 / 0.503 | yes |
+- **Control passes:** in fibroblasts the patient's time is the largest block, beyond generic (registered condition for trusting the decomposition).
+- **Residual (cancer cells):** after B1-B4, cross-half C_x 0.407 (raw 0.434), p 0.0005, above matched q95 0.041 and responsive q95 0.068: still clock-shaped beyond companions. After B3 alone 0.347.
+- **Reading (registered):** "a tumour-shared clock-shaped state remains that none of the measured factors accounts for: compatible with a synchronising cue specific to cancer cells, a tumour-specific phase of entrainment, or unmeasured clonal factors" (not separated). About 30 % of the shared state goes with the patient's time (consistent with the partial host link of A488 / A513); the rest is tumour-private. Limits: copy number is an expression-based arm proxy (true clonal genotype unmeasured); no mutations, no sampling times; shares are associations, not causes.
+- **Per cancer (descriptive, no companions):** combined share / residual C_x: ESCA 0.11 / 0.705, LUAD 0.50 / 0.707, lung mixed 0.25 / 0.651, CESC 0.26 / 0.630, PAAD 0.39 / 0.241 (p 0.06), OV 0.09 / 0.169 (p 0.14), STAD 0.08 / 0.136 (p 0.19); COAD unstable (T_raw near T0). Fibroblasts: 0.65-0.78 in COAD, ESCA, OV, PAAD.
+<!-- src: paper/exploratory/A537_shared_state/output/{score,score_check}/{tests,shares,residual,per_cancer}.csv, power/; code scripts/{blocks,a537_power,a537_score}.py -->
