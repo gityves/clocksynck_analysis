@@ -18207,6 +18207,15 @@ spliced thinned to the unspliced level as the matched estimator; gate by permuti
 Reason: the A533 diagnosis (own variation shared by a gene's two count types pulls the whole-state lead to 0 when the clock-shaped
 part is small; the lines' plane variance is not above companions either, A529 post hoc E). The registered matched and per-gene
 estimators are reported beside it. Tests, thresholds, scenarios and decidability rules of A532 are unchanged, applied to the primary.
+**Correction to this amendment (2026-12-20, same day, while writing the clocksync function; before the power note and before any
+unspliced statistic of a line).** Dropping the same-gene terms from the whole-state product also drops the clock's own non-rotating
+same-gene part and biases the lead upward (synthetic test, planted 1.5 h: 2.21 h, interval 1.71-3.13). The primary is instead the
+split-gene lead (`clocksync.lead.split_lead`, clocksync b5732d7): genes split at random into halves (50 splits, both orientations), each
+half with its own spliced-count projector; lead = arg sum_i zu_i(G2) conj zs_i(G1) x conj(sum_i zs_i(G2) conj zs_i(G1)); counts are not
+thinned (the two count types are never multiplied within a gene). Synthetic checks (`clocksync/tests/test_lead.py` and a 40-seed run):
+noise-free 1 / 2 / 4 h recovered exactly; with gene-own variation SD 0.3 at n = 2,000, 1.006 / 2.009 / 4.008 h (plain estimator 0.61 /
+1.21 / 2.46 h); at n = 400, planted 2 h: median 1.97 h, SD 0.11, 90 % interval coverage 0.925. The A533 diagnostic (3) used the
+same-gene-dropped form; its small upward offsets (1.44 h ESCA for 1.27 planted) are consistent with this bias and do not change A533.
 
 ## A534 (2026-12-20, user: "Yes but as you said not sure we can make it work during the hospital hours, we don't want to have too many false negative too", after the A533 diagnosis (cancer-cell clock-plane variance not above gene-permuted copies, stroma 0.34); staged: statistic in clocksync with synthetic tests, then calibration on timed GTEx including hospital-hours subsets (decides usability and false-negative rates), then a detection-limit note on each target unit, then one scoring run; **NOT BLIND**: A441 (C cancer 0.432, fibroblasts 0.806), A499 (iota host 0.19, cancer 0.466), A513 / A524 couplings, A529 post hoc E (lines: plane variance 1.08 against companion medians 1.34 / 1.53; ratio 0.117), the A533 spliced diagnosis (excess over permuted copies: cancer -0.03 ESCA / -0.17 pooled, stroma 0.34 / 0.27; point estimates of the tumour readout below are therefore seen in a simpler form); **BLIND**: every statistic below on GTEx, on the fibroblast lines, the per-axis readouts and companion-referenced values on any unit, and every paired contrast): is there organised clock-shaped variance of real size, and in one or two dimensions, beyond what each gene's own variation and generic co-regulation give, and can this be read without false negatives in hospital-hours designs?
 **Why.** C (signed coherence) reads the sign pattern of clock-gene covariances and is passed by weak echoes of the clock's wiring
