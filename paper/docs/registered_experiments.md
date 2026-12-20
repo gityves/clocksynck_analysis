@@ -18308,3 +18308,17 @@ lineages, 27 lineage x library strata), GTEx skin 606 (no strata, as A342 had no
 at s = 1, 0.120 at s = 0.5. H532.1 (CCLE) passes 0.825 at C1 but 0.095 at S0 and 0.135 at S0' (needs <= 0.05); H532.2 passes 0.000 at
 S0 (the 1.5 h interval cannot sit inside +-0.5 h). At s = 0.5 every interval is 11-12 h wide and nothing passes (C1 0.040). The
 phase-concentrated cycling variant passes H532.1 0.455 (pergene lead > 0 fails more often there). Fibroblast lines (39): C1 0.240.
+
+**A532 descriptive run: reading fixed before it (2026-12-20, user decision "Yes go ahead", after the power note; no real unspliced
+statistic computed yet).** One run, registered scoring settings (split-gene lead, 50 splits, gate 10,000 permutations within stratum,
+2,000 bootstrap resamples within lineage; matched (20 thinning reps) and per-gene leads beside; seed 532; 13 genes). Code check first:
+unspliced replaced by the spliced counts thinned to the unspliced depth (expected lead near 0, no H532.1 pass). Units: GTEx skin
+(P532.0), CCLE pooled (H532.1, H532.2), Fibroblast lines (descriptive), lineages with >= 30 lines (descriptive). Companions: 200 matched
++ 200 responsive pseudo-waveform sets (genes with >= 1 kb of direct intron, clock genes excluded), split lead and kappa only (gate and
+interval not computed for companion sets), reported as quantiles. Readings:
+- P532.0 fails: counts not trusted; nothing read.
+- P532.0 passes and the CCLE split lead passes H532.1: "suggestive of a pre-mRNA lead in the lines, as cycling would give; static states
+  give this pattern in 10-14 % of simulations (power note), so not conclusive" (supplement, hedged).
+- Otherwise: "not decided" (a wide interval or a lead near 0 cannot be told from a clock below adult amplitude). H532.2 is reported but
+  cannot pass (power note).
+Lineage and fibroblast leads are descriptive only (fibroblast power at adult amplitude 0.24).
