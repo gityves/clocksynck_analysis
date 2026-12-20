@@ -18323,3 +18323,45 @@ interval not computed for companion sets), reported as quantiles. Readings:
   cannot pass (power note).
 Lineage and fibroblast leads are descriptive only (fibroblast power at adult amplitude 0.24).
 **A532 outcome (2026-12-20):** P532.0 PASS (skin 2.04 h), H532.1 PASS (CCLE 0.61 h, 0.43 to 0.80), H532.2 cannot pass; read as fixed: suggestive of cycling, not conclusive.
+
+## A537 (2026-12-20, user: "let's try to see how much of the shared state can be explained outside of synchronization cues that would have a specific impact on cancer cells", after A486 / A440 and the discussion of clonal state vs self-synchrony vs tumour-specific entrainment phase; staged: power note (simulation), then one scoring run; data inventory `A537_shared_state/output/inventory/` (no clock statistic); **NOT BLIND**: A486 (cross-half C_x 0.434 cancer cells, 0.820 fibroblasts), A440, A488, A494, A495 (hypoxia / mTORC1 / Wnt cues fail), A498 (broad patient-level axis), A526, A531 (dosage moves outputs in lines); **BLIND**: every residualised cross-half statistic and every share explained): how much of the clock-shaped state that a tumour's cancer cells share (across random halves of their cells) is accounted for by clonal genetics, cancer-cell programmes, the patient's time and technical factors, i.e. without a synchronising cue specific to cancer cells?
+**Units.** The A486 set (387 patients, 14 cancers; >= 50 cancer cells per half; strata cohort x chemistry, which also absorb cancer
+type), halves as cached by A486. Positive control: tumour fibroblast halves (A486, 260 patients).
+**Readout.** T = the template-signed cross-half covariance of the 14 clock genes (the numerator of A486's C_x, on residualised log
+fractions); share explained by a block = 1 - T_resid / T_raw, after regressing each half's clock-gene log fractions on the block
+(within strata), cross-fitted: covariates of half A residualise half B and vice versa, so no sampling noise is shared. Residual
+clock-shapedness: C_x of the residualised halves with its 200 matched + 200 responsive companions (A486 procedure). Intervals:
+2,000 bootstrap resamples of patients within strata.
+**Blocks (per patient and half; computed on non-clock genes; genes rhythmic in GTEx (A100 list) and clock-like genes excluded from
+every score, to limit absorbing clock outputs):**
+- B1 clonal genetics: expression-inferred copy number at the 11 clock-gene arms (smoothed expression of the arm's non-clock genes,
+  genes within 5 Mb of a clock gene excluded, against the patient's stroma), plus the cancer cells' copy-number burden (A423 score).
+- B2 programmes: MSigDB Hallmark hypoxia, mTORC1, MYC targets, Wnt, TGF-beta, EMT, interferon alpha and gamma, TNF-alpha / NF-kB, G2M,
+  E2F, an immediate-early set, and the A498 broad axis (PC1 of non-clock expression).
+- B3 patient's time: the stroma anchors' clock-plane state (A441 anchors, two coordinates; for the fibroblast control, endothelial
+  and mural anchors only).
+- B4 technical: log depth, log cells per half, log median UMI, cancer-cell definition (copy-number vs marker).
+- Combined B1-B4; and descriptive upper bound B* = the first 10 principal components of non-clock expression (any programme).
+- Clinical fields (sex, age, stage, treatment, site): too sparse (inventory), not used.
+**Generic-absorption null.** For each block, 200 random blocks of the same size: scores of random gene sets matched in size and
+expression (and, for B3, two random-gene-set plane states of the anchors), cross-fitted the same way. A block's share is "beyond
+generic" if above the q95 of its random blocks.
+**Readings (fixed now; cancer cells primary).**
+- Per block: share with interval; "shares variance with the block" only if beyond generic (not causal: a programme could follow the
+  clock state as well as set it).
+- Combined: if the residual cross-half C_x is not clock-shaped (p >= 0.05 or not above both companion q95) and the combined share's
+  interval reaches 1: "the shared state is accounted for by measured clonal, programme, host and technical factors; no cancer-specific
+  synchronising cue is needed".
+- If the residual C_x stays clock-shaped beyond companions: "a tumour-shared clock-shaped state remains that none of the measured
+  factors accounts for: compatible with a synchronising cue specific to cancer cells, a tumour-specific phase of entrainment, or
+  unmeasured clonal factors" (not separated).
+- Fibroblast control: B3 is expected to explain the largest share; if B3 is not beyond generic in fibroblasts, the decomposition is
+  not trusted.
+**Power note (before scoring; simulation).** Clock genes permuted across patients within strata in both halves, then a shared
+state planted at the observed cancer-cell size (a) as a linear function of one real block (truth: share ~ 1 for that block), (b)
+independent of every block (truth: share ~ 0, residual C_x passes), 100 replicates each; reported: recovered shares, interval
+widths, the random-block q95. Decidable if (a) gives share >= 0.7 with the block beyond generic in >= 0.8 of replicates and (b) keeps
+the residual C_x passing in >= 0.8; otherwise descriptive.
+**Limits.** Expression-based copy number also carries arm-level expression programmes; no mutation calls; no sampling times; a
+programme that follows a running clock is absorbed as if it explained it (direction not identified); B* is an upper bound, not an
+explanation.
