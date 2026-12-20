@@ -18042,6 +18042,16 @@ Q intervals of S and H are separated by its rule in >= 0.8 of the replicates. No
 **Limits.** If both institutes harvest at a similar time after passage and each line keeps its own period, a synchronised phase could be
 reproduced; passages, library preparations and depths differ between institutes; the Broad state used in S was seen (A529).
 
+**A530 data note (2026-12-20, counts only, before any clock-gene statistic of a Sanger profile).** Cell Model Passports
+`rnaseq_all_20260323` (licence CC BY-NC-ND 4.0: derived frames stay internal) has 695 Sanger-generated profiles, one per model. 126 lines
+of the A529 solid pool are paired, all in Sanger dataset 30 (median depth 164 M against 58-70 M at the Broad). Only Bowel (26) meets the
+registered >= 15 lines per lineage (`A530_institutes/output/paired_inventory.csv`). Changes fixed now, from these counts only:
+(1) one pooled unit of all 126 paired lines; within each institute, log fractions residualised on lineage (lineages with < 5 paired
+lines merged into one "other solid" level; Broad also on library type); permutations and bootstraps within that lineage factor; Bowel
+alone is descriptive. (2) Counts: RSEM expected counts in both institutes (the quantifier of the A529 Broad frames); Sanger htseq read
+counts as a sensitivity. Power rule, companions and readings unchanged. At 126 lines the power note may well find A530 not decidable
+(A529 needed full adult amplitude at 1,175 lines); it is then reported as a power note with a descriptive run, as registered.
+
 ## A531 (2026-12-20, same user instruction; staged: labels and counts (lesion and dosage distribution among the A529 lines, no expression), then a power note (planted shifts, no real relation), then one scoring run; **NOT BLIND**: A529 (one axis at -42 deg, activator / RORE genes against E-box targets; PC loadings), A528 inventory (TCGA lesion prevalence, labels only); **BLIND**: every relation between a clock-gene lesion or copy number and expression in the lines): do static changes of clock-network dosage move a line along the clock-shaped axis, in the direction set by which arm is changed?
 **Why.** The arrest states of the clock sit at the two ends of the activator / E-box-target axis: BMAL1 loss leaves E-box targets low,
 CRY / PER loss leaves them high (constitutive BMAL1 activity). If dosage moves lines along this axis as predicted, static network states
@@ -18069,6 +18079,14 @@ and descriptive.
 relations: clock-shaped covariation does not require a cycle". Fail with power: "not shown". Never "lines have no clock".
 **Limits.** Copy number follows arm-level aneuploidy (the arm-matched companions address it); dosage compensation; E-box targets have
 regulators outside the clock; damaging mutations include passengers.
+
+**A531 data note (2026-12-20, labels only, no expression read).** 1,138 of the 1,175 solid lines have copy number. Log2 relative copy
+number: activator dosage SD 0.197, repressor dosage SD 0.150, genome-wide SD 0.046 (`A531_dosage/output/inventory/dosage_distribution.csv`).
+The registered lesion classes are nearly empty: 8 activator-loss lines (all ARNTL damaging mutations, none by copy number) and 0
+repressor-loss lines (`lesion_totals.csv`); the lesion-class means are not reported. ARNTL and CRY2 share 11p, NPAS2 and PER2 share 2q,
+so the two dosages are partly confounded by arm-level copy number; both stay in one model as registered, and the arm-matched companions
+reproduce the same sharing (each companion gene is matched to its clock gene's arm). DepMap names ARNTL "BMAL1" in the mutation matrix
+(alias mapped).
 
 ## A532 (2026-12-20, same user instruction, after the user's suggestion to use spliced / unspliced counts; staged: data and counts (recount3 coverage of the CCLE runs and of the GTEx control; per-gene mean spliced / unspliced counts only), then a power note (planted lead and planted static states on the real design), then one scoring run; **NOT BLIND**: A529, A337 (timed lead median 1.27 h, range 0.61-3.00; untimed recovered at n >= 20-36, not at n = 12), A342 (untimed skin lead 1.19 / 1.41 h on direct introns), A328b / A339 (extra-Poisson intronic noise widens intervals 1.6-2.9 times); **BLIND**: every unspliced clock-gene statistic of any CCLE run and of the GTEx control): does the lines' clock-shaped state carry a pre-mRNA lead, as a cycling population would, or none, as a static state would?
 **Why.** In a cycling population pre-mRNA runs ahead of mature mRNA by about the mRNA lifetime: the unspliced clock-plane state is rotated
