@@ -18010,3 +18010,120 @@ covariation at about adult amplitude or more; a null would be uninformative belo
 line statistic).** The statistic, units, seeds and companions are those registered; `a529.py --stage score --force-descriptive` reports H529.1
 (pooled and per lineage), H529.2 (matched lineages against the A441 per-cancer C, plain covariate, 14 genes), and the reference units H529.4.
 No verdict is written for H529.1; H529.3 sensitivities are run only if the pooled C is above both q95.
+
+## A530 (2026-12-20, user: "Yes, for the scouting, downloading,... You can use sonnet subagents", after A529 and its erratum (a static per-line state or populations synchronised by handling); staged: data and counts (Sanger profiles, overlap with the A529 lines), then a power note (planted static and handling scenarios on the real design, no real clock-gene statistic of the Sanger profiles), then one scoring run; **NOT BLIND**: A529 (Broad pooled C 0.337, per lineage, one-axis ratio 0.117, axis -42 deg, PC loadings), A486 (cross-half C_x 0.434 against whole 0.440); **BLIND**: every clock-gene statistic of the Sanger profiles and every cross-institute statistic): is the lines' clock-shaped state a property of the line, reproduced when the same lines are grown, harvested and sequenced independently at another institute?
+**Why.** Passage, medium change and plating synchronise cultured clocks. A population harvested at a fixed time after its last reset
+carries a synchronised state set by handling; an independent culture at another institute, under its own protocol and timing, does not
+reproduce it. A static per-line state (clock-network dosage, differentiation) is reproduced.
+**Units.** Cell Model Passports RNA-seq (Wellcome Sanger Institute; processed gene counts; only profiles generated at Sanger, any
+Broad-derived profile excluded), lines of the A529 solid pool with a Sanger profile, paired with their A529 DepMap default profile.
+Within each institute, counts residualised on lineage x library type (A529 strata). Unit = lineage with >= 15 paired lines; pooled by line
+number (A529).
+**Statistic.** Cross-institute signed coherence C_x (the A486 `c_cross` code: signed coherence of the cross-covariance between the
+Broad and the Sanger log fractions of the same lines; waveform `BASE`, 14 genes), per unit, pooled; within-institute C_B and C_S on the
+same paired lines (A529 statistic). Retention Q = C_x / sqrt(C_B C_S), computed only if pooled C_B and C_S are both > 0. Null for C_x:
+10,000 permutations of the line pairing within lineage. Interval: 2,000 bootstrap resamples of lines within lineage. Companions: 200
+matched and 200 responsive pseudo-waveform sets, C_x and Q on each. Seed 530.
+**Tests.**
+- **P530.0 (precondition).** Pooled C_S permutation p < 0.05 and above both companion q95: the Sanger profiles carry the state. Fails:
+  A530 uninformative.
+- **H530.1 (a per-line part).** Pooled C_x permutation p < 0.05 and above both companion q95.
+- **H530.2 (a handling part).** Q's 90 % upper bound below the 5th percentile of Q under the simulated fully static scenario (S below).
+- Descriptive: Q per lineage; Q / median Q under S as the share of the clock-shaped state reproduced across institutes.
+**Power and decidability (fixed now).** Sanger clock-gene log fractions permuted across lines within stratum (structure destroyed), then a
+planted state: S (static), each line's own Broad 14-gene state (A529, seen); H (handling), the Broad state of another line of the same
+lineage (permuted). 200 replicates each. H530.1 decidable if its pass rate is >= 0.8 under S and <= 0.1 under H; H530.2 decidable if the
+Q intervals of S and H are separated by its rule in >= 0.8 of the replicates. Not decidable: power note, descriptive run as A529.
+**Readings.**
+- H530.1 passes and H530.2 fails: "the lines' clock-shaped state is reproduced across institutes: a property of the line". Favours a
+  static per-line state; a line's own period read at a similar protocol time is not excluded (limits; A532 separates it).
+- H530.1 fails with power and H530.2 passes: "not reproduced across institutes": favours synchrony set by handling.
+- Both pass: a share of each (Q / median Q under S).
+**Limits.** If both institutes harvest at a similar time after passage and each line keeps its own period, a synchronised phase could be
+reproduced; passages, library preparations and depths differ between institutes; the Broad state used in S was seen (A529).
+
+## A531 (2026-12-20, same user instruction; staged: labels and counts (lesion and dosage distribution among the A529 lines, no expression), then a power note (planted shifts, no real relation), then one scoring run; **NOT BLIND**: A529 (one axis at -42 deg, activator / RORE genes against E-box targets; PC loadings), A528 inventory (TCGA lesion prevalence, labels only); **BLIND**: every relation between a clock-gene lesion or copy number and expression in the lines): do static changes of clock-network dosage move a line along the clock-shaped axis, in the direction set by which arm is changed?
+**Why.** The arrest states of the clock sit at the two ends of the activator / E-box-target axis: BMAL1 loss leaves E-box targets low,
+CRY / PER loss leaves them high (constitutive BMAL1 activity). If dosage moves lines along this axis as predicted, static network states
+produce clock-shaped covariation, the mechanism the clock-shape tests cannot exclude (A529 erratum). It does not by itself separate a
+static state from a synchronised one (dosage also sets the mean levels of a cycling clock): H531.3 gives the share carried by dosage.
+**Exposures (DepMap 24Q2, A529 solid lines with copy number).** Activator dosage = mean log2 relative copy number (`OmicsCNGene`) of ARNTL,
+CLOCK, NPAS2; repressor dosage = mean over PER1, PER2, PER3, CRY1, CRY2. Lesion classes (descriptive): activator loss = ARNTL damaging
+mutation (`OmicsSomaticMutationsMatrixDamaging` > 0) or relative copy number < 0.3; repressor loss = both CRY1 and CRY2, or both PER1 and
+PER2, lost by the same rule.
+**Readout.** R = mean z of the log fractions of DBP, TEF, NR1D1, NR1D2, CIART (E-box targets in neither exposure), counts residualised on
+lineage x library type.
+**Model.** R ~ activator dosage + repressor dosage + genome-wide dosage (mean log2 relative copy number of all genes) within lineage.
+Null: 10,000 permutations of the exposure rows within lineage. Specificity companion: the same coefficients for 200 dosage sets of three
+(activator) and five (repressor) random non-clock genes, each gene matched on chromosome arm to a clock gene of the set. Seed 531.
+**Tests.**
+- **H531.1.** Activator coefficient > 0 (one-sided permutation p < 0.05) and above the companion q95.
+- **H531.2.** Repressor coefficient < 0 (one-sided p < 0.05) and below the companion q05.
+- **H531.3 (descriptive).** Among lines without a lesion, the share of the A529 axis score (projection of the plane state on -42 deg)
+  explained by the two dosages, cross-validated R^2 (10-fold within lineage), beside the companion sets.
+- Descriptive: lesion-class means of the axis score.
+**Power (fixed now).** Planted coefficients on the real design (real copy number, R permuted then shifted by b x dosage), 200 replicates;
+H531.1 / H531.2 decidable if the pass rate is >= 0.8 at the coefficient that moves R by 0.25 SD per SD of dosage. Not decidable: power note
+and descriptive.
+**Readings.** H531.1 and H531.2 pass: "static changes of clock-network dosage move cancer cell lines along the clock's own phase
+relations: clock-shaped covariation does not require a cycle". Fail with power: "not shown". Never "lines have no clock".
+**Limits.** Copy number follows arm-level aneuploidy (the arm-matched companions address it); dosage compensation; E-box targets have
+regulators outside the clock; damaging mutations include passengers.
+
+## A532 (2026-12-20, same user instruction, after the user's suggestion to use spliced / unspliced counts; staged: data and counts (recount3 coverage of the CCLE runs and of the GTEx control; per-gene mean spliced / unspliced counts only), then a power note (planted lead and planted static states on the real design), then one scoring run; **NOT BLIND**: A529, A337 (timed lead median 1.27 h, range 0.61-3.00; untimed recovered at n >= 20-36, not at n = 12), A342 (untimed skin lead 1.19 / 1.41 h on direct introns), A328b / A339 (extra-Poisson intronic noise widens intervals 1.6-2.9 times); **BLIND**: every unspliced clock-gene statistic of any CCLE run and of the GTEx control): does the lines' clock-shaped state carry a pre-mRNA lead, as a cycling population would, or none, as a static state would?
+**Why.** In a cycling population pre-mRNA runs ahead of mature mRNA by about the mRNA lifetime: the unspliced clock-plane state is rotated
+forward from the spliced state (timed tissues +0.6 to +3 h, A337). A static state moves pre-mRNA and mRNA together: no rotation. This
+needs no host, and a one-axis spread rotates as well (only sign and size are used, not the conformality of the map).
+**Units.** A529 solid lines with a recount3 run (SRP186687, matched by CCLE name: 767 of 1,175 at the metadata check), counts residualised
+on lineage x library type; Fibroblast lines (39) as a descriptive reference. Pipeline control: GTEx v8 skin not sun-exposed (recount3, all
+samples passing recount3 QC), untimed.
+**Counts (recount3 per-base coverage, unstranded, GENCODE G029).** Spliced = coverage over the union of the gene's exons, bases shared with
+another gene removed, divided by read length. Unspliced = coverage over direct introns (intronic bases outside every exon of any gene, 10 bp
+trimmed at each boundary, bases inside another gene's body on either strand removed), divided by read length. Genes with < 1 kb of direct
+intron leave the companion pool; a clock gene below 1 kb is named in the scout and dropped.
+**Statistic.** A328b estimators unchanged: matched (primary), pergene (companion), plain (never read alone); waveform `BASE`, 14 genes;
+gate 10,000 permutations of the unspliced rows within stratum; 90 % interval from 2,000 bootstrap resamples of lines within lineage;
+companions 200 matched and 200 responsive sets with their own unspliced counts. Seed 532. The estimator moves into the clocksync API
+before the power note, checked to reproduce A342's matched leads exactly.
+**Tests.**
+- **P532.0 (pipeline).** GTEx skin matched gate p < 0.05 and 90 % interval within (0, 6 h). Fails: the coverage counts are not trusted and
+  A532 is uninformative.
+- **H532.1 (cycling).** CCLE pooled: matched gate p < 0.05, 90 % interval within (0, 6 h), pergene lead > 0.
+- **H532.2 (static, equivalence).** Matched gate p < 0.05 and 90 % interval inside (-0.5 h, +0.5 h).
+- Descriptive: per-lineage leads, fibroblast lines, the responsive condition (never decisive: it misses running clocks, A337).
+**Power and decidability (fixed now).** Real spliced and unspliced depths per gene; clock-gene log fractions permuted across lines within
+stratum, then planted: S0 static (one shared state in spliced and unspliced); S0' static mixed (half of the genes, drawn at random per
+replicate, vary through mRNA stability: unspliced unchanged for them); C1 cycling, lead 1.27 h; C0.6 cycling, lead 0.61 h. 200 replicates
+each. H532.1 decidable if pass >= 0.8 at C1 and <= 0.05 at S0 and S0'; H532.2 decidable if pass >= 0.8 at S0 and <= 0.05 at C0.6. Not
+decidable: power note and descriptive run.
+**Readings.**
+- P532.0 passes, H532.1 passes: "the lines' clock-shaped state carries a pre-mRNA lead: the cells of a line cycle in step" (synchrony set
+  by handling, or a line property read at a fixed time: A530).
+- P532.0 passes, H532.2 passes: "no pre-mRNA lead: a static clock-gene state in lines".
+- Neither: undecided.
+**Limits.** Unstranded coverage; poly(A) libraries carry few intronic reads; a static state whose stability changes are concentrated in one
+arm could mimic a rotation (S0' bounds this); the GTEx control is untimed (its expected sign is from A342).
+
+## A533 (2026-12-20, same user instruction, after the user's suggestion of scBaseCount for 10x unspliced counts; staged: data and counts (scBaseCount Velocyto files of the A441 cohorts, barcode match to the A441 cell labels, cells per compartment, per-gene mean spliced / unspliced counts), then a power note, then one scoring run; **NOT BLIND**: A441 per-cancer C (ESCA 0.812), A486, A494, A499 (host iota 0.19, cancer 0.466), A513 (ESCA cancer cells detached, c 0.048), A524, A337 / A342 leads, the coverage check of 2026-12-20 (763 SRX; 214 of 642 patients in cohorts >= 80 % covered; ESCA 67); **BLIND**: every unspliced clock-gene statistic of any tumour compartment): do the cancer cells' clock-shaped states carry a pre-mRNA lead, as cells cycling in step would, beside the fibroblasts and endothelium of the same tumours, which follow the patient's time?
+**Units.** A441 patients (A441 de-duplication) whose SRX are in scBaseCount 2026-01-12 Velocyto (Homo sapiens); cells matched by barcode
+to the A441 labels; pseudobulks per patient x compartment, >= 50 cells: cancer cells (the A441 cancer-cell compartment) and stroma
+(fibroblast + endothelial, the A499 host). Strata: cohort x chemistry (3' / 5'). Primary: ESCA (GSE160269 / SRP327758, SRP567887).
+Secondary: pooled over cancers with >= 10 matched patients.
+**Counts.** `spliced` and `unspliced` layers; `ambiguous` dropped.
+**Statistic.** As A532 (A328b matched estimator primary, pergene companion; gate 10,000 permutations within stratum; 2,000 bootstrap
+resamples of patients within cohort, cancer and stroma resampled together; 200 + 200 companions). Seed 533.
+**Tests.**
+- **P533.0 (positive control, ESCA).** Stroma matched gate p < 0.05 and 90 % interval within (0, 6 h). Fails: A533 uninformative for ESCA.
+- **H533.1 (ESCA, cycling).** Cancer-cell matched gate p < 0.05 and 90 % interval within (0, 6 h).
+- **H533.2 (ESCA, static).** Cancer-cell interval inside (-0.5 h, +0.5 h) and the paired cancer minus stroma difference below 0 (90 %).
+- **H533.3 (pooled, secondary).** H533.1 and H533.2 over cancers, P533.0 on the pooled stroma.
+**Power and decidability (fixed now).** As A532 on the real counts of each compartment (S0, S0', C1, C0.6; 200 replicates), and P533.0
+at C1 on the stroma counts. Decidable as A532; otherwise power note and descriptive run.
+**Readings.**
+- P533.0 and H533.1 pass: "oesophageal cancer cells cycle in step, detached from the patient's time": "detached clock" keeps its wording.
+- P533.0 and H533.2 pass: "the oesophageal cancer cells' coherent clock-gene state carries no pre-mRNA lead where their stroma's does: a
+  static clock-gene state". "Detached clock" becomes "a clock-gene state of their own".
+- Otherwise undecided; the wording stays at "clock-gene state" (A529 erratum).
+**Limits.** 10x unspliced reads come mostly from priming inside introns, so long-intron genes (NPAS2, RORA, CLOCK) dominate and short
+genes (DBP, NR1D1, PER1) are thin; barcode-match losses; ESCA cohorts are mainly squamous; scBaseCount's STARsolo annotation differs from
+the authors' processing.
