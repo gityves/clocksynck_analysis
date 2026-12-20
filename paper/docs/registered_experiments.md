@@ -18299,3 +18299,12 @@ R1 measures size beyond own variation; it is not clock-specific (companions also
 response or static network state also adds it, so a positive reads "a clock-shaped state of real size", never "a running clock";
 the clock-specific part stays with C. Agreement with the C calls is reported (H535.1, descriptive: R1 call = C call in each of the five).
 **A535 outcome (2026-12-20):** lung and adrenal adult size; liver, kidney, heart not detected (adult detection 0.99-1.00 at these n); H535.1 4 of 5 agree with C (liver differs). Results entry in results_preliminary.md.
+
+**A532 power note (2026-12-20; simulation only, nothing real computed; `A532_ccle_lead/scripts/a532_power.py`, 200 replicates per
+scenario x s x unit, 19 min; `output/power/{power,decision,replicates}.csv`).** Not decidable. Units: CCLE pooled 767 solid lines (19
+lineages, 27 lineage x library strata), GTEx skin 606 (no strata, as A342 had none beyond its volunteer term), Fibroblast lines 39;
+13 genes (DBP out). Primary split-gene lead, s = 1: CCLE C1 median 1.33 h (90 % width 1.99 h), S0 0.05 h (1.54 h); GTEx skin C1 1.24 h
+(0.99 h). The matched and per-gene estimators are pulled toward 0 (CCLE C1 0.23 / 0.73 h), as in A533. P532.0 (skin, C1) passes 1.000
+at s = 1, 0.120 at s = 0.5. H532.1 (CCLE) passes 0.825 at C1 but 0.095 at S0 and 0.135 at S0' (needs <= 0.05); H532.2 passes 0.000 at
+S0 (the 1.5 h interval cannot sit inside +-0.5 h). At s = 0.5 every interval is 11-12 h wide and nothing passes (C1 0.040). The
+phase-concentrated cycling variant passes H532.1 0.455 (pergene lead > 0 fails more often there). Fibroblast lines (39): C1 0.240.
