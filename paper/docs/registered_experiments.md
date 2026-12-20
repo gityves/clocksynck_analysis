@@ -18271,3 +18271,13 @@ on the first 100 of them, so pass rates (which need the companions) are over 100
 on gene-permuted copies by thinning (as `clocksync.simulate` / A533 `thin_clock`) at the A529 axis (-42 deg), with a standard-normal
 score per sample scaled so its plane variance equals that of a uniform-phase cycle at the waveform amplitude. Output aggregates only
 (per tissue x design x condition rates and quantiles); no per-donor row is written.
+
+**A534 stage-1 outcome (2026-12-20; `A534_organised/output/calibration/{inventory,rates,usability}.csv`, 45.5 min).** Neither rung is
+usable at either design, so by the registered readings no target negative could be read ("not decided"): stages 2-3 are not run and
+no A534 statistic was computed on tumours or lines. Rung 1: false positives at most 0.05 in gene-permuted copies (all tissues), but at
+hospital hours n = 65 only 4 of 8 computed tissues reach 0.8 (needs 6; liver 1.00, lung 0.99, prostate 0.94, oesophagus 0.94; thyroid
+0.52, stomach 0.47, colon and breast 0.00); n = 179 is not calibrated (one tissue has enough 08-18 h donors). The binding constraint is
+the companion bar, not the permutation null (share p1 < 0.05 at 08-18 h: 1.00 in six of the eight tissues): generic co-regulated gene
+sets add as much plane variance as the clock genes in breast and colon. Rung 2 is not specific: a planted static axis passes it in
+0.16-0.35 of subsamples in every tissue (post hoc, not investigated by the agent: the minimum eigenvalue of a rank-one state plus noise
+is pushed up relative to a null without organised variance, so the R2 null is too lenient against one-axis states).
