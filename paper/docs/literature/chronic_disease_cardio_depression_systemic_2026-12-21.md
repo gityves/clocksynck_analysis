@@ -1,0 +1,104 @@
+# Prior expectations: hypertension, ischaemic heart disease / heart failure, depression, chronic disease (2026-12-21)
+
+Scope: literature review only (no data analysis). Search tool: Europe PMC REST (search plus abstract retrieval). "Verified" means the record was opened in Europe PMC and the title, journal, year and DOI/PMID were read; the claim summary below is taken from the abstract, not the full text. Anything else is marked "(unverified)".
+Correction to the brief: Wucher et al. 2023 is in PLoS Biology (not Science), and is a time-of-death day-night/seasonal atlas, not a sex/age paper. The sex and age paper is Talamanca et al. 2023 (Science).
+
+Vocabulary: amplitude (A), phase (P), inter-organ synchrony (S).
+
+## A. Hypertension, ischaemic heart disease, heart failure
+
+### A1. Human heart and vessels
+| Claim | Species / tissue / design | Direction | Reference |
+|---|---|---|---|
+| PER1/PER2/BMAL1 rhythmic in human heart; no rhythm difference between healthy donors (n=9), coronary heart disease (n=16) and cardiomyopathy (n=39). CRY1 not rhythmic. Heart amplitudes "more distinct than any other human tissue studied". | Human left papillary muscle at transplant, time-of-sampling cosinor, n=64 | No amplitude or phase difference by disease (low power; small control group; end-stage, medicated) | Leibetseder V et al. Chronobiol Int 2009. "Clock genes display rhythmic expression in human hearts". PMID 19444745, doi:10.1080/07420520902924939. Verified |
+| Time-of-day of aortic-valve surgery changes perioperative injury (afternoon HR 0.50 for MACE; troponin ratio 0.79); human myocardium ex vivo shows morning-afternoon variation in hypoxia-reoxygenation tolerance with REV-ERB-alpha highest in the morning; mouse Rev-erb-alpha deletion protective | Human atrial/ventricular samples from a randomised morning vs afternoon trial (n=88) plus cohort n=596 pairs; mouse | Establishes a functional clock in human heart; says nothing on disease amplitude/phase | Montaigne D et al. Lancet 2018. "Daytime variation of perioperative myocardial injury in cardiac surgery and its prevention by Rev-Erb-alpha antagonism". PMID 29107324, doi:10.1016/S0140-6736(17)32132-3. Verified |
+| Heart failure: central-clock outputs dampened (melatonin amplitude down, cortisol mesor up and variation down, nocturnal BP dip absent in 77.8%); peripheral clock gene profiles in heart, kidney, liver of mouse and zebrafish HF models "similar, with expected phase relations", i.e. intact | Human blood, 7 time points over 24 h, 46 HF vs 24 controls; animal peripheral organs every 4 h | Humans: output rhythms down (systemic endocrine). Animals: peripheral molecular clock preserved. Human peripheral tissue clock NOT measured | Crnko S et al. EBioMedicine 2023. "The circadian clock remains intact, but with dampened hormonal output in heart failure". PMID 37075492, doi:10.1016/j.ebiom.2023.104556. Verified |
+| Cardiomyocyte-specific Bmal1 loss causes contractile/metabolic dysfunction (diastolic dysfunction, impaired inflammation resolution) | Mouse | Clock loss is causal for heart disease; reverse (disease dampens clock) not tested here | Young ME et al. J Biol Rhythms 2014, PMID 25238855, doi:10.1177/0748730414543141; Ingle KA et al. Am J Physiol Heart Circ Physiol 2015, PMID 26432841. Verified |
+| After MI in mouse, vascular (cremaster) myogenic tone is locked at the circadian maximum while "circadian molecular clock gene expression cycles normally"; disrupting the clock mitigates injury | Mouse | Disease dissociates a clock output from a normally cycling molecular clock (local output change, not clock dampening) | Kroetsch JT et al. Cardiovasc Res 2023. PMID 36418171, doi:10.1093/cvr/cvac174. Verified |
+| Reviews: clock and MI/ischaemia-reperfusion; Physiological Reviews 2026 on cardiovascular circadian biology | Review | Context | Eckle T et al. Circ Res 2024, PMID 38484024; Shea SA et al. Physiol Rev 2026, PMID 41500519; Thosar SS, Butler MP, Shea SA. J Clin Invest 2018, PMID 29856365. Verified (titles only) |
+
+Not found in Europe PMC searches (so no claim made): a human timed or post-mortem study of vascular (aorta, arterial) clock amplitude in hypertensive vs normotensive donors; a human study of clock genes in failing vs non-failing myocardium with timing. Searches for human blood-vessel or PBMC clock genes in hypertension returned only 2026 reviews. Treat as gap (but absence from a keyword search is not proof of absence).
+
+### A2. Blood pressure, kidney, vessels (animal)
+| Claim | Design | Direction | Reference |
+|---|---|---|---|
+| Bmal1-/-, Clock-mut, Npas2-mut mice lose 24-h BP and heart-rate rhythm (ultradian rhythm remains); clock modulates sympathoadrenal stress response | Mouse, telemetry | Clock loss abolishes BP rhythm | Curtis AM et al. PNAS 2007. "Circadian variation of blood pressure and the vascular response to asynchronous stress". PMID 17360665, doi:10.1073/pnas.0611680104. Verified |
+| Cry1/Cry2-null mice: salt-sensitive hypertension through constitutive adrenal Hsd3b6 and aldosterone excess | Mouse | Systemic clock loss raises BP (adrenal-local mechanism) | Doi M et al. Nat Med 2010. PMID 20023637, doi:10.1038/nm.2061. Verified |
+| Per1 knockout: lower BP, renal ET-1 up; Per1 regulates ENaC and sodium-handling genes in collecting duct cells | Mouse, cells | Local renal clock tunes BP; loss lowers BP | Stow LR et al. Hypertension 2012. PMID 22526258, doi:10.1161/HYPERTENSIONAHA.112.190892. Verified |
+| Collecting-duct Bmal1 loss lowers BP in male but not female mice | Mouse | Sex-specific local kidney effect | Zhang D et al. Am J Physiol Renal Physiol 2020. PMID 31904281, doi:10.1152/ajprenal.00364.2019. Verified |
+| Molecular clock in kidney involved in predictive circadian adjustment of renal function (Clock-deficient mice) | Mouse | Kidney clock controls output rhythms | Zuber AM et al. PNAS 2009. PMID 19805330, doi:10.1073/pnas.0904890106. Verified |
+| Review of clock genes in hypertension from rodent models | Review | Hypertension phenotypes follow from clock loss; reverse not shown | Richards J, Diaz AN, Gumz ML. Blood Press Monit 2014. PMID 25025868; Stow LR, Gumz ML. J Am Soc Nephrol 2011 (kidney clock), PMID 21436284. Verified (titles only) |
+| Circadian misalignment (forced desynchrony) raises BP, inflammation, reduces leptin in healthy humans | Human, controlled laboratory protocol | Misalignment causes cardiovascular risk (the arrow is clock to disease) | Morris CJ et al. PNAS 2016. PMID 26858430, doi:10.1073/pnas.1516953113. Verified (title only) |
+
+Non-dipping BP is common in HF (Crnko 2023 above). I did not find a verified human study that links non-dipping to peripheral tissue clock amplitude (gap).
+
+### A3. A summary of what A implies
+- Causality runs mainly clock loss -> hypertension / cardiac dysfunction (mouse). Disease -> dampened peripheral clock in human tissue is essentially untested; the one human time-series (Leibetseder 2009) found no disease difference in heart, and the one human HF timed series (Crnko 2023) found dampened central outputs with, by inference from animal models, intact peripheral clocks.
+- Local mechanisms (kidney Per1/Bmal1, adrenal Hsd3b6, vascular smooth muscle) dominate the hypertension literature. A systemic body-wide dampening is not a standard hypothesis there.
+
+## B. Depression and bipolar disorder
+
+| Claim | Species / tissue / design | Direction | Reference |
+|---|---|---|---|
+| Time-of-death analysis in 6 brain regions (DLPFC, ACC, hippocampus, amygdala, NAc, cerebellum): 55 controls, 34 MDD. Several hundred rhythmic transcripts per region, >100 consistent across regions, core clock genes top. "Cyclic patterns much weaker in MDD due to shifted peak timing and potentially disrupted phase relationships between individual circadian genes" | Human post-mortem brain, time of death, n=89 | MDD: rhythmicity down (amplitude/detectability), phase shifted, gene-gene phase relations disrupted. Local to brain; no peripheral tissue | Li JZ et al. PNAS 2013. PMID 23671070, doi:10.1073/pnas.1305814110. Verified |
+| Same group's interpretation: clock-gene dysregulation in MDD and rapid antidepressant mechanisms | Human post-mortem, review/perspective | As above | Bunney BG et al. Mol Psychiatry 2015. PMID 25349171, doi:10.1038/mp.2014.138. Verified |
+| Core clock genes rhythmic with strong phase concordance across caudate, putamen, NAc in non-psychiatric donors; some discordant non-clock clusters across subregions | Human post-mortem striatum | Baseline: inter-region synchrony of clock genes within brain | Ketchesin KD et al. PNAS 2021. PMID 33372142, doi:10.1073/pnas.2016150118. Verified |
+| Rhythmic transcriptome in PFC altered in schizophrenia (diurnal rhythms, time of death) | Human post-mortem DLPFC, schizophrenia vs control | Rhythms in the disorder altered; shows method works for psychiatric disease | Seney ML et al. Nat Commun 2019. PMID 31399567, doi:10.1038/s41467-019-11335-1. Verified (title only) |
+| 12-h rhythms in human DLPFC altered in schizophrenia | Human post-mortem | As above | Scott MR et al. PLoS Biol 2023. PMID 36693045, doi:10.1371/journal.pbio.3001688. Verified (title only) |
+| Power and design of omics cosinor tests | Methods | Relevance: post-mortem rhythm power is limited | Zong W et al. Stat Med 2023. PMID 37265194. Verified (title only) |
+| Fibroblasts from 12 bipolar patients vs 12 controls: period unchanged; amplitude of BMAL1, REV-ERB-alpha, DBP reduced, DEC2/DBP level reduced (only DBP level survives Bonferroni) | Human skin fibroblasts, in vitro bioluminescence/qPCR, n=12 v 12 | Bipolar: amplitude down (weak), period unchanged | Yang S et al. Mol Psychiatry 2009. PMID 18301395, doi:10.1038/mp.2008.10. Verified |
+| Review of mood-related central and peripheral clocks | Review | Context | Ketchesin KD, Becker-Krail D, McClung CA. Eur J Neurosci 2020. PMID 30402924, doi:10.1111/ejn.14253. Verified (title only) |
+| Hair-follicle clock genes: PER3 amplitude reduced in schizophrenia with obesity (n=66; 22 per group) | Human hair follicles, self-sampled over 2 days | Amplitude down in schizophrenia, not depression (nearest peripheral psychiatric example, 2026) | Kolind MEI et al. Transl Psychiatry 2026. PMID 42934231, doi:10.1038/s41398-026-04295-w. Verified |
+
+Not found / not verified: timed peripheral (blood, fibroblast, hair) studies in unipolar MDD with amplitude/phase estimates, and lithium or antidepressant effects on human clock rhythms (searches returned no direct hit). Known from general knowledge, not verified here (unverified): lithium lengthens period via GSK3 inhibition in cells and animals; SSRIs and ketamine alter clock genes in rodents. Medication is an unavoidable confound in post-mortem MDD cohorts (Li 2013 cannot separate disease from drug and from sleep/chronotype).
+
+Reading across: the only human tissue evidence for MDD is local (brain regions), shows weaker rhythms and shifted phase, and no study relates it to a peripheral organ in the same persons.
+
+## C. Cross-cutting human multi-organ and systemic work
+
+| Claim | Species / tissue / design | Direction | Reference |
+|---|---|---|---|
+| CYCLOPS reconstructs phase without time of day; applied to liver and lung, and HCC (tumours keep clock but output aberrant) | Human, post-mortem/biopsy, untimed | Local (tumour) clock maintained, outputs changed | Anafi RC et al. PNAS 2017. PMID 28439010, doi:10.1073/pnas.1619320114. Verified |
+| Tissue-specific rhythmic gene atlas, 13 tissues, 632 GTEx donors via CYCLOPS; nearly half of protein-coding genes cycle in at least one tissue | Human GTEx, untimed (ordering inferred) | Baseline atlas; no disease contrast | Ruben MD et al. Sci Transl Med 2018. PMID 30209245, doi:10.1126/scitranslmed.aat8806. Verified |
+| Epidermis: population-level oscillator (20 timed subjects + 219 single time) | Human skin | Baseline | Wu G et al. PNAS 2018. PMID 30377266, doi:10.1073/pnas.1809442115. Verified |
+| Internal circadian time from one blood sample | Human blood | Method; supports body-time readout | Wittenbrink N et al. J Clin Invest 2018. PMID 29953415, doi:10.1172/JCI120874. Verified (title only) |
+| Day-night and seasonal variation across tissues from time and season of death, 932 GTEx donors | Human GTEx time of death | Baseline; core clock genes with marked day-night differences across tissues, thoracic tissues stronger | Wucher V et al. PLoS Biol 2023. PMID 36745672, doi:10.1371/journal.pbio.3001986. Verified |
+| CHIRAL on 914 GTEx donors, 46 tissues: clock transcripts have conserved timing relationships and "tight synchrony across the body"; structure conserved across sexes and ages; rhythms sex-dimorphic (more sustained in females); "rhythmic programs generally dampen with age across the body" | Human post-mortem, phase inferred from multiple tissues per donor | Age: amplitude down body-wide (systemic). Sex: dimorphic. Inter-organ synchrony of clock genes tight at baseline | Talamanca L, Gobet C, Naef F. Science 2023. PMID 36730411, doi:10.1126/science.add0846. Verified |
+| Ageing PFC: >1,000 genes with age-dependent rhythmicity; set gains rhythmicity in old (possible compensation); canonical clock function altered | Human post-mortem BA11/BA47, n=146, time of death | Age: rhythm pattern change, partly gain | Chen CY et al. PNAS 2016. PMID 26699485, doi:10.1073/pnas.1508249112. Verified |
+| Clock correlation distance: clock gene co-expression disrupted in human tumours vs non-tumour, across 20 datasets | Human, untimed biopsies | Local (tumour) disruption of clock structure | Shilts J, Chen G, Hughey JJ. PeerJ 2018. PMID 29404219, doi:10.7717/peerj.4327. Verified |
+| Pancreatic cancer: clock disrupted | Human | Local | Schwartz PB et al. PLoS Genet 2023. PMID 37262074, doi:10.1371/journal.pgen.1010770. Verified (title only) |
+| T2D progression in human subcutaneous adipose biopsies alters circadian genes, thermogenic, inflammation programmes (single time, cross-sectional) | Human adipose, single time | Circadian programme altered progressively with disease (local to adipose; no amplitude estimate) | Rivera-Alvarez I et al. Commun Biol 2025. PMID 40057615, doi:10.1038/s42003-025-07709-5. Verified |
+| TNF-alpha suppresses Dbp, Tef, Hlf, Per1-3 in fibroblasts and mouse liver in vivo; IL-1beta same, IFN-alpha and IL-6 not | Mouse liver, cells | Inflammatory cytokine -> amplitude/expression of peripheral clock genes down; systemic cytokine infusion acts in liver and SCN | Cavadini G et al. PNAS 2007. PMID 17646651, doi:10.1073/pnas.0701466104. Verified |
+| Clock modulates inflammatory response to Salmonella; functional clock needed for maximal proinflammatory induction | Mouse | Clock controls immunity (reverse arrow, not clock suppression) | Bellet MM et al. PNAS 2013. PMID 23716692, doi:10.1073/pnas.1120636110. Verified. (Note: this paper is NOT a TNF/IL-1 clock-suppression study; the Bellet 2013 citation in the brief should be checked. Bellet et al. 2013 on the immune system suppressing the clock is not retrieved here (unverified).) |
+| Reviews: circadian medicine; clock and human health; levels of desynchrony | Review | "Internal desynchrony" as a conceptual disease driver; mostly lab or shift-work evidence | Allada R, Bass J. N Engl J Med 2021, PMID 33567194, doi:10.1056/NEJMra1802337; Roenneberg T, Merrow M. Curr Biol 2016, PMID 27218855, doi:10.1016/j.cub.2016.04.011; Galinde AA et al. F1000Res 2022, PMID 37125019. Verified (titles only; claims in these are from general knowledge of the reviews, not read in full) |
+| ICU / critical illness | Reviews only | Clock disruption and melatonin loss in ICU patients are widely stated; Europe PMC search returned reviews (e.g. Hiemstra FW et al. Chest 2026, PMID 41429288; Haspel J et al. J Biol Rhythms 2021, PMID 33573430) but no verified human multi-organ molecular study | Verified (titles only). Primary studies: none verified |
+
+## What the literature predicts
+
+Strength of evidence codes: H-timed = human in vivo timed; H-pm = human post-mortem; H-ex = human ex vivo/cells; Animal; None.
+
+| Condition | (a) Amplitude | (b) Phase | (c) Inter-organ synchrony | Local vs systemic | Evidence |
+|---|---|---|---|---|---|
+| Hypertension | Down only in the kidney/vessel tissues that drive the phenotype, if anything; mouse knockouts raise or lower BP but disease-to-clock is untested. No expectation of body-wide dampening | Not predicted; central/behavioural shifts (non-dipping) possible | Not predicted; not measured | Local (kidney, adrenal, vessel) | Animal; H-timed for BP rhythm only (non-dipping); no human tissue clock measure |
+| Ischaemic heart disease / heart failure | Heart: no difference in transplant hearts by disease (Leibetseder; low power). HF: central output (melatonin, cortisol) dampened, peripheral clock intact in animal models. Expect small or no change in heart clock amplitude; downstream outputs may change | Possible small shifts in cardiac outputs; clock gene phase intact in animals | Not measured | Mixed: systemic endocrine output down (HF is "a systemic disease"), local molecular clock intact | H-timed (blood outputs, n=46 v 24); H-pm/ex (heart n=64); Animal for tissue clocks |
+| Depression (MDD) / bipolar | Brain: weaker rhythms in MDD (Li 2013, 34 v 55); fibroblasts: bipolar amplitude down (Yang 2009, n=12 v 12, weak) | Brain: shifted peak timing and disrupted gene-gene phase relations (Li 2013); fibroblast period unchanged | Not measured against a peripheral organ; clock genes are synchronous across brain regions at baseline (Li 2013, Ketchesin 2021) | Brain-local on available data; systemic claims rest on behaviour/sleep, not tissue | H-pm (brain), H-ex (fibroblasts); medication and sleep confounds; no verified peripheral timed MDD tissue study |
+| Chronic disease in general (inflammation, ageing) | Down by inflammatory signalling (TNF, IL-1beta; Cavadini 2007) and with age body-wide (Talamanca 2023: "dampened with age across the body"); tumours keep a clock with aberrant output (Anafi, Shilts: structure disrupted) | Generally not predicted for core clock; tumour and neural phase relations altered | Baseline "tight synchrony across the body" (Talamanca); disease effect on it unreported | Age: systemic. Cancer: local. Inflammation: plausibly systemic via cytokines, shown only in mouse | Age: H-pm (GTEx). Cytokine suppression: Animal/cells. Systemic disease -> clock: None in human tissue |
+
+### Has any prior human study measured inter-organ clock synchrony or body-wide amplitude in chronic disease?
+Not that I could verify. The only human multi-organ analyses that quantify synchrony and amplitude body-wide (Ruben 2018, Talamanca 2023, Wucher 2023) report baseline structure and age/sex effects, not disease states. Disease-oriented human studies are single-tissue (heart, brain, adipose, fibroblasts, tumour) and compare to a control group, never to the same person's other organs. The Crnko 2023 HF study is body-wide only through blood hormones and inferred by animal models. Caveat: this is a bounded Europe PMC keyword review, not systematic; a recent GTEx-disease preprint could be missed.
+
+### Gaps
+1. No human study estimates inter-organ clock synchrony (same-person cross-tissue phase offsets or coupling) as a function of disease.
+2. No human body-wide clock amplitude measure in chronic disease (hypertension, IHD, HF, MDD, T2D, COPD); the age result (Talamanca 2023) is the only systemic amplitude effect, and it is not disease.
+3. Hypertension: no verified human tissue clock study (vessel, kidney) against BP status; mouse evidence is local and runs clock-to-disease.
+4. Heart disease: Leibetseder 2009 is small, end-stage and untimed by phase relative to other organs; a disease-wise comparison with power is missing.
+5. Depression: brain only; no same-person peripheral organ; medication, sleep, cause of death and time-of-death errors uncontrolled; fibroblast data are small.
+6. Systemic inflammation dampening the clock: shown in mouse and cells; no human tissue demonstration across organs. Critical illness: reviews only.
+7. Prior work does not separate "systemic" from "local" by design, because it lacks the within-person multi-organ reference; this is the opening for a host-referenced approach.
+8. Cautions for interpretation: GTEx time-of-death is subject to death-type (ventilator, fast vs slow) effects on rhythms; this review found no verified study that quantifies that confound.
+
+## Items not verified (explicit list)
+- Bellet 2013 as source of immune suppression of the clock (the retrieved Bellet 2013 PNAS is the Salmonella paper).
+- Lithium/GSK3 period effect and SSRI/ketamine clock effects (general knowledge).
+- Viswambharan 2007 vascular Bmal1 mutants and Martino/Alibhai cardiac studies (searched, not retrieved).
+- Content of review papers beyond titles.
