@@ -18476,3 +18476,15 @@ effect if its interval excludes 0 in >= 0.8 under the scenario that plants it an
 **Limits.** Single-cell cell shares are not bulk purities (sensitivity: w scaled by the cohort's cell-type capture, not read
 primarily); no matched non-tumour tissue in most cohorts (GTEx tissues at the same n reported as the healthy reference,
 descriptive); CCD reference from mouse tissues.
+
+**A539 inventory and power note (2026-12-21; no CCD or C on real clock genes; `A539_mixing/scripts/{build,a539_power}.py`,
+`output/{inventory,power}/`).** 240 patients in 13 cohorts (>= 10 patients each; cohort = source x strata); purity median 0.342
+(q10 0.071, q90 0.679). Simulation (100 replicates per scenario; K and S calibrated to C 0.44 and 0.78 from A486): **not decidable
+for any registered effect.** Composition (CCD(M_obs) - CCD(M_fix)) about 0.05 CCD against interval widths about 0.22: power
+0.05-0.25. Misalignment reads within-patient phase alignment, not shape (0.92 when phases are aligned with the same shape, 0.45 with
+distorted shape): not specific. CCD(K) - CCD(S) is +0.22 even with equal states (noise and depth differ): confounded. A539 closes as
+a power note. Simulation observations (not tests): with a clock-shaped cancer state (C 0.44, beyond companions in every replicate)
+CCD(K) is 5.09 (90 % 4.94-5.21), near the uncorrelated ceiling 5.16 and separate from unstructured cancer cells (5.51, 5.40-5.61);
+the bulk analogue barely depends on whether cancer cells are structured (4.60 vs 4.65) and exceeds stroma (4.38) also without
+purity variation (W - S interval > 0 in 0.59 of replicates): a bulk-tumour CCD rise is expected from dilution by a weaker but
+clock-shaped cancer-cell state, and bulk CCD cannot tell whether cancer cells keep a clock.
