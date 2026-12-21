@@ -18664,3 +18664,11 @@ limit ("lesions run late against the same patient's uninvolved skin, which may i
 **Readings.** H545.1 + H545.2 pass in one or more conditions: chronic disease dampens the clock across the body in fast deaths while organs stay in step: a systemic change that host-referenced readouts cannot see, next to the local desynchrony of lesions. H545.3 pass: not a time-of-death artefact. H545.4 pass: COPD's dampening is not the steroid treatment. All fail: the note-E pattern is not confirmed under the registered design; reported descriptively per condition.
 **Limits.** Same donors as note E; deaths; comorbidity overlap between conditions; no second multi-organ human cohort.
 **Code.** `paper/exploratory/A545_bodywide_dampening/scripts/a545.py --stage power | score`. GTEx aggregates only. Labels: R on seen data (H545.1-4), D.
+
+**A545 power note (2026-12-21, label nulls and matching only, no observed contrast; `A545_bodywide_dampening/output/power/power.csv`).**
+Primary design (ventilated fast-death donors removed): T2D 34 cells / 778 sets, obesity 27 / 472, hypertension 36 / 1122,
+IHD 34 / 619, COPD 26 / 437, smoking 34 / 977; depression 2 cells (not eligible, as expected). Label-null SD of Q 0.054-0.089
+(MDE_80 0.135-0.222 <= 0.25): **H545.1 decidable in all six eligible conditions** (Holm family of six). Null SD of T
+0.117-0.220 (MDE_80 0.29-0.55). COPD without long-term steroid users: 25 cells / 387 sets, MDE_80 0.201 <= 0.40: **H545.4
+decidable**. The "pure" variant (cases free of the other six conditions) is not estimable: 0-1 cells except smoking
+(16 cells, MDE 0.27); comorbidity is the rule among these donors, so it is reported as not estimable, not replaced.
