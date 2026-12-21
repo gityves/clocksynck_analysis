@@ -1276,3 +1276,16 @@ Per the registered reading, c stays reported without intervals (ranks, Δc, d*).
   phase spread is known.
 - **Update 2026-12-18 (A517b, registered, R):** genes whose healthy phase lies on the imprecise axis (2.8 / 14.8 h; 438 GTEx-rhythmic genes) follow the cancer cells' clock state with the sign of their healthy phase (strength-weighted agreement 0.22, sign-flip null p 1e-4; 2.8 h genes at 2.9 h, 14.8 h genes at 17.4 h). A one-axis artefact cannot do this: the cancer-cell covariance turns like a clock. The 'precise-axis only' rescore asked above is no longer needed for that question.
 - **Nothing is paused.**
+
+## Q46 (2026-12-21): a per-cancer "structure by coupling" map in §7 instead of one clock score (Phase 8, figure)
+- **Proposal.** One panel per cancer type: x = clock structure kept by the cancer cells (LR' / pattern C, A513 / A447),
+  y = coupling to the patient's time (purified c, A423 / A513), points coloured by registered class, stroma (fibroblasts)
+  as the reference point per cancer; for the 7 types shared with TCGA, the bulk ΔCCD (A207) written beside each point
+  (post hoc, labelled E).
+- **Message.** Bulk clock scores mix several desynchronies (pattern lost: COAD, BRCA; detached: ESCA; kept and coupled:
+  PRAD, KIRC, THCA, LUAD) with purity and the normal reference (ΔCCD vs purity Spearman 0.705, post hoc; storyline §7
+  "Bulk clock scores and the literature").
+- **Also for the PI:** the §7 wording on running vs fixed ("most simply a running clock loosely entrained, at a phase
+  specific to each tumour; snapshot data cannot prove that it runs"), resting on the cell-line literature (A536
+  compilation, Nat Commun 2024) and A532 as a descriptive supplement.
+- **Nothing is paused** (the cancer chapter is closed on the analysis side, 2026-12-21).

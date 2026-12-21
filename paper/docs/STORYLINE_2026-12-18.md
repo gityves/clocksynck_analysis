@@ -1018,6 +1018,43 @@ The lung de-duplication erratum is already applied: post-erratum A441 and A447 v
   it too, with no link of their own to the patient's time (A491, a narrow pass). A replication is not interpretable
   (A489).
 
+*What sets the tumour-shared state* (added 2026-12-21; A537, A538):
+- **Patient's time, about a third.** Of the clock-shaped state a tumour's cancer cells share (cross-half), the patient's
+  time (stroma anchors) accounts for 0.296 (0.222-0.375), beyond random blocks; copy-number proxies (-0.009), cancer-cell
+  programmes (0.061) and technical factors (0.021) account for none beyond random blocks. A clock-shaped remainder stays
+  (cross-half C 0.407, beyond both families). Fibroblast control: patient's time 0.537, all blocks 0.719 (A537).
+- **Clone or tumour level: not decided** (A538, descriptive; E1 post hoc). Copy-number subclones share less than random
+  halves (D 0.362, primary 36 patients; 0.435, 141), not explained by a normal-like, host-coupled subclone (E1), but not
+  in copy-number-called malignant cells (D -0.024, 16 patients), the one set free of normal epithelium.
+- **Open:** whether a clonal property, a cue specific to cancer cells, or a tumour-specific phase of entrainment sets the
+  remaining two thirds.
+
+*Running clock or fixed state: most simply a running clock, not proven* (literature; A532 supplement):
+- **Capacity.** Most malignant lines oscillate in culture after synchronisation: of 28 human cancer lines with published
+  reporter or time-course calls, 13 rhythmic, 9 weak or damped, 4 arrhythmic, 2 conflicting (A536 compilation; Nat Commun
+  2024 15:7205 and others); arrhythmic lines tend to be high-grade or MYC-driven (Lellupitiyage Don 2019; Altman 2015).
+- **In tumours.** The cancer cells' state is clock-shaped with both axes, drives the outputs (A488, A491) and follows the
+  patient's time by about a third (A537). In CCLE lines, pre-mRNA leads mature RNA beyond companions (split lead 0.61 h,
+  0.43-0.80; GTEx skin positive control 2.04 h; A532, descriptive, suggestive).
+- **Wording.** "Most malignant cells keep a functional oscillator in culture; in tumours their clock-shaped, partly
+  host-following state, which their outputs follow, is most simply read as a running clock loosely entrained to the
+  patient, at a phase specific to each tumour. Snapshot data cannot prove that it runs." Our own CCLE calibration is not
+  used (A536: 3 arrhythmic lines).
+
+*Bulk clock scores and the literature* (A207; post hoc note 2026-12-21; A539 / A540 simulation):
+- **Disrupted is not uncoupled.** In TCGA, clock co-expression is disrupted in tumours (ΔCCD 0.890, replicating Shilts
+  2018) in the same cohorts whose tumours pair with their normal tissue (A207, H138.4).
+- **One score mixes several desynchronies.** Across 10 TCGA types, ΔCCD follows median purity (Spearman 0.705, post hoc),
+  and low ΔCCD partly reflects a poor normal reference (BLCA, PRAD); the types Shilts find least perturbed (PRAD, KIRC,
+  THCA) have coupled, clock-shaped cancer cells, the unpatterned ones (COAD, BRCA) are disrupted (descriptive, 7 types).
+- **Bulk CCD cannot tell whether cancer cells keep a clock** (simulation): a weaker but clock-shaped cancer state scores
+  near the uncorrelated ceiling (5.09 against 5.16), and the bulk analogue barely depends on whether cancer cells are
+  structured (4.60 vs 4.65). The counterfactual decomposition into coupling, shape and variance share is not decidable at
+  our sizes (A540, power note).
+- **Our contribution:** instead of one clock score, the tumour is read as stroma that keeps the patient's time more
+  quietly and cancer cells that differ by how much clock structure they keep and how much of the patient's time they
+  follow (Table 7.1; a per-cancer structure-by-coupling map is a PI question).
+
 **Connections.**
 - An unpatterned cancer cell is a loss; an unpatterned fetal heart is not yet formed (§4).
 - "Detached" is the one manifestation seen only in cancer cells.
