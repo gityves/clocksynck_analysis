@@ -14632,3 +14632,17 @@ Fast cohort, ventilated fast-death donors removed, A450 RIN rematch; 14 genes; l
 - Code check: the first score run stopped in the verdict step (`P.T` is the pandas transpose) before writing or printing any value; rerun with the same seeds.
 **Reading.** COPD dampens the clock across the body in fast deaths: about 18 % lower timed amplitude, shared across organs (lung among the lowest), clock-specific, not explained by steroid treatment or time-of-death spread, while host-referenced coupling and offsets stay unchanged (A233, A380). T2D is quieter across organs in the untimed readout only. The other conditions lean the same way without a decision. Same donors as note E: a confirmation of the analysis on seen data, not a replication.
 <!-- src: paper/exploratory/A545_bodywide_dampening/output/score/{tests,cells,companions}.csv; power/power.csv -->
+
+## A546 (2026-12-21, scored; one run, 34 min): obesity leaves body-wide and metabolic-module coupling unchanged in fast deaths (H546.1-3 FAIL; body-wide and overweight module within +-0.15); the one clock-specific loss is skeletal muscle (descriptive), and it does not follow the immune split (H546.4 FAIL)
+Fast cohort, ventilated fast donors removed, T2D excluded, 1:1 RIN-rematched; pooled d*, permutation null 1000, bootstrap 200 (A202 interval), 100 pseudo-clock gene sets per design.
+| design | selection | d* (90 %) | p (lower) | pseudo-clock median / q05 | reading |
+|---|---|---|---|---|---|
+| obese | module (3 tissues, 58 sets) | -0.045 (-0.165 to 0.076) | 0.28 | -0.020 / -0.251 | H546.1 FAIL |
+| obese | body-wide (20, 293) | +0.009 (-0.064 to 0.082) | 0.57 | -0.018 / -0.097 | H546.2 FAIL; within +-0.15 |
+| overweight | module (4, 91) | -0.050 (-0.121 to 0.021) | 0.11 | -0.002 / -0.163 | H546.3 FAIL (Holm 0.33); within +-0.15 |
+| overweight | body-wide (31, 527) | +0.002 (-0.033 to 0.036) | 0.52 | +0.013 / -0.053 | within +-0.15 |
+| obese | skeletal muscle (22 sets) | **-0.509 (-0.851 to -0.167)** | 0.006 | -0.024 / -0.351 | descriptive; below the pseudo-clock q05 |
+| overweight | skeletal muscle (27) | -0.093 (-0.229 to 0.044) | 0.15 | 0.000 / -0.262 | descriptive |
+- **H546.4 FAIL** (decidable at the edge): obese body-wide d* in immune-discordant sets -0.067, concordant -0.002, difference -0.066 (p 0.20; MDE 0.196). Overweight -0.043 (p 0.19, descriptive).
+- **Reading.** With ventilated fast donors removed, the A450 module lean (-0.195, ventilated included, seen) shrinks to -0.045: the module pools muscle with the two adipose depots, and only muscle loses coupling. Obese skeletal muscle couples much less to the host (d* -0.51, interval excluding 0, below 95 % of random gene sets: clock-specific; muscle alone was registered descriptive, so no claim), overweight muscle leans the same way at a fifth of the size. Elsewhere obesity leaves coupling bounded within about +-0.08 body-wide. The loss is not shown to follow immune infiltration. A local (organ-level) coupling loss, not a systemic one: it fits the title. Not decided: drive or own noise (A455), feeding or insulin cue, intramuscular composition (scout: muscle shifts <= 0.34 SD).
+<!-- src: paper/exploratory/A546_obesity_coupling/output/score/{tests,halves,tissues,pseudo}.csv; power/{power,halves}.csv -->
