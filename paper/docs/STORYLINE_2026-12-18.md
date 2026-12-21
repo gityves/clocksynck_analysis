@@ -46,7 +46,8 @@ share one ordered body time, whose clock pattern is present before birth in the 
 mammals, louder organs follow it more closely, as expected if systemic cues drive damped tissue oscillators. Disease
 could then desynchronise organs systemically, by altering cues that organs rely on to different degrees, or locally.
 We find that diabetes, ageing and inflammatory bowel disease, often proposed to desynchronise organ clocks, leave
-synchrony intact, and intensive care quiets organ clocks without reordering them. Instead, desynchrony is local:
+synchrony intact, while intensive care and, in sudden deaths, chronic obstructive pulmonary disease quiet clocks across
+the body without reordering them. Instead, desynchrony is local:
 psoriatic lesions run about 1.5 h late, more than atopic lesions, and cancer cells loosen the link to the patient that their stroma keeps, up
 to a detached clock in oesophageal cancer. Only brain death reorders the organs.
 
@@ -55,6 +56,12 @@ to a detached clock in oesophageal cancer. Only brain death reorders the organs.
 - Organs share one body time; louder ones follow it more closely, as driven oscillators
 - Chronic disease, ageing and intensive care keep the organs' circadian order
 - Desynchrony is local: psoriatic lesions, and cancer cells but not their stroma
+
+**Change of 2026-12-21 (user: same title, COPD named in the abstract).** A545 (R, registered on seen data): in fast
+deaths, COPD lowers the clock amplitude across organs (timed ratio 0.82), not explained by steroid users, while A233 /
+A380 keep its organs coupled and in phase. Against the literature (`literature/chronic_disease_synthesis_2026-12-21.md`)
+this is a systemic quieting that keeps synchrony, unlike the internal desynchrony reviews expect; it fits the title.
+T2D (untimed only) and the other conditions (not decided) are not named.
 
 **Changes from abstract v4 (2026-12-17).**
 0. **Framing.** The paper now argues one claim: internal synchrony is preserved through systemic disease and breaks
