@@ -18730,3 +18730,5 @@ was printed (obese 0.65, overweight 0.61; a label-dependent composition aggregat
 | nothing | -0.002 (0.015) | -0.002 (0.007) | (level kept) | 0.05 | 0.00 | 0.005 | 0.025 |
 
 The estimator is close to unbiased (rate -2 %, step -0.03 to -0.04). Intervals here use the SD over data sets; the scored ones use the donor bootstrap. The simulated spread assumes organs of one donor share nothing but the clock state; real donors may scatter more.
+
+**A547 note (2026-12-22, written while the scoring run was going, before any of its output was read).** The own noise psi of this model contains gene-level noise that neither damping nor dilution would change (about 45 % of psi in A412's organs; review of 2026-12-21). With such a floor damping gives g_T / a_T of about 0.5 x 0.55 = 0.28 and dilution 0.55, not 0.5 and 1. H547.4 keeps its registered rule (upper limit below 0.5) but is read as "damping excluded" only if the upper limit is also below 0.5 x (1 - the median gene-noise share of psi in the ventilated donors, `Dataset.gene_noise`), computed after the run.
