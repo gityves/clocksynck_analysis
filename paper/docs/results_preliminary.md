@@ -14661,3 +14661,20 @@ Fast cohort, ventilated fast donors removed, T2D excluded, 1:1 RIN-rematched; po
 
 - **Reading.** No tissue passes q < 0.10. Muscle is the strongest loss (p 0.009, q 0.12; clock-specific against 100 pseudo-clock sets, the only tissue so tested), but brain cortex shows a gain of the same rank (p 0.012, q 0.12), and the pooled body-wide d* is +0.009. Reported as: obesity changes no tissue's coupling at FDR 10 %; skeletal muscle is the leading, clock-specific lead, compatible with an organ-local loss and not shown beyond the scan's chance extremes. Independent replication (another muscle cohort) is needed for a claim.
 <!-- src: paper/exploratory/A546_obesity_coupling/output/score/tissue_scan.csv -->
+
+## A547 (2026-12-22, scored; one run, 10 min, after the power note): in ventilated donors the rhythm the organs share does not fade with time on the ventilator at the rate at which clocks re-align (H547.1-3 FAIL): the loss is there from the start and then holds
+361 ventilated donors (ventilation time <= 21 d, median 3.25 d) against 230 fast deaths never ventilated, 11 solid body tissues, 14 genes; maximum likelihood on the clock states, ventilation time with cohort, age, sex and ischaemic time; 1,000 permutations, 500 donor bootstraps, 40 off-plane planes and 200 responsive sets.
+
+| quantity | estimate (90 %) | lost cues predict | acute loss predicts |
+|---|---|---|---|
+| change of the log shared variance per day | **-0.032 (-0.089 to 0.009)** | -0.247 | 0 |
+| step at day 0 against fast deaths (log S, median over organs) | **-0.41 (-0.80 to -0.17)** | 0 | -0.625 |
+| change of the log own noise per day | -0.014 (-0.031 to -0.004) | 0 | 0 |
+
+- **H547.1 FAIL** (p 0.10; z -1.65, not below the off-plane 5th percentile, -2.09; below the responsive one, -0.94). **H547.2 FAIL**: the interval excludes -0.247; a time constant below 22 d is excluded (90 % bound of the rate -0.089 per day). **H547.3 FAIL on the low side**: the interval of the step excludes 0 and contains the whole loss. H547.4 not read (needs H547.1).
+- Powered: the predicted rate would have been found in every simulated data set (SD 0.026 per day; bootstrap SD here the same size).
+- Descriptive: organ donors -0.045 (-0.101 to -0.002; 288 donors; the direction of A315), living brain -0.009 (-0.134 to 0.058; 73); to day 4 -0.080 (-0.221 to 0.060), after day 4 -0.017 (-0.111 to 0.048); core loop rate -0.011 (-0.062 to 0.030), step -0.83 (-1.13 to -0.48). The loss of the living-brain donors predicted from their own ventilation times is -0.70, measured -0.40.
+- **Reading (registered).** "Lost within the first day, then stable: an acute suppression." The intensive-care loss is not the slow fading of clocks whose daily cues stopped, which METHOD 3b with one time constant of about 8 days predicts. Its steady-state fingerprint (own noise kept, A412) had been read as a weaker drive; the time course says that whatever is lost responds within a day.
+- **Limit found on reading A109 again.** The model measures everything the organs share in the clock plane. In ventilated donors about half of that is a displacement along one axis (A109 H109.2: displacement fraction 0.44; 0.68 of the shared covariance along the glucocorticoid direction), not a turning clock. A clock that fades beside a displacement that stays would also give a flat total. A550 separates the two.
+- Code: `exploratory/A547_icu_time_constant/scripts/a547.py --stage score`, model `common/clock_strength.py`.
+<!-- src: paper/exploratory/A547_icu_time_constant/output/{tests,estimates,organs,companions,power,decidable,design}.csv -->
