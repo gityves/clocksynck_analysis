@@ -233,8 +233,9 @@ def score(smoke=False):
         # sensitivities
         post_obs = A.wrap(off(pp, G) - off(pp, ~G))[0]
         post_null = A.wrap(off(pp, L) - off(pp, ~L))
+        # responders resolved: their week-12 offset is closer to 0 (higher) than the non-responders' -> upper tail
         sens.append(dict(sensitivity="post_only", readout=ro, estimate_h=float(post_obs),
-                         p_lower=float((1 + np.sum(post_null <= post_obs)) / (1 + n_perm))))
+                         p_upper=float((1 + np.sum(post_null >= post_obs)) / (1 + n_perm))))
         cb, cp = composition_pairs(t, counts, wf)
         Dc = float(D_stat(cb, cp, G)[0])
         Dc_null = D_stat(cb, cp, L)

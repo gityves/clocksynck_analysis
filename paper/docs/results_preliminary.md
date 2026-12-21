@@ -14555,3 +14555,50 @@ read (supplementary figures). Our TCGA pairs (A207, 10 cancers) with median ABSO
 - Caveats: 7 types; KIRC and THCA cancer cells are marker-defined (A423 class E), so their coupling may include normal epithelium;
   purity and coupling are collinear (LUAD lowest purity 0.45 and highest coupling).
 <!-- src: paper/exploratory/A207_ccd_grabe_tcga/output/per_cancer.csv; A513_cancer_classes/output/classes.csv (a423_c); $SCCC_DATA/tcga_purity_absolute/mastercalls.txt + tcga/cdr (type); Shilts et al. 2018 PeerJ 6:e4327 -->
+
+## A541 (scored 2026-12-21; one run, 42 s, after the power note; BLIND for every core-loop week-12 value, NOT BLIND on 14 genes (A57)): the core-loop delay clears in PASI75 responders and stays in non-responders, but the response contrast is not decidable at this size (MDE 1.92 h) and not beyond gene-set companions
+GSE117468, 105 patients with lesional and uninvolved biopsies at baseline and week 12; 74 PASI75 responders, 31 non-responders (2 of 22 placebo patients respond). Offsets lesional against uninvolved (< 0: lesion late).
+| readout | responders baseline -> week 12 [h] | non-responders baseline -> week 12 [h] | D = C_resp - C_non [h] | label p (one-sided) | sets reaching D: matched / responsive |
+|---|---|---|---|---|---|
+| core loop | -1.275 -> +0.235 | -0.985 -> -1.000 | -1.526 | 0.016 | 20.5 % / 24.5 % |
+| 14 genes | -2.650 -> -0.315 | -0.542 -> -0.485 | -2.277 | 0.046 | 19.0 % / 22.5 % |
+- **H541.1: not decidable** (registered rule: core MDE 1.92 h > 1.0 h), and not beyond companions (q05 of matched / responsive sets: core -6.05 / -7.25 h; the pseudo-clocks give very wide changes). The 14-gene change reproduces A57 (responders 2.33 h, non-responders 0.06 h).
+- **H541.2 (registered reading): "resolved" on the core loop.** Week-12 offset of responders +0.235 h (90 % -0.066 to +0.576): a delay of half the A347 core delay (-0.479 h) is excluded. 14 genes: -0.315 h (-1.130 to +0.393), undecided.
+- **Sensitivities (descriptive).**
+  - Post-only (week-12 responders minus non-responders, no baseline noise): core +1.235 h (one-sided p 0.005); 14 genes +0.170 h (p 0.40). Deviation: the code first used the lower tail; corrected to the upper tail (a resolving delay makes this contrast positive) before the docs, after seeing the value.
+  - Composition-adjusted (A518 route (i) per visit): D core -1.209 h (p 0.056), 14 genes -2.216 h (p 0.029).
+  - PASI-improvement tertiles (median improvement 0.22 / 0.90 / 1.00), change of the offset: core -0.29 / -1.55 / -1.38 h; 14 genes -0.53 / -1.71 / -2.32 h.
+  - 14-minus-core paired difference of D: -0.752 h (-2.565 to +0.964): not decided, precision or the removed genes.
+  - Treated minus placebo change: GSE117468 core -0.561 h (p 0.23), 14 genes -1.617 h (p 0.13). GSE201827 is not a placebo contrast: per the GEO design placebo patients switched to secukinumab at week 12, so both arms are treated by week 52, and its week-12 arm has 22 placebo patients with highly variable changes (core +2.86 h treated minus placebo, p 0.97). Not read.
+- **Reading.** Descriptively, the delay follows clinical clearance: responders' core-loop delay is gone at week 12 (half the delay excluded), non-responders keep theirs (-1.00 h), and the post-only contrast agrees without baseline noise. The registered test cannot call this a response effect (underpowered), and gene-set companions show changes as large, so clock specificity of the change is not shown. Wording: "the delay is not detected after clinical clearance" (H541.2), not "treatment resets the clock".
+- Not fully blind: the smoke run printed visit-mixed offsets (power note).
+<!-- src: paper/exploratory/A541_psoriasis_treatment/output/score/{main,companions,sensitivities,treated_vs_placebo}.csv; power/power.csv; code scripts/a541.py -->
+
+## A542 (scored 2026-12-21; one run, 5.6 min, after the power note; BLIND for the core loop except GSE151243, NOT BLIND on 14 genes (A59)): no other chronic skin lesion runs late; a psoriasis-sized delay is excluded in the pooled 13 series and in hidradenitis, and psoriasis is later than hidradenitis (H542.1 and H542.2 PASS)
+A347 estimator; 13 A59-gated standard-scale series (191 pairs, 7 conditions); psoriasis = A347's 9 series recomputed in this run (core -0.961 h, A347 -0.958 h: weights re-bootstrapped).
+| group | series / pairs | core offset [h] (90 %) | 14 genes [h] (90 %) | core swap p | core q matched / responsive |
+|---|---|---|---|---|---|
+| other lesions, pooled | 13 / 191 | -0.012 (-0.367 to +0.352) | -0.386 (-0.801 to +0.006) | 0.48 | 0.49 / 0.44 |
+| without mycosis fungoides | 12 / 181 | -0.024 (-0.379 to +0.344) | -0.406 (-0.815 to -0.030) | 0.45 | 0.52 / 0.40 |
+| hidradenitis suppurativa | 5 / 83 | +0.356 (-0.095 to +0.941) | +0.004 (-0.444 to +0.517) | 0.86 | 0.60 / 0.69 |
+| psoriasis | 9 / 465 | -0.961 (-1.253 to -0.725) | -1.497 (-1.763 to -1.262) | < 0.001 | < 0.001 / < 0.001 |
+- **H542.1 PASS (screen).** Pooled other lesions, core: the 90 % lower bound -0.367 h excludes a psoriasis-sized delay (-0.958 h) and half of it (-0.479 h); no delay called (MDE 0.51 h).
+- **H542.2 PASS (registered, post hoc in motivation).** Psoriasis minus hidradenitis: core -1.317 h (-1.989 to -0.819), 14 genes -1.501 h (-2.073 to -0.993). An IL-17-driven lesion does not run late: the delay is not a generic consequence of IL-17-type inflammation.
+- **Per condition (descriptive, single series MDE 1.2-2.4 h).** Core: acne -0.40 h (2 series, MDE 1.05), alopecia areata -0.58, discoid lupus -0.86 h (one series, 15 pairs, swap p 0.031, not beyond companions: q 0.31 / 0.38), actinic keratosis -0.04, mycosis fungoides -0.13, vitiligo +0.31 h. Hidradenitis GSE151243 alone stays as in D347 (-0.88 h); the other four hidradenitis series pull the pool to +0.36 h.
+- **14-gene lean of the pool.** -0.386 h (p 0.068; reproduces archive A59 -0.39 h), not clock-specific (q matched 0.20). Paired 14-minus-core difference -0.374 h (-0.765 to -0.005): it narrowly excludes 0, so by the gene-drop rule the small 14-gene lean rests on the removed genes (precision alone predicts a core value of about -0.25 h at the psoriatic core / 14 ratio 0.64; observed -0.01 h). Hidradenitis: -0.352 h (-0.801 to +0.067), not decided.
+- **Reading.** Among 8 kinds of chronic skin lesion read against the same person's uninvolved skin, only psoriasis runs late on the core loop. Together with atopic dermatitis (A347, core -0.21 h, MDE 0.37 h) and the lesions outside the skin (A254, A479), the lesion screen of Figure 5 has one outlier. Not fully blind: the smoke run printed offsets on within-patient randomly swapped labels.
+<!-- src: paper/exploratory/A542_other_skin_lesions/output/score/{main,families,differences,per_series}.csv; power/power.csv; code scripts/a542.py -->
+
+## A543 (scored 2026-12-21; one run, 35 min, after the power note; BLIND for every slope; per-tissue offsets NOT BLIND (A235)): organ offsets in T2D and obesity do not scale with mouse feeding reliance (H543.1 FAIL; H543.2 not decidable: a graded advance above about 0.5 h (T2D) or 0.8 h (obesity) is excluded)
+Delta = weighted slope of the A235 case-minus-control organ offset (> 0 advanced) on the mouse feeding weight, times the liver-minus-heart weight span (0.548): the predicted lead of the most over the least feeding-reliant organ. Interval +-1.645 x max(bootstrap SE, null SD).
+| condition | cohort | organs | Delta [h] (90 %) | one-sided p (advance) | companion q95 [h] |
+|---|---|---|---|---|---|
+| T2D | fast | 7 | -0.239 (-1.012 to +0.534) | 0.67 (Holm 1.0) | 5.96 |
+| obesity | fast | 6 | -0.421 (-1.655 to +0.813) | 0.74 (Holm 1.0) | 10.22 |
+| T2D | ventilated (negative control) | 6 | +0.282 (-0.996 to +1.560) | 0.39 | |
+| obesity | ventilated | 6 | +0.571 (-2.608 to +3.750) | 0.27 | |
+- **H543.1 FAIL:** no graded advance; both point estimates lean the other way. The pseudo-clock slopes are very wide (q95 6-10 h), so a companion comparison could not have called a modest pass.
+- **H543.2 not decidable** (power note): both intervals exceed +-0.5 h. In the predicted direction the upper bounds exclude a graded advance beyond 0.53 h (T2D) and 0.81 h (obesity) between liver and heart, against a multi-hour high-fat-diet advance in mice.
+- **Sensitivities (fast).** Timed-shift weights (Delta still scaled by the primary span 0.548): T2D -0.43 h (-0.79 to -0.07), obesity -0.09 h. Leave one organ out: T2D -0.49 to +0.12 h (dropping the liver gives +0.12 h), obesity -0.88 to -0.11 h; no single organ carries a positive slope.
+- **Reading.** The systemic (feeding-route) signature is not seen at 7 organs: offsets do not grow with feeding reliance. Stated as a bound in the predicted direction ("a graded lead of the feeding-reliant organs above about half an hour in T2D is excluded"), not as equivalence. This replaces the "+0.46 h, p 0.069" metabolic-lead sentence of the Discussion as the graded test; that lead was a module-minus-companion contrast and is not contradicted by a flat slope over 7 weighted organs.
+<!-- src: paper/exploratory/A543_graded_systemic/output/score/{main,sensitivities,companions}.csv; power/power.csv; code scripts/a543.py; logs results/logs/a543.log -->
