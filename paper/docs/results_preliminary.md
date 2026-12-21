@@ -14646,3 +14646,18 @@ Fast cohort, ventilated fast donors removed, T2D excluded, 1:1 RIN-rematched; po
 - **H546.4 FAIL** (decidable at the edge): obese body-wide d* in immune-discordant sets -0.067, concordant -0.002, difference -0.066 (p 0.20; MDE 0.196). Overweight -0.043 (p 0.19, descriptive).
 - **Reading.** With ventilated fast donors removed, the A450 module lean (-0.195, ventilated included, seen) shrinks to -0.045: the module pools muscle with the two adipose depots, and only muscle loses coupling. Obese skeletal muscle couples much less to the host (d* -0.51, interval excluding 0, below 95 % of random gene sets: clock-specific; muscle alone was registered descriptive, so no claim), overweight muscle leans the same way at a fifth of the size. Elsewhere obesity leaves coupling bounded within about +-0.08 body-wide. The loss is not shown to follow immune infiltration. A local (organ-level) coupling loss, not a systemic one: it fits the title. Not decided: drive or own noise (A455), feeding or insulin cue, intramuscular composition (scout: muscle shifts <= 0.34 SD).
 <!-- src: paper/exploratory/A546_obesity_coupling/output/score/{tests,halves,tissues,pseudo}.csv; power/{power,halves}.csv -->
+
+**A546 per-tissue scan (post hoc reporting choice, user 2026-12-21; same label nulls as the score run, no new permutations; `A546_obesity_coupling/scripts/tissue_scan.py`).** Obese vs lean, fast deaths without ventilation, 20 tissues, two-sided permutation p, Benjamini-Hochberg q over the 20. Chosen as the reported form because it does not single out muscle (muscle was named from A450, same donors largely).
+
+| tissue | sets | c lean -> obese | d* | null SD | p | q (BH, 20) |
+|---|---|---|---|---|---|---|
+| skeletal muscle | 22 | 0.76 -> 0.20 | -0.509 | 0.208 | 0.009 | 0.12 |
+| brain cortex | 13 | 0.31 -> 0.64 | +0.312 | 0.140 | 0.012 | 0.12 |
+| heart atrial appendage | 14 | 0.56 -> 0.79 | +0.294 | 0.180 | 0.044 | 0.28 |
+| skin suprapubic | 16 | 0.43 -> 0.69 | +0.360 | 0.206 | 0.055 | 0.28 |
+| artery tibial | 12 | 0.86 -> 0.45 | -0.241 | 0.161 | 0.115 | 0.44 |
+| thyroid | 17 | 0.88 -> 0.61 | -0.227 | 0.146 | 0.133 | 0.44 |
+| other 14 tissues | 10-21 | | -0.36 to +0.20 | | >= 0.23 | >= 0.55 |
+
+- **Reading.** No tissue passes q < 0.10. Muscle is the strongest loss (p 0.009, q 0.12; clock-specific against 100 pseudo-clock sets, the only tissue so tested), but brain cortex shows a gain of the same rank (p 0.012, q 0.12), and the pooled body-wide d* is +0.009. Reported as: obesity changes no tissue's coupling at FDR 10 %; skeletal muscle is the leading, clock-specific lead, compatible with an organ-local loss and not shown beyond the scan's chance extremes. Independent replication (another muscle cohort) is needed for a claim.
+<!-- src: paper/exploratory/A546_obesity_coupling/output/score/tissue_scan.csv -->
