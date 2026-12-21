@@ -65,12 +65,14 @@ def _need(s):
 
 class Data:
     """Four pseudobulks per patient of one patient set."""
-    def __init__(self, which: str):
+    def __init__(self, which: str, donors=None):
         P = pd.read_csv(PB / "patients.csv")
         keep = set(P[P.robust].donor) if which == "primary" else set(P.donor)
         if which == "stored":  # A538 score: stored copy-number-called patients among the 152
             F = pd.read_csv(OUT / "feasibility/patients.csv")
             keep = set(F[F.calls_stored & F.donor.isin(set(P.donor))].donor)
+        if donors is not None:
+            keep &= set(donors)
         parts = []
         for f in sorted(PB.glob("pb_*.parquet")):
             g = pd.read_parquet(f)

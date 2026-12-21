@@ -14527,3 +14527,17 @@ Four pseudobulks per patient with equal cells (two copy-number subclones of mali
 - **Composition:** 38 of the 46 robust patients (and 128 of the 152) have marker-defined cancer cells; the guard set (24 with stored calls, 16 after singleton strata, median 149 cells per pseudobulk) is the only one free of the normal-epithelium risk.
 - **Reading.** The registered clonal reading is met in the primary and full sets (D beyond both companion families; power 0.91, tumour-level false alarm 4-8 %). The guard does not reproduce it: in copy-number-called malignant cells, subclones share the state as random halves do (D about 0). A split between malignant cells and normal epithelium, which keeps the patient's time (A423), would also lower cross-subclone sharing, so the clonal reading cannot be attributed to the clone. Label: not decided (clonal signal confined to marker-defined patients). The guard's tumour-level flag is not read (outside the power note; 16 patients).
 <!-- src: paper/exploratory/A538_subclones/output/{score,score_check}/{tests,companions}.csv, power/, feasibility/; code scripts/{subclones,build_pseudobulks,a538_power,a538_score}.py -->
+
+## A538 E1 (post hoc, label E; scored 2026-12-21; one run, 26 min, after a scrambled check; one earlier launch crashed before output): the clonal gap is not explained by a normal-like, host-coupled subclone; between clearly malignant subclones it cannot be estimated: not decided
+L / M = less / more aberrant subclone (median per-cell copy-number score). Coupling to the host with the A423 estimator, pooled within strata, 90 % paired bootstrap, 200 matched companions.
+| set | patients / strata | c_L | c_M | Delta_c = c_L - c_M (90 %) | matched q95 |
+|---|---|---|---|---|---|
+| primary | 36 / 9 | 0.040 | 0.111 | -0.071 (-0.180 to 0.039) | 0.123 |
+| all | 141 / 20 | 0.148 | 0.197 | -0.048 (-0.134 to 0.024) | 0.106 |
+| marker-defined (descriptive) | 125 / 14 | 0.149 | 0.208 | -0.059 (-0.143 to 0.017) | 0.075 |
+| copy-number called (descriptive) | 16 / 6 | 0.063 | 0.019 | 0.044 (-0.466 to 0.183) | 0.275 |
+- **Contamination reading not supported:** the less aberrant subclone is not the more host-coupled one (Delta_c negative, not beyond companions). Descriptively, patients with a larger aberrance gap contribute less to the clonal gap (Spearman -0.412, p 0.013, primary; -0.343, all), the opposite of what a normal-like subclone would produce.
+- **Clearly malignant pairs** (both subclones >= 90 % of cells above the patient's reference q99): 15 patients (primary) and 26 (all), each in only 2 strata; D 0.085 (-0.154 to 0.181) and -0.037 (-0.213 to 0.146), not beyond companions (q95 0.218 / 0.168 and 0.258 / 0.219): not informative at this size.
+- **Code check:** scrambled clock genes gave no reading in the all, marker and copy-number-called sets; the primary set gave Delta_c 0.129 (0.000 to 0.333), just beyond matched q95 0.123 (p 0.059): a borderline false alarm, so the primary coupling contrast is weak.
+- **Reading (registered):** not decided. The specific artefact we feared (normal epithelium as one "subclone") is not what produces the A538 gap; whether the gap is clonal remains open, because the only clean set (copy-number called, 16 patients) showed no gap and the clearly malignant subset is too small.
+<!-- src: paper/exploratory/A538_subclones/output/{e1,e1_check}/{coupling,subset,patients,gap_vs_T,companions_coupling}.csv; code scripts/{a538_e1,a538_e1_ref}.py -->

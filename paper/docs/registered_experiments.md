@@ -18439,3 +18439,4 @@ interval reaching 0 => "the clonal gap is carried by a normal-like, host-coupled
 beyond companions and D in the clearly aberrant subset beyond companions (power permitting) => "the gap persists between clearly
 malignant subclones: clonal reading strengthened (still E)". Otherwise not decided. Subset size reported first; if < 15 patients
 after singleton strata, part (2) is reported as not estimable.
+**A538 E1 outcome (2026-12-21):** not decided; Delta_c negative (primary -0.071, all -0.048), contamination not supported; clearly malignant subset (15 / 26 patients, 2 strata) not informative.
