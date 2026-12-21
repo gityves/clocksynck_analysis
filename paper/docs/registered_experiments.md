@@ -18425,3 +18425,17 @@ primary and the 152 set after a scrambled code check; clonal reading as register
 a tumour-level state gives this in 4-8 % of simulations)"; otherwise "not decided: a tumour-level origin cannot be shown at these
 sizes". Stored-call sensitivity reported beside.
 **A538 outcome (2026-12-20):** clonal reading met in primary (D 0.362) and all (0.435) by the registered rule; not reproduced in the copy-number-called guard (D -0.024, 16 patients); not attributed to the clone (normal-epithelium split not excluded).
+
+**A538 E1 (2026-12-21, post hoc, label E; user "Run this check" after the A538 descriptive run; NOT BLIND: A538 D in every set;
+BLIND: subclone aberrance and per-subclone coupling): is the clonal gap in marker-defined patients a normal-like subclone?**
+Same pseudobulks (equal cells, A538) and patients (primary 36, all 141). Per patient and subclone: aberrance a = median per-cell
+copy-number profile score (A538 `score`), and the fraction of cells above the patient's reference q99; the less (L) and more (M)
+aberrant subclone are labelled by a. (1) Coupling to the patient's host (stroma anchors, A423 / A486 estimator), pooled within
+strata: Delta_c = c_L - c_M, paired bootstrap over patients (2,000), companions 200 matched (A423 design). (2) "Both clearly
+aberrant" subset, rule fixed now: both subclones with >= 90 % of cells above the patient's reference q99; D recomputed on it
+(A538 statistic and companions), descriptive.
+**Readings (fixed now).** Delta_c > 0 beyond matched q95, and D in the clearly aberrant subset not beyond companions or its
+interval reaching 0 => "the clonal gap is carried by a normal-like, host-coupled subclone: contamination, not clone". Delta_c not
+beyond companions and D in the clearly aberrant subset beyond companions (power permitting) => "the gap persists between clearly
+malignant subclones: clonal reading strengthened (still E)". Otherwise not decided. Subset size reported first; if < 15 patients
+after singleton strata, part (2) is reported as not estimable.
