@@ -18440,3 +18440,39 @@ beyond companions and D in the clearly aberrant subset beyond companions (power 
 malignant subclones: clonal reading strengthened (still E)". Otherwise not decided. Subset size reported first; if < 15 patients
 after singleton strata, part (2) is reported as not estimable.
 **A538 E1 outcome (2026-12-21):** not decided; Delta_c negative (primary -0.071, all -0.048), contamination not supported; clearly malignant subset (15 / 26 patients, 2 strata) not informative.
+
+## A539 (2026-12-21, user "yes go for the mixing test"; staged: inventory, then power note, then one scoring run; NOT BLIND: A486, A513, A537, A538 and the literature result (Shilts, Chen & Hughey 2018, PeerJ: clock-gene co-expression, CCD, perturbed in tumours vs non-tumour in 20 datasets); BLIND: every CCD and signed coherence of the mixtures and of the whole-sample pseudobulks): is the bulk-tumour "dysregulation" of clock-gene co-expression a mixing effect of two clock-structured compartments, or a property of the cancer cells?
+**Correction of the motivating argument (before any data).** Two compartments with the same gene phase relations and independent
+phases mix into a clock-shaped covariance; phase misalignment alone does not perturb co-expression. Mixing can perturb it through
+(i) composition: purity varies between patients, so all genes differing between cancer cells and stroma co-vary, independent of the
+clock; (ii) dilution: cancer cells add non-clock variance; (iii) shape: if the cancer cells' clock-shaped state differs in shape
+(gene phase relations, one axis), misaligned phases distort the sum. The test separates them.
+**Units.** A486 patients (cancer cells as in A486) with the tumour stroma of the same patients (stromal-vascular pseudobulk:
+fibroblast + endothelial + mural, A470 E3 frames as in A513); whole-sample pseudobulk = all cells of the patient's tumour sample(s)
+(the bulk analogue); observed purity w_p = cancer-cell share of the sample's cells. Sensitivity: purified cancer cells (A423
+`epi_high`). Statistics per cohort (cohort x chemistry, >= 10 patients, as Shilts compute CCD per dataset), patient-weighted over
+cohorts.
+**Profiles compared.** S stroma; K cancer cells; W whole sample; mixtures of each patient's own K and S in fraction space:
+M_obs (w_p observed), M_fix (w fixed at the cohort median: no composition variation), M_shuf (w fixed, K from a random other
+patient of the same cohort: phases misaligned between compartments, shapes kept), M_obs_shuf (w_p observed, K shuffled).
+**Readouts.** (1) CCD (Shilts' 12-gene reference correlation, deltaccd package; Spearman, Euclidean distance; implemented in
+`clocksync` if absent); (2) signed coherence C (A441) with 200 matched + 200 responsive companions; 90 % bootstrap over patients
+within cohorts (2,000); gene-wise permutation null (CCD of clock genes permuted across patients). Effects: composition =
+CCD(M_obs) - CCD(M_fix); misalignment = CCD(M_shuf) - CCD(M_fix); cancer-cell property = CCD(K) - CCD(S); bulk analogue check =
+CCD(W) vs CCD(M_obs).
+**Readings (fixed now).**
+- CCD(W) > CCD(S) and CCD(W) > CCD(K) (both intervals exclude 0), composition effect > 0: "the bulk perturbation of clock
+  co-expression arises from mixing two clock-structured compartments at varying purity: it does not show loss of the cancer cells'
+  clock".
+- CCD(K) - CCD(S) > 0 and CCD(K) >= CCD(W) - (interval): "the perturbation is carried by the cancer cells themselves".
+- Misalignment effect > 0 (interval excludes 0): "the cancer cells' clock state differs in shape from the stroma's, so phase
+  misalignment between compartments distorts bulk co-expression" (reported beside the first two).
+- C keeps clock shape (beyond companions) in K and S but not in W or M_obs: supports the first reading in our model-free statistic.
+- Otherwise not decided per effect.
+**Power (before scoring).** Simulated cohorts with the observed cohort sizes: S and K each carry a planted clock state of the same
+shape (A537 sizes), independent phases, observed purity distribution and observed cancer-stroma mean differences; scenarios (a)
+composition only, (b) cancer cells unstructured (K clock genes permuted), (c) K with a distorted shape (one axis). Decidable for an
+effect if its interval excludes 0 in >= 0.8 under the scenario that plants it and in <= 0.1 otherwise.
+**Limits.** Single-cell cell shares are not bulk purities (sensitivity: w scaled by the cohort's cell-type capture, not read
+primarily); no matched non-tumour tissue in most cohorts (GTEx tissues at the same n reported as the healthy reference,
+descriptive); CCD reference from mouse tissues.
