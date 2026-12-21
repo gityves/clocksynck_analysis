@@ -18770,3 +18770,11 @@ The estimator is close to unbiased (rate -2 %, step -0.03 to -0.04). Intervals h
 **Gate.** Read only if at least half of the ventilated donors lie inside the 1-99 % range of the fast deaths on both states; otherwise the prediction is an extrapolation and is reported as such.
 **Limits.** Association; the states are read from the same samples as the clock; treatment with steroids is not separated from the body's own; severity acts on both.
 **Code.** `paper/exploratory/A549_quieting_fingerprint/scripts/a551.py`. GTEx aggregates only. Labels: R on partly seen data.
+
+**A550 power note (2026-12-22; 100 data sets per truth on the real design, every trend held at 0 in the fits of real states; `A547_icu_time_constant/output/a550/{power,decidable}.csv`): all three tests decidable.** With the trends at 0 the displacement is a small part of what the organs share: 0.07 in ventilated donors, 0.06 in fast deaths (median organ), far below the 0.44 of A109, whose pairs included whole blood and whose statistic pooled organ pairs. The clock level of ventilated donors is 0.88 log units below that of fast deaths.
+
+| truth | clock rate per day (SD) | displacement rate (SD) | step (SD) | one-part rate (A547 model) | H550.1 | H550.2 | H550.3 |
+|---|---|---|---|---|---|---|---|
+| L: fades at -0.247, no step | -0.257 (0.028) | -0.004 (0.032) | 0.021 (0.161) | -0.209 | 1.00 | 0.87 | 0.87 |
+| A: step only (-0.88) | -0.004 (0.017) | -0.006 (0.035) | -0.873 (0.151) | -0.005 | 0.05 | 0.00 | 0.00 |
+| S: fades from the level that gives the mean loss | -0.257 (0.026) | -0.004 (0.032) | 0.179 (0.156) | -0.215 | 1.00 | 0.87 | 0.70 |

@@ -55,6 +55,25 @@ class States:
     def with_x(self, x) -> "States":
         return replace(self, x=np.asarray(x, float))
 
+    def take(self, rows) -> "States":
+        return replace(self, beta=self.beta[rows], cov=self.cov[rows], seen=self.seen[rows], x=self.x[rows], donors=self.donors[rows])
+
+    def with_gene_noise(self, ds, groups: pd.Series) -> "States":
+        """Gene-level noise added to the measurement covariance: tau2 of every organ and donor group, from the residuals off the
+        clock plane. The own noise psi is then the variation of the clock state itself."""
+        from clocksync._core.plane import gene_noise
+        study, cov = ds.study, self.cov.copy()
+        group = groups.set_axis(groups.index.astype(str)).reindex(self.donors).to_numpy()
+        for j, organ in enumerate(self.organs):
+            L = study.L[organ]
+            for g in pd.unique(group):
+                donors = self.donors[(group == g) & self.seen[:, j]]
+                rows = (study.compartment == organ) & np.isin(study.resection, donors)
+                if rows.sum() > 3:
+                    noise = gene_noise(study.counts[rows], study.depth[rows], L, study.waveform) * L @ L.T
+                    cov[(group == g) & self.seen[:, j], j] += [noise[0, 0], noise[0, 1], noise[1, 1]]
+        return replace(self, cov=cov)
+
 
 @dataclass
 class Strength:
