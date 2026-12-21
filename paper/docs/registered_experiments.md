@@ -18694,3 +18694,12 @@ GSE176171, 13 donors; GSE295708, 49 donors pooled per library, donor labels not 
 **Readings.** H546.1 pass: obesity lowers the coupling of metabolic organs to the body clock, beyond gene sets; with H546.3 a dose effect. H546.1 fail on the companions only: the loss is not shown clock-specific (a person-level loss of shared structure). H546.4 pass: the loss follows immune infiltration. All fail: the A450 lean is not confirmed; obesity stays "coupled within the bounds".
 **Limits.** Deaths; module tissues few (3-4 in fast deaths); feeding cues unmeasured; immune score is a bulk marker proxy.
 **Code.** `paper/exploratory/A546_obesity_coupling/scripts/a546.py --stage power | score`. GTEx aggregates only. Labels: R on seen data (H546.1), C (H546.2-4), D.
+
+**A546 power note (2026-12-21, permutation nulls and matching only, no observed d*; `A546_obesity_coupling/output/power/{power,halves}.csv`).**
+Ventilated fast donors removed. Obese: 20 tissues, 293 sets; module 3 tissues / 58 sets, d* null SD 0.073, MDE_80 0.182
+(the seen A450 fast lean -0.195 is just at it; H546.1 is powered only for an effect of the seen size); body-wide null SD
+0.045, MDE 0.111 (H546.2); muscle 22 sets, MDE 0.518 (descriptive). Overweight: 31 tissues, 527 sets; module 4 tissues / 91
+sets, MDE 0.098 (H546.3); body-wide MDE 0.045. Immune split (H546.4): obese 8 tissues with >= 8 sets per half (72
+discordant, 76 concordant sets), SD of the difference 0.079, MDE 0.196 <= 0.20: **decidable** (at the edge); overweight 16
+tissues, MDE 0.123 (descriptive). Not blind afterwards: the share of discordant sets whose case has the higher immune score
+was printed (obese 0.65, overweight 0.61; a label-dependent composition aggregate, no clock statistic).
