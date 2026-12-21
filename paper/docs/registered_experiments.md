@@ -18672,3 +18672,11 @@ IHD 34 / 619, COPD 26 / 437, smoking 34 / 977; depression 2 cells (not eligible,
 0.117-0.220 (MDE_80 0.29-0.55). COPD without long-term steroid users: 25 cells / 387 sets, MDE_80 0.201 <= 0.40: **H545.4
 decidable**. The "pure" variant (cases free of the other six conditions) is not estimable: 0-1 cells except smoking
 (16 cells, MDE 0.27); comorbidity is the rule among these donors, so it is reported as not estimable, not replaced.
+
+**Obesity follow-ups power scout (2026-12-21, not registered; null-only, `obesity_followups/output/power_bodywide/power.csv`; ventilated fast donors kept).**
+d* MDE_80 (label null 1000, A450 RIN caliper 0.25), fast cohort: obese against lean body-wide 0.095 (20 tissues, 312 sets),
+metabolic module 0.181 (3 tissues, 60 sets), skeletal muscle 0.481 (23 sets), adipose 0.200; overweight against lean
+body-wide 0.044 (31 tissues, 536 sets), module 0.098 (93 sets), muscle 0.200, adipose 0.118. Seen: obesity fast module
+d* -0.195 and muscle -0.453 (A450). Muscle alone (item C) is not powered at the seen size; adipose single-cell (item B):
+no open dataset reaches 30 donors with adipocytes and stroma (`obesity_followups/scout/adipose_inventory.md`; best:
+GSE176171, 13 donors; GSE295708, 49 donors pooled per library, donor labels not public).
