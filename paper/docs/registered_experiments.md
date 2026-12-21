@@ -18718,3 +18718,15 @@ was printed (obese 0.65, overweight 0.61; a label-dependent composition aggregat
 **Readings.** All four pass: "the rhythm fades in intensive care as clocks do when their daily cues stop". H547.1 fails with H547.3 failing on the low side: "lost within the first day, then stable: an acute suppression". H547.1 passes and H547.3 fails on the low side: both. H547.4 fails: "the whole clock signal is diluted". Otherwise undecided.
 **Limits.** Donors, not follow-up: longer-ventilated donors differ in cause and severity (cohort, age, sex and ischaemic time are modelled, severity is not); time since brain death unknown; steroids and sepsis can change with ventilation time; lambda comes from phase re-alignment in mouse aorta and human muscle.
 **Code.** `paper/exploratory/A547_icu_time_constant/scripts/a547.py --stage power | score`. GTEx aggregates only. Labels: R on partly seen data (H547.1), C (H547.2-4), D.
+
+**A547 power note (2026-12-22; simulation on the real design, 200 data sets per truth; every trend held at 0 in the fits of real states; `A547_icu_time_constant/output/{power,decidable,design}.csv`): all four tests decidable.**
+361 ventilated donors (8.0 organs each; ventilation time median 3.25 d, quartiles 2.0-5.3) and 230 fast deaths (8.2 organs).
+
+| truth | rate per day (SD) | own-noise trend (SD) | step (SD) | H547.1 | H547.2 | H547.3 | H547.4 |
+|---|---|---|---|---|---|---|---|
+| cues lost (-0.247; 0; 0) | -0.253 (0.026) | -0.002 (0.007) | -0.029 (0.160) | 1.00 | 0.89 | 0.91 | 1.00 |
+| acute (0; 0; -0.625) | -0.002 (0.015) | -0.002 (0.007) | -0.665 (0.153) | 0.05 | 0.00 | 0.005 | 0.025 |
+| diluted (-0.247; -0.247; 0) | -0.257 (0.018) | -0.262 (0.008) | -0.032 (0.167) | 1.00 | 0.875 | 0.895 | 0.00 |
+| nothing | -0.002 (0.015) | -0.002 (0.007) | (level kept) | 0.05 | 0.00 | 0.005 | 0.025 |
+
+The estimator is close to unbiased (rate -2 %, step -0.03 to -0.04). Intervals here use the SD over data sets; the scored ones use the donor bootstrap. The simulated spread assumes organs of one donor share nothing but the clock state; real donors may scatter more.
