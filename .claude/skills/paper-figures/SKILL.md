@@ -86,6 +86,10 @@ figure, then apply it to the figure at hand.
 
 ## Text
 
+- **A figure is looked at, not read** (user, 2026-12-21, compass plane and scorecard): text only in axis labels,
+  legends, short panel titles (one or two words) and short direct labels (a symbol or one word next to a mark). No
+  example lists, explanatory sentences, prose formulas, or values written into cells or panels: encode them with marks
+  (shape, fill, colour, position) and put the words in the caption. Schemes follow the same rule.
 - **Units in square brackets:** `offset error [h]`, `amplitude error [|log2|]`, `age [years]`. Never parentheses.
 - **Titles are the condition only:** `full day`, `hospital hours`, `control`, `knockout`. No statistics, sample sizes
   or sentences in titles: the numbers go into the slide bullets or the caption. A panel whose content is clear from its
