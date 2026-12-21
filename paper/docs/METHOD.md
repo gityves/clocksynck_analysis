@@ -1,15 +1,16 @@
-# Method (as implemented, 2026-10-13)
+# Method (as implemented; module names of `clocksync` as of 2026-12-22)
 
-The code as it stands.
+The code as it stands. `clocksync/docs/compass.md` explains how to read a run, `clocksync/docs/calibration.md` lists where each threshold
+comes from.
 
-## 1. Pseudobulks and the clock plane (`pseudobulk.py`, `clockplane.py`, `reference.py`)
+## 1. Pseudobulks and the clock plane (`io.py`, `inputs.py`, `_core/plane.py`, `waveform.py`)
 - **Pseudobulks.** One per donor x compartment (cell class), with these columns:
   - the summed counts of the 14 clock genes of the GTEx waveform;
   - the summed genome-wide depth;
   - n_cells.
   - A stratum (study x assay, region) carries one intercept per compartment.
 - **Reference waveform.** log E[y_g] = m_g + lam amp_g cos(phi - psi_g), fitted on GTEx with time of death
-  (`data/human_clock_gtex.npz`). Its relative amplitudes and acrophases are taken as conserved.
+  (`clocksync/data/gtex_waveform.npz`; mouse data: `mouse_waveform.npz`, fitted on timed mouse tissues). Its relative amplitudes and acrophases are taken as conserved.
   - It is used only to project and to gate.
   - It is not re-estimated from the data, because gene loadings are not identified from between-donor covariance
     when sampling does not cover the day.
@@ -19,7 +20,7 @@ The code as it stands.
   - Poisson measurement covariance V = L diag(1/count) L^T;
   - a constant offset of a compartment shifts beta by a constant.
 
-## 2. Gate (`Study.gate`, model-free)
+## 2. Gate (`Dataset.gate`, `_core/study.py`, model-free)
 Cross-covariances C_kl of the centred log fractions of compartment pairs across donors carry only shared variation.
 - `clock_cov`: the projection of C_kl onto the clock plane, against shuffled donor pairing. Is there shared signal?
 - `clock_share`: the same projection as a share, against permuted acrophases. Is the shared signal clock-shaped?
@@ -47,7 +48,7 @@ Three questions are answered by different statistics and reported separately:
   pseudo-clock sets (A200; tumour alone 0.517, adjacent normal 0.528; a different cohort, so supportive, not a proof for the
   single-cell units). Reading: clock-shaped, coupled, not shown clock-specific in the untimed single-cell data.
 
-## 3. Host state and coupling (`factor.py`, `anchored.py`)
+## 3. Host state and coupling (`Dataset.fit`, `_core/factor.py`, `_core/host.py`)
 - **Factor model.** beta_i = mu_g + M(z_k) f_s + e_i, with e_i ~ N(0, psi_k I + V_i) and f_s ~ N(0, Sigma_f).
   - Exact EM (SQUAREM) gives the donor host state f_s, with its posterior mean and covariance S_u.
 - **Anchored host** (A17).
@@ -155,7 +156,7 @@ between drive and damping, not separated from the baboon; human evidence within 
 a lightly damped organ clock (lambda about 0.1 / day). Aortic classes of different loudness re-align alike, as a drive
 difference predicts. Phase relaxes as in the linear model; amplitude recovers faster than linear (self-sustained cells).
 
-## 4. Group contrasts (`anchored.contrast`, `desync/common/common_v.py`)
+## 4. Group contrasts (`Dataset.contrast`, `_core/contrast.py`)
 - **Pooled host.** One anchored host over all labelled donors; per group, z, psi and V of k on that host.
   - d = c_case - c_control.
   - p: labels permuted within blocks, host fixed.
@@ -166,7 +167,29 @@ difference predicts. Phase relaxes as in the linear model; amplitude recovers fa
 - **Module tests:** the mean d over a family, against shared permutations.
 - **Power:** MDE by binomial thinning of k's host-locked part in the case group (`power.mde`).
 
-## 5. Covariates of coupling (`covariate.py`, A19)
+## 4b. The compass pipeline (`clocksync.compass`)
+One call runs the stages in order; a stage that fails stops what depends on it and says what it excludes.
+
+| stage | question | statistic | null |
+|---|---|---|---|
+| 1 pattern | are a compartment's clock genes organised as a clock between donors? | likelihood ratio LR' of the clock plane, offset-corrected | genes permuted over donors, and peak times shuffled over genes; the larger p, Benjamini-Hochberg over compartments |
+| 2 shared time | do the anchors share one time? | gate (section 2) on the anchors; iota; the gate without each donor | shuffled pairing, shuffled peak times |
+| 3 reading | how closely does each compartment keep it? | coupling, volume, own noise, offset (section 3); model-free shared time | donor bootstrap; companion gene sets |
+| 4 comparison | what differs between two groups? | d*, log z2, log psi, offset (section 4); over the compartments their medians and the joint offset distance; organ order | label permutations within strata; planes of the clock genes without the clock's geometry and responsive gene sets, on the same permutations |
+| 5 persons | do persons differ in a shared clock volume? | leverage of two half-hosts | persons permuted |
+| 6 known times | does the reading agree with recorded times? | host phase against the clock, timed fit per compartment | times permuted |
+
+- **Anchors.** Outside the brain every compartment except those expected to be detached; in the brain microglia and glia. Each must show a
+  pattern and turn together with another anchor.
+- **A call** needs the adjusted p (Holm over the declared pairs, Benjamini-Hochberg over the rest), the gene-set control, and is then read
+  again under other clock shapes and without PER1, PER2 and NR1D1.
+- **Gene-set control (stage 4).** Nothing is fitted on a control plane. Volume and offset: |z| above both families' 95th percentile, and a
+  volume change must be carried by the covariance with the host. Own noise: its change must exceed the families' change of total variance.
+  Coupling: specific when its volume or own-noise part is.
+- **Several runs** are combined by `clocksync.pool`, each estimate weighted by its own permutation SD (corrected 2026-12-22; earlier pooled
+  comparison estimates used another statistic's z; no published number was found to depend on them).
+
+## 5. Covariates of coupling (`Dataset.covariate`, `_core/covariate.py`, `_core/trend.py`, A19)
 - **Model.** beta = a_g + b x + M(z) f + M(w) x f + e, with e ~ N(0, (psi e^{gamma x} + |z + w x|^2 s_u) I + V),
   where s_u = tr S_u / 2.
   - Fitted by ML: GLS profiled over (log psi, gamma).
@@ -252,8 +275,8 @@ inconclusive (A144 part 2). Resolution depends on clock UMI per cell; eligibilit
   the genes present in every cohort; where no age is recorded, principal components of the non-clock genes stand for
   it (`development.surrogates`). Adult calibration at the A242 designs: false-positive rate 0.035-0.075 (nominal
   0.05 inside every CI), as with permutations across all individuals (0.040-0.080).
-- `sccc.api` defaults (200 gate permutations, 200 bootstraps, 40 MDE replicates) are lower than the paper settings
-  (1000, 500, 100).
+- `Dataset` warns when permutations or bootstraps are below the paper settings (`clocksync.config.PAPER`); compass has its own
+  counts per mode (`clocksync.compass.SETTINGS`).
 - Unspliced (pre-mRNA) counts from the Jed bulk deliveries (2026-11-22, A342 / A343 and the per-gene check in
   `results_preliminary.md`): use `counts_intron_direct` (reads entirely inside intron-only regions, every gene's exons
   removed, 10 bp trimmed) as the primary unspliced count. `counts_intron` (gene body minus exon, clipped at 0) loses
