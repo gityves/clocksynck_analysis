@@ -14541,3 +14541,17 @@ L / M = less / more aberrant subclone (median per-cell copy-number score). Coupl
 - **Code check:** scrambled clock genes gave no reading in the all, marker and copy-number-called sets; the primary set gave Delta_c 0.129 (0.000 to 0.333), just beyond matched q95 0.123 (p 0.059): a borderline false alarm, so the primary coupling contrast is weak.
 - **Reading (registered):** not decided. The specific artefact we feared (normal epithelium as one "subclone") is not what produces the A538 gap; whether the gap is clonal remains open, because the only clean set (copy-number called, 16 patients) showed no gap and the clearly malignant subset is too small.
 <!-- src: paper/exploratory/A538_subclones/output/{e1,e1_check}/{coupling,subset,patients,gap_vs_T,companions_coupling}.csv; code scripts/{a538_e1,a538_e1_ref}.py -->
+
+## Post hoc note (2026-12-21, label E, existing tables only, no new test): cancer-type differences in bulk clock co-expression (CCD) follow purity, the normal reference and, descriptively, the cancer cells' coupling
+Literature (Shilts, Chen & Hughey 2018): ΔCCD > 0 in all 20 datasets; the three lowest TCGA ΔCCD are PRAD, KIRC, THCA; PRAD has a
+high non-tumour CCD; ΔCCD vs median purity across TCGA types Spearman 0.67 (p 0.059, THCA and PRAD excluded); per-dataset values not
+read (supplementary figures). Our TCGA pairs (A207, 10 cancers) with median ABSOLUTE purity per type (primary tumours, called):
+- ΔCCD vs purity: Spearman 0.705 (p 0.023); tumour CCD vs purity 0.517 (p 0.13); normal CCD vs purity -0.34. The across-type purity
+  trend replicates (the earlier purity nulls, A138 H138.8 / A440, were within cancer).
+- Low ΔCCD partly reflects a poor normal reference: BLCA (normal CCD 5.305, ΔCCD -0.092) and PRAD (4.644, 0.075).
+- Single-cell coupling of cancer cells (A423 c, 7 overlapping types): coupled and clock-shaped in LUAD 0.555, THCA 0.387, PRAD 0.330,
+  KIRC 0.303, LIHC 0.254; uncoupled in COAD 0.011, BRCA 0.000. ΔCCD vs coupling Spearman -0.43 (p 0.34; n 7). Shilts' three
+  least-perturbed types are all coupled types; THCA is low in Shilts but 1.194 in our pairs (59 pairs), unresolved.
+- Caveats: 7 types; KIRC and THCA cancer cells are marker-defined (A423 class E), so their coupling may include normal epithelium;
+  purity and coupling are collinear (LUAD lowest purity 0.45 and highest coupling).
+<!-- src: paper/exploratory/A207_ccd_grabe_tcga/output/per_cancer.csv; A513_cancer_classes/output/classes.csv (a423_c); $SCCC_DATA/tcga_purity_absolute/mastercalls.txt + tcga/cdr (type); Shilts et al. 2018 PeerJ 6:e4327 -->
