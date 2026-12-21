@@ -18515,3 +18515,12 @@ calibrated to C_S 0.78 and C_K 0.44): scenarios (n) none of the three (independe
 (c) K-S phase alignment at coupling 0.3; (s) K with an off-template static axis carrying 30 % of its clock-gene variance; (v) K
 clock variance 2x S; (all) c + s + v. Decidable per component if its interval excludes 0 in >= 0.8 under the scenario planting it
 and <= 0.1 under (n) and under the scenarios that do not plant it. If a component is not decidable it is reported descriptively.
+
+**A540 power note (2026-12-21; simulation only; `A540_ccd_decomposition/scripts/a540_power.py`, `output/power/`; 100 replicates
+per scenario).** No component decidable: coupling 0.02 at planted coupling 0.3 (0.28 only with all three planted), shape null
+miscalibrated (0.28-0.29 of null replicates pass, median +0.07; a planted off-template axis is not detected, 0.13), variance share
+0.00-0.08. The C_K target 0.44 could not be met jointly with the variance targets (realised -0.09 to 0.87). The total CCD(B) - CCD(S)
+again tracks the cancer cells' clock strength and noise (0.97-0.99 when K is weak, 0.03-0.05 when K is loud). **A540 closes as a
+power note; no descriptive scoring** (the registered descriptive fallback would report components that a planted effect does not
+move, and a shape estimate with a biased null). The cancer-type CCD explanation stays the post hoc note (purity, normal reference,
+coupling descriptive).
