@@ -18619,3 +18619,33 @@ decidable at 7 organs.
 offsets against the host, with gene-set companions).
 **Code.** `paper/exploratory/A543_graded_systemic/scripts/a543.py --stage power | score`. GTEx aggregates only. Labels:
 R (H543.1-2), D.
+
+**A541 power note (2026-12-21, label-permutation nulls only, no observed contrast; `A541_psoriasis_treatment/output/power/power.csv`).**
+105 patients with four biopsies; 74 PASI75 responders, 31 non-responders; 22 placebo patients, 2 of them responders.
+Null SD of D: core 0.771 h (MDE_80 1.92 h), 14 genes 1.356 h (MDE 3.38 h). By the registered rule (core MDE <= 1.0 h)
+**H541.1 is not decidable**: D is scored and reported descriptively; H541.2 (week-12 responder offset against the
+-0.479 h bound) keeps its registered reading. Not fully blind afterwards: the smoke run (responder labels shuffled,
+visits swapped within random patients) printed visit-mixed lesional offsets of about -0.5 to -1.7 h; no week-12 value
+by itself was printed. Implementation check: the masked ccorr reproduces `_shared.offset_h` exactly (difference 0.0 h on
+the 14-gene baseline, not blind).
+
+**A542 power note (2026-12-21, swap nulls only; `A542_other_skin_lesions/output/power/power.csv`).** 13 gated series, 191
+pairs (others); hidradenitis 5 series, 83 pairs; psoriasis 9 series, 465 pairs. Swap-null SD, core / 14 genes: others
+0.201 / 0.251 h (MDE 0.50 / 0.63 h; expected 90 % half-width 0.33 / 0.41 h < 0.958 h: **H542.1 decidable**);
+hidradenitis 0.320 / 0.300 h (MDE 0.80 / 0.75 h); psoriasis 0.155 / 0.200 h (MDE 0.39 / 0.50 h, as A347); expected
+half-width of D = PSO - HS 0.585 / 0.593 h < 0.958 h: **H542.2 decidable**. Single-condition MDEs 1.0-2.4 h (acne,
+vitiligo, alopecia, lupus, actinic keratosis, mycosis fungoides): descriptive only, as registered.
+
+**A543 power note (2026-12-21, stored A235 null draws only, no observed slope; `A543_graded_systemic/output/power/power.csv`).**
+Weighted tissues: T2D fast 7 (kidney cortex included), obesity fast 6 (no kidney cortex), vent 6 each. Null SD of Delta
+(most minus least feeding-reliant organ): T2D fast 0.408 h (90 % half-width 0.67 h, MDE 1.02 h), obesity fast 0.637 h
+(1.05 h, MDE 1.59 h); vent 0.754 / 0.847 h. **H543.2 is not decidable** in either condition (half-width > 0.5 h). H543.1
+is scored as registered (a graded advance of about 1 h in T2D or 1.6 h in obesity is detectable); the interval of Delta
+is reported in hours.
+
+**Item 5.2 (uninvolved against healthy skin, within donor) is not registered (2026-12-21).** A read-only scout
+(`A544_skin_within_donor/scout/inventory.md`, metadata only, no clock statistic) found no public design with
+keratinocytes and stroma of the same donor in about 15 or more healthy and 15 or more psoriatic uninvolved donors. The
+best remains GSE173706 (8 healthy, about 10 uninvolved donors; A160: MDE above 1.7 h); immune-enriched series lack
+stroma; layer-separated bulk has no healthy group; Census has no uninvolved psoriasis dataset. A115 stays a stated
+limit ("lesions run late against the same patient's uninvolved skin, which may itself run late against healthy skin").
