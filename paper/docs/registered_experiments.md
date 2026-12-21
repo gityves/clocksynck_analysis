@@ -18524,3 +18524,98 @@ again tracks the cancer cells' clock strength and noise (0.97-0.99 when K is wea
 power note; no descriptive scoring** (the registered descriptive fallback would report components that a planted effect does not
 move, and a shape estimate with a biased null). The cancer-type CCD explanation stays the post hoc note (purity, normal reference,
 coupling descriptive).
+
+## A541 (2026-12-21, user: "go for the missing analysis" after the storyline review (item 5.1: re-score A56 / A57 under the current pipeline); staged: power note on the label-permutation nulls (no observed contrast), then one scoring run; **NOT BLIND**: archive A56 (14 genes, A54 estimator: treated -1.82 -> -0.47 h, 116 patients, p 0.003; placebo -0.82 -> -0.16 h; post hoc treated minus placebo -0.50 h, p 0.28; IL-17 dose FAIL), A57 (14 genes, GSE117468: PASI75 responders shrink by 2.33 h, non-responders by 0.06 h, p 0.042), A347 (core baseline psoriatic delay -0.958 h on 9 discovery series that include the baseline visits of both treatment series), A518; the metadata scout of 2026-12-21 (GSE117468 records PASI at both visits for 105 patients with four biopsies: brodalumab 140 mg 40, 210 mg 29, ustekinumab 14, placebo 22; GSE201827 records no PASI); **BLIND**: every core-loop offset at week 12 or 52, every change or contrast on the core loop, every companion value, every composition-adjusted value): does the psoriatic delay resolve with clinical clearance, on the core loop and beyond gene-set companions?
+**Why.** The storyline reads the delay as a property of active lesions but does not use A56 / A57 (old estimator, no
+core loop, no companions). Treatment arm is a weak exposure (placebo patients improve, some treated do not) and the arms
+start unequal (A56 baselines -1.82 against -0.82 h), so the change is read against clinical response, not arm.
+**Data.** `skin_lesional/processed_treatment/GSE117468.parquet` (`_shared.visits`): patients with lesional and
+uninvolved biopsies at baseline and week 12 (one visit, same day; sampling time cancels within a visit). Response:
+PASI improvement 1 - PASI_w12 / PASI_baseline >= 0.75 (A57 rule), all arms pooled.
+**Readouts.** Core loop (`a336_common.core`, primary) and 14 genes (secondary, not blind). Per visit, lesional against
+uninvolved complex states on one projector (`clocksync.paired.cohort_states`, centred; A347 `complex_pairs`); offset
+o = arg ccorr in hours (A347 sign: < 0 lesion late). Change C = wrap(o_baseline - o_week12) (A57: < 0, the delay shrinks).
+**H541.1 (primary).** D = C(responders) - C(non-responders) < 0: one-sided p over 10,000 permutations of the responder
+labels across patients (seed [541, 1]) < 0.05, and D below the 5th percentile of D over 200 expression-matched and over
+200 stress-responsive gene sets (`paired.pseudo_waveforms`, GSE117468 non-lesional baseline means; seeds [541, 10 + f];
+core: each set restricted as A347) on the same labels. Pass: the delay resolves with clearance, clock-specifically.
+Fail with power: not detected; D and its interval reported.
+**H541.2 (persistence, registered reading).** Week-12 offset of responders (core), patient bootstrap 90 % interval (2,000,
+seed [541, 2]): "resolved" if the lower bound > -0.479 h (half the A347 core delay is excluded), "persists" if the upper
+bound < 0, otherwise "undecided".
+**Sensitivities (descriptive).** (1) Post-only contrast o_w12(responders) - o_w12(non-responders), same permutations (no
+baseline noise enters: the regression-to-the-mean check). (2) A518 route (i) composition adjustment applied per visit
+(panel-score PCs; the same adjustment for every set), D recomputed. (3) Paired 14-minus-core difference of D on shared
+bootstraps (CLAUDE.md gene-drop rule; "not decided: precision or the removed genes" unless its interval excludes 0).
+(4) PASI-improvement tertiles: C per tertile. (5) Treated minus placebo change in GSE117468 and GSE201827 (week 12; week
+52 for GSE201827), arm labels permuted within series (2,000), core and 14 genes.
+**Power stage (dated note before any observed value).** Label-permutation SD of D (core, 14 genes), MDE_80 = 2.49 SD;
+group sizes. H541.1 is decidable if the core MDE <= 1.0 h (complete resolution in responders against none in
+non-responders is about the A347 core delay, 0.96 h); otherwise it is reported as not decidable and D descriptively.
+**Readings.** Pass: the clock delay is a reversible state of active disease (Figure 5, treatment panel). Fail with power and
+H541.2 "persists": the delay outlasts clinical clearance (a lesion memory; molecular scar literature). Not decidable:
+supplement, descriptive.
+**Limits.** Responders and non-responders differ in drug and baseline severity; one series; 12 weeks.
+**Code.** `paper/exploratory/A541_psoriasis_treatment/scripts/a541.py --stage power | score`. Labels: R (H541.1-2), D.
+
+## A542 (2026-12-21, same user instruction (item 5.5, the IL-17-type against other lesion contrast, and the lesion screen of Figure 5); staged: power note (swap nulls, no observed offset), then one scoring run; **NOT BLIND**: archive A59 (14 genes, A54 estimator, 13 gated series, 191 pairs, 7 conditions: pooled -0.39 h, p 0.064; per series in `results/figure_5/output/psoriasis_details/a59_all_per_series.csv`, e.g. discoid lupus -1.22 h, hidradenitis 5 series -1.07 to +1.86 h, pooled +0.02 h), A79 / A82 companions on 14 genes, A254 / D347 (hidradenitis GSE151243: 14 genes -1.07 h, core -0.88 h, not clock-specific), A347 (psoriasis core -0.958 h, atopic dermatitis core -0.21 h, MDE 0.37 h), A56 H56.1 (IL-17 dose FAIL); **BLIND**: every core-loop offset of the other series except GSE151243, every pooled core value, every companion value under the current pipeline, the psoriasis-minus-hidradenitis difference): is the lesional clock delay specific to psoriasis among chronic inflammatory skin lesions, including an IL-17-driven one (hidradenitis suppurativa)?
+**Why.** The Figure 5 lesion screen has psoriasis, atopic dermatitis, gut, periodontitis, osteoarthritis and plaque under
+the current pipeline; the other skin lesions were read only in the archive. Hidradenitis is treated by IL-17 blockade, so
+a delay specific to psoriasis against it says the delay is not a generic consequence of IL-17-type inflammation.
+**Data.** `skin_paired_other` builder, standard-scale series only (linear-scale series outside the A59 rule), cohorts
+`series|disease` with >= 10 pairs and passing the A59 gate (13 series, 191 pairs; GSE68801 alopecia fails the gate).
+Unit patient, lesional minus non-lesional.
+**Estimator.** A347 unchanged: per series complex states on one projector, pooled offset arg sum_k w_k ccorr_k with w_k =
+1 / se^2 of the series' variance ratio (bootstrap, recomputed per readout); swap null 10,000 (seed [542, 99, group]);
+companion calibration q (A308 form, A347 code; matched, responsive, broad; seeds [542, group, family]). Core loop primary,
+14 genes secondary.
+**H542.1 (primary, the screen).** Pooled offset of the 13 series (core). "Psoriasis-sized delay excluded" if the patient
+bootstrap 90 % lower bound (2,000, within series, seed [542, 5]) > -0.958 h; "half excluded" if > -0.479 h. A delay is
+called if the one-sided swap p < 0.05 and q < 0.05 against matched and responsive families (A347 reading).
+**H542.2 (IL-17-type contrast; registered, post hoc in motivation).** Hidradenitis (5 series, 83 pairs, core) against
+psoriasis (A347's 9 series, recomputed in this run): D = o_PSO - o_HS, bootstrap 90 % interval (independent patient
+bootstraps); "psoriasis later than hidradenitis" if the upper bound < 0.
+**Descriptive.** Per condition pooled offsets with MDE (acne 2 series, hidradenitis 5, vitiligo 2, alopecia, discoid lupus,
+actinic keratosis, mycosis fungoides 1 each); the pool without mycosis fungoides (cutaneous lymphoma); per series offsets;
+paired 14-minus-core differences (gene-drop rule).
+**Power stage.** Swap-null SD and MDE_80 of each pooled readout and condition; expected 90 % half-width of H542.1 (1.645
+null SD) and of D. H542.1 is decidable if the expected half-width < 0.958 h; H542.2 if the expected half-width of D <
+0.958 h.
+**Readings.** H542.1 excludes a psoriasis-sized delay and H542.2 passes: among inflamed skin lesions the delay is
+psoriatic, not a property of chronic or IL-17-type inflammation (Figure 5 lesion screen). Otherwise the conditions that
+cannot be bounded are named with their MDE.
+**Limits.** Small series (10-20 pairs), mixed platforms, one gated series for several conditions; immune classes are
+coarse.
+**Code.** `paper/exploratory/A542_other_skin_lesions/scripts/a542.py --stage power | score`. Labels: R (H542.1), R post
+hoc in motivation (H542.2), D.
+
+## A543 (2026-12-21, same user instruction (item 5.3, graded systemic-route test); staged: power note (stored A235 null draws only, no observed slope), then one scoring run; **NOT BLIND**: every A235 per-tissue offset and d* (`A235_metabolic_offset/output/score_tissues.csv`), the A235 module tests (T2D fast module +0.02 h, obesity +0.20 h, all within +-1 h), the storyline's metabolic lead over companions (+0.46 h, p 0.069), A380 / A381 intervals, the mouse feeding weights and shifts (A322, A324); **BLIND**: the slope on cue reliance and the most-minus-least-reliant contrast for any weighting, and every companion slope (never computed)): in T2D and obesity, do organ offsets scale with how strongly each organ follows the feeding cue in mice?
+**Why.** The systemic route predicts organ offsets graded by each organ's reliance on the changed cue. Per-organ and
+module tests bound each organ, but a small graded pattern is the specific signature of a feeding-route desynchrony; a
+bound on it is a sharper rejection of "systemic".
+**Weights (fixed here, from the mouse conflicting-feeding fits; feeding weight b_t of the A322 / A324 chord model).**
+Liver 0.781 (mean of Manella 0.844 and Xin 0.718), Adipose - Subcutaneous 0.652 (Manella WAT), Adipose - Visceral
+(Omentum) 0.447 (Xin VAT), Lung 0.371 (Manella), Kidney - Cortex 0.278 (Xin), Heart - Left Ventricle and Heart - Atrial
+Appendage 0.233 (Xin heart). Sensitivity weights: timed shift as a fraction of 12 h (liver 0.96, WAT 0.88, VAT 0.04,
+lung 0.16, kidney 0.21, heart 0.13; VAT's shift is ill-defined at an amplitude ratio of 0.11).
+**Data and statistic.** A235 matched designs (A164 labels and matching), A164 host, fast cohort primary. Per tissue the
+A235 case-minus-control offset (> 0 advanced). Weighted least-squares slope beta of offset on b_t over the 7 tissues
+eligible in the cohort (weights 1 / null variance per tissue, intercept free); contrast Delta = beta x (b_liver - b_heart)
+= beta x 0.548 h, "most against least feeding-reliant organ".
+**Null and interval.** The stored A235 within-matched-set permutation draws (1,000, shared across tissues) give the null of
+Delta (one-sided upper: advance grows with reliance, the mouse high-fat-diet direction); the stored matched-set bootstrap
+draws give the 90 % interval, +-1.645 x max(bootstrap SE, null SD) (A233 rule).
+**Companions.** 50 expression-matched pseudo-clock sets (A233 / A235 companion, fast cohort): Delta per set; clock-specific
+if Delta > the 95th percentile.
+**H543.1 (graded advance).** Holm over T2D and obesity on the one-sided p < 0.05, and Delta above the companion q95.
+**H543.2 (bound).** The 90 % interval of Delta within +-0.5 h: "no graded shift beyond half an hour between the most and
+the least feeding-reliant organ". Decidable if 1.645 x null SD of Delta < 0.5 h (power stage).
+**Descriptive.** Vent cohort (no feeding rhythm in ventilated care: negative control); sensitivity weights; leave one
+tissue out.
+**Readings.** H543.1 pass: the first human signal of a feeding-route desynchrony in chronic metabolic disease. H543.2
+pass: a graded shift beyond 0.5 h is excluded, next to the multi-hour mouse high-fat-diet advance. Neither: stated as not
+decidable at 7 organs.
+**Limits.** 7 organs, mouse weights may not transfer, deaths; the pair-phase rule does not apply (case-minus-control
+offsets against the host, with gene-set companions).
+**Code.** `paper/exploratory/A543_graded_systemic/scripts/a543.py --stage power | score`. GTEx aggregates only. Labels:
+R (H543.1-2), D.
