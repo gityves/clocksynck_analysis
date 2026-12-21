@@ -18488,3 +18488,30 @@ CCD(K) is 5.09 (90 % 4.94-5.21), near the uncorrelated ceiling 5.16 and separate
 the bulk analogue barely depends on whether cancer cells are structured (4.60 vs 4.65) and exceeds stroma (4.38) also without
 purity variation (W - S interval > 0 in 0.59 of replicates): a bulk-tumour CCD rise is expected from dilution by a weaker but
 clock-shaped cancer-cell state, and bulk CCD cannot tell whether cancer cells keep a clock.
+
+## A540 (2026-12-21, user "yes go ahead" after the post hoc CCD note; staged: power note, then one scoring run; NOT BLIND: A207, A423 / A513 coupling, A539 power note and the post hoc note (purity, normal reference, coupling across types); BLIND: every CCD of real counterfactual mixtures): within-cancer decomposition of the bulk-tumour rise in clock co-expression distance (CCD) into coupling, shape and variance share of the cancer cells
+**Units.** A539 pseudobulks (240 patients, 13 cohorts >= 10 patients): each patient's own cancer cells K and stromal-vascular
+cells S; bulk analogue B = mixture of own K and own S at the observed cell share w_p (fraction space, as A539 M_obs).
+**Counterfactuals** (same w_p and same S, so noise is matched except where stated):
+- coupling: B_shuf, K taken from a random other patient of the same cohort (removes K-S phase alignment); Delta_coupling =
+  CCD(B_shuf) - CCD(B) (> 0: alignment of the cancer cells with the host lowers bulk CCD);
+- shape: B_res, K's clock-gene residual off the template plane (clocksync projector of the 14 genes; residual = log-fraction
+  deviation minus its plane reconstruction) permuted gene-wise across patients within cohort, keeping the plane part and the
+  residual variance; Delta_shape = CCD(B) - CCD(B_res) (> 0: the cancer cells' non-clock covariance among clock genes raises bulk CCD);
+- variance share: B_scale, K's clock-gene deviations (from the cohort mean) scaled by sqrt(var_S / var_K) per gene (cohort-wise);
+  Delta_share = CCD(B) - CCD(B_scale) (> 0: the cancer cells' larger clock-gene variance raises bulk CCD; includes their noise);
+- total (reported, noise-confounded as in A539): CCD(B) - CCD(S).
+**Statistics.** CCD (Shilts reference, `paper/common/benchmark/ccd.py`) per cohort, patient-weighted over cohorts; 90 % bootstrap
+over patients within cohorts (2,000), counterfactual randomisations averaged over 50 draws per bootstrap replicate (B_shuf, B_res).
+Primary: pooled over the 13 cohorts. Descriptive: per cancer (cohorts >= 25 patients: report each), and the bulk analogue CCD(B)
+per cancer beside A207's TCGA ΔCCD for the overlapping types (no test).
+**Readings (fixed now).** For each component: 90 % interval excludes 0 (and power >= 0.8 for it) => "<component> contributes to
+the bulk CCD rise", with its share of the sum of the three; interval reaches 0 => "not shown". Joint readings: coupling > 0 and
+shape not shown => "bulk co-expression 'disruption' reflects cancer-cell clock states detached from the host, not their loss of
+clock shape"; shape > 0 => "the cancer cells' clock-gene covariance departs from the clock pattern and contributes to the bulk
+disruption".
+**Power (before scoring).** A539 simulation framework (real baselines, clock genes permuted within cohort, planted states
+calibrated to C_S 0.78 and C_K 0.44): scenarios (n) none of the three (independent phases, K template-shaped, K variance = S);
+(c) K-S phase alignment at coupling 0.3; (s) K with an off-template static axis carrying 30 % of its clock-gene variance; (v) K
+clock variance 2x S; (all) c + s + v. Decidable per component if its interval excludes 0 in >= 0.8 under the scenario planting it
+and <= 0.1 under (n) and under the scenarios that do not plant it. If a component is not decidable it is reported descriptively.
