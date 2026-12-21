@@ -275,7 +275,7 @@ def verdicts(P):
     P["T_p_holm"] = np.nan
     if passing.any():
         P.loc[passing, "T_p_holm"] = a382.holm(P.loc[passing, "T_p"].to_numpy())
-    P["H545_3"] = passing & (P.T < 0) & (P.T_p_holm < 0.05)
+    P["H545_3"] = passing & (P["T"] < 0) & (P.T_p_holm < 0.05)
     k = (P.variant == "no_steroid") & (P.condition == "copd")
     P["H545_4"] = k & (P.Q_p < 0.05) & (P.T_p < 0.05)
     return P

@@ -14611,3 +14611,24 @@ All on the A450 RIN-rematched A382 matched sets; aggregates only. Seen before: A
 - **Timed amplitude** (clock state regressed on time of death, both rotation senses; label null 1000): COPD -0.577 (p 0.001; amplitude ratio 0.75), obesity -0.201 (p 0.16), hypertension -0.106 (0.20), IHD -0.092 (0.10), smoking -0.061, depression -0.036, T2D +0.005 (0.34); null SD 0.12-0.21 (depression 0.39). Mean over the seven -0.153 against a mean Q_fast of -0.176; without COPD -0.082.
 - **Reading (E).** A body-wide, modest dampening of the clock in chronic disease, read where daily cues act (fast deaths): organs keep their phases and order (A233, A379-A381) and lose amplitude together. Supported clearly in COPD (untimed and timed), in direction for most conditions, not in timed form for T2D. Open: long-term steroid use (COPD), comorbidity overlap between conditions, briefly ventilated fast deaths. Needs a registered test before any claim.
 <!-- src: paper/exploratory/obesity_followups/output/{tissues_fast/{summary,tissues}.csv, power_cohorts/{power,companions,balance}.csv, tod_checks/summary.csv}; code scripts/{tissues_fast,power_cohorts,balance_vent,tod_checks}.py -->
+
+## A545 (2026-12-21, registered on seen data; scored): chronic disease and body-wide clock dampening in fast deaths: COPD passes all four tests; T2D is quieter across organs but not in timed amplitude; the other four conditions are not decided
+Fast cohort, ventilated fast-death donors removed, A450 RIN rematch; 14 genes; label null 1000 per condition; companions 200 + 200 on the same sets. Holm family of six (depression: 2 cells).
+| condition | Q | label p (Holm) | matched / responsive q05 | share of organs < 0 (null q95) | heterogeneity p | timed T (p) |
+|---|---|---|---|---|---|---|
+| COPD | -0.241 | 0.010 (0.04995) | -0.116 / -0.056 | 0.81 (0.73) | 0.49 | -0.403 (0.002; Holm 0.004) |
+| T2D | -0.194 | 0.002 (0.012) | -0.161 / -0.079 | 0.76 (0.71) | 0.63 | +0.122 (0.73) |
+| obesity | -0.129 | 0.073 (0.22) | -0.144 / -0.041 | 0.59 (0.63) | 0.18 | -0.169 (0.22) |
+| IHD | -0.120 | 0.19 (0.38) | -0.123 / -0.063 | 0.71 (0.74) | 0.46 | -0.066 (0.16) |
+| smoking | -0.100 | 0.042 (0.17) | -0.102 / -0.103 | 0.65 (0.65) | 0.82 | +0.037 (0.54) |
+| hypertension | -0.027 | 0.38 (0.38) | -0.083 / -0.089 | 0.56 (0.64) | 0.53 | -0.065 (0.34) |
+- **H545.1 PASS for COPD and T2D** (COPD at the Holm edge: p 0.00999 is 10 of 1001 permutations, adjusted 0.04995); FAIL for obesity, IHD, smoking, hypertension (all Q < 0, not decided). Companion medians are >= -0.01 in every condition.
+- **H545.2 PASS for COPD and T2D**: no excess organ heterogeneity, and the share of organs below 0 above the label null. Organs beyond -2 null SD: COPD lung, thyroid, pituitary, subcutaneous adipose, caudate, cerebellar hemisphere; T2D skeletal muscle, tibial nerve, sigmoid colon, oesophagus muscularis, nucleus accumbens.
+- **H545.3 PASS for COPD** (timed amplitude ratio exp(-0.403 / 2) = 0.82), **FAIL for T2D** (T +0.122): T2D's lower clock-plane variance is not a lower amplitude against recorded time of death. Not decided between a time-of-death structure of T2D deaths and a lower amplitude hidden by noisier alignment to clock time; the spread of T2D death times predicted only -0.026 (note E).
+- **H545.4 PASS**: COPD without long-term steroid users (25 cells, 387 sets) Q -0.327 (p 0.001), T -0.478 (p 0.001). Glucocorticoid-target score, case minus control: COPD -0.010, T2D +0.048, IHD +0.142 (descriptive).
+- Core loop (descriptive): COPD -0.241, T2D -0.209, IHD -0.164, obesity -0.120. Ventilated fast donors kept (note-E design): COPD -0.275, T2D -0.204, as seen.
+- Cases free of the other conditions: not estimable (0-1 cells except smoking, 16 cells, Q +0.135, p 0.95).
+- **Bootstrap intervals are biased low and are not read**: resampled sets duplicate donors and the debiased variance shrinks more in the smaller case arm (e.g. COPD Q -0.241, interval -0.492 to -0.218). The label p and the companions carry the tests. A cluster-aware interval is future work.
+- Code check: the first score run stopped in the verdict step (`P.T` is the pandas transpose) before writing or printing any value; rerun with the same seeds.
+**Reading.** COPD dampens the clock across the body in fast deaths: about 18 % lower timed amplitude, shared across organs (lung among the lowest), clock-specific, not explained by steroid treatment or time-of-death spread, while host-referenced coupling and offsets stay unchanged (A233, A380). T2D is quieter across organs in the untimed readout only. The other conditions lean the same way without a decision. Same donors as note E: a confirmation of the analysis on seen data, not a replication.
+<!-- src: paper/exploratory/A545_bodywide_dampening/output/score/{tests,cells,companions}.csv; power/power.csv -->
