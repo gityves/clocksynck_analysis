@@ -806,8 +806,12 @@ The rest of §5 needs no new test.
 - **Fibroblasts.** Tumour fibroblasts keep the phase of the patient's normal stroma (peak -0.07 h, -0.77 to 0.63) but
   express it more quietly: loudness 0.69 (0.51-0.86) on the core loop, 0.80 (0.63-0.98) on the 14 genes (A387).
 - **Endothelium.** Loudness 0.82; its interval includes 1 (A387).
-- **Across cancer types.** The stroma shares one clock state across cancer types (pooled z 2.93; 9 of 13 cancers beyond
-  the gene sets; A427 P2).
+- **Across cancer types.** The stroma shares one clock state across cancer types (pooled z 2.93; A427 P2). Individually its
+  shared time is beyond matched gene sets in 9 of 13 cancers; in breast, pancreas, liver and head and neck it is not shown
+  clock-specific (breast z 1.92, raw p 0.027, Holm 0.109), which is not an absence of clock: breast fibroblasts are
+  clock-shaped (C 0.668; A492), the stromal classes share one state (A513), and breast tissue reads the surgery hour
+  clock-specifically in a timed bulk cohort (A200). Reporting rule: shape = detection, companions = specificity, timed
+  data = time (METHOD §2b).
 - **Compass.** Tumour stroma is "quieter, phase kept", like intensive care (§5), and unlike psoriatic lesions, which
   shift.
 

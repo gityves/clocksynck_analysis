@@ -26,6 +26,27 @@ Cross-covariances C_kl of the centred log fractions of compartment pairs across 
 - A fit passes when both p < 0.05. A failing fit is uninformative, never "decoupled".
 - Gate power for failures: A17 step 5 (`power.gate_power`).
 
+## 2b. Reading companion tests: specificity, not detection (2026-12-21)
+Three questions are answered by different statistics and reported separately:
+| question | statistic | role |
+|---|---|---|
+| Is there a clock-shaped state? | shape tests: signed coherence C against gene-wise permutation, LR' | detection |
+| Is the effect specific to the clock genes beyond generic shared variation? | companions: expression-matched and responsive pseudo-waveform sets through the same pipeline | specificity |
+| Does the state follow time of day? | timed cohorts (recorded surgery hour, GTEx time of death) | time |
+- Companion sets also share person-level variation (cohort, handling, inflammation, stress), and the responsive sets follow
+  systemic cues, time of day included. In an untimed design of tens of donors this shared variation can be as large as the
+  clock's, so a clock that is present can fail to exceed them.
+- A failed companion test therefore reads "not shown clock-specific", never "no clock" or "not linked to the clock". Detection
+  rests on the shape tests; time rests on timed data. Companions remain required for group and disease contrasts, where
+  generic person-level variation can create a difference on its own (CLAUDE.md, statistics).
+- With recorded times the clock clears its companions easily (A200, breast surgery: rho 0.558 against pseudo-clock q95 0.215):
+  the weakness is the untimed design at our sizes, not the companions as such.
+- Worked example, breast tumour stroma: fibroblasts are clock-shaped (C 0.668, 69 patients; A492) and the stromal classes share
+  one state (anchor median c 0.654; A513), but the shared time is not beyond matched sets after correction over 13 cancers
+  (A427 P2: z 1.92, one-sided p 0.027, Holm 0.109). In a timed bulk cohort the same tissue reads the surgery hour beyond
+  pseudo-clock sets (A200; tumour alone 0.517, adjacent normal 0.528; a different cohort, so supportive, not a proof for the
+  single-cell units). Reading: clock-shaped, coupled, not shown clock-specific in the untimed single-cell data.
+
 ## 3. Host state and coupling (`factor.py`, `anchored.py`)
 - **Factor model.** beta_i = mu_g + M(z_k) f_s + e_i, with e_i ~ N(0, psi_k I + V_i) and f_s ~ N(0, Sigma_f).
   - Exact EM (SQUAREM) gives the donor host state f_s, with its posterior mean and covariance S_u.
