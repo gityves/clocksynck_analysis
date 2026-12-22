@@ -14900,5 +14900,6 @@ The human reference stays the paper's choice (user): it shows that a clock learn
 | pituitary | 0.62 / 0.72 | +4.9 / +5.1 | +0.2 |
 | liver | 0.44 / 0.97 | reference | |
 - Food tightens the agreement between mice in liver and kidney, as the authors say, and also moves heart, lung and spleen relative to the liver. The move could in part be the liver's own: only relative phases are free of the time axis. No interval (summaries only); the liver reference is loose in DD.
+- The dissection does not explain the change: same hour of dissection (10.5-13; 12 with timed food) and same time in darkness in both conditions (paper's methods).
 - Placement: Results §5 (one sentence) and S5, not the Discussion, which refers to it (user: no new re-analysis in a Discussion).
 <!-- src: paper/exploratory/A319_izumo_mouse/output/posthoc_feeding_order.csv -->

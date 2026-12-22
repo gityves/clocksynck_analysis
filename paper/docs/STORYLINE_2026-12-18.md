@@ -790,9 +790,12 @@ without a ventilator, and ventilated donors with a living brain, each against su
   kidney, heart, lung and spleen move by 7 to 10 h relative to the liver, the pituitary does not (E, no interval).
   - Sentence: "In mice without a central clock, timed food likewise moves most organs, each by a different amount, into an order shared between animals."
   - Not a full parallel: these clocks also lose amplitude, except in the liver (the authors' figures; no source data), after more than 30 days without light,
-    whereas brain-dead donors' organs keep their volume (A315). A weak clock is also reset more easily by the dissection.
-  - Limits: phases measured in culture, which the dissection may reset; 11 mice, means only; the authors read the same data as loss of synchrony within the
-    animal. Which signal could act so in brain-dead donors is unknown.
+    whereas brain-dead donors' organs keep their volume (A315).
+  - Not an effect of the dissection (user, 2026-12-22): tissues were cut at the same hour in both conditions (10.5-13, and 12 with timed food), after the same
+    time in darkness, so a reset would give the same phases. Only the food differed. The change between conditions carries the argument, not the agreement
+    between mice, which without timed food (0.45-0.86, no known daily cue) may partly come from the dissection.
+  - Limits: 11 mice, means only; phases recorded in culture, so food may act on the clock's phase in the animal or on how a weak clock (heart, spleen) reacts
+    to explantation; the authors read the same data as loss of synchrony within the animal. Which signal could act so in brain-dead donors is unknown.
 - **Compass rerun.** Same direction, with a permutation p of 0.065 (noise-corrected D_rho 0.810, raw 0.755; A478 E6,
   descriptive).
 
