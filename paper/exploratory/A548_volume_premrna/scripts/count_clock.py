@@ -24,7 +24,7 @@ import pyBigWig
 
 D = Path(os.environ.get("SCCC_DATA", "/mnt/max8tb/data/CoPhaser_data/cancer_circadian"))
 OUT, REG = D / "recount3_a548", D / "recount3_a532/regions"
-BASE = "https://duffel.rail.bio/recount3/human/data_sources/gtex/base_sums"
+BASE = "https://recount-opendata.s3.amazonaws.com/recount3/release/human/data_sources/gtex/base_sums"  # duffel.rail.bio redirects here
 CLOCK = ["ARNTL", "CLOCK", "NPAS2", "PER1", "PER2", "PER3", "CRY1", "CRY2", "NR1D1", "NR1D2", "DBP", "TEF", "CIART", "RORA"]
 TISSUES = ["Adipose - Subcutaneous", "Adipose - Visceral (Omentum)", "Adrenal Gland", "Artery - Aorta", "Artery - Coronary",
            "Artery - Tibial", "Breast - Mammary Tissue", "Colon - Sigmoid", "Colon - Transverse",
