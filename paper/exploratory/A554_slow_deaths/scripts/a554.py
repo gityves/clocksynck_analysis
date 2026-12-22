@@ -20,6 +20,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 import torch
+from joblib import Parallel, delayed
 from scipy.stats import norm
 
 HERE = Path(__file__).resolve()
@@ -111,9 +112,22 @@ class Design:
 
     def signed_z(self) -> float:
         """Signed likelihood-ratio z of the change of the shared rhythm in slow deaths."""
-        full = C.estimate(self.d)
+        try:
+            full = C.estimate(self.d)
+        except IndexError:  # the line search of the optimiser fails on some gene sets: start from the fit without group differences
+            full = C.estimate(self.d, start=C.estimate(self.d, fixed=("a", "g")))
         without = C.estimate(self.d, start=full, fixed=(("a", 0),))
         return float(np.sign(full.a[0, 0]) * np.sqrt(max(2 * (full.loglik[0] - without.loglik[0]), 0)))
+
+
+def companion_z(table, x, blocks, waveform) -> float:
+    """`signed_z` of a companion gene set (NaN: not readable)."""
+    warnings.simplefilter("ignore")
+    torch.set_num_threads(1)
+    try:
+        return Design(table, x, blocks, waveform).signed_z()
+    except (ValueError, IndexError, RuntimeError, np.linalg.LinAlgError):
+        return np.nan
 
 
 def clock_table() -> pd.DataFrame:
@@ -197,15 +211,13 @@ def score():
     table = table[["donor", "compartment", "depth", *sorted(set(clock.genes) | {g for w in sets.values() for g in w.genes})]]
     main = Design(table, x, blocks)
     rows = [summary("slow deaths and intensive care against sudden deaths", main)]
-    z, families = main.signed_z(), []
-    for name, w in sets.items():
-        try:
-            families.append(dict(set=name, family=name.split("_")[0], z=Design(table, x, blocks, w).signed_z()))
-        except (ValueError, RuntimeError, np.linalg.LinAlgError) as e:
-            families.append(dict(set=name, family=name.split("_")[0], z=np.nan, error=str(e)[:80]))
-    families = pd.DataFrame(families)
+    pd.DataFrame(rows).to_csv(OUT / "estimates.csv", index=False)
+    z, keys = main.signed_z(), ["donor", "compartment", "depth"]
+    families = pd.DataFrame(dict(set=list(sets), family=[name.split("_")[0] for name in sets], z=Parallel(n_jobs=6)(
+        delayed(companion_z)(table[[*keys, *dict.fromkeys(w.genes)]], x, blocks, w) for w in sets.values())))
     families.to_csv(OUT / "companions.csv", index=False)
-    q05 = families.groupby("family").z.quantile(0.05).to_dict()
+    # a set that cannot be read counts as reaching the clock
+    q05 = families.fillna({"z": -np.inf}).groupby("family").z.quantile(0.05, interpolation="lower").to_dict()
     say("z", round(z, 2), "5th percentiles", q05, "unread", int(families.z.isna().sum()))
 
     # descriptive

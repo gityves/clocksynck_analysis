@@ -18900,3 +18900,5 @@ Planted changes on simulated data (50 sets per truth, mean estimate):
 | stronger damping (-0.77; -0.385) | -0.79 | -0.38 | -0.44 | -0.04 |
 
 The estimates are 3 % too large in a and slightly low in g, which works against the reading of H554.3.
+
+**A554, technical note (2026-12-22).** The first scoring run stopped in the companion stage: the optimiser failed on one gene set. Its main estimates (a_slow, a_icu, own noise, guard) had been printed; no companion value had been written or seen, so whether H554.1 passes was open. The run is repeated with the same seeds. Changed: a second starting point when the line search fails, companion sets in parallel, and a set that still cannot be read counts as reaching the clock (strict).
