@@ -18840,3 +18840,13 @@ Mean counts of the organs not yet counted were set to the mean of the others. Th
 **Power stage (gate, fixed now).** 300 data sets per truth (s_T = 1, 0.5, 0) at the real counts, mRNA volumes and scatter around the fitted mRNA rhythms; gene-level noise 0.15 / 0.25; lead 1.5 h; no pre-mRNA rhythm is read. Decidable by the rule of A548 (>= 0.8 at 1, <= 0.07 at 0.5, "after" in >= 0.8 at 0).
 **Limits.** One pool per organ and time, 12 organs of which three are brain regions; one strain, males. The four limits of A548 on what "at or before transcription" holds apply.
 **Code.** `paper/exploratory/A553_mouse_volume_premrna/scripts/{count_mouse,a553}.py`. Labels: C (H553.1), D.
+
+**A553 power note and amendment (2026-12-22, before any pre-mRNA rhythm was read; 300 data sets per truth; `A553_mouse_volume_premrna/output/{power_90,power,decidable}.csv`).** Nine genes have enough unspliced reads in every organ (ARNTL, CLOCK, PER1, PER2, CRY2, NR1D2, DBP, RORA, TEF; PER3 and CIART have no intron of their own in the mouse annotation). The SD of the log volume over the 12 organs in mature mRNA is 0.67.
+
+| truth | s_T (SD) | "at or before" with the 90 % interval | with the 95 % interval | "after", 95 % | lead, planted 1.5 h |
+|---|---|---|---|---|---|
+| 1 | 1.02 (0.16) | 0.95 | 0.90 | 0.00 | 1.47 (0.23) |
+| 0.5 | 0.52 (0.09) | **0.077** | 0.050 | 0.007 | 1.49 (0.20) |
+| 0 | 0.00 (0.08) | 0.00 | 0.00 | 1.00 | 1.50 (0.21) |
+
+With the registered 90 % interval the gate is missed (0.077 of the data sets pass at a slope of 0.5, 0.07 allowed). **Amendment:** the intervals of P553.0 and H553.1 are 95 % intervals, which makes the test stricter; with them, on the same simulated data sets, the gate is met and H553.1 is decidable. Nothing else changes.
