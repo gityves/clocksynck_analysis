@@ -231,7 +231,8 @@ the answer pattern, not a separate test. Manifestations are neither stages of a 
   - Stage 1 uses the offset-corrected likelihood ratio (A501, A510).
   - "Detached" needs a shape that does not limit the call (A507, A509).
 - **Limits, stated in the text.**
-  - Against a truth from night deaths only, offsets reach 0.679, below the registered 0.7 (A123c).
+  - Against a truth from night deaths only, offsets reach 0.679, below the registered 0.7 (A123c). S1 and the table of registered tests only (user, 2026-12-22):
+    that truth is itself imprecise (133 donors on a 14 h arc; it agrees with the whole-day truth at 0.821 only), and timed estimates from the window donors reach 0.491.
   - No advantage for coupling over other methods is claimed: in a simulation with clock genes only, coupling computed from their times came close
     (A145; one sentence in Methods and the table of registered tests, no figure; user, 2026-12-22).
   - Absolute coupling is attenuated by about 10 %, so groups are compared at a common host spread (A162, A163, A258).
@@ -611,6 +612,11 @@ samples are from weeks 7 to 11; hormones acting on the clock genes stay the alte
 - **The brain** is unpatterned before birth and patterned from infancy in one cohort (Kang; A239, A332 D4,
   descriptive). Two cohorts disagree on the exact windows.
 - **Mouse.** In the late mouse embryo, hepatocytes are patterned (A309).
+- **Not a matter of glucocorticoid responsiveness** (A341, D; user, 2026-12-22). The organs that carry the pattern are not those that respond most: the
+  adrenal cortex has the lowest receptor level of six tissues and the strongest pattern, while heart and adrenal medulla vary most in glucocorticoid
+  targets and have none. Seven organs are too few to rank (detectable rho 0.90).
+- **Not hourly pulses** (A328b, A338, A339; E, conditional on adult-like mRNA lifetimes of about 1 h). The pre-mRNA delay would need an input period of at
+  least about 10 h in the adrenal core loop and the liver, also when the estimator's under-reading is allowed for (3.6 h on the 14 adrenal genes).
 - **What fetal data cannot say.**
   - Whether the pattern cycles with a 24 h period: there is no timed fetal sample, and the pre-mRNA timescale argument
     is E (A338, A339).
