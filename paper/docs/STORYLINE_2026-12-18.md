@@ -1405,13 +1405,14 @@ places health, development and disease on the same few axes:
   - colorectal, breast and ovarian cancer cells carry no readable clock, although colorectal adjacent epithelium does.
 
 **Why desynchrony is local.** In health, organs behave as damped oscillators driven by systemic cues, differing in how
-strongly the drive reaches them. Disease could therefore desynchronise organs systemically, by changing a cue that
+strongly the drive reaches them. The difference is complete before the mRNA (A548), so it does not come from mRNA lifetimes. Disease could therefore desynchronise organs systemically, by changing a cue that
 organs rely on to different degrees, or locally. For timing, the data show the local route only. Chronic disease leaves organ
 offsets within about 0.4-0.8 h, including the metabolic organs in diabetes (liver, adipose, muscle: +0.02 h), the
 feeding-cue case; organs that rely more on feeding do not lead (a graded lead above half an hour in diabetes is excluded; A543), which leaves
 room for a meal cue at most about 1 h early. Either the cues barely change, or they change in ways that keep the organs in step, as in COPD. Each manifestation points to a mechanism:
 - a quieter rhythm can come from a weaker drive, a stronger damping or fewer clock-bearing cells. They differ in what happens to the organ's own
-  noise, which is not known well enough in COPD, intensive care or tumour stroma (A549, A514);
+  noise, which is not known well enough in COPD, intensive care or tumour stroma (A549, A514). Nor is it decided whether the loss in COPD and
+  intensive care arises before the mRNA, although most of it shows there (A552);
 - a damaged clock would raise own noise ("noisier"): no context tested showed this;
 - conflicting drives cost amplitude and move phase only part of the way, as after the behavioural shift;
 - a local cue moves one tissue ("shifted"): psoriatic lesions, where the delay is already visible in pre-mRNA, i.e. at
