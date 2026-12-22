@@ -14859,3 +14859,15 @@ GSE342598, 44 pregnancies in 16 libraries for the primary pair; r = coherence of
 - Shared biology that is not the clock is present: FKBP5 is the second best matched of 6,261 genes (0.70) and the glucocorticoid score matches at 0.61. Steroid treatment before birth, gestational age and severity are not in the labels.
 - The registered scoring gives identical numbers on the package before and after its simplification of 2026-12-22 (fd09562, 59d048c).
 <!-- src: paper/exploratory/A556_mother_fetus_placenta/output/posthoc/{strength,macrophage_genes,macrophage_adjusted}.csv -->
+
+## A557 (2026-12-22, registered; scored once): in the placenta at delivery, neither the fetus's cell types nor the mother's are shown to share one clock state
+Same data as A556; R = mean coherence of the three pairs of a side, within library.
+| side | n | R | p (Holm) | matched / responsive q95 | core loop R (p) |
+|---|---|---|---|---|---|
+| fetus (cytotrophoblast, extravillous trophoblast, macrophages) | 34 | 0.154 | 0.80 (0.80) | 0.367 / 0.351 | 0.297 (0.11) |
+| mother (decidual, myeloid, lymphocytes) | 46 | 0.159 | 0.39 (0.79) | 0.293 / 0.299 | 0.161 (0.45) |
+- **H557.1 and H557.2 FAIL (R)**, both below the medians of both gene-set families. Power was 0.85 (fetus) and 0.96 (mother) at a pair correlation of 0.4; 0.57 and 0.77 at 0.3: a strong shared state is unlikely, a weak one is not excluded.
+- Pairs (descriptive): cytotrophoblast x macrophages 0.349 (p 0.18), decidual x myeloid 0.278 (p 0.04, known from A556); the four others 0.03-0.17. Mean fetal against mean maternal state: 0.231 (p 0.39, 20 pregnancies).
+- **Reading.** "Not shown" on both sides. No internal time can be read for fetus or mother in this material, so whether the two times agree cannot be asked.
+- **For the macrophage match of A556 (interpretation, E).** If it were the mother's daily time, her own cell types should share it, and they are not shown to. A cause specific to macrophages (treatment, inflammation, handling) is the more likely reading. It is not used.
+<!-- src: paper/exploratory/A556_mother_fetus_placenta/output/{a557_power/power,a557_score/{tests,pairs,companions,mean_fetus_mother}}.csv; log results/logs/a557_score.log -->
