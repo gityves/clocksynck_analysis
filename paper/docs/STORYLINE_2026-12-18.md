@@ -216,7 +216,8 @@ the answer pattern, not a separate test. Manifestations are neither stages of a 
   reading recovers the 40-tissue phase map that recorded times give (circular r 0.945). Every published untimed orderer
   loses the map in that window (-0.417 to -0.165). Over the whole day, the clock-gene orderers nearly match clocksync.
 - **Known-time designs.**
-  - Untimed offsets equal timed ones in living skin and between mouse cell types (errors of about 0.3 h).
+  - Untimed offsets equal timed ones in living skin, between mouse cell types (errors of about 0.3 h) and across 63 baboon tissues (0.45 h).
+  - All of it with the human reference: a clock learned from human tissues reads mouse and baboon, down to cell types (A273, A279, A21, A36, A478).
   - A person's clock state rotates with the hours between two biopsies.
   - The clock genes read the hour of death far above random and stress-responsive genes.
   - A person's fat and skin share a clock state; their cultured cell line does not.
@@ -248,6 +249,8 @@ the answer pattern, not a separate test. Manifestations are neither stages of a 
 | A145 | idealised simulation: two-step pipelines against clocksync for coupling | advantage not shown after Holm (nominal p 0.021, Holm 0.064) | C | Methods sentence, test table; no figure |
 | A37, A342 | untimed against timed epidermis-dermis offset, living skin | -1.69 h vs -2.14 h (A37); +1.33 h vs +1.57 h (A342 H342.3; pairing not clock-specific in that design) | R / C | 1e |
 | A273, A279 | untimed pairwise offsets between cell types against timed ones (mouse colon, 43 pairs; aorta, 6 pairs) | median error 0.31 h, slope 1.005; aorta 0.30 h, slope 1.04 | C / R | 1e |
+| A36, A41 | baboon with recorded times, 63 tissues of 12 animals, human reference | untimed offsets within 0.45 h of timed ones (Fisher-Lee r 0.912), animals ordered within 0.39 h; a baboon reference is no better out of sample | R | 1e, S1 |
+| A21 | mouse colon after injury, human reference | epithelial shift -8.95 h untimed (-10.87 to -7.04), -9.03 h timed | R | 1e or S1 |
 | A252, A256 | rotation of a person's clock state with the hours between two biopsies | rho 1.265 in 15 men (matched q95 0.108, responsive q95 0.738); seven studies 2.970; fresh studies 2.533; core 1.073 | C | 1f |
 | A270 | the clock genes read the hour of death beyond gene sets | R 0.631 vs responsive median 0.073 (q95 0.149); cross-fit halves 0.562 / 0.714; core 0.627 | R | 1g |
 | A251, A255 | living tissues of one person share a clock state; their cell line does not | skin sites r 0.628 (matched q95 0.380); fat-skin 0.533 vs fat-cell line 0.042 | C | 1g |
