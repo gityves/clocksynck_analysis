@@ -152,8 +152,8 @@ T2D (untimed only) and the other conditions (not decided) are not named.
   best for intensive care (A549, A554). Not "a lost drive": about half of the shared variance stays for weeks (A547, A550). Not "because cues are
   lost" without "or the illness": the two come together. For COPD and the tumour stroma the cause stays open.
 - **"Change neither detectably".** These are equivalence statements at stated limits.
-- **Brain death.** State first that the donors share a new order of organs (A317, registered; the compass finds it on its own, A478
-  E6, p 0.065). The first sight of it was post hoc (A132b, E), and the text says so. Stretching or compression of pair phases is
+- **Brain death.** State first that the donors share a new order of organs (A317, registered; label p 0.0045 with a baseline
+  of its own per group, A558). The compass gives the same estimate but does not show it alone (p 0.139, descriptive). The first sight of it was post hoc (A132b, E), and the text says so. Stretching or compression of pair phases is
   described, never tested.
 - **Lung adenocarcinoma.** Its coupled cancer cells are E: the subgroup was chosen after seeing the per-cancer values,
   and the registered pooled pass (A423 H423.2) was dropped under the gene-noise model (A463c).
@@ -316,7 +316,7 @@ Size: full A4 page, 8 panels.
 **Tests for §1.** The method claims need no new test. Pending (not new hypotheses):
 1. **Done (A511, audit C): no storyline word changes** (intensive care stays "quieter", -0.640; the brain-death
    arrangement is unchanged, D_rho +0.81; the IBD rectum keeps its words; myocarditis heart endothelium "louder" becomes
-   "undecided"). Full compass reruns of the seven runs whose anchor set changes under LR' (A510): c4 colon C-DC and R-DC,
+   "undecided", and is "louder" again with own group baselines, A558). Full compass reruns of the seven runs whose anchor set changes under LR' (A510): c4 colon C-DC and R-DC,
    e1_icu_timed, e2a ibd rectum, e6_brain_death, p23 colon, p23 heart. Detection bounds and iota are recomputed under
    LR' at the same time.
 2. Methods text for LR', K11 and the half-sample shape interval.
@@ -707,12 +707,12 @@ do not.** Size: 3/4 to full A4, 7 panels.
 
 **Steady.** Chronic disease leaves organ clocks steady at stated limits:
 - **Coupling.**
-  - T2D d* +0.019, within +-0.15 (A164, A202).
+  - T2D d* +0.018, within +-0.15 (A164, A202; all numbers of this list with own group baselines, A558).
   - Five more conditions are within +-0.05 (A233).
-  - Obesity: +0.009 across the body (-0.064 to 0.082, within +-0.15; A546, fast deaths, ventilated donors and diabetes left out). The
-    lean of A450 (-0.195 in the metabolic organs with ventilated donors in) shrinks to -0.045. Skeletal muscle alone couples less
-    (-0.51, -0.85 to -0.17; below 95 % of gene sets; registered as descriptive).
-- **Organ offsets.** T2D +0.02 h, obesity +0.20 h, which excludes the multi-hour advance of high-fat-fed mice (A235);
+  - Obesity: +0.007 across the body (-0.067 to 0.082, within +-0.15; A546, fast deaths, ventilated donors and diabetes left out). The
+    lean of A450 (-0.195 in the metabolic organs with ventilated donors in) shrinks to -0.016. Skeletal muscle alone couples less
+    (-0.51, -0.87 to -0.15; below 95 % of gene sets; registered as descriptive).
+- **Organ offsets.** T2D +0.02 h, obesity +0.22 h, which excludes the multi-hour advance of high-fat-fed mice (A235);
   upper bounds 0.4-0.8 h (A380).
 - **Arrangement.** Upper bounds 0.22-0.53, against 0.621 in brain death (A379).
 - **Volume.** A loss beyond 10 % is excluded in five of seven conditions (A382).
@@ -723,9 +723,9 @@ do not.** Size: 3/4 to full A4, 7 panels.
     primary): core-loop offset -0.16 h (-0.48 to +0.16), 14-gene offset -0.32 h (-0.67 to +0.02). Neither shifts; a
     shift beyond about half an hour, half the psoriatic delay, is excluded.
   - Crohn's disease against matched healthy donors (117 / 117, descriptive): epithelial offsets equivalent (enterocyte
-    +0.29 h, secretory -0.23 h, stem +0.06 h); body coupling +0.006 (-0.040 to +0.053), steady.
-  - Inflamed against non-inflamed biopsies (TAURUS): body coupling steady (+0.033, +0.008 to +0.058); endothelial and
-    mural primaries exclude a knockout-sized change; mural offset -0.06 h (-0.67 to +0.55).
+    +0.26 h, secretory -0.26 h, stem +0.07 h); body coupling +0.005 (-0.041 to +0.052), steady (A558).
+  - Inflamed against non-inflamed biopsies (TAURUS): body coupling steady (+0.027, +0.004 to +0.050; A558); endothelial and
+    mural primaries exclude a knockout-sized change; mural offset -0.14 h (-0.71 to +0.44).
   - Limits: the Crohn's stem coupling primary rests on an ileum host that is not clock-specific; the TAURUS fibroblast
     offset stays undecided (95 % interval to -1.03 h); the IBD rectum keeps its words under LR' (A511).
 - **Other cell atlases.** The scan calls no primary change in heart and liver atlases either (A479, descriptive).
@@ -755,17 +755,18 @@ without a ventilator, and ventilated donors with a living brain, each against su
   organs still share one time with each other. It is no longer the time outside.
 - **Volume, in intensive care.** Clock volume falls clock-specifically: Q* +0.404 on 14 genes and +0.457 on the core loop, beyond every
   matched set (A315, A335).
-- **The compass rerun** reads shared rhythm -0.634, "quieter (unbalanced: ischaemic time)". The caliper companion gives
-  -0.609 but is not called at 45 donors per arm (A478).
+- **The compass rerun** reads shared rhythm -0.657 (95 % -1.00 to -0.31, Holm 0.004), beyond its gene sets, "quieter (unbalanced: ischaemic
+  time)". Matched on ischaemic time it gives nearly the same size, -0.599 (-1.08 to -0.12), also beyond the gene sets, but misses the correction
+  at about 40 donors per arm (p 0.015, Holm 0.060; A558). Read without the recorded hours, which these donors' clocks no longer follow.
 - **Coupling falls with it.** The organs' median coupling is 0.44 against 0.69 (A349), as it must when the shared rhythm shrinks. At a
-  common host spread nothing is left of the difference (d* -0.025, -0.080 to 0.029; A478 E1).
+  common host spread nothing is left of the difference (d* -0.024, -0.078 to 0.030; A558).
 - **Order.** The organ order stays recognisable (rho 0.690; A293).
 - **Time course.** What is left holds: over up to three weeks on the ventilator the loss does not grow (-0.03 per day, 90 % -0.09 to 0.01; A547;
   the clock alone, A550). When it begins is not resolved: 20 of 361 donors were ventilated for less than a day, and cues are lost with the
   illness, before the ventilator.
 - **The ventilator is not needed (A554, C).** Slow deaths without a ventilator show the same: about a third of the shared variance is left (-1.04
   log, 90 % -1.31 to -0.77, against -0.85 in intensive care), beyond all gene sets, in all 16 organs, and without donors with COPD. The compass
-  reads it too (-1.23, own noise and coupling steady). Across the four groups the rhythm is the weaker the more the time of day is lost.
+  reads it too (-1.25, own noise and coupling steady; A558). Across the four groups the rhythm is the weaker the more the time of day is lost.
 - **Cause: a weaker daily signal.** The organs' own noise stays while the rhythm falls (A554): what reaches the organs is weaker, their clocks are
   not more damped. Meals, light, movement and sleep no longer mark the day. The illness and its drugs come with the loss of cues and are not
   told apart from it.
@@ -774,8 +775,8 @@ without a ventilator, and ventilated donors with a living brain, each against su
   continuous feeding and temperature control all start at admission and are not recorded.
 
 **Reordered.** Compared here: brain-dead donors against ventilated donors with a living brain.
-- **What comes first.** The organs of brain-dead donors share a clock, and its order is new. The registered test shows it (A317), and the
-  compass reads the same on its own, without being told what to look for (A478 E6: D_rho 0.810, p 0.065, descriptive).
+- **What comes first.** The organs of brain-dead donors share a clock, and its order is new. The registered test shows it (A317; p 0.0045 with
+  own group baselines, A558). The compass gives the same direction and size, but not beyond chance on its own (D_rho 0.810, p 0.139, descriptive; A558).
 - **Volume.** Brain-dead donors' organs keep a shared clock of the same volume (equivalence within +-0.357; A315, A335).
 - **Order.** It is a different order: D_rho 0.621, above every matched and responsive set (A317).
 - **What stays descriptive.** Pair phases of ventilated donors are pressed towards 0 or 12 h (A109), as a state along one axis would do
@@ -799,8 +800,8 @@ without a ventilator, and ventilated donors with a living brain, each against su
     between mice, which without timed food (0.45-0.86, no known daily cue) may partly come from the dissection.
   - Limits: 11 mice, means only; phases recorded in culture, so food may act on the clock's phase in the animal or on how a weak clock (heart, spleen) reacts
     to explantation; the authors read the same data as loss of synchrony within the animal. Which signal could act so in brain-dead donors is unknown.
-- **Compass rerun.** Same direction, with a permutation p of 0.065 (noise-corrected D_rho 0.810, raw 0.755; A478 E6,
-  descriptive).
+- **Compass rerun.** Same direction, with a permutation p of 0.139 (noise-corrected D_rho 0.810, raw 0.755; A558, descriptive; 0.065 before each
+  group had its own baseline, A478 E6).
 
 **Shifted.** Compared here: psoriatic lesions against the same patient's uninvolved skin.
 - **Size.** Pooled over nine series, the lesions run -1.51 h on 14 genes (-0.96 h on the core loop), with nine of nine
@@ -833,9 +834,9 @@ without a ventilator, and ventilated donors with a living brain, each against su
 
 | amendment | what was tested | result | label | place |
 |---|---|---|---|---|
-| A164, A202 | T2D and obesity: coupling of the metabolic organs (matched donors) | T2D d* +0.019 (-0.037 to +0.076); obesity +0.004 (-0.083 to +0.091); equivalence +-0.15 (obesity superseded by A450) | R | 5a |
-| A233 | five chronic conditions: body-wide coupling | every 90 % interval within +-0.05 (hypertension -0.001, -0.021 to 0.019) | C | 5a |
-| A235 | offsets of the metabolic organs in T2D and obesity | +0.02 h (-0.25, 0.30); +0.20 h (-0.23, 0.64); +-1 h equivalence | C | 5a |
+| A164, A202 | T2D and obesity: coupling of the metabolic organs (matched donors) | 90 %: T2D d* +0.018 (-0.022 to 0.058); obesity +0.011 (-0.074 to 0.095); equivalence +-0.15; own group baselines (A558) (obesity superseded by A450) | R | 5a |
+| A233 | five chronic conditions: body-wide coupling | every 90 % interval within +-0.05 (hypertension +0.003, -0.018 to 0.023; depression the widest, -0.02 to 0.05); own group baselines (A558) | C | 5a |
+| A235 | offsets of the metabolic organs in T2D and obesity | +0.02 h (-0.26, 0.30); +0.22 h (-0.21, 0.64); +-1 h equivalence; own group baselines (A558) | C | 5a |
 | A379 | arrangement change against the brain-death margin | upper 90 % bounds 0.22-0.53 vs 0.621 (H379.2 PASS x7) | C | 5a |
 | A380 | organ movement in hours | upper bounds 0.4-0.8 h (depression detection limit 1.6 h) | R | 5a |
 | A382 | clock volume in chronic disease | loss beyond 10 % excluded in 5 of 7 (T2D 0.979, ischaemic heart disease 0.968); COPD and depression not excluded | C | 5a |
@@ -844,25 +845,25 @@ without a ventilator, and ventilated donors with a living brain, each against su
 | A552 | is the quieting there before the mRNA: change in pre-mRNA minus change in mRNA | COPD 0.12 (-0.03 to 0.26) for a loss of -0.38; intensive care 0.33 (0.01 to 0.65) for -0.83: undecided (designs just below their gate) | C (not decidable) | text |
 | A549 | COPD: shared rhythm and own noise by maximum likelihood | shared -0.45 (-0.81 to -0.09), p 0.003; own noise not decidable; 15 of 16 organs down | R / D | S5 |
 | A543 | do organs that rely more on feeding lead in T2D and obesity? | no (FAIL): -0.24 h (-1.01 to 0.53), -0.42 h (-1.66 to 0.81); no equivalence; the meal cue at most 1.0 h / 1.5 h early (E) | C | 5a |
-| A546 | obesity: coupling in sudden deaths without diabetes | body-wide +0.009 (-0.064 to 0.082), metabolic organs -0.045 (-0.165 to 0.076); skeletal muscle -0.51 (-0.85 to -0.17), descriptive | C / D | 5a, S5 |
+| A546 | obesity: coupling in sudden deaths without diabetes | body-wide +0.007 (-0.067 to 0.082), metabolic organs -0.016 (-0.128 to 0.096); skeletal muscle -0.51 (-0.87 to -0.15), descriptive; own group baselines (A558) | C / D | 5a, S5 |
 | A306 | gain and departure of the diseased organ against companion organs | factors of about 1.3-1.5 excluded (5 powered readouts) | R | S5 |
 | A450, A455 | every chronic-disease and age verdict with RIN balanced; split of the obesity lean | every verdict stands except obesity in the metabolic organs: equivalence no longer decidable, d* -0.122 (-0.209 to -0.036), a lean towards lower coupling; the split into drive, own noise or offset is not decidable (A455) | R / D | 5a (obesity row), S5 |
 | A373 | ageing: clock and output volume after death-type matching | 1.038 (0.995-1.083), core 1.051, outputs 1.030 | C | 5b |
-| A231, A208 | ageing and sex: coupling and offsets | age d* +0.003 (MDE 0.037), offset -0.045 h; sex d* +0.020, offset +0.043 h | R | 5b |
+| A231, A208 | ageing and sex: coupling and offsets | age d* +0.005 (MDE 0.037), offset -0.047 h; sex d* +0.022, offset +0.049 h; own group baselines (A558) | R | 5b |
 | A101b | CHIRAL's fall in rhythmic genes with age, under death-type matching | -0.58 pooled to -0.20 matched (TMM); the difference narrowly fails | R | S5 |
 | A479 | compass disease scan (Crohn's, inflamed colon, gut bulk pairs; heart, MASLD and others descriptive) | no primary called; 4 of 6 exclude a knockout-sized change; pooled gut core offset -0.16 h [-0.48, +0.16] | C / R (secondaries E, D) | 5h, S5 |
 | A165, A167, A230 | single-cell disease rows (stromal-vascular), liver fibrosis, inflamed gut | nothing detected at MDE of about 1-1.5 h (phase) and d* 0.29-0.43 | C / R | S5 |
 | A315, A335 | intensive care: clock volume against fast deaths (matched gene sets; core; age and sex matched) | Q* +0.404 / +0.457 (core), above all matched sets; matched +0.389 / +0.459 | R | 5c |
-| A478 E1 | the same in compass (paper mode), with the caliper companion | shared rhythm -0.634 [-0.981, -0.287], Holm 0.004, "quieter (unbalanced: ischaemic time)"; caliper -0.609 [-1.086, -0.133], not called (45 per arm) | consistency check | 5c |
+| A478 E1, A558 | the same in compass (paper mode, own group baselines, no recorded times), with the caliper companion | shared rhythm -0.657 [-1.004, -0.310], Holm 0.004, "quieter (unbalanced: ischaemic time)"; caliper -0.599 [-1.079, -0.119], Holm 0.060, not called; both beyond the gene sets | consistency check | 5c |
 | A27, A314, A46, A109c | does the body's internal time follow the hour of death? | sudden deaths R 0.631 (244); ventilated 0.142 (380), living brain 0.158 (79), brain death 0.174 (301); by third of ventilation time 0.15 / 0.14 / 0.13; slow deaths 0.156 (106) | D (A46: C) | 5d |
-| A554 | slow deaths without a ventilator: is the rhythm as weak as in intensive care, and does own noise stay? | shared rhythm -1.04 (-1.31 to -0.77) against -0.85 (-1.14 to -0.56) in intensive care; own noise -0.02 (-0.25 to 0.21); g - a / 2 0.50 (0.26 to 0.74); compass -1.23 (95 % -1.61 to -0.85), own noise and coupling steady | C (share of the loss: estimate) | 5d |
+| A554 | slow deaths without a ventilator: is the rhythm as weak as in intensive care, and does own noise stay? | shared rhythm -1.04 (-1.31 to -0.77) against -0.85 (-1.14 to -0.56) in intensive care; own noise -0.02 (-0.25 to 0.21); g - a / 2 0.50 (0.26 to 0.74); compass -1.25 (95 % -1.64 to -0.87), beyond its gene sets, own noise and coupling steady (A558) | C (share of the loss: estimate) | 5d |
 | A547, A550 | intensive care: does the loss grow with days on the ventilator? | no: total -0.032 per day (-0.089 to 0.009), clock alone -0.030 (-0.099 to 0.014); the value at day 0 (-0.41; -0.69) is an extrapolation (20 of 361 donors below one day) | R (FAIL, decidable) | 5d |
 | A551 | do the donors' glucocorticoid and inflammatory states predict the loss? | share 0.16 (-0.03 to 0.33) in intensive care, 0.16 (-0.04 to 0.46) in COPD (D) | R | S5 |
 | A412, A549 | intensive care: shared rhythm against own noise | A412: kappa -0.054, with gene-level noise inside the own noise; A549 without it: own noise -0.27 (-0.74 to 0.19) against -0.73 (-1.06 to -0.40): cause not decidable | C (A549 not decidable) | S5 |
 | A293 H293.2, A374 | order in ventilated donors with a living brain | rho 0.690 (matched q95 0.108, responsive q95 0.318); organs moved at most 1.8 h | R | 5e |
 | A109 H109.1, A349 | shared state of ventilated donors; detection limits; descriptive moves | still clock-shaped (excess 0.310 vs fast 0.469); a single-organ shift is detectable only at 6-7 h; the loss is largest in the loudest organs (D) | C / D | S5 |
 | A418 | outputs in intensive care | outputs gain shared rhythm (set dS -0.56 against the clock's +0.63; gate failed) | D | S5 |
-| A317 | brain death against ventilated donors with a living brain: arrangement | D_rho 0.621, p 0.0025, above all matched (q95 0.092) and responsive (q95 0.152) sets | R | 5f |
+| A317, A558 | brain death against ventilated donors with a living brain: arrangement | D_rho 0.621, p 0.0045 (0.0025 before own group baselines), above all matched (q95 0.092) and responsive (q95 0.152) sets | R | 5f |
 | A132, A132b | registered brain-death tests; origin of the order result | H132.1-2 FAIL; order difference found post hoc (0.678 vs 0.161) | C (FAIL) / E | 5f legend, S5 |
 | A336 part 4, A318 | core loop; adjustment for ischaemic time and RIN | core 0.465 (p 0.036); adjusted 0.584 (p 0.003) | R | 5f |
 | A317 post hoc | one tissue carries the change | leave-one-tissue-out 0.50-0.72 | E | S5 |
@@ -870,7 +871,7 @@ without a ventilator, and ventilated donors with a living brain, each against su
 | A377 | the donors' common axial factor produces the loss of order | no: expected rho 0.602 (0.371-0.755) against observed 0.057 | C | S5 |
 | A457c | the organ donors' clock state is timed by intubation | no: R_reset 0.010, R_frozen 0.036 against q95 0.10 (decidable) | C | S5 |
 | A136, A325, A327 | donor-management glucocorticoids; post-mortem ischaemia; perfusion class | no robust GR difference, the loss stays without PER1 and PER2; ischaemia does not reshape the order; same sign in every perfusion class | R / D | S5 |
-| A478 E6 | brain death in compass | noise-corrected D_rho 0.810, raw 0.755, p 0.0647 (descriptive) | consistency check | S5 |
+| A478 E6, A558 | brain death in compass | noise-corrected D_rho 0.810, raw 0.755, p 0.139 (descriptive; 0.065 before own group baselines) | consistency check | S5 |
 | A347 | psoriasis pooled over nine series (465 pairs) | core -0.958 h (q 1.9e-10); 14 genes -1.507 h; 9 of 9 series negative | R | 5g |
 | A451 | psoriasis, held-out series, core loop | -0.907 h, p 0.002; 5 of 6 negative | R | 5g |
 | A183, A335 part 1b | blind single-centre cohort | 14 genes -1.453 h (not clock-specific by the percentile rule: matched 5.5th percentile); core -1.002 h, at the line | C | 5g |
@@ -934,8 +935,9 @@ quieten and reorder the organs.** Size: full A4, 8 panels.
   - Gain and departure (A306).
   - Obesity: the lean of A450 / A455 and its disappearance once ventilated donors leave (A546); skeletal muscle (D).
   - COPD without steroid users, diabetes beside it (A545); offsets against feeding reliance (A543).
-  - The A479 forest of every design: Crohn's, TAURUS, heart, MASLD; heart endothelial loudness in myocarditis is
-    "undecided" under LR' (A511; was "louder", marked "unbalanced: age").
+  - The A479 forest of every design: Crohn's, TAURUS, heart, MASLD; heart endothelium is "louder" in myocarditis
+    (x1.86, 95 % 1.08 to 3.20; 11 donors per arm, age unbalanced; exploratory, A558; "undecided" in A511). The 12 control hearts are also those of the DCM
+    comparison, and come at least in part from organ donors: quieter controls are as good a reading as louder disease.
   - Single-cell disease rows (A165, A167, A230).
   - CHIRAL's age result under matching (A101b).
 - **Psoriasis.**
@@ -951,7 +953,7 @@ quieten and reorder the organs.** Size: full A4, 8 panels.
 1. **Needed before the figure is final.**
    - **Done (A511):** e1_icu_timed and e6_brain_death rerun under LR'; the E1 and E6 words stand.
 2. **Decision for the PI.** Which brain-death reading the paper leads with: A317 (registered, PASS) or compass E6
-   (p 0.065, descriptive). Both are reported side by side (A475 decision 3). No new test is needed unless the rerun
+   (p 0.139 with own group baselines, A558; descriptive). A317 leads for now (user, 2026-12-22). No new test is needed unless the rerun
    changes the reading.
 3. **Done (A518 PASS).** Psoriasis composition (recommended). Re-read the delay after composition adjustment, using marker scores for
    keratinocyte states and infiltrates as A438 did for the fetal adrenal. A mixture shift could carry part of the
@@ -1597,8 +1599,8 @@ before scoring.
 1. **"Desynchrony"**: every manifestation of the compass (user, 2026-12-21), in place of the PI's phase-only sense (COMPASS_STRUCTURE D1);
    confirm with the PI.
 2. **Title**: "Circadian desynchrony in human disease is local, not systemic" (user, 2026-12-18); PI to confirm.
-3. **Brain death**: which reading leads, A317 (registered, PASS) or compass E6 (p 0.065, descriptive). Both are shown
-   (A475 decision 3). PI questions 5 (brain death) and 6 (fetal wording).
+3. **Brain death**: which reading leads, A317 (registered, PASS) or compass E6 (p 0.139, descriptive; A558). A317 leads for now
+   (user, 2026-12-22). PI questions 5 (brain death) and 6 (fetal wording).
 4. **The tumour chapter: two main figures** (6 and 7) inside the seven-figure limit, with lesions merged into Figure 5.
    The alternative is to split Figure 5 and give the tumours one denser figure.
 5. **Per-cancer classes**: settled, registered in A513 (2026-12-18).

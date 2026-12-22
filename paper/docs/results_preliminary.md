@@ -14980,3 +14980,27 @@ Offsets (A235), obesity in sudden deaths (A546) and the simulation beside H558.4
 - **Simulation beside H558.4 (60 cohorts per row, 65 patients, two hidden tumour types).** Coupled cancer cells read with one baseline fall below the 0.30 bound in 0 / 0.02 / 0.10 / 0.47 of cohorts when the types differ by 0 / 0.3 / 0.6 / 1.0 (SD over genes); with a baseline per type in none. Uncoupled ones stay below it in at least 0.97 either way. A hidden mixture could therefore fake a detached call, but only with very different types, and grouping would undo it if it finds the types; the oesophageal call survives the grouping.
 - **Storyline edits proposed to the user, none made:** depression's interval (A233: "every 90 % interval within +-0.05", now 0.0506); brain death in compass (p 0.065 to 0.139); intensive care matched on ischaemic time ("not called at 45 donors per arm"); myocarditis endothelium (A511 "undecided", now "louder"); tissue lymphocytes (A561); small number updates.
 <!-- src: paper/exploratory/A558_group_baselines/output/matched/{a235_t2d,a235_obese}/score_tests.csv, matched/a546/score/, output/esca/simulation.csv -->
+
+## A558, fourth extension (2026-12-22, audit C): intensive care read without recorded times is "quieter", beyond the gene sets; the timed amplitude is withdrawn
+**Corrects the first A558 entry**, which let the timed amplitude carry the call. Recorded time and internal phase of ventilated donors are linked at R 0.16 (p 0.086) with pooled and 0.21 (p 0.035) with own baselines, against 0.63-0.65 in sudden deaths: a trivial change passed the test that lets compass use the times. With so weak a link the timed amplitude measures lost alignment with the outside day, not the clock's strength (user).
+| | shared rhythm (95 %) | p, Holm | moment z against the gene sets | call |
+|---|---|---|---|---|
+| intensive care | -0.657 (-1.004 to -0.310) | 0.001, 0.004 | 4.27 against 3.40 | quieter (unbalanced: ischaemic time) |
+| matched on ischaemic time | -0.599 (-1.079 to -0.119) | 0.015, 0.060 | 3.66 against 3.46 | not significant after Holm |
+- The matched version was "moves with gene sets" before; it now beats them and misses the correction for multiple tests.
+- **Limit of the package, open:** compass uses recorded times when each group's link has p < 0.05, however weak. A rule on the size of the link is needed (proposed to the user).
+<!-- src: paper/exploratory/A558_group_baselines/output/untimed/*/details/body.csv; times_track in output/{before,after}/intensive_care/details/settings.json -->
+
+## A562 (scored 2026-12-22; C): the weak pattern of tissue T cells is not shown clock-specific over the nine atlases (H562.1 FAIL); leaking RNA does not explain it; breast CD4 T cells are the one lead
+| atlases | LR' | matched sets, 95th percentile (share above) | responsive sets | leaking tables, 95th percentile (p) |
+|---|---|---|---|---|
+| **all nine (registered)** | 38.1 | 73.6 (0.14) | 114.4 (0.55) | 21.2 (0.001) |
+| outside the gut (descriptive) | 37.9 | 22.0 (0.025) | 23.9 (0.020) | 20.5 (0.001) |
+| gut (descriptive) | 0.2 | 67.0 (0.82) | 100.6 (1.00) | 3.2 (0.64) |
+- **H562.1 FAILS on the gene sets.** Registered reading: "T cells share a pattern that other gene sets show as much: not shown clock-specific"; the storyline sentence becomes "no clock of their own is shown", with the limits of A561.
+- The bar is set by the two IBDverse sets, where companion sets covary strongly and the clock genes not at all. Outside the gut the clock beats both families (post hoc split).
+- **By atlas:** breast CD4 T (117 donors) beats matched (0 of 200 above) and responsive sets (4.5 % above) and leaking (p 0.001). Heart lymphocytes do not beat leaking (p 0.23), nor either family. Lung, optic nerve: nothing.
+- A562 used the lung rows of the genome-wide build (LR' 3.02 against 3.10 in A561).
+<!-- src: paper/exploratory/A562_tcell_pattern/output/{tests,atlases,shares}.csv, results/logs/a562.log -->
+
+**Correction to the myocarditis lead (2026-12-22).** The 12 control hearts of the myocarditis and of the within-study DCM comparison are the same donors; six of them are also in the pooled healthy comparison. The louder endothelium in DCM is therefore no independent support. Part of these hearts (H2-H7) are transplant organ donors (Litvinukova 2020), whose clocks our own data read as quieter in intensive care: quieter controls would look like louder disease. Not tested.
