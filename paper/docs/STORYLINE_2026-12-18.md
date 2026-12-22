@@ -86,7 +86,7 @@ detached clock in oesophageal cancer. Only brain death gives the organs a new or
 left out of the count: fewest cases (62), mostly ventilated donors; it stays in the forest plot with its limits.
 
 **Highlights** (optional, at most 85 characters each).
-- Each tissue is read against the person's own clock, even in hospital-hours samples
+- Clocks within one person are compared directly, without assigning times to samples
 - Organs share one body time; louder organs follow it more closely in four mammals
 - Diabetes, ageing and bowel disease keep organs in step
 - Desynchrony is local: psoriatic lesions, and cancer cells but not their stroma
