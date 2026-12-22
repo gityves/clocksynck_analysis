@@ -254,6 +254,8 @@ the answer pattern, not a separate test. Manifestations are neither stages of a 
 | A252, A256 | rotation of a person's clock state with the hours between two biopsies | rho 1.265 in 15 men (matched q95 0.108, responsive q95 0.738); seven studies 2.970; fresh studies 2.533; core 1.073 | C | 1f |
 | A270 | the clock genes read the hour of death beyond gene sets | R 0.631 vs responsive median 0.073 (q95 0.149); cross-fit halves 0.562 / 0.714; core 0.627 | R | 1g |
 | A251, A255 | living tissues of one person share a clock state; their cell line does not | skin sites r 0.628 (matched q95 0.380); fat-skin 0.533 vs fat-cell line 0.042 | C | 1g |
+| A348 | the same pairing without PER1, PER2 and NR1D1 | skin sites, skin layers and surgical fat-skin pairs pass beyond matched and broad responsive genes (skin sites r 0.628 to 0.573); the MuTHER fat-skin pair falls to the line | R (core blind) | S1 |
+| A174 | heart biopsies, morning against afternoon surgery | pairing p 0.0005; PM − AM angle 19.73 h against 18 h expected (error 1.73 h), 16 patients | R (seen data) | S1 |
 | A111 H111.3 (A129) | coupling positive control: hepatocyte Bmal1 knockout | liver c 0.967 to 0.676, d* -0.287 [-0.412, -0.118]; WAT -0.009, lung +0.019 | C | 1g |
 | A111 H111.1, H111.2 | offset positive control under inverted feeding (Xin); daytime-feeding coupling | untimed liver +8.8 h vs timed +9.2 h, Fisher-Lee 0.988, exact p 0.042; H111.2 FAIL (the timed prediction is not met) | C | S1 |
 | A209, A209b, A154 | false claims in simulated no-clock data; gate sensitivity | gate alone 26/150 and 13/150; gate plus matched gene set 0/150, 0/150, 0/300; gate specific (largest false pass 0.085) but not sensitive | C | 1h, S1 |
@@ -310,6 +312,9 @@ Size: full A4 page, 8 panels.
   - Pre-mRNA leads recovered untimed (A342, A343, A344).
   - Mouse controls (A111 H111.1, H111.2; A260).
   - Living hospital cohorts against the recorded surgery hour (A200, A174).
+  - **Positive controls in living people:** tissues of one person share a clock state, also on the core loop (skin sites, skin layers,
+    surgical fat-skin pairs; A348); heart biopsies taken in the morning against the afternoon are displaced as the hour predicts
+    (angle 19.7 h against 18 h, 16 patients; A174).
   - Baboon timed truth (A36, A40, A41).
   - Adipose biopsies over the day (A113).
 
@@ -340,8 +345,7 @@ Packaging (API, tests, tutorials: Phase 8) waits for the PI.
 - **Structural cells carry the clock state.**
   - Stromal-vascular cells share the clock state with a tissue's other cells more than lymphocytes do. This holds
     beyond gene sets, in independent atlases and in living tissue (A272, A274, A280, A282, A283).
-  - Tissue lymphocytes carry no clock readable between donors (A281, A287, A321). A lymphocyte clock weaker than
-    about 0.7 of the fibroblasts' would have escaped these designs (A326).
+  - Tissue lymphocytes show no clock; in gut T cells, even one as weak as in mice is excluded (A281, A561-A563).
   - Yet every class, lymphocytes included, shares the person's glucocorticoid-target and immediate-early states (A275).
 - **Cell types near one phase.** The fine cell types of an organ sit close to one phase (SD 0.4-1.6 h; A429, A437).
   Offsets of single types are below the atlases' power (A443), so no lead or lag of a single type is claimed.
@@ -349,7 +353,8 @@ Packaging (API, tests, tutorials: Phase 8) waits for the PI.
   - Persons differ in a body-wide clock volume that every organ follows (core-loop leverage 0.714, beyond matched and
     responsive genes; A336).
   - It is not the time of death (A336c).
-  - It is present in violent fast deaths (A367) and, on 14 genes, in rapidly killed sheep (A385b, D).
+  - It is present in violent fast deaths (A367) and, on 14 genes, in rapidly killed sheep (A385b, D), where it depends partly on PER1,
+    PER2 and NR1D1 (A449).
   - Persons with a higher glucocorticoid-target state at death have a quieter shared clock (A360, A361). Violent
     fast deaths do not show this link (A367, underpowered), so it reads as agonal.
 - **Exceptions.**
@@ -378,6 +383,7 @@ Packaging (API, tests, tutorials: Phase 8) waits for the PI.
 | A272, A274, A280, A283 | stromal-vascular cells share the tissue's clock state more than lymphocytes (no host; calibrated test) | D 0.277 / 0.152 / 0.413; p_cal matched / responsive 0.007 / 0.014, 0.020 / 0.014, 0.004 / 0.016 | R | 2d |
 | A282 | the same contrast in living tissue alone | D 0.225, p_cal 0.011 / 0.011 | D | 2d |
 | A281, A287, A321, A326 | tissue lymphocytes carry a clock readable between donors; design bound | no readable clock (A321 combined p 0.465); bound about 0.7 of the fibroblasts' (power 0.996 / 1.000 at 0.70) | R | 2d |
+| A561, A562, A563 | the same with the current pattern test; clock of mouse size (0.25 of the fibroblasts') | nine atlases: T cells p 0.002, but not beyond gene sets; breast, the main source, not seen in a second atlas (LR' 0, 45 donors; power 0.61). Gut T cells: a clock of 0.25 found in 1.00 of draws, if as regular as the fibroblasts' (post hoc; ileum and rectum). B cells: ileum only | C | 2d, Methods |
 | A275 | sharing of clock, glucocorticoid-target and immediate-early states, by class | lymphocytes: clock 0.172 (matched 0.167), GC 0.390, IEG 0.392. Stromal-vascular: clock 0.333 (matched 0.237), GC 0.524, IEG 0.535 | D | 2e |
 | A429, A437, A442 | phases of fine cell types within an organ, against gene sets | SD 0.4-1.6 h over ten organs; single-type offsets beyond gene sets in 2 of 81 (lead and lag claims withdrawn) | R / D | 2f |
 | A443 | power for per-type offsets at the atlases' donor counts | a 1 h shift detected in 1.2 % of spike-ins, 2 h in 33 %, 3 h in 54 %; recovery unbiased | C (calibration) | 2f legend |
@@ -388,7 +394,7 @@ Packaging (API, tests, tutorials: Phase 8) waits for the PI.
 | A336c | person volume is not the time of death | leverage 0.714 unchanged within 2 h bins of the recorded time | D | 2g legend |
 | A367 | person volume in violent fast deaths | Hardy 1 core 0.726 (34 donors), beyond both families | D (scored at power 0.775 < 0.8) | 2g |
 | A375, A360 H360.2, A312 | batch, centre, composition, genome axes; RIN and ischaemia; elasticity | 81 % of the pairwise leverage kept with all removed; technical partial R² 0.005; every organ follows nearly in proportion (median elasticity 1.19) | R / C | S2 |
-| A385b | person volume in rapidly killed sheep | 14 genes 0.558 (beyond both families); core 0.316 (not) | D (registered deviation) | 2g |
+| A385b | person volume in rapidly killed sheep | 14 genes 0.558 (beyond both families); core 0.316 (not); the paired difference 0.222 (0.124 to 0.337) excludes 0, so PER1, PER2 and NR1D1 add to it (A449) | D (registered deviation) | 2g |
 | A366, A368 | person volume in living women (fat and skin from one biopsy) | A331 withdrawn (shared biopsy time); GTEx-size volume excluded, a smaller one not | R | S2 |
 | A360, A361 | higher glucocorticoid-target state, quieter shared clock (deaths with a terminal phase) | -0.235 (-0.352 to -0.109); core -0.184, below all 400 gene sets | C | 2h |
 | A367 H367.2, A386 | the glucocorticoid link in violent fast deaths and in sheep | reverses in violent deaths (+0.225; not decidable, power 0.24); not seen in sheep at the GTEx size | D / C | 2h legend, S2 |
@@ -1042,6 +1048,7 @@ The rest of §5 needs no new test.
 | A440 Part A | bulk clock gain follows the stromal fraction | no: slope 0.018, against 0.147 expected under dilution | R | S6 |
 | A447 (post-erratum) | pattern and coupling per cell class inside tumours (15 cancers) | C / median c: fibroblasts 0.807 / 0.596; endothelium 0.695 / 0.604; mural 0.685 / 0.624; myeloid 0.265 / 0.334; cancer cells 0.424 / 0.171; T/NK 0.072 / 0.165; B/plasma 0.006 / 0.023 | R (H447.1) / D | 6c |
 | A387 | tumour fibroblasts and endothelium read on the patient's normal-stroma host (34 cohorts) | fibroblasts c 0.439 (14 genes) / 0.403 (core) vs matched q95 0.265 / 0.315, peak -0.07 h (-0.77 to 0.63), loudness 0.69 (0.51-0.86) core / 0.80 (0.63-0.98) 14 genes; endothelium c 0.564 / 0.481 (core not beyond matched genes), loudness 0.82 (0.65-1.03) | R (loudness D) | 6d |
+| A346 | tumour fibroblasts on the patient's normal fibroblasts, core loop | 0.683 against 0.686 on 14 genes, beyond all three gene-set families (93 patients); endothelium falls below matched genes on the core | R (core blind) | 6d, S6 |
 | A427 P2 (after the lung de-duplication erratum) | the stroma shares one state across cancer types | pooled z 2.93 (2.02-3.85), prediction interval 0.26-5.60, I² 0.56; 9 of 13 beyond the gene sets (not BRCA, PAAD, LIHC, HNSC); core loop 1.42 (0.76-2.08), 2 of 13 (STAD, THCA) | R | 6e |
 | A227, A271, A404 | myeloid and T/NK cells keep the patient's state | beyond matched genes, not beyond the narrow responsive family (passes the broad one, A320) | C / R | S6 |
 | A402b, A402c | tumour composition follows the stromal clock phase | no: a 3-fold rhythm is excluded, a 2-fold rhythm is not | R | S6 |
@@ -1412,7 +1419,7 @@ places health, development and disease on the same few axes:
 - They express it at volumes that differ about threefold between solid organs. Neither cell composition, nor post-mortem handling, nor
   the lifetime of the mRNAs explains the spread: it is there in full in the pre-mRNA. Persons, too, differ in a clock volume that all
   their organs follow.
-- Tissue lymphocytes carry no readable clock, yet share the person's glucocorticoid and immediate-early states.
+- Tissue lymphocytes show no clock (in gut T cells, not even one as weak as in mice), yet share the person's glucocorticoid and immediate-early states.
 - In human, baboon, sheep and mouse, louder organs follow the body's time more closely.
 - With known sampling times, an organ's own clock noise barely grows with its volume, unlike its rhythmic outputs.
 - Organs therefore behave as damped oscillators driven by the body's rhythm, which differ mainly in how strongly the
@@ -1447,7 +1454,8 @@ places health, development and disease on the same few axes:
   - Cancer cells share less with the patient than the stroma beside them, in every cancer read; in oesophageal cancer
     they keep a clock of their own, detached from the patient's time.
 - **A new order after brain death.** Brain-dead donors' organs share a clock of unchanged volume in an order of its own. It was first seen
-  post hoc and has been re-tested in registered amendments since; the compass finds it without being told to look.
+  post hoc and has been re-tested in registered amendments since (A317). The compass gives the same direction, but does not show it
+  on its own (p 0.139, descriptive; A558).
 
 **Tumours.**
 - **The whole tumour keeps the patient's time.**
@@ -1518,8 +1526,9 @@ set such an order (Results, A319); whether one does so in these donors is unknow
     The data do not decide between them.
   - Responsiveness to glucocorticoids does not itself set coupling (A436).
 - **Chronotherapy** assumes that tumours keep the patient's time. Bulk tissue and stroma do. Cancer cells keep it less than
-  their stroma everywhere, and not at all in oesophageal and colorectal cancer. Timing treatment by the body's clock may
-  therefore reach the stroma everywhere but the cancer cells only where they are coupled. This hypothesis follows from
+  their stroma everywhere; in oesophageal cancer their clock is detached from it, and in colorectal cancer they carry no
+  readable clock (which is not shown to be uncoupling). Timing treatment by the body's clock may therefore reach the
+  stroma everywhere but the cancer cells only where they are coupled. This hypothesis follows from
   the per-cancer reading. No clock readout predicted outcome (A191-A198).
 
 **Structural cells carry the body's clock; lymphocytes and cancer cells depart in opposite ways.**
@@ -1547,6 +1556,11 @@ The pattern was collected post hoc, so the paper raises it as a question.
 - **Post-mortem organs.** Organ volumes come from post-mortem organs (GTEx); their reproduction in living pairs is not
   shown (A355).
 - **Brain death** rests on one resource.
+- **Brain disease is not read.** Alzheimer's, Parkinson's, Lewy body disease, schizophrenia and bipolar disorder were tried in early
+  analyses of cortex and other brain atlases, before the compass. No disease effect held: most contrasts are noise-driven and the rest
+  depend on which compartments define the brain's host (8 and 4 of 12; A141). Region relations in depression and psychosis are not
+  readable in public cohorts (A253). Depression in GTEx shows no detected change, with a weak brain readout (A233). So "human disease" does
+  not include a brain readout.
 - **Reanalysis only.** All data are public or controlled-access reanalyses; no new samples were collected.
 - **Hospital hours.** Most designs were sampled in hospital hours. Against a truth from night deaths, offsets fall
   below the registered bar (A123c).
@@ -1688,6 +1702,8 @@ before scoring.
 | A434, A435 | promoter methylation; PER1 as a two-hit suppressor | not a general route (about 15 % share); not two-hit |
 | A402b D2 | stromal glucocorticoid state follows the clock phase | descriptive; the CSV and RP values disagree |
 | A403b-d, A416, A419-A422, A420 | hot / cold follow-ups | post hoc leads; the per-cancer descriptive forest in S6 covers the registered pooled FAIL |
+| A559 | T-cell activation in lung adenocarcinoma against the clock phase of the patient's normal lung | not shown; half the A414 size excluded |
+| A560 | macrophages of inflamed Crohn's ileum run later with their mix held constant | passes, but rests on PER1, PER2 and NR1D1; same donors as the lead, so not a replication |
 | A146, A414 | breast immune programmes follow the recorded hour of surgery | wall-clock time, not internal time (internal not decided) |
 | A391 | tumour stroma in proliferating tumours | not decidable |
 | A409 | the patient's loudness reaches tumour stroma | withdrawn (shared biopsy time gives a larger leverage) |
