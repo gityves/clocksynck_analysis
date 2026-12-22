@@ -18864,3 +18864,5 @@ With the registered 90 % interval the gate is missed (0.077 of the data sets pas
 | | in mature mRNA only | -0.76 (0.17) | -0.09 (0.14) | 0.66 (0.13) | 0.00 | 0.84 |
 
 A first power run returned no pre-mRNA values: in some simulated data sets a trial step of the fit overflowed (own noise of an organ at 0 in the pre-mRNA). `common/clock_strength.py` now limits its exponents to +-30; fits that converged before are unchanged (largest difference 2e-5 over 80 fits).
+
+**A552 power note, correction of rounding (2026-12-22).** In the rows of intensive care the SD of a in mRNA is 0.16 (written 0.17) and, for the truth "in both", the SD of D is 0.14 (written 0.15); source `power.csv` (0.1649, 0.1448). Nothing else changes.
