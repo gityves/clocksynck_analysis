@@ -1,0 +1,30 @@
+--- after/src/clocksync/dataset.py	2026-12-22 11:16:05.000000000 +0100
++++ own/src/clocksync/dataset.py	2026-12-22 13:02:46.109098913 +0100
+@@ -471,6 +471,14 @@
+         return [replicate for replicate in replicates if replicate is not None]
+ 
+     # ---- contrast --------------------------------------------------------------------------------
++    def _with_own_baselines(self, truth) -> "Dataset":
++        """A558: the clock states with one intercept per stratum and true group (donors outside the comparison: one of their own)."""
++        own = pd.Series(truth).astype(str).reindex(self.data.donor).fillna("other").to_numpy()
++        new = copy.copy(self)
++        new.data = dataclasses.replace(self.data, stratum=self.data.stratum.astype(str) + "|" + own, group=self.data.group.astype(str) + "|" + own)
++        new.own_baselines = True
++        return new
++
+     def contrast(self, groups, levels=None, targets=None, companion=None, blocks=None,
+                  n_perm: int = 1000, n_boot: int = 200, seed: int = 0, mde: bool = False,
+                  n_mde: int = 100, covariates=None, require_host_gate_each_arm: bool = False,
+@@ -491,6 +499,12 @@
+             mean-expression difference between groups does not widen the null.
+         host_prior : "arm": each arm's host states under a prior from its own donors; "pooled"
+             over-shrinks the arm with the narrower host spread (z2, d* pulled to 0)."""
++        if not getattr(self, "own_baselines", False):  # A558: every true group has its own baseline
++            truth = getattr(self, "true_groups", None)
++            truth = self._donor_values(groups) if truth is None else truth
++            return self._with_own_baselines(truth).contrast(groups, levels, targets, companion, blocks, n_perm, n_boot, seed, mde, n_mde,
++                                                            covariates, require_host_gate_each_arm, n_gate, anchor_readout, host_prior,
++                                                            permutation)
+         if covariates is not None and covariates != []:
+             if mde:
+                 raise ValueError("mde is not available with covariates")
