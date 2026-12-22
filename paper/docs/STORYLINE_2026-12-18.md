@@ -504,7 +504,7 @@ full A4, 8 panels.
 | A408 | own term against cell sampling; incoherence among cells | excess 0.0004 (upper 0.0067); s² 1.30 vs gene-set q95 2.05 | C | S3, Discussion |
 | A413, A417 | baboon outputs follow their organ's own departure; Bmal1 knockout own noise | outputs: rho 0.138 vs q95 0.248 (FAIL); knockout descriptive | C / D | S3 |
 | A310 | fit of a driven population-of-oscillators model | inadequate (blocks A-C fail) | R | S3 |
-| A319 | forebrain Bmal1 knockout mice: organs drift or reorder | new reproducible order under restricted feeding (6 of 6 organs) | R | S3 (parallel to brain death) |
+| A319 | forebrain Bmal1 knockout mice: organs drift or reorder | new reproducible order under restricted feeding (6 of 6 organs); post hoc: 4 of 6 organs move 7-10 h relative to the liver with timed food | R / E | S5 (beside brain death) |
 | A262, A124, A156 | forced desynchrony in blood; per-subject cue-shift estimators | blood programme damps to about a third, displaced about 4 h; per-subject estimators uninformative (MDE 7.3 h and 13.1 h) | R / C | S3 |
 
 **Figure 3. Louder organs follow body time more closely and behave as damped oscillators that differ in drive, not in
@@ -542,7 +542,6 @@ their own noise.** Size: full A4, 7 panels.
 - **Shifts and drives.**
   - Re-alignment time constants (A201 with A257; E).
   - Aortic cell classes shifting together after a 6 h advance (A201, D).
-  - Forebrain Bmal1 knockout reorder (A319).
   - Forced desynchrony in blood (A262).
   - Per-subject estimator limits (A124, A156).
 
@@ -785,6 +784,13 @@ without a ventilator, and ventilated donors with a living brain, each against su
   - It is not explained by donor-management glucocorticoids (A136).
   - It cannot be produced by the donors' common axial factor (A377).
 - **Origin.** The difference was found post hoc (A132b) after the registered tests had failed (A132).
+- **A new shared order can exist: mice without a central clock** (A319, R; re-analysis of the published summaries of Izumo et al., eLife 2014; one sentence in
+  Results, panel in S5; user, 2026-12-22). In constant darkness, forebrain *Bmal1* knockouts on timed food have organs spread round the clock, but each at a
+  phase shared by all mice (6 of 6 organs); that order accounts for the whole spread within a mouse. Against the same knockouts without timed food,
+  kidney, heart, lung and spleen move by 7 to 10 h relative to the liver, the pituitary does not (E, no interval).
+  - Sentence: "In mice without a central clock, timed food likewise moves most organs, each by a different amount, into an order shared between animals."
+  - Limits: phases measured in culture, which the dissection may reset; 11 mice, means only; the authors read the same data as loss of synchrony within the
+    animal. Which signal could act so in brain-dead donors is unknown.
 - **Compass rerun.** Same direction, with a permutation p of 0.065 (noise-corrected D_rho 0.810, raw 0.755; A478 E6,
   descriptive).
 
@@ -915,6 +921,7 @@ quieten and reorder the organs.** Size: full A4, 8 panels.
   - Glucocorticoids (A136).
   - Origin (A132, A132b).
   - The compass reading (A478 E6).
+  - Mice without a central clock: organ phases without and with timed food (A319, re-analysis).
 - **Chronic disease.**
   - Gain and departure (A306).
   - Obesity: the lean of A450 / A455 and its disappearance once ventilated donors leave (A546); skeletal muscle (D).
@@ -1482,7 +1489,8 @@ show exactly this (A554), and intensive care fits it (A549). The drive is not al
 ventilator (A547, A550). Illness and drugs come with the loss of cues, so the frame says which signal weakens, not why.
 
 Brain death changes order without changing volume. Its cause is left open: the state of the
-central clock cannot be known in these donors, and donor management confounds it.
+central clock cannot be known in these donors, and donor management confounds it. In mice without a central clock, one outside signal is enough to
+set such an order (Results, A319); whether one does so in these donors is unknown.
 
 **Tumours as natural dissociations: what a local clock controls.**
 - Cancer cells can keep a clock that does not follow the body. That makes it possible to ask what a local clock times

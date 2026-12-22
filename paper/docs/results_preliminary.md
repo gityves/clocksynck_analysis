@@ -14889,3 +14889,16 @@ The human reference stays the paper's choice (user): it shows that a clock learn
 - With the human reference the feeding liver lies partly outside the template (capture 0.64, flagged shape-limited); 0.83 with the mouse one.
 - **The baseline matters, the reference does not** (knockout mice, three anchors, human / mouse reference): liver 0.50 / 0.52 with one baseline for both genotypes, 0.74 / 0.72 with one each; fat 0.36 / 0.41 and 0.90 / 0.85. The knockout shifts the mean state of the liver (29 / 23 % of its clock-plane variance), hardly that of lung and fat (at most 4 %); as the liver is in the host, their couplings fall too. The change d* with the human reference is -0.32 before and after.
 <!-- src: paper/exploratory/A478_full_rerun/{output_mouse,output_mouse_human_reference}/, compare_{reading,comparison}.csv, timed_truth.csv, coupling_by_reference.csv; scripts rerun_mouse_human_reference.py, compare_references.py, timed_truth_mouse.py, coupling_by_reference.py; earlier mouse runs in output_mouse_59d048c -->
+
+**A319 post hoc (2026-12-22, exploratory; user's question).** Knockouts in constant darkness, without (DD) and with timed food (FR), from the published organ means (`scripts/posthoc_feeding_order.py`).
+| organ | agreement between mice DD / FR | hours from the liver DD / FR | moved |
+|---|---|---|---|
+| kidney | 0.72 / 0.99 | +1.9 / -5.2 | -7.2 |
+| heart | 0.70 / 0.67 | +3.4 / -6.9 | -10.4 |
+| lung | 0.86 / 0.86 | +6.7 / -9.4 | +7.9 |
+| spleen | 0.82 / 0.69 | +10.1 / -5.1 | +8.8 |
+| pituitary | 0.62 / 0.72 | +4.9 / +5.1 | +0.2 |
+| liver | 0.44 / 0.97 | reference | |
+- Food tightens the agreement between mice in liver and kidney, as the authors say, and also moves heart, lung and spleen relative to the liver. The move could in part be the liver's own: only relative phases are free of the time axis. No interval (summaries only); the liver reference is loose in DD.
+- Placement: Results §5 (one sentence) and S5, not the Discussion, which refers to it (user: no new re-analysis in a Discussion).
+<!-- src: paper/exploratory/A319_izumo_mouse/output/posthoc_feeding_order.csv -->
