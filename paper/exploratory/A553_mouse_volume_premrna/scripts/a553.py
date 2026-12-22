@@ -38,7 +38,7 @@ def load():
     samples = pd.read_csv(COUNTS / "samples.csv").sort_values(["organ", "ct"]).reset_index(drop=True)
     counts = pd.read_csv(COUNTS / "counts.csv").assign(gene=lambda t: t.gene.map(canonical))
     counts = {k: t.pivot(index="sample", columns="gene", values="count").loc[samples["sample"]].round() for k, t in counts.groupby("kind")}
-    depth = dict(spl=samples.auc_exonic / samples.read_len, unspl=(samples.auc_all - samples.auc_exonic) / samples.read_len)
+    depth = dict(spl=samples.auc_exonic / samples.read_len, unspl=samples.intron_sum / samples.read_len)  # as A548
     low = counts["unspl"].groupby(samples.organ.to_numpy()).median().min()
     genes = [g for g in mouse().genes if low.get(g, 0) >= MIN_COUNT]  # a gene without an intron of its own has none
     return {k: t[genes].to_numpy(float) for k, t in counts.items()}, {k: d.to_numpy(float) for k, d in depth.items()}, samples, mouse().subset(genes)

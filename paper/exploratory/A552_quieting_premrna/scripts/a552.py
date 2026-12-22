@@ -43,7 +43,7 @@ def say(*a):
 def read_counts() -> dict:
     counts, samples = pd.read_parquet(a548.COUNTS / "clock_counts.parquet"), pd.read_parquet(a548.COUNTS / "samples.parquet")
     genes = pd.read_csv(PAPER / "exploratory/A548_volume_premrna/output/decidable.csv", index_col=0).loc["genes"].iloc[0].split(";")
-    depth = dict(spl=samples.auc_exonic, unspl=samples.auc_all - samples.auc_exonic)
+    depth = dict(spl=samples.auc_exonic, unspl=samples.intron_sum)  # as A548
     return {kind: counts[kind][genes].round().assign(donor=samples.subject.astype(str), compartment=samples.tissue.astype(str),
                                                      depth=depth[kind] / samples.read_len) for kind in KINDS}
 

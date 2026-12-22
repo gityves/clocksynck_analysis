@@ -56,11 +56,12 @@ def design_counts():
 
 
 def pseudobulks():
-    """Spliced and unspliced tables (donor, compartment, depth, clock genes) of the fast deaths."""
+    """Spliced and unspliced tables (donor, compartment, depth, clock genes) of the fast deaths. Depths: coverage of all exons, of all introns
+    (recount3's sums; against A532's sums over every gene in 606 skin samples r = 0.993 and 0.987 in logs)."""
     counts, samples = pd.read_parquet(COUNTS / "clock_counts.parquet"), pd.read_parquet(COUNTS / "samples.parquet")
     samples = samples[samples.hardy.isin([1, 2])]
     out = {}
-    for kind, depth in (("spl", samples.auc_exonic), ("unspl", samples.auc_all - samples.auc_exonic)):
+    for kind, depth in (("spl", samples.auc_exonic), ("unspl", samples.intron_sum)):
         t = counts[kind].loc[samples.index].round()
         out[kind] = t.assign(donor=samples.subject.astype(str), compartment=samples.tissue.astype(str), depth=depth / samples.read_len).reset_index(drop=True)
     return out

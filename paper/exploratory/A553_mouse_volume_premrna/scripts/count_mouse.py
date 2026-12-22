@@ -38,7 +38,7 @@ def samples() -> pd.DataFrame:
     t = read("sra").merge(read("recount_qc"), on="external_id", suffixes=("", "_qc"))
     organ, hour = zip(*(re.fullmatch(r"(\w+)_CT(\d+)", x).groups() for x in t.sample_title))
     return pd.DataFrame(dict(sample=t.external_id, organ=organ, ct=pd.to_numeric(pd.Series(hour)), read_len=t["star.average_mapped_length"],
-                             auc_all=t["bc_auc.all_reads_all_bases"], auc_exonic=t["bc_auc.all_reads_annotated_bases"],
+                             auc_all=t["bc_auc.all_reads_all_bases"], auc_exonic=t["bc_auc.all_reads_annotated_bases"], intron_sum=t["intron_sum"],
                              url=[f"{STUDY}/{s[-2:]}/sra.base_sums.SRP036186_{s}.ALL.bw" for s in t.external_id]))
 
 
