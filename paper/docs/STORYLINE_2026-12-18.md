@@ -1567,12 +1567,12 @@ before scoring.
    confirm with the PI.
 2. **Title**: "Circadian desynchrony in human disease is local, not systemic" (user, 2026-12-18); PI to confirm.
 3. **Brain death**: which reading leads, A317 (registered, PASS) or compass E6 (p 0.065, descriptive). Both are shown
-   (A475 decision 3). Open questions Q41 and Q43 cover brain-death and fetal wording.
+   (A475 decision 3). PI questions 5 (brain death) and 6 (fetal wording).
 4. **The tumour chapter: two main figures** (6 and 7) inside the seven-figure limit, with lesions merged into Figure 5.
    The alternative is to split Figure 5 and give the tumours one denser figure.
 5. **Per-cancer classes**: settled, registered in A513 (2026-12-18).
 6. **A488 (outputs)**: supplement (A523: PC-robust, not replicated in independent breast patients).
-7. **PI question Q24**: the A498 patient-level axis, cell state against hospital-hours anisotropy.
+7. **PI question Q24**: settled by A517b (followers keep their healthy sign); see `PI_QUESTIONS_ARCHIVE.md`.
 8. **The fetal liver in the abstract**: added (user, 2026-12-19; A516 PASS).
 9. **The proposed summary of 2026-12-22** (146 words): intensive care and, after A555, COPD are out (user, 2026-12-22). The rest of the wording is for the user.
 10. **Cancer cells' clock as a running clock**: the user counts the cell lines, the pre-mRNA lead and the published recordings as enough for
