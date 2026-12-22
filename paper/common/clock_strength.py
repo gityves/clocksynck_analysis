@@ -168,6 +168,10 @@ def estimate(d: States, weights=None, x=None, start: Strength | None = None, fix
     def closure():
         opt.zero_grad()
         loss = -(w * _loglik(params(), t)).sum() / total * B
+        if not torch.isfinite(loss):  # a trial step out of range: refused, so that the line search takes a shorter one
+            for v in free:
+                v.grad = torch.zeros_like(v)
+            return torch.full_like(loss, 1e12)
         loss.backward()
         return loss
     opt.step(closure)
@@ -297,12 +301,17 @@ def _fit_two(d, p0, weights, x, fixed, max_iter) -> TwoParts:
 
     def params():
         return {**p, **{k: p[k] * mask[k] for k in mask}}
-    opt = torch.optim.LBFGS([v for v in p.values() if v.requires_grad], lr=1.0, max_iter=max_iter, tolerance_grad=1e-7,
+    free = [v for v in p.values() if v.requires_grad]
+    opt = torch.optim.LBFGS(free, lr=1.0, max_iter=max_iter, tolerance_grad=1e-7,
                             tolerance_change=1e-11, history_size=30, line_search_fn="strong_wolfe")
 
     def closure():
         opt.zero_grad()
         loss = -(w * _loglik_two(params(), t)).sum() / w.sum() * B
+        if not torch.isfinite(loss):  # a trial step out of range: refused, so that the line search takes a shorter one
+            for v in free:
+                v.grad = torch.zeros_like(v)
+            return torch.full_like(loss, 1e12)
         loss.backward()
         return loss
     opt.step(closure)

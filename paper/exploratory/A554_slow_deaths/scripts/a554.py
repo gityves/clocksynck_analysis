@@ -112,10 +112,7 @@ class Design:
 
     def signed_z(self) -> float:
         """Signed likelihood-ratio z of the change of the shared rhythm in slow deaths."""
-        try:
-            full = C.estimate(self.d)
-        except IndexError:  # the line search of the optimiser fails on some gene sets: start from the fit without group differences
-            full = C.estimate(self.d, start=C.estimate(self.d, fixed=("a", "g")))
+        full = C.estimate(self.d)
         without = C.estimate(self.d, start=full, fixed=(("a", 0),))
         return float(np.sign(full.a[0, 0]) * np.sqrt(max(2 * (full.loglik[0] - without.loglik[0]), 0)))
 
@@ -126,7 +123,7 @@ def companion_z(table, x, blocks, waveform) -> float:
     torch.set_num_threads(1)
     try:
         return Design(table, x, blocks, waveform).signed_z()
-    except (ValueError, IndexError, RuntimeError, np.linalg.LinAlgError):
+    except (ValueError, RuntimeError, np.linalg.LinAlgError):
         return np.nan
 
 
