@@ -14843,3 +14843,19 @@ GSE342598, 44 pregnancies in 16 libraries for the primary pair; r = coherence of
 - **Foreign RNA in cytotrophoblasts:** decidual markers 0.2 % of the maternal level (median), XIST in male fetuses 3.5 % (18).
 - **Reading (registered):** "not shown". It leaves the reading of the fetal adrenal unchanged. The macrophage match is a lead that needs a blind test in other pregnancies.
 <!-- src: paper/exploratory/A556_mother_fetus_placenta/output/{score/{gate,tests,companions,foreign_rna},posthoc/{pairs,excluded},power/power}.csv; log results/logs/a556_score.log -->
+
+**A556 post hoc 2 (2026-12-22, exploratory; user's question: where is the clock, how strong, and is the macrophage match an artefact?).** `scripts/strength.py`.
+| compartment | n | clock counts (median, 14 genes) | pattern p (LR'), core loop | organised strength tr O (90 %) | R1 |
+|---|---|---|---|---|---|
+| fetal cytotrophoblast | 73 | 2635 | 0.005, 0.012 | -0.04 (-0.37 to 0.22) | -0.03 |
+| fetal extravillous trophoblast | 55 | 368 | 0.061, 0.12 | 0.10 (-0.29 to 0.40) | 0.05 |
+| fetal stroma | 47 | 210 | 0.35, 0.42 | 0.22 (-1.54 to 1.76) | 0.06 |
+| fetal macrophages | 52 | 499 | 0.004, 0.017 | 0.62 (0.06 to 1.36), p 0.049 | 0.36 |
+| maternal decidual | 46 | 1087 | 0.005, 0.010 | 0.27 (-0.08 to 0.67) | 0.23 |
+| maternal myeloid | 72 | 513 | 0.010, 0.045 | 0.25 (-0.08 to 0.55) | 0.19 |
+- Pattern in four of six; fetal stroma is too shallow to read (about 15 counts per clock gene). Strength is largest in fetal macrophages and about zero in cytotrophoblasts, the deepest compartment; intervals overlap, no strength is beyond both gene-set families, and no difference was tested.
+- A cytotrophoblast clock of about zero strength between pregnancies would leave H556.1 little to match.
+- Macrophage match: r 0.525 becomes 0.51-0.57 after regressing depth, dissociation genes, glucocorticoid targets or cell mix out of both sides (all four: 0.52, p 0.001). No single gene makes it (0.44-0.55 leaving one out). CRY1, CRY2, NR1D1, DBP, PER3 and CLOCK match one by one (0.30-0.49, uncorrected p < 0.05); ARNTL, PER2, RORA, TEF and CIART do not.
+- Shared biology that is not the clock is present: FKBP5 is the second best matched of 6,261 genes (0.70) and the glucocorticoid score matches at 0.61. Steroid treatment before birth, gestational age and severity are not in the labels.
+- The registered scoring gives identical numbers on the package before and after its simplification of 2026-12-22 (fd09562, 59d048c).
+<!-- src: paper/exploratory/A556_mother_fetus_placenta/output/posthoc/{strength,macrophage_genes,macrophage_adjusted}.csv -->
