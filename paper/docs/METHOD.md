@@ -145,6 +145,9 @@ read as a readout scale); not cell sampling (A408); in the
 hepatocyte Bmal1 KO liver under ad libitum feeding the fluctuation stays (A417, descriptive); conflicting feeding: kappa
 0.50 (A415), as if conflict also changed the damping. Reading: organs differ mainly in
 drive K, not in damping or noise; the organ's own fluctuation is about fixed and coupling follows the drive.
+**Where the difference between organs sits (2026-12-22).** Over 23 organs the log volume in pre-mRNA follows the log volume in mature mRNA with a
+slope of 1.05 (0.98 to 1.12; A548). The gain is therefore set at or before transcription, and mRNA lifetime is not part of the readout scale
+s that separates organs. Drive, damping and the share of cells that carry the clock remain.
 **Conditions in people (2026-12-22).** Intensive care and COPD lower the shared rhythm (-0.73 and -0.45 in log variance). The own fluctuation
 falls by 0.27 (-0.74 to 0.19) and 0.06 (-0.60 to 0.47): drive, damping and dilution are not told apart (A549). The kappa of -0.05 first read
 for intensive care (A412) contained the gene-level noise.
