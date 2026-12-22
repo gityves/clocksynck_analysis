@@ -18939,3 +18939,8 @@ and more often smokers; the matched design keeps 85 pairs (MDE_80 0.36).
 **Readings.** Pass: "fetal trophoblasts share the mother's clock state at delivery", not autonomy, not the adrenal. Fail with the gate passed: "not shown"; a correlation is excluded only above the upper 90 % bound. r beyond the null but not beyond the responsive sets: "a shared delivery state, not shown clock-specific" (as A184).
 **Limits.** Delivery itself moves both sides; gestational age is not in the labels and is shared by mother and fetus; dissociation; placenta at term, not a fetal organ. Label: C.
 **Code.** `paper/exploratory/A556_mother_fetus_placenta/scripts/a556.py --stage build | power | score`.
+
+**A556 power note (2026-12-22, simulation at the real library sizes, no statistic across mother and fetus and no gate computed; `A556_mother_fetus_placenta/output/{build/depth,power/power}.csv`).**
+Primary pair: 44 pregnancies in 16 libraries. False positives 0.053; power 0.50 at a true correlation of 0.3, 0.77 at 0.4, 0.94 at 0.5, 0.997 at 0.6: **decidable** (registered bar 0.80 at 0.60).
+Power is for the label null; the bar set by the responsive gene sets is not known before scoring. Median pseudobulk depth 10.8 M (cytotrophoblast) and 3.5 M (decidual) counts; all
+14 clock genes present. The scoring code was run once on expression profiles scrambled between pregnancies (output not kept).
