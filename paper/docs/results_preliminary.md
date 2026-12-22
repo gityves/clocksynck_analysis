@@ -15004,3 +15004,15 @@ Offsets (A235), obesity in sudden deaths (A546) and the simulation beside H558.4
 <!-- src: paper/exploratory/A562_tcell_pattern/output/{tests,atlases,shares}.csv, results/logs/a562.log -->
 
 **Correction to the myocarditis lead (2026-12-22).** The 12 control hearts of the myocarditis and of the within-study DCM comparison are the same donors; six of them are also in the pooled healthy comparison. The louder endothelium in DCM is therefore no independent support. Part of these hearts (H2-H7) are transplant organ donors (Litvinukova 2020), whose clocks our own data read as quieter in intensive care: quieter controls would look like louder disease. Not tested.
+
+## A563 (scored 2026-12-23): the weak pattern of breast T cells is not seen in a second atlas (H563.1 FAIL; LR' 0 in 45 donors)
+| Reed atlas | donors | LR' | p | core loop p | matched sets above | responsive sets above | leaking p |
+|---|---|---|---|---|---|---|---|
+| **all T cells (registered)** | 45 | 0.0 | 1.0 | 1.0 | 1.00 | 1.00 | 1.0 |
+| CD4 T | 31 | 0.1 | 0.38 | 0.22 | 0.28 | 0.46 | 0.50 |
+| CD8 T | 44 | 0.0 | 1.0 | 1.0 | 1.00 | 1.00 | 1.0 |
+- **Registered reading: "not decided"** (power 0.61).
+- **Post hoc, it is more than a miss.** The first atlas cut to these donors and counts gives a median LR' of 5.5 and LR' = 0 in 0.8 % of 1,000 draws. A pattern as strong as in the first atlas is unlikely in these donors; a weaker one is not excluded.
+- **Positive control (post hoc).** Fibroblasts and endothelium of the same 45 donors: LR' 65 and 65, p 0.001. Fibroblasts thinned to the T cells' counts are found in 100 of 100 draws.
+- **Reading.** The lead of A562 is not supported. Over nine atlases and this one, no lymphocyte clock is shown beyond other gene sets; the one exception (breast CD4 T, Kumar) does not replicate.
+<!-- src: paper/exploratory/A563_breast_tcells/output/{power,first_atlas,tests,posthoc}.csv; results/logs/a563.log -->
