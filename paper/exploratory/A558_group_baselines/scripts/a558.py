@@ -58,7 +58,7 @@ def design(name: str) -> tuple:
         return options.pop("data"), options
 
     def capture(_, data, *args, **options):
-        raise Captured(data, options | dict(zip(("donor", "compartment"), args if name not in GTEX else ())))
+        raise Captured(data, options | dict(zip(("donor", "compartment"), [a for a in args if isinstance(a, str)])))
     import c_mouse
     import e_gtex
     import p_gtex
