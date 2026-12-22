@@ -14729,3 +14729,19 @@ Change of the log shared variance (a) and of the organs' own clock variance (g) 
 - **Consequence.** A412 read intensive care as "shared rhythm down, own noise unchanged: a lost drive" (kappa -0.054, -0.141 to 0.245), with about 45 % of the own noise being gene-level noise that follows neither. With that noise taken out and each group fitted on its own, the data do not say which of the three causes acts. The paper should say "quieter, in order" for intensive care and COPD and leave the cause open.
 - Code: `exploratory/A549_quieting_fingerprint/scripts/a549.py --stage score`.
 <!-- src: paper/exploratory/A549_quieting_fingerprint/output/{estimates,tests,organs,power,decidable,design}.csv -->
+
+## A553 (2026-12-22): the timed mouse organs cannot replicate A548: their unspliced reads do not run ahead of the mRNA, so the control fails and the slope is not read
+Twelve organs, eight times over two days (GSE54651), nine genes, 95 % intervals (amendment of the power stage). Second run; the first had a wrong pre-mRNA depth that was negative in muscle. The depth cancels in the clock state, so the other eleven organs have the same values in both runs.
+
+| readout | s_T | lead of the pre-mRNA (h) |
+|---|---|---|
+| **12 organs (registered)** | 0.69 (0.53 to 0.87), not read | **-0.04 (-0.41 to 0.36)** |
+| nine organs outside the brain | 0.35 (-2.19 to 1.89) | -0.15 (-0.56 to 0.31) |
+| core loop | 0.75 (0.49 to 1.03) | -0.13 (-0.68 to 0.53) |
+
+- **P553.0 FAIL; H553.1 is not read.** The slope alone would have passed. It is not used: reads that keep the time of the mRNA may well be mature or slowly spliced RNA, and those would copy its volume too.
+- **Post hoc.** The same gene weights for both kinds of RNA change nothing (lead -0.03 h), nor does leaving out any one gene (-0.20 to 0.08 h). Gene by gene, seven of nine run ahead (0.1 to 1.5 h); PER1 and PER2 follow their mRNA by 1.3 and 1.1 h. One pool every 6 h may be too coarse for sharp peaks; the cause is open.
+- The difference in volume between mouse organs is one of brain against body: outside the brain the slope has no precision.
+- **Consequence.** A548 stands on the human data and on its own control (lead inside 0 to 6 h).
+- Code: `exploratory/A553_mouse_volume_premrna/scripts/a553.py --stage score`, `posthoc_lead.py`.
+<!-- src: paper/exploratory/A553_mouse_volume_premrna/output/{estimates,tests,organs,power,power_90,posthoc_lead,posthoc_genes}.csv -->
