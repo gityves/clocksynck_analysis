@@ -131,6 +131,10 @@ T2D (untimed only) and the other conditions (not decided) are not named.
   - Chronic disease, ageing and the tumour as a whole (bulk and stroma) keep them within stated margins (about 1 h in phase,
     10 % in volume). COPD in GTEx sudden deaths is quieter (volume only; not replicated, A555).
   - Intensive care and brain death are non-physiological states and are reported apart.
+  - Slow deaths and intensive care do not contradict the title (user, 2026-12-22). What weakens the clocks there is read as the conditions, not a
+    disease: the time of day is lost, so daily cues are lost, and the frame of §3 predicts a weaker rhythm with unchanged own noise, which is what we see
+    (A554). In healthy men a 12 h shift of behaviour, without illness, also lowers the muscle clock's daily excursion to 0.56 (A257). Limit, always
+    stated: these donors are also ill and treated, and the data do not separate that from the lost cues. Write "consistent with lost cues", not "caused by".
   - Obesity leaves coupling unchanged across the body (within +-0.15; A546); its skeletal muscle alone couples less (D).
   - The designs are mostly post-mortem or hospital-hours.
 - **"Detached"** means four things together:

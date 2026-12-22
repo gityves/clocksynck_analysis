@@ -6,7 +6,8 @@ New questions are added here; answered ones move to the archive with the answer 
 **Proposed summary (146 words).** The temporal organisation of organ clocks is thought to be altered in human disease. However, whether and how these clocks become desynchronised within individuals remains unknown. We developed an approach that, rather than assigning times to samples, measures how the clocks within one person relate, from organs to cell types: their coupling, strength and phase. Healthy organs share one ordered body time, and in four mammals louder organs follow it more closely. The clock's pattern appears before birth in the adrenal cortex, lung and liver. Six common chronic conditions, including diabetes and obesity, as well as ageing and inflammatory bowel disease, leave organs in step. Desynchrony is instead local. Psoriatic lesions run about 1.5 h late, and cancer cells loosen the link to the patient that their stroma keeps, up to a detached clock in oesophageal cancer. Only brain death gives the organs a new order.
 
 1. **Title and the word "desynchrony".** "Circadian desynchrony in human disease is local, not systemic". We use "desynchrony" for every way a clock can
-   leave the person's order (weaker, noisier, shifted, detached, reordered), not for phase only. *Agree with both?*
+   leave the person's order (weaker, noisier, shifted, detached, reordered), not for phase only. Slow deaths and intensive care
+   weaken clocks across the body, but we read this as the conditions (lost daily cues), not a disease, so the title holds. *Agree with all three?*
 2. **Summary and highlights.** COPD is out: its quieter clocks, seen in GTEx sudden deaths, are not found in the lungs of two surgical cohorts (219
    against 199; A555). "Six chronic conditions" are diabetes, obesity, hypertension, ischaemic heart disease, COPD and smoking (coupling and phase).
    *Agree?*
