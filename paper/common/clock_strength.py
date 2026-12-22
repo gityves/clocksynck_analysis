@@ -85,9 +85,15 @@ class Strength:
     params: dict
 
 
+def _exp(x):
+    """exp with its argument kept within +-30: a trial step of the optimiser that goes too far gives a large finite loss and is taken back,
+    where an overflow would end the fit in NaN. No fitted value comes near the limits."""
+    return torch.exp(torch.clamp(x, -30.0, 30.0))
+
+
 def _loglik(p, t):
     """Marginal log likelihood per batch and donor (Woodbury on the 2-dimensional shared state)."""
-    scale = torch.exp(torch.einsum("bp,bdp->bd", p["g"], t["x"]))[:, :, None] * torch.exp(p["log_psi"])[:, None, :]
+    scale = _exp(torch.einsum("bp,bdp->bd", p["g"], t["x"]))[:, :, None] * _exp(p["log_psi"])[:, None, :]
     rxx, rxy, ryy = scale + t["cov"][..., 0], t["cov"][..., 1], scale + t["cov"][..., 2]
     det = rxx * ryy - rxy ** 2
     ixx, ixy, iyy = ryy / det, -rxy / det, rxx / det
@@ -102,10 +108,10 @@ def _loglik(p, t):
     jxy = (w * (-gx * gy * ixx + (gx * gx - gy * gy) * ixy + gx * gy * iyy)).sum(-1)
     # Sigma = L L' exp(eta): prior precision
     eta = torch.einsum("bp,bdp->bd", p["a"], t["x"])
-    l1, l2, l3 = torch.exp(p["L"][:, 0]), p["L"][:, 1], torch.exp(p["L"][:, 2])
+    l1, l2, l3 = _exp(p["L"][:, 0]), p["L"][:, 1], _exp(p["L"][:, 2])
     sxx, sxy, syy = l1 ** 2, l1 * l2, l2 ** 2 + l3 ** 2
     ds = sxx * syy - sxy ** 2
-    q = torch.exp(-eta)
+    q = _exp(-eta)
     axx, axy, ayy = (syy / ds)[:, None] * q + jxx, (-sxy / ds)[:, None] * q + jxy, (sxx / ds)[:, None] * q + jyy
     da = axx * ayy - axy ** 2
     quad = (w * (rx * ex + ry * ey)).sum(-1) - (ayy * bx ** 2 - 2 * axy * bx * by + axx * by ** 2) / da
@@ -233,7 +239,7 @@ class TwoParts:
 
 
 def _loglik_two(p, t):
-    scale = torch.exp(torch.einsum("bp,bdp->bd", p["g"], t["x"]))[:, :, None] * torch.exp(p["log_psi"])[:, None, :]
+    scale = _exp(torch.einsum("bp,bdp->bd", p["g"], t["x"]))[:, :, None] * _exp(p["log_psi"])[:, None, :]
     rxx, rxy, ryy = scale + t["cov"][..., 0], t["cov"][..., 1], scale + t["cov"][..., 2]
     det = rxx * ryy - rxy ** 2
     ixx, ixy, iyy = ryy / det, -rxy / det, rxx / det
@@ -247,7 +253,7 @@ def _loglik_two(p, t):
     info = torch.stack([torch.stack([ixx, ixy], -1), torch.stack([ixy, iyy], -1)], -2) * w[..., None, None]
     J = torch.einsum("bkcq,bdkce,bkeh->bdqh", load, info, load)
     clock, disp = torch.einsum("bp,bdp->bd", p["a"], t["x"]), torch.einsum("bp,bdp->bd", p["b"], t["x"])
-    prior = torch.stack([torch.exp(-clock), torch.exp(-clock), torch.exp(-disp)], -1)
+    prior = torch.stack([_exp(-clock), _exp(-clock), _exp(-disp)], -1)
     chol = torch.linalg.cholesky(J + torch.diag_embed(prior))
     half = torch.linalg.solve_triangular(chol, b[..., None], upper=False)[..., 0]
     quad = (r[..., 0] * e[..., 0] + r[..., 1] * e[..., 1]).sum(-1) - (half ** 2).sum(-1)
