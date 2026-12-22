@@ -14938,8 +14938,8 @@ Pending: H558.3 (conditions, ageing, sex, obesity, knockout) and H558.4 (oesopha
 - **Still to read:** the same permutation null in A318, A336 and the leave-one-tissue-out table of A317.
 <!-- src: paper/exploratory/A558_group_baselines/output/{runs,changes,test,size,contrasts,order_a317}.csv, output/{before,after}/<design>/details/{body,comparison}.csv -->
 
-## A558, second batch (2026-12-22, audit C): the chronic-disease, ageing and knockout statements stand with own group baselines (H558.3, sex pending), and so does the detached oesophageal call (H558.4)
-Pending: sex (A208), offsets of diabetes and obesity (A235), obesity in sudden deaths (A546), the simulation beside H558.4. No storyline text edited.
+## A558, second batch (2026-12-22, audit C): the chronic-disease, ageing and knockout statements stand with own group baselines (H558.3), and so does the detached oesophageal call (H558.4)
+Pending: offsets of diabetes and obesity (A235), obesity in sudden deaths (A546), the simulation beside H558.4. No storyline text edited.
 | statement (H558.3) | registered d* (90 %) | corrected d* (90 %) | verdict |
 |---|---|---|---|
 | diabetes, metabolic organs (A164) | +0.019 (-0.021 to 0.060) | +0.018 (-0.022 to 0.058) | equivalent within 0.15: stands |
@@ -14950,11 +14950,12 @@ Pending: sex (A208), offsets of diabetes and obesity (A235), obesity in sudden d
 | depression | +0.010 (-0.029 to 0.049) | +0.014 (-0.023 to 0.0506) | stands by the rule (estimate); its interval now passes 0.05 |
 | smoking | +0.008 (-0.013 to 0.030) | +0.006 (-0.017 to 0.028) | stands |
 | ageing, body (A231) | +0.003 (-0.027 to 0.033) | +0.005 (-0.026 to 0.036) | stands |
+| sex, body (A208) | +0.020 (-0.003 to 0.043) | +0.022 (-0.004 to 0.048) | stands |
 | Bmal1 knockout, liver (A111) | -0.287 | -0.287 (one-sided p 0.001) | stands |
 - Holm over the five conditions changes nothing: smallest raw p of the module couplings 0.13, of the module offsets 0.055 (hypertension, +0.22 h), of the organ differences Q 0.17.
 - The storyline sentence "every 90 % interval within +-0.05" (A233) no longer holds for depression, by 0.0006.
 - **H558.4 stands.** Cancer cells of the oesophagus, tumours grouped by expression: pattern clock-shaped beyond the gene sets for k = 2 and 3; coupling 0.063 (upper bound 0.291) and 0.090 (0.271), against 0.048 (0.256). The five random splits: upper bound 0.248-0.318, below 0.30 in four. A mixture of the tumour types found this way does not explain the call. The bound at k = 2 is close to the limit.
-<!-- src: paper/exploratory/A558_group_baselines/output/matched/{a164,a231,a233_*,a111}/, output/esca/*/details/{pattern,reading}.csv; registered: A164, A231, A233 output/ -->
+<!-- src: paper/exploratory/A558_group_baselines/output/matched/{a164,a208,a231,a233_*,a111}/, output/esca/*/details/{pattern,reading}.csv; registered: A164, A231, A233 output/ -->
 
 ## A560 (scored 2026-12-22; E / R on seen donors): resident macrophages of inflamed Crohn's ileum run later with their mix held constant (H560.1 PASS), but the shift rests on PER1, PER2 and NR1D1
 - **H560.1 PASS:** offset -2.77 h (-5.12 to -0.42), p 0.001, |z| 3.06 against 2.83 for the gene sets; 31 healthy, 55 inflamed. The smallest detectable shift of the scored run is 3.2 h (power note 2.85 h).
