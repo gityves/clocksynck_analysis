@@ -199,7 +199,9 @@ the answer pattern, not a separate test. Manifestations are neither stages of a 
 **What we show.**
 - **The reading.** clocksync reads the clock state a compartment shares with the same person's other compartments (the
   host). No sample is assigned a time and constant offsets cancel, so samples taken in hospital hours can be used.
-- **What differs from sample orderers** (CHIRAL, CYCLOPS, CoFE assign each sample a time):
+- **What differs from sample orderers** (CHIRAL, CYCLOPS, CoFE assign times; the question here is whether one person's clocks agree):
+  - they do not compute coupling. It would have to be derived from their times in a second step, and the complex SVD that CHIRAL uses for
+    amplitudes and phases does not model the measurement noise, which coupling needs separated from the organ's own noise (user, 2026-12-22);
   - the readout is synchrony itself: how closely (coupling), how loudly (volume) and at which phase each compartment
     follows the person's own clock, with its own noise;
   - it needs no spread of sampling times, which hospital and post-mortem designs lack;
@@ -267,8 +269,10 @@ Size: full A4 page, 8 panels.
   dispersed greyed as not read), each labelled with its example in this paper.
 - c. Flow diagram. The five compass stages (pattern, shared time, reading, contrast, person) with their stop rules:
   "unpatterned"; a failed gate is uninformative.
-- d. Scatterplot. Untimed offsets from 08-18 h deaths against recorded-time offsets, 40 GTEx tissues (A123). Inset bar
-  chart: circular r of clocksync, CHIRAL, CoFE and CYCLOPS, in the window and over the whole day (A123b).
+- d. Who recovers the phase relations between organs? (Stays in the main figure; user, 2026-12-22.) Scatterplot: untimed offsets from 08-18 h deaths
+  against recorded-time offsets, 40 GTEx tissues (A123). Bar chart: circular r of clocksync, CHIRAL, CoFE and CYCLOPS, hospital hours beside the
+  whole day (A123b). Order of samples: S1. Wording: "existing methods lose the phase relations between organs in hospital hours"; not "cannot be
+  adapted" (two-step pipelines come close for coupling in simulation, A145, stated in S1).
 - e. Scatterplot. Untimed against timed offsets in known-time designs: living skin layers (A37, A342), mouse colon
   cell-type pairs and aorta (A273, A279); identity line.
 - f. Scatterplot. Change of a person's clock-state angle against the hours between two biopsies (A252, A256), with
