@@ -29,9 +29,28 @@
   - There are seven main figures (Cell's format). Each is between 3/4 of an A4 page and a full page, with 7-8 panels.
   - Supplementary figures are freer.
   - Figures are text proposals only. No plotting script is written, because Phase 8 waits for the PI.
-- **"Desynchrony" and "synchrony".** The title (user, 2026-12-18) uses them in the PI's phase-only sense
-  (2026-10-30): synchrony is the compartments keeping their phase and order relative to each other. A change of volume
-  or coupling is reported as such, never as desynchrony.
+- **"Desynchrony" and "synchrony"** (user, 2026-12-21; replaces the phase-only sense of 2026-10-30). Internal desynchrony is
+  every manifestation the compass reads: shifted, reordered, quieter or louder, noisier, detached, and unpatterned where
+  the healthy tissue has a pattern. Not counted: a clock shape that differs between tissues, outputs that leave their
+  clock, a shift of the whole body against the outside, differences between persons, a changed period. The text always
+  names the manifestation. The title stands with one named exception: COPD quiets the clocks of the whole body but keeps
+  them in step.
+
+**Changes of 2026-12-22** (user decisions of 2026-12-21, and the amendments scored since; for review).
+- **Intensive care** is not a physiological state. It is no longer listed as an exception to the title, and it leaves the
+  abstract. It stays in §5 as a perturbation that shows what "quieter, in order" looks like.
+- **COPD is the real exception**: a lower amplitude across all organs, no organ singled out, coupling and phase kept. That is still
+  far from the desynchrony that reviews expect (§5, A545).
+- **Brain death**: the result is the new organ order that the donors share, which any run of the present pipeline finds. How far pair
+  phases stretch or move is descriptive (§5).
+- **Fetal organs** stay a full section: the worked example of going from "patterned" to evidence for a running clock (§4).
+- **Cancer cells' own clock** is read as a running clock (§7): fibroblast lines behave the same, pre-mRNA runs ahead, and most
+  tumour lines cycle when recorded. The recording paper is Ector et al., *Nature Communications* 2024;15:7205 (not *Nature*).
+- **New results.** The quieting of intensive care is there from the first day and does not deepen (A547, A550); the donors'
+  glucocorticoid and inflammatory states do not account for it (A551); with gene-level noise taken out, the data do not say whether a
+  lost drive, a stronger damping or a weaker signal causes it, in intensive care or in COPD (A549). "A lost drive" is therefore
+  withdrawn as the reading of intensive care.
+- **Added from 2026-12-20 / 21**: A529, A531, A535, A541-A543, A545, A546.
 
 ---
 
@@ -51,10 +70,19 @@ the body without reordering them. Instead, desynchrony is local:
 psoriatic lesions run about 1.5 h late, more than atopic lesions, and cancer cells loosen the link to the patient that their stroma keeps, up
 to a detached clock in oesophageal cancer. Only brain death reorders the organs.
 
+**Proposed summary, 2026-12-22** (150 words; Cell asks for at most 150; for the user). Disease is thought to desynchronise the clocks of
+human organs, yet whether they fall out of step within a person remains unknown, because each tissue is sampled once, at an unknown
+time. We read each tissue's clock against the person's other tissues, without sampling times. Healthy organs share one ordered body
+time, and in four mammals louder organs follow it more closely. The clock's pattern appears before birth in the adrenal cortex, lung and
+liver. Diabetes, ageing and inflammatory bowel disease, often proposed to desynchronise organs, leave synchrony intact. Chronic
+obstructive pulmonary disease is the exception: it quiets clocks across the body, yet keeps organs coupled and in phase. Desynchrony is
+instead local. Psoriatic lesions run about 1.5 h late, and cancer cells loosen the link to the patient that their stroma keeps, up to a
+detached clock in oesophageal cancer. Only brain death gives the organs a new order.
+
 **Highlights** (optional, at most 85 characters each).
 - Each tissue is read against the person's own clock, even in hospital-hours samples
-- Organs share one body time; louder ones follow it more closely, as driven oscillators
-- Chronic disease, ageing and intensive care keep the organs' circadian order
+- Organs share one body time; louder organs follow it more closely in four mammals
+- Diabetes, ageing and bowel disease keep organs in step; COPD only quiets them
 - Desynchrony is local: psoriatic lesions, and cancer cells but not their stroma
 
 **Change of 2026-12-21 (user: same title, COPD named in the abstract).** A545 (R, registered on seen data): in fast
@@ -85,15 +113,16 @@ T2D (untimed only) and the other conditions (not decided) are not named.
      re-test with composition removed brings it back (A516, R; named in the abstract, user 2026-12-19).
    - The heart and kidney negatives are stated; both were powered (A243).
 3. **Where synchrony breaks.** Locally in two places (psoriatic lesions shifted; cancer cells looser than their
-   stroma, detached in oesophageal cancer) and globally in one non-physiological state (brain death reordered).
+   stroma, detached in oesophageal cancer), across the body as a lower amplitude in COPD, and globally in one
+   non-physiological state (brain death reordered).
 
 **Wording limits for the new sentences.**
 - **"Local, not systemic" and "resists disease".**
   - Synchrony means phase and order.
-  - The systemic states keep them within stated margins (about 1 h in phase, 10 % in volume): chronic disease, ageing,
-    intensive care, and the tumour as a whole (bulk and stroma).
-  - Obesity's coupling lean is undecided (A450), and the text says so.
-  - Brain death is the stated exception, a non-physiological systemic state.
+  - Chronic disease, ageing and the tumour as a whole (bulk and stroma) keep them within stated margins (about 1 h in phase,
+    10 % in volume). COPD is the stated exception, in volume only.
+  - Intensive care and brain death are non-physiological states and are reported apart.
+  - Obesity leaves coupling unchanged across the body (within +-0.15; A546); its skeletal muscle alone couples less (D).
   - The designs are mostly post-mortem or hospital-hours.
 - **"Detached"** means four things together:
   - the clock genes covary between patients in the clock's pattern;
@@ -105,9 +134,13 @@ T2D (untimed only) and the other conditions (not decided) are not named.
   fibroblasts is also clock-specific (A524). Gastric cancer, detached on loose labels (A478 E3; p53b under LR', A510),
   is unresolved on purified cells (upper bound 0.321). Never call a
   failed gate or a failed specificity test "decoupled".
-- **"Behave as damped oscillators".** The frame is E; its tests are C.
+- **"Behave as damped oscillators".** The frame is E; its tests are C. It is a frame for steady states: the time course of intensive
+  care does not follow it (A547, A550).
+- **"A lost drive"** is not written of any human state: the fingerprint that would show it is not decidable (A549).
 - **"Change neither detectably".** These are equivalence statements at stated limits.
-- **Brain death.** The order difference was found post hoc (A132b, E), and the text says so.
+- **Brain death.** State first that the donors share a new order of organs (A317, registered; the compass finds it on its own, A478
+  E6, p 0.065). The first sight of it was post hoc (A132b, E), and the text says so. Stretching or compression of pair phases is
+  described, never tested.
 - **Lung adenocarcinoma.** Its coupled cancer cells are E: the subgroup was chosen after seeing the per-cancer values,
   and the registered pooled pass (A423 H423.2) was dropped under the gene-noise model (A463c).
 
@@ -119,7 +152,7 @@ T2D (untimed only) and the other conditions (not decided) are not named.
 | 2 | Organs and their structural cells share one ordered body time at different volumes; persons differ in volume | reference on every axis; lymphocytes unpatterned | 2 |
 | 3 | Louder organs follow body time more closely; organs behave as damped oscillators driven by systemic cues, so disease could desynchronise them systemically (a changed cue, organs shifting by their reliance on it) or locally | coupling, volume; quieter and shifted as positive controls | 3 |
 | 4 | Before birth the adrenal cortex, lung and liver carry the clock's pattern; the heart and kidney do not | unpatterned to patterned | 4 |
-| 5 | Systemic disease and inflamed gut keep internal synchrony; psoriatic lesions break it locally; only brain death reorders the organs | steady, quieter (in order), shifted, reordered | 5 |
+| 5 | Systemic disease and inflamed gut keep internal synchrony, with COPD the exception that quiets the whole body in step; psoriatic lesions break it locally; only brain death reorders the organs | steady, quieter (in order), shifted, reordered | 5 |
 | 6 | The tumour as a whole keeps the patient's time: bulk pairing, stroma in phase at lower volume, a weaker glucocorticoid signal across the tumour bed | steady phase, quieter | 6 |
 | 7 | Within tumours synchrony breaks locally: cancer cells loosen the link to the patient that their stroma keeps, up to a detached clock in oesophageal cancer | looser than stroma (not shown clock-specific); coupled, detached, unpatterned | 7 |
 
@@ -139,7 +172,7 @@ the answer pattern, not a separate test. Manifestations are neither stages of a 
 | manifestation | what moves | where the paper shows it (section) |
 |---|---|---|
 | unpatterned | no clock to read | fetal heart and kidney (§4); tissue lymphocytes (§2); colorectal, breast and ovarian cancer cells (A513); in colorectal a loss, because the adjacent epithelium is patterned (§7) |
-| quieter | shared rhythm falls, own noise stays | intensive care, a lost drive (§5); tumour stroma, not yet split into shared rhythm and own noise (§6) |
+| quieter | shared rhythm falls | COPD, the whole body in step (§5); intensive care, a non-physiological state (§5); tumour stroma (§6). Whether own noise falls with it is not decidable in any of them (A514, A549) |
 | noisier | own noise rises | not seen at our limits |
 | detached | clock genes coherent between persons but not following the person's time | oesophageal (squamous) cancer cells (A513; clock-specific against fibroblasts, A524); gastric unresolved (§7) |
 | steady | nothing, at stated limits | chronic disease, ageing, non-psoriatic lesions, gut disease cell atlases (§5) |
@@ -401,8 +434,9 @@ full A4, 8 panels.
 - **The frame.** Organs therefore behave as damped oscillators driven by the body's rhythm. They differ mainly in how
   strongly the drive reaches them, not in their own fluctuation. Fingerprint slopes: 0 for drive, 0.5 for damping, 1
   for readout scale (METHOD 3b; the frame is E, the tests are C).
-- **Within organs.** The same law holds: intensive care lowers the shared rhythm that reaches an organ about 1.9-fold
-  without changing its own noise (kappa -0.054; A412; drawn in Figure 5d).
+- **Within organs, not shown.** Intensive care lowers the shared rhythm that reaches an organ about twofold (A412, A549). Whether
+  its own noise stays, as a weaker drive predicts, or falls with it is not decidable once gene-level noise is taken out (own noise
+  -0.27 log, 90 % -0.74 to 0.19, against -0.73 for the shared rhythm; A549). The kappa of A412 (-0.054) contained that noise.
 - **Experimental drives behave as the frame predicts.**
   - A 12 h behavioural shift for three days turns the human muscle clock by only 2.7 h (core loop 4.1 h). The clock
     keeps about half its daily excursion (0.56; core 0.38), while the rhythmic outputs follow behaviour (11.6 h) (A257,
@@ -410,7 +444,10 @@ full A4, 8 panels.
   - In mice, removing the feeding rhythm keeps three quarters of the liver clock's amplitude and moves it 1.6 h, far
     above what additive cues predict (A297).
   - Conflicting feeding drives cost amplitude most where the two drives are balanced (A322, A324).
-  - Re-alignment after a shift implies a time constant of one to two weeks (E).
+  - Re-alignment after a shift implies a time constant of one to two weeks (E). Clocks that lose their daily cues should then
+    fade over weeks. In ventilated donors they do not: the loss is there from the first day and does not deepen over the next two
+    weeks (rate -0.032 per day against -0.247 predicted, A547; the same for the clock alone, A550). Intensive care therefore acts on
+    clocks directly and is no test of the frame.
 - **Boundaries of the frame, stated in the text.**
   - The across-organ own-noise law is not replicated in mice (A397, A425).
   - Conflicting mouse drives lower own noise partly (A415).
@@ -426,7 +463,9 @@ full A4, 8 panels.
 | A395 | own clock noise against squared gain, 33 timed baboon organs | b_t 0.219 (-0.010 to 0.420) | C | 3b |
 | A407 | the same slope for rhythmic output programmes | clock 0.226 (0.029-0.508) vs 109 sets q05 0.487, median 0.729; 0 % at or below the clock | C | 3c |
 | A294b (with A291) | personal departure against matched genes; own and shared terms across tissues | departure 2.6-fold matched, above in 27 / 27; 2ψ 4.6-fold vs S 9.6-fold (25 tissues) and 85-fold (27) | R (departure), D (arithmetic) | 3g |
-| A412 | intensive care: shared rhythm against own noise, within organs | kappa -0.054 (-0.141 to 0.245); dS 0.625 log (1.9-fold); core loop kappa 0.236, descriptive | C | 3d scheme, 5d |
+| A412 | intensive care: shared rhythm against own noise, within organs | kappa -0.054 (-0.141 to 0.245); dS 0.625 log (1.9-fold); core loop kappa 0.236, descriptive; 45 % of the own noise is gene-level noise (A549) | C | S3 |
+| A549 | the same with gene-level noise taken out; COPD beside it | intensive care a -0.73 (-1.06 to -0.40), own noise -0.27 (-0.74 to 0.19): drive, damping or dilution not decidable; COPD a -0.45 (-0.81 to -0.09), own noise -0.06 (-0.60 to 0.47) | C (not decidable) | S3 |
+| A547, A550 | does the rhythm fade with days on the ventilator at the rate at which clocks re-align? | no: -0.032 per day (-0.089 to 0.009), clock alone -0.030 (-0.099 to 0.014), against -0.247; step on day 0 -0.41 and -0.69 | R (FAIL, decidable) | S5 |
 | A257 | 12 h behavioural shift: muscle clock shift and excursion (11 men) | shift 2.68 h (1.81-3.59), core 4.06 h (2.57-5.68); excursion 0.561 (0.486-0.661), core 0.376 (0.321-0.465); positive control rho 1.336 | R | 3e |
 | A261 | genome-wide rhythmic transcriptome after the shift | follows behaviour: 11.65 h, excursion ratio 0.854 | R | 3e |
 | A297 | removing the feeding rhythm, mouse liver | amplitude 0.724 (0.657-0.792) vs additive predictions 0.148 / 0.288; shift +1.575 h | R | 3f inset |
@@ -448,8 +487,8 @@ their own noise.** Size: full A4, 7 panels.
   shown with the reference slopes 0 (drive), 0.5 (damping) and 1 (readout scale) (A395).
 - c. Histogram. b_t of 109 rhythmic output-programme sets, with the clock's value marked (A407).
 - d. Scheme. A damped oscillator driven by the body's rhythm, drawn on the compass centre plane (shared rhythm against
-  own noise). Drive moves an organ along the shared-rhythm axis and damping along the diagonal. Arrows mark the
-  across-organ gradient and the intensive-care move (A412).
+  own noise). Drive moves an organ along the shared-rhythm axis and damping along the diagonal. An arrow marks the
+  across-organ gradient.
 - e. Compass pair. Human muscle clock before and after a 12 h behavioural shift (3 days):
   - the clock needle turns 2.7 h (core loop 4.1 h) and shortens to 0.56 (core 0.38);
   - the outputs' needle turns 11.6 h (A257, A261).
@@ -497,10 +536,25 @@ two limits are stated:
 - The human across-organ own-noise statement is untimed (A294b, D); the timed test is in the baboon (A395, C).
 - The frame is not replicated in the mouse.
 
-One connection to the tumour chapter needs a test, listed under §6: whether tumour stroma is quieter by a lost drive, as
-in intensive care, or by more own noise.
+Which cause lies behind a quieter clock was asked in three human states, with no answer at the sizes available: tumour stroma
+(A514), intensive care and COPD (A549). The text says "quieter" and names no cause.
 
 ### 4. Before birth, organ clocks take shape organ by organ
+
+**Why this section stays whole** (user, 2026-12-21). It is unexpected biology, and the worked example of how a reading climbs from
+"the clock genes covary" to "a clock runs", in steps that any reader can apply to their own untimed samples:
+1. a pattern beyond shuffled genes and shuffled peak times (gate of stage 1);
+2. beyond gene sets that respond to hormones and stress (specificity);
+3. replicated blind and in other laboratories;
+4. of the size that adult tissue shows at the same design, or a stated smaller size excluded (A240, A535);
+5. a turn, not a line (iota);
+6. not a mixture of cells;
+7. present without the genes that hormones move directly (PER1, PER2, NR1D1);
+8. what would settle it: samples with known times, or pre-mRNA running ahead (neither shown before birth: A328b, A338).
+
+The adrenal passes 1 to 6; on 7 its core loop keeps the pattern (A328) but not a measurable size (A535: not decided). The lung passes
+1, 2 and 4, and 7 is borderline (A269). The heart and kidney stop at 1. A state that hormones of mother or fetus impose on the clock genes stays the
+simplest alternative, and the text says so.
 
 **What we show.**
 - **Only stage 1 is read.** Fetal samples carry no sampling times, and the organs of one fetus are too few to estimate
@@ -544,6 +598,7 @@ in intensive care, or by more own noise.
 | A438 | cell composition explains the covariation | adrenal 0.592 to 0.584, core 0.803 to 0.806 (robust); liver 0.583 to 0.426, lost under broader models | C | 4e, S4 |
 | A516 | fetal liver under LR', composition removed | LR' p 0.0085 (marker PCs), 0.0080 (genome PCs), beyond both families; depends on the age model without composition removal (E) | R | 4b, S4 |
 | A502 | LR' against C in the fetal compartments | adrenal BH p 0.0010, lung 0.020 (both clock-shaped); liver C 0.030 vs LR' 0.063 (C only); heart and kidney neither | registered audit | 4b marker |
+| A535 | organised clock-plane variance against that of adult tissue | lung and adrenal: adult size; liver, kidney and heart: not shown at a size adult tissues always show at hospital hours | C | 4b |
 | A243 | pooled open cohorts: lung, liver, heart, kidney | lung 0.530 (Holm 0.026), liver 0.583 (Holm 0.025), heart 0.032 (n 72), kidney 0.017 (n 53) | R | 4b |
 | A240, A243 power | detection bounds of the negatives | heart: half the adult size excluded (pass 0.800 at 0.5); kidney: three quarters (0.995 at 0.75) | C (calibration) | 4b |
 | A237-A239 | organs of one fetus, gonad classes, prenatal brain; postnatal controls | prenatal FAIL, bounds 0.75-1 x adult; postnatal controls pass (heart 0.841, kidney 0.708, liver 0.714, forebrain 0.539, hindbrain 0.828) | C | 4b, S4 |
@@ -596,21 +651,25 @@ do not.** Size: 3/4 to full A4, 7 panels.
 
 **What we show.** The same compass reads every context, against the expectation of §3.
 - The systemic route is not seen. Chronic disease and ageing change nothing at stated limits; organ offsets stay
-  within about 0.4-0.8 h, and the metabolic organs (liver, adipose, muscle: the feeding-cue case) do not move in
-  diabetes (+0.02 h, -0.25 to 0.30; A235). Inflammatory bowel disease does not move the gut: 563 paired lesions keep
-  the patient's time within about half an hour (A479). Intensive care lowers the shared rhythm but keeps phase and
-  order: a systemic change of drive strength, not of timing.
+  within about 0.4-0.8 h, the metabolic organs (liver, adipose, muscle: the feeding-cue case) do not move in
+  diabetes (+0.02 h, -0.25 to 0.30; A235), and organs that rely more on feeding in mice do not lead in people (a graded lead above 0.53 h in
+  diabetes and 0.81 h in obesity is excluded; A543). Inflammatory bowel disease does not move the gut: 563 paired lesions keep
+  the patient's time within about half an hour (A479).
+- **COPD is the exception.** It lowers the clock's amplitude across the body and leaves the organs coupled and in phase. Reviews
+  expect organs that fall out of step; COPD shows organs that all turn down together.
 - Synchrony breaks locally, in psoriatic lesions (a local cue, visible at transcription). Inflamed gut and psoriatic
   skin are both inflamed barrier tissues: one runs about 1.5 h late, the other does not move, so the local break is
   specific to the lesion, not a general effect of inflammation.
-- Brain death is the one global break, in a non-physiological state.
+- Two non-physiological states show how far the system can be pushed: intensive care quiets the clocks at once and keeps their
+  order; brain death gives the organs a new order that the donors share.
 
 **Steady.** Chronic disease leaves organ clocks steady at stated limits:
 - **Coupling.**
   - T2D d* +0.019, within +-0.15 (A164, A202).
   - Five more conditions are within +-0.05 (A233).
-  - Obesity read +0.004 at first (A164). Once RIN is balanced, its equivalence is no longer decidable and it leans
-    towards lower coupling (A450).
+  - Obesity: +0.009 across the body (-0.064 to 0.082, within +-0.15; A546, fast deaths, ventilated donors and diabetes left out). The
+    lean of A450 (-0.195 in the metabolic organs with ventilated donors in) shrinks to -0.045. Skeletal muscle alone couples less
+    (-0.51, -0.85 to -0.17; below 95 % of gene sets; registered as descriptive).
 - **Organ offsets.** T2D +0.02 h, obesity +0.20 h, which excludes the multi-hour advance of high-fat-fed mice (A235);
   upper bounds 0.4-0.8 h (A380).
 - **Arrangement.** Upper bounds 0.22-0.53, against 0.621 in brain death (A379).
@@ -628,20 +687,41 @@ do not.** Size: 3/4 to full A4, 7 panels.
   - Limits: the Crohn's stem coupling primary rests on an ileum host that is not clock-specific; the TAURUS fibroblast
     offset stays undecided (95 % interval to -1.03 h); the IBD rectum keeps its words under LR' (A511).
 - **Other cell atlases.** The scan calls no primary change in heart and liver atlases either (A479, descriptive).
-- **The obesity lean.** After RIN rematching, d* is -0.122 (-0.209 to -0.036). The equivalence is not decidable
-  (A450), and the lean cannot be split into drive, own noise or offset (A455).
 
-**Quieter.** Compared here: ventilated donors with a living brain against fast deaths.
+**Quieter, in step: COPD, the systemic exception.** Compared here: sudden deaths with and without COPD (R, registered on seen data).
+- **Amplitude.** Against the recorded hour of death the clock keeps 0.82 of its amplitude (A545, p 0.002, Holm 0.004). The untimed clock-plane
+  variance falls too (-0.241 log, beyond both gene-set families), and so does the rhythm the organs share (-0.45 log, -0.81 to -0.09; A549,
+  largely the same donors).
+- **Similar across organs.** 0.81 of the organs lie below 0 (null 95th percentile 0.73), without excess differences between them (p 0.49). In
+  A549 15 of 16 organs are down; differences between organs of half a log unit would be found in 0.70 of the data sets only.
+- **In step.** Coupling is unchanged (within +-0.05; A233), and so are offsets (A380). Not explained by long-term steroid use (A545).
+- **Distance to the literature.** Reviews expect organs out of phase (`literature/chronic_disease_synthesis_2026-12-21.md`). What we find is one volume
+  knob turned down by about a fifth for the whole body.
+- **Cause: open.** Own noise is not known well enough to tell a weaker drive from a stronger damping or a weaker clock signal (A549), and the
+  donors' glucocorticoid and inflammatory states account for about a sixth (0.16, -0.04 to 0.46; A551, D).
+- Diabetes is quieter across organs too, but not in timed amplitude (A545), so it is not named.
+
+**Quieter, in order: intensive care, a non-physiological state.** Compared here: ventilated donors with a living brain against fast deaths.
 - **Volume.** Clock volume falls clock-specifically: Q* +0.404 on 14 genes and +0.457 on the core loop, beyond every
   matched set (A315, A335).
 - **The compass rerun** reads shared rhythm -0.634, "quieter (unbalanced: ischaemic time)". The caliper companion gives
   -0.609 but is not called at 45 donors per arm (A478).
+- **Coupling falls with it.** The organs' median coupling is 0.44 against 0.69 (A349), as it must when the shared rhythm shrinks. At a
+  common host spread nothing is left of the difference (d* -0.025, -0.080 to 0.029; A478 E1).
 - **Order.** The organ order stays recognisable (rho 0.690; A293).
-- **Mechanism.** The loss is a lost drive: shared rhythm about 1.9-fold lower, own noise unchanged (kappa -0.054; A412).
+- **Time course.** The loss is there from the first day on the ventilator (step -0.41 log, or -0.69 for the clock alone) and does not deepen
+  over the next two weeks (A547, A550). Clocks that only lost their daily cues would fade over one to two weeks.
+- **Cause: open.** The glucocorticoid and inflammatory states that go with a quieter clock in sudden deaths predict a sixth of the loss
+  (0.16, -0.03 to 0.33; A551). Weaker drive, stronger damping and weaker signal are not told apart (A549). Sedation, catecholamines, light,
+  continuous feeding and temperature control all start at admission and are not recorded.
 
 **Reordered.** Compared here: brain-dead donors against ventilated donors with a living brain.
+- **What comes first.** The organs of brain-dead donors share a clock, and its order is new. The registered test shows it (A317), and the
+  compass reads the same on its own, without being told what to look for (A478 E6: D_rho 0.810, p 0.065, descriptive).
 - **Volume.** Brain-dead donors' organs keep a shared clock of the same volume (equivalence within +-0.357; A315, A335).
 - **Order.** It is a different order: D_rho 0.621, above every matched and responsive set (A317).
+- **What stays descriptive.** Pair phases of ventilated donors are pressed towards 0 or 12 h (A109), as a state along one axis would do
+  too. This stretching is shown, not tested. That such a common axis cannot make the new order by itself is tested (A377).
 - **Robustness.**
   - It holds on the core loop (0.465) and after adjustment for ischaemic time and RNA quality (0.584; A318, A336).
   - It is not carried by one tissue (E).
@@ -671,11 +751,14 @@ do not.** Size: 3/4 to full A4, 7 panels.
     (A460 stage 1), so the core loop is "late under a shared skin profile (0.7-1.0 h), fragile to the lesion's own
     measured profile".
 - **Other lesions keep time.** Chronic lesions of periodontitis, osteoarthritis and carotid plaque keep their person's
-  time (+0.01 h, MDE 0.69 h; A254).
+  time (+0.01 h, MDE 0.69 h; A254). So do seven other chronic skin diseases, pooled over 13 series (-0.01 h, -0.37 to 0.35), among them
+  hidradenitis, an IL-17-driven lesion like psoriasis: psoriasis runs 1.3 h later than it (A542).
+- **Treatment.** In patients who clear, a delay of half the psoriatic one is excluded at week 12 (+0.24 h, -0.07 to 0.58 on the core loop); in
+  non-responders it stays (-1.00 h). The contrast between the two is not decidable at this size (A541).
 
-**In one sentence.** Synchrony holds in chronic disease, ageing and inflammatory bowel disease (steady) and in intensive care (quieter, order
-kept), breaks locally in psoriatic lesions (shifted), and breaks globally only after brain death (reordered). Tumour
-stroma (§6) joins "quieter, phase kept".
+**In one sentence.** Synchrony holds in chronic disease, ageing and inflammatory bowel disease (steady), except that COPD turns the
+whole body's clocks down in step (quieter), and breaks locally in psoriatic lesions (shifted). In non-physiological states it is quieted
+(intensive care) or given a new order (brain death). Tumour stroma (§6) joins "quieter, phase kept".
 
 **Evidence.**
 
@@ -687,6 +770,10 @@ stroma (§6) joins "quieter, phase kept".
 | A379 | arrangement change against the brain-death margin | upper 90 % bounds 0.22-0.53 vs 0.621 (H379.2 PASS x7) | C | 5a |
 | A380 | organ movement in hours | upper bounds 0.4-0.8 h (depression detection limit 1.6 h) | R | 5a |
 | A382 | clock volume in chronic disease | loss beyond 10 % excluded in 5 of 7 (T2D 0.979, ischaemic heart disease 0.968); COPD and depression not excluded | C | 5a |
+| A545 | body-wide dampening in chronic disease, sudden deaths | COPD Q -0.241 (Holm 0.04995), timed amplitude ratio 0.82 (Holm 0.004), no excess organ differences (p 0.49), not steroid users; T2D Q -0.194, timed +0.122 (p 0.73); four others not decided | R (registered on seen data) | 5a, 5c |
+| A549 | COPD: shared rhythm and own noise by maximum likelihood | shared -0.45 (-0.81 to -0.09), p 0.003; own noise not decidable; 15 of 16 organs down | R / D | S5 |
+| A543 | do organs that rely more on feeding lead in T2D and obesity? | no (FAIL): -0.24 h (-1.01 to 0.53), -0.42 h (-1.66 to 0.81); no equivalence | C | 5a |
+| A546 | obesity: coupling in sudden deaths without diabetes | body-wide +0.009 (-0.064 to 0.082), metabolic organs -0.045 (-0.165 to 0.076); skeletal muscle -0.51 (-0.85 to -0.17), descriptive | C / D | 5a, S5 |
 | A306 | gain and departure of the diseased organ against companion organs | factors of about 1.3-1.5 excluded (5 powered readouts) | R | S5 |
 | A450, A455 | every chronic-disease and age verdict with RIN balanced; split of the obesity lean | every verdict stands except obesity in the metabolic organs: equivalence no longer decidable, d* -0.122 (-0.209 to -0.036), a lean towards lower coupling; the split into drive, own noise or offset is not decidable (A455) | R / D | 5a (obesity row), S5 |
 | A373 | ageing: clock and output volume after death-type matching | 1.038 (0.995-1.083), core 1.051, outputs 1.030 | C | 5b |
@@ -696,7 +783,9 @@ stroma (§6) joins "quieter, phase kept".
 | A165, A167, A230 | single-cell disease rows (stromal-vascular), liver fibrosis, inflamed gut | nothing detected at MDE of about 1-1.5 h (phase) and d* 0.29-0.43 | C / R | S5 |
 | A315, A335 | intensive care: clock volume against fast deaths (matched gene sets; core; age and sex matched) | Q* +0.404 / +0.457 (core), above all matched sets; matched +0.389 / +0.459 | R | 5c |
 | A478 E1 | the same in compass (paper mode), with the caliper companion | shared rhythm -0.634 [-0.981, -0.287], Holm 0.004, "quieter (unbalanced: ischaemic time)"; caliper -0.609 [-1.086, -0.133], not called (45 per arm) | consistency check | 5c |
-| A412 | intensive care: shared rhythm against own noise | kappa -0.054 (-0.141 to 0.245), shared rhythm 1.9-fold lower | C | 5d |
+| A547, A550 | intensive care: does the loss grow with days on the ventilator? | no: total -0.032 per day (-0.089 to 0.009), clock alone -0.030 (-0.099 to 0.014), against -0.247 for clocks without cues; there on day 0 (-0.41; -0.69) | R (FAIL, decidable) | 5d |
+| A551 | do the donors' glucocorticoid and inflammatory states predict the loss? | share 0.16 (-0.03 to 0.33) in intensive care, 0.16 (-0.04 to 0.46) in COPD (D) | R | S5 |
+| A412, A549 | intensive care: shared rhythm against own noise | A412: kappa -0.054, with gene-level noise inside the own noise; A549 without it: own noise -0.27 (-0.74 to 0.19) against -0.73 (-1.06 to -0.40): cause not decidable | C (A549 not decidable) | S5 |
 | A293 H293.2, A374 | order in ventilated donors with a living brain | rho 0.690 (matched q95 0.108, responsive q95 0.318); organs moved at most 1.8 h | R | 5e |
 | A109 H109.1, A349 | shared state of ventilated donors; detection limits; descriptive moves | still clock-shaped (excess 0.310 vs fast 0.469); a single-organ shift is detectable only at 6-7 h; the loss is largest in the loudest organs (D) | C / D | S5 |
 | A418 | outputs in intensive care | outputs gain shared rhythm (set dS -0.56 against the clock's +0.63; gate failed) | D | S5 |
@@ -718,12 +807,15 @@ stroma (§6) joins "quieter, phase kept".
 | A460 stage 2 | robustness of the delay to the lesion's amplitude profile | 14 genes robust (59 of 59 profiles); core holds under every peripheral profile; FRAGILE by the registered rule (brain, blood, testis profiles); not downgraded (user decision, 2026-12-03) | R, with the user's decision | S5 |
 | A345 | delay in pre-mRNA | -2.44 h (-4.35 to -1.05); equality with the mRNA delay not shown | R | S5 |
 | A308 | the delay against the lesion-wide rotation of random genes | q 0.016 | E (rule set after A183) | Methods |
+| A542 | seven other chronic skin diseases, 13 series, 191 pairs | pooled core -0.012 h (-0.367 to 0.352); psoriasis minus hidradenitis -1.317 h (-1.989 to -0.819) | C / R | 5h |
+| A541 | does the delay clear with the plaques? (105 patients, week 12) | responders +0.235 h (-0.066 to 0.576), non-responders -1.000 h; contrast not decidable (MDE 1.92 h) | C (not decidable) / D | S5 |
 | A254 | other chronic lesions against the person's own tissue | +0.014 h (null SD 0.275, MDE 0.686, 184 persons); clock variance ratio 0.66, at the line | C | 5h |
 | A115, A160 | uninvolved psoriatic skin against healthy skin; keratinocytes | uninvolved skin runs late (-1.81 h, D); keratinocytes not resolved (MDE > 1.7 h) | D | S5 |
 | A487 (deviation 2), E6s | do the lesion's outputs follow the lesion clock? | partial (Delta +2.49 h excludes the lesion clock, beyond body time); clock-target genes follow the lesion clock, epidermal high-amplitude genes keep body time | R / E | S5 |
 
 **Figure 5. Systemic disease keeps internal synchrony and psoriatic lesions break it locally: steady in chronic disease,
-ageing and inflamed gut, quieter but in order in intensive care, shifted in psoriatic lesions, reordered only after brain death.** Size: full A4, 8 panels.
+ageing and inflamed gut, quieter in step in COPD, shifted in psoriatic lesions; intensive care and brain death, two non-physiological states,
+quieten and reorder the organs.** Size: full A4, 8 panels.
 - a. Multi-axis forest plot. Chronic conditions (T2D, obesity, hypertension, ischaemic heart disease, COPD, depression,
   smoking), each with its equivalence margin, on four axes (A164, A233, A235, A379, A380, A382):
   - coupling d*, with obesity shown after RIN rematching (A450);
@@ -732,10 +824,10 @@ ageing and inflamed gut, quieter but in order in intensive care, shifted in psor
   - volume ratio.
 - b. Forest plot. Ageing (old against young) and sex: volume ratio (clock, core, outputs) with a +-10 % band; coupling and
   offset bounds (A373, A231, A208).
-- c. Dot plot over gene-set distributions. Intensive-care volume change Q*, clock against matched and responsive sets,
-  on 14 genes and the core loop. The compass estimate is shown with its caliper companion (A315, A335, A478).
-- d. Compass centre plane. Each of 12 tissues moves from fast deaths to ventilated donors (log shared rhythm against log
-  own noise). The arrows fall along the shared-rhythm axis (A412, kappa -0.054).
+- c. COPD, the exception. Left: the clock's amplitude against the recorded hour of death with and without COPD (ratio 0.82), and the change in every
+  organ, all on one side. Right: coupling and offsets unchanged (A545, A233, A380).
+- d. Line plot. Intensive care: the shared clock variance against days on the ventilator, with sudden deaths at the left edge and the line that
+  clocks without daily cues would follow (A547, A550). Inset: volume change Q* against matched and responsive sets (A315, A335).
 - e. Scatterplots. Organ-pair phases in fast deaths against ventilated donors with a living brain (rho 0.690), and
   against brain-dead donors (A293, A317).
 - f. Dot plot over gene-set distributions. Brain-death arrangement change D_rho on 14 genes, the core loop and adjusted
@@ -756,6 +848,8 @@ ageing and inflamed gut, quieter but in order in intensive care, shifted in psor
   - Ventilator-time tertiles (A315, A132).
   - Alignment to the hour of death (A314).
   - Slow deaths keep the arrangement without alignment to the hour of death (A293 H293.1, rho 0.784; A109c).
+  - What the glucocorticoid and inflammatory states predict (A551); own noise and shared rhythm without gene-level noise, beside COPD
+    (A412, A549).
 - **Brain death.**
   - Intubation timing (A457c).
   - Robustness (A318, A325, A327, A377; leave-one-tissue-out, E).
@@ -764,7 +858,8 @@ ageing and inflamed gut, quieter but in order in intensive care, shifted in psor
   - The compass reading (A478 E6).
 - **Chronic disease.**
   - Gain and departure (A306).
-  - The obesity lean (A450, A455).
+  - Obesity: the lean of A450 / A455 and its disappearance once ventilated donors leave (A546); skeletal muscle (D).
+  - COPD without steroid users, diabetes beside it (A545); offsets against feeding reliance (A543).
   - The A479 forest of every design: Crohn's, TAURUS, heart, MASLD; heart endothelial loudness in myocarditis is
     "undecided" under LR' (A511; was "louder", marked "unbalanced: age").
   - Single-cell disease rows (A165, A167, A230).
@@ -849,7 +944,7 @@ The rest of §5 needs no new test.
 
 **Connections.**
 - The class order is the healthy one (§2).
-- "Quieter, phase kept" is the intensive-care pattern (§5). Whether it is a lost drive, as there, is open (test 1).
+- "Quieter, phase kept" is also the pattern of COPD and of intensive care (§5). In none of them is the cause decidable (A514, A549).
 - Glucocorticoid state appears in three places with three meanings:
   - an agonal glucocorticoid state goes with a quieter shared clock at death (§2);
   - a weaker programme runs across the tumour bed (here);
@@ -925,7 +1020,7 @@ phase at lower volume in a bed with a weaker glucocorticoid signal.** Size: full
 1. **Quieter by drive or by noise.**
    - Design: split tumour against normal fibroblasts into shared rhythm and own noise, as A412 did for intensive care,
      on the A387 data with the K11 gene sets.
-   - Reading: a lost drive (as in intensive care) if own noise is unchanged, a damaged clock ("noisier") if own noise
+   - Reading: a weaker drive if own noise is unchanged, a damaged clock ("noisier") if own noise
      rises.
    - This links §6 to §3 and §5 and is the one missing piece of the "quieter" claim.
    - **Not decidable (A514 power note):** 57 paired patients, volume MDE 0.84 against 0.446 needed. "Quieter" rests on
@@ -1036,17 +1131,24 @@ The lung de-duplication erratum is already applied: post-erratum A441 and A447 v
 - **Open:** whether a clonal property, a cue specific to cancer cells, or a tumour-specific phase of entrainment sets the
   remaining two thirds.
 
-*Running clock or fixed state: most simply a running clock, not proven* (literature; A532 supplement):
-- **Capacity.** Most malignant lines oscillate in culture after synchronisation: of 28 human cancer lines with published
-  reporter or time-course calls, 13 rhythmic, 9 weak or damped, 4 arrhythmic, 2 conflicting (A536 compilation; Nat Commun
-  2024 15:7205 and others); arrhythmic lines tend to be high-grade or MYC-driven (Lellupitiyage Don 2019; Altman 2015).
-- **In tumours.** The cancer cells' state is clock-shaped with both axes, drives the outputs (A488, A491) and follows the
-  patient's time by about a third (A537). In CCLE lines, pre-mRNA leads mature RNA beyond companions (split lead 0.61 h,
-  0.43-0.80; GTEx skin positive control 2.04 h; A532, descriptive, suggestive).
-- **Wording.** "Most malignant cells keep a functional oscillator in culture; in tumours their clock-shaped, partly
-  host-following state, which their outputs follow, is most simply read as a running clock loosely entrained to the
-  patient, at a phase specific to each tumour. Snapshot data cannot prove that it runs." Our own CCLE calibration is not
-  used (A536: 3 arrhythmic lines).
+*A running clock* (user, 2026-12-21; four lines of evidence, none of them a recording of our own):
+- **Cultured lines keep the state without a patient.** In 1,175 cancer lines harvested at unrelated times, clock genes covary in the clock's
+  phase relations beyond both gene-set families (C 0.337), whatever their proliferation, depth, growth or medium (A529, D: the power rule was not
+  met). Tumour context does not make the state.
+- **Fibroblasts show the same.** Cultured fibroblast lines, whose clocks are known to run, give the same signature, only stronger (C 0.779, as in
+  tumour fibroblasts, 0.806).
+- **Pre-mRNA runs ahead** of mature mRNA in the lines (0.61 h, 0.43 to 0.80), as only a turning state makes it; the skin control gives 2.04 h
+  (A532, D). A state that stands still gives such a lead in 10-14 % of simulations.
+- **Most tumour lines cycle when recorded.** With Bmal1 and Per2 reporters, clock strength varies widely between tumour lines, as between
+  non-malignant ones (Ector et al., *Nature Communications* 2024;15:7205; 19 lines, most of them triple-negative breast cancer, in *Molecular
+  Systems Biology* 2025, doi 10.1038/s44320-025-00092-7). Of 28 human cancer lines with published calls, 13 are rhythmic, 9 weak or damped, 4
+  arrhythmic, 2 conflicting (A536 compilation); arrhythmic ones tend to be high-grade or MYC-driven (Lellupitiyage Don 2019; Altman 2015).
+- **In tumours** the state has both axes, drives the outputs (A488, A491) and follows the patient's time by about a third (A537).
+- **What is left open, and said so.** The lines' state lies mostly along one axis (post hoc). Lines set to one phase by handling and harvested at
+  a similar time after it would look like this; so would a graded state that stands still (A529 erratum). Copy number of the clock genes shifts
+  the outputs a little, but does not place lines along that axis (A531). A snapshot cannot prove that a clock runs.
+- **Wording.** "Cancer cells keep a clock of their own: cultured lines and fibroblasts show the same state, their pre-mRNA runs ahead, and most
+  tumour lines cycle when recorded. In the patient it is loosely entrained, at a phase specific to each tumour."
 
 *Bulk clock scores and the literature* (A207; post hoc note 2026-12-21; A539 / A540 simulation):
 - **Disrupted is not uncoupled.** In TCGA, clock co-expression is disrupted in tumours (ΔCCD 0.890, replicating Shilts
@@ -1129,6 +1231,9 @@ Notes on Table 7.1:
 | A522 | classes rank bulk pairing at equal purity | partial rho 0.26 (H522.1 FAIL, 9 cancers) | R | S7 |
 | A525 | ESCA bulk pairing tension | ESCA minus STAD excess +0.15 (-0.18 to +0.44): within precision; bulk adenocarcinoma, single-cell squamous | R | S7 |
 | A410, A411, A444, A495 | proliferation, lineage retention, division history; hypoxia, mTORC1, Wnt | none sets coupling (all FAIL with power) | C | S7 |
+| A529 | cancer cell lines without a patient: do their clock genes covary as a clock's do? | pooled C 0.337 over 1,175 lines, p 0.0001, matched q95 0.023, responsive q95 0.013; fibroblast lines 0.779; mostly one axis (E) | D (power rule not met) | 7 (panel for the user to place), S7 |
+| A532 | pre-mRNA lead in the lines | 0.61 h (0.43 to 0.80); skin control 2.04 h (1.77 to 2.35); static states pass in 10-14 % of simulations | D | S7 |
+| A531 | clock-gene copy number and the clock's outputs in 1,138 lines | activators raise (0.665), repressors lower (-0.678) the E-box and RORE outputs beyond arm-matched genes; lines do not move along the A529 axis | C | S7 |
 | A446, A490, A499 | running clock or one axis; roundness; isotropy | not decided | D | S7 |
 | A488 | outputs follow the cancer cells' own clock against the patient's | own 0.250 (q95 0.111), phase -0.07 h; host 0.253 (q95 0.231); own given host 0.203 | C | S7 |
 | A491 | outputs of the healthy cell of origin (learned in the Census atlas, 5 organs) follow the cancer cells' own clock (6 cancers, 161 patients) | own given host 0.180 (matched q95 0.168), phase -0.88 h; host given own within companions; narrow (96th percentile), per-cancer phases spread | C | S7 |
@@ -1176,7 +1281,8 @@ Size: full A4, 7 panels.
 - **Coherence.**
   - Host-residual check (A441).
   - Amplitude-profile robustness (A460 stage 3).
-  - Running clock not decided (A446, A490, A499).
+  - A running clock: cell lines and fibroblasts (A529), the pre-mRNA lead (A532), copy number (A531); tumours alone do not decide it (A446,
+    A490, A499).
   - Bulk coherence across types (A448, E).
 - **Nulls.** A410, A411, A444, A495.
 - **Outputs: what the local clock controls.**
@@ -1249,17 +1355,21 @@ places health, development and disease on the same few axes:
 - **Steady.** Diabetes, hypertension, ischaemic heart disease, smoking and ageing leave coupling, phase, arrangement and
   volume steady within about an hour and 10 %. Inflamed gut keeps the patient's time within about half an hour across
   563 paired lesions, in living biopsies, which answers the post-mortem objection to the GTEx negatives. Diabetes and ageing are among the conditions mice predict to
-  desynchronise organs. Obesity keeps phase, arrangement and volume, but its coupling leans lower and is not decidable.
-  A compass scan of gut, heart and liver cell atlases calls no change.
-- **Quieter, in order.** Intensive care lowers clock volume by removing drive: the shared rhythm falls about twofold,
-  the organs' own noise stays, and their order is kept. Volume is a separate axis from synchrony.
+  desynchronise organs. Obesity leaves coupling, phase, arrangement and volume unchanged across the body; only skeletal muscle couples less
+  (descriptive). A compass scan of gut, heart and liver cell atlases calls no change.
+- **Quieter, in step: COPD.** The one chronic disease in which we find a change of the whole body. Its clocks keep about four fifths of their
+  amplitude, in the lung and in distant organs, and stay coupled and in phase. That is a change of volume, not the organs out of phase that
+  reviews expect. Low oxygen, inflammation and little daily activity are candidates; the two states we could test, glucocorticoid and
+  inflammatory, account for about a sixth.
+- **Non-physiological states.** Intensive care quiets the clocks at once (the variance of the shared rhythm falls to about half), without further
+  loss over two weeks and without changing their order. It shows that the human system can be turned down within a day, and that organs stay in order when it is.
 - **Local breaks.**
   - Psoriatic lesions run about 1.5 h behind the patient's uninvolved skin, more than atopic lesions. This holds in nine of nine series, in
     held-out series and in a blind cohort, unlike atopic and other chronic lesions.
   - Cancer cells share less with the patient than the stroma beside them, in every cancer read; in oesophageal cancer
     they keep a clock of their own, detached from the patient's time.
-- **One global break.** Brain-dead donors' organs keep a shared clock of unchanged volume in a different order. The
-  difference was found post hoc and has been re-tested in registered amendments since.
+- **A new order after brain death.** Brain-dead donors' organs share a clock of unchanged volume in an order of its own. It was first seen
+  post hoc and has been re-tested in registered amendments since; the compass finds it without being told to look.
 
 **Tumours.**
 - **The whole tumour keeps the patient's time.**
@@ -1282,11 +1392,12 @@ places health, development and disease on the same few axes:
 
 **Why desynchrony is local.** In health, organs behave as damped oscillators driven by systemic cues, differing in how
 strongly the drive reaches them. Disease could therefore desynchronise organs systemically, by changing a cue that
-organs rely on to different degrees, or locally. The data show the local route only. Chronic disease leaves organ
+organs rely on to different degrees, or locally. For timing, the data show the local route only. Chronic disease leaves organ
 offsets within about 0.4-0.8 h, including the metabolic organs in diabetes (liver, adipose, muscle: +0.02 h), the
-feeding-cue case; their small lead over companion tissues (+0.46 h, p 0.069) is not significant. Either the cues barely
-change, or they change in ways that keep the organs in step. Each manifestation points to a mechanism:
-- a lost drive lowers the shared rhythm at the same own noise ("quieter"): this is what intensive care shows;
+feeding-cue case; organs that rely more on feeding do not lead (a graded lead above half an hour in diabetes is excluded; A543). Either the cues
+barely change, or they change in ways that keep the organs in step, as in COPD. Each manifestation points to a mechanism:
+- a quieter rhythm can come from a weaker drive, a stronger damping or fewer clock-bearing cells. They differ in what happens to the organ's own
+  noise, which is not known well enough in COPD, intensive care or tumour stroma (A549, A514);
 - a damaged clock would raise own noise ("noisier"): no context tested showed this;
 - conflicting drives cost amplitude and move phase only part of the way, as after the behavioural shift;
 - a local cue moves one tissue ("shifted"): psoriatic lesions, where the delay is already visible in pre-mRNA, i.e. at
@@ -1299,12 +1410,16 @@ models that desynchronise organs, such as high-fat feeding, may impose such a co
 disease, at our limits, does not. This is a hypothesis, not a result. It reads the mouse-human difference as one of
 the disturbance, not of the circadian system.
 
-In the systemic states we read, disease changed at most how loudly every tissue hears the drive (intensive care); only
+In the systemic diseases we read, disease changed at most how loud every tissue's clock is (COPD); only
 a local cue or a cell that stops following moved a tissue out of step. The two routes come from the frame and were
-stated after part of the disease data were seen. Test 3 (tumour stroma, drive against own noise) is the first
-registered check of the frame in disease.
+stated after part of the disease data were seen.
 
-Brain death is the exception that changes order without changing volume. Its cause is left open: the state of the
+**What intensive care says about the frame.** Clocks that merely lose their daily cues should fade with the time constant at which they
+re-align after a shift, one to two weeks. In ventilated donors the loss is complete within about a day and stays (A547, A550), and the
+donors' steroid and inflammatory states do not predict it (A551). The frame describes how organs differ in steady state; what quiets the clocks
+of a critically ill person acts on them directly, and is open.
+
+Brain death changes order without changing volume. Its cause is left open: the state of the
 central clock cannot be known in these donors, and donor management confounds it.
 
 **Tumours as natural dissociations: what a local clock controls.**
@@ -1384,7 +1499,7 @@ before scoring.
 |---|---|---|---|---|
 | 1 | Full compass reruns of the 7 runs whose anchor set changes under LR' (A510); detection bounds and iota recomputed under LR' | §1, §5 | the compass words for intensive care (E1 timed) and brain death (E6), colon and heart atlases, IBD rectum | Figure 5 (blocking); an audit rerun, not a hypothesis; **done (A511): no word changes** |
 | 2 | Registered per-cancer classification: purified cancer cells, LR', half-sample shape interval, pooled reading across cohorts ("detached (pooled)") | §7 | done (A513): ESCA detached, STAD and LUAD unresolved, PAAD coupled | Figure 7a-b (blocking for class words in the main text) |
-| 3 | Tumour against normal fibroblasts split into shared rhythm and own noise (A412 design, K11 gene sets) | §6 | whether tumour stroma is quieter by a lost drive (as intensive care) or noisier | the link between §6 and §3 / §5 (recommended); **not decidable (A514)** |
+| 3 | Tumour against normal fibroblasts split into shared rhythm and own noise (A412 design, K11 gene sets) | §6 | whether tumour stroma is quieter by a weaker drive or noisier | the link between §6 and §3 / §5 (recommended); **not decidable (A514)** |
 | 4 | Fibroblast glucocorticoid-target deficit against fibroblast loudness ratio, across patients and cancer types | §6 | whether the weaker signal goes with the quieter stroma | the glucocorticoid paragraph (recommended); **not decidable (A515)** |
 | 5 | Why the signal is weaker: HSD11B2 / HSD11B1 by compartment, the deficit against perfusion proxies (hypoxia, abnormal endothelium), NR3C1 | §6 | delivery (vasculature) against local inactivation against receptor | needed only if a mechanism is named; **not run (no mechanism named)** |
 | 6 | Classes predict bulk pairing at equal purity (with the 4 blind additions); within-cancer purity forward model | §7 | done: no rank (A522 FAIL); ESCA tension within precision (A525) | recommended |
@@ -1401,7 +1516,8 @@ before scoring.
 
 ## Decisions for the user and the PI
 
-1. **"Desynchrony"**: the title adopts the PI's phase-only sense (COMPASS_STRUCTURE D1); confirm with the PI.
+1. **"Desynchrony"**: every manifestation of the compass (user, 2026-12-21), in place of the PI's phase-only sense (COMPASS_STRUCTURE D1);
+   confirm with the PI.
 2. **Title**: "Circadian desynchrony in human disease is local, not systemic" (user, 2026-12-18); PI to confirm.
 3. **Brain death**: which reading leads, A317 (registered, PASS) or compass E6 (p 0.065, descriptive). Both are shown
    (A475 decision 3). Open questions Q41 and Q43 cover brain-death and fetal wording.
@@ -1411,6 +1527,9 @@ before scoring.
 6. **A488 (outputs)**: supplement (A523: PC-robust, not replicated in independent breast patients).
 7. **PI question Q24**: the A498 patient-level axis, cell state against hospital-hours anisotropy.
 8. **The fetal liver in the abstract**: added (user, 2026-12-19; A516 PASS).
+9. **The proposed summary of 2026-12-22** (150 words): intensive care leaves the abstract, COPD is the named exception. For the user.
+10. **Cancer cells' clock as a running clock**: the user counts the cell lines, the pre-mRNA lead and the published recordings as enough for
+    "a clock of their own"; the open alternative is stated in §7. PI to confirm (Q46).
 
 ---
 
