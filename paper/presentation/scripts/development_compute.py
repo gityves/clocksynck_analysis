@@ -23,7 +23,7 @@ import pandas as pd  # noqa: E402
 
 import lib_a309 as M  # noqa: E402
 import score_a307 as H  # noqa: E402
-from clocksync.decompose import signed_coherence  # noqa: E402
+from clocksync.extra.decompose import signed_coherence  # noqa: E402
 from common import development as dev  # noqa: E402
 
 OUT = PAPER / "presentation" / "output" / "development"

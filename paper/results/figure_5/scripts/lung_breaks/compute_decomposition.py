@@ -6,7 +6,7 @@ Pre-registered as A98 (2026-10-18; docs/PLAN_internal_desync.md (archive), metho
 lung:fibroblast), Parkinson DMV Braak LB 5-6 vs 0 (brain:DMV_neuron_other; DMV oligodendrocyte, astrocyte, microglia),
 T2D islets (islet:beta; alpha, stellate), atopic-dermatitis skin (skin:T; skin:fibroblast), with the A17 data, labels and
 learned anchors. Per class and group, on the pooled anchored host: relative amplitude |z|, own noise psi, coupling
-(`Dataset.fit`), log plane and log off-plane variance and gene coherence (`clocksync.decompose.components`, floored at
+(`Dataset.fit`), log plane and log off-plane variance and gene coherence (`clocksync.extra.decompose.components`, floored at
 log 1e-9), their unfloored plane and off-plane variances, clock-shaped share (plane / total variance of the
 Poisson-corrected gene covariance) and alignment (|Poisson-corrected complex correlation| of the class state with the
 mean state of the other anchors, `stats.ccorr`; undefined when a corrected variance is <= 0). Estimand: case minus
@@ -32,7 +32,7 @@ from joblib import Parallel, delayed  # noqa: E402
 
 import clocksync as cs  # noqa: E402
 from clocksync.config import limit_threads  # noqa: E402
-from clocksync.decompose import components, logfrac  # noqa: E402
+from clocksync.extra.decompose import components, logfrac  # noqa: E402
 from common import cli  # noqa: E402
 from common.paths import out_dir  # noqa: E402
 

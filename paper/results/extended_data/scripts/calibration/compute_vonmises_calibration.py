@@ -1,7 +1,7 @@
 """V11: calibration of the von Mises moment model of per-cell clock amplitude and synchrony, by simulation at human depths.
 
 Post hoc (2026-10-08, legacy V11; no amendment). Estimand: per-cell amplitude lam, synchrony R = I1(kappa) / I0(kappa), within-group
-dispersion D = lam^2 (1 - R^2) and rho = lam R recovered from simulated single-cell counts (`clocksync.cells.vonmises.simulate`,
+dispersion D = lam^2 (1 - R^2) and rho = lam R recovered from simulated single-cell counts (`clocksync.extra.cells.vonmises.simulate`,
 `group_stats`, `solve`). Gene baselines: mean clock-gene fractions of the tumour T/NK pseudobulks of the single-cell cancer cohorts
 (`cancer_sc`); waveform: global GTEx (c_g = A_g e^{-i psi_g}); group phases uniform over 08-18 h. Grid: lam in {1.5, 3}, concentration
 kappa in {0.5, 2, 8} (R = 0.24, 0.70, 0.93), clock UMI per cell in {2.4 (T/NK), 8 (fibroblast)}, metacells of m in {1, 10} random cells
@@ -29,7 +29,7 @@ import pandas as pd  # noqa: E402
 from scipy import special  # noqa: E402
 
 import clocksync as cs  # noqa: E402
-from clocksync.cells import dispersion, vonmises  # noqa: E402
+from clocksync.extra.cells import dispersion, vonmises  # noqa: E402
 from common import cli, data  # noqa: E402
 from common.paths import out_dir  # noqa: E402
 

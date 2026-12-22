@@ -30,7 +30,7 @@ from joblib import Parallel, delayed  # noqa: E402
 from scipy import optimize, special  # noqa: E402
 
 import clocksync as cs  # noqa: E402
-from clocksync.cells import vonmises as VM  # noqa: E402
+from clocksync.extra.cells import vonmises as VM  # noqa: E402
 from clocksync.config import limit_threads  # noqa: E402
 from common import cli, data  # noqa: E402
 from common.anchors import TABLE, anchors  # noqa: E402

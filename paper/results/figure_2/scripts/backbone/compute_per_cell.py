@@ -3,7 +3,7 @@
 Pre-registered in docs/PLAN_internal_desync.md (archive) (A18, part 2; labelled exploratory there). For a target of the A17
 re-analysis (its table, labels, frozen learned anchors) and every compartment k and group g:
 - D: within-sample in-plane dispersion from the fraction-scale cross-gene moments of each (donor, k) group of >= 100 cells
-  (`clocksync.cells.vonmises.group_stats`), pooled with cells as weights, minus the mean of its value on 10 planes of
+  (`clocksync.extra.cells.vonmises.group_stats`), pooled with cells as weights, minus the mean of its value on 10 planes of
   permuted acrophases;
 - rho: the coherent per-sample amplitude, rho^2 = s / (1 - R_W^2), with s = z2 V the host-locked between-donor variance of
   the compartment's pseudobulk (= 2 psi c / (1 - c)) and R_W the window synchrony of the group's donors (0.738 for
@@ -40,7 +40,7 @@ from joblib import Parallel, delayed  # noqa: E402
 from scipy import optimize, special  # noqa: E402
 
 import clocksync as cs  # noqa: E402
-from clocksync.cells import vonmises as VM  # noqa: E402
+from clocksync.extra.cells import vonmises as VM  # noqa: E402
 from _shared import FOLDER_4, Target, frozen  # noqa: E402
 from clocksync.config import limit_threads  # noqa: E402
 from common import cli  # noqa: E402
@@ -121,7 +121,7 @@ def map_cells(dataset: str, cols=None) -> pd.DataFrame:
 
 def split_lr(D, rho, c, LA):
     """lambda, R with lambda R = rho and model D(lambda, kappa) = D; R -> 1 if D <= 0, nan if no rho (legacy
-    `x5_vm_human.split_lr`; `clocksync.cells.vonmises` has `solve` for D and |Gamma|^2 but no split given rho)."""
+    `x5_vm_human.split_lr`; `clocksync.extra.cells.vonmises` has `solve` for D and |Gamma|^2 but no split given rho)."""
     if not np.isfinite(rho) or rho <= 0:
         return np.nan, np.nan
     if D <= 0:

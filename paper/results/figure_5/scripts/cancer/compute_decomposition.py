@@ -1,7 +1,7 @@
 """A87: why is the tumour clock less observable? Amplitude x spread, off-plane variance, gene coherence, alignment.
 
 Pre-registered in docs/PLAN_internal_desync.md (archive) (A87; descriptive, no single primary). Components of the case against
-the paired reference (`clocksync.decompose`), unit bootstrap (1,000) 95 % intervals; a component contributes if its
+the paired reference (`clocksync.extra.decompose`), unit bootstrap (1,000) 95 % intervals; a component contributes if its
 interval excludes no change in the direction of loss (reading rule):
   d_log_plane  log Poisson-corrected clock-plane variance, case minus reference (amplitude x spread);
   d_log_off    log off-plane variance of the 14 centred clock genes;
@@ -57,7 +57,7 @@ def main(argv=None):
 
     pb, _ = sh.load_sc(args.subsample, args.seed)
     samples, host = single_cell_samples(pb)
-    s = cs.decompose(samples, unit="donor", condition="condition", levels=("normal", "malignant"), strata="stratum",
+    s = cs.extra.decompose(samples, unit="donor", condition="condition", levels=("normal", "malignant"), strata="stratum",
                      host=host, n_boot=n_boot, seed=seed)
     s = s.assign(patients=int(s.units.iloc[0]), studies=samples.study.nunique()).drop(columns="units")
     s.to_csv(out / "a87_single_cell.csv")
@@ -66,7 +66,7 @@ def main(argv=None):
     tc = sh.load_tcga(args.subsample, args.seed)
     rows = []
     for c in sh.CANCERS:
-        r = cs.decompose(tc[tc.cohort == c], unit="unit", condition="condition", levels=sh.LEVELS, n_boot=n_boot,
+        r = cs.extra.decompose(tc[tc.cohort == c], unit="unit", condition="condition", levels=sh.LEVELS, n_boot=n_boot,
                          seed=seed)
         r = r.rename(index={"alignment": "align_corr"}).assign(cancer=c, n=int(r.units.iloc[0])).drop(columns="units")
         rows.append(r)

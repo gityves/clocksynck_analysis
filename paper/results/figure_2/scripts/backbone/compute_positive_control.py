@@ -27,7 +27,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 
 import clocksync as cs  # noqa: E402
-from clocksync.cells import vonmises as VM  # noqa: E402
+from clocksync.extra.cells import vonmises as VM  # noqa: E402
 from common import cli, data  # noqa: E402
 from common.paths import out_dir  # noqa: E402
 

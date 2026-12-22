@@ -33,7 +33,7 @@ from scipy.stats import norm  # noqa: E402
 from statsmodels.duration.hazard_regression import PHReg  # noqa: E402
 
 import clocksync as cs  # noqa: E402
-from clocksync.decompose import components  # noqa: E402
+from clocksync.extra.decompose import components  # noqa: E402
 from common import cli  # noqa: E402
 from common.paths import out_dir  # noqa: E402
 

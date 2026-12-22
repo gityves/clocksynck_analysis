@@ -16,7 +16,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[4]))
 import clocksync as cs  # noqa: E402
-from clocksync.decompose import logfrac  # noqa: E402
+from clocksync.extra.decompose import logfrac  # noqa: E402
 from common import data  # noqa: E402
 from common.paths import DATA, PSEUDOBULK  # noqa: E402
 

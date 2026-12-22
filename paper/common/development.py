@@ -6,7 +6,7 @@ covariates) has been removed gene by gene within each compartment, and each is r
 expression-matched and on responsive pseudo-clock gene sets (`clocksync.paired.pseudo_waveforms`).
 
 - L1, `coherence`: signed clock-gene coherence C across the individuals of one compartment
-  (`clocksync.decompose.signed_coherence`: per-sample offset fitted out, sign kept, so that a shift common to the
+  (`clocksync.extra.decompose.signed_coherence`: per-sample offset fitted out, sign kept, so that a shift common to the
   clock genes is not read as a clock), against per-gene permutations of the residuals. The unsigned R of
   `decompose.components` (the A189 statistic) is reported beside it.
 - L2, `shared`: `Dataset.gate` across the compartments of an individual (free host); a `stratum` column centres the
@@ -25,7 +25,7 @@ import numpy as np
 import pandas as pd
 
 import clocksync as cs
-from clocksync.decompose import components, signed_coherence
+from clocksync.extra.decompose import components, signed_coherence
 from clocksync.paired import pseudo_waveforms
 
 DEPTH = 1e9  # common depth of the adjusted tables

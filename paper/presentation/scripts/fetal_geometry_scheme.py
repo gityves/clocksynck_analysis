@@ -14,7 +14,7 @@ iota reads this shape; with no clock the cloud is round too, so iota is read onl
 
 Table (slide text): per scenario, 200 simulated cohorts of 40 individuals, gene noise SD 0.5 x the median clock-gene
 amplitude, lines with s ~ N(0, 1) along directions 0, 3, 6 and 9 h; medians over cohorts of (1) the signed coherence C
-(`clocksync.decompose.signed_coherence`, the fetal covariance test), (2) a heatmap similarity: Pearson correlation
+(`clocksync.extra.decompose.signed_coherence`, the fetal covariance test), (2) a heatmap similarity: Pearson correlation
 between the upper triangles of the cohort's Spearman gene x gene correlation matrix and the clock's noise-free one (the
 comparison of correlation-heatmap methods such as the clock correlation distance), (3) the elongation iota of the
 centred projected states, |sum z^2| / sum |z|^2 = (l1 - l2) / (l1 + l2) of the in-plane covariance (A340's statistic
@@ -34,7 +34,7 @@ import seaborn as sns
 from scipy.stats import spearmanr
 
 import paperfig as pf
-from clocksync.decompose import signed_coherence
+from clocksync.extra.decompose import signed_coherence
 from clocksync.waveform import gtex
 
 OUT = Path(__file__).resolve().parents[1] / "figures" / "fetal_geometry_scheme"
