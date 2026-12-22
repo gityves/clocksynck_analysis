@@ -87,10 +87,14 @@ def one(job, tries=4):
     return f"FAILED {job['sample']} {err}"
 
 
-def run(hardy, procs):
+def run(hardy, procs, subjects=None, tissues=None):
     (OUT / "shards").mkdir(exist_ok=True)
     j = pd.read_parquet(OUT / "jobs.parquet")
     j = j[j.hardy.isin(dict(fast=[1, 2], vent=[0])[hardy])]
+    if subjects:
+        j = j[j.subject.isin(Path(subjects).read_text().split())]
+    if tissues:
+        j = j[j.tissue.isin(tissues)]
     todo = [r for r in j.to_dict("records") if not (OUT / "shards" / f"{r['sample']}.csv").exists()]
     print(f"{hardy}: {len(j)} samples, {len(todo)} to do, {procs} processes", flush=True)
     regions()
@@ -122,7 +126,9 @@ if __name__ == "__main__":
     ap.add_argument("cmd", choices=["jobs", "run", "assemble"])
     ap.add_argument("--hardy", choices=["fast", "vent"], default="fast")
     ap.add_argument("--procs", type=int, default=6)
+    ap.add_argument("--subjects", help="file with the donors to count (A552)")
+    ap.add_argument("--tissues", nargs="*", help="only these tissues (A552)")
     a = ap.parse_args()
     if a.cmd == "run":
-        raise SystemExit(1 if run(a.hardy, a.procs) else 0)
+        raise SystemExit(1 if run(a.hardy, a.procs, a.subjects, a.tissues) else 0)
     jobs() if a.cmd == "jobs" else assemble()
