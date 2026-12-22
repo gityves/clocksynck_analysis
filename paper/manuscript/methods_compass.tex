@@ -1,6 +1,6 @@
 % Methods: the compass pipeline (clocksync.compass).
 % Source: clocksync (compass/, dataset.py, moments.py, anchors.py, _core/{plane,pattern,factor,host,study,gate}.py)
-% at clocksync commit 59d048c (2026-12-22), checked statement by statement on that day. Constants and counts are those of the code; simulation results are not
+% at clocksync commit 59d048c (2026-12-22), checked statement by statement on that day; group intercepts in all stages as of 4b1a7c2. Constants and counts are those of the code; simulation results are not
 % stated here (Supplementary Notes).
 \section{Methods}\label{methods}
 
@@ -51,7 +51,9 @@ input were removed from the waveform, provided at least 10 remained.
 
 When a cohort combined studies, assays, batches or regions, these defined strata. Each compartment received one
 intercept per stratum, all centring was done within strata, and all permutations were done within strata, so that
-differences between strata contribute neither to the statistics nor to their null distributions. When several
+differences between strata contribute neither to the statistics nor to their null distributions. When two groups of donors were
+compared, each group had its own intercept within each stratum in all stages, so that a difference in mean expression between the groups was not taken
+for a state that compartments share; group labels were still permuted within strata. When several
 sampling units (for example biopsies) came from one person, permutations kept a person's units together and contrast
 bootstraps resampled persons. Donor covariates could be regressed out of each clock gene within compartments before
 every stage (for example age in a developmental series); counting noise is then absorbed in the own noise.
