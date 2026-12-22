@@ -18881,3 +18881,22 @@ A first power run returned no pre-mRNA values: in some simulated data sets a tri
 **Power stage (gates, fixed now).** Bootstrap and permutation SDs of a_slow, of a_slow - a_icu / 2 and of g_slow - a_slow / 2 on the real data; only the SDs are kept. 50 simulated data sets per truth show whether planted changes are found without bias. Power for normal errors with the larger SD. Decidable: H554.1 power >= 0.8 at a_slow = -0.77; H554.2 >= 0.8 at a_slow = a_icu = -0.77; H554.3 >= 0.8 at a_slow = -0.77 and g_slow = 0. Otherwise the value is an estimate.
 **Limits.** Deaths, not follow-up. Slow deaths are older and chronically ill; opioids, sedatives and steroids are not recorded well enough to model. Hardy 4 is any terminal phase over a day.
 **Code.** `paper/exploratory/A554_slow_deaths/scripts/a554.py --stage power | score | compass`. GTEx aggregates only; the time of death stays in memory. Labels: C (H554.1-3), D.
+
+**A554 power note (2026-12-22; `A554_slow_deaths/output/{design,spread,power,recovery,decidable}.csv`; from the real data only the SDs were kept): H554.1 and H554.3 are decidable, H554.2 is not (power 0.70 against 0.80) and will be reported as an estimate.** After dropping donors without a COPD entry: 95 slow deaths (9.3 organs each), 73 intensive care (10.4), 233 sudden deaths (10.5).
+
+| test | statistic | effect if as in intensive care | SD (bootstrap / permutation) | power |
+|---|---|---|---|---|
+| H554.1 | a_slow | -0.77 | 0.155 / 0.114 | 1.00 |
+| H554.2 | a_slow - a_icu / 2 | -0.385 | 0.178 / 0.095 | **0.70** |
+| H554.3 | g_slow - a_slow / 2 | +0.385 | 0.154 / 0.145 | 0.80 |
+
+Planted changes on simulated data (50 sets per truth, mean estimate):
+
+| truth | a_slow | a_slow - a_icu / 2 | g_slow | g_slow - a_slow / 2 |
+|---|---|---|---|---|
+| as in intensive care (-0.77; own noise 0) | -0.80 | -0.38 | -0.03 | 0.37 |
+| none (0; 0) | -0.01 | 0.41 | -0.04 | -0.03 |
+| half (-0.385; 0) | -0.40 | 0.01 | -0.03 | 0.17 |
+| stronger damping (-0.77; -0.385) | -0.79 | -0.38 | -0.44 | -0.04 |
+
+The estimates are 3 % too large in a and slightly low in g, which works against the reading of H554.3.
