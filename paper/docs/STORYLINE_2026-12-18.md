@@ -789,6 +789,8 @@ without a ventilator, and ventilated donors with a living brain, each against su
   phase shared by all mice (6 of 6 organs); that order accounts for the whole spread within a mouse. Against the same knockouts without timed food,
   kidney, heart, lung and spleen move by 7 to 10 h relative to the liver, the pituitary does not (E, no interval).
   - Sentence: "In mice without a central clock, timed food likewise moves most organs, each by a different amount, into an order shared between animals."
+  - Not a full parallel: these clocks also lose amplitude, except in the liver (the authors' figures; no source data), after more than 30 days without light,
+    whereas brain-dead donors' organs keep their volume (A315). A weak clock is also reset more easily by the dissection.
   - Limits: phases measured in culture, which the dissection may reset; 11 mice, means only; the authors read the same data as loss of synchrony within the
     animal. Which signal could act so in brain-dead donors is unknown.
 - **Compass rerun.** Same direction, with a permutation p of 0.065 (noise-corrected D_rho 0.810, raw 0.755; A478 E6,
