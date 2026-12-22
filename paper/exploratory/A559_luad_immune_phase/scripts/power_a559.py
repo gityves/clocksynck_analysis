@@ -68,7 +68,7 @@ def cohort(name, i, n_sets=200):
     ev = np.linalg.eigvalsh(np.cov(np.c_[z.real, z.imag].T))
     d = dict(cohort=name, pairs=len(z), gate_p=gate, axis_ratio=float(np.sqrt(ev[0] / ev[1])),
              min_median_count=float(ct[ACT + ABU].median().min()), sd_activation=float(res.std()), sd_abundance=float(abu.std()))
-    return dict(name=name, n=len(z), z=z, comp=comp, info=d)
+    return dict(name=name, n=len(z), z=z, comp=comp, info=d, log_cpm=lc)
 
 
 def stat(Y, Z):
