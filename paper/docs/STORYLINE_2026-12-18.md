@@ -228,7 +228,8 @@ the answer pattern, not a separate test. Manifestations are neither stages of a 
   - "Detached" needs a shape that does not limit the call (A507, A509).
 - **Limits, stated in the text.**
   - Against a truth from night deaths only, offsets reach 0.679, below the registered 0.7 (A123c).
-  - The advantage over two-step pipelines is not shown in simulation (A145).
+  - No advantage for coupling over other methods is claimed: in a simulation with clock genes only, coupling computed from their times came close
+    (A145; one sentence in Methods and the table of registered tests, no figure; user, 2026-12-22).
   - Absolute coupling is attenuated by about 10 %, so groups are compared at a common host spread (A162, A163, A258).
 - **Full rerun.** A paper-mode rerun of every ported result passes all three positive controls (A478).
 
@@ -239,7 +240,7 @@ the answer pattern, not a separate test. Manifestations are neither stages of a 
 | A123 | untimed GTEx organ map from 111 donors dying 08-18 h, against the whole-day recorded-time truth (40 tissues) | offsets circular r 0.945 [0.907, 0.972], median error 0.35 h; log2 amplitudes r 0.976 | R | 1d |
 | A123b | the same window for the published orderers (CHIRAL, CoFE, CYCLOPS); then the whole day | window: CHIRAL -0.165, CoFE -0.417, CYCLOPS -0.296 against 0.945. Whole day: 0.877 / 0.856 / 0.115 against 0.966. H123.4 PASS x3 (Holm 0.0015) | R | 1d |
 | A123c | truth from night deaths only (no donor shared with the test set) | offsets 0.679 [0.467, 0.839], below the registered 0.7 (FAIL); amplitudes 0.965 | R | S1 |
-| A145 | idealised simulation: two-step pipelines against clocksync for coupling | advantage not shown after Holm (nominal p 0.021, Holm 0.064) | C | S1, Methods limit |
+| A145 | idealised simulation: two-step pipelines against clocksync for coupling | advantage not shown after Holm (nominal p 0.021, Holm 0.064) | C | Methods sentence, test table; no figure |
 | A37, A342 | untimed against timed epidermis-dermis offset, living skin | -1.69 h vs -2.14 h (A37); +1.33 h vs +1.57 h (A342 H342.3; pairing not clock-specific in that design) | R / C | 1e |
 | A273, A279 | untimed pairwise offsets between cell types against timed ones (mouse colon, 43 pairs; aorta, 6 pairs) | median error 0.31 h, slope 1.005; aorta 0.30 h, slope 1.04 | C / R | 1e |
 | A252, A256 | rotation of a person's clock state with the hours between two biopsies | rho 1.265 in 15 men (matched q95 0.108, responsive q95 0.738); seven studies 2.970; fresh studies 2.533; core 1.073 | C | 1f |
@@ -271,8 +272,9 @@ Size: full A4 page, 8 panels.
   "unpatterned"; a failed gate is uninformative.
 - d. Who recovers the phase relations between organs? (Stays in the main figure; user, 2026-12-22.) Scatterplot: untimed offsets from 08-18 h deaths
   against recorded-time offsets, 40 GTEx tissues (A123). Bar chart: circular r of clocksync, CHIRAL, CoFE and CYCLOPS, hospital hours beside the
-  whole day (A123b). Order of samples: S1. Wording: "existing methods lose the phase relations between organs in hospital hours"; not "cannot be
-  adapted" (two-step pipelines come close for coupling in simulation, A145, stated in S1).
+  whole day (A123b). Order of samples: S1. Wording: "existing methods lose the phase relations between organs in hospital hours"; no claim
+  that they cannot be adapted (user, 2026-12-22). Likely reason, one sentence: they take the main variation for the clock, and in hospital hours much
+  of it is not (CYCLOPS follows a shared non-clock factor in simulation, A140; the cause of the GTEx failure itself is not tested).
 - e. Scatterplot. Untimed against timed offsets in known-time designs: living skin layers (A37, A342), mouse colon
   cell-type pairs and aorta (A273, A279); identity line.
 - f. Scatterplot. Change of a person's clock-state angle against the hours between two biopsies (A252, A256), with
@@ -287,7 +289,6 @@ Size: full A4 page, 8 panels.
 **Figure S1. Method validation and calibration (free format, two pages).**
 - **Validation.**
   - The out-of-window truth, reported as a FAIL as scored (A123c).
-  - The two-step simulation (A145).
   - Gate specificity and power maps (A154).
 - **Statistics.**
   - LR' against C by design, and the A510 flip table (A500, A501, A510).
