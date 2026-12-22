@@ -5,6 +5,7 @@ PYTHONPATH: the tag `before-group-baselines` (--version before) or the fix (--ve
 
     PYTHONPATH=<clocksync>/src python a558.py run --version before|after --designs <name ...> [--jobs 4]
     python a558.py size                 # difference in mean expression between the groups, per compartment
+    python a558.py contrasts --jobs 4   # the 36 registered contrasts of A17 (`Dataset.contrast`), pooled and per-group baselines
     python a558.py report               # calls lost and gained, couplings, the registered test: output/*.csv
 
 Outputs: output/<version>/<design>/ (`Compass.to_dir`). GTEx: aggregates only (no per-donor table is written).
@@ -32,6 +33,10 @@ DISEASE = ["crohn_inflamed", "crohn_uninflamed", "crohn_all", "ia_crohn", "tauru
            "heart_myocarditis", "masld_d2", "ckd_kpmp", "islets_t2d", "endometriosis", "lung_hlca_fibrotic", "lung_natri_ild", "skin_ad",
            "skin_ad_nonlesional"]
 CONDITIONS = ["t2d", "copd", "depression", "htn", "ihd", "obese", "smoking"]
+MATCHED = [f"{name}_cal02" for name in ("intensive_care", "gtex_htn", "gtex_obese", "islets_t2d", "ckd_kpmp", "heart_myocarditis",
+                                        "ia_crohn", "lung_natri_ild", "heart_dcm_healthy_pooled")]  # donors within 0.2 SD on the covariates
+EXTRA = ["heart_dcm_healthy_pooled", "gtex_obese_auto"]
+MOUSE = ["mouse_blko", "mouse_blko_free", "mouse_feeding"]  # positive controls: liver Bmal1 knockout, inverted feeding
 GTEX = ["intensive_care", *(f"gtex_{c}" for c in CONDITIONS), "brain_death", "age", "slow_deaths"]
 CHANGES = ("up", "down", "changed")
 AXES = ("coupling", "volume", "noise", "offset")
@@ -44,16 +49,20 @@ class Captured(Exception):
 
 def design(name: str) -> tuple:
     """(data, options) of the registered call of a design."""
-    if name in DISEASE:
+    if name.endswith("_cal02"):
+        data, options = design(name.removesuffix("_cal02"))
+        return data, options | dict(match_caliper=0.2)
+    if name in DISEASE or name == "heart_dcm_healthy_pooled":
         import scan
         options = scan.DESIGNS[name]() | scan.REGISTERED.get(name, {})
         return options.pop("data"), options
 
     def capture(_, data, *args, **options):
-        raise Captured(data, options)
+        raise Captured(data, options | dict(zip(("donor", "compartment"), args if name not in GTEX else ())))
+    import c_mouse
     import e_gtex
     import p_gtex
-    p_gtex.run = e_gtex.run = capture
+    c_mouse.run = p_gtex.run = e_gtex.run = capture
     try:
         if name == "slow_deaths":
             import a554
@@ -63,6 +72,10 @@ def design(name: str) -> tuple:
             p_gtex.e1(1)
         elif name == "brain_death":
             e_gtex.e6(1)
+        elif name in MOUSE:
+            dict(mouse_blko=c_mouse.c1, mouse_blko_free=c_mouse.c1_free, mouse_feeding=c_mouse.c2)[name](1)
+        elif name == "gtex_obese_auto":
+            p_gtex.e5(1, "obese", "auto")
         elif name == "age":
             p_gtex.age(1)
         else:
@@ -110,6 +123,51 @@ def size() -> None:
     pd.DataFrame(rows).to_csv(OUT / "size.csv", index=False)
 
 
+def figure_4():
+    """The loaders of Figure 4 (their module name `_shared` is not unique)."""
+    from importlib.util import module_from_spec, spec_from_file_location
+    spec = spec_from_file_location("figure_4_shared", PAPER / "results/figure_4/scripts/resilience/_shared.py")
+    module = module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def one_contrast(row, baselines: str, n_perm: int = 1000, n_boot: int = 200) -> pd.DataFrame:
+    """A registered contrast (anchors by the learned rule, else the fixed one; labels, blocks and primary compartments as A17)."""
+    from clocksync.config import limit_threads
+    limit_threads(1)
+    warnings.simplefilter("ignore")
+    shared = figure_4()
+    table, donors, labels, blocks = shared.load_contrast(row)
+    anchors = next((a for rule in shared.RULES if (a := shared.anchor_set(row.name, rule))), None)
+    anchors = [a for a in anchors or [] if a in set(table.compartment)]
+    facts = dict(target=row.name, baselines=baselines, donors=len(labels))
+    if len(anchors) < 3:
+        return pd.DataFrame([facts | dict(status="no anchor")])
+    if baselines == "group":
+        table = group_module.with_group_baselines(table, labels)
+    dataset = cs.Dataset(table, anchors=anchors, donors=donors.assign(lab=labels))
+    gate = dataset.gate(n_perm=n_perm, seed=0)
+    facts |= dict(gate=gate.passes)
+    if not gate.passes:
+        return pd.DataFrame([facts | dict(status="gate failed")])
+    out = dataset.contrast("lab", levels=shared.GROUPS, blocks=blocks, n_perm=n_perm, n_boot=n_boot, seed=0).table.reset_index()
+    primary = [p.removesuffix("_coupling") for p in str(row.primary).split(";") if p and p != "nan"]
+    return out.assign(**facts, primary=out.compartment.str.split(":").str[-1].isin(primary))
+
+
+def contrasts(jobs: int) -> None:
+    from joblib import Parallel, delayed
+    shared = figure_4()
+    rows = [(row, baselines) for row in shared.targets("contrast").itertuples() for baselines in ("pooled", "group")]
+    table = pd.concat(Parallel(n_jobs=jobs)(delayed(one_contrast)(*row) for row in rows), ignore_index=True)
+    table["p_holm"] = np.nan
+    primary = table.primary.fillna(False).astype(bool) & table.p.notna()
+    for _, x in table[primary].groupby(["target", "baselines"]):
+        table.loc[x.index, "p_holm"] = cs.stats.holm(x.p.to_numpy())
+    table.to_csv(OUT / "contrasts.csv", index=False)
+
+
 def calls(version: str, name: str) -> tuple[dict, dict]:
     """((where, axis) -> call code, facts) of a saved run; where: a compartment or "body"."""
     result = cs.Compass.load(OUT / version / name)
@@ -127,7 +185,7 @@ def calls(version: str, name: str) -> tuple[dict, dict]:
 
 def report() -> None:
     rows, moved = [], []
-    for name in [n for n in DISEASE + GTEX if all((OUT / v / n / "summary.txt").exists() for v in ("before", "after"))]:
+    for name in [n for n in DISEASE + GTEX + EXTRA + MATCHED + MOUSE if all((OUT / v / n / "summary.txt").exists() for v in ("before", "after"))]:
         (old, a), (new, b) = calls("before", name), calls("after", name)
         for where in sorted(set(old) | set(new), key=str):
             before, after = old.get(where, "absent"), new.get(where, "absent")
@@ -142,7 +200,7 @@ def report() -> None:
     table = pd.DataFrame(rows)
     table.to_csv(OUT / "runs.csv", index=False)
     pd.DataFrame(moved).to_csv(OUT / "changes.csv", index=False)
-    read = table[table.estimable_after]
+    read = table[table.estimable_after & table.design.isin(DISEASE + GTEX)]  # the registered test: the first 28 designs
     gained = int((read.gained > 0).sum())
     test = dict(runs=len(read), with_gained_call=gained, p=float(binom.sf(gained - 1, len(read), FALSE_CALL)),
                 lost=int(table.lost.sum()), reversed=int(table.reversed.sum()))
@@ -152,7 +210,7 @@ def report() -> None:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("stage", choices=("run", "size", "report"))
+    parser.add_argument("stage", choices=("run", "size", "contrasts", "report"))
     parser.add_argument("--version", choices=("before", "after"))
     parser.add_argument("--designs", nargs="+", default=DISEASE)
     parser.add_argument("--jobs", type=int, default=4)
@@ -165,4 +223,4 @@ if __name__ == "__main__":
         limit_threads(1)
         run(a.version, a.designs, a.jobs, a.mode)
     else:
-        dict(size=size, report=report)[a.stage]()
+        dict(size=size, report=report, contrasts=lambda: contrasts(a.jobs))[a.stage]()
