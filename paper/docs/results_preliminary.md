@@ -14763,3 +14763,19 @@ Spliced and unspliced reads of 12 clock genes in 3,134 samples of 265 donors who
 - The mouse companion could not be read (A553: its control failed).
 - Code: `exploratory/A548_volume_premrna/scripts/a548.py --stage score`; the depth of the pre-mRNA was amended before scoring.
 <!-- src: paper/exploratory/A548_volume_premrna/output/{estimates,tests,organs,power,decidable,design}.csv; log results/logs/a548_score.log -->
+
+## A552 (2026-12-22): whether the quieting in COPD and in intensive care is there before the mRNA is not decided; the pre-mRNA shows 0.70 and 0.60 of the loss
+Change of the log variance of the rhythm that a donor's organs share, in mature mRNA and in pre-mRNA of the same samples; D: pre-mRNA minus mRNA (0: the loss is there in full before the mRNA; minus the mRNA value: it arises after). 90 % intervals, +- 1.645 x the larger of the bootstrap and permutation SD.
+
+| design | genes | mature mRNA | pre-mRNA | D |
+|---|---|---|---|---|
+| COPD, 35 against 196, 16 organs | 12 | -0.38 (-0.72 to -0.04), p 0.016 | -0.26 (-0.60 to 0.07), p 0.058 | 0.12 (-0.03 to 0.26) |
+| | core loop | -0.28 (-0.63 to 0.08), p 0.040 | -0.23 (-0.58 to 0.12), p 0.080 | 0.05 (-0.17 to 0.27) |
+| intensive care, living brain, 69 against 229, 11 organs | 12 | -0.83 (-1.27 to -0.38), p 0.002 | -0.49 (-1.01 to 0.02), p 0.052 | 0.33 (0.01 to 0.65) |
+| | core loop | -0.57 (-1.16 to 0.01), p 0.035 | -0.54 (-1.24 to 0.16), p 0.060 | 0.04 (-0.43 to 0.50) |
+
+- **H552.1 (COPD), H552.2 (intensive care): undecided** (the registered limits for D, 0.225 and 0.33, lie inside the intervals). The power note had put both designs just below the gate (0.76 and 0.75 against 0.80), so these are estimates.
+- **What can be said.** The point estimates put most of the loss before the mRNA in both conditions (0.70 and 0.60 of it; on the core loop 0.82 and 0.94), but a loss that arises in part after transcription is not excluded.
+- The mRNA values repeat A549 on the same donors with another count source and 12 instead of 14 genes (-0.45 and -0.66 there); they are not new evidence.
+- Code: `exploratory/A552_quieting_premrna/scripts/a552.py --stage score`; counts by A548's counter.
+<!-- src: paper/exploratory/A552_quieting_premrna/output/{estimates,tests,power,decidable,design}.csv; log results/logs/a552_score.log -->

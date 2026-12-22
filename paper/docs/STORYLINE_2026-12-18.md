@@ -708,7 +708,8 @@ do not.** Size: 3/4 to full A4, 7 panels.
 - **Distance to the literature.** Reviews expect organs out of phase (`literature/chronic_disease_synthesis_2026-12-21.md`). What we find is one volume
   knob turned down by about a fifth for the whole body.
 - **Cause: open.** Own noise is not known well enough to tell a weaker drive from a stronger damping or a weaker clock signal (A549), and the
-  donors' glucocorticoid and inflammatory states account for about a sixth (0.16, -0.04 to 0.46; A551, D).
+  donors' glucocorticoid and inflammatory states account for about a sixth (0.16, -0.04 to 0.46; A551, D). Whether it arises before the
+  mRNA is undecided: the pre-mRNA shows 0.70 of the loss, with wide intervals (A552).
 - Diabetes is quieter across organs too, but not in timed amplitude (A545), so it is not named.
 
 **Quieter, in order: intensive care, a non-physiological state.** Compared here: ventilated donors with a living brain against fast deaths.
@@ -722,7 +723,8 @@ do not.** Size: 3/4 to full A4, 7 panels.
 - **Time course.** The loss is there from the first day on the ventilator (step -0.41 log, or -0.69 for the clock alone) and does not deepen
   over the next two weeks (A547, A550). Clocks that only lost their daily cues would fade over one to two weeks.
 - **Cause: open.** The glucocorticoid and inflammatory states that go with a quieter clock in sudden deaths predict a sixth of the loss
-  (0.16, -0.03 to 0.33; A551). Weaker drive, stronger damping and weaker signal are not told apart (A549). Sedation, catecholamines, light,
+  (0.16, -0.03 to 0.33; A551). Weaker drive, stronger damping and weaker signal are not told apart (A549), nor is it decided whether the
+  loss arises before the mRNA (0.60 of it shows in the pre-mRNA; A552). Sedation, catecholamines, light,
   continuous feeding and temperature control all start at admission and are not recorded.
 
 **Reordered.** Compared here: brain-dead donors against ventilated donors with a living brain.
@@ -781,6 +783,7 @@ whole body's clocks down in step (quieter), and breaks locally in psoriatic lesi
 | A380 | organ movement in hours | upper bounds 0.4-0.8 h (depression detection limit 1.6 h) | R | 5a |
 | A382 | clock volume in chronic disease | loss beyond 10 % excluded in 5 of 7 (T2D 0.979, ischaemic heart disease 0.968); COPD and depression not excluded | C | 5a |
 | A545 | body-wide dampening in chronic disease, sudden deaths | COPD Q -0.241 (Holm 0.04995), timed amplitude ratio 0.82 (Holm 0.004), no excess organ differences (p 0.49), not steroid users; T2D Q -0.194, timed +0.122 (p 0.73); four others not decided | R (registered on seen data) | 5a, 5c |
+| A552 | is the quieting there before the mRNA: change in pre-mRNA minus change in mRNA | COPD 0.12 (-0.03 to 0.26) for a loss of -0.38; intensive care 0.33 (0.01 to 0.65) for -0.83: undecided (designs just below their gate) | C (not decidable) | text |
 | A549 | COPD: shared rhythm and own noise by maximum likelihood | shared -0.45 (-0.81 to -0.09), p 0.003; own noise not decidable; 15 of 16 organs down | R / D | S5 |
 | A543 | do organs that rely more on feeding lead in T2D and obesity? | no (FAIL): -0.24 h (-1.01 to 0.53), -0.42 h (-1.66 to 0.81); no equivalence; the meal cue at most 1.0 h / 1.5 h early (E) | C | 5a |
 | A546 | obesity: coupling in sudden deaths without diabetes | body-wide +0.009 (-0.064 to 0.082), metabolic organs -0.045 (-0.165 to 0.076); skeletal muscle -0.51 (-0.85 to -0.17), descriptive | C / D | 5a, S5 |
