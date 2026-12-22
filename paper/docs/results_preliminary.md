@@ -14903,3 +14903,18 @@ The human reference stays the paper's choice (user): it shows that a clock learn
 - The dissection does not explain the change: same hour of dissection (10.5-13; 12 with timed food) and same time in darkness in both conditions (paper's methods).
 - Placement: Results §5 (one sentence) and S5, not the Discussion, which refers to it (user: no new re-analysis in a Discussion).
 <!-- src: paper/exploratory/A319_izumo_mouse/output/posthoc_feeding_order.csv -->
+
+## A559 (2026-12-22, registered; scored once): T-cell activation in lung adenocarcinoma is not shown to follow the clock phase of the patient's normal lung; the A414 lean is not replicated, and half its size is excluded
+TCGA (58) + CPTAC (215) tumour-normal pairs; both normals pass the gate (p 0.001). 10,000 permutations within cohort, 200 matched and 200 responsive sets.
+| test | statistic | null mean (SD) | p | Holm | matched / responsive q95 | result |
+|---|---|---|---|---|---|---|
+| H559.1 activation, any-peak (primary) | 0.073 | 0.053 (0.029) | 0.227 | - | 0.149 / 0.128 | **FAIL** |
+| H559.2 activation, directed at 17 h | 0.073 | 0.000 (0.050) | 0.074 | 0.147 | 0.110 / 0.096 | FAIL |
+| H559.3 abundance, any-peak | 0.023 | 0.054 (0.029) | 0.862 | 0.862 | 0.121 / 0.099 | FAIL |
+- **Size, activation.** R 0.23 (half the A414 value) is excluded: at most 2.1 % of simulated cohorts fall at or below the observed value, at any true peak; so is a 1.2-fold rhythm (3.8 %). R 0.15 is not excluded (19 %).
+- **Size, abundance.** A 1.4-fold rhythm is excluded by the registered rule (1.0 %), a 1.2-fold one is not (6.6 %). The observed value lies below what chance gives on average, which makes this exclusion look stronger than the design is (power 0.65 at 1.4-fold); 2-fold (0.0 %) is the safe statement.
+- **Peak hour.** 17.3 h for activation, 90 % interval 12.3-22.6 h. It falls near the 17.0 h of A414, but without a detected association the hour is not evidence.
+- **Descriptive.** TCGA alone leans (any-peak p 0.078; at 17 h p 0.027, above both families); CPTAC, with 79 % of the patients, does not (p 0.69; 0.25). TCGA was not a registered test and is the smaller cohort. Not adjusted for abundance: p 0.36. Leaving out one activation gene: p 0.040 (TCF7), 0.18 (LEF1), 0.59 (RUNX3), 0.59 (BCL6), none above both families; no gene is singled out, the differences were not tested.
+- **Reading (registered branch).** "Not shown". It bounds bulk scores against the normal lung's phase in LUAD; it does not say that tumour immunity ignores the clock. A414 read T cells directly against the tumour's own stroma; a rhythm confined to T cells and diluted in bulk, or tied to the stroma and not to the normal lung, is not excluded.
+- **Limits of the exclusions.** They assume one phase common to both cohorts and, in fold units, a phase error of 1.8 h.
+<!-- src: paper/exploratory/A559_luad_immune_phase/output/score/{tests,descriptive,excluded}.csv; design.csv -->
