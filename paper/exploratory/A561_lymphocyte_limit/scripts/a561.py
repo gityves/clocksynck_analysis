@@ -109,7 +109,7 @@ def own(lymphocytes, fibroblasts, r, rng):
     for rows in fibroblasts.groupby("stratum").indices.values():
         beta[rows] -= beta[rows].mean(0)
     total = (beta**2).sum(1).mean()
-    clean = np.sqrt(max(0.0, 1 - np.trace(np.asarray(noise), axis1=-2, axis2=-1).mean() / total))
+    clean = np.sqrt(max(0.0, 1 - np.mean(noise) / total))
     state = r * clean * beta[rng.integers(len(beta), size=len(lymphocytes))]
     out = lymphocytes.copy()
     out[CLOCK] = lymphocytes[CLOCK].to_numpy(float) * np.exp(state @ W.X.T)
