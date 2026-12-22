@@ -2,6 +2,7 @@
 
     python dispatch.py --slots 7 [--dry]
 
+Start it with OMP_NUM_THREADS=1 (and OPENBLAS, MKL): otherwise every worker takes several threads.
 A run is left when it is neither finished ("ok" in jobs.tsv) nor running (a live state file). Runs of the lanes it replaces are counted.
 A failed run is not repeated: it is listed at the end.
 """
