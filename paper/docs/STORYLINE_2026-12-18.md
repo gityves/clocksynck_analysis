@@ -33,13 +33,12 @@
   every manifestation the compass reads: shifted, reordered, quieter or louder, noisier, detached, and unpatterned where
   the healthy tissue has a pattern. Not counted: a clock shape that differs between tissues, outputs that leave their
   clock, a shift of the whole body against the outside, differences between persons, a changed period. The text always
-  names the manifestation. The title stands with one named exception: COPD quiets the clocks of the whole body but keeps
-  them in step.
+  names the manifestation. The title does not depend on COPD, whose quieter clocks are seen in GTEx sudden deaths only (A555).
 
 **Changes of 2026-12-22** (user decisions of 2026-12-21, and the amendments scored since; for review).
 - **Intensive care** is not a physiological state. It is no longer listed as an exception to the title, and it leaves the
   abstract. It stays in §5 as a perturbation that shows what "quieter, in order" looks like.
-- **COPD is the real exception**: a lower amplitude across all organs, no organ singled out, coupling and phase kept. That is still
+- **COPD is the real exception** (superseded by A555, 2026-12-22: not replicated, GTEx sudden deaths only): a lower amplitude across all organs, no organ singled out, coupling and phase kept. That is still
   far from the desynchrony that reviews expect (§5, A545).
 - **Brain death**: the result is the new organ order that the donors share, which any run of the present pipeline finds. How far pair
   phases stretch or move is descriptive (§5).
@@ -74,25 +73,22 @@ the body without reordering them. Instead, desynchrony is local:
 psoriatic lesions run about 1.5 h late, more than atopic lesions, and cancer cells loosen the link to the patient that their stroma keeps, up
 to a detached clock in oesophageal cancer. Only brain death reorders the organs.
 
-**Proposed summary, 2026-12-22** (150 words; Cell asks for at most 150; for the user). Disease is thought to desynchronise the clocks of
+**Proposed summary, 2026-12-22** (130 words, COPD taken out after A555, user 2026-12-22; Cell asks for at most 150; for the user). Disease is thought to desynchronise the clocks of
 human organs, yet whether they fall out of step within a person remains unknown, because each tissue is sampled once, at an unknown
 time. We read each tissue's clock against the person's other tissues, without sampling times. Healthy organs share one ordered body
 time, and in four mammals louder organs follow it more closely. The clock's pattern appears before birth in the adrenal cortex, lung and
-liver. Diabetes, ageing and inflammatory bowel disease, often proposed to desynchronise organs, leave synchrony intact. Chronic
-obstructive pulmonary disease is the exception: it quiets clocks across the body, yet keeps organs coupled and in phase. Desynchrony is
+liver. Diabetes, ageing and inflammatory bowel disease, often proposed to desynchronise organs, leave synchrony intact. Desynchrony is
 instead local. Psoriatic lesions run about 1.5 h late, and cancer cells loosen the link to the patient that their stroma keeps, up to a
 detached clock in oesophageal cancer. Only brain death gives the organs a new order.
 
 **Highlights** (optional, at most 85 characters each).
 - Each tissue is read against the person's own clock, even in hospital-hours samples
 - Organs share one body time; louder organs follow it more closely in four mammals
-- Diabetes, ageing and bowel disease keep organs in step; COPD only quiets them
+- Diabetes, ageing and bowel disease keep organs in step
 - Desynchrony is local: psoriatic lesions, and cancer cells but not their stroma
 
-**After A555 (2026-12-22; for the user).** The COPD quieting is not replicated in the lungs of two independent surgical cohorts (219 against 199).
-Proposed: take COPD out of the summary and the highlight, keep it in §5 as a GTEx observation. In the summary, delete the sentence "Chronic obstructive
-pulmonary disease is the exception ... in phase."; the next one then follows the diabetes sentence directly. Third highlight: "Diabetes, ageing and bowel
-disease keep organs in step". The title does not depend on it.
+**After A555 (2026-12-22; user: yes).** The COPD quieting is not replicated in the lungs of two independent surgical cohorts (219 against 199). COPD is out of the
+summary and the highlight and stays in §5 as a GTEx observation in sudden deaths. The title does not depend on it.
 
 **Change of 2026-12-21 (user: same title, COPD named in the abstract).** A545 (R, registered on seen data): in fast
 deaths, COPD lowers the clock amplitude across organs (timed ratio 0.82), not explained by steroid users, while A233 /
@@ -129,7 +125,7 @@ T2D (untimed only) and the other conditions (not decided) are not named.
 - **"Local, not systemic" and "resists disease".**
   - Synchrony means phase and order.
   - Chronic disease, ageing and the tumour as a whole (bulk and stroma) keep them within stated margins (about 1 h in phase,
-    10 % in volume). COPD is the stated exception, in volume only.
+    10 % in volume). COPD in GTEx sudden deaths is quieter (volume only; not replicated, A555).
   - Intensive care and brain death are non-physiological states and are reported apart.
   - Obesity leaves coupling unchanged across the body (within +-0.15; A546); its skeletal muscle alone couples less (D).
   - The designs are mostly post-mortem or hospital-hours.
@@ -162,7 +158,7 @@ T2D (untimed only) and the other conditions (not decided) are not named.
 | 2 | Organs and their structural cells share one ordered body time at different volumes; persons differ in volume | reference on every axis; lymphocytes unpatterned | 2 |
 | 3 | Louder organs follow body time more closely; organs behave as damped oscillators driven by systemic cues, so disease could desynchronise them systemically (a changed cue, organs shifting by their reliance on it) or locally | coupling, volume; quieter and shifted as positive controls | 3 |
 | 4 | Before birth the adrenal cortex, lung and liver carry the clock's pattern; the heart and kidney do not | unpatterned to patterned | 4 |
-| 5 | Systemic disease and inflamed gut keep internal synchrony, with COPD the exception that quiets the whole body in step; psoriatic lesions break it locally; only brain death reorders the organs | steady, quieter (in order), shifted, reordered | 5 |
+| 5 | Systemic disease and inflamed gut keep internal synchrony; psoriatic lesions break it locally; only brain death reorders the organs | steady, quieter (in order), shifted, reordered | 5 |
 | 6 | The tumour as a whole keeps the patient's time: bulk pairing, stroma in phase at lower volume, a weaker glucocorticoid signal across the tumour bed | steady phase, quieter | 6 |
 | 7 | Within tumours synchrony breaks locally: cancer cells loosen the link to the patient that their stroma keeps, up to a detached clock in oesophageal cancer | looser than stroma (not shown clock-specific); coupled, detached, unpatterned | 7 |
 
@@ -675,8 +671,8 @@ do not.** Size: 3/4 to full A4, 7 panels.
   1.0 h (diabetes) or 1.5 h (obesity) earlier than the other cues do (E: the same bounds over the liver-heart difference in weight, 0.548),
   against several hours in mice on a high-fat diet. Inflammatory bowel disease does not move the gut: 563 paired lesions keep
   the patient's time within about half an hour (A479).
-- **COPD is the exception.** It lowers the clock's amplitude across the body and leaves the organs coupled and in phase. Reviews
-  expect organs that fall out of step; COPD shows organs that all turn down together.
+- **COPD, an observation in GTEx sudden deaths only.** The clock's amplitude is lower across the body, with organs coupled and in phase. The lungs of
+  living patients do not show it (A555), so no claim is built on it.
 - Synchrony breaks locally, in psoriatic lesions (a local cue, visible at transcription). Inflamed gut and psoriatic
   skin are both inflamed barrier tissues: one runs about 1.5 h late, the other does not move, so the local break is
   specific to the lesion, not a general effect of inflammation.
@@ -711,7 +707,7 @@ do not.** Size: 3/4 to full A4, 7 panels.
 **Limit of the COPD result (A555).** It rests on GTEx sudden deaths alone. In the lungs of 219 living patients with mostly mild or moderate COPD and 199
 controls the clock is not quieter (+0.10, -0.05 to 0.26). The text says "in sudden deaths" and states the failed replication beside it.
 
-**Quieter, in step: COPD, the systemic exception.** Compared here: sudden deaths with and without COPD (R, registered on seen data).
+**Quieter, in step: COPD in sudden deaths (not replicated in living lungs, A555).** Compared here: sudden deaths with and without COPD (R, registered on seen data).
 - **Amplitude.** Against the recorded hour of death the clock keeps 0.82 of its amplitude (A545, p 0.002, Holm 0.004). The untimed clock-plane
   variance falls too (-0.241 log, beyond both gene-set families), and so does the rhythm the organs share (-0.45 log, -0.81 to -0.09; A549,
   largely the same donors).
@@ -792,8 +788,7 @@ without a ventilator, and ventilated donors with a living brain, each against su
 - **Treatment.** In patients who clear, a delay of half the psoriatic one is excluded at week 12 (+0.24 h, -0.07 to 0.58 on the core loop); in
   non-responders it stays (-1.00 h). The contrast between the two is not decidable at this size (A541).
 
-**In one sentence.** Synchrony holds in chronic disease, ageing and inflammatory bowel disease (steady), except that COPD turns the
-whole body's clocks down in step (quieter), and breaks locally in psoriatic lesions (shifted). In non-physiological states it is quieted
+**In one sentence.** Synchrony holds in chronic disease, ageing and inflammatory bowel disease (steady), and breaks locally in psoriatic lesions (shifted). In non-physiological states it is quieted
 (intensive care) or given a new order (brain death). Tumour stroma (§6) joins "quieter, phase kept".
 
 **Evidence.**
@@ -854,7 +849,7 @@ whole body's clocks down in step (quieter), and breaks locally in psoriatic lesi
 | A487 (deviation 2), E6s | do the lesion's outputs follow the lesion clock? | partial (Delta +2.49 h excludes the lesion clock, beyond body time); clock-target genes follow the lesion clock, epidermal high-amplitude genes keep body time | R / E | S5 |
 
 **Figure 5. Systemic disease keeps internal synchrony and psoriatic lesions break it locally: steady in chronic disease,
-ageing and inflamed gut, quieter in step in COPD, shifted in psoriatic lesions; intensive care and brain death, two non-physiological states,
+ageing and inflamed gut, shifted in psoriatic lesions; intensive care and brain death, two non-physiological states,
 quieten and reorder the organs.** Size: full A4, 8 panels.
 - a. Multi-axis forest plot. Chronic conditions (T2D, obesity, hypertension, ischaemic heart disease, COPD, depression,
   smoking), each with its equivalence margin, on four axes (A164, A233, A235, A379, A380, A382):
@@ -864,7 +859,7 @@ quieten and reorder the organs.** Size: full A4, 8 panels.
   - volume ratio.
 - b. Forest plot. Ageing (old against young) and sex: volume ratio (clock, core, outputs) with a +-10 % band; coupling and
   offset bounds (A373, A231, A208).
-- c. COPD, the exception. Left: the clock's amplitude against the recorded hour of death with and without COPD (ratio 0.82), and the change in every
+- c. COPD in sudden deaths (S5 or a small panel, with A555 beside it; for the user). Left: the clock's amplitude against the recorded hour of death with and without COPD (ratio 0.82), and the change in every
   organ, all on one side. Right: coupling and offsets unchanged (A545, A233, A380).
 - d. Scatterplot of the four groups, sudden, intermediate and slow deaths and intensive care: how well internal time follows the hour of death against
   the strength of the shared rhythm, with own noise beside it (A554). Line plot: the shared rhythm against days on the ventilator (A547, A550). Inset: volume change Q* against matched and responsive sets (A315, A335).
@@ -1398,7 +1393,7 @@ places health, development and disease on the same few axes:
   563 paired lesions, in living biopsies, which answers the post-mortem objection to the GTEx negatives. Diabetes and ageing are among the conditions mice predict to
   desynchronise organs. Obesity leaves coupling, phase, arrangement and volume unchanged across the body; only skeletal muscle couples less
   (descriptive). A compass scan of gut, heart and liver cell atlases calls no change.
-- **Quieter, in step: COPD.** The one chronic disease in which we find a change of the whole body. Its clocks keep about four fifths of their
+- **Quieter, in step: COPD.** Seen in GTEx sudden deaths only, and not in the lungs of two surgical cohorts (A555). There, clocks keep about four fifths of their
   amplitude, in the lung and in distant organs, and stay coupled and in phase. That is a change of volume, not the organs out of phase that
   reviews expect. Low oxygen, inflammation and little daily activity are candidates; the two states we could test, glucocorticoid and
   inflammatory, account for about a sixth.
@@ -1437,7 +1432,7 @@ strongly the drive reaches them. The difference is complete before the mRNA (A54
 organs rely on to different degrees, or locally. For timing, the data show the local route only. Chronic disease leaves organ
 offsets within about 0.4-0.8 h, including the metabolic organs in diabetes (liver, adipose, muscle: +0.02 h), the
 feeding-cue case; organs that rely more on feeding do not lead (a graded lead above half an hour in diabetes is excluded; A543), which leaves
-room for a meal cue at most about 1 h early. Either the cues barely change, or they change in ways that keep the organs in step, as in COPD. Each manifestation points to a mechanism:
+room for a meal cue at most about 1 h early. Either the cues barely change, or they change in ways that keep the organs in step. Each manifestation points to a mechanism:
 - a quieter rhythm can come from a weaker drive, a stronger damping or fewer clock-bearing cells. They differ in what happens to the organ's own
   noise, which is not known well enough in COPD, intensive care or tumour stroma (A549, A514). Nor is it decided whether the loss in COPD and
   intensive care arises before the mRNA, although most of it shows there (A552);
@@ -1453,7 +1448,7 @@ models that desynchronise organs, such as high-fat feeding, may impose such a co
 disease, at our limits, does not. This is a hypothesis, not a result. It reads the mouse-human difference as one of
 the disturbance, not of the circadian system.
 
-In the systemic diseases we read, disease changed at most how loud every tissue's clock is (COPD); only
+In the systemic diseases we read, no chronic disease reproducibly changed the organs' clocks; only
 a local cue or a cell that stops following moved a tissue out of step. The two routes come from the frame and were
 stated after part of the disease data were seen.
 
@@ -1570,7 +1565,7 @@ before scoring.
 6. **A488 (outputs)**: supplement (A523: PC-robust, not replicated in independent breast patients).
 7. **PI question Q24**: the A498 patient-level axis, cell state against hospital-hours anisotropy.
 8. **The fetal liver in the abstract**: added (user, 2026-12-19; A516 PASS).
-9. **The proposed summary of 2026-12-22** (150 words): intensive care leaves the abstract, COPD is the named exception. For the user. After A555 (not replicated) the proposal is to leave COPD out.
+9. **The proposed summary of 2026-12-22** (130 words): intensive care and, after A555, COPD are out (user, 2026-12-22). The rest of the wording is for the user.
 10. **Cancer cells' clock as a running clock**: the user counts the cell lines, the pre-mRNA lead and the published recordings as enough for
     "a clock of their own"; the open alternative is stated in §7. PI to confirm (Q46).
 11. **Where organ volume is set (A548)**: now in §2 and the Discussion only. It could take the place of a highlight ("Organ clocks differ in

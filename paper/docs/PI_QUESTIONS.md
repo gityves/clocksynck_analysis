@@ -1310,9 +1310,9 @@ Per the registered reading, c stays reported without intervals (ranks, Δc, d*).
   say so.
 - **Framing (user, 2026-12-21).** Intensive care is not a physiological state and leaves the abstract. COPD is the real exception: a lower amplitude, similar
   across organs, with coupling and phase kept. Brain death: the shared new order leads, stretched pair phases are descriptive.
-- **COPD after A555 (2026-12-22).** Not replicated in the lungs of two independent surgical cohorts (+0.10, -0.05 to 0.26). Proposal: COPD leaves the
-  summary and stays in §5 as a GTEx observation in sudden deaths, with the failed replication beside it.
-- **For the PI:** (i) agree with "a weaker daily drive" for slow deaths (shown) and intensive care (fits), with the cause left open for COPD? (ii) agree with the 150-word summary at the top of
+- **COPD after A555 (2026-12-22).** Not replicated in the lungs of two independent surgical cohorts (+0.10, -0.05 to 0.26). COPD leaves the
+  summary (user, 2026-12-22) and stays in §5 as a GTEx observation in sudden deaths, with the failed replication beside it.
+- **For the PI:** (i) agree with "a weaker daily drive" for slow deaths (shown) and intensive care (fits), with the cause left open for COPD? (ii) agree with the summary at the top of
   `STORYLINE_2026-12-18.md`? (iii) is there a clinical dataset with the first hours of intensive care (repeated biopsies or blood with known times), the
   only design that could show what acts within a day?
 - **Nothing is paused.**
