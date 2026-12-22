@@ -1545,6 +1545,8 @@ before scoring.
 9. **The proposed summary of 2026-12-22** (150 words): intensive care leaves the abstract, COPD is the named exception. For the user.
 10. **Cancer cells' clock as a running clock**: the user counts the cell lines, the pre-mRNA lead and the published recordings as enough for
     "a clock of their own"; the open alternative is stated in §7. PI to confirm (Q46).
+11. **Where organ volume is set (A548)**: now in §2 and the Discussion only. It could take the place of a highlight ("Organ clocks differ in
+    strength before the mRNA, not through mRNA lifetime", 74 characters). For the user.
 
 ---
 
