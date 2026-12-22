@@ -2,6 +2,8 @@
 
 For a group difference, the change of the shared variance (a) and of the organs' own clock variance (g), gene-level noise taken
 out: lost drive g = 0, damping g = a / 2, a weaker signal as a whole g = a (METHOD 3b). Model `common.clock_strength.estimate`.
+COPD: one model with the group as covariate. Intensive care (amendment of 2026-12-22, before scoring): the arms are fitted apart,
+because the organs of brain-dead donors have another arrangement; a and g are medians over the organs. The pooled model is a sensitivity.
   --stage power  nuisance with every group difference at 0; what the designs decide, on simulated data
   --stage score  H549.1-5 and the descriptive readouts (run once, after the power note is committed)
 Outputs (`../output/`): design.csv, power.csv, decidable.csv | tests.csv, estimates.csv, organs.csv. Aggregates only.
@@ -28,7 +30,8 @@ OUT = HERE.parents[1] / "output"
 SOLID = ["Muscle - Skeletal", "Thyroid", "Artery - Tibial", "Heart - Atrial Appendage", "Adipose - Visceral (Omentum)", "Esophagus - Mucosa",
          "Nerve - Tibial", "Skin - Not Sun Exposed (Suprapubic)", "Skin - Sun Exposed (Lower leg)", "Adipose - Subcutaneous", "Lung"]
 MORE = ["Breast - Mammary Tissue", "Heart - Left Ventricle", "Liver", "Artery - Aorta", "Esophagus - Muscularis"]
-SIZE = {"icu": -0.41, "icu_living_brain": -0.41, "copd": -0.40}
+SIZE = {"icu": -0.80, "icu_living_brain": -0.80, "copd": -0.40}
+APART = ("icu", "icu_living_brain")
 SEED, N_PERM, N_BOOT, N_SIM, BATCH = 549, 1000, 500, 100, 50
 TRIO = ["PER1", "PER2", "NR1D1"]
 T0 = time.time()
@@ -97,12 +100,38 @@ def permuted(d, blocks, n, rng):
     return X
 
 
+# ---- the two changes -------------------------------------------------------------------------------------------------
+def arms(d, case, weights, start):
+    """Per draw and organ: change of log S and of log psi, each arm fitted apart. `case` (0 / 1), `weights`: draws x donors."""
+    rest = d.with_x(d.x[:, 1:])
+    reference, cases = (C.estimate(rest, weights=weights * arm, start=s, max_iter=200) for arm, s in ((1 - case, start[0]), (case, start[1])))
+    return cases.log_S - reference.log_S, cases.log_psi - reference.log_psi
+
+
+def changes(d, apart, start, case=None, weights=None):
+    """Draws x (a, g). `start`: a pooled fit, or one fit per arm when `apart`."""
+    case = d.x[None, :, 0] if case is None else case
+    weights = np.ones_like(case) if weights is None else weights
+    if apart:
+        return np.column_stack([np.median(x, axis=1) for x in arms(d, *np.broadcast_arrays(case, weights), start)])
+    X = np.repeat(d.x[None], len(case), 0)
+    X[:, :, 0] = case
+    f = C.estimate(d, x=X, weights=weights, start=start)
+    return np.column_stack([f.a[:, 0], f.g[:, 0]])
+
+
+def start_of(d, apart):
+    if not apart:
+        return C.estimate(d)
+    rest, case = d.with_x(d.x[:, 1:]), d.x[:, 0]
+    both = C.estimate(rest)
+    return [C.estimate(rest, weights=w[None], start=both) for w in (1 - case, case)]
+
+
 # ---- organ heterogeneity ---------------------------------------------------------------------------------------------
 def organ_changes(d, case, start0, start1):
-    """Per draw: log S of every organ in cases minus controls, each arm fitted alone (covariates kept). `case`: draws x donors."""
-    rest = d.with_x(d.x[:, 1:])
-    fits = [C.estimate(rest, weights=w, start=s, max_iter=150) for w, s in ((1 - case, start0), (case, start1))]
-    return fits[1].log_S - fits[0].log_S
+    """Per draw: log S of every organ in cases minus controls, each arm fitted apart. `case`: draws x donors."""
+    return arms(d, case, np.ones_like(case), (start0, start1))[0]
 
 
 def heterogeneity(change, n):
@@ -121,13 +150,13 @@ def power():
                            organs_per_case=d.seen[case].sum(1).mean(), organs_per_control=d.seen[~case].sum(1).mean()))
         nuisance = C.estimate(d, fixed=("a", "g"))
         base = {k: v[0].copy() for k, v in nuisance.params.items()}
+        start = [C.estimate(d.with_x(d.x[:, 1:]), fixed=("a", "g"))] * 2 if name in APART else nuisance
         a = SIZE[name]
         for truth, (da, dg) in dict(drive=(a, 0), damping=(a, a / 2), dilution=(a, a), nothing=(0, 0)).items():
             q = {k: v.copy() for k, v in base.items()}
             q["a"][0], q["g"][0] = da, dg
             q["D"][:, :, 0] = 0
-            fits = [C.estimate(C.simulate(d, q, np.random.default_rng([SEED, 1, r])), start=nuisance, max_iter=200) for r in range(N_SIM)]
-            x = np.array([[f.a[0, 0], f.g[0, 0]] for f in fits])
+            x = np.concatenate([changes(C.simulate(d, q, np.random.default_rng([SEED, 1, r])), name in APART, start) for r in range(N_SIM)])
             half, full = x[:, 1] - x[:, 0] / 2, x[:, 1] - x[:, 0]
             rows.append(dict(design=name, truth=truth, a=x[:, 0].mean(), a_sd=x[:, 0].std(ddof=1), g=x[:, 1].mean(), g_sd=x[:, 1].std(ddof=1),
                              no_damping=np.mean(half - 1.645 * half.std(ddof=1) > 0), no_dilution=np.mean(full - 1.645 * full.std(ddof=1) > 0),
@@ -159,7 +188,7 @@ def power():
     print(pd.DataFrame(design).round(2).to_string(index=False))
     print(P.round(3).to_string())
     ok = lambda n, col, cause: bool(P.loc[(n, "drive"), col] >= .8 and P.loc[(n, cause), col] <= .05)  # noqa: E731
-    D = {"H549.1": ok("icu", "no_damping", "damping"), "H549.2": bool(P.loc[("copd", "drive"), "quieter"] >= .8),
+    D = {"H549.1": ok("icu", "no_damping", "damping"), "H549.1 living brain": ok("icu_living_brain", "no_damping", "damping"), "H549.2": bool(P.loc[("copd", "drive"), "quieter"] >= .8),
          "H549.3": ok("copd", "no_dilution", "dilution"), "H549.4": ok("copd", "no_damping", "damping"), "H549.5": found >= .8,
          "H549.5 share found": round(found, 3)}
     pd.Series(D).to_csv(OUT / "decidable.csv")
@@ -167,25 +196,23 @@ def power():
 
 
 # ---- score -------------------------------------------------------------------------------------------------------------
-def read(name, drop=None, n_boot=N_BOOT, n_perm=N_PERM):
+def read(name, drop=None, n_boot=N_BOOT, n_perm=N_PERM, apart=None):
+    apart = name in APART if apart is None else apart
     d, blocks = states(name, drop)
-    f = C.estimate(d)
-    case = d.x[:, 0] == 1
+    case, start = d.x[:, 0] == 1, start_of(d, apart)
+    a, g = changes(d, apart, start)[0]
     rng = np.random.default_rng([SEED, 4])
-    null = np.concatenate([np.column_stack([q.a[:, 0], q.g[:, 0]]) for s in batches(n_perm)
-                           for q in [C.estimate(d, x=permuted(d, blocks, s.stop - s.start, rng), start=f)]])
+    null = np.concatenate([changes(d, apart, start, case=permuted(d, blocks, s.stop - s.start, rng)[:, :, 0]) for s in batches(n_perm)])
     W = C.bootstrap_weights(len(d.donors), n_boot, np.random.default_rng([SEED, 5]), case)
-    boot = np.concatenate([np.column_stack([q.a[:, 0], q.g[:, 0]]) for s in batches(n_boot) for q in [C.estimate(d, weights=W[s], start=f)]])
-    a, g = f.a[0, 0], f.g[0, 0]
-    out = {}
+    boot = np.concatenate([changes(d, apart, start, case=np.broadcast_to(d.x[None, :, 0], W[s].shape), weights=W[s]) for s in batches(n_boot)])
+    out = dict(design=name, genes="core loop" if drop else "14 genes", model="arms apart" if apart else "one model")
     for key, fn in dict(shared=lambda x: x[:, 0], own=lambda x: x[:, 1], own_minus_half=lambda x: x[:, 1] - x[:, 0] / 2,
                         own_minus_shared=lambda x: x[:, 1] - x[:, 0]).items():
         est, sd = float(fn(np.array([[a, g]]))[0]), max(fn(boot).std(ddof=1), fn(null).std(ddof=1))
         out |= {key: est, f"{key}_lo": est - 1.645 * sd, f"{key}_hi": est + 1.645 * sd}
-    out |= dict(design=name, genes="core loop" if drop else "14 genes", p_shared=float((1 + np.sum(null[:, 0] <= a)) / (1 + len(null))),
-                kappa=g / a, cases=int(case.sum()), controls=int((~case).sum()))
-    say(name, out["genes"], {k: round(v, 3) for k, v in out.items() if isinstance(v, float)})
-    return out, d, blocks, f
+    out |= dict(p_shared=float((1 + np.sum(null[:, 0] <= a)) / (1 + len(null))), kappa=g / a, cases=int(case.sum()), controls=int((~case).sum()))
+    say(name, out["genes"], out["model"], {k: round(v, 3) for k, v in out.items() if isinstance(v, float)})
+    return out, d, blocks
 
 
 def score():
@@ -195,9 +222,11 @@ def score():
         rows.append(r)
     for name in SIZE:
         rows.append(read(name, TRIO, 200, 200)[0])
-    E = pd.DataFrame(rows).set_index(["design", "genes"])
+    for name in APART:
+        rows.append(read(name, None, 200, 200, apart=False)[0])
+    E = pd.DataFrame(rows).set_index(["design", "genes", "model"])
     E.to_csv(OUT / "estimates.csv")
-    d, blocks, _ = keep["copd"]
+    d, blocks = keep["copd"]
     case = (d.x[:, 0] == 1).astype(float)
     rest = C.estimate(d.with_x(d.x[:, 1:]))
     start = [C.estimate(d.with_x(d.x[:, 1:]), weights=w[None], start=rest) for w in (1 - case, case)]
@@ -211,7 +240,7 @@ def score():
     p_het = float((1 + np.sum(H >= h)) / (1 + len(H)))
     pd.DataFrame(dict(organ=d.organs, cases=n, change_log_S=change[0])).to_csv(OUT / "organs.csv", index=False)
     say("copd heterogeneity", round(h, 3), "null median", round(float(np.median(H)), 3), "p", round(p_het, 3))
-    icu, copd = E.loc[("icu", "14 genes")], E.loc[("copd", "14 genes")]
+    icu, copd = E.loc[("icu", "14 genes", "arms apart")], E.loc[("copd", "14 genes", "one model")]
     quieter = bool(copd.shared < 0 and copd.p_shared < .05)
     V = {"H549.1": bool(icu.shared < 0 and icu.own_minus_half_lo > 0), "H549.2": quieter, "H549.3": bool(quieter and copd.own_minus_shared_lo > 0),
          "H549.4": bool(quieter and copd.own_minus_half_lo > 0), "H549.5": bool(p_het > .05)}
