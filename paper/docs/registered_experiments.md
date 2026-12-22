@@ -18853,3 +18853,14 @@ With the registered 90 % interval the gate is missed (0.077 of the data sets pas
 
 **A548, A552 and A553, amendment on the depth of the pre-mRNA (2026-12-22; A548 and A552 not scored, no clock statistic of their data read).** The scripts took total minus exonic coverage as the depth of the unspliced reads. recount3 counts a base once per overlapping gene, so that difference is negative in all GTEx samples and in the muscle samples of the mouse; the simulations of the power stages used a fixed depth and did not show it. **New depth:** the coverage summed over all introns (`intron_sum`). In the 606 skin samples for which A532 summed every gene's direct introns, it follows that sum with r = 0.987 (logs; SD of the log ratio 0.065); the exonic depth, unchanged, with r = 0.993 (0.028). The power notes hold: they do not use these depths.
 **A553 had been run once with the wrong depth** (2026-12-22, commit ffeaa9c): no estimate came out (muscle without a depth), but the volumes and leads of the other organs were printed. They are void. The second run is reported with this mark.
+
+**A552 power note (2026-12-22; 100 simulated pairs per truth; group labels not used in the nuisance; `A552_quieting_premrna/output/{power,decidable,design}.csv`): neither design is decidable by the registered rule (0.76 and 0.75 against the 0.80 required); the values will be reported as estimates.** COPD 35 cases against 196 controls, 16 organs, 2,286 samples; intensive care with a living brain 69 against 229, 11 organs, 2,314 samples. An organ's own deviations correlate 0.76 / 0.77 between the two kinds of RNA.
+
+| design | truth | a, mRNA (SD) | a, pre-mRNA (SD) | D (SD) | "at or before transcription" | "after transcription" |
+|---|---|---|---|---|---|---|
+| COPD | in both kinds of RNA | -0.52 (0.16) | -0.52 (0.16) | -0.01 (0.09) | **0.76** | 0.00 |
+| | in mature mRNA only | -0.52 (0.16) | -0.06 (0.15) | 0.46 (0.09) | 0.00 | 0.86 |
+| intensive care, living brain | in both | -0.76 (0.17) | -0.76 (0.15) | 0.00 (0.15) | **0.75** | 0.00 |
+| | in mature mRNA only | -0.76 (0.17) | -0.09 (0.14) | 0.66 (0.13) | 0.00 | 0.84 |
+
+A first power run returned no pre-mRNA values: in some simulated data sets a trial step of the fit overflowed (own noise of an organ at 0 in the pre-mRNA). `common/clock_strength.py` now limits its exponents to +-30; fits that converged before are unchanged (largest difference 2e-5 over 80 fits).
