@@ -73,9 +73,9 @@ the body without reordering them. Instead, desynchrony is local:
 psoriatic lesions run about 1.5 h late, more than atopic lesions, and cancer cells loosen the link to the patient that their stroma keeps, up
 to a detached clock in oesophageal cancer. Only brain death reorders the organs.
 
-**Proposed summary, 2026-12-22** (185 words; linked style chosen by the user over the 146-word version, length accepted; Cell asks for at most 150). The temporal organisation of organ clocks is thought to be altered in human disease. However, whether and how these clocks become
-desynchronised within individuals remains unknown. We developed an approach that, rather than assigning times to samples, measures how the clocks within one
-person relate, from organs to cell types: their coupling, strength and phase. In health, organs share one ordered body time, whose clock pattern is present
+**Proposed summary, 2026-12-22** (178 words; linked style chosen by the user over the 146-word version, length accepted; Cell asks for at most 150). The temporal organisation of organ clocks is thought to be altered in human disease. However, whether and how these clocks become
+desynchronised within individuals remains unknown. We developed an approach to measure the coupling, strength and phase of the clocks within one
+person, from organs to cell types. In health, organs share one ordered body time, whose clock pattern is present
 before birth in the adrenal cortex, lung and liver. In four mammals, louder organs follow it more closely, as expected if systemic cues drive damped tissue
 oscillators. Disease could then desynchronise organs systemically, by altering cues that organs rely on to different degrees, or locally. We find that
 diabetes, obesity and ageing, often proposed to desynchronise organs, leave synchrony intact, as do four other chronic conditions and inflammatory bowel
@@ -86,7 +86,7 @@ cells loosen the link to the patient that their stroma keeps, up to a detached c
 left out of the count: fewest cases (62), mostly ventilated donors; it stays in the forest plot with its limits.
 
 **Highlights** (optional, at most 85 characters each).
-- Clocks within one person are compared directly, without assigning times to samples
+- Clocks within one person are compared directly, without known sampling times
 - Organs share one body time; louder organs follow it more closely in four mammals
 - Diabetes, ageing and bowel disease keep organs in step
 - Desynchrony is local: psoriatic lesions, and cancer cells but not their stroma
@@ -202,7 +202,7 @@ the answer pattern, not a separate test. Manifestations are neither stages of a 
 
 **What we show.**
 - **The reading.** clocksync reads the clock state a compartment shares with the same person's other compartments (the
-  host). No sample is assigned a time and constant offsets cancel, so samples taken in hospital hours can be used.
+  host). No sampling time is needed (an internal phase per person comes out, but is not the aim) and constant offsets cancel, so samples taken in hospital hours can be used.
 - **What differs from sample orderers** (CHIRAL, CYCLOPS, CoFE assign times; the question here is whether one person's clocks agree):
   - they do not compute coupling. It would have to be derived from their times in a second step, and the complex SVD that CHIRAL uses for
     amplitudes and phases does not model the measurement noise, which coupling needs separated from the organ's own noise (user, 2026-12-22);
@@ -1602,7 +1602,7 @@ before scoring.
 6. **A488 (outputs)**: supplement (A523: PC-robust, not replicated in independent breast patients).
 7. **PI question Q24**: settled by A517b (followers keep their healthy sign); see `PI_QUESTIONS_ARCHIVE.md`.
 8. **The fetal liver in the abstract**: added (user, 2026-12-19; A516 PASS).
-9. **The proposed summary of 2026-12-22** (185 words): intensive care is back in (user's linked version), COPD stays out after A555 and counts among the "four other
+9. **The proposed summary of 2026-12-22** (178 words): intensive care is back in (user's linked version), COPD stays out after A555 and counts among the "four other
    chronic conditions" (with hypertension, ischaemic heart disease and smoking). The rest of the wording is for the user.
 10. **Cancer cells' clock as a running clock**: the user counts the cell lines, the pre-mRNA lead and the published recordings as enough for
     "a clock of their own"; the open alternative is stated in §7. PI to confirm (Q46).
