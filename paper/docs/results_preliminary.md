@@ -14678,3 +14678,20 @@ Fast cohort, ventilated fast donors removed, T2D excluded, 1:1 RIN-rematched; po
 - **Limit found on reading A109 again.** The model measures everything the organs share in the clock plane. In ventilated donors about half of that is a displacement along one axis (A109 H109.2: displacement fraction 0.44; 0.68 of the shared covariance along the glucocorticoid direction), not a turning clock. A clock that fades beside a displacement that stays would also give a flat total. A550 separates the two.
 - Code: `exploratory/A547_icu_time_constant/scripts/a547.py --stage score`, model `common/clock_strength.py`.
 <!-- src: paper/exploratory/A547_icu_time_constant/output/{tests,estimates,organs,companions,power,decidable,design}.csv -->
+
+## A550 (2026-12-22, scored; one run, 14 min, after the power note): the clock itself does not fade with time on the ventilator either (H550.1-3 FAIL): it is quieted at once and what is left holds; the displacement of A109 is a small part of what the solid organs share
+Same donors, organs, genes and covariates as A547. What a donor's organs share is split into a clock that turns and a displacement along one axis (`common/clock_strength.py`, `TwoParts`); 500 permutations, 300 donor bootstraps, 40 off-plane planes, 60 responsive sets.
+
+| quantity | estimate (90 %) | fading clock behind a displacement predicts |
+|---|---|---|
+| change of the log clock variance per day | **-0.030 (-0.099 to 0.014)** | -0.247 |
+| step of the clock at day 0 against fast deaths (median over organs) | **-0.69 (-0.94 to -0.27)** | 0 |
+| change of the log displacement variance per day | 0.060 (-0.046 to 0.113) | 0 |
+| displacement, share of the shared variance, median organ | 0.04 (0.01 to 0.26) ventilated; 0.07 (0.01 to 0.18) fast deaths | large in ventilated donors |
+
+- **H550.1 FAIL** (p 0.16; z -1.48, 5th percentile of the off-plane planes -3.72, of the responsive sets -2.01). **H550.2 FAIL** (the interval excludes -0.247; a time constant below 20 d is excluded). **H550.3 FAIL on the low side** (the step excludes 0). All three were decidable (power note).
+- Descriptive: core loop rate -0.016 (-0.075 to 0.023), step -0.90 (-1.14 to -0.47); organ donors -0.048 (-0.110 to 0.010; 288), living brain -0.007 (-0.203 to 0.097; 73); own noise -0.025 per day (-0.044 to -0.011).
+- **Reading (registered).** "The clock is quieted at once and what is left holds." A547 stands: its flat trend did not come from a donor state hiding a fading clock. The large displacement of A109 (0.44) is not found in these solid organs one donor at a time.
+- **Consequence for METHOD 3b.** The one-to-two-week time constant of a shifted schedule (A201, A257) does not describe what intensive care does. Whatever quiets the clocks acts within about a day of admission and does not deepen over the following two weeks.
+- Code: `exploratory/A547_icu_time_constant/scripts/a550.py --stage score`.
+<!-- src: paper/exploratory/A547_icu_time_constant/output/a550/{tests,estimates,organs,companions,power,decidable}.csv -->
