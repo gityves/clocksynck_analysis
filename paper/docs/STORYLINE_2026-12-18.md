@@ -653,7 +653,9 @@ do not.** Size: 3/4 to full A4, 7 panels.
 - The systemic route is not seen. Chronic disease and ageing change nothing at stated limits; organ offsets stay
   within about 0.4-0.8 h, the metabolic organs (liver, adipose, muscle: the feeding-cue case) do not move in
   diabetes (+0.02 h, -0.25 to 0.30; A235), and organs that rely more on feeding in mice do not lead in people (a graded lead above 0.53 h in
-  diabetes and 0.81 h in obesity is excluded; A543). Inflammatory bowel disease does not move the gut: 563 paired lesions keep
+  diabetes and 0.81 h in obesity is excluded; A543). If human organs weigh meals as mouse organs do, the meal cue itself reaches them at most
+  1.0 h (diabetes) or 1.5 h (obesity) earlier than the other cues do (E: the same bounds over the liver-heart difference in weight, 0.548),
+  against several hours in mice on a high-fat diet. Inflammatory bowel disease does not move the gut: 563 paired lesions keep
   the patient's time within about half an hour (A479).
 - **COPD is the exception.** It lowers the clock's amplitude across the body and leaves the organs coupled and in phase. Reviews
   expect organs that fall out of step; COPD shows organs that all turn down together.
@@ -772,7 +774,7 @@ whole body's clocks down in step (quieter), and breaks locally in psoriatic lesi
 | A382 | clock volume in chronic disease | loss beyond 10 % excluded in 5 of 7 (T2D 0.979, ischaemic heart disease 0.968); COPD and depression not excluded | C | 5a |
 | A545 | body-wide dampening in chronic disease, sudden deaths | COPD Q -0.241 (Holm 0.04995), timed amplitude ratio 0.82 (Holm 0.004), no excess organ differences (p 0.49), not steroid users; T2D Q -0.194, timed +0.122 (p 0.73); four others not decided | R (registered on seen data) | 5a, 5c |
 | A549 | COPD: shared rhythm and own noise by maximum likelihood | shared -0.45 (-0.81 to -0.09), p 0.003; own noise not decidable; 15 of 16 organs down | R / D | S5 |
-| A543 | do organs that rely more on feeding lead in T2D and obesity? | no (FAIL): -0.24 h (-1.01 to 0.53), -0.42 h (-1.66 to 0.81); no equivalence | C | 5a |
+| A543 | do organs that rely more on feeding lead in T2D and obesity? | no (FAIL): -0.24 h (-1.01 to 0.53), -0.42 h (-1.66 to 0.81); no equivalence; the meal cue at most 1.0 h / 1.5 h early (E) | C | 5a |
 | A546 | obesity: coupling in sudden deaths without diabetes | body-wide +0.009 (-0.064 to 0.082), metabolic organs -0.045 (-0.165 to 0.076); skeletal muscle -0.51 (-0.85 to -0.17), descriptive | C / D | 5a, S5 |
 | A306 | gain and departure of the diseased organ against companion organs | factors of about 1.3-1.5 excluded (5 powered readouts) | R | S5 |
 | A450, A455 | every chronic-disease and age verdict with RIN balanced; split of the obesity lean | every verdict stands except obesity in the metabolic organs: equivalence no longer decidable, d* -0.122 (-0.209 to -0.036), a lean towards lower coupling; the split into drive, own noise or offset is not decidable (A455) | R / D | 5a (obesity row), S5 |
@@ -1394,8 +1396,8 @@ places health, development and disease on the same few axes:
 strongly the drive reaches them. Disease could therefore desynchronise organs systemically, by changing a cue that
 organs rely on to different degrees, or locally. For timing, the data show the local route only. Chronic disease leaves organ
 offsets within about 0.4-0.8 h, including the metabolic organs in diabetes (liver, adipose, muscle: +0.02 h), the
-feeding-cue case; organs that rely more on feeding do not lead (a graded lead above half an hour in diabetes is excluded; A543). Either the cues
-barely change, or they change in ways that keep the organs in step, as in COPD. Each manifestation points to a mechanism:
+feeding-cue case; organs that rely more on feeding do not lead (a graded lead above half an hour in diabetes is excluded; A543), which leaves
+room for a meal cue at most about 1 h early. Either the cues barely change, or they change in ways that keep the organs in step, as in COPD. Each manifestation points to a mechanism:
 - a quieter rhythm can come from a weaker drive, a stronger damping or fewer clock-bearing cells. They differ in what happens to the organ's own
   noise, which is not known well enough in COPD, intensive care or tumour stroma (A549, A514);
 - a damaged clock would raise own noise ("noisier"): no context tested showed this;
