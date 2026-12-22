@@ -14713,3 +14713,19 @@ Slopes of the log shared clock variance on two person states, estimated in fast 
 - **Limits.** The observed loss is the group term of one model for both groups; with a fit per group it is -0.82 (A550: step -0.69 and -0.030 per day over 4.2 days), which makes the share 0.19 (arithmetic, E). Association only; steroid treatment and the body's own steroids are not separated.
 - Code: `exploratory/A549_quieting_fingerprint/scripts/a551.py --stage score`.
 <!-- src: paper/exploratory/A549_quieting_fingerprint/output/a551/{tests,estimates,slopes,slopes_within_cases,overlap}.csv -->
+
+## A549 (2026-12-22, scored; one run, 11 min, after the power note; no test decidable, values are estimates): with gene-level noise taken out, neither intensive care nor COPD can be read as a lost drive, a stronger damping or a weaker clock signal: own noise is not known well enough; COPD's lower shared rhythm is found again
+Change of the log shared variance (a) and of the organs' own clock variance (g) between the groups, gene-level noise in the measurement covariance; intervals +- 1.645 x the larger of the bootstrap and permutation SD.
+
+| design (14 genes) | shared rhythm, a | own noise, g | g - a / 2 (above 0: no damping) | g - a (above 0: not diluted) |
+|---|---|---|---|---|
+| intensive care, 361 against 230, arms fitted apart | **-0.73 (-1.06 to -0.40)**, p 0.001 | -0.27 (-0.74 to 0.19) | 0.09 (-0.40 to 0.58) | 0.46 (-0.11 to 1.02) |
+| living brain only, 73 against 230, arms apart | -0.66 (-1.08 to -0.25), p 0.002 | -0.31 (-1.18 to 0.57) | 0.03 (-0.88 to 0.93) | 0.36 (-0.61 to 1.33) |
+| COPD, 35 against 198, one model | **-0.45 (-0.81 to -0.09)**, p 0.003 | -0.06 (-0.60 to 0.47) | 0.16 (-0.41 to 0.73) | 0.39 (-0.27 to 1.04) |
+
+- **H549.1 FAIL, not decidable.** The estimate lies between a lost drive and a stronger damping (g / a 0.37). The model registered first (one set of gains for both groups) would have passed (g - a / 2 = 0.34, 0.07 to 0.61): what it reads as own noise kept is in part the other arrangement of the organs of brain-dead donors. The real intervals are twice as wide as the simulated ones (SD 0.28 against 0.15).
+- **H549.2 (R on seen data): COPD is quieter** (p 0.003), the finding of A545 (timed amplitude ratio 0.82, clock-plane variance -0.24) with another estimator on largely the same donors; not an independent test. Core loop -0.38 (-0.87 to 0.10), p 0.015. **H549.3-4 not decided.**
+- **H549.5.** Organ changes in COPD: 15 of 16 organs down (aorta +0.21), dispersion p 0.14; a dispersion of SD 0.5 would be found in 0.70 only, so "similar in all organs" is a description, not a test result.
+- **Consequence.** A412 read intensive care as "shared rhythm down, own noise unchanged: a lost drive" (kappa -0.054, -0.141 to 0.245), with about 45 % of the own noise being gene-level noise that follows neither. With that noise taken out and each group fitted on its own, the data do not say which of the three causes acts. The paper should say "quieter, in order" for intensive care and COPD and leave the cause open.
+- Code: `exploratory/A549_quieting_fingerprint/scripts/a549.py --stage score`.
+<!-- src: paper/exploratory/A549_quieting_fingerprint/output/{estimates,tests,organs,power,decidable,design}.csv -->
