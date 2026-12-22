@@ -19,8 +19,9 @@ New questions are added here; answered ones move to the archive with the answer 
 5. **Brain death (Q41).** The donors share a new order of organs (A317, registered, p 0.0025; the compass gives p 0.065, descriptive). One resource, and brain
    death cannot be separated from organ procurement. *Recommended: A317 leads, with that limit in the text. Is the summary's last sentence then
    acceptable as it stands?*
-6. **Before birth (Q43).** "The clock's pattern appears before birth in the adrenal cortex, lung and liver." The pattern is shown; a running, daily clock
-   is not (no fetal sample has a known time). *Agree with "pattern"?*
+6. **Before birth (Q43).** The summary says "the clock's pattern appears before birth in the adrenal cortex, lung and liver". For the adrenal the text goes
+   further: "best explained by a clock already at work before birth", from the pattern, its blind replication, the core genes alone, the two-dimensional
+   shape, and the fetal adrenal clock of rats. Period and dependence on the mother stay open. *Agree with "pattern" in the summary and this in the text?*
 7. **CHIRAL.** (a) The paper presents a different question (are one person's clocks in step?), not a better CHIRAL; Figure 1d shows that existing methods,
    CHIRAL included, lose the phase relations between organs in hospital hours. (b) Figure S5 shows that the fall of rhythmic genes with age shrinks
    when death types are matched (-0.58 to -0.20; the difference narrowly misses significance; A101b). *Comfortable with both?*

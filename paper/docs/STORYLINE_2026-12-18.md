@@ -580,8 +580,13 @@ Which cause lies behind a quieter clock was asked in three human states, with no
 8. what would settle it: samples with known times, or pre-mRNA running ahead (neither shown before birth: A328b, A338).
 
 The adrenal passes 1 to 6; on 7 its core loop keeps the pattern (A328) but not a measurable size (A535: not decided). The lung passes
-1, 2 and 4, and 7 is borderline (A269). The heart and kidney stop at 1. A state that hormones of mother or fetus impose on the clock genes stays the
-simplest alternative, and the text says so.
+1, 2 and 4, and 7 is borderline (A269). The heart and kidney stop at 1. For the adrenal, the
+text says (user, 2026-12-22): "The fetal adrenal carries the clock's pattern from the first trimester, in independent laboratories and in the core clock
+genes alone, and its states turn rather than move along one line. As the fetal adrenal clock is known to cycle in rats, this is best explained by a clock
+already at work before birth. Its period, and how far it depends on the mother, remain open." Limits beside it: the rat work is close to birth, the blind
+samples are from weeks 7 to 11; hormones acting on the clock genes stay the alternative; the core loop keeps the pattern (A328) but not a measurable size
+(A535). Lung and liver: "pattern" only. The delay between pre-mRNA and mRNA is quoted as compatible with a daily rhythm and too imprecise for a period
+(0.90 h, -0.78 to 2.86, 14 genes; core loop 0.04 h, -1.10 to 0.98; liver 0.60 h, -0.11 to 1.08; A328b), all three in S4.
 
 **What we show.**
 - **Only stage 1 is read.** Fetal samples carry no sampling times, and the organs of one fetus are too few to estimate
