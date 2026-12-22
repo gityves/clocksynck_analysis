@@ -1,11 +1,11 @@
-"""A557: compass before and after "every group has its own baseline", on every design that compares two groups.
+"""A558: compass before and after "every group has its own baseline", on every design that compares two groups.
 
 The designs, options and seeds are those of A479 (disease scan), A478 (GTEx) and A554; only clocksync differs. The version is the one on
 PYTHONPATH: the tag `before-group-baselines` (--version before) or the fix (--version after); the script checks which one it got.
 
-    PYTHONPATH=<clocksync>/src python a557.py run --version before|after --designs <name ...> [--jobs 4]
-    python a557.py size                 # difference in mean expression between the groups, per compartment
-    python a557.py report               # calls lost and gained, couplings, the registered test: output/*.csv
+    PYTHONPATH=<clocksync>/src python a558.py run --version before|after --designs <name ...> [--jobs 4]
+    python a558.py size                 # difference in mean expression between the groups, per compartment
+    python a558.py report               # calls lost and gained, couplings, the registered test: output/*.csv
 
 Outputs: output/<version>/<design>/ (`Compass.to_dir`). GTEx: aggregates only (no per-donor table is written).
 """
