@@ -14779,3 +14779,15 @@ Change of the log variance of the rhythm that a donor's organs share, in mature 
 - The mRNA values repeat A549 on the same donors with another count source and 12 instead of 14 genes (-0.45 and -0.66 there); they are not new evidence.
 - Code: `exploratory/A552_quieting_premrna/scripts/a552.py --stage score`; counts by A548's counter.
 <!-- src: paper/exploratory/A552_quieting_premrna/output/{estimates,tests,power,decidable,design}.csv; log results/logs/a552_score.log -->
+
+## Correction to the readings of A547, A549 and A550 (2026-12-22, after the user's objection; no new analysis, no number changes): intensive care fits a weakened drive; these tests do not speak against it
+The entries say "an acute suppression" and "a lost drive is withdrawn", and the storyline had said that intensive care "acts on clocks directly". That went too far.
+
+- **Left out of the entries.** Ventilated donors have lost the time of day: internal time follows the hour of death with R 0.142 (380 donors), against 0.631 in sudden deaths (244); 0.158 with a living brain, 0.174 in brain death (A27, A314). Slow deaths, mostly in hospital and without a ventilator, have lost it as well (0.156, 106 donors). In the third ventilated for the shortest time (median 1.6 days) it is gone already (mean cosine 0.15, then 0.14 and 0.13; A46).
+- **What A547 assumed, and what does not hold.**
+  1. *Clocks relax over about 8 days.* The value comes from re-alignment after a shifted schedule (A201, A257), which includes the time the central clock needs to move. It is an upper limit for the organs. If they respond within days, a weakened drive gives what is seen: a lower level that then holds.
+  2. *Cues are lost when ventilation starts.* They are lost with the illness (see the slow deaths above), so ventilation time is not time since the loss.
+  3. *"There on day 0".* This is the intercept of a straight line. 20 of the 361 donors were ventilated for less than a day, 87 for less than two. The first two days are not resolved.
+- **What stands.** What is left of the shared rhythm does not fade over up to three weeks (-0.032 per day, 90 % -0.089 to 0.009), so the drive is weakened and not gone. Own noise (-0.27, -0.74 to 0.19; A549) fits a weaker drive (0) and a stronger damping (about -0.37) alike.
+- **Wording.** "A weakened drive is the expected reading": the cues are gone, the time of day is lost, the data fit. Not "shown", since sedation, drugs and the acute illness come with the loss of cues, and clocks that merely drift would not scatter over the whole day within two days.
+<!-- src: paper/results/figure_3/output/cues_lost/walltime_hosts.csv; paper/results/figure_3/output/gtex_cues/a46_tertiles.csv; paper/exploratory/A314_vent_walltime/output/groups.csv; paper/exploratory/A549_quieting_fingerprint/output/estimates.csv; ventilation times: counts from the A547 design (scripts/a547.py) -->

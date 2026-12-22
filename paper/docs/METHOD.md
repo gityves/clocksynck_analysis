@@ -151,10 +151,13 @@ s that separates organs. Drive, damping and the share of cells that carry the cl
 **Conditions in people (2026-12-22).** Intensive care and COPD lower the shared rhythm (-0.73 and -0.45 in log variance). The own fluctuation
 falls by 0.27 (-0.74 to 0.19) and 0.06 (-0.60 to 0.47): drive, damping and dilution are not told apart (A549). The kappa of -0.05 first read
 for intensive care (A412) contained the gene-level noise.
-**Intensive care is not a loss of drive in this model.** If K falls to 0 the state fades as exp(-lambda t), its variance by 2 lambda = 0.25 per
-day at the re-alignment times below. Over 361 ventilated donors the rate is -0.03 per day (-0.09 to 0.01), and the loss is there on day 0 (A547;
-the turning state alone: A550). What quiets these clocks acts within a day, faster than relaxation allows: on the cells' clocks, or on their
-synchrony. Glucocorticoid and inflammatory states do not predict it (A551).
+**Intensive care fits a weakened drive; it does not prove one (corrected 2026-12-22).** Ventilated donors have lost the time of day: internal time
+follows the hour of death with R 0.14, against 0.63 in sudden deaths (A27, A314). In the model, weaker daily signals lower S and leave psi. S falls by
+0.73 and psi by 0.27 (-0.74 to 0.19; A549), which fits a weaker drive and a stronger damping alike. If all drive stopped, S would go on falling
+towards 0. Over up to three weeks on the ventilator it does not (-0.03 per day, -0.09 to 0.01; A547; the turning state alone: A550), so part of the
+drive, or of the cells' own synchrony, remains. A547 predicted -0.25 per day from two assumptions that do not hold: 1 / lambda of 8 days (an upper
+limit, see below) and cues lost at the start of ventilation (slow deaths in hospital, without a ventilator, have lost the hour as well: R 0.16).
+Glucocorticoid and inflammatory states predict a sixth of the loss (A551).
 **Cell level.** The organ is a population of self-sustained cell oscillators; its mean field behaves as a damped driven
 oscillator: lambda = the rate at which cells dephase from one another, K = how strongly the body's cues reset them,
 G = K / lambda = the synchrony the cue maintains, sigma^2 / 2 lambda = a fluctuation shared by the cells of a sample
@@ -170,7 +173,8 @@ artefact) but within one arm reads 0.45-0.49 (ad libitum interval excludes 1, in
 between drive and damping, not separated from the baboon; human evidence within organs and post-mortem.
 **Damping rate (descriptive, 2026-11-28).** Re-alignment after a shift gives 1 / lambda of about one to two weeks
 (mouse aorta 7.7 d after a 6 h advance, A201; human muscle core loop 8.5 d after a 12 h behaviour shift, A257 / A335):
-a lightly damped organ clock (lambda about 0.1 / day). Aortic classes of different loudness re-align alike, as a drive
+lambda is at least about 0.1 / day. These times are upper limits of 1 / lambda, since they include the time the central clock itself needs to shift
+(A257 reads the muscle clock as staying close to central time; note of 2026-12-22). Aortic classes of different loudness re-align alike, as a drive
 difference predicts. Phase relaxes as in the linear model; amplitude recovers faster than linear (self-sustained cells).
 
 ## 4. Group contrasts (`Dataset.contrast`, `_core/contrast.py`)

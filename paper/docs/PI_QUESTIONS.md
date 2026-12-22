@@ -7,8 +7,8 @@ Each entry: date, question, what is on hold until it is answered, the evidence (
 ## Open
 
 ### Still with the PI (updated 2026-11-13)
-- **Q47** (at the end, new 2026-12-22): "a lost drive" is withdrawn for intensive care, COPD becomes the named systemic exception, and the summary is
-  rewritten to 150 words. Agree?
+- **Q47** (at the end, new 2026-12-22): intensive care reads as "a weakened drive, expected and not shown", COPD becomes the named systemic exception, and
+  the summary is rewritten to 150 words. Agree?
 - **New 2026-11-13:** results A245-A256 and what they change are summarised in `REVIEW_2026-11-10.md` §6; decisions asked there:
   the luminal A row after A224, whether to request ages (Wu 2020) and TwinsUK phenotypes (MuTHER), whether A243 is run (Q32),
   and the wording of the cancer chapter (Q24) after the synthesis in the ledger addendum of 2026-11-12.
@@ -1293,17 +1293,22 @@ Per the registered reading, c stays reported without intervals (ranks, Δc, d*).
 - **Nothing is paused** (the cancer chapter is closed on the analysis side, 2026-12-21).
 
 ## Q47 (2026-12-22): the oscillator highlight without intensive care, and COPD as the systemic exception
-- **What changed.** Three registered amendments asked what quiets the clocks in intensive care.
-  - It does not build up: the loss is there on the first day and does not grow over two weeks (A547; the clock alone, A550). Clocks that only lost their
-    cues would fade with the re-alignment time of one to two weeks. The prediction fails, with power.
+- **Corrected on 2026-12-22 (user's objection).** The first version proposed to withdraw "a lost drive" for intensive care. These donors have lost
+  the time of day (R with the hour of death 0.14 against 0.63; A27, A314), and a weakened drive fits all we see. It is now the expected reading,
+  not a shown one.
+- **What was tested.** Three registered amendments asked what quiets the clocks in intensive care.
+  - What is left does not fade: the loss does not grow over up to three weeks on the ventilator (A547; the clock alone, A550). All drive is therefore not
+    gone. The faster fading that A547 predicted assumed clocks that relax over 8 days and cues lost only at the start of ventilation; neither
+    holds, so its failure says nothing against a weakened drive.
   - The donors' glucocorticoid and inflammatory states predict a sixth of it (A551).
   - With gene-level noise taken out, own noise is not known well enough to say whether a weaker drive, a stronger damping or a weaker signal is
     behind it, in intensive care or in COPD (A549, not decidable).
 - **What follows for the paper.** The highlight "the organ's own fluctuation is fixed, so coupling follows the drive" rests on the comparison between organs
-  (baboon A395 / A407, human A463b) and no longer on intensive care (A412). METHOD 3b, storyline §3, §5 and the Discussion are changed.
+  (baboon A395 / A407, human A463b). Intensive care (A412, A549) agrees with it and does not prove it. METHOD 3b, storyline §3, §5 and the Discussion
+  say so.
 - **Framing (user, 2026-12-21).** Intensive care is not a physiological state and leaves the abstract. COPD is the real exception: a lower amplitude, similar
   across organs, with coupling and phase kept. Brain death: the shared new order leads, stretched pair phases are descriptive.
-- **For the PI:** (i) agree with withdrawing "a lost drive" from the human conditions? (ii) agree with the 150-word summary at the top of
+- **For the PI:** (i) agree with "a weakened drive, expected and not shown" for intensive care, with the cause left open for COPD? (ii) agree with the 150-word summary at the top of
   `STORYLINE_2026-12-18.md`? (iii) is there a clinical dataset with the first hours of intensive care (repeated biopsies or blood with known times), the
   only design that could show what acts within a day?
 - **Nothing is paused.**
