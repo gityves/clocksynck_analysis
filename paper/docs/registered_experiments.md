@@ -18809,3 +18809,13 @@ The estimator is close to unbiased (rate -2 %, step -0.03 to -0.04). Intervals h
 | COPD, one model, a = -0.40 | lost drive | -0.47 (0.16) | -0.12 (0.15) | 0.22 | 0.54 |
 
 H549.1 misses its gate by one data set in 100 (0.06 against 0.05): the rule stands. With few cases g is biased low (living brain -0.26, COPD -0.12 when the truth is 0), towards damping and dilution, so a g near 0 there is not an artefact of the size. H549.2 finds a loss of the size of A545 in 0.72 of the data sets; H549.5 finds the planted heterogeneity in 0.70.
+
+**A548 power note (2026-12-22; 100 data sets per truth at the real design: 3,134 samples, 265 donors, 23 organs, 12 genes; no clock statistic of the real data; `A548_volume_premrna/output/{power,decidable,design}.csv`): H548.1 is decidable.**
+
+| truth (slope of the pre-mRNA volume on the mRNA volume) | s_T (SD) | reads "at or before transcription" | reads "after transcription" | lead, planted 1.5 h |
+|---|---|---|---|---|
+| 1 (all of the difference is there in the pre-mRNA) | 1.005 (0.016) | 1.00 | 0.00 | 1.50 (0.02) |
+| 0.5 | 0.502 (0.022) | 0.07 | 0.04 | 1.50 (0.02) |
+| 0 (organs differ in mRNA stability only) | 0.006 (0.035) | 0.00 | 1.00 | 1.50 (0.02) |
+
+Mean counts of the organs not yet counted were set to the mean of the others. The simulated noise is Poisson plus an independent error per gene; real intervals can be wider (A532 found narrower ones). The scoring run starts when all samples are counted.
