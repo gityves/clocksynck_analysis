@@ -89,6 +89,11 @@ detached clock in oesophageal cancer. Only brain death gives the organs a new or
 - Diabetes, ageing and bowel disease keep organs in step; COPD only quiets them
 - Desynchrony is local: psoriatic lesions, and cancer cells but not their stroma
 
+**After A555 (2026-12-22; for the user).** The COPD quieting is not replicated in the lungs of two independent surgical cohorts (219 against 199).
+Proposed: take COPD out of the summary and the highlight, keep it in §5 as a GTEx observation. In the summary, delete the sentence "Chronic obstructive
+pulmonary disease is the exception ... in phase."; the next one then follows the diabetes sentence directly. Third highlight: "Diabetes, ageing and bowel
+disease keep organs in step". The title does not depend on it.
+
 **Change of 2026-12-21 (user: same title, COPD named in the abstract).** A545 (R, registered on seen data): in fast
 deaths, COPD lowers the clock amplitude across organs (timed ratio 0.82), not explained by steroid users, while A233 /
 A380 keep its organs coupled and in phase. Against the literature (`literature/chronic_disease_synthesis_2026-12-21.md`)
@@ -703,6 +708,9 @@ do not.** Size: 3/4 to full A4, 7 panels.
     offset stays undecided (95 % interval to -1.03 h); the IBD rectum keeps its words under LR' (A511).
 - **Other cell atlases.** The scan calls no primary change in heart and liver atlases either (A479, descriptive).
 
+**Limit of the COPD result (A555).** It rests on GTEx sudden deaths alone. In the lungs of 219 living patients with mostly mild or moderate COPD and 199
+controls the clock is not quieter (+0.10, -0.05 to 0.26). The text says "in sudden deaths" and states the failed replication beside it.
+
 **Quieter, in step: COPD, the systemic exception.** Compared here: sudden deaths with and without COPD (R, registered on seen data).
 - **Amplitude.** Against the recorded hour of death the clock keeps 0.82 of its amplitude (A545, p 0.002, Holm 0.004). The untimed clock-plane
   variance falls too (-0.241 log, beyond both gene-set families), and so does the rhythm the organs share (-0.45 log, -0.81 to -0.09; A549,
@@ -799,6 +807,7 @@ whole body's clocks down in step (quieter), and breaks locally in psoriatic lesi
 | A380 | organ movement in hours | upper bounds 0.4-0.8 h (depression detection limit 1.6 h) | R | 5a |
 | A382 | clock volume in chronic disease | loss beyond 10 % excluded in 5 of 7 (T2D 0.979, ischaemic heart disease 0.968); COPD and depression not excluded | C | 5a |
 | A545 | body-wide dampening in chronic disease, sudden deaths | COPD Q -0.241 (Holm 0.04995), timed amplitude ratio 0.82 (Holm 0.004), no excess organ differences (p 0.49), not steroid users; T2D Q -0.194, timed +0.122 (p 0.73); four others not decided | R (registered on seen data) | 5a, 5c |
+| A555 | COPD, lung of living patients, two independent surgical cohorts (219 against 199) | not replicated: log variance ratio +0.10 (-0.05 to 0.26); a loss of the GTEx lung's size (-0.53) excluded; surgery hours only, mostly mild disease | R | 5a, text |
 | A552 | is the quieting there before the mRNA: change in pre-mRNA minus change in mRNA | COPD 0.12 (-0.03 to 0.26) for a loss of -0.38; intensive care 0.33 (0.01 to 0.65) for -0.83: undecided (designs just below their gate) | C (not decidable) | text |
 | A549 | COPD: shared rhythm and own noise by maximum likelihood | shared -0.45 (-0.81 to -0.09), p 0.003; own noise not decidable; 15 of 16 organs down | R / D | S5 |
 | A543 | do organs that rely more on feeding lead in T2D and obesity? | no (FAIL): -0.24 h (-1.01 to 0.53), -0.42 h (-1.66 to 0.81); no equivalence; the meal cue at most 1.0 h / 1.5 h early (E) | C | 5a |
@@ -1561,7 +1570,7 @@ before scoring.
 6. **A488 (outputs)**: supplement (A523: PC-robust, not replicated in independent breast patients).
 7. **PI question Q24**: the A498 patient-level axis, cell state against hospital-hours anisotropy.
 8. **The fetal liver in the abstract**: added (user, 2026-12-19; A516 PASS).
-9. **The proposed summary of 2026-12-22** (150 words): intensive care leaves the abstract, COPD is the named exception. For the user.
+9. **The proposed summary of 2026-12-22** (150 words): intensive care leaves the abstract, COPD is the named exception. For the user. After A555 (not replicated) the proposal is to leave COPD out.
 10. **Cancer cells' clock as a running clock**: the user counts the cell lines, the pre-mRNA lead and the published recordings as enough for
     "a clock of their own"; the open alternative is stated in §7. PI to confirm (Q46).
 11. **Where organ volume is set (A548)**: now in §2 and the Discussion only. It could take the place of a highlight ("Organ clocks differ in

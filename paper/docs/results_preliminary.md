@@ -14813,3 +14813,22 @@ The entries say "an acute suppression" and "a lost drive is withdrawn", and the 
 - **Technical.** Scored three times with the same seeds: the first run stopped before any companion was seen, the second could not read 7 of 240 companion sets. The optimiser was repaired (two notes in the registration). The estimates are identical in all runs.
 - Code: `exploratory/A554_slow_deaths/scripts/a554.py --stage score | compass`.
 <!-- src: paper/exploratory/A554_slow_deaths/output/{estimates,tests,companions,alignment,organs,matching,power,spread,recovery,design}.csv, output/compass/body.csv; log results/logs/a554_score3.log -->
+
+## A555 (2026-12-22, registered; scored): the quieter lung clock of COPD is not replicated in living patients of two independent surgical cohorts
+219 COPD (98 GSE57148, mostly early; 121 GSE47460, GOLD 1-2) against 199 controls, lung tissue, 13 clock genes. L = log ratio of clock-plane variance.
+| design | COPD / control | L (90 %) | p (lower) |
+|---|---|---|---|
+| **primary, both cohorts** | 219 / 199 | **+0.10 (-0.05 to 0.26)** | 0.86 |
+| GSE57148 | 98 / 91 | +0.15 (-0.08 to 0.39) | 0.84 |
+| GSE47460, GPL14550 | 89 / 91 | +0.11 (-0.12 to 0.35) | 0.77 |
+| GSE47460, GPL6480 | 32 / 17 | -0.08 (-0.45 to 0.43) | 0.39 |
+| GSE47460 matched on platform, sex, age (D) | 85 / 85 | +0.23 (-0.01 to 0.47) | 0.94 |
+| GSE47460 ever-smokers (D) | 112 / 65 | +0.11 (-0.14 to 0.43) | 0.73 |
+| GSE47460 GOLD 3-4 (D) | 86 / 108 | +0.08 (-0.15 to 0.32) | 0.69 |
+| core loop (D) | 219 / 199 | +0.10 (-0.06 to 0.27) | 0.86 |
+- **H555.1 FAIL (R): not replicated.** The controls show the clock's pattern in every stratum (p 0.001). Companion medians +0.03 (matched) and -0.10 (responsive), 5th percentiles -0.29 and -0.24. The organised part does not fall either (D_O +0.11, p 0.77).
+- **A loss of the GTEx lung's size (-0.53, A545) is excluded.** By the registered conversion the smaller loss expected from the timed amplitude (-0.14) is excluded too, but that conversion takes all organised variance of surgical samples for rhythm, and power for it was 0.43: this second exclusion is weak.
+- **Not the same question as A545.** Surgery hours cover a small part of the day; a wider spread of hours or more varied cell composition in COPD lungs could hide a loss; most cases are mild. The cohorts say nothing on other organs, coupling or phase.
+- **Reading.** The quieting in COPD rests on GTEx sudden deaths alone, where the lung was among the most affected organs. Whether it belongs to those deaths, to more severe disease or to chance is open.
+- GSE310058 (single-nucleus, 141 people) would test shared rhythm across cell types, but its deposit carries no diagnosis per library.
+<!-- src: paper/exploratory/A555_copd_second_cohort/output/{power/{gate,power,balance},score/{tests,companions}}.csv; log results/logs/a555_score.log -->
