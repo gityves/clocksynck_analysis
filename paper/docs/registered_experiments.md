@@ -18918,3 +18918,9 @@ The estimates are 3 % too large in a and slightly low in g, which works against 
 **Readings.** Pass: the quieter lung clock of COPD is seen in living patients of independent cohorts; body-wide stays GTEx only. Fail: "not replicated"; "a loss of the GTEx lung's size is excluded" only if the 90 % interval lies above -0.53; a loss of the timed size is called excluded only if the interval lies above log(1 - 0.33 r). Otherwise "not decided". L > 0 beyond its null: reported as the opposite.
 **Limits.** Surgery hours cover a small part of the day, so W holds less rhythm than in deaths; cell composition; steroids (28 of 98 inhaled in GSE57148). Label: R.
 **Code.** `paper/exploratory/A555_copd_second_cohort/scripts/a555.py --stage power | score`.
+
+**A555 power note (2026-12-22, label nulls and controls only, no observed contrast; `A555_copd_second_cohort/output/power/{gate,power,balance}.csv`).**
+The controls pass the pattern test in all three strata (p 0.001 each); organised share r of their W 0.37-0.45, weighted 0.40. Primary: 219 COPD
+against 199 controls, null SD of L 0.096, MDE_80 0.239: **decidable for a loss of the GTEx lung's size (-0.53)**. The size expected from the timed
+amplitude, log(1 - 0.33 x 0.40) = -0.14, is below the MDE (power about 0.43): a fail cannot exclude it. D_O: MDE_80 0.37. GSE47460 cases are 4-6 years older
+and more often smokers; the matched design keeps 85 pairs (MDE_80 0.36).
