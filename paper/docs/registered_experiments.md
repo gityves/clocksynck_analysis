@@ -18993,3 +18993,41 @@ mother 0.96 (46); at 0.3: 0.57 and 0.77; false positives 0.024 and 0.022. **Both
 **Simulation beside it.** 65 patients, two hidden types with a mean shift of 0 / 0.3 / 0.6 / 1.0 in the cancer cells, coupled or not: how often is the upper bound < 0.30 with one baseline and with their own.
 **Limits.** Expression groups may follow a clock-related programme and remove part of the clock itself; types that differ in clock genes only are not found. The per-cohort run of GSE160269 already failed the gate (A513), so the call rests on the pooled cohorts. Label: C.
 **Code.** `a558_matched.py`, `a558_esca.py`.
+
+## A559 (2026-12-22, user "Write the A559 entry"; staged: power note (run before this entry, simulated associations only), then one scoring run; **NOT BLIND**: A414 (single cells, tumour-stroma host: T-cell activation in LUAD r 0.410, p 0.0075, peak 17.0 h, 73 patients, the lowest p of 12 cancers; pooled test failed), A146 (breast), the clock pairing of tumour and normal lung in these cohorts (A138, A186), the marginal SD of both scores; **BLIND**: every association of either score with a clock state in these pairs): does T-cell activation in lung adenocarcinoma follow the clock phase read in the same patient's normal lung?
+**Why.** The LUAD lean of A414 was picked after seeing 12 cancers. These are other cohorts, another assay (bulk) and a clock read outside the tumour.
+**Data.** Tumour-normal pairs, bulk counts: TCGA LUAD 58, CPTAC LUAD 215. State: 14 clock genes of the normal lung, centred per cohort. The normals of both cohorts pass the gate (p 0.001 each).
+**Scores (tumour, A146 genes, mean log2(CPM + 1)).** Activation: TCF7, LEF1, RUNX3, BCL6, residual on abundance (least squares within cohort). Abundance: CD3D, CD3E, CD2, TRAC.
+**Statistic.** c = sum over cohorts of w_b sum(y conj z) / sqrt(sum y^2 sum |z|^2), w_b = patient share (CPTAC 0.79), y and z centred per cohort: one phase common to the cohorts. Any-peak: |c|. Directed: Re(c exp(i phi0)), peak 17.0 h, one-sided. Null: 10,000 permutations of patients within cohort. Companions: the 200 matched and 200 responsive sets of the power note, on the same pairs.
+**Pass rule (every test).** Permutation p below its level, and the statistic above the 95th percentile of both companion families.
+**H559.1 (primary, one test).** Activation, any-peak, p < 0.05.
+**Secondary (Holm over the two, 0.05; read whatever H559.1 gives, never in its place).** H559.2: activation, directed at 17 h. H559.3: abundance, any-peak.
+**Why these choices.**
+- *Activation is primary*: it is the lead to replicate, and its power is high even for a small rhythm. Abundance has no LUAD lead and is powered for large rhythms only.
+- *Any-peak is primary*: 17 h is itself a selected estimate, read against the tumour stroma and not the normal lung; A146 predicted 13 h and all cancers of A414 give 14.8 h. The free peak costs little (0.94 against 0.98 at the planning effect).
+- *Abundance is not tested at 17 h*: that hour was estimated for activation; A146 predicted 11 h for abundance.
+
+**Descriptive.** Implied peak with a 90 % interval (2,000 patient bootstraps within cohort); each cohort alone (TCGA alone has power 0.31 at the planning effect, so its failure is not a failed replication); activation without the residual on abundance; activation without each gene in turn. No core-loop readout.
+**Power note (2026-12-22, before this entry; 1,000 simulations on the real normal-lung states, no tumour score paired with a state; `A559_luad_immune_phase/output/{design,power,power_fold}.csv`).** Full pass rule; R = correlation of the score with the state along the peak axis. Planning effect R 0.23, half the A414 LUAD value (0.45 after removing the null), since that value was selected.
+| test | level | R 0.15 | R 0.23 | R 0.23, true peak 20 h | R 0.30 |
+|---|---|---|---|---|---|
+| any-peak | 0.05 | 0.59 | 0.94 | 0.87 | 0.99 |
+| any-peak | 0.025 | 0.53 | 0.93 | 0.85 | 0.99 |
+| directed 17 h | 0.025 | 0.70 | 0.97 | 0.88 | 1.00 |
+
+| any-peak, by fold (peak to trough, phase error 1.8 h) | level | 1.2 | 1.4 | 2.0 |
+|---|---|---|---|---|
+| activation | 0.05 | 0.96 | 1.00 | 1.00 |
+| abundance | 0.025 | 0.20 | 0.65 | 1.00 |
+
+False positives with no effect: 0.054 (any-peak, p < 0.05 alone), 0.028 with the companions. **H559.1 and H559.2 decidable. H559.3 decidable for a 2-fold rhythm, not for 1.4-fold** (0.65; 0.68 at level 0.05): abundance varies 2.6-2.8 times more between patients than activation (SD 0.83-1.07 against 0.30-0.41 log2).
+**Readings.**
+- *H559.1 passes*: "T-cell activation in LUAD follows the clock phase of the patient's normal lung". H559.2 also passes: "at the hour seen in single cells". H559.2 fails: the hour of A414 is not confirmed.
+- *H559.1 fails on the companions only (p < 0.05)*: "follows a state shared with the normal lung, not shown clock-specific". No immune-clock claim.
+- *H559.1 fails on p*: "not shown", and the A414 LUAD lean is not replicated. The gate has passed and power is 0.94, so this fail is informative on size. An effect R is called excluded only if simulated |c| (this simulator) is at or below the observed |c| in < 5 % of draws at each of the 8 true peaks 0, 3, ..., 21 h; reported for R 0.15, 0.23, 0.30 and 0.45. If 0.23 is not excluded: "not decided at half the A414 size".
+- *H559.1 fails, H559.2 passes*: "a lean at the expected hour", not a replication.
+- *H559.3 fails*: "not shown". Only rhythms excluded by the same simulation in fold units (1.2, 1.4, 2.0, 2.8) are called excluded; nothing is said about a rhythm of 1.4-fold or less unless it is. It is never read as "infiltration is not rhythmic", nor as a contrast with activation.
+
+No fail says that tumour immunity ignores the clock: it bounds bulk scores against the normal lung's phase, in LUAD.
+**Limits.** Bulk: the activation genes are also expressed by other cells, and the residual removes T-cell content only in the mean. TCF7 and LEF1 mark naive and stem-like T cells; "activation" is the label of A146. Tumour and normal share the patient, the operation and the processing; the companions are the control for that. Surgery hours cover part of the day. The hour is a waveform phase, not a clock time. The fold table assumes that a rhythm adds to, and does not change, the measured SD. Label: R.
+**Code.** `paper/exploratory/A559_luad_immune_phase/scripts/power_a559.py` (done); `score_a559.py` (to be written on its `cohort` and `stat`, same seeds for the sets; permutation seed [559, 40]).
