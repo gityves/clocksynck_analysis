@@ -20,7 +20,7 @@ comes from.
   - Poisson measurement covariance V = L diag(1/count) L^T;
   - a constant offset of a compartment shifts beta by a constant.
 
-## 2. Gate (`Dataset.gate`, `_core/study.py`, model-free)
+## 2. Gate (`Dataset.gate`, `_core/gate.py`, model-free)
 Cross-covariances C_kl of the centred log fractions of compartment pairs across donors carry only shared variation.
 - `clock_cov`: the projection of C_kl onto the clock plane, against shuffled donor pairing. Is there shared signal?
 - `clock_share`: the same projection as a share, against permuted acrophases. Is the shared signal clock-shaped?
@@ -112,6 +112,11 @@ Ornstein-Uhlenbeck fluctuation of variance sigma^2 / (2 lambda). K does not ente
 | damping lambda | 1 / lambda | 1 / lambda | 0.5 |
 | a readout scale on the whole state (dilution, per-cell amplitude, fewer clock cells) | scale | scale^2 | 1 |
 
+**Gene-level noise lowers the ladder (2026-12-22).** The values 0, 0.5 and 1 are those of the clock state's own variance. psi also holds
+noise of single genes, which follows no oscillator: a share of about 0.45 in GTEx (A463b, A549). Within an organ across a condition the
+expected slopes are then about 0, 0.26 and 0.49, and a slope near 0 no longer excludes damping. Take that noise out first
+(`extra_poisson="estimate"`, which over-corrects, or `common/clock_strength.py`, which puts it into the measurement covariance).
+
 **What the slope identifies (2026-12-01).** With k, l, r, g the logs of K, lambda, the readout scale s and sigma, and
 detuning small: log gain^2 = X = 2k - 2l + 2r (parts A = 2k, B = -2l, C = 2r) and log psi = 2g - l + 2r = 0 A + 1/2 B +
 1 C + 2g. Hence, with no assumption on how the sources covary across organs (or conditions):
@@ -123,21 +128,30 @@ detuning small: log gain^2 = X = 2k - 2l + 2r (parts A = 2k, B = -2l, C = 2r) an
   and b is a mixture on the ladder (damping alone 0.5 whatever lambda's value; detuning only raises it, to
   (1 + detuning^2 / lambda^2) / 2). At b = 0.22: drive carries 56 % (drive + damping) to 78 % (drive + readout scale)
   of the gain variance; the interval (-0.01 to 0.42) excludes pure damping and pure readout scale, not a large damping
-  share.
+  share, and pure damping only if gene-level noise is a small part of psi in the baboon data (not measured). Across human organs
+  with that noise taken out the slope is -0.007 (-0.273 to 0.270; A463b, untimed), which does exclude 0.5.
 - Correlated K and lambda: the s_j are covariance shares, not bounded in [0, 1]; K proportional to lambda leaves gain
   unchanged.
 - beta_sigma is the assumption: if louder organs carry less local noise (beta_sigma < 0), damping can read as drive
   (damping alone with beta_sigma -0.28 gives 0.22); if noise arrives with the drive (sigma^2 proportional to K^2),
   drive reads as a readout scale (b = 1). Between organs, "mostly drive" therefore assumes sigma does not fall with
   volume. Within an organ across a condition (kappa, A412) the organ's own lambda, sigma and s cancel, and only a
-  condition changing several of them in compensation remains: the cleaner drive test. Re-alignment times (about
+  condition changing several of them in compensation remains: the cleaner drive test, if gene-level noise is taken out. For intensive care
+  and COPD the test is then not decidable at the sizes at hand (A549). Re-alignment times (about
   1 / lambda) against volume would measure s_lambda directly (A201: aortic classes re-align alike, descriptive).
 
 **Measured.** Clock across baboon organs, timed: b_t 0.23 (A395, A407), below every rhythmic output set (0.49-0.99, which
-read as a readout scale); within human organs, intensive care: kappa -0.05 (A412); not cell sampling (A408); in the
+read as a readout scale); not cell sampling (A408); in the
 hepatocyte Bmal1 KO liver under ad libitum feeding the fluctuation stays (A417, descriptive); conflicting feeding: kappa
-0.50 (A415), as if conflict also changed the damping. Reading: organs and the intensive-care condition differ mainly in
-drive K, not in damping or noise; the organ's own fluctuation is fixed and coupling follows the drive.
+0.50 (A415), as if conflict also changed the damping. Reading: organs differ mainly in
+drive K, not in damping or noise; the organ's own fluctuation is about fixed and coupling follows the drive.
+**Conditions in people (2026-12-22).** Intensive care and COPD lower the shared rhythm (-0.73 and -0.45 in log variance). The own fluctuation
+falls by 0.27 (-0.74 to 0.19) and 0.06 (-0.60 to 0.47): drive, damping and dilution are not told apart (A549). The kappa of -0.05 first read
+for intensive care (A412) contained the gene-level noise.
+**Intensive care is not a loss of drive in this model.** If K falls to 0 the state fades as exp(-lambda t), its variance by 2 lambda = 0.25 per
+day at the re-alignment times below. Over 361 ventilated donors the rate is -0.03 per day (-0.09 to 0.01), and the loss is there on day 0 (A547;
+the turning state alone: A550). What quiets these clocks acts within a day, faster than relaxation allows: on the cells' clocks, or on their
+synchrony. Glucocorticoid and inflammatory states do not predict it (A551).
 **Cell level.** The organ is a population of self-sustained cell oscillators; its mean field behaves as a damped driven
 oscillator: lambda = the rate at which cells dephase from one another, K = how strongly the body's cues reset them,
 G = K / lambda = the synchrony the cue maintains, sigma^2 / 2 lambda = a fluctuation shared by the cells of a sample
@@ -189,7 +203,7 @@ One call runs the stages in order; a stage that fails stops what depends on it a
 - **Several runs** are combined by `clocksync.pool`, each estimate weighted by its own permutation SD (corrected 2026-12-22; earlier pooled
   comparison estimates used another statistic's z; no published number was found to depend on them).
 
-## 5. Covariates of coupling (`Dataset.covariate`, `_core/covariate.py`, `_core/trend.py`, A19)
+## 5. Covariates of coupling (`Dataset.covariate`, `_core/covariate.py`, A19)
 - **Model.** beta = a_g + b x + M(z) f + M(w) x f + e, with e ~ N(0, (psi e^{gamma x} + |z + w x|^2 s_u) I + V),
   where s_u = tr S_u / 2.
   - Fitted by ML: GLS profiled over (log psi, gamma).
@@ -248,7 +262,7 @@ inconclusive (A144 part 2). Resolution depends on clock UMI per cell; eligibilit
 | Shift common to the clock genes of a sample (2026-11-10; simulation, 200 data sets per scenario) | without a clock, a common shift of sd 0.2 passes the permutation test of the unsigned coherence R in 0.625 (n 10) and 1.000 (n 40) of the data sets; the signed coherence with a per-sample offset fitted out (`decompose.signed_coherence`) passes in 0.050 and 0.035 and detects a clock in 1.000 at every shift (R: 0.690 at n 10). Earlier L1 results use R (PI question Q31) | `paper/exploratory/scouts_2026-11-10/feasibility_fetal/` (`shift_artefact.csv`) |
 | Stage 1 statistic: signed C vs marginal likelihood ratio, per-gene and acrophase nulls (A500, 2026-12-15; simulation, 200 data sets per cell, n 10-70) | both calibrated (largest false-positive rate C 0.070, LR 0.040); LR no less specific (non-clock axis: C up to 0.100, LR up to 0.060); mean power equal (0.674 vs 0.677). LR is stronger in hospital hours and weaker with a common shift. C kept | `paper/exploratory/A500_pattern_likelihood/output/` |
 | Stage 1 likelihood ratio with each sample's offset removed before whitening and permutation (A501, 2026-12-16; same design, new data) | calibrated (largest false-positive rate 0.055, C 0.060); no less specific (largest excess over C 0.030); more powerful than C (mean 0.708 vs 0.669, higher in 22 of 28 cells, sign p 2.9e-6), shift loss recovered. Needs both nulls (per-gene null alone up to 0.175). Adopted as the compass stage-1 statistic (A510) | `paper/exploratory/A501_pattern_likelihood_offset/output/` |
-| Stage 1 switched from signed C to LR' (A510, 2026-12-18; user decision after A500-A502; audit on the A478 data, 666 compartments in 75 runs) | LR' is the only stage-1 statistic of `clocksync.compass` (p = max of per-gene and acrophase nulls, BH over compartments); C leaves compass outputs (`decompose.signed_coherence` and `stages.coherence_test` stay standalone). 32 calls flip (15 C only, 17 LR' only); anchor set changes in 7 runs (need rerun, not rerun); one detached call changes (p53b STAD malignant, p 0.049) | `paper/exploratory/A510_stage1_lr/output/` |
+| Stage 1 switched from signed C to LR' (A510, 2026-12-18; user decision after A500-A502; audit on the A478 data, 666 compartments in 75 runs) | LR' is the only stage-1 statistic of `clocksync.compass` (p = max of per-gene and acrophase nulls, BH over compartments); C leaves compass outputs (`decompose.signed_coherence` stays standalone). 32 calls flip (15 C only, 17 LR' only); anchor set changes in 7 runs (need rerun, not rerun); one detached call changes (p53b STAD malignant, p 0.049) | `paper/exploratory/A510_stage1_lr/output/` |
 | Size of the clock a negative excludes (A240; adult material at the fetal designs of A237-A239, clock-plane state scaled by a, `simulate.scale_clock`; 200 subsamples per readout) | smallest a detected in >= 0.8 of the cohorts: 0.75 in 11 readouts, 1.0 in 10; at a = 0.5 the pass rate is 0.000-0.745 (median 0.200), at 0.35 at most 0.110, at a = 0: 0.000. Conservative by construction (the scaling removes the non-clock variation of the plane too). Adult deaths restricted to 08-14 h or 08-12 h: pass rates 0.865-1.000, as at 08-18 h | `paper/exploratory/A240_fetal_amplitude/` (`bound.csv`, `curve.csv`) |
 | Person-specific deviation of a compartment from its host, in hours (`clocksync.deviation`, A259; 2026-11-15) | kappa = var(deviation) / clock variance from cross-moments only: disjoint halves of the clock genes (independent measurement noise) and two host composites; sigma = (12 / pi) sqrt(kappa) h, amplitude counted as phase (upper bound); pair mode for two-tissue designs. Simulation: unbiased; detects 1.0 h in 0.85 of data sets (200 donors, clock amplitude 1); the bound needs a strong clock (median upper bound 0.70 h at amplitude 1, 1.72 h at 0.5, no deviation); a non-clock program shared by a donor's tissues inflates kappa | `paper/exploratory/A259_tissue_deviation/output/power/summary.csv` |
 | Untimed per-gene readers against timed truth in mouse liver with and without its clock (A260; 2026-11-15) | knockout host loading separates systemic from local genes, AUC 0.997; knockout / control untimed amplitude ratio vs timed Spearman 0.870 (AUC 0.937); feeding shift on the lung frame circular r 0.869 (572 genes); a coupled liver has no readable deviation (kappa 0.001) | `paper/exploratory/A260_mouse_calibration/output/tests.csv` |
