@@ -50,6 +50,8 @@
   glucocorticoid and inflammatory states do not account for it (A551); with gene-level noise taken out, the data do not say whether a
   lost drive, a stronger damping or a weaker signal causes it, in intensive care or in COPD (A549). "A lost drive" is therefore
   withdrawn as the reading of intensive care.
+- **Organ volume is set at or before transcription** (A548, C): the threefold differences between organs are there in full in the
+  pre-mRNA (§2).
 - **Added from 2026-12-20 / 21**: A529, A531, A535, A541-A543, A545, A546.
 
 ---
@@ -310,6 +312,9 @@ Packaging (API, tests, tutorials: Phase 8) waits for the PI.
     blood and testis.
   - Composition does not explain the spread (A323: predicted 1.29-fold, observed 2.89-fold).
   - Nor do ischaemic time and RNA quality (A356: at most about 4 % of the spread).
+  - Nor does mRNA stability: the differences are there in full in the pre-mRNA (slope 1.05, 90 % 0.98 to 1.12, against the shared clock
+    state; 1.06, 0.97 to 1.16, against the hour of death; A548), which runs ahead of the mRNA in all 23 organs. An organ's volume is
+    therefore set at or before transcription: by what reaches the clock's promoters, or by how many cells carry the clock in step.
   - Organ gain ranks agree across species beyond matched genes (A384), carried by the baboon-sheep pair.
 - **Structural cells carry the clock state.**
   - Stromal-vascular cells share the clock state with a tissue's other cells more than lymphocytes do. This holds
@@ -345,6 +350,8 @@ Packaging (API, tests, tutorials: Phase 8) waits for the PI.
 | A104 (archive table, plan §10) | organ gain spread, from the fitted shared variance S | 3.10-fold over 25 tissues (S 1.075 sun-exposed skin to 10.33 GE junction); 9.24-fold with whole blood and testis | D (arithmetic) | 2b |
 | A323 | composition times conserved class gains predicts organ gain | predicted 1.29-fold vs observed 2.89-fold, 8 tissues; rho 0.524, p 0.098 (FAIL) | R | 2c |
 | A356 | within-tissue gain against ischaemic time and RIN | ischaemia +0.010 (-0.018 to 0.038), RIN -0.006; at most about 4 % of the organ spread | C | 2c |
+| A548 | is an organ's volume set before the mRNA: volume in pre-mRNA against volume in mRNA, 23 organs, 265 donors | slope 1.05 (0.98-1.12); by hour of death 1.06 (0.97-1.16); core loop 0.99 (0.88-1.11); pre-mRNA 0.91 h ahead (0.84-0.99) | C | 2c |
+| A553 | the same in 12 organs of mice killed at set times | not read: the control fails (pre-mRNA lead -0.04 h, 95 % -0.41 to 0.36) | R | S2 (limit) |
 | A355 | living tissues reproduce the GTEx organ-gain ratios | not shown (pooled T 0.003 vs GTEx 0.232); the fat pair is not decidable | R | S2 (limit) |
 | A384, A394 | organ gain ranks agree across species; mouse | T 0.386, p 0.006, matched q95 0.276, carried by baboon-sheep (0.653); the mouse does not rank as the others (D, deviation) | C / D | S2 |
 | A272, A274, A280, A283 | stromal-vascular cells share the tissue's clock state more than lymphocytes (no host; calibrated test) | D 0.277 / 0.152 / 0.413; p_cal matched / responsive 0.007 / 0.014, 0.020 / 0.014, 0.004 / 0.016 | R | 2d |
@@ -376,8 +383,8 @@ full A4, 8 panels.
 - b. Ranked dot plot. Organ gain (square root of S) for 27 tissues, with intervals. Whole blood and testis are marked as
   the outer exceptions, and the 3.1-fold span of the solid tissues is shaded (A104 table).
 - c. Scatterplot. Organ gain predicted from composition and conserved class gains against observed gain, 8 tissues
-  (A323). Inset: within-tissue slopes of gain on ischaemic time and RIN, with the share of the organ spread they could
-  produce (A356).
+  (A323). Insets: within-tissue slopes of gain on ischaemic time and RIN, with the share of the organ spread they could
+  produce (A356); organ volume in pre-mRNA against mRNA, 23 organs on the identity line (A548).
 - d. Forest plot. Clock-state sharing of stromal-vascular cells minus lymphocytes (D), per atlas set and in living
   tissue, with calibrated gene-set bands (A272, A274, A280, A282, A283). Side bar: lymphocyte detectability bound
   (A326).
@@ -433,7 +440,8 @@ full A4, 8 panels.
     over 27 (A294b, A291; D).
 - **The frame.** Organs therefore behave as damped oscillators driven by the body's rhythm. They differ mainly in how
   strongly the drive reaches them, not in their own fluctuation. Fingerprint slopes: 0 for drive, 0.5 for damping, 1
-  for readout scale (METHOD 3b; the frame is E, the tests are C).
+  for readout scale (METHOD 3b; the frame is E, the tests are C). The difference sits upstream of the mRNA (§2, A548), as a
+  difference in drive requires.
 - **Within organs, not shown.** Intensive care lowers the shared rhythm that reaches an organ about twofold (A412, A549). Whether
   its own noise stays, as a weaker drive predicts, or falls with it is not decidable once gene-level noise is taken out (own noise
   -0.27 log, 90 % -0.74 to 0.19, against -0.73 for the shared rhythm; A549). The kappa of A412 (-0.054) contained that noise.
@@ -1335,8 +1343,9 @@ places health, development and disease on the same few axes:
 
 **Health.**
 - Organs and their structural cells share one ordered body time.
-- They express it at volumes that differ about threefold between solid organs, and neither cell composition nor
-  post-mortem handling explains the spread. Persons, too, differ in a clock volume that all their organs follow.
+- They express it at volumes that differ about threefold between solid organs. Neither cell composition, nor post-mortem handling, nor
+  the lifetime of the mRNAs explains the spread: it is there in full in the pre-mRNA. Persons, too, differ in a clock volume that all
+  their organs follow.
 - Tissue lymphocytes carry no readable clock, yet share the person's glucocorticoid and immediate-early states.
 - In human, baboon, sheep and mouse, louder organs follow the body's time more closely.
 - With known sampling times, an organ's own clock noise barely grows with its volume, unlike its rhythmic outputs.

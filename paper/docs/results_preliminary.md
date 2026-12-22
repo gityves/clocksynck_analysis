@@ -14745,3 +14745,21 @@ Twelve organs, eight times over two days (GSE54651), nine genes, 95 % intervals 
 - **Consequence.** A548 stands on the human data and on its own control (lead inside 0 to 6 h).
 - Code: `exploratory/A553_mouse_volume_premrna/scripts/a553.py --stage score`, `posthoc_lead.py`.
 <!-- src: paper/exploratory/A553_mouse_volume_premrna/output/{estimates,tests,organs,power,power_90,posthoc_lead,posthoc_genes}.csv -->
+
+## A548 (2026-12-22): an organ's clock volume is set at or before transcription: the threefold differences between organs are there in full in the pre-mRNA (H548.1 and H548.2 PASS)
+Spliced and unspliced reads of 12 clock genes in 3,134 samples of 265 donors who died fast, 23 organs, counted from the public recount3 coverage. s_T: slope of an organ's log volume in pre-mRNA on its log volume in mature mRNA, between disjoint halves of the donors (1: all of the difference between organs is there before the mRNA; 0: organs differ in mRNA stability only). 90 % intervals, donor bootstrap.
+
+| readout | s_T | lead of the pre-mRNA (h) |
+|---|---|---|
+| **on the clock state the donor's other organs share (registered, primary)** | **1.05 (0.98 to 1.12)** | 0.91 (0.84 to 0.99) |
+| **on the recorded hour of death (registered)** | **1.06 (0.97 to 1.16)** | 1.00 (0.88 to 1.14) |
+| core loop (without PER1, PER2, NR1D1) | 0.99 (0.88 to 1.11) | 1.30 (1.18 to 1.43) |
+
+- **P548.0 PASS.** The pre-mRNA runs ahead of the mRNA in every one of the 23 organs (0.51 to 1.62 h).
+- **H548.1, H548.2 PASS (C): "set at or before transcription".** The volumes (amplitude |z|) span 3.1-fold in mRNA and 3.4-fold in pre-mRNA; Spearman 0.96; slope 1.01 to 1.06 without any one organ.
+- **What stability could do.** The lag of each organ implies how much its mRNA lifetime damps the rhythm: that loss differs between organs by an SD of 0.018 (log), against 0.299 for the volumes.
+- **Mature mRNA misread as pre-mRNA cannot explain it (E, arithmetic).** If half of the unspliced reads were mature mRNA, the slope of the rest would still be above 0.96; if nine in ten, above 0.80.
+- **Reading.** Organs do not differ in clock strength because their clock mRNAs live longer or shorter. What remains is what reaches the promoters (drive, chromatin) and how many cells carry the clock and how closely they agree; the test does not tell these apart. The mix of cell types alone predicts 1.29-fold where 2.89-fold is seen (A323).
+- The mouse companion could not be read (A553: its control failed).
+- Code: `exploratory/A548_volume_premrna/scripts/a548.py --stage score`; the depth of the pre-mRNA was amended before scoring.
+<!-- src: paper/exploratory/A548_volume_premrna/output/{estimates,tests,organs,power,decidable,design}.csv; log results/logs/a548_score.log -->
