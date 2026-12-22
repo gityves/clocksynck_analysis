@@ -82,7 +82,8 @@ def trace(beta, s, k):
     """Parameters after each M-step and the E-step moments at each parameter set, from the step-2 guess."""
     b = np.c_[beta.real, beta.imag]
     V = np.repeat(V_ISO * np.eye(2)[None], len(b), 0)
-    em = factor._EM(b, V, s, k, k, 6, 3, 3, 0, 1e-8)
+    rows = factor.Rows(donor=s, compartment=k, group=k, n_donors=6, n_compartments=3, n_groups=3, reference=0)
+    em = factor._EM(b, V, rows, 1e-8)
     p = (np.ones(3, complex), np.array([b[k == j].mean(0) for j in range(3)]), np.full(3, 0.3), 0.5 * np.eye(2))
     params, moments = [], []
     for _ in range(N_ITER + 2):
