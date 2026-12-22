@@ -33,7 +33,7 @@ from matplotlib.colors import TwoSlopeNorm
 import clocksync as cs
 import paperfig as pf
 from clocksync._core.controls import shuffle_pairing
-from clocksync._core.study import _cross_covariances, centred_log_fraction, cross_covariances, plane
+from clocksync._core.gate import centred_log_fraction, cross_covariances, plane
 
 OUT = Path(__file__).resolve().parents[1] / "figures" / "gate"
 SIZE = (150.0, 120.0)  # mm, one figure beside the bullets
@@ -61,11 +61,11 @@ def nulls(st, seed=0):
     rng = np.random.default_rng(seed)
     y = centred_log_fraction(st.counts, st.depth)
     cc = lambda Cs, P: sum(np.sum((P @ C @ P) ** 2) for C in Cs)
-    Cs = _cross_covariances(y, st.resection, st.compartment, st.stratum)
+    covariances = lambda resection: [C for *_, C in cross_covariances(y, resection, st.compartment, st.stratum)]
+    Cs = covariances(st.resection)
     P0 = plane(st.waveform)
     cl, tot = cc(Cs, P0), sum(np.sum(C ** 2) for C in Cs)
-    null_cl = np.array([cc(_cross_covariances(y, shuffle_pairing(st.resection, st.group, rng), st.compartment,
-                                              st.stratum), P0) for _ in range(N_PERM)])
+    null_cl = np.array([cc(covariances(shuffle_pairing(st.resection, st.group, rng)), P0) for _ in range(N_PERM)])
     null_sh = np.array([cc(Cs, plane(st.waveform.permuted(rng))) / tot for _ in range(N_PERM)])
     p = lambda null, obs: (1 + np.sum(null >= obs)) / (1 + len(null))
     return dict(cl=cl, null_cl=null_cl, p_pair=p(null_cl, cl), share=cl / tot, null_sh=null_sh,
