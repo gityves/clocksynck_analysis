@@ -14871,3 +14871,20 @@ Same data as A556; R = mean coherence of the three pairs of a side, within libra
 - **Reading.** "Not shown" on both sides. No internal time can be read for fetus or mother in this material, so whether the two times agree cannot be asked.
 - **For the macrophage match of A556 (interpretation, E).** If it were the mother's daily time, her own cell types should share it, and they are not shown to. A cause specific to macrophages (treatment, inflammation, handling) is the more likely reading. It is not used.
 <!-- src: paper/exploratory/A556_mother_fetus_placenta/output/{a557_power/power,a557_score/{tests,pairs,companions,mean_fetus_mother}}.csv; log results/logs/a557_score.log -->
+
+## A478 mouse rows with the human and the mouse reference (2026-12-22, audit on user's question; not a new hypothesis): the findings do not depend on the species of the reference
+Same package (59d048c), paper mode, seed 0. The human reference stays the paper's choice (user): it shows that a clock learned from human tissues reads mice, and the mouse reference was fitted partly on the control mice of Manella 2021.
+| finding | human reference | mouse reference | recorded times (human / mouse reference) |
+|---|---|---|---|
+| Bmal1 knockout, liver less coupled, d* | -0.32 (-0.49 to -0.16) | -0.51 (-0.75 to -0.27) | |
+| liver quieter, amplitude ratio | 0.34 | 0.24 | 0.31 / 0.30 |
+| liver later | -1.11 h (-1.82 to -0.41), called | -0.74 h (-2.06 to 0.58), undecided | -1.10 h (-2.34 to 0.10) / -1.24 h (-2.41 to -0.09) |
+| day feeding, liver shift | +9.58 h | +10.01 h | +10.08 h / +9.83 h |
+| day feeding, visceral fat less coupled, d* | -0.43 | -0.40 | |
+| visceral fat later | -1.47 h, called, flagged fragile | -0.42 h, undecided | -2.52 h (-4.64 to -0.56) / -1.72 h (-4.01 to 0.43) |
+- Untimed offsets against recorded ones, median error: knockout 0.03 h (human) and 0.13 h (mouse); feeding 0.33 h and 0.34 h. The human reference is not worse.
+- **Four calls change with the reference.** Three were already flagged as fragile by the package in the run that made them: visceral fat later and liver steadier (human), heart quieter (mouse). The fourth, the later knockout liver, is of the same size with recorded times under both references: not an artefact of the species, but its interval is wide.
+- **Absolute coupling does depend on the reference** in the knockout data (liver 0.74 against 0.39; fat 0.90 against 0.41 with all three organs as anchors), cause not examined; hardly in the feeding data. Couplings are compared between groups on one reference, never between references.
+- Shape: with the human reference the feeding liver lies partly outside the template (capture 0.64, flagged shape-limited); 0.82 with the mouse one.
+- The runs of 2026-12-11 (older package) give the same with the human reference (d* -0.318).
+<!-- src: paper/exploratory/A478_full_rerun/{output_mouse,output_mouse_human_reference}/, compare_{reading,comparison}.csv, timed_truth.csv; scripts rerun_mouse_human_reference.py, compare_references.py, timed_truth_mouse.py -->

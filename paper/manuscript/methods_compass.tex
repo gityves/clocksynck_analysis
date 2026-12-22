@@ -1,0 +1,557 @@
+% Methods: the compass pipeline (clocksync.compass).
+% Source: clocksync (compass/, dataset.py, moments.py, anchors.py, _core/{plane,pattern,factor,host,study,gate}.py)
+% at clocksync commit 59d048c (2026-12-22), checked statement by statement on that day. Constants and counts are those of the code; simulation results are not
+% stated here (Supplementary Notes).
+\section{Methods}\label{methods}
+
+\subsection{Overview of the compass pipeline}
+\label{met:compassOverview}
+
+The pipeline reads, from untimed samples, how the circadian clocks of the compartments of a person (cell types,
+tissues or organs) relate to one another. It assigns no sample a time. Instead, each compartment is read against the
+clock state it shares with the same donor's other compartments, the host. Differences in sampling time between donors
+are what make this state vary, so any constant offset (time of sampling, platform, cell-type baseline) cancels, and
+samples taken within working hours can be used.
+
+The pipeline runs in stages, each of which returns a verdict, what a negative verdict excludes at the design analysed
+(a detection limit), and flags for assumptions that fail or may move the result:
+\begin{enumerate}
+  \item \emph{Pattern} (per compartment, no host): do the clock genes vary between donors with the phase relations of a
+  clock (Methods, \nameref{met:pattern})?
+  \item \emph{Shared time} (anchor compartments): do the compartments chosen to carry the host share one clock-shaped
+  state (Methods, \nameref{met:gate})? If not, nothing further is estimated.
+  \item \emph{Reading} (per compartment): coupling to the host, relative amplitude, phase offset and own noise
+  (Methods, \nameref{met:host} and \nameref{met:reading}).
+  \item \emph{Comparison} (optional): differences between two groups of donors on each of these axes, statistics over
+  the compartments and the arrangement of the compartments' phases (Methods, \nameref{met:comparison}).
+  \item \emph{Donors}: whether persons differ in a clock amplitude shared by their compartments, and per-donor internal
+  phases (Methods, \nameref{met:persons}).
+  \item \emph{Known times} (optional): the untimed reading checked against recorded sampling times (Methods,
+  \nameref{met:knownTimes}).
+\end{enumerate}
+A test that does not reach significance is reported as uninformative, never as the absence or loss of a clock or of
+coupling; its detection limit states what it could have seen.
+
+\subsection{Input data and pseudobulks}
+\label{met:inputs}
+
+We call each cell type or tissue sampled in a donor a compartment. For single-cell data, counts were summed over the
+cells of each donor $d$ and compartment $k$ (pseudobulk). For every pseudobulk we kept the counts $X_{dkg}$ of the
+$G=14$ clock genes of the reference waveform (\textit{ARNTL}, \textit{CLOCK}, \textit{NPAS2}, \textit{PER1},
+\textit{PER2}, \textit{PER3}, \textit{CRY1}, \textit{CRY2}, \textit{NR1D1}, \textit{NR1D2}, \textit{DBP},
+\textit{RORA}, \textit{TEF} and \textit{CIART}), the counts of all other genes when the companion gene sets were read
+(Methods, \nameref{met:companions}), and the genome-wide count $N_{dk}$. Expression was analysed as log fractions,
+\begin{equation}
+y_{dkg} = \log\!\left(\frac{\max(X_{dkg}, 0.5)}{N_{dk}}\right),
+\end{equation}
+with zero counts set to half a count. Bulk TPM or FPKM values were converted to approximate counts by multiplying by gene
+length and rescaling to the library's read count (30 million when unknown), and array log intensities to
+pseudo-counts; counting-noise corrections are then approximate, and such runs are flagged. Clock genes absent from the
+input were removed from the waveform, provided at least 10 remained.
+
+When a cohort combined studies, assays, batches or regions, these defined strata. Each compartment received one
+intercept per stratum, all centring was done within strata, and all permutations were done within strata, so that
+differences between strata contribute neither to the statistics nor to their null distributions. When several
+sampling units (for example biopsies) came from one person, permutations kept a person's units together and contrast
+bootstraps resampled persons. Donor covariates could be regressed out of each clock gene within compartments before
+every stage (for example age in a developmental series); counting noise is then absorbed in the own noise.
+
+\subsection{Reference waveform and clock plane}
+\label{met:waveform}
+
+Clock structure was defined by a fixed reference waveform, the amplitude $a_g$ and acrophase $\phi_g$ of each clock
+gene estimated from GTEx tissues with recorded times of death\cite{thegtexconsortium2020gtex},
+\begin{equation}
+\log \mathbb{E}[y_g] = m_g + \lambda\, a_g \cos(\theta - \phi_g),
+\end{equation}
+where $\theta$ is the clock phase and $\lambda$ the clock amplitude. Writing the clock state as
+$\boldsymbol\beta = \lambda(\cos\theta, \sin\theta)^\top$ makes the clock term linear,
+$W_g \boldsymbol\beta$, with $W$ the $G\times 2$ design of rows $W_g = a_g(\cos\phi_g, \sin\phi_g)$; its columns span
+the clock plane. The waveform was used only to define the clock plane and the expected phase relations between genes;
+it was never re-estimated from the data analysed, because gene loadings are not identified from variation between donors
+when sampling does not cover the day. Mouse data were read with the same
+human waveform, to test whether a clock learned from human tissues reads another species; a constant difference of phase between the species cancels.
+They were read again with a waveform estimated from mouse tissues (the package's default for mouse data) as a check (Supplementary Table~X).
+Amplitudes are expressed in global
+units, one global unit being the clock-plane amplitude of the global GTEx waveform (the mean $\lambda$ of its tissues).
+
+\paragraph{Projection.} Each pseudobulk was projected onto the clock plane by weighted least squares. With
+$P_G = I_G - \tfrac{1}{G}\mathbf{1}\mathbf{1}^\top$ the centring over genes and $\tilde W = P_G W$,
+\begin{equation}
+\boldsymbol\beta_{dk} = L_k\, \mathbf{y}_{dk}, \qquad
+L_k = \left(\tilde W^\top \Omega_k \tilde W\right)^{-1} \tilde W^\top \Omega_k P_G ,
+\end{equation}
+where $\Omega_k = \mathrm{diag}(w_{kg})$ holds inverse-variance gene weights $w_{kg} = (1/\bar X_{kg} + \tau^2)^{-1}$,
+$\bar X_{kg}$ the median count of gene $g$ over the pseudobulks of compartment $k$ and $\tau^2 = 0.05$. Because
+$L_k \mathbf{1} = 0$, a shift common to all clock genes of a pseudobulk (depth definition, RNA content, capture) does
+not move its state, and because $L_k$ is the same for all pseudobulks of a compartment, a constant offset of that
+compartment becomes a constant shift of $\boldsymbol\beta$, absorbed by its intercept. The Poisson measurement
+covariance of each state was obtained by the delta method,
+$V_{dk} = L_k\, \mathrm{diag}\!\left(1/\max(X_{dkg}, 0.5)\right) L_k^\top$. We identify the plane with the complex
+numbers, $b_{dk} = \beta_{dk,1} + \mathrm{i}\,\beta_{dk,2}$, so that multiplying a state by a complex number $z$
+scales its amplitude by $|z|$ and advances its phase by $\arg z$.
+
+\subsection{Stage 1: clock pattern within a compartment}
+\label{met:pattern}
+
+\paragraph{Rationale.} Donors are sampled at different times of their internal day. If a compartment carries a
+functioning clock, this alone makes its clock genes vary between donors with a characteristic structure: each gene
+rises and falls with the others at its own reference acrophase. For example, \textit{ARNTL} is high in donors in whom
+\textit{PER3} and \textit{DBP}, which peak about 12~h away from it in the reference, are low. The test asks whether the
+variation between donors in one compartment has this structure. It uses that compartment only, and no sampling times.
+
+\paragraph{Restricted likelihood.} Let $\mathbf{x}_d \in \mathbb{R}^G$ be the clock-gene log fractions of donor $d$ in
+stratum $q$. If the compartment carries a clock, they follow
+\begin{equation}
+\mathbf{x}_d = \mathbf{m}_q + \alpha_d \mathbf{1} + W\boldsymbol\beta_d + \mathbf{e}_d,
+\qquad \boldsymbol\beta_d \sim \mathcal{N}(0, \tau^2 I_2), \qquad \mathbf{e}_d \sim \mathcal{N}(0, D),
+\end{equation}
+where $\mathbf{m}_q$ holds the gene means of the stratum, $\alpha_d$ is an offset common to the clock genes of the
+sample (cell composition, RNA quality, normalisation), $\boldsymbol\beta_d$ is the donor's clock state, whose Gaussian
+distribution corresponds to a uniform phase and a Rayleigh-distributed amplitude, and $D = \mathrm{diag}(v_g)$ holds
+the gene variances (biological and counting noise together). A compartment without a clock has $\tau^2 = 0$. Both
+nuisance terms were removed by error contrasts, as in restricted maximum likelihood
+(REML)\cite{patterson1971recovery,harville1974bayesian}, so that no prior on them is needed. Centring each gene across
+donors within strata removes $\mathbf{m}_q$ and leaves $\nu = n - n_{\mathrm{strata}}$ degrees of freedom. Projecting
+each sample onto an orthonormal contrast matrix $Q \in \mathbb{R}^{G\times(G-1)}$ over genes, with $Q^\top\mathbf{1} = 0$
+and $Q^\top Q = I_{G-1}$, removes $\alpha_d$:
+\begin{equation}
+\mathbf{u}_d = Q^\top \mathbf{x}_d = W_Q \boldsymbol\beta_d + Q^\top\mathbf{e}_d, \qquad W_Q = Q^\top W,
+\qquad \mathbf{u}_d \sim \mathcal{N}\!\left(0,\; A + \tau^2 W_Q W_Q^\top\right), \quad A = Q^\top D Q .
+\end{equation}
+This is a proper, normalised density on the contrast space. It is invariant to adding a constant to all genes of a
+sample, and the clock state is integrated out in closed form. Because $QQ^\top = I_G - \tfrac{1}{G}\mathbf{1}\mathbf{1}^\top$,
+$Q$ need not be constructed: it suffices to centre each sample across genes and to centre the waveform design across
+genes, and $v_g$ was estimated as the variance across donors of gene $g$ after both centrings. With $S$ the sample
+covariance of the $\mathbf{u}_d$ ($\nu$ degrees of freedom), the restricted log-likelihood is
+\begin{equation}
+\ell_R(\tau^2) = -\frac{\nu}{2}\left[(G-1)\log 2\pi + \log\left|A + \tau^2 W_Q W_Q^\top\right|
+ + \operatorname{tr}\!\left(\left(A + \tau^2 W_Q W_Q^\top\right)^{-1} S\right)\right].
+\end{equation}
+The clock adds a rank-2 term, so with $A = LL^\top$, $M = L^{-1}W_Q$, $(\lambda_j, \mathbf{e}_j)$ the two non-zero
+eigenpairs of $MM^\top$ and $c_j = \mathbf{e}_j^\top L^{-1} S L^{-\top}\mathbf{e}_j$, the matrix determinant lemma and the
+Woodbury identity give the restricted likelihood ratio statistic for $\tau^2 = 0$ in two dimensions,
+\begin{equation}
+\Lambda = 2\left[\max_{\tau^2 \geq 0}\ell_R(\tau^2) - \ell_R(0)\right]
+ = \max_{\tau^2 \geq 0}\; \nu \sum_{j=1}^{2}\left[\frac{\tau^2\lambda_j c_j}{1 + \tau^2\lambda_j}
+ - \log\!\left(1 + \tau^2\lambda_j\right)\right],
+\end{equation}
+maximised over a grid of 400 log-spaced values of $\tau^2$ and 0. $\Lambda$ is large when the clock genes covary along
+the clock plane, that is, with the reference amplitudes and phase relations. The null value $\tau^2 = 0$ lies on the
+boundary of the parameter space, and $D$ is a plug-in estimate, so the asymptotic $\chi^2$
+distribution\cite{self1987asymptotic} was not used; significance came from permutations.
+
+\paragraph{Significance.} Two nulls were used, each with 2,000 permutations. The \emph{per-gene} null shuffled each
+gene's values across donors separately within strata, which keeps each gene's distribution and destroys any relation
+between genes: do the genes covary in the plane? The \emph{clock-shape} null recomputed $\Lambda$ on the same data with
+waveforms whose acrophases were permuted across genes, amplitudes kept: is the covariation clock-shaped? Both are
+needed; the per-gene null alone is not calibrated once each sample is centred across genes, which ties the
+genes of a sample together. One-sided add-one
+permutation $P$ values\cite{phipson2010permutation} were combined as $P = \max(P_{\mathrm{gene}}, P_{\mathrm{shape}})$,
+corrected over compartments with the Benjamini--Hochberg procedure\cite{benjamini1995controlling}, and a compartment was
+called clock-shaped at a false discovery rate of 0.05. Because $\Lambda$ grows with the number of donors, it is a test
+statistic, not a measure of clock strength, which is read in stage 3. $\Lambda$ was also compared with the companion
+gene sets of the same compartment (Methods, \nameref{met:companions}) and recomputed on the core loop, without
+\textit{PER1}, \textit{PER2} and \textit{NR1D1}, the clock genes most directly induced by glucocorticoids and feeding
+(reported beside, not used for the call). For a compartment without a detected pattern, the smallest clock the test
+detects at this design was reported (Methods, \nameref{met:detectionLimits}).
+
+\paragraph{Dimension of the state.} A clock sampled across the day moves the state round the plane, whereas a single
+non-clock process moves it back and forth along one axis. We measured this with the improperness of the complex
+state\cite{picinbono1996secondorder}. For one clock-shaped compartment, with states centred within intercept group and
+the counting noise removed,
+\begin{equation}
+\iota_k = \frac{\left|\overline{b^2} - \overline{(V_{11} - V_{22} + 2\mathrm{i}V_{12})}\right|}
+{\overline{|b|^2} - \overline{(V_{11} + V_{22})}} ,
+\end{equation}
+where bars denote means over donors; $\iota = 0$ for a state turning uniformly round the clock and $\iota = 1$ for a
+line. The state was called two-dimensional when the one-sided 95\% donor-bootstrap upper limit of $\iota$ was below 1,
+otherwise undecided. For the anchors, $\iota$ was computed from cross moments between compartments, in which own noise
+and counting noise drop out,
+\begin{equation}
+\iota = \frac{\sum_{k<l} \left|\sum_d b_{dk} b_{dl}\right|}{\sum_{k<l} \left|\sum_d b_{dk} \bar b_{dl}\right|},
+\end{equation}
+over anchor pairs sharing at least five donors (1,000 donor bootstraps), and reported beside the value expected for a
+clock sampled at the declared design. Under working-hours sampling, a clock and a line are mostly not told apart, and
+the verdict is then a stated limit.
+
+\subsection{Companion gene sets}
+\label{met:companions}
+
+To ask whether a statistic is specific to the clock, every stage that makes a call was also computed on companion
+gene sets that carry the reference amplitudes and acrophases but consist of other genes. Two families of 200 sets were
+drawn. In the first (\emph{matched}), each clock gene was replaced by a random gene of similar expression: genes with a
+mean count of at least 1 were binned into 20 quantile bins of pooled mean log fraction, and known clock, clock-output
+and glucocorticoid-target genes were excluded. In the second (\emph{responsive}), the replacements were drawn by the same
+rule from glucocorticoid-target and immediate-early genes, which move together after a stress or hormone pulse shared
+by a donor's tissues; when fewer such genes were expressed than there are clock genes, a broader set of 376
+stress-responsive genes was used (Hallmark NF-$\kappa$B signalling and hypoxia, plus the genes above). For the group
+contrasts, a third family consisted of 40 \emph{off-plane} planes of the clock genes themselves: waveforms with
+acrophases permuted across genes, centred over genes and made orthogonal to the clock plane in the projection metric,
+so that a pure clock signal projects to zero on them while a programme that ignores the genes' circadian phases does
+not. Unless stated otherwise, a statistic was called specific when it exceeded the 95th percentile of every family. A
+set that could not be evaluated counted as reaching the clock's value; when this put the 95th percentile at a failure,
+no call was made either way (``gene sets not readable'').
+
+\subsection{Anchor compartments}
+\label{met:anchors}
+
+The host was estimated from anchor compartments only, chosen before the data were scored. By default, all
+compartments were candidates except those expected to keep a clock of their own or none: lymphocytes, lymphatic
+endothelium, malignant, erythroid and platelet-lineage cells, cultured cells, and, for bulk data, organs of the central
+nervous, blood and immune systems and tumours. In datasets of the central nervous system, microglia and glia
+(astrocytes, oligodendrocytes and their precursors) were the candidates. A rule learned across studies from model-free
+pair coherence (Supplementary Methods), or anchors named by the user, could be used instead.
+
+Two data checks followed. First, a candidate without a clock-shaped pattern in stage 1 was removed, provided at least
+three anchors remained. Second, for each pair of anchors, we formed the $2\times 2$ cross-covariance $M$ of their
+clock-plane states over shared donors. Two coupled clocks with a fixed phase offset give a cross-covariance proportional
+to a rotation, whereas a single non-clock axis that moves both compartments loads equally on the rotation and
+reflection parts of $M$. The statistic
+\begin{equation}
+R = \tfrac{1}{4}\left[(M_{11}+M_{22})^2 + (M_{21}-M_{12})^2 - (M_{11}-M_{22})^2 - (M_{21}+M_{12})^2\right]
+\end{equation}
+was tested against permutations of one compartment's donor labels within strata and corrected over anchor pairs with
+the Benjamini--Hochberg procedure. An anchor without a significant rotation with any other anchor was removed, provided
+at least three remained; anchors named by the user were kept and flagged. The anchor with the most donors served as the reference of the host's gauge (Methods,
+\nameref{met:host}).
+
+\subsection{Stage 2: shared time among the anchors}
+\label{met:gate}
+
+We then asked, without fitting a model, whether the anchors of the same donors share a clock-shaped state. Log
+fractions were centred over genes within each pseudobulk. For every pair of anchors $(k, l)$ sampled in at least five
+common donors, we computed the gene-by-gene cross-covariance across those donors,
+\begin{equation}
+\Sigma_{kl} = \frac{\tilde Y_k^{\top} \tilde Y_l}{n_{kl} - s_{kl}},
+\end{equation}
+where $\tilde Y_k$ and $\tilde Y_l$ hold the donors' profiles centred within strata, $n_{kl}$ is the number of shared
+donors and $s_{kl}$ the number of strata among them. Counting noise and gene-level technical noise are independent
+between compartments, so $\Sigma_{kl}$ contains only variation the two compartments share. With
+$P = \tilde W(\tilde W^\top \tilde W)^{-1}\tilde W^\top$ the orthogonal projector onto the clock plane, the statistic is
+the shared covariance lying in the clock plane,
+\begin{equation}
+T = \sum_{k<l} \left\lVert P\,\Sigma_{kl}\,P \right\rVert_F^2 .
+\end{equation}
+Two nulls were used (1,000 permutations each). The \emph{pairing} null permuted donor labels within each compartment
+and stratum; it keeps each compartment's data and breaks the correspondence between compartments of the same donor.
+The observed $T$ was also standardised against it, $z_{\mathrm{pair}} = (T - \bar T^\ast)/\mathrm{sd}(T^\ast)$. The
+\emph{clock-shape} null compared the clock-plane share $\rho = T/\sum_{k<l}\lVert\Sigma_{kl}\rVert_F^2$ with the shares
+on planes built from the waveform with acrophases permuted across genes and amplitudes kept. The gate passed when both
+one-sided $P$ values were below 0.05. After a pass, the gate was recomputed with each donor left out in turn, and a pass
+lost by any single removal was flagged as carried by one donor; $z_{\mathrm{pair}}$ was compared with the companion gene
+sets (same donors, anchors and permutation seed), and a pass that did not exceed them was flagged as possibly carried by
+a non-clock programme. When the gate failed, no further quantity was estimated and only the gate's detection limit was
+reported.
+
+\subsection{Host state}
+\label{met:host}
+
+\paragraph{Factor model.} The anchors' states were modelled as noisy, rotated and scaled copies of one host state
+$f_d \in \mathbb{C}$ per donor,
+\begin{equation}
+b_{dk} = \mu_{kq} + z_k f_d + e_{dk}, \qquad
+\mathbf{e}_{dk} \sim \mathcal{N}\!\left(0,\, \psi_k I_2 + V_{dk}\right), \qquad
+\mathbf{f}_d \sim \mathcal{N}(0, \Sigma_f),
+\end{equation}
+where $\mu_{kq}$ is an intercept per compartment and stratum, $z_k$ the complex loading of compartment $k$ (amplitude
+$|z_k|$ and phase offset $\arg z_k$ relative to the reference anchor, for which $z = 1$), $\psi_k$ the compartment's own
+noise (clock-plane variance at fixed host state, not shared with the other compartments) and $\Sigma_f$ the spread of
+host states over donors (sampling times, chronotype). The model was fitted by expectation--maximisation\cite{dempster1977maximum}
+(conditional maximisation of $(\mu, z)$ then $\psi$), accelerated by SQUAREM\cite{varadhan2008simple} with a
+monotonicity safeguard, until the relative change of the exact marginal log-likelihood fell below $10^{-10}$ (at most
+5,000 iterations; 1,000 in bootstrap refits), with $\psi_k \geq 10^{-8}$. Its E step gives the posterior mean
+$\hat f_d$ and covariance $S_d$ of each donor's host state.
+
+\paragraph{Leave-one-out hosts.} A compartment that is not an anchor was read on the host of all anchors. An anchor was
+read on the host fitted without it (at least three anchors), so that its own noise does not enter its regressor; its
+loading was put on the gauge of the full host by the complex factor
+$s = \sum_j \bar z_j^{(-k)} z_j / \sum_j |z_j^{(-k)}|^2$ over the other anchors, when the reference anchor was the one
+left out.
+
+\subsection{Stage 3: reading of each compartment}
+\label{met:reading}
+
+\paragraph{Loading, own noise and coupling.} Each compartment's states were regressed on the host posterior means,
+$b_{dk} = \mu_{kq} + z_k \hat f_d + e_{dk}$, by generalised least squares with weights $(\psi_k I_2 + V_{dk})^{-1}$, one
+intercept per stratum, and $\psi_k$ by maximum likelihood. Two small-sample corrections were applied: the squared
+amplitude was debiased by the sampling variance of the loading, $z^2_k = \max\!\left(|\hat z_k|^2 -
+\operatorname{tr}\operatorname{cov}(\hat z_k), 0\right)$, and the own noise was raised by the degrees of freedom of the
+regression, $\psi_k = \max\!\left(\hat\psi_k + \tfrac{p}{m-p}(\hat\psi_k + \bar v_k), 10^{-8}\right)$, with $p$ the
+number of parameters, $m$ twice the number of donors and $\bar v_k$ the mean measurement variance per axis. With the
+host spread $V = \operatorname{tr}\!\left(\operatorname{cov}(\hat{\mathbf f}) + \bar S\right)$ (host means centred within
+strata, $\bar S$ the mean posterior covariance), the coupling of compartment $k$ is the share of its clock-plane
+variance carried by the host,
+\begin{equation}
+c_k = \frac{z^2_k V}{z^2_k V + 2\psi_k},
+\end{equation}
+and $S_k = z^2_k V$ is the clock-plane variance it shares with the host. Because $c_k$ grows with the host spread, it
+was compared between compartments read on the same host, and between groups only at a common spread (Methods,
+\nameref{met:comparison}). When the maximum-likelihood $\psi_k$ was at its floor ($\leq 10^{-7}$), $c_k$ was reported as
+a lower bound; when the debiased $z^2_k$ was not positive, $c_k = 0$ was reported as a loading below its sampling noise,
+not as an uncoupled compartment. The relative amplitude $|z_k|$ and the phase offset
+$\Delta_k = \arg z_k \cdot 24/(2\pi)$~h (positive: phase-advanced relative to the host, that is, a later internal time)
+were reported relative to their mean over compartments (log amplitude minus its mean; offset minus the circular mean),
+so that they do not depend on which anchor is the reference. Intervals were donor-bootstrap percentile intervals with the
+host refitted in each replicate (200 replicates; circular for offsets). Because extra-Poisson gene-level noise across
+donors is counted in $\psi_k$, $c_k$ is a lower bound; its upper bracket was obtained by adding a gene-noise term
+$\tau^2_k L_k L_k^\top$ to $V_{dk}$, with $\tau^2_k$ estimated by moments from the variance of the off-plane residual
+$(I - \tilde W L_k)P_G\,\mathbf{y}$ beyond its Poisson part (which over-corrects, since off-plane variation includes
+non-clock biology), and the gene-noise share of $\psi_k$ was reported.
+
+\paragraph{Shared time per compartment.} Whether a compartment keeps the host's time beyond non-clock genes was tested
+model-free, with the statistic of stage 2 restricted to the pairs that include it, $T_k = \sum_h \lVert P\,\Sigma_{kh}\,
+P\rVert_F^2$ over the anchors $h \neq k$, against permutations of $k$'s donor labels within strata (anchors unchanged),
+the clock-shape null as above, and the companion gene sets on the same donors, anchors and permutations. Without this
+test, $c_k$ is a size, not a claim of coupling to the clock.
+
+\paragraph{Template-free volume and capture.} The reference waveform describes peripheral tissues; a cell type may
+follow the host with another shape. For each compartment, all clock genes were regressed on the host posterior means
+(centred within strata) without any template, $\tilde Y_k = \hat F B + E$, and the noise-corrected variance explained by
+the host, restricted by a projector $M$, was
+\begin{equation}
+\mathcal{E}(M) = \operatorname{tr}\!\left(M B^\top \hat F^\top \hat F B M\right)
+ - \frac{2}{\nu}\operatorname{tr}\!\left(M E^\top E M\right),
+\end{equation}
+with $\nu$ the residual degrees of freedom. The template-free volume is $\mathcal{E}(I)/n$, which no change of the
+compartment's relative gene amplitudes moves, and the capture is the share lying in the waveform plane,
+$1 - \mathcal{E}(P_\perp)/\mathcal{E}(I)$, with $P_\perp$ the projector orthogonal to $[\mathbf{1}, W]$. Uncertainty was
+obtained from 200 half-samples of the donors without replacement, with the host held fixed, as reverse-percentile
+limits. A compartment was called \emph{shape-limited} when the one-sided 95\% upper limit of its capture was below 0.8
+while the one-sided 95\% lower limit of its volume ratio to the anchors, $\sqrt{\mathrm{volume}_k /
+\overline{\mathrm{volume}}_{\mathrm{anchors}}}$, exceeded 0.25: it tracks the host with a pattern the waveform does not
+describe, so its coupling may be under-read.
+
+\paragraph{Detached compartments.} A non-anchor compartment was called \emph{detached}, a clock of its own without a
+consistent offset from the host, when all of the following held: its stage-1 pattern was clock-shaped (Benjamini--Hochberg
+$q < 0.05$) and exceeded the companion gene sets; the 95\% bootstrap upper limit of its coupling was below 0.30; and it
+was not shape-limited. A one-axis regulator of the clock genes cannot be told from a detached clock by this rule.
+
+\paragraph{Contamination.} For a non-anchor that shares the host's time, we bounded the share of its counts that could
+come from the same donor's other compartments (ambient RNA, doublets, mislabelled cells), using genes it does not
+express (cross-fitted over halves of the donors), and simulated the share at which an uncoupled compartment would reach
+its observed shared time. The compartment was flagged when that share was within twice the bound.
+
+\subsection{Stage 4: comparison of two groups of donors}
+\label{met:comparison}
+
+\paragraph{Design checks.} Covariates that can change rhythm strength (age, death type, cohort, RNA quality) were
+checked for balance between the groups (standardised mean difference for numbers, total-variation distance for
+categories). When any exceeded 0.25, the comparison was made on donors matched 1:1 within strata (exact on categories,
+nearest on numbers, without a caliper unless stated), the pooled estimates were reported beside, and a covariate still above 0.1 after matching was
+carried into the wording of every call. The host-only gate (stage 2) was run on each group's donors, using the anchors
+with enough donors in that group; if either group failed, no difference was estimated.
+
+\paragraph{Per-group readings.} One host was fitted on the anchors over the donors of both groups (an anchor target on
+its leave-one-out host). A pooled prior over-shrinks the host states of the group with the narrower host spread, which
+pulls its loading towards zero, so each group was read on host states recomputed under a prior estimated from that
+group's donors (empirical Bayes per group). With $K = I - S_d \Sigma_f^{-1}$, the unshrunk anchor estimates are
+$\mathbf r_d = K^{-1}\hat{\mathbf f}_d$ with measurement covariance $Q_d = K^{-1}\Sigma_f - \Sigma_f$; the group's prior
+$\Sigma_g$ is the covariance of $\mathbf r_d$ over its donors minus the mean $Q_d$, with eigenvalues of at least
+$10^{-6}\operatorname{tr}\Sigma_f$, and its host means are $\Sigma_g(\Sigma_g + Q_d)^{-1}\mathbf r_d$. Each group $g$ then gave
+$z_{k,g}$, $z^2_{k,g}$, $\psi_{k,g}$ and $V_{k,g}$ as in stage 3.
+
+\paragraph{Axes.} Four differences, case minus reference, were read per compartment:
+\begin{itemize}
+  \item \emph{coupling} at a common spread, $d^\ast_k = c^\ast_{k,1} - c^\ast_{k,0}$, with
+  $c^\ast_{k,g} = z^2_{k,g} V_{0k} / (z^2_{k,g} V_{0k} + 2\psi_{k,g})$ and $V_{0k}$ the host spread over all compared
+  donors of $k$, which removes most of a difference in sampling window between the groups;
+  \item \emph{volume}, the host-locked amplitude ratio $\log(z^2_{k,1}/z^2_{k,0})$;
+  \item \emph{own noise}, $\log(\psi_{k,1}/\psi_{k,0})$;
+  \item \emph{offset}, $\arg(z_{k,1}/z_{k,0})\cdot 24/(2\pi)$~h, wrapped to $\pm 12$~h.
+\end{itemize}
+A coupling call was reported with its three components on the same permutations: the host-locked amplitude $z^2$, the
+own noise $\psi$ and the loudness $z^2 V_0 + 2\psi$, without a combined mechanistic word.
+
+\paragraph{Permutations and bootstraps.} Group labels were permuted within strata (and within persons) 1,000 times, the
+host held fixed. In every permuted fit each donor kept the intercept and prior centring of its true group, so that a
+difference in mean expression between the groups, which the observed fit absorbs in the group intercepts, does not widen
+the null. $P$ values were two-sided add-one permutation $P$ values; a $P$ value at its floor was replaced by
+$\min\!\left(P, 2\Phi(-|\hat\delta/\mathrm{sd}^\ast|)\right)$, with $\mathrm{sd}^\ast$ the SD of the permutation draws,
+so that corrections over many tests remain attainable. Standard errors were the larger of the permutation SD and the SD
+over 200 bootstraps of donors within groups (host fixed). Compartment--axis pairs declared in a registered hypothesis
+were confirmatory and corrected by Holm's procedure\cite{holm1979simple} over the declared set; all others were
+exploratory and corrected by the Benjamini--Hochberg procedure over all compartments $\times$ axes. When companion
+compartments expected not to change were named, a call also required the difference to that of the companions (their
+mean), on the same permutations, to have $P < 0.05$.
+
+\paragraph{Gene-set control.} Each call was checked against the off-plane planes and the responsive sets on the same
+permutations, without fitting the host model on any gene set (a host fitted on genes that share no time is not
+identified). Each pseudobulk was projected onto the plane of each waveform $w$ (clock, off-plane or responsive),
+giving a state $x_{dk}$, and the host was the mean of the anchors' states on the same plane ($k$ excluded), $h_d$. For
+each group, with states centred within stratum and group, the moments $G = \overline{x\bar h}$,
+$V_x = \overline{|x|^2}$ and $V_h = \overline{|h|^2}$ gave, net of the target's counting noise,
+\begin{equation}
+z^2 = \frac{|G|^2 - \widehat{\operatorname{var}}(x\bar h)/n}{V_h^2}, \qquad
+r = V_x - \bar v - \frac{|G|^2 - \widehat{\operatorname{var}}(x\bar h)/n}{V_h},
+\end{equation}
+with $\bar v$ the mean Poisson trace of the target's states. The axes were the change in $\log z^2$ (volume), in
+$\max(r, 0)/\bar v$ (own noise, in units of counting noise), in $\arg G$ (offset) and in
+$\sqrt{z^2V_0/(z^2V_0 + r)}$ (coupling), plus the change of $G$ along the plane's pooled direction (shared covariance)
+and of the target's total variance net of counting noise. Each change was standardised by its permutation SD. A volume
+or offset change was specific when its $|z|$ exceeded the 95th percentile of $|z|$ in every family, and a volume change
+also required the shared covariance to move with the same sign (otherwise it is carried by the host variance alone). An
+own-noise change was specific when its size exceeded every family's 95th percentile of total-variance change (5th for a
+decrease), the most a non-clock programme adds to a compartment. A coupling change was specific when what drives it was:
+a specific volume change of the same sign or a specific own-noise change of the opposite sign.
+
+\paragraph{Verdicts.} On each axis a compartment was called (for example ``quieter'', ``noisier'', ``less coupled'',
+``shifted'') when its corrected $P$ was below 0.05, it exceeded the named companions, and it was specific against the
+gene sets. A significant axis that was not specific read ``moves with gene sets'' or ``moves with companions'' and was
+not called. A compartment was called \emph{steady} only when every axis was non-significant and equivalent within
+margins by two one-sided tests\cite{schuirmann1987comparison} (90\% interval): $|d^\ast| < 0.10$, amplitude ratio
+$\sqrt{z^2_1/z^2_0}$ within 0.8--1.25, $|\Delta| < 1$~h, and own-noise ratio within $1/1.5$--1.5; otherwise it was
+undecided. Each axis also reported what its equivalence test excluded and its detection limit (Methods,
+\nameref{met:detectionLimits}). An anchor called between the groups was flagged, since every other offset and amplitude
+ratio is then read against a host that moved.
+
+\paragraph{Statistics over the compartments.} With at least four compartments, four statistics were computed on the
+same permutations, the primary family of a comparison (Holm across them): the median over compartments of the log ratio
+of the shared rhythm $S = z^2 V$ (host spread included), of the own noise $\psi$ and of $d^\ast$, and the joint offset
+distance
+\begin{equation}
+Q = \sum_k \left(\frac{\Delta_{k,1} - \Delta_{k,0}}{\mathrm{se}_k}\right)^2,
+\end{equation}
+studentised by each compartment's within-group bootstrap SD (the permuted values by their permutation SD), which needs no
+spread of phases among the compartments. Each was called as above and checked against the gene sets. Coverage of the day
+by each group's donors was measured by the anisotropy of its host covariance, $(\ell_1 - \ell_2)/(\ell_1 + \ell_2)$, with
+$\ell_1 \geq \ell_2$ the eigenvalues of the group's deconvolved prior $\Sigma_g$ on a host fitted with gene-level noise
+in the measurement covariance (low for donors spread round the clock, high for a narrow window); the shared rhythm was
+called only when both groups had an anisotropy below 0.35, since otherwise a body-wide amplitude change cannot be told
+from a difference in sampling window, unless sampling times were given (Methods, \nameref{met:knownTimes}). When the groups' host spreads differed more than
+1.5-fold, the joint offset distance was not interpreted, and the shared rhythm and calls on own noise were flagged.
+
+\paragraph{Arrangement.} Whether the compartments' phases are ordered differently in the two groups was tested on
+anchor-free pair phases: for each pair of compartments, the argument of the complex correlation of their states over
+shared donors (centred within strata), computed within each group. The statistic was the circular
+correlation\cite{jammalamadaka1988correlation} of the pair phases between the groups, against 200 label permutations,
+standardised and compared with the same statistic on the gene sets, since every gene set carries a same-person pair
+structure. It was applied only when the reference group's arrangement was reliable, the 5\% quantile over 200 random
+halvings of its Spearman--Brown corrected split-half reliability\cite{spearman1910correlation,brown1910experimental}
+being at least 0.355; otherwise, for example when the compartments share one phase, the joint offset distance is the
+only arrangement statistic.
+
+\paragraph{Clock shape.} The template's shape may not be the compartment's. Each call was re-read with the called
+compartment alone projected with each of 30 plausible shapes (the GTEx tissue waveforms except brain, testis and blood),
+its host unchanged (500 permutations each), and called robust when every shape gave the same direction with $P < 0.05$.
+Data sets were also simulated at the design, with each compartment given a real GTEx tissue shape, its fitted loading,
+own noise and gene-level noise, the groups differing only in host spread, and no difference between them (30 data sets);
+a called axis significant in more than 10\% of them was flagged. Three design channels were checked: a volume call whose
+template-free amplitude ratio between the groups (each group's template-free volume divided by its host spread) had the
+opposite sign and exceeded 0.05 in log units; an offset call smaller than twice the shift that a plausible template mismatch can produce given the
+groups' difference in host anisotropy, $0.30\,|A_1 - A_0| \cdot 24/(2\pi)$~h, with
+$A_g = |\overline{h^2}|/\overline{|h|^2}$ over the centred host states of a host fitted on group $g$ alone and 0.30 the
+largest ellipticity of peripheral GTEx tissues against the template; and a coupling call where the less
+coupled group's capture was lower (one-sided 95\% upper limit of the capture difference below 0), as a change of shape
+would give. All are flags; none withholds a call.
+
+\paragraph{Core loop.} Every call was re-read on the 11 core-loop genes, without \textit{PER1}, \textit{PER2} and
+\textit{NR1D1}. Fewer genes give a noisier projection, and noise alone shrinks an effect, so a call lost on the core loop
+was attributed to the removed genes only when the paired difference of the 14-gene and core-loop estimates, on the same
+500 donor bootstraps and signed by the full effect, had a 95\% interval excluding 0; otherwise it read ``not decided:
+precision or the removed genes''. The shrinkage that the loss of precision alone predicts, the square root of the ratio
+of host reliabilities (Spearman--Brown corrected split-half correlations over random halvings of the anchors), was
+reported beside.
+
+\paragraph{Continuous exposures and paired compartments.} For a numeric donor variable (dose, duration, age), the host
+model was extended per compartment to $b_{dk} = \mu_{kq} + \eta_k x_d + (z_k + w_k x_d)\hat f_d + e_{dk}$ with own
+noise $\psi_k e^{\gamma_k x_d}$, fitted by maximum likelihood; the estimands were the relative change of the host-locked
+amplitude, $\operatorname{Re}(w_k/z_k)$, the phase drift $\operatorname{Im}(w_k/z_k)\cdot 24/(2\pi)$~h per unit, the
+log own-noise slope $\gamma_k$ and the coupling slope, with $P$ values from the exposure permuted within strata (and within
+strata of the named covariates, numeric ones in thirds), corrected and checked against the gene sets as above. Two compartments compared within
+donors (for example lesional and non-lesional skin) were read on the joint host model when at least three other anchors
+were available, and otherwise with a paired estimator (log ratio of clock-plane variance and phase offset of the pair),
+per stratum, pooled over the strata whose reference samples passed the gate.
+
+\subsection{Stage 5: persons}
+\label{met:persons}
+
+\paragraph{Person volume.} Whether persons differ in a clock amplitude shared by their compartments was tested with at
+least four anchors. Over 20 random halvings of the anchors, two half-hosts were formed, and the leverage was the
+correlation between their radii after regressing each radius on two harmonics of both half-hosts' phases; the statistic
+was the median over halvings, against permutations of the persons of one half (one permutation shared by all halvings).
+It was compared with the same statistic on the off-plane planes and responsive sets, with half-hosts formed as means of
+the anchors' states on each plane. Under windowed sampling, centred states trace an arc, so mean-centred radii follow
+each donor's position on it; the clock plane was then centred on the circle fitted to the host states, and the result
+was descriptive for windows shorter than 8~h.
+
+\paragraph{Per-donor phases.} On request, each donor's internal phase and amplitude were read from the host posterior
+mean, in the gauge of the reference anchor (relative phases are meaningful). Around the clock, states were centred on
+their mean. Under windowed sampling, the centre was the circle fit of the host states when it was stable (at least
+three anchors, a window of at least 8~h, and 90\% of 200 bootstrap centres within half a radius of the estimate), otherwise the centre implied by the declared window; uncertainties combined the centre's
+bootstrap spread with each state's posterior covariance.
+
+\subsection{Stage 6: known sampling times}
+\label{met:knownTimes}
+
+When sampling times were available, the untimed host phase was compared with them by the mean resultant length
+$R = |\overline{\exp(\mathrm{i}(\hat\theta_d - t_d))}|$, with a permutation $P$ value (times shuffled over donors),
+and by the median absolute error after one common offset. Each compartment's untimed offset, coupling and own noise
+were compared with those of a timed fit, $b_{dk} = \mu_{kq} + a_k e^{\mathrm{i}\omega t_d} + e_{dk}$ with
+$\omega = 2\pi/24$~h$^{-1}$ (measurement covariances as weights, own noise by maximum likelihood). In group comparisons,
+the body-wide amplitude was then tested on the recorded times in place of the untimed shared rhythm, after checking
+that the times tracked the host phase in each group.
+
+\subsection{Detection limits}
+\label{met:detectionLimits}
+
+\paragraph{Stages 1 and 2.} For each negative result we reported the smallest clock that the design would have
+detected. Clocks of known amplitude were added to the observed counts in log space, which keeps the observed noise. Each
+donor received a phase drawn from the declared sampling design (uniform over 24~h, or uniform within the declared window
+plus normally distributed jitter with SD 1~h) and an amplitude factor drawn from a log-normal distribution with log SD
+0.15, shared by all compartments of the donor; clock-gene counts were multiplied by $\exp(W\boldsymbol\beta_d)$, with
+$\boldsymbol\beta_d$ the injected state. Amplitudes were scanned on the grid 0.1, 0.25, 0.5, 0.75, 1, 1.5 and 2 global
+units, and the detection limit was the smallest detected in at least 80\% of replicates (100 replicates of 200
+permutations per null for the pattern test; 50 replicates of 200 permutations for the gate). Replicates of a grid point stopped
+once 80\% was reached or out of reach, which does not change the limit.
+
+\paragraph{Stage 4.} Each axis of each compartment carried the change detected with 80\% power,
+\begin{equation}
+\delta_{80} = \left(z_{\mathrm{thr}} + z_{0.8}\right)\mathrm{sd}^\ast,
+\end{equation}
+with $\mathrm{sd}^\ast$ the SD of the axis' permutation null and $z_{\mathrm{thr}}$ the larger of the normal quantile of
+the level a new call needs (for exploratory tests, the next step of the Benjamini--Hochberg procedure; for declared
+tests, $\alpha$ divided by their number) and the gene-set families' 95th percentiles of $|z|$, since a call needs both.
+Because the permutation null widens when the groups truly differ, the limit was then planted in the case group at the
+count level, the null SD read again on the planted data, and $\delta_{80}$ recomputed with it. For the joint offset
+distance, the limit was the root-mean-square scatter of the non-anchor compartments' offsets at which $Q$ is called in
+80\% of simulated draws.
+
+\subsection{Settings and implementation}
+\label{met:settings}
+
+The pipeline is implemented as the function \texttt{compass} of the Python package clocksync (Code availability). All
+results obtained with this function used its paper mode (Supplementary Table~X lists both modes; a fast mode with fewer
+permutations is provided for exploration).
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lr}
+\hline
+Quantity (paper mode) & Count \\
+\hline
+Stage-1 permutations per compartment & 2,000 \\
+Stage-1 detection limit: replicates $\times$ permutations & $100 \times 200$ \\
+Gate permutations (each null) & 1,000 \\
+Gate detection limit: replicates $\times$ permutations & $50 \times 200$ \\
+Gate leave-one-donor-out permutations & 200 \\
+Donor bootstraps of $\iota$ & 1,000 \\
+Stage-3 donor bootstraps (host refitted) & 200 \\
+Template-free half-samples & 200 \\
+Contamination replicates & 10 \\
+Companion gene sets per family; permutations per set & 200; 100 \\
+Off-plane planes (stage 4) & 40 \\
+Contrast permutations; within-group bootstraps & 1,000; 200 \\
+Shape profiles; permutations per profile & 30; 500 \\
+Real-shape null: data sets $\times$ permutations & $30 \times 500$ \\
+Arrangement permutations & 200 \\
+Core-loop paired bootstraps & 500 \\
+Random halvings of the anchors (person volume; host reliability) & 20; 10 \\
+\hline
+\end{tabular}
+\end{table}
+
+Every permutation, bootstrap and gene-set draw is seeded, so a run is reproducible for a given seed. Throughout,
+add-one permutation $P$ values were used\cite{phipson2010permutation}, and percentile bootstrap
+intervals\cite{efron1993introduction}.

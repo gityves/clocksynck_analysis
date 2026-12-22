@@ -1,0 +1,167 @@
+% SUPERSEDED (2026-12-22) by methods_compass.tex: stage 1 is described here with the signed coherence C; the paper uses LR' since 2026-12-18.
+% Kept for the description of C, on which earlier registered results rest.
+% Methods: tests of clock structure within and across compartments.
+% Source: clocksync (stages.py, decompose.py, anchors.py, _core/study.py, _core/shared.py, compass.py), paper settings.
+
+\subsection*{Data representation}
+
+We call each cell type or tissue sampled in a donor a compartment. For every donor $d$ and compartment $k$ we
+summed counts over cells (pseudobulk) and kept the counts $X_{dkg}$ of the 14 clock genes and the total count
+$N_{dk}$ over all genes. Expression was analysed as log fractions,
+$y_{dkg} = \log\left(\max(X_{dkg}, 0.5)/N_{dk}\right)$; zero counts are set to half a count. When a cohort combined studies, assays or regions, these
+defined strata. All centring and all permutations described below were done within strata, so that differences
+between strata contribute neither to the statistics nor to their null distributions.
+
+Clock structure was defined by a fixed reference waveform: an amplitude $a_g$ and an acrophase $\psi_g$ for each
+clock gene $g$, estimated from GTEx tissues with recorded times of death\cite{thegtexconsortium2020gtex}. The
+waveform defines the clock plane, spanned by the columns of the $G\times 2$ matrix
+$W_g = a_g(\cos\psi_g, \sin\psi_g)$. A clock state with phase $\theta$ and amplitude $\lambda$ moves log expression
+along $W\,\lambda(\cos\theta, \sin\theta)^\top$, that is, gene $g$ by
+$a_g \lambda \cos(\theta - \psi_g)$. The waveform was only used to define the clock plane and the
+expected phase relations between genes. It was never re-estimated from the data analysed, and no sample was
+assigned a time.
+
+The analysis proceeded in three steps. First, each compartment was tested on its own for clock-shaped covariation
+between donors. Second, the compartments of the same donors were tested for a shared clock-shaped state. Third,
+each compartment was tested for sharing the state carried by a set of reference compartments. Each step went on
+only if the previous one passed.
+
+\subsection*{Clock structure within a compartment}
+
+\paragraph{Rationale.} Donors are sampled at different times of their internal day. If a compartment carries a
+functioning clock, this alone makes its clock genes vary between donors in a characteristic way. Each gene rises and
+falls with the others, peaking at its own known time of day, its reference acrophase $\psi_g$. For example,
+\textit{ARNTL} (\textit{BMAL1}) is high in donors in whom \textit{PER3} and \textit{DBP}, which peak about 12~h away from it in the reference, are low. The test
+asks whether the variation between donors in one compartment has this structure. It uses that compartment only, and
+no sampling times. In short: from all clock genes but one, we place each donor on the cycle. We then ask at which
+point of the cycle the left-out gene is highest. Finally, we check whether that point matches the gene's reference
+acrophase. The compartment index $k$ is dropped in this section.
+
+\paragraph{Procedure.} Log fractions were centred per gene across donors within strata, so that $y_{dg}$ is how much
+higher or lower gene $g$ is in donor $d$ than in the other donors of the same stratum. Then, for each clock gene $g$
+in turn:
+\begin{enumerate}
+  \item \emph{Place each donor on the cycle without gene $g$.} For each donor $d$ separately, the other $G-1$ genes
+  were fitted by ordinary least squares with the reference waveform plus a constant,
+  \begin{equation}
+    y_{dh} \;=\; o_d \;+\; a_h\, \lambda_d \cos\left(\theta_d - \psi_h\right) \;+\; \varepsilon_{dh},
+    \qquad h \neq g .
+  \end{equation}
+  The amplitudes $a_h$ and acrophases $\psi_h$ are fixed by the reference. Three numbers are estimated per donor: the
+  donor's position on the cycle, $\theta_d$; how far the donor is from the average donor along the cycle, $\lambda_d$;
+  and an offset $o_d$ that raises or lowers all clock genes of the sample by the same amount. Writing
+  $\mathbf{s}_d = \lambda_d(\cos\theta_d, \sin\theta_d)^\top$ makes the model linear,
+  $y_{dh} = o_d + W_h \mathbf{s}_d + \varepsilon_{dh}$, so the fit is a single linear regression of the donor's
+  $G-1$ values on the three columns $(1, a_h\cos\psi_h, a_h\sin\psi_h)$. The offset absorbs anything that moves all
+  clock genes of a sample together, such as cell composition, RNA quality or normalisation, so this does not count as
+  clock position. Gene $g$ is left out so that its own noise cannot make it appear to agree with the position it is
+  compared with.
+  \item \emph{Find where gene $g$ peaks on the cycle.} Across donors, gene $g$, minus each donor's offset, was regressed
+  on the estimated positions without an intercept, $y_{dg} - \hat o_d = \alpha_g \hat s_{d1} + \beta_g \hat s_{d2} +
+  \eta_{dg}$. A gene that follows the cycle as $\cos(\theta_d - \phi_g)$ gives $(\alpha_g, \beta_g) \propto
+  (\cos\phi_g, \sin\phi_g)$. The angle $\phi_g = \operatorname{atan2}(\beta_g, \alpha_g)$ is therefore the observed
+  peak of gene $g$ in this compartment.
+  \item \emph{Compare with the reference.} The agreement of gene $g$ is $\cos(\phi_g - \psi_g)$. It is $+1$ if the
+  gene peaks exactly where the reference says, 0 if a quarter-cycle (6~h) away, and $-1$ if in antiphase.
+\end{enumerate}
+The clock coherence of the compartment is the amplitude-weighted average agreement over genes,
+\begin{equation}
+  C \;=\; \frac{\sum_g a_g \cos\left(\phi_g - \psi_g\right)}{\sum_g a_g} ,
+\end{equation}
+so strongly rhythmic genes count more. $C$ is close to 1 when the clock genes vary between donors with the phase
+relations of a clock, close to 0 when they vary independently, and can be negative when they vary together for
+another reason. For instance, if all clock genes go up and down together across donors, the remaining structure does
+not match the reference relations.
+
+\paragraph{Significance.} To ask whether $C$ is larger than expected without any relation between the genes, we
+shuffled each gene's values across donors separately, within strata, and recomputed $C$ (2,000 shuffles). Shuffling
+keeps each gene's distribution and destroys any relation between genes, so it shows what $C$ looks like when the
+genes vary independently. One-sided permutation $P$ values were computed as
+$(1 + \#\{C^{\ast} \geq C\})/(1 + B)$\cite{phipson2010permutation} and corrected over compartments with the
+Benjamini--Hochberg procedure\cite{benjamini1995controlling}. A compartment was called clock-structured at a false
+discovery rate of 0.05.
+
+To check that the structure was specific to the clock genes, we computed $C$ for two families of control gene sets,
+200 sets per family. Each set carried the reference amplitudes and acrophases. In the first family, each clock gene
+was replaced by a randomly drawn gene of similar expression: genes were binned into 20 quantile bins of pooled mean
+log expression, and known clock, clock-output and glucocorticoid-target genes were excluded. In the second family,
+the replacements were drawn by the same rule from glucocorticoid-target and immediate-early genes. These genes move
+together after a stress or hormone pulse shared by a donor's tissues. When fewer such genes were expressed than
+there are clock genes, a broader set of 376 stress-responsive genes was used instead (Hallmark NF-$\kappa$B
+signalling and hypoxia, plus the genes above). The clock structure was called specific when $C$ exceeded the 95th
+percentile of both families. As a sensitivity analysis, $C$ was recomputed without \textit{PER1}, \textit{PER2} and
+\textit{NR1D1}, the clock genes most directly induced by glucocorticoids and feeding.
+
+\subsection*{Selection of reference compartments}
+
+Coupling was read against the clock state shared by a set of reference compartments. These were chosen beforehand
+by cell or tissue type (Supplementary Methods). Two data-driven checks then applied. First, a reference compartment
+without clock structure at the previous step was removed, provided at least three reference compartments remained.
+Second, for each pair of reference compartments, we formed the $2\times 2$ cross-covariance $M$ of their
+clock-plane coordinates over shared donors. Two coupled clocks with a fixed phase offset give a cross-covariance
+proportional to a rotation. In contrast, a single non-clock axis that moves both compartments loads equally on the
+rotation and reflection parts of $M$. The statistic was therefore
+\begin{equation}
+  R = \tfrac{1}{4}\left[(M_{11}+M_{22})^2 + (M_{21}-M_{12})^2 - (M_{11}-M_{22})^2 - (M_{21}+M_{12})^2\right],
+\end{equation}
+tested against permutations of one compartment's donor labels within strata and corrected over pairs with the
+Benjamini--Hochberg procedure. A reference compartment with no significant rotation with any other reference
+compartment was removed, provided at least three remained.
+
+\subsection*{Shared clock structure across compartments}
+
+We then asked whether the compartments of the same donors share a clock-shaped state, without fitting a model. Log
+fractions were centred over genes within each pseudobulk. For every pair of compartments $(k, l)$ sampled in at least
+five common donors, we computed the gene-by-gene cross-covariance across those donors,
+\begin{equation}
+  \Sigma_{kl} = \frac{\tilde Y_k^{\top} \tilde Y_l}{n_{kl} - s_{kl}} ,
+\end{equation}
+where $\tilde Y_k$ and $\tilde Y_l$ are the donors' profiles centred within strata, $n_{kl}$ is the number of shared
+donors and $s_{kl}$ the number of strata among them. Counting noise and gene-level technical noise are independent
+between compartments, so $\Sigma_{kl}$ contains only variation that the two compartments share. With
+$P = W_c (W_c^{\top} W_c)^{-1} W_c^{\top}$ the orthogonal projector onto the clock plane ($W_c$, the waveform
+centred over genes), the statistic is the shared covariance that lies in the clock plane:
+\begin{equation}
+  T = \sum_{k<l} \left\lVert P\, \Sigma_{kl}\, P \right\rVert_F^2 .
+\end{equation}
+Two nulls were used. First, to test whether there was shared variation at all, donor labels were permuted within
+each compartment and stratum (1,000 permutations). This keeps each compartment's data and the set of donors shared by
+each pair, and breaks the correspondence between compartments of the same donor. The observed $T$ was also expressed
+as a $z$ score against this null, which allows comparison between gene sets. Second, to test whether the shared
+variation was clock-shaped, we computed the fraction of shared covariance in the clock plane,
+$\rho = T / \sum_{k<l} \lVert \Sigma_{kl} \rVert_F^2$, and compared it with the fraction obtained on planes built from
+the waveform with acrophases permuted across genes and amplitudes kept (1,000 permutations). Shared structure was
+called when both one-sided $P$ values were below 0.05. Its specificity was assessed by computing the same $z$ score
+on every control gene set (100 permutations each). Shared structure was called specific to the clock when the clock
+genes' $z$ score exceeded the 95th percentile of both families.
+
+\subsection*{Shared clock structure of each compartment with the reference}
+
+Each compartment $k$ was then tested against the reference compartments, with $k$ excluded from its own reference.
+The statistic was restricted to the pairs that include $k$, $T_k = \sum_h \lVert P\, \Sigma_{kh}\, P \rVert_F^2$ summed
+over the reference compartments $h$. In its null, only the donor labels of $k$ were permuted, within strata, and the
+reference compartments were left unchanged. The clock-plane fraction was tested against acrophase-permuted planes as
+above. Pairing $P$ values were corrected over compartments with the Benjamini--Hochberg procedure. Every control gene
+set was evaluated on the same donors, reference compartments and permutations. A compartment was considered to share
+the reference clock when its pairing and clock-shape tests were significant and its $z$ score exceeded the 95th
+percentile of both control families. A control gene set that could not be evaluated was counted as exceeding the
+clock genes, which makes the test conservative. The coupling estimates reported elsewhere were interpreted as
+coupling to the clock only for compartments that passed this test.
+
+\subsection*{Detection limits}
+
+A test that does not reach significance does not show that a clock is absent or uncoupled. For each negative result
+we therefore reported the smallest clock that the design would have detected. Clocks of known amplitude were added to
+the observed data in log space. Each donor received a phase drawn from the sampling design: uniform over 24~h, or
+uniform within the declared sampling window plus normally distributed jitter with standard deviation 1~h. Each donor
+also received an amplitude factor drawn from a log-normal distribution with standard deviation 0.15. This shift was
+shared by all compartments of the donor. Clock-gene counts were multiplied by $\exp(W\mathbf{z}_d)$, with
+$\mathbf{z}_d = \lambda_d(\cos\theta_d, \sin\theta_d)^\top$ the injected state of donor $d$, which keeps the observed
+noise of the data. Amplitudes were scanned on a grid from 0.1 to 2 times the mean clock amplitude of GTEx tissues.
+The detection limit was the smallest amplitude detected in at least 80\% of replicates (100 replicates with 200
+permutations for the within-compartment test; 50 replicates with 200 permutations for the shared test). When the test
+of shared structure failed, nothing further was estimated, and only its detection limit was reported.
+
+\subsection*{Implementation}
+
+All tests are implemented in the open-source Python package clocksync (Code availability).
