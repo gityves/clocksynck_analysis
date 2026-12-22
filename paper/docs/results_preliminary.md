@@ -14695,3 +14695,21 @@ Same donors, organs, genes and covariates as A547. What a donor's organs share i
 - **Consequence for METHOD 3b.** The one-to-two-week time constant of a shifted schedule (A201, A257) does not describe what intensive care does. Whatever quiets the clocks acts within about a day of admission and does not deepen over the following two weeks.
 - Code: `exploratory/A547_icu_time_constant/scripts/a550.py --stage score`.
 <!-- src: paper/exploratory/A547_icu_time_constant/output/a550/{tests,estimates,organs,companions,power,decidable}.csv -->
+
+## A551 (2026-12-22, scored; one run, 9 min, after the overlap note): the glucocorticoid and inflammatory state of ventilated donors does not account for the immediate loss of rhythm (H551.1: "does not account for most of the loss"; H551.2 FAIL)
+Slopes of the log shared clock variance on two person states, estimated in fast deaths alone, carried to the ventilated donors with no free parameter; 361 ventilated donors, 230 fast deaths, 11 solid tissues; 500 donor bootstraps. Gate passed: 0.94 of the ventilated donors lie inside the range of the fast deaths on both states.
+
+| design | predicted from the states | observed | share explained | difference left with both states in the model |
+|---|---|---|---|---|
+| ventilated donors (primary) | -0.155 (-0.327 to 0.028) | -0.976 (-1.222 to -0.771) | **0.16 (-0.03 to 0.33)** | -1.034 (-1.321 to -0.816) |
+| glucocorticoid state alone | -0.243 (-0.393 to -0.149) | -0.976 | 0.25 (0.14 to 0.43) | -1.027 (-1.382 to -0.798) |
+| inflammatory state alone | +0.098 (0.035 to 0.202) | -0.976 | -0.10 (-0.23 to -0.03) | -0.973 (-1.259 to -0.790) |
+| living brain only (73 donors, descriptive) | -0.208 (-0.355 to -0.096) | -0.770 (-1.133 to -0.552) | 0.27 (0.10 to 0.53) | -0.688 (-1.144 to -0.375) |
+| COPD against controls in fast deaths (35 cases, descriptive) | -0.072 (-0.204 to 0.013) | -0.448 (-0.824 to -0.204) | 0.16 (-0.04 to 0.46) | -0.475 (-0.792 to -0.239) |
+
+- **States.** Ventilated donors stand 1.10 SD of the fast deaths above them on the glucocorticoid targets and 0.57 SD below them on the inflammatory set (stage note).
+- **The relation of the fast deaths does not carry over.** In fast deaths the shared clock falls with the glucocorticoid state (-0.193 per SD, -0.323 to -0.078); among ventilated donors it rises (+0.149, 0.020 to 0.304; descriptive). Adjusting for the states therefore removes nothing of the difference.
+- **Reading (registered).** The states that go with a quieter clock in sudden deaths explain about a sixth of the loss, at most a third. The loss acts within a day (A547, A550) and is not what glucocorticoids or TNF signalling predict from sudden deaths. What does it is open: sedation, catecholamines, light, continuous feeding and temperature control all start at admission and are not recorded.
+- **Limits.** The observed loss is the group term of one model for both groups; with a fit per group it is -0.82 (A550: step -0.69 and -0.030 per day over 4.2 days), which makes the share 0.19 (arithmetic, E). Association only; steroid treatment and the body's own steroids are not separated.
+- Code: `exploratory/A549_quieting_fingerprint/scripts/a551.py --stage score`.
+<!-- src: paper/exploratory/A549_quieting_fingerprint/output/a551/{tests,estimates,slopes,slopes_within_cases,overlap}.csv -->
