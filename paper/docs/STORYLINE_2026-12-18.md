@@ -86,7 +86,7 @@ cells loosen the link to the patient that their stroma keeps, up to a detached c
 left out of the count: fewest cases (62), mostly ventilated donors; it stays in the forest plot with its limits.
 
 **Highlights** (optional, at most 85 characters each).
-- Clocks within one person are compared directly, without known sampling times
+- Clocks within one person can be compared even in samples taken in hospital hours
 - Organs share one body time; louder organs follow it more closely in four mammals
 - Diabetes, ageing and bowel disease keep organs in step
 - Desynchrony is local: psoriatic lesions, and cancer cells but not their stroma
