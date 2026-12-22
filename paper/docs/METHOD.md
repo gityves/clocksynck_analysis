@@ -158,6 +158,10 @@ towards 0. Over up to three weeks on the ventilator it does not (-0.03 per day, 
 drive, or of the cells' own synchrony, remains. A547 predicted -0.25 per day from two assumptions that do not hold: 1 / lambda of 8 days (an upper
 limit, see below) and cues lost at the start of ventilation (slow deaths in hospital, without a ventilator, have lost the hour as well: R 0.16).
 Glucocorticoid and inflammatory states predict a sixth of the loss (A551).
+**A weaker drive within organs, shown in slow deaths (2026-12-22; A554).** 95 people who died slowly, without a ventilator, have lost the time of day (R
+0.18). S falls by 1.04 (0.77 to 1.31) and psi stays (-0.02, -0.25 to 0.21). g - a / 2 is 0.50 (0.26 to 0.74): damping (0) and dilution (below 0) are
+excluded. In one model with the donors of intensive care these show the same (A549, one model: 0.49, 0.16 to 0.83). Which signal weakens, or why (cues,
+illness, drugs), the model does not say.
 **Cell level.** The organ is a population of self-sustained cell oscillators; its mean field behaves as a damped driven
 oscillator: lambda = the rate at which cells dephase from one another, K = how strongly the body's cues reset them,
 G = K / lambda = the synchrony the cue maintains, sigma^2 / 2 lambda = a fluctuation shared by the cells of a sample

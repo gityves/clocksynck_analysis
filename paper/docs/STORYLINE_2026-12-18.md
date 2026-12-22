@@ -50,8 +50,8 @@
   glucocorticoid and inflammatory states do not account for the loss (A551); with gene-level noise taken out, own noise does not say whether a
   weaker drive, a stronger damping or a weaker signal causes it, in intensive care or in COPD (A549).
 - **Intensive care and the drive (corrected on 2026-12-22, user's objection).** A first version of these changes withdrew "a lost drive" for
-  intensive care. That went too far. These donors have lost the time of day (§5), and a weakened drive fits everything we see. It is written as the
-  expected reading, not as shown. What the data do exclude is that all drive is gone.
+  intensive care. That went too far: these donors have lost the time of day (§5). A554 then tested the point where daily cues are lost without a
+  ventilator, in slow deaths. The shared rhythm is as weak as in intensive care, and the organs' own noise stays: the fingerprint of a weaker drive.
 - **Organ volume is set at or before transcription** (A548, C): the threefold differences between organs are there in full in the
   pre-mRNA (§2).
 - **Added from 2026-12-20 / 21**: A529, A531, A535, A541-A543, A545, A546.
@@ -139,9 +139,9 @@ T2D (untimed only) and the other conditions (not decided) are not named.
   is unresolved on purified cells (upper bound 0.321). Never call a
   failed gate or a failed specificity test "decoupled".
 - **"Behave as damped oscillators".** The frame is E; its tests are C.
-- **"A weakened drive"** is the expected reading of intensive care: daily cues are gone and the time of day is lost. It fits the data and is not
-  shown by them, because own noise, its fingerprint, is not known well enough (A549). Not "a lost drive": about half of the shared variance
-  stays for weeks (A547, A550). For COPD and the tumour stroma the cause stays open.
+- **"A weaker drive"** may be written of slow deaths, where the fingerprint is shown (rhythm down, own noise kept; A554), and as the reading that fits
+  best for intensive care (A549, A554). Not "a lost drive": about half of the shared variance stays for weeks (A547, A550). Not "because cues are
+  lost" without "or the illness": the two come together. For COPD and the tumour stroma the cause stays open.
 - **"Change neither detectably".** These are equivalence statements at stated limits.
 - **Brain death.** State first that the donors share a new order of organs (A317, registered; the compass finds it on its own, A478
   E6, p 0.065). The first sight of it was post hoc (A132b, E), and the text says so. Stretching or compression of pair phases is
@@ -445,10 +445,11 @@ full A4, 8 panels.
   strongly the drive reaches them, not in their own fluctuation. Fingerprint slopes: 0 for drive, 0.5 for damping, 1
   for readout scale (METHOD 3b; the frame is E, the tests are C). The difference sits upstream of the mRNA (§2, A548), as a
   difference in drive requires.
-- **Within organs: fits, not shown.** Intensive care lowers the shared rhythm that reaches an organ about twofold (A412, A549). A weaker
-  drive leaves own noise as it is, a stronger damping lowers it by half as much as the shared rhythm. With gene-level noise taken out, own noise
-  changes by -0.27 log (90 % -0.74 to 0.19) against -0.73 for the shared rhythm, which fits both (A549). The kappa of A412 (-0.054) contained
-  that noise.
+- **Within organs: the same fingerprint when the day is lost.** In slow deaths the shared rhythm falls (-1.04 log, 90 % -1.31 to -0.77) and the
+  organs' own noise stays (-0.02, -0.25 to 0.21), as a weaker drive leaves it. A stronger damping would lower own noise by half as much as the rhythm
+  and is excluded (0.50, 0.26 to 0.74, above 0; A554, C). Intensive care fits the same reading: with one model for donors with a living brain own
+  noise stays too (+0.11, -0.21 to 0.42); with the groups fitted apart it is not known well enough (A549). The kappa of A412 (-0.054) contained
+  gene-level noise.
 - **Experimental drives behave as the frame predicts.**
   - A 12 h behavioural shift for three days turns the human muscle clock by only 2.7 h (core loop 4.1 h). The clock
     keeps about half its daily excursion (0.56; core 0.38), while the rhythmic outputs follow behaviour (11.6 h) (A257,
@@ -674,8 +675,8 @@ do not.** Size: 3/4 to full A4, 7 panels.
 - Synchrony breaks locally, in psoriatic lesions (a local cue, visible at transcription). Inflamed gut and psoriatic
   skin are both inflamed barrier tissues: one runs about 1.5 h late, the other does not move, so the local break is
   specific to the lesion, not a general effect of inflammation.
-- Two non-physiological states show how far the system can be pushed. In intensive care the body loses the time of day and its rhythm weakens,
-  with the organs still in order. Brain death gives the organs a new order that the donors share.
+- Non-physiological states show how far the system can be pushed. When people die slowly, or lie in intensive care, the body loses the time of day and
+  its rhythm weakens, with the organs still in order. Brain death gives the organs a new order that the donors share.
 
 **Steady.** Chronic disease leaves organ clocks steady at stated limits:
 - **Coupling.**
@@ -716,12 +717,13 @@ do not.** Size: 3/4 to full A4, 7 panels.
   mRNA is undecided: the pre-mRNA shows 0.70 of the loss, with wide intervals (A552).
 - Diabetes is quieter across organs too, but not in timed amplitude (A545), so it is not named.
 
-**Quieter, in order: intensive care, a non-physiological state.** Compared here: ventilated donors with a living brain against fast deaths.
+**Quieter, in order: where the day is lost, in slow deaths and in intensive care (non-physiological states).** Compared here: donors who died slowly
+without a ventilator, and ventilated donors with a living brain, each against sudden deaths.
 - **The time of day is lost.** The body's internal time follows the recorded hour of death in sudden deaths (R 0.63, 244 donors) and hardly in
   ventilated donors (0.14, 380 donors; 0.16 with a living brain, 0.17 in brain death; A27, A314). It is gone already in the third ventilated for the
   shortest time (median 1.6 days; A46), and just as much in slow deaths, mostly in hospital and without a ventilator (0.16; A27, A109c). The
   organs still share one time with each other. It is no longer the time outside.
-- **Volume.** Clock volume falls clock-specifically: Q* +0.404 on 14 genes and +0.457 on the core loop, beyond every
+- **Volume, in intensive care.** Clock volume falls clock-specifically: Q* +0.404 on 14 genes and +0.457 on the core loop, beyond every
   matched set (A315, A335).
 - **The compass rerun** reads shared rhythm -0.634, "quieter (unbalanced: ischaemic time)". The caliper companion gives
   -0.609 but is not called at 45 donors per arm (A478).
@@ -731,9 +733,12 @@ do not.** Size: 3/4 to full A4, 7 panels.
 - **Time course.** What is left holds: over up to three weeks on the ventilator the loss does not grow (-0.03 per day, 90 % -0.09 to 0.01; A547;
   the clock alone, A550). When it begins is not resolved: 20 of 361 donors were ventilated for less than a day, and cues are lost with the
   illness, before the ventilator.
-- **Cause: a weakened drive is the expected reading, not shown.** Meals, light, movement and sleep no longer mark the day, and the data fit a weaker
-  drive. They fit a stronger damping too (A549). And more changes than the cues: sedation, drugs and the acute illness come with them, and clocks
-  that merely drift would not scatter over the whole day within two days.
+- **The ventilator is not needed (A554, C).** Slow deaths without a ventilator show the same: about a third of the shared variance is left (-1.04
+  log, 90 % -1.31 to -0.77, against -0.85 in intensive care), beyond all gene sets, in all 16 organs, and without donors with COPD. The compass
+  reads it too (-1.23, own noise and coupling steady). Across the four groups the rhythm is the weaker the more the time of day is lost.
+- **Cause: a weaker daily signal.** The organs' own noise stays while the rhythm falls (A554): what reaches the organs is weaker, their clocks are
+  not more damped. Meals, light, movement and sleep no longer mark the day. The illness and its drugs come with the loss of cues and are not
+  told apart from it.
 - **What else was tested.** The glucocorticoid and inflammatory states that go with a quieter clock in sudden deaths predict a sixth of the loss
   (0.16, -0.03 to 0.33; A551). Whether the loss arises before the mRNA is undecided (0.60 of it shows in the pre-mRNA; A552). Sedation, catecholamines, light,
   continuous feeding and temperature control all start at admission and are not recorded.
@@ -808,6 +813,7 @@ whole body's clocks down in step (quieter), and breaks locally in psoriatic lesi
 | A315, A335 | intensive care: clock volume against fast deaths (matched gene sets; core; age and sex matched) | Q* +0.404 / +0.457 (core), above all matched sets; matched +0.389 / +0.459 | R | 5c |
 | A478 E1 | the same in compass (paper mode), with the caliper companion | shared rhythm -0.634 [-0.981, -0.287], Holm 0.004, "quieter (unbalanced: ischaemic time)"; caliper -0.609 [-1.086, -0.133], not called (45 per arm) | consistency check | 5c |
 | A27, A314, A46, A109c | does the body's internal time follow the hour of death? | sudden deaths R 0.631 (244); ventilated 0.142 (380), living brain 0.158 (79), brain death 0.174 (301); by third of ventilation time 0.15 / 0.14 / 0.13; slow deaths 0.156 (106) | D (A46: C) | 5d |
+| A554 | slow deaths without a ventilator: is the rhythm as weak as in intensive care, and does own noise stay? | shared rhythm -1.04 (-1.31 to -0.77) against -0.85 (-1.14 to -0.56) in intensive care; own noise -0.02 (-0.25 to 0.21); g - a / 2 0.50 (0.26 to 0.74); compass -1.23 (95 % -1.61 to -0.85), own noise and coupling steady | C (share of the loss: estimate) | 5d |
 | A547, A550 | intensive care: does the loss grow with days on the ventilator? | no: total -0.032 per day (-0.089 to 0.009), clock alone -0.030 (-0.099 to 0.014); the value at day 0 (-0.41; -0.69) is an extrapolation (20 of 361 donors below one day) | R (FAIL, decidable) | 5d |
 | A551 | do the donors' glucocorticoid and inflammatory states predict the loss? | share 0.16 (-0.03 to 0.33) in intensive care, 0.16 (-0.04 to 0.46) in COPD (D) | R | S5 |
 | A412, A549 | intensive care: shared rhythm against own noise | A412: kappa -0.054, with gene-level noise inside the own noise; A549 without it: own noise -0.27 (-0.74 to 0.19) against -0.73 (-1.06 to -0.40): cause not decidable | C (A549 not decidable) | S5 |
@@ -851,8 +857,8 @@ quieten and reorder the organs.** Size: full A4, 8 panels.
   offset bounds (A373, A231, A208).
 - c. COPD, the exception. Left: the clock's amplitude against the recorded hour of death with and without COPD (ratio 0.82), and the change in every
   organ, all on one side. Right: coupling and offsets unchanged (A545, A233, A380).
-- d. Line plots. Intensive care against days on the ventilator, with sudden deaths at the left edge: how well internal time follows the hour of
-  death (A46, A314), and the shared clock variance (A547, A550). Inset: volume change Q* against matched and responsive sets (A315, A335).
+- d. Scatterplot of the four groups, sudden, intermediate and slow deaths and intensive care: how well internal time follows the hour of death against
+  the strength of the shared rhythm, with own noise beside it (A554). Line plot: the shared rhythm against days on the ventilator (A547, A550). Inset: volume change Q* against matched and responsive sets (A315, A335).
 - e. Scatterplots. Organ-pair phases in fast deaths against ventilated donors with a living brain (rho 0.690), and
   against brain-dead donors (A293, A317).
 - f. Dot plot over gene-set distributions. Brain-death arrangement change D_rho on 14 genes, the core loop and adjusted
@@ -1387,8 +1393,9 @@ places health, development and disease on the same few axes:
   amplitude, in the lung and in distant organs, and stay coupled and in phase. That is a change of volume, not the organs out of phase that
   reviews expect. Low oxygen, inflammation and little daily activity are candidates; the two states we could test, glucocorticoid and
   inflammatory, account for about a sixth.
-- **Non-physiological states.** In intensive care the body loses the time of day, and the variance of the rhythm its organs share falls to about
-  half, without further loss over weeks and without a change of order. A body without daily cues still keeps its organs together.
+- **Non-physiological states.** In slow deaths and in intensive care the body loses the time of day, and the variance of the rhythm its organs share
+  falls to a half or a third, without a change of order. The daily signal weakens and the organs' own clocks do not. A body without daily cues still
+  keeps its organs together.
 - **Local breaks.**
   - Psoriatic lesions run about 1.5 h behind the patient's uninvolved skin, more than atopic lesions. This holds in nine of nine series, in
     held-out series and in a blind cohort, unlike atopic and other chronic lesions.
@@ -1441,10 +1448,10 @@ In the systemic diseases we read, disease changed at most how loud every tissue'
 a local cue or a cell that stops following moved a tissue out of step. The two routes come from the frame and were
 stated after part of the disease data were seen.
 
-**What intensive care says about the frame.** A patient in intensive care has lost most daily cues, and the body's internal time no longer follows
-the clock on the wall (A27, A314). The frame expects a weaker drive to leave a weaker rhythm and unchanged own noise. The data fit this. They do not
-prove it: own noise is not known well enough (A549), and acute illness, sedation and drugs come with the loss of cues. They do show that the drive is
-not all gone, since half of the shared variance stays for weeks (A547, A550).
+**What losing the day says about the frame.** People who die slowly, and patients in intensive care, have lost most daily cues, and the body's internal
+time no longer follows the clock on the wall (A27, A314). The frame expects a weaker drive to leave a weaker rhythm and unchanged own noise. Slow deaths
+show exactly this (A554), and intensive care fits it (A549). The drive is not all gone: about half of the shared variance stays for weeks on the
+ventilator (A547, A550). Illness and drugs come with the loss of cues, so the frame says which signal weakens, not why.
 
 Brain death changes order without changing volume. Its cause is left open: the state of the
 central clock cannot be known in these donors, and donor management confounds it.

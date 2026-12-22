@@ -14791,3 +14791,25 @@ The entries say "an acute suppression" and "a lost drive is withdrawn", and the 
 - **What stands.** What is left of the shared rhythm does not fade over up to three weeks (-0.032 per day, 90 % -0.089 to 0.009), so the drive is weakened and not gone. Own noise (-0.27, -0.74 to 0.19; A549) fits a weaker drive (0) and a stronger damping (about -0.37) alike.
 - **Wording.** "A weakened drive is the expected reading": the cues are gone, the time of day is lost, the data fit. Not "shown", since sedation, drugs and the acute illness come with the loss of cues, and clocks that merely drift would not scatter over the whole day within two days.
 <!-- src: paper/results/figure_3/output/cues_lost/walltime_hosts.csv; paper/results/figure_3/output/gtex_cues/a46_tertiles.csv; paper/exploratory/A314_vent_walltime/output/groups.csv; paper/exploratory/A549_quieting_fingerprint/output/estimates.csv; ventilation times: counts from the A547 design (scripts/a547.py) -->
+
+## A554 (2026-12-22): people who die slowly, without a ventilator, have lost the time of day and have a weaker shared rhythm, at least as weak as in intensive care, while the organs' own noise stays (H554.1 and H554.3 PASS): the fingerprint of a weaker drive
+95 slow deaths (Hardy 4, never ventilated), 73 ventilated donors with a living brain and 233 sudden deaths, 16 solid tissues, one model with age, sex, RIN, ischaemic time and COPD. Changes of log variance against sudden deaths, 90 % intervals.
+
+| | slow deaths | intensive care |
+|---|---|---|
+| **shared rhythm, a** | **-1.04 (-1.31 to -0.77)**, p 0.001 | -0.85 (-1.14 to -0.56) |
+| the same, with the shift of the group's mean counted as rhythm (guard) | -0.63 (-0.86 to -0.39) | |
+| **own noise, g** | **-0.02 (-0.25 to 0.21)** | +0.11 (-0.21 to 0.42; A549, one model) |
+| **g - a / 2** (0: stronger damping; above 0: weaker drive) | **0.50 (0.26 to 0.74)** | 0.49 (0.16 to 0.83; A549, one model) |
+
+- **H554.1 PASS (C): weaker without a ventilator.** z -6.68, beyond all 40 off-plane planes (5th percentile -1.59) and all 200 responsive sets (-1.74). About a third of the shared variance is left (0.35, 0.27 to 0.46), or half (0.54, 0.42 to 0.68) with the shift of the group's mean counted as rhythm.
+- **H554.3 PASS (C): own noise stays.** A stronger damping would halve the change in own noise, a weaker signal as a whole would take it along fully. Neither fits.
+- **H554.2, an estimate** (power 0.70): a_slow - a_icu / 2 = -0.62 (-0.93 to -0.31), more than half of the loss of intensive care. No difference between the two groups is seen (-0.19, -0.59 to 0.21).
+- **The more the day is lost, the weaker the rhythm (D).** Alignment with the hour of death and shared rhythm: sudden R 0.63 and 0; intermediate deaths (Hardy 3, 44 donors) 0.33 and -0.54; slow 0.18 and -1.06; intensive care 0.17 and -0.83.
+- **Sensitivities (slow against sudden).** Matched on age, sex, ischaemic time and COPD (91 and 93 donors) -1.02 (-1.34 to -0.71); without COPD -1.12 (-1.43 to -0.81); hospital inpatients -1.09 (-1.40 to -0.77); core loop -1.02 (-1.30 to -0.74); groups fitted apart -1.11 (-1.42 to -0.81). All 16 organs are down (-0.54 to -1.68).
+- **The compass (paper mode, 94 against 94 matched donors, 15 tissues; D)** reads the same with another estimator: shared rhythm -1.23 (95 % -1.61 to -0.85), beyond both gene-set families (moment z -4.98 against 3.21 / 2.87); own noise +0.01 (-0.14 to 0.17), "steady"; coupling at a common spread -0.01 (-0.06 to 0.04), "steady".
+- **Reading (registered).** "The body's clocks weaken in slow deaths too; what these share with intensive care, lost daily cues and illness, is enough, the ventilator is not needed." With H554.3: the daily signal that reaches the organs is weaker, their own clocks are not noisier or more damped.
+- **Not separated:** lost cues, the illness itself, and drugs such as opioids. Slow deaths are a state of dying, not a chronic disease.
+- **Technical.** Scored three times with the same seeds: the first run stopped before any companion was seen, the second could not read 7 of 240 companion sets. The optimiser was repaired (two notes in the registration). The estimates are identical in all runs.
+- Code: `exploratory/A554_slow_deaths/scripts/a554.py --stage score | compass`.
+<!-- src: paper/exploratory/A554_slow_deaths/output/{estimates,tests,companions,alignment,organs,matching,power,spread,recovery,design}.csv, output/compass/body.csv; log results/logs/a554_score3.log -->
