@@ -14920,7 +14920,7 @@ TCGA (58) + CPTAC (215) tumour-normal pairs; both normals pass the gate (p 0.001
 <!-- src: paper/exploratory/A559_luad_immune_phase/output/score/{tests,descriptive,excluded}.csv; design.csv -->
 
 ## A558, first batch (2026-12-22, audit C): group comparisons with a baseline of their own per group; H558.1 and H558.2 FAIL, H558.5 stands; no evidence that the pooled baselines hid changes
-Pending: H558.3 (conditions, ageing, sex, obesity, knockout) and H558.4 (oesophagus); second queue running. No storyline text edited.
+H558.3 (conditions, ageing, sex, obesity, knockout) and H558.4 (oesophagus): next entries. No storyline text edited.
 | test | result | verdict |
 |---|---|---|
 | H558.1: runs with a gained call, against 0.10 per run | 4 of 27 estimable (p 0.28); GTEx conditions and the three crohn designs counted once: 4 of 19 (p 0.11) | FAIL |
@@ -14939,7 +14939,7 @@ Pending: H558.3 (conditions, ageing, sex, obesity, knockout) and H558.4 (oesopha
 <!-- src: paper/exploratory/A558_group_baselines/output/{runs,changes,test,size,contrasts,order_a317}.csv, output/{before,after}/<design>/details/{body,comparison}.csv -->
 
 ## A558, second batch (2026-12-22, audit C): the chronic-disease, ageing and knockout statements stand with own group baselines (H558.3), and so does the detached oesophageal call (H558.4)
-Pending: offsets of diabetes and obesity (A235), obesity in sudden deaths (A546), the simulation beside H558.4. No storyline text edited.
+Offsets (A235), obesity in sudden deaths (A546) and the simulation beside H558.4: next entry. No storyline text edited.
 | statement (H558.3) | registered d* (90 %) | corrected d* (90 %) | verdict |
 |---|---|---|---|
 | diabetes, metabolic organs (A164) | +0.019 (-0.021 to 0.060) | +0.018 (-0.022 to 0.058) | equivalent within 0.15: stands |
@@ -14973,3 +14973,10 @@ Pending: offsets of diabetes and obesity (A235), obesity in sudden deaths (A546)
 - **In the gut the mouse-sized clock would have been seen (post hoc, own rows):** T cells at 0.25: found in 1.00 of draws in IBDverse ileum and rectum (limit 0.20); B cells in the ileum 0.97 (limit 0.25), in the rectum 0.02 (0.40).
 - **Flaw of the registration:** the check at r = 0 was meant to measure false positives, but the real rows keep whatever pattern they have. B and plasma cells give 0.00; for T cells it measures their own signal.
 <!-- src: paper/exploratory/A561_lymphocyte_limit/output/{power,power_atlas,score,score_atlas,design}.csv -->
+
+## A558, last batch (2026-12-22, audit C): offsets of the metabolic organs and obesity in sudden deaths unchanged; A558 complete, no storyline statement falls
+- **Offsets (A235, sudden deaths):** diabetes +0.02 h (-0.26 to 0.30; registered +0.02), obesity +0.22 h (-0.21 to 0.64; registered +0.20). Both within 1 h.
+- **Obesity in sudden deaths (A546):** body +0.007 (-0.067 to 0.082; registered +0.009), metabolic organs -0.016 (-0.128 to 0.096), skeletal muscle -0.51 (-0.87 to -0.15, one-sided p 0.008, below 95 % of the gene sets; registered as descriptive).
+- **Simulation beside H558.4 (60 cohorts per row, 65 patients, two hidden tumour types).** Coupled cancer cells read with one baseline fall below the 0.30 bound in 0 / 0.02 / 0.10 / 0.47 of cohorts when the types differ by 0 / 0.3 / 0.6 / 1.0 (SD over genes); with a baseline per type in none. Uncoupled ones stay below it in at least 0.97 either way. A hidden mixture could therefore fake a detached call, but only with very different types, and grouping would undo it if it finds the types; the oesophageal call survives the grouping.
+- **Storyline edits proposed to the user, none made:** depression's interval (A233: "every 90 % interval within +-0.05", now 0.0506); brain death in compass (p 0.065 to 0.139); intensive care matched on ischaemic time ("not called at 45 donors per arm"); myocarditis endothelium (A511 "undecided", now "louder"); tissue lymphocytes (A561); small number updates.
+<!-- src: paper/exploratory/A558_group_baselines/output/matched/{a235_t2d,a235_obese}/score_tests.csv, matched/a546/score/, output/esca/simulation.csv -->
