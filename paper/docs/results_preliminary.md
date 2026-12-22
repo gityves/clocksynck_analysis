@@ -14937,3 +14937,38 @@ Pending: H558.3 (conditions, ageing, sex, obesity, knockout) and H558.4 (oesopha
 - **Size of the baseline difference (SD over genes):** at least 0.2 in 24 % of the compartments, at least 0.4 in 5 %. Medians: chronic conditions 0.00-0.06, ageing 0.06, intensive care 0.20, brain death 0.21, slow deaths 0.22, ia_crohn 0.40, myocarditis 0.47.
 - **Still to read:** the same permutation null in A318, A336 and the leave-one-tissue-out table of A317.
 <!-- src: paper/exploratory/A558_group_baselines/output/{runs,changes,test,size,contrasts,order_a317}.csv, output/{before,after}/<design>/details/{body,comparison}.csv -->
+
+## A558, second batch (2026-12-22, audit C): the chronic-disease, ageing and knockout statements stand with own group baselines (H558.3, sex pending), and so does the detached oesophageal call (H558.4)
+Pending: sex (A208), offsets of diabetes and obesity (A235), obesity in sudden deaths (A546), the simulation beside H558.4. No storyline text edited.
+| statement (H558.3) | registered d* (90 %) | corrected d* (90 %) | verdict |
+|---|---|---|---|
+| diabetes, metabolic organs (A164) | +0.019 (-0.021 to 0.060) | +0.018 (-0.022 to 0.058) | equivalent within 0.15: stands |
+| obesity, metabolic organs (A164) | +0.004 (-0.081 to 0.090) | +0.011 (-0.074 to 0.095) | stands |
+| hypertension, body (A233) | -0.001 (-0.021 to 0.019) | +0.003 (-0.018 to 0.023) | stands |
+| ischaemic heart disease | +0.009 (-0.017 to 0.035) | +0.010 (-0.018 to 0.037) | stands |
+| COPD | -0.017 (-0.043 to 0.009) | -0.019 (-0.046 to 0.008) | stands |
+| depression | +0.010 (-0.029 to 0.049) | +0.014 (-0.023 to 0.0506) | stands by the rule (estimate); its interval now passes 0.05 |
+| smoking | +0.008 (-0.013 to 0.030) | +0.006 (-0.017 to 0.028) | stands |
+| ageing, body (A231) | +0.003 (-0.027 to 0.033) | +0.005 (-0.026 to 0.036) | stands |
+| Bmal1 knockout, liver (A111) | -0.287 | -0.287 (one-sided p 0.001) | stands |
+- Holm over the five conditions changes nothing: smallest raw p of the module couplings 0.13, of the module offsets 0.055 (hypertension, +0.22 h), of the organ differences Q 0.17.
+- The storyline sentence "every 90 % interval within +-0.05" (A233) no longer holds for depression, by 0.0006.
+- **H558.4 stands.** Cancer cells of the oesophagus, tumours grouped by expression: pattern clock-shaped beyond the gene sets for k = 2 and 3; coupling 0.063 (upper bound 0.291) and 0.090 (0.271), against 0.048 (0.256). The five random splits: upper bound 0.248-0.318, below 0.30 in four. A mixture of the tumour types found this way does not explain the call. The bound at k = 2 is close to the limit.
+<!-- src: paper/exploratory/A558_group_baselines/output/matched/{a164,a231,a233_*,a111}/, output/esca/*/details/{pattern,reading}.csv; registered: A164, A231, A233 output/ -->
+
+## A560 (scored 2026-12-22; E / R on seen donors): resident macrophages of inflamed Crohn's ileum run later with their mix held constant (H560.1 PASS), but the shift rests on PER1, PER2 and NR1D1
+- **H560.1 PASS:** offset -2.77 h (-5.12 to -0.42), p 0.001, |z| 3.06 against 2.83 for the gene sets; 31 healthy, 55 inflamed. The smallest detectable shift of the scored run is 3.2 h (power note 2.85 h).
+- Five random draws of all myeloid cells: -2.4 to -4.0 h, each p < 0.01, none beyond the gene sets. Recruited monocytes are not needed for the shift, and blur its specificity.
+- **Core loop (without PER1, PER2, NR1D1): -1.04 h, p 0.16.** The paired difference (+1.70 h, 0.34 to 3.61) excludes 0, so these three genes add to the shift beyond the loss of precision. They respond directly to glucocorticoids and stress: a response of the macrophages to treatment or inflammation is as good a reading as a later clock.
+- **Reading.** "Macrophages of inflamed ileum look about 3 h later than the epithelium, not explained by recruited monocytes; a direct response of PER1, PER2 and NR1D1 is not excluded." Same donors as the lead: not a replication.
+- The joint phase of the ileum is called reorganised (Holm 0.015) in this run; exploratory, one design choice away from "moves with gene sets" (A558).
+<!-- src: paper/exploratory/A560_crohn_macrophage/output/{resident,mixed0-4}/details/comparison.csv, logs a560_*.log -->
+
+## A561 (scored 2026-12-22; C): pooled, tissue T cells carry a weak clock-shaped pattern (p 0.002), from breast, heart and perhaps lung; none in the gut. H561.1 and H561.2 FAIL
+- **Pooled LR' (9 / 7 / 6 atlases):** T cells p 0.002; B cells 0.36; plasma cells 0.23.
+- **T cells by atlas:** heart lymphocytes p 0.0065 (36 donors), breast CD4 T 0.009 (117), lung 0.060, optic nerve 0.060; Kong ileum and colon 0.48, 0.29, colon 0.51; IBDverse ileum and rectum LR' 0 (240, 259). Lung B cells 0.021 alone.
+- **By the registered rule the statement "no readable clock" of tissue lymphocytes goes to the user, and the gene-set companions are registered next.** Not shown clock-specific yet. Two trivial sources to exclude: ambient RNA (heart fibroblasts have 60 times the clock counts of the lymphocytes, breast fibroblasts 9 times) and misassigned cells.
+- **Limits (smallest clock found in >= 80 %, share of the fibroblast amplitude).** Strict: T 0.55, plasma 0.55, B 0.70 (power 0 at 0.25). Own rows: plasma 0.25, B 0.30; T not usable pooled, because their rows already pass without an inserted clock.
+- **In the gut the mouse-sized clock would have been seen (post hoc, own rows):** T cells at 0.25: found in 1.00 of draws in IBDverse ileum and rectum (limit 0.20); B cells in the ileum 0.97 (limit 0.25), in the rectum 0.02 (0.40).
+- **Flaw of the registration:** the check at r = 0 was meant to measure false positives, but the real rows keep whatever pattern they have. B and plasma cells give 0.00; for T cells it measures their own signal.
+<!-- src: paper/exploratory/A561_lymphocyte_limit/output/{power,power_atlas,score,score_atlas,design}.csv -->
