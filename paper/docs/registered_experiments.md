@@ -18797,3 +18797,15 @@ The estimator is close to unbiased (rate -2 %, step -0.03 to -0.04). Intervals h
 **Power stage (gate, fixed now).** 100 data sets per truth at the real design (donors x organs, mean counts, volumes and own noise of A294b, gene-level noise 0.15 / 0.25, lead 1.5 h) with s_T = 1, 0.5 and 0. Decidable: H548.1 passes in >= 0.8 at 1 and <= 0.07 at 0.5, and reads "after transcription" in >= 0.8 at 0. Otherwise reported as an estimate.
 **Limits.** "At or before transcription" holds drive, chromatin, and the share and coherence of the cells that carry the clock; the test does not tell these apart. Unspliced reads from genomic DNA dilute the pre-mRNA rhythm; mature mRNA misread as unspliced would raise s_T and pull the lead to 0 (P548.0 bounds it). mRNA lifetimes that differ between organs together with transcription would be read as transcription.
 **Code.** `paper/exploratory/A548_volume_premrna/scripts/{count_clock,a548}.py`. GTEx aggregates only; the time of death stays in memory. Labels: C (H548.1, H548.2), D.
+
+**A549 power note (2026-12-22, second power run, after the amendment; 100 data sets per truth; `A549_quieting_fingerprint/output/{power,decidable,design}.csv`, first run `power_first_run.csv`): no test is decidable; every value of A549 will be reported as an estimate.** Designs: 361 ventilated donors (73 with a living brain) against 230 fast deaths on 11 organs; 35 COPD cases against 198 controls on 16 organs.
+
+| design | truth (a, g) | a (SD) | g (SD) | "no damping" passes | "not diluted" passes |
+|---|---|---|---|---|---|
+| intensive care, arms apart, a = -0.80 | lost drive (a, 0) | -0.78 (0.16) | 0.04 (0.15) | 0.83 | 1.00 |
+| | damping (a, a / 2) | -0.78 (0.16) | -0.37 (0.15) | **0.06** | 0.62 |
+| | dilution (a, a) | -0.78 (0.16) | -0.78 (0.16) | 0.00 | 0.03 |
+| living brain, arms apart | lost drive | -0.87 (0.14) | -0.26 (0.19) | 0.22 | 0.83 |
+| COPD, one model, a = -0.40 | lost drive | -0.47 (0.16) | -0.12 (0.15) | 0.22 | 0.54 |
+
+H549.1 misses its gate by one data set in 100 (0.06 against 0.05): the rule stands. With few cases g is biased low (living brain -0.26, COPD -0.12 when the truth is 0), towards damping and dilution, so a g near 0 there is not an artefact of the size. H549.2 finds a loss of the size of A545 in 0.72 of the data sets; H549.5 finds the planted heterogeneity in 0.70.
