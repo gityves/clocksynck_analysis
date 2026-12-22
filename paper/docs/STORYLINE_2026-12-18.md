@@ -1634,6 +1634,7 @@ before scoring.
 | A334, A334b | dephasing against quieter cells | not decidable; Discussion |
 | **Before birth** | | |
 | A184 | mother and cord blood share a clock state | not resolved beyond the shared delivery state |
+| A556 | fetal trophoblasts share the clock state of the mother's decidual cells (44 pregnancies, delivery) | not shown; two compartments of one person barely match in this material. Fetal and maternal macrophages match (0.525, post hoc, unconfirmed) |
 | A189 | first fetal pass (whole adrenal, 7 fetuses) | superseded by the blind A328 replication; Methods sentence on the discovery order |
 | A190 | cross-class pass | explained by cortex-RNA contamination (E) |
 | A108, A121, A236 | late mouse embryo: a running clock | not shown; H108.1 not clock-specific |
