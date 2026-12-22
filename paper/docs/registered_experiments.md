@@ -18953,3 +18953,6 @@ Power is for the label null; the bar set by the responsive gene sets is not know
 **Power note.** Simulated states with one shared factor, equal correlation of every pair (0.2-0.6) at the real library sizes; decidable for a side if power >= 0.80 at 0.40.
 **Readings.** Pass: "these cell types of one fetus (mother) share a clock state at delivery". Beyond the null only: "a shared state, not shown clock-specific". Fail: "not shown". A pass on both sides does not say that the two times agree. Lymphocytes read the clock poorly (A281), which weakens the mother's side. Label: R.
 **Code.** `paper/exploratory/A556_mother_fetus_placenta/scripts/a557.py --stage power | score`.
+
+**A557 power note (2026-12-22, simulation only; `A556_mother_fetus_placenta/output/a557_power/power.csv`).** At p < 0.025 and a pair correlation of 0.4: fetus 0.85 (34 pregnancies),
+mother 0.96 (46); at 0.3: 0.57 and 0.77; false positives 0.024 and 0.022. **Both decidable.** Power is for the label null; the bar of the gene sets is not known before scoring.
