@@ -73,8 +73,9 @@ the body without reordering them. Instead, desynchrony is local:
 psoriatic lesions run about 1.5 h late, more than atopic lesions, and cancer cells loosen the link to the patient that their stroma keeps, up
 to a detached clock in oesophageal cancer. Only brain death reorders the organs.
 
-**Proposed summary, 2026-12-22** (130 words, opening by the user, six conditions named (user), COPD taken out after A555, user 2026-12-22; Cell asks for at most 150; for the user). The temporal organisation of organ clocks is thought to be altered in human disease. However,
-whether and how these clocks become desynchronised within individuals remains unknown. We read each tissue's clock against the person's other tissues, without sampling times. Healthy organs share one ordered body
+**Proposed summary, 2026-12-22** (146 words, opening by the user, six conditions named (user), COPD taken out after A555, user 2026-12-22; Cell asks for at most 150; for the user). The temporal organisation of organ clocks is thought to be altered in human disease. However,
+whether and how these clocks become desynchronised within individuals remains unknown. We developed an approach that, rather than
+assigning times to samples, measures how the clocks within one person relate, from organs to cell types: their coupling, strength and phase. Healthy organs share one ordered body
 time, and in four mammals louder organs follow it more closely. The clock's pattern appears before birth in the adrenal cortex, lung and
 liver. Six common chronic conditions, including
 diabetes and obesity, as well as ageing and inflammatory bowel disease, leave organs in step. Desynchrony is
@@ -1568,7 +1569,7 @@ before scoring.
 6. **A488 (outputs)**: supplement (A523: PC-robust, not replicated in independent breast patients).
 7. **PI question Q24**: the A498 patient-level axis, cell state against hospital-hours anisotropy.
 8. **The fetal liver in the abstract**: added (user, 2026-12-19; A516 PASS).
-9. **The proposed summary of 2026-12-22** (130 words): intensive care and, after A555, COPD are out (user, 2026-12-22). The rest of the wording is for the user.
+9. **The proposed summary of 2026-12-22** (146 words): intensive care and, after A555, COPD are out (user, 2026-12-22). The rest of the wording is for the user.
 10. **Cancer cells' clock as a running clock**: the user counts the cell lines, the pre-mRNA lead and the published recordings as enough for
     "a clock of their own"; the open alternative is stated in §7. PI to confirm (Q46).
 11. **Where organ volume is set (A548)**: now in §2 and the Discussion only. It could take the place of a highlight ("Organ clocks differ in
