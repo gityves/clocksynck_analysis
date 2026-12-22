@@ -14988,7 +14988,7 @@ Offsets (A235), obesity in sudden deaths (A546) and the simulation beside H558.4
 | intensive care | -0.657 (-1.004 to -0.310) | 0.001, 0.004 | 4.27 against 3.40 | quieter (unbalanced: ischaemic time) |
 | matched on ischaemic time | -0.599 (-1.079 to -0.119) | 0.015, 0.060 | 3.66 against 3.46 | not significant after Holm |
 - The matched version was "moves with gene sets" before; it now beats them and misses the correction for multiple tests.
-- **Limit of the package, open:** compass uses recorded times when each group's link has p < 0.05, however weak. A rule on the size of the link is needed (proposed to the user).
+- **Our input, not the pipeline (user, 2026-12-23):** times given to compass are taken as the truth, so they must not be given for donors whose clocks do not follow the day (intensive care, slow deaths). Compass now flags a weak link (chance-corrected agreement < 0.3: here about 0.12 and 0.08, against 0.5-0.6 in sudden deaths) and still uses the times.
 <!-- src: paper/exploratory/A558_group_baselines/output/untimed/*/details/body.csv; times_track in output/{before,after}/intensive_care/details/settings.json -->
 
 ## A562 (scored 2026-12-22; C): the weak pattern of tissue T cells is not shown clock-specific over the nine atlases (H562.1 FAIL); leaking RNA does not explain it; breast CD4 T cells are the one lead
