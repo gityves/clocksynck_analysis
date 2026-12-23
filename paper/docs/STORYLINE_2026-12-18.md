@@ -88,7 +88,7 @@ could then desynchronise organs systemically, by altering cues that organs rely 
 We find that diabetes, ageing and inflammatory bowel disease, often proposed to desynchronise organ clocks, leave
 synchrony intact, while intensive care and, in sudden deaths, chronic obstructive pulmonary disease quiet clocks across
 the body without reordering them. Instead, desynchrony is local:
-psoriatic lesions run about 1.5 h late, more than atopic lesions, and cancer cells loosen the link to the patient that their stroma keeps. Only brain death reorders the organs.
+psoriatic lesions run about 1.5 h late, more than atopic lesions, and cancer cells loosen the link to the patient that their stroma keeps. In brain death alone, the organs appear to take a different order.
 
 **Proposed summary, 2026-12-22** (linked style chosen by the user over the 146-word version, length accepted; Cell asks for at most 150). The temporal organisation of organ clocks is thought to be altered in human disease. However, whether and how these clocks become
 desynchronised within individuals remains unknown. We developed an approach to measure the coupling, strength and phase of the clocks within one
@@ -97,7 +97,7 @@ before birth in the adrenal and lung. In four mammals, louder organs follow it m
 oscillators. Disease could then desynchronise organs systemically, by altering cues that organs rely on to different degrees, or locally. We find that
 diabetes, obesity and ageing, often proposed to desynchronise organs, leave synchrony intact, as do four other chronic conditions and inflammatory bowel
 disease, while intensive care quiets organ clocks without reordering them. Instead, desynchrony is local: psoriatic lesions run late, and cancer
-cells loosen the link to the patient that their stroma keeps. (The draft, `paper/manuscript/draft/main.tex`, holds the current wording.) Only brain death reorders the organs.
+cells loosen the link to the patient that their stroma keeps. (The draft, `paper/manuscript/draft/main.tex`, holds the current wording.) In brain death alone, the organs appear to take a different order.
 
 **The six (user, 2026-12-22):** type 2 diabetes, obesity, hypertension, ischaemic heart disease, COPD, smoking (A233, A380; coupling and phase). Depression is
 left out of the count: fewest cases (62), mostly ventilated donors; it stays in the forest plot with its limits.
@@ -186,7 +186,7 @@ T2D (untimed only) and the other conditions (not decided) are not named.
 | 2 | Organs and their structural cells share one ordered body time at different volumes; individuals differ in volume (human sudden deaths, sheep) | reference on every axis; lymphocytes unpatterned | 2 |
 | 3 | Louder organs follow body time more closely; organs behave as damped oscillators driven by systemic cues, so disease could desynchronise them systemically (a changed cue, organs shifting by their reliance on it) or locally | coupling, volume; quieter and shifted as positive controls | 3 |
 | 4 | Before birth the adrenal and lung, and less certainly the liver, carry the clock's pattern; the heart and kidney do not | unpatterned to patterned | 4 |
-| 5 | Systemic disease and inflamed gut keep internal synchrony; psoriatic lesions break it locally; only brain death reorders the organs | steady, quieter (in order), shifted, reordered | 5 |
+| 5 | Systemic disease and inflamed gut keep internal synchrony; psoriatic lesions break it locally; in brain death their order appears changed | steady, quieter (in order), shifted, reordered | 5 |
 | 6 | The tumour as a whole keeps the patient's time: bulk pairing, stroma in phase at lower volume, a weaker glucocorticoid signal across the tumour bed | steady phase, quieter | 6 |
 | 7 | Within tumours synchrony breaks locally: cancer cells loosen the link to the patient that their stroma keeps | looser than stroma (not shown clock-specific); coupled, detached, unpatterned | 7 |
 
@@ -720,7 +720,7 @@ do not.** Size: 3/4 to full A4, 7 panels.
 - A484, the postnatal cortex, is not reported (user decision, 2026-12-12).
 - **Done (A516, R):** the liver re-test robust to composition, under LR', passes. The abstract names it (user, 2026-12-19).
 
-### 5. Systemic disease keeps internal synchrony, psoriatic lesions break it locally, and only brain death reorders the organs
+### 5. Systemic disease keeps internal synchrony, psoriatic lesions break it locally, and in brain death their order appears changed
 
 **What we show.** The same compass reads every context, against the expectation of §3.
 - **Phase limit per condition (Table 1 of the draft).** Organs together (90 %): smoking 0.1, COPD 0.2, hypertension and heart disease 0.3, diabetes 0.4, obesity 0.5, depression 0.6 h;
@@ -823,7 +823,8 @@ without a ventilator, and ventilated donors with a living brain, each against su
   - It is not timed by intubation (A457c).
   - It is not explained by donor-management glucocorticoids (A136).
   - It cannot be produced by the donors' common axial factor (A377).
-- **Origin.** The difference was found post hoc (A132b) after the registered tests had failed (A132).
+- **Origin.** The difference was found post hoc (A132b) after the registered tests had failed (A132). A317 and A564 use the same donors: a descriptive statement
+  ("appears") until a second cohort exists (user, 2026-12-23). The A564 null was chosen on simulated data by preset criteria and is not itself post hoc.
 - **A new shared order can exist: mice without a central clock** (A319, R; re-analysis of the published summaries of Izumo et al., eLife 2014; one sentence in
   Results, panel in S5; user, 2026-12-22). In constant darkness, forebrain *Bmal1* knockouts on timed food have organs spread round the clock, but each at a
   phase shared by all mice (6 of 6 organs); that order accounts for the whole spread within a mouse. Against the same knockouts without timed food,
