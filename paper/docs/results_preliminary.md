@@ -15040,3 +15040,27 @@ r_B = mean correlation of ARNTL with NR1D1, DBP, PER3, TEF and CIART between sam
 - **Lead (E, seen data).** The two cancers whose cancer cells have BMAL1 opposite (LUAD, PAAD) are the two whose cancer cells share the patient's time (A513). Whether coupling to the patient goes with a two-sided clock across cancers is a test for new cohorts.
 - **For the user / PI:** wording of the oesophageal claim ("detached clock"), PI question 4 (a running clock in cancer cells), and r_B as a further condition of "clock-shaped" in compass.
 <!-- src: paper/exploratory/A567_two_sided_pattern/output/{units,pooled,one_sided_simulation,adrenal_cohorts_posthoc}.csv; logs results/logs/a567.log -->
+
+## A564 (scored 2026-12-23; 1,200 simulated cohorts, 1 h 56 min): the order test against a third group must keep the strength of each group's clocks in its null; label permutation is not admissible, nor is the reliability correction; brain death holds under the admissible rule (post hoc, E)
+| second arm | label permutation (raw) | divided by reliabilities (compass until now) | **strength kept** |
+|---|---|---|---|
+| same | 0.085 | 0.08 | **0.040** |
+| quieter x0.7 | 0.585 | 0.18 | **0.015** |
+| quieter x0.5 | 0.950 | 0.24 | **0.030** |
+| own noise x2 | 0.400 | 0.10 | **0.025** |
+| half of the offsets exchanged | 0.720 | 0.78 | **0.660** |
+| all exchanged | 0.990 | 1.00 | **0.985** |
+
+One-sided 5 %, 200 cohorts per row (corrected: 100). Admissible (<= 0.08, corrected <= 0.09, in the first four rows): *strength* only; power
+0.985 (>= 0.5), so it is taken.
+- **What follows for A317 and A558.** Their label p (0.0045) assumes that the two arms' clocks are equally strong; it cannot stand alone.
+- **Brain death with the admissible rule (post hoc, E; compass table of A558, own group baselines; 244 / 79 / 301 donors).** D_rho 0.57 to 0.73 over five
+  subsamplings of the larger arm; the strength of the clocks explains 0.07 of it; p 0.001 to 0.002. Without blood 0.36 to 0.58, p 0.0005. Leaving out one tissue
+  at a time: p 0.0005 to 0.0105 (weakest without lung). Against gene sets under the same null: z 3.91, 95th percentiles 1.13 (matched) and
+  1.31 (responsive), 200 each; one responsive set is higher. The compass p of 0.139 came from the correction, which this simulation rejects.
+- **Implementation.** clocksync branch `order-null` (`compass.order.against_baseline`): the row is called, compared with gene sets and in the Holm family. On identical
+  simulated inputs the package and the prototype give the same null (mean 0.137 / 0.138, SD 0.145, 95 % point 0.378 / 0.379); its rejection rate at x0.7, averaged over
+  40 subsamplings, is 0.053. Not merged while other compass runs use the main checkout.
+- **To check elsewhere:** any other result whose p comes from permuting labels of an *agreement* between groups of unequal rhythm strength (A379 order of the chronic
+  conditions are upper bounds, where this error is conservative; the between-arm order test of compass permutes labels too and was not simulated here).
+<!-- src: paper/exploratory/A564_order_null/output/{rates,sims,brain_death,brain_death_sets}.csv; logs results/logs/{sim,brain_death,brain_death_sets}.log -->
