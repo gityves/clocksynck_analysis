@@ -147,3 +147,5 @@ ad libitum -> day feeding FAIL by design (3 tissues, p_min 0.167). Slide loader:
 - Storyline checks: circular r values, 0.945 [0.907, 0.972], median error 0.35 h and amplitude r 0.976 match `exploratory/A123_working_hours/output/tests.csv`
   (not reprinted here); the compass rerun gives 0.925 (0.845-0.970) and amplitude r 0.869 (A470, RP), i.e. a lower amplitude agreement than the
   old pipeline: say which one the figure uses.
+
+**Correction (main session):** the epithelial mean of the injured colon is in `exploratory/WP0_integrity/output/a21_shift_without_lymphatic.csv` (-8.92 h untimed, -9.03 h timed); Figure 1E draws it.

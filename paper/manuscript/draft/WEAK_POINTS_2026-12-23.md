@@ -1,0 +1,62 @@
+# Weak points found while drawing the figures and writing the draft (2026-12-23)
+
+Ordered by how much of the paper depends on them. Numbers from the output tables named in `../figures/notes/data_figN.md`;
+per-figure details in `../figures/notes/figN.md`. Nothing here has changed the storyline: decisions are yours.
+
+## 1. "A clock detached from the patient's" in oesophageal cancer cells (Figure 7, summary, title of §7)
+- BMAL1 is not shown to run opposite to the morning genes there: r +0.06 (90 % -0.11 to 0.23), against -0.42 in the
+  fibroblasts of the same tumours (A567, registered; reading "not decided", lower bound -0.108 against -0.10).
+- The pattern test accepts a programme that moves only the morning genes (PER, DBP, TEF, CIART, NR1D1) with no clock: 94-100 %
+  of simulated data sets at the clock's size, 40-60 % at half (post hoc). The gene-set families do not catch it.
+- "Detached" is called when the upper bound of coupling is below 0.30. A simulated target truly coupled at about 0.14 is called
+  detached in 78-100 % of data sets in hospital hours at n 70 (A509, `partial`), so the word covers "barely coupled". A quiet
+  target beside loud stroma, the oesophageal case, was never simulated.
+- **What the data do support:** the clock genes of these cells vary together between patients, and hardly with the patient's time.
+- **Suggested:** (a) the same test in further oesophageal cohorts (the interval misses "one-sided" by 0.008); (b) BMAL1 opposition as a
+  condition of "clock-shaped" in the compass, calibrated first; (c) simulate quiet targets beside loud anchors.
+
+## 2. The clock that runs in cancer cells (PI question 4)
+- The pattern shared by 1,170 cancer lines has BMAL1 running with the morning genes (+0.12, 0.09 to 0.15), and so do fibroblast lines.
+  Lines do not support a running clock, nor argue against one (unsynchronised cultures). The pre-mRNA lead of the lines (0.61 h) lies
+  inside the range of matched gene sets (S7I).
+- **Lead worth a registered test:** the two cancers whose cancer cells do show the opposition (lung adenocarcinoma, pancreas) are the two
+  whose cancer cells share the patient's time. If it holds in new cohorts, "cancer cells that keep the clock's structure keep the
+  patient's time" is a stronger claim than detachment.
+
+## 3. The loss of coupling is not shown to be the clock's
+- Ten of ten cancers lose coupling, but planes of the same 14 genes without their circadian geometry lose as much (percentile 0.085).
+- Classes contradict the eye: pancreas is "coupled" at 0.17, lung adenocarcinoma "unresolved" at 0.48, because the class needs shared time beyond
+  gene sets. A reader will ask. Either explain in the main text or show the continuous values only.
+
+## 4. Fetal clocks (Figure 4)
+- BMAL1 opposition: blind adrenals -0.39, independent laboratory -0.28, cortex -0.16, lung -0.21; but +0.09 in the 46 pooled earlier adrenals.
+- Shape of the states: excludes one slow factor, not "clock genes without a clock" (the intervals overlap that range; the slide version did show it).
+- The liver passes one statistic and fails two. "Adrenal and lung" is the safe claim.
+- Early (25) and late (19) subsets do not add up to the pooled 46.
+
+## 5. "They differ in drive, not in noise" (Figure 3)
+- The slope of own noise is 0.22 (-0.01 to 0.42) on 14 genes and 0.46 (0.15 to 0.68) on the core loop: the second is what damping predicts.
+- Two panels pull apart: opposed feeding and light add up in G; removing the feeding rhythm leaves 0.72 in H where addition predicts 0.15-0.29.
+- "Beyond gene sets in four species": baboon 0.503 against 0.502.
+- **Suggested:** one model fitted to G, H and the baboon slope together, with its prediction for the human shift experiment.
+
+## 6. The negatives of chronic disease (Figure 5)
+- Organ order (A379) and volume (A382, A373) were not rerun with own group baselines; coupling and phase were. One consistent rerun is needed
+  before submission. Ageing has no order row.
+- Order is bounded against the brain-death value (0.62): COPD's upper bound is 0.53. The claim is "less than brain death", not "none".
+- Atopic dermatitis (+0.26 h) and inflamed gut (+0.32 h) have 90 % intervals that exclude 0: write "within an hour", not "kept time".
+
+## 7. Psoriasis (Figure 5F-G)
+- The largest held-out series goes the other way (-0.29 h, 58 patients); held-out pooled q 0.051 on 14 genes, 0.005 on the core loop.
+- With the lesion's own amplitude profile as the reference, the core-loop delay reverses (A521). The delay and a change of the clock genes'
+  relative amplitudes are not fully separated. This is the paper's only shifted clock: it deserves the hardest test.
+
+## 8. Method (Figure 1)
+- The organ map in Figure 1 uses the first pipeline (r 0.945, amplitude r 0.976); the current compass gives 0.925 and 0.869. Use one.
+- Out-of-window truth: 0.679, below the registered 0.70. In the text and S1A.
+- Person volume passes the stress genes narrowly (0.714 against 0.692; 0.726 against 0.714 in 34 violent deaths).
+
+## Bookkeeping
+- `A427_cancer_meta/output/per_readout.csv` still holds the value before the erratum (-0.112; A512 gives -0.100): regenerate.
+- Colon injury: the table gives -8.92 h untimed (storyline -8.95) and -9.03 h timed (`WP0_integrity/output/a21_shift_without_lymphatic.csv`).
+- Not found in a table: the liver knockout interval -0.484 to -0.152; the pairs of the four cancers added blind (13, 51, 34, 43).
