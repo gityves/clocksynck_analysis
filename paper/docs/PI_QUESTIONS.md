@@ -16,7 +16,7 @@ New questions are added here; answered ones move to the archive with the answer 
    illness and drugs cannot be told apart. *Agree with the wording: shown for slow deaths, "fits" for intensive care?*
 4. **A running clock in cancer cells (Q46).** The text says "a clock of their own", from cell lines and published recordings, the pre-mRNA lead and
    genes that follow with their healthy phase (A517b). Snapshots cannot prove that it runs, and §7 says so. *Strong enough?*
-5. **Brain death (Q41).** The donors share a new order of organs (A317, registered, p 0.0025; the compass gives p 0.065, descriptive). One resource, and brain
+5. **Brain death (Q41).** The donors share a new order of organs (A317, registered, p 0.0025; the compass now calls it too, p 0.002, 0.008 corrected, with a null that keeps how strong each group's clocks are; A564, chosen after the first result). One resource, and brain
    death cannot be separated from organ procurement. *Recommended: A317 leads, with that limit in the text. Is the summary's last sentence then
    acceptable as it stands?*
 6. **Before birth (Q43).** The summary says "the clock's pattern appears before birth in the adrenal cortex, lung and liver". For the adrenal the text goes

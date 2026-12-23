@@ -15058,6 +15058,10 @@ One-sided 5 %, 200 cohorts per row (corrected: 100). Admissible (<= 0.08, correc
   subsamplings of the larger arm; the strength of the clocks explains 0.07 of it; p 0.001 to 0.002. Without blood 0.36 to 0.58, p 0.0005. Leaving out one tissue
   at a time: p 0.0005 to 0.0105 (weakest without lung). Against gene sets under the same null: z 3.91, 95th percentiles 1.13 (matched) and
   1.31 (responsive), 200 each; one responsive set is higher. The compass p of 0.139 came from the correction, which this simulation rejects.
+- **The whole compass run (`output/compass_brain_death/`, paper mode, clocksync 0a26e98, 28 min; post hoc).** "Reordered against fast": agreement with the order of sudden deaths 0.74 in
+  ventilated donors and 0.18 after brain death, D_rho 0.555, of which 0.08 is expected from the strength of the clocks; p 0.002, 0.008 after Holm over the body-wide tests; z 3.91 against 1.13
+  (matched) and 1.31 (responsive). No compartment and no other body-wide reading is called; the direct comparison of the two groups' orders stays "moves with gene sets" (rho 0.26, p 0.045).
+  The short summary still read "no change called", because the row was only in `result.body`: printed since clocksync c1c7ed8.
 - **Implementation.** clocksync 0a26e98 (`compass.order.against_baseline`; tag `before-order-null` is the version before): the row is called, compared with gene sets and in the Holm family. On identical
   simulated inputs the package and the prototype give the same null (mean 0.137 / 0.138, SD 0.145, 95 % point 0.378 / 0.379); its rejection rate at x0.7, averaged over
   40 subsamplings, is 0.053. Test suite: 272 passed.

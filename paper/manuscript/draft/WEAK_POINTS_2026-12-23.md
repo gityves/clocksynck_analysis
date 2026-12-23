@@ -50,7 +50,19 @@ per-figure details in `../figures/notes/figN.md`. Nothing here has changed the s
 - The registered p (0.0045, A317) permutes labels. In simulation that rejects in 58-95 % of cohorts when one group's clocks are only quieter (A564).
 - With a null that keeps the strength of the clocks: p 0.001-0.002, 0.0005 without blood, at most 0.011 without any one tissue, z 3.9 against gene-set
   95th percentiles of 1.1 and 1.3. Post hoc: the paper should name both.
+- The whole compass run now says it: "reordered against fast" (p 0.002, 0.008 after correction). The storyline still says that compass "does not show it on its own (p 0.139)".
 - The between-arm order test of the compass also permutes labels and has not been simulated with arms of unequal strength.
+
+## 6c. A person's clock volume (Figure 2F-G) is only shown after sudden death
+- In 680 living women the volume that fat and skin share is not beyond matched genes at the same phase, and what they share at any phase is no more than the shared hour of the
+  biopsy gives (A366, A368, both registered tests fail). A volume as large as in the deaths is excluded, one under half that size is not. The draft now says so; the storyline has it
+  only in a table. Either say "in sudden deaths" in the main text or find living pairs with a known hour.
+
+## 6d. Brain disease (Discussion)
+- Rerun with compass (A565): no contrast holds. The one lead, less coupling in bipolar disorder (HBCC, p 0.003), was the bank's own controls: against a second bank's
+  controls the patients do not differ (+0.02, -0.20 to 0.24, same ages). **A contrast with one control group cannot tell cases from controls**: worth checking wherever the
+  paper has a second control group and has not used it.
+- Alzheimer's: no loss of coupling (+0.08, -0.03 to 0.19) and no noisier clocks (0.90, 0.72 to 1.13) in the largest collection. This is the usable sentence.
 
 ## 7. Psoriasis (Figure 5F-G)
 - The largest held-out series goes the other way (-0.29 h, 58 patients); held-out pooled q 0.051 on 14 genes, 0.005 on the core loop.
@@ -65,4 +77,7 @@ per-figure details in `../figures/notes/figN.md`. Nothing here has changed the s
 ## Bookkeeping
 - `A427_cancer_meta/output/per_readout.csv` still holds the value before the erratum (-0.112; A512 gives -0.100): regenerate.
 - Colon injury: the table gives -8.92 h untimed (storyline -8.95) and -9.03 h timed (`WP0_integrity/output/a21_shift_without_lymphatic.csv`).
+- Data hidden by axis limits in the first drawing: S2 E (testis), S3 B (the two quietest organs, one of them the only organ whose clock is not above matched genes),
+  5 E (five stress-gene sets). `pf.clipped(fig)` now lists such points; worth running on the slides.
+- S5a E had the wrong sign in two drawings (intensive care over sudden death is 0.67, not 1.5); A315's table stores sudden over intensive care.
 - Not found in a table: the liver knockout interval -0.484 to -0.152; the pairs of the four cancers added blind (13, 51, 34, 43).
