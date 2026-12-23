@@ -28,9 +28,9 @@ def fit(C, L, mask, freedom, n_iter=400):
         sigma = L @ S @ L.T + D[:, :, None] * eye
         B = S @ L.T @ np.linalg.inv(sigma)
         BC = B @ C
-        E = (S - B @ L @ S + BC @ np.swapaxes(B, 1, 2)) * mask
+        E = S - B @ L @ S + BC @ np.swapaxes(B, 1, 2)  # full second moment: D needs it unmasked
         D = np.maximum(v - 2 * np.einsum("ik,bki->bi", L, BC) + np.einsum("ik,bkl,il->bi", L, E, L), 1e-3 * v)
-        S = E
+        S = E * mask
     sigma = L @ S @ L.T + D[:, :, None] * eye
     ll = -0.5 * freedom * (np.linalg.slogdet(sigma)[1] + np.einsum("bij,bji->b", np.linalg.inv(sigma), C))
     return ll, sigma
