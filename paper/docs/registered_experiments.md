@@ -19242,3 +19242,16 @@ Descriptive: extra SD 0.5 and 0.75 (beyond normal tissues); 1 and 3 h; 129 pairs
 **Limits.** Two tissues of one person only: host-referenced and group contrasts need their own check. Tissue shapes are estimated from GTEx, and their noise widens the margin (conservative). The validation draws its shapes from the tissues that set the margin; the extra SD cells go beyond them. A shift is under-read in planted data (A571), so "in step within m" bounds the shift as read, not the true one.
 **Known before registering.** One smoke run of the validation (12 per cell, a placeholder margin) with its output not read.
 **Code.** `paper/exploratory/A573_shape_margin/scripts/a573.py`.
+
+## A574 (2026-12-23, user: three steps are enough ("test the shape", "differences as large as the one found between real tissues", "dropping each genes independantly needs to not change the results"), "yes go ahead"; validation, then the skin series once; **NOT BLIND**: A573, the NR1D1 drop in psoriasis (about 1.0 h) and earlier gene drops; **BLIND**: every validation cell): does asking that no single gene explains a shift remove the one-gene false calls of A573 and keep a true shift?
+**Rule (14 genes, margin m = 0.88 h of A573, unchanged, also for the 13-gene readings).** Interval within +-m: *in step*. Interval beyond m, and the estimate without each gene in turn also beyond m on the same side: *desynchronised*. Interval beyond m but the estimate without some gene is not: *one gene* (the gene whose removal lowers it most is named). Otherwise *not decided*. The estimate and not the interval is asked of the 13-gene readings, because fewer genes are noisier (gene-drop rule). A stricter version (intervals) was discussed and not taken. This choice helps psoriasis and was made knowing that; the validation decides whether the rule is used.
+**Validation.** As A573 (planted pairs, two GTEx tissue shapes, 465 and 129 pairs, 400 data sets per cell, new seeds). Cells: shape only; extra amplitude SD 0.25; true shift 1, 2, 3 h; each of the 14 genes alone 4 h (either direction); NR1D1 and NR1D2 together 4 h.
+- H574.1 (primary): "desynchronised" in <= 0.05 for each of the 14 single genes, both designs.
+- H574.2 (primary): "desynchronised" in <= 0.05 with shape only and with extra SD 0.25, both designs.
+- H574.3 (primary): a true 2 h shift is "desynchronised" in >= 0.80 at 465 pairs.
+Descriptive: 1 and 3 h; 129 pairs for H574.3; the pair of genes; how often a true shift is called "one gene".
+**Skin.** Psoriasis discovery (the claim), held-out and atopic, once, whatever the result; used as a claim only if all three hypotheses pass.
+**Use.** All pass: the phase rule for two tissues of one person (after the clock filter). Any fails: not adopted, no further variant without the user.
+**Limits.** Two or more genes moving together are not covered. Group contrasts of organs (chronic disease) need their own validation, next entry.
+**Known before registering.** One smoke run (12 per cell), output not read.
+**Code.** `paper/exploratory/A574_one_gene_rule/scripts/a574.py`.
