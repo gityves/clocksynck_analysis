@@ -15016,3 +15016,27 @@ Offsets (A235), obesity in sudden deaths (A546) and the simulation beside H558.4
 - **Positive control (post hoc).** Fibroblasts and endothelium of the same 45 donors: LR' 65 and 65, p 0.001. Fibroblasts thinned to the T cells' counts are found in 100 of 100 draws.
 - **Reading.** The lead of A562 is not supported. Over nine atlases and this one, no lymphocyte clock is shown beyond other gene sets; the one exception (breast CD4 T, Kumar) does not replicate.
 <!-- src: paper/exploratory/A563_breast_tcells/output/{power,first_atlas,tests,posthoc}.csv; results/logs/a563.log -->
+
+## A567 (scored 2026-12-23; one run, 21 min; one code bug in the fetal units, caught by the registered offset check and that source rerun): BMAL1 is not shown to run opposite to the morning genes in oesophageal cancer cells (not decided); it does in stroma, adult organs, blind fetal adrenals and fetal lung, and in pancreatic and lung-adenocarcinoma cancer cells; in cultured lines it runs with them
+r_B = mean correlation of ARNTL with NR1D1, DBP, PER3, TEF and CIART between samples, the sample offset measured on 3,500-15,000 level-matched other genes; 90 % bootstrap. Offset check passed in every unit read (median of matched sets -0.03 to 0.08).
+| unit | n | r_B (90 %) | reading |
+|---|---|---|---|
+| **oesophageal cancer cells (primary)** | 65 | **+0.06 (-0.11 to 0.23)** | **not decided** (lower bound -0.108 against -0.10) |
+| their fibroblasts / endothelium | 63 / 60 | -0.42 (-0.56 to -0.23) / -0.35 (-0.46 to -0.27) | opposite |
+| pancreatic, lung-adenocarcinoma cancer cells | 33, 25 | -0.28 (-0.39 to -0.17), -0.40 (-0.62 to -0.12) | opposite |
+| ovarian, colorectal cancer cells | 44, 70 | +0.12 (0.00 to 0.24), +0.17 (0.08 to 0.27) | one-sided |
+| cancer cells of the seven other patterned cancers, pooled | 175 | -0.13 (-0.24 to -0.01) | |
+| fibroblasts, ten cancers pooled | 439 | -0.34 (-0.42 to -0.26) | |
+| cancer cell lines / fibroblast lines | 1,170 / 39 | +0.12 (0.09 to 0.15) / +0.13 (-0.05 to 0.30) | one-sided |
+| fetal adrenal, blind / single-cell cortex / lung | 32 / 34 / 38 | -0.39 (-0.52 to -0.24) / -0.16 (-0.28 to -0.03) / -0.21 (-0.32 to -0.12) | opposite |
+| fetal liver / heart / kidney | 35 / 72 / 53 | -0.10 (-0.27 to 0.03) / -0.07 (-0.17 to 0.05) / -0.11 (-0.17 to -0.03) | not decided / not decided / opposite |
+| fetal adrenal, pooled open cohorts; medulla | 46; 30 | +0.09 (-0.07 to 0.25); +0.16 (0.04 to 0.27) | one-sided |
+| GTEx, seven solid tissues, 08-18 h | 29-94 | -0.33 to -0.78 | opposite |
+| GTEx whole blood, all hours | 212 | -0.21 (-0.27 to -0.15); without the offset +0.40 | opposite |
+- **Oesophagus.** An antiphase stronger than -0.11, a quarter of the fibroblasts', is excluded (one-sided 95 %). Not a matter of counts: ARNTL has a median of 72 counts in the cancer cells and 38 in the fibroblasts. By the registered reading the text may not yet be changed to "one-sided", but "a clock of their own" has no support from BMAL1 there.
+- **Why the pattern test does not see it (simulation, post hoc, E).** A factor that moves only the eight morning genes, with no clock, is called clock-shaped by LR' in 0.94-1.00 of data sets at the clock's own size and 0.40-0.60 at half of it (n 32, 65); a clock 0.98-1.00, gene noise 0.02-0.04. r_B is 0.00 for the one-sided factor and -0.21 to -0.47 for the clock. The gene-set families do not replace this check: random genes are not co-regulated as PER, DBP and TEF are.
+- **Cell lines.** The pattern shared by lines (A529) is not a clock's phase relation, in fibroblast lines neither, whose clocks run: unsynchronised cultures have no common phase. A529 cannot be used as evidence that the cancer cells' clock runs.
+- **Fetal adrenal (post hoc split).** Schroder's laboratory -0.28 (-0.41 to -0.12, n 13); pooled cohorts before 12 weeks +0.09 (-0.11 to 0.27), after +0.14 (-0.01 to 0.33). The blind and the independent series carry the two-sided pattern, the pooled open cohorts do not show it.
+- **Lead (E, seen data).** The two cancers whose cancer cells have BMAL1 opposite (LUAD, PAAD) are the two whose cancer cells share the patient's time (A513). Whether coupling to the patient goes with a two-sided clock across cancers is a test for new cohorts.
+- **For the user / PI:** wording of the oesophageal claim ("detached clock"), PI question 4 (a running clock in cancer cells), and r_B as a further condition of "clock-shaped" in compass.
+<!-- src: paper/exploratory/A567_two_sided_pattern/output/{units,pooled,one_sided_simulation,adrenal_cohorts_posthoc}.csv; logs results/logs/a567.log -->
