@@ -204,7 +204,7 @@ def keep(*drop):
 
 
 def variants():
-    skin = cs.gtex("Skin - Not Sun Exposed (Suprapubic)").table
+    skin = cs.gtex("Skin - Not Sun Exposed (Suprapubic)").table()
     return {"14": (keep(), PSI, False), "without NR1D1": (keep("NR1D1"), PSI, False),
             "core": (keep("PER1", "PER2", "NR1D1"), PSI, False), "without CRY2, RORA": (keep("CRY2", "RORA"), PSI, False),
             "genes centred": (keep(), PSI, True), "GTEx skin peaks": (keep(), skin.loc[GENES, "psi_h"].to_numpy() / HRS, False)}
