@@ -34,8 +34,9 @@ for line in gzip.open(gtf, "rt"):
     if line[0] != "#":
         p = line.split("\t")
         if p[2] == "gene":
-            names[re.search(r'gene_id "([^"]+)"', p[8]).group(1)] = re.search(r'gene_name "([^"]+)"', p[8]).group(1)
-sym = counts.index.map(lambda e: names.get(e) or names.get(e.split(".")[0]))
+            gid = re.search(r'gene_id "([^"]+)"', p[8]).group(1)
+            names[gid.split(".")[0]] = re.search(r'gene_name "([^"]+)"', p[8]).group(1)  # version-free
+sym = counts.index.map(lambda e: names.get(e.split(".")[0]))
 print("unmapped genes", int(pd.isna(sym).sum()))
 counts = counts[~pd.isna(sym)]
 counts.index = sym[~pd.isna(sym)]
