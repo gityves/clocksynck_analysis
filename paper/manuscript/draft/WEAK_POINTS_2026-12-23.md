@@ -46,6 +46,12 @@ per-figure details in `../figures/notes/figN.md`. Nothing here has changed the s
 - Order is bounded against the brain-death value (0.62): COPD's upper bound is 0.53. The claim is "less than brain death", not "none".
 - Atopic dermatitis (+0.26 h) and inflamed gut (+0.32 h) have 90 % intervals that exclude 0: write "within an hour", not "kept time".
 
+## 6b. Brain death: the test was weak, the result is not
+- The registered p (0.0045, A317) permutes labels. In simulation that rejects in 58-95 % of cohorts when one group's clocks are only quieter (A564).
+- With a null that keeps the strength of the clocks: p 0.001-0.002, 0.0005 without blood, at most 0.011 without any one tissue, z 3.9 against gene-set
+  95th percentiles of 1.1 and 1.3. Post hoc: the paper should name both.
+- The between-arm order test of the compass also permutes labels and has not been simulated with arms of unequal strength.
+
 ## 7. Psoriasis (Figure 5F-G)
 - The largest held-out series goes the other way (-0.29 h, 58 patients); held-out pooled q 0.051 on 14 genes, 0.005 on the core loop.
 - With the lesion's own amplitude profile as the reference, the core-loop delay reverses (A521). The delay and a change of the clock genes'

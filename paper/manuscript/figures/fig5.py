@@ -13,7 +13,8 @@ D. The body's clock against the recorded hour of death in sudden deaths, slow de
    (data/fig5_dying_waves.csv, aggregates), and the rhythm the organs share (needle) with their own noise (disc) in the
    three groups relative to sudden deaths (A554; compasses drawn at the median coupling of sudden deaths, A349).
 E. Phase differences of 65 organ pairs in sudden deaths against ventilated donors with a living brain and brain-dead
-   donors (A293, A317), and the loss of order D_rho over gene sets (A317).
+   donors (A293, A317), and the loss of order in brain death for the clock and 400 gene sets, each standardised by its
+   own null, in which the order is kept and every group keeps the strength of its clocks (A564, post hoc; registered test: A317).
 F. Clock genes of psoriatic lesions and uninvolved skin on the phase of the same patient's uninvolved skin
    (data/fig5_psoriasis_wave.csv; 465 patients; illustration of A347).
 G. Phase of lesions per series, dot area by patients, diamonds pooled (A347, A451, A542, A479, A254).
@@ -221,15 +222,15 @@ def brain_death(axs, ax_s):
     t = axs[0].text(1.06, -0.2, "phase between organs, sudden death [h]", transform=axs[0].transAxes, ha="center", va="top")
     t.set_in_layout(False)
     axs[0].set_xlabel(" ")
-    s = csv(E + "A317_braindeath_confirm/output/sets.csv")
-    o = csv(E + "A558_group_baselines/output/order_a317.csv").set_index("baselines").loc["group"]
-    pf.null_strip(ax_s, [""], [o.D_rho], {"matched": [s[s.family == "matched"].D_rho], "responsive": [s[s.family == "responsive"].D_rho]}, colors=[RED], ms=6.5,
-                  horizontal=False)
-    ax_s.plot([-0.45, 0.45], [o.null_q95] * 2, color=INK, lw=1.0, ls=(0, (3, 2)))
-    ax_s.set(xlim=(-0.6, 0.6), ylim=(-0.2, 0.72), ylabel="loss of order in brain death")
+    s = csv(E + "A564_order_null/output/brain_death_sets.csv")
+    get = lambda fam: s[s.family == fam].z
+    pf.null_strip(ax_s, [""], [get("clock").iloc[0]], {"matched": [get("matched")], "responsive": [get("responsive")]}, colors=[RED], ms=6.5, horizontal=False)
+    print("brain death z", get("clock").round(2).tolist(), {k: round(get(k).quantile(0.95), 2) for k in ("matched", "responsive")})
+    ax_s.axhline(0, color=LIGHT, lw=0.6, zorder=0)
+    ax_s.set(xlim=(-0.6, 0.6), ylim=(-3.4, 5.4), ylabel="loss of order in brain death [z]")
+    ax_s.set_yticks([-2, 0, 2, 4])
     ax_s.set_xticks([-0.3, 0.3], ["stress\ngenes", "matched\ngenes"], fontsize=pf.small())
     ax_s.tick_params(axis="x", length=0)
-    ax_s.text(-0.5, o.null_q95 + 0.015, "95 % of\nshuffles", ha="left", va="bottom", fontsize=pf.small(), color=INK)
     ax_s.spines["bottom"].set_visible(False)
 
 
