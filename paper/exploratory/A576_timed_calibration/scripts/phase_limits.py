@@ -29,8 +29,7 @@ body = "\n".join(f"{LABEL.get(r.condition, r.condition.capitalize())} & {num(r.p
 \small
 \caption{Phase change that each chronic condition excludes. Organs together: change of phase (positive, later) with its 90\,\% interval, over the
 metabolic organs for diabetes and obesity and over the organs of the body for the others. Single organs: persons per organ (median) and the largest change that the 95\,\% interval of
-an organ still allows, median (range) over the organs of the body. No single organ was called after correction for the number of tests. Post hoc summary of the
-registered comparisons.}
+an organ still allows, median (range) over the organs of the body. No single organ was called after correction for the number of tests.}
 \label{tab:phaseLimits}
 \begin{tabular}{lcccc}
 \hline

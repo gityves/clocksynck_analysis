@@ -392,8 +392,9 @@ $\min\!\left(P, 2\Phi(-|\hat\delta/\mathrm{sd}^\ast|)\right)$, with $\mathrm{sd}
 so that corrections over many tests remain attainable. Standard errors were the larger of the permutation SD and the SD
 over 200 bootstraps of donors within groups (host fixed). Compartment--axis pairs declared in a registered hypothesis
 were confirmatory and corrected by Holm's procedure\cite{holm1979simple} over the declared set; all others were
-exploratory and corrected by the Benjamini--Hochberg procedure over all compartments $\times$ axes. Analyses chosen after
-the data had been seen are called post hoc in the text and legends. When companion
+exploratory and corrected by the Benjamini--Hochberg procedure over all compartments $\times$ axes. A result is called post hoc in
+the text and legends when data already seen shaped how it was tested (the readout, the samples, the null or the comparison) in a way that could have favoured it.
+Checks that were added later but report every variant are not marked. When companion
 compartments expected not to change were named, a call also required the difference to that of the companions (their
 mean), on the same permutations, to have $P < 0.05$.
 
@@ -462,8 +463,8 @@ the three groups the same order and each its own strength: the moduli of a group
 arguments replaced by those of the leading eigenvector of the reference's correlation matrix, and donors were drawn from
 the complex normal distribution with that correlation (1,000 draws). It called a new order in 1.5 to 4\% of cohorts without
 one, in 66\% when half of the organs had exchanged their phases and in 98.5\% when all had. $D_\rho$ was compared with the
-same statistic on the gene sets, each standardised by its own null. This null replaced label exchange after brain death had
-been tested.
+same statistic on the gene sets, each standardised by its own null. This null replaced label exchange, and a correction for the reliability of the clocks that had given $p=0.14$,
+after brain death had been tested (post hoc).
 
 \paragraph{Clock shape.} The template's shape may not be the compartment's. Each call was re-read with the called
 compartment alone projected with each of 30 plausible shapes (the GTEx tissue waveforms except brain, testis and blood),
@@ -492,6 +493,7 @@ uncertain by 0.5 to 0.7~h per organ, so this check excludes large errors only, a
 
 \paragraph{Shape and single genes in paired lesions.} To test whether a changed clock shape could pass for a delay, clocks without a delay were planted in the
 psoriasis biopsies, with altered gene amplitudes and peak times, with the shape of a normal organ, or with \textit{NR1D1} alone running late (200 cohorts per setting).
+These simulations were registered after an earlier registered test, which let the gene amplitudes vary freely, had not shown a delay beyond \textit{NR1D1} (post hoc).
 At most 2.5\% passed the clock test and read as late as the lesions on 14 genes, and none with a normal organ's shape or \textit{NR1D1} alone. On the core loop up to 18\% did,
 but only with amplitudes altered more than in any of 28 normal tissues.
 

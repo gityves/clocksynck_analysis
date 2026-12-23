@@ -17,8 +17,9 @@
   - `.../power/bulk_pairing_added.csv`;
   - `exploratory/A478_full_rerun/output_a509/e3_shape_calls.csv`.
 - **Labels (ledger A1).** C: confirmation (registered before the data were seen). R: registered, on partly seen data.
-  E: post hoc, chosen after seeing the data. D: descriptive, no test. Only E is flagged in the paper text. The label
-  column of the evidence tables is the record; the paper has no supplementary table of all tests (user, 2026-12-23).
+  E: post hoc, chosen after seeing the data. D: descriptive, no test. In the paper, "post hoc" marks any
+  result, registered or not, whose readout, samples, null or comparison was shaped by data already seen in a way that could have favoured it; harmless later checks are
+  not marked (user, 2026-12-23). The label column of the evidence tables is the record; the paper has no supplementary table of all tests (user, 2026-12-23).
 - **Terms.**
   - Volume: the relative amplitude |z|, how loudly a compartment expresses the shared clock state.
   - Shared rhythm: |z|²V.
