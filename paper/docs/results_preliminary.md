@@ -15364,3 +15364,10 @@ One-sided 5 %, 200 cohorts per row (corrected: 100). Admissible (<= 0.08, correc
 - **Decision by the registration.** Not adopted; no further pattern test is designed; living sets, fetal organs, tumours and lines not read with it (H577.1-3 not tested). The sequence stays, phases read only when both steps hold.
 - Code: `exploratory/A577_between_groups/scripts/a577.py`.
 <!-- src: paper/exploratory/A577_between_groups/output/{sim_kinds,sim_rates,gtex_rates,gtex_tissues}.csv -->
+
+## A572 post hoc, pancreatic tumour endothelium (2026-12-23, user: "why is it rejected?"): "not a clock" is too strong a label when separate arms are rejected as well
+- 26 patients, T -1.57: slightly closer to two separate arms than to a clock, but unlike both (separate arms p_rival 0.010, p_shuffle 0.015; tolerant clock p_tol 0.005; over five repeats with 999 draws 0.014-0.021, 0.007-0.013, 0.014-0.023). V3 looks only at T <= 0 and p_tol for "not a clock", so it prints that label although its alternative is rejected too.
+- Fragile: T without PER2 +3.0, without ARNTL +1.3, without PER3 -6.3; leaving one patient out -4.9 to 1.1, > 0 in 15 %. NR1D1, CIART, DBP, TEF move together (r 0.44-0.74) and CLOCK opposes DBP and PER1 (-0.58, -0.62), but ARNTL barely opposes NR1D1 (-0.08) and does not go with CLOCK (0.01).
+- Same situation (T <= 0, p_tol < 0.05, both separate-arm nulls rejected) in 3 of the 7 units labelled "not a clock": this one, the **oesophageal cancer cells** (T -3.1, p_rival 0.025, p_shuffle 0.005) and the cancer lines (T -11.3, 0.005, 0.005). For these "separate arms" is not shown; "neither model fits" is.
+- Proposed, not applied: "not a clock" only if separate arms are not rejected; otherwise "not decided". No phase reading changes, "clock" is untouched.
+<!-- src: paper/exploratory/A572_tolerant_arms/output/{units,why_paad}.csv; scripts/why_paad.py (jackknife, repeats and gene correlations printed) -->
