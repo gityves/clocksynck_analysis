@@ -1,7 +1,7 @@
 """A565 post hoc checks of the HBCC lead (registered, post hoc, in the A565 entry before running). Clock-gene tables,
 `gene_sets=False`, compass mode as stated. Outputs: output/posthoc/<check>.csv.
 
-    python posthoc.py ref|c1|c2|c3|c4|c5|c6 [--jobs 8] [--mode fast|paper] [--splits 60]
+    python posthoc.py ref|c1|c2|c3|c4|c4b|c4c|c4d|c5|c6 [--jobs 8] [--mode fast|paper] [--splits 60]
 """
 from __future__ import annotations
 
@@ -242,6 +242,35 @@ def c4c(a):
     save("c4c_mssm_ancestry", rows, cl)
 
 
+def c4d(a):
+    """Which group is unusual: HBCC controls, BD cases and SCZ cases, each against the MSSM controls of the same ancestry."""
+    pb, d = hbcc()
+    pm, dm = data.load("psychad_mssm")
+    r0 = pd.read_csv(DATA / "atlas/psychad_mssm/donors.csv").assign(donor=lambda x: "psychad_mssm:" + x.donor_id).set_index("donor")
+    dm = dm.join(r0[["genetic_ancestry"]])
+    bd, sz = d.BD_hbcc == "case", d.SCZ_hbcc == "case"
+    d = d.assign(who=np.select([bd & ~sz, sz & ~bd, d.BD_hbcc == "control"], ["HBCC BD", "HBCC SCZ", "HBCC control"], None))
+    dm = dm.assign(who=np.where(dm.SCZ_mssm == "control", "MSSM control", None))
+    keep = ["age", "sex", "genetic_ancestry", "who"]
+    d = pd.concat([d[keep], dm[keep]]).dropna(subset=["who"])
+    pb = pd.concat([pb, pm], ignore_index=True)
+    pb = pb[pb.donor.isin(d.index)].reset_index(drop=True)
+    pb["stratum"] = "pooled"  # the bank is the group (own baseline)
+    rows, cl = [], []
+    for anc in ("European", "African"):
+        da = d[d.genetic_ancestry == anc]
+        n = da.who.value_counts()
+        for case in ("HBCC control", "HBCC BD", "HBCC SCZ"):
+            size = f"{n.get('MSSM control', 0)}/{n.get(case, 0)}"
+            if min(n.get("MSSM control", 0), n.get(case, 0)) < 12:
+                rows.append(dict(run=f"{case} minus MSSM control, {anc}: too few", donors=size)); continue
+            r = compare(pb, da, "who", ("MSSM control", case), covariates=["age", "sex"], mode=a.mode, jobs=a.jobs)
+            rows.append(body_row(r, f"{case} minus MSSM control, {anc} ({a.mode})", donors=size))
+            cl.append(per_class(r, f"{case} {anc}")); log("c4d", case, anc)
+            save("c4d_second_controls", rows, cl)
+    save("c4d_second_controls", rows, cl)
+
+
 def c5(a):
     pb, d = hbcc()
     rng = np.random.default_rng(565)
@@ -323,7 +352,7 @@ def paired(a, pb, d):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("check", choices=("ref", "c1", "c2", "c3", "c4", "c4b", "c4c", "c5", "c6"))
+    ap.add_argument("check", choices=("ref", "c1", "c2", "c3", "c4", "c4b", "c4c", "c4d", "c5", "c6"))
     ap.add_argument("--jobs", type=int, default=1)
     ap.add_argument("--mode", default="fast")
     ap.add_argument("--splits", type=int, default=60)
