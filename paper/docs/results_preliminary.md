@@ -15355,3 +15355,12 @@ One-sided 5 %, 200 cohorts per row (corrected: 100). Admissible (<= 0.08, correc
   - Disagreement: pancreatic tumour endothelium (0.33) and thyroid cancer cells (0.21, 16 samples) read "not a clock" although one arm predicts the other: possible false negatives of V3.
 - Code: `exploratory/A575_unified_pattern/scripts/a575.py`.
 <!-- src: paper/exploratory/A575_unified_pattern/output/{gtex,sim,external,units}.csv -->
+
+## A577 (scored 2026-12-23; registered 651a90f2; development only): the relation between the morning and the evening clock genes, alone, does not replace the two tests in sequence (gates a and c FAIL, b PASS); it is present in every timed tissue outside the brain and testis
+- **(a) FAIL.** All hours: 33 of 39 timed GTEx tissues shown (0.846; limit 0.90), sequence 38, LR' 39. Adrenal shown (p 0.001). 08-18 h: 27 of 37, sequence 35.
+- **(b) PASS.** All hours: unlinked groups 0.051, morning group only 0.054 (limit 0.056), evening group only 0.040, non-clock gene sets 0.039 (limit 0.054). Simulated kinds without a clock 0.001-0.013, worst cell 0.033.
+- **(c) FAIL, by little.** Mean power on simulated clocks 0.496, sequence 0.509, LR' 0.771.
+- **Where it fails (post hoc reading).** Outside the brain and testis: 25 of 25 at all hours, 23 of 23 at 08-18 h, all with p <= 0.023. Not shown at all hours: amygdala, hippocampus, hypothalamus, nucleus accumbens, substantia nigra, testis (p_link 0.08-0.73, 98-164 donors): their genes follow the recorded hour, but between donors the two groups are not shown to oppose each other. Five of these six read "clock" by the sequence (not substantia nigra).
+- **Decision by the registration.** Not adopted; no further pattern test is designed; living sets, fetal organs, tumours and lines not read with it (H577.1-3 not tested). The sequence stays, phases read only when both steps hold.
+- Code: `exploratory/A577_between_groups/scripts/a577.py`.
+<!-- src: paper/exploratory/A577_between_groups/output/{sim_kinds,sim_rates,gtex_rates,gtex_tissues}.csv -->
