@@ -15,3 +15,11 @@ paper/exploratory/*/scratch/
 paper/presentation/figures/
 paper/presentation/output/
 paper/presentation/example_slides/
+
+paper/manuscript/figures/output/
+paper/manuscript/figures/data/
+paper/manuscript/draft/main.*
+!paper/manuscript/draft/main.tex
+paper/manuscript/draft/figures.tex
+paper/manuscript/draft/references.bib
+paper/manuscript/draft/*.log
