@@ -1,6 +1,6 @@
-"""A572 (registered): the arms test, tolerant of clocks that depart from the reference shape.
+"""A572 (registered): the arms test, tolerant of clocks that depart from the reference shape (V3: rule fixed after sim and dev).
 
-    python a572.py sim | dev | confirm | units   [--jobs 4]
+    python a572.py sim | dev | fresh | confirm | units   [--jobs 4]
 Outputs: output/{sim,dev,confirm,units}.csv and *_rates.csv. GTEx: per-tissue aggregates only.
 """
 import argparse
@@ -85,12 +85,13 @@ def calls(d):
     no = (d["T"] <= 0) & (d.p_tol < 0.05)
     for name, p in (("V1", d.p_rival), ("V2", d.p_shuffle)):
         d[name] = np.select([(d["T"] > 0) & (p < 0.05), no], ["clock", "not a clock"], "not decided")
+    d["V3"] = np.select([(d["T"] > 0) & (d.p_rival < 0.05) & (d.p_shuffle < 0.05), no], ["clock", "not a clock"], "not decided")
     d["old"] = np.select([(d.p_rival < .05) & (d.p_clock >= .05), d.p_clock < .05], ["clock", "not a clock"], "not decided")
     return d
 
 
 def rates(d, key):
-    return pd.concat({(r, c): d[r].eq(c).groupby([d[k] for k in key]).mean() for r in ("V1", "V2", "old") for c in ("clock", "not a clock")}, axis=1).round(3).assign(sets=d.groupby(key).size())
+    return pd.concat({(r, c): d[r].eq(c).groupby([d[k] for k in key]).mean() for r in ("V3", "V1", "V2", "old") for c in ("clock", "not a clock")}, axis=1).round(3).assign(sets=d.groupby(key).size())
 
 
 # ---- simulation --------------------------------------------------------------------------------------------------
@@ -117,13 +118,13 @@ def simulated(kind, n, strength, bent, seed):
     return dict(kind=kind, n=n, strength=strength, bent=bent, seed=seed, **read(y - y.mean(0), np.zeros(n, int), rng))
 
 
-def simulation(jobs, reps=100):
-    cells = list(itertools.product(KINDS, (30, 65), (0.5, 1.0), (False, True)))
+def simulation(jobs, reps=100, first=0, kinds=KINDS, name="sim"):
+    cells = list(itertools.product(kinds, (30, 65), (0.5, 1.0), (False, True)))
     rows, t0 = [], time.time()
     for c in cells:
-        rows += Parallel(jobs)(delayed(simulated)(*c, s) for s in range(reps))
+        rows += Parallel(jobs)(delayed(simulated)(*c, s) for s in range(first, first + reps))
         print(f"{time.time() - t0:6.0f} s", c, flush=True)
-    finish(calls(pd.DataFrame(rows)), "sim", ["kind", "n", "strength", "bent"])
+    finish(calls(pd.DataFrame(rows)), name, ["kind", "n", "strength", "bent"])
 
 
 # ---- GTEx --------------------------------------------------------------------------------------------------------
@@ -211,13 +212,15 @@ def finish(d, name, key):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("part", choices=["sim", "dev", "confirm", "units", "check"])
+    ap.add_argument("part", choices=["sim", "fresh", "dev", "confirm", "units", "check"])
     ap.add_argument("--jobs", type=int, default=4)
     a = ap.parse_args()
     warnings.filterwarnings("ignore")
     A.limit_threads(1)
     if a.part == "sim":
         simulation(a.jobs)
+    elif a.part == "fresh":
+        simulation(a.jobs, 300, 1000, tuple(ARMS), "fresh")
     elif a.part == "dev":
         tissues(SEEN, a.jobs, "dev")
     elif a.part == "confirm":

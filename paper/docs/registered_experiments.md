@@ -19222,3 +19222,8 @@ Descriptive: the same with the old rule; tissues without a rhythm on the recorde
 **Limits.** Distortions are random over genes; a systematic one (a whole arm weaker) is rarer here than it may be in a lesion. Sampling hours are assumed 08-18.
 **Known before registering.** A smoke run of the gate (24 per case) read about 0 h without delay and about 1.1 h for a planted 1.5 h; the grid was run once on 2 data sets per cell with its output not read, to check the code.
 **Code.** `paper/exploratory/A571_shape_filter/scripts/a571.py`.
+
+**A572 change after development (2026-12-23, written after the seven seen tissues and the simulation, before any other tissue is read).** By the letter of the registration nothing is adopted: V1 fails (night arm only 0.10 / 0.27 in the real negatives; 0.10 in one simulated cell) and V2 fails in one of 32 simulated negative cells (0.09, both arms together, n 30, strength 1, perturbed). Each null misses what the other covers: the shuffle assumes unlinked arms, so not a factor that raises both; the parametric null has that factor but not a tissue's real departures. **V3 (post hoc on the development data): T > 0, p_rival < 0.05 and p_shuffle < 0.05**; "not a clock" and "not decided" as registered. It is judged only on data not yet seen:
+- *Fresh simulation* (new seeds, the 32 negative cells, 300 data sets each, so that chance seldom breaks the limit): "clock" in <= 0.08 in every cell.
+- *Confirmation* on the unseen GTEx tissues: H572.1-3 as registered, for V3. V1, V2 and the old rule are reported beside it.
+Any failure: nothing is adopted, no further rule is tried on these tissues.
