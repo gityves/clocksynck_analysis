@@ -87,8 +87,8 @@ person, from organs to cell types, that works with samples taken during hospital
 before birth in the adrenal cortex, lung and liver. In four mammals, louder organs follow it more closely, as expected if systemic cues drive damped tissue
 oscillators. Disease could then desynchronise organs systemically, by altering cues that organs rely on to different degrees, or locally. We find that
 diabetes, obesity and ageing, often proposed to desynchronise organs, leave synchrony intact, as do four other chronic conditions and inflammatory bowel
-disease, while intensive care quiets organ clocks without reordering them. Instead, desynchrony is local: psoriatic lesions run about 1.5 h late, and cancer
-cells loosen the link to the patient that their stroma keeps, up to a clock no longer in step with the patient in oesophageal cancer. Only brain death reorders the organs.
+disease, while intensive care quiets organ clocks without reordering them. Instead, desynchrony is local: psoriatic lesions run late, and cancer
+cells loosen the link to the patient that their stroma keeps, up to a clock no longer in step with the patient in oesophageal cancer. (The draft, `paper/manuscript/draft/main.tex`, holds the current wording.) Only brain death reorders the organs.
 
 **The six (user, 2026-12-22):** type 2 diabetes, obesity, hypertension, ischaemic heart disease, COPD, smoking (A233, A380; coupling and phase). Depression is
 left out of the count: fewest cases (62), mostly ventilated donors; it stays in the forest plot with its limits.
@@ -201,7 +201,7 @@ the answer pattern, not a separate test. Manifestations are neither stages of a 
 | noisier | own noise rises | not seen at our limits |
 | detached | clock genes coherent between persons but not following the person's time | oesophageal (squamous) cancer cells (A513; clock-specific against fibroblasts, A524); gastric unresolved (§7) |
 | steady | nothing, at stated limits | chronic disease, ageing, non-psoriatic lesions, gut disease cell atlases (§5) |
-| shifted | the compartment keeps the body's time at an offset | psoriatic lesions about 1.5 h late on 14 genes (§5); night-shift muscle, the positive control, partial (§3) |
+| shifted | the compartment keeps the body's time at an offset | psoriatic lesions run late: 1.5 h on 14 genes, 1.0 h without NR1D1 (§5); night-shift muscle, the positive control, partial (§3) |
 | reordered | the organs' arrangement | brain death (§5) |
 | dispersed (not read) | the cells of one tissue disagree in phase | Discussion |
 
@@ -224,7 +224,7 @@ the answer pattern, not a separate test. Manifestations are neither stages of a 
     uninvolved skin, tumour against normal tissue, outputs against their clock;
   - each reading is checked against gene-set families, so a shared non-clock state is not read as synchrony.
 - **Hospital hours.** From 111 GTEx donors who all died between 08:00 and 18:00 (hospital hours), the untimed
-  reading recovers the 40-tissue phase map that recorded times give (circular r 0.945). Every published untimed orderer
+  reading recovers the 40-tissue phase map that recorded times give (circular r 0.936 with the current compass, Figure 1D; 0.945 in the registered test, first pipeline). Every published untimed orderer
   loses the map in that window (-0.417 to -0.165). Over the whole day, the clock-gene orderers nearly match clocksync.
 - **Known-time designs.**
   - Untimed offsets equal timed ones in living skin, between mouse cell types (errors of about 0.3 h) and across 63 baboon tissues (0.45 h).
@@ -232,6 +232,9 @@ the answer pattern, not a separate test. Manifestations are neither stages of a 
   - A person's clock state rotates with the hours between two biopsies.
   - The clock genes read the hour of death far above random and stress-responsive genes.
   - A person's fat and skin share a clock state; their cultured cell line does not.
+- **Differences between two groups of people (A576, 2026-12-23).** An organ replaced by another organ of the same persons in one group: untimed against recorded shift
+  r 0.98, median error 0.31 h (S1J). Same organ, no change: the 95 % interval holds 0 in 94-95 % over 200 splits, daytime too (post hoc; the registered daytime criterion
+  failed on 6 splits, 0.891). No allowance for shape is needed for one organ compared between groups. Not covered: two tissues of one person.
 - **Positive controls for each reading.**
   - A liver without its own clock decouples (hepatocyte Bmal1 knockout, d* -0.287).
   - Inverted feeding moves the untimed liver offset as it moves the timed one.
@@ -243,8 +246,8 @@ the answer pattern, not a separate test. Manifestations are neither stages of a 
   - Stage 1 uses the offset-corrected likelihood ratio (A501, A510).
   - "Detached" needs a shape that does not limit the call (A507, A509).
 - **Limits, stated in the text.**
-  - Against a truth from night deaths only, offsets reach 0.679, below the registered 0.7 (A123c). S1 and the table of registered tests only (user, 2026-12-22):
-    that truth is itself imprecise (133 donors on a 14 h arc; it agrees with the whole-day truth at 0.821 only), and timed estimates from the window donors reach 0.491.
+  - Against a truth from night deaths only, offsets reach 0.679, below the registered 0.7 (A123c). Taken out of the text and S1 (user, 2026-12-23: a phase fitted on half the clock is a poor reference); it stays in the table of registered tests:
+    that truth is itself imprecise (133 donors on a 14 h arc; it agrees with the whole-day truth at 0.821 only, and untimed reads of all donors reach 0.703), and timed estimates from the window donors reach 0.491.
   - No advantage for coupling over other methods is claimed: in a simulation with clock genes only, coupling computed from their times came close
     (A145; one sentence in Methods and the table of registered tests, no figure; user, 2026-12-22).
   - Absolute coupling is attenuated by about 10 %, so groups are compared at a common host spread (A162, A163, A258).
@@ -256,7 +259,7 @@ the answer pattern, not a separate test. Manifestations are neither stages of a 
 |---|---|---|---|---|
 | A123 | untimed GTEx organ map from 111 donors dying 08-18 h, against the whole-day recorded-time truth (40 tissues) | offsets circular r 0.945 [0.907, 0.972], median error 0.35 h; log2 amplitudes r 0.976 | R | 1d |
 | A123b | the same window for the published orderers (CHIRAL, CoFE, CYCLOPS); then the whole day | window: CHIRAL -0.165, CoFE -0.417, CYCLOPS -0.296 against 0.945. Whole day: 0.877 / 0.856 / 0.115 against 0.966. H123.4 PASS x3 (Holm 0.0015) | R | 1d |
-| A123c | truth from night deaths only (no donor shared with the test set) | offsets 0.679 [0.467, 0.839], below the registered 0.7 (FAIL); amplitudes 0.965 | R | S1 |
+| A123c | truth from night deaths only (no donor shared with the test set) | offsets 0.679 [0.467, 0.839], below the registered 0.7 (FAIL); amplitudes 0.965 | R | table of registered tests |
 | A145 | idealised simulation: two-step pipelines against clocksync for coupling | advantage not shown after Holm (nominal p 0.021, Holm 0.064) | C | Methods sentence, test table; no figure |
 | A37, A342 | untimed against timed epidermis-dermis offset, living skin | -1.69 h vs -2.14 h (A37); +1.33 h vs +1.57 h (A342 H342.3; pairing not clock-specific in that design) | R / C | 1e |
 | A273, A279 | untimed pairwise offsets between cell types against timed ones (mouse colon, 43 pairs; aorta, 6 pairs) | median error 0.31 h, slope 1.005; aorta 0.30 h, slope 1.04 | C / R | 1e |
@@ -711,6 +714,8 @@ do not.** Size: 3/4 to full A4, 7 panels.
 ### 5. Systemic disease keeps internal synchrony, psoriatic lesions break it locally, and only brain death reorders the organs
 
 **What we show.** The same compass reads every context, against the expectation of §3.
+- **Phase limit per condition (Table 1 of the draft).** Organs together (90 %): smoking 0.1, COPD 0.2, hypertension and heart disease 0.3, diabetes 0.4, obesity 0.5, depression 0.6 h;
+  one organ, typically 0.8-1.8 h.
 - The systemic route is not seen. Chronic disease and ageing change nothing at stated limits; organ offsets stay
   within about 0.4-0.8 h, the metabolic organs (liver, adipose, muscle: the feeding-cue case) do not move in
   diabetes (+0.02 h, -0.25 to 0.30; A235), and organs that rely more on feeding in mice do not lead in people (a graded lead above 0.53 h in
@@ -831,6 +836,7 @@ without a ventilator, and ventilated donors with a living brain, each against su
 **Shifted.** Compared here: psoriatic lesions against the same patient's uninvolved skin.
 - **Size.** Pooled over nine series, the lesions run -1.51 h on 14 genes (-0.96 h on the core loop), with nine of nine
   series negative (A347). The paper leads with the 14 genes (user, Q45, 2026-12-19).
+  Without NR1D1 1.03 h (0.81 to 1.27); without any other single gene 1.5 to 1.6 h (A574). One message in the paper: they run late (user, 2026-12-23).
 - **Replication.**
   - Held-out series: -0.907 h, p 0.002 (A451).
   - A blind cohort: core -1.00 h, at the line (A183, A335).
@@ -846,6 +852,9 @@ without a ventilator, and ventilated donors with a living brain, each against su
     with each arm on its own profile (A521, R / E). That untimed profile estimate is unreliable under hospital hours
     (A460 stage 1), so the core loop is "late under a shared skin profile (0.7-1.0 h), fragile to the lesion's own
     measured profile".
+  - **Shape and single genes, simulated (A571).** Planted without a delay, no normal organ's shape and no late NR1D1 alone reads as late as the lesions; altered shapes do in at most
+    2.5 % on 14 genes (PASS), in up to 18 % on the core loop, when altered more than in any normal organ (FAIL). In the Methods.
+  - **Free amplitudes (A570)** are not used: 2.1 h on 14 genes, 0.1 h without NR1D1, the same in atopic skin. Clock targets are 0.4 h late, within matched genes (A487, post hoc; S5M legend).
 - **Other lesions keep time.** Chronic lesions of periodontitis, osteoarthritis and carotid plaque keep their person's
   time (+0.01 h, MDE 0.69 h; A254). So do seven other chronic skin diseases, pooled over 13 series (-0.01 h, -0.37 to 0.35), among them
   hidradenitis, an IL-17-driven lesion like psoriasis: psoriasis runs 1.3 h later than it (A542).
@@ -1473,7 +1482,7 @@ places health, development and disease on the same few axes:
   falls to a half or a third, without a change of order. The daily signal weakens and the organs' own clocks do not. A body without daily cues still
   keeps its organs together.
 - **Local breaks.**
-  - Psoriatic lesions run about 1.5 h behind the patient's uninvolved skin, more than atopic lesions. This holds in nine of nine series, in
+  - Psoriatic lesions run behind the patient's uninvolved skin (1.5 h; 1.0 h without NR1D1), more than atopic lesions. This holds in nine of nine series, in
     held-out series and in a blind cohort, unlike atopic and other chronic lesions.
   - Cancer cells share less with the patient than the stroma beside them, in every cancer read; in oesophageal cancer
     their clock is no longer in step with the patient.
