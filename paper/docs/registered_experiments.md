@@ -19299,3 +19299,5 @@ Descriptive: calls by size of the true shift, with and without tau.
 **Limits.** The reference waveform was learned on these donors. Pairs share organs. Few pairs of organs differ by 2 h outside the brain. Persons near the hour of 18 h are not handled apart.
 **Privacy.** Aggregates per organ only.
 **Code.** `paper/exploratory/A576_timed_calibration/scripts/a576.py`.
+
+**A575 after development (2026-12-23, written before the living sets, fetal organs, tumours and lines are read).** U1 FAILS (a) (33 of 39 tissues, 0.846) and (b) (unlinked arms 0.051). U2 FAILS (a) (36 of 39, 0.923, but fewer than the sequence's 38) and (b) (unlinked arms 0.059). Neither is adopted, no other variant is tried, H575.1-3 are not tested for them. The sequence stays. The living sets and the units are read once with the *sequence* and with r_all and r_cross, descriptive (the sequence has never been read outside GTEx; it needs 14 genes, so not the Wu arrays). U1's values are in the same tables and are not used.
