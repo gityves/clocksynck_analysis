@@ -20,7 +20,7 @@ for key, name in NAMES.items():
                      organs_p05=int((d.p_offset < .05).sum()), organs_adjusted_p05=int((d.p_offset_adj < .05).sum()), smallest_adjusted_p=d.p_offset_adj.min()))
 t = pd.DataFrame(rows); t.to_csv(Path(__file__).resolve().parents[1] / "output/phase_limits.csv", index=False)
 print(t.round(2).to_string())
-num = lambda v: f"{v:.1f}".replace("-", "$-$")
+num = lambda v: f"{round(v, 1) + 0:.1f}".replace("-", "$-$")
 body = "\n".join(f"{LABEL.get(r.condition, r.condition.capitalize())} & {num(r.pooled_later_h)} ({num(r.pooled_lo90)} to {num(r.pooled_hi90)}) & {r.organs} & {r.cases_median:.0f} / {r.controls_median:.0f} & "
                  f"{r.organ_limit_median_h:.1f} ({r.organ_limit_min_h:.1f}--{r.organ_limit_max_h:.1f}) \\\\" for r in t.itertuples())
 (P / "manuscript/draft/table_phase_limits.tex").write_text(r"""% written by exploratory/A576_timed_calibration/scripts/phase_limits.py
