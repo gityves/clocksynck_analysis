@@ -15316,3 +15316,21 @@ One-sided 5 %, 200 cohorts per row (corrected: 100). Admissible (<= 0.08, correc
 - **What p_clock < 0.05 sees** (12 small simulations per case): not peak shifts of 1.5 h, but an arm that also moves on its own. A possible reading of the GTEx adrenal, not shown there.
 - Code: `exploratory/A572_tolerant_arms/scripts/{a572,fetal_blocks,why_fetal,why_kidney,both_tests}.py`.
 <!-- src: paper/exploratory/A572_tolerant_arms/output/{dev,sim,confirm,fresh,units,fetal_shuffle,fetal_design,why_units,why_sets,why_genes,why_kidney,why_kidney_blocks,both_tests,check_package}.csv -->
+
+## A576 (scored 2026-12-23; registered 6bed463a; one run, plus a POST HOC repeat): phase differences between groups are read correctly against recorded hours of death; the same-organ interval needs no extra error; H576.1 failed in the daytime window on 6 splits (0.891) and is at its nominal level over 200 (0.943)
+| 95 % intervals, about 37 persons per arm and organ | all hours (29 organs) | 08-18 h (23 organs) |
+|---|---|---|
+| H576.1 same organ: holds 0 (>= 0.93) | 0.966 PASS | **0.891 FAIL** |
+| H576.2 swapped organs, check half: holds the truth (0.90-0.98) | 0.973 PASS | 0.918 PASS |
+| H576.3 reported limit at or above the true shift (>= 0.95) | 1.000 PASS | 0.994 PASS |
+| extra error tau: set half; check half | 0.00; 0.00 h | 0.00; 0.75 h |
+| slope, read per true hour, truth noise removed (90 %) | 1.27 (1.20-1.42) | 1.22 (0.86-2.76) |
+| swaps called, true shift 1.5-2.5 h; 0-0.5 h (check half) | 0.925; 0.087 | 0.740; 0.146 |
+
+- By the registration H576.1 fails (both windows were asked).
+- **POST HOC, 200 random splits per design, same organ.** Holds 0: all hours, half the persons 0.941 (SE 0.004), everyone (78 per arm) 0.951 (0.003); 08-18 h 0.943 (0.004). Permutation p < 0.05 in 0.054, 0.047, 0.050. Median SE 0.51, 0.37, 0.62 h. The registered 0.891 rested on 6 splits of the same 111 persons.
+- **POST HOC, pairs averaged over splits, no noise correction.** Read on true: slope 1.12, r 0.98 (all hours); 0.90, r 0.86 (08-18 h). RMS error 0.45 and 1.06 h, timed noise included. No under-reading is seen in the group readout at all hours, unlike the planted biopsy pairs (A571: about 0.7).
+- **Reading.** Same organ, two groups: the present interval is right, at all hours and in daytime. An organ whose shape changed as much as between two organs adds no measurable error at all hours; in daytime it may (0.75 h in one half of the organs, 0 in the other): not settled.
+- **Limits.** The timed values are noisy (SE about 0.5 and 0.7 h per organ), so H576.2 and H576.3 only exclude large errors, and the noise correction of tau and slope is imprecise (slopes above 1). Reference waveform learned on these donors. Slope is driven by brain against body.
+- Code: `exploratory/A576_timed_calibration/scripts/{a576,posthoc_same_organ}.py`.
+<!-- src: paper/exploratory/A576_timed_calibration/output/{summary,reads,timed,posthoc_same_organ}.csv -->
