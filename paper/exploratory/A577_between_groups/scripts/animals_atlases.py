@@ -29,9 +29,10 @@ def sources():
     from common.paths import DATA
     yield "sheep", pd.read_parquet(DATA / "derived/A263/sheep_genomewide.parquet")
     yield "mouse", pd.read_parquet(EXP / "A394_mouse_organisation/output/mouse_genomewide.parquet")
-    import a429
-    for o in a429.ORGANS:
-        yield f"fine cell types: {o}", a429.setup_organ(o)[0]
+    for o in ("lung", "kidney", "liver", "heart", "colon"):  # rows as `table` of a429.py, which needs an older clocksync
+        pb = pd.read_parquet(DATA / f"cells/a429_celltype_map/pseudobulk_{o}.parquet").drop(columns="role")
+        pb = pb[pb.groupby("compartment").donor.transform("nunique") >= 10]
+        yield f"fine cell types: {o}", pb[pb.groupby("donor").compartment.transform("size") >= 2].reset_index(drop=True)
     import a561
     import a562
     for name in a561.FIBROBLASTS:

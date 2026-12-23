@@ -15382,3 +15382,26 @@ One-sided 5 %, 200 cohorts per row (corrected: 100). Admissible (<= 0.08, correc
 
 The new order after brain death was already shown to hold without blood and whichever tissue is left out (A564). Not read: baboon, sheep, mouse, cell-type atlases.
 <!-- src: paper/exploratory/A577_between_groups/output/groups.csv -->
+
+## A577 second follow-up (2026-12-23, descriptive; the last table POST HOC): both pattern conditions in animals and cell-type atlases
+| source | read | clock | not a clock | not decided | no pattern | not read | copies with unlinked groups read "clock" |
+|---|---|---|---|---|---|---|---|
+| mouse tissues | 22 | 20 | 1 (spleen) | 1 (amygdala) | 0 | 0 | 0.023 |
+| sheep organs | 45 | 24 | 12 | 4 | 5 | 0 | 0.015 |
+| fine cell types, five organs | 80 | 54 | 4 | 9 | 12 | 1 | 0.037 |
+| classes of nine healthy atlases | 108 | 44 | 8 | 8 | 47 | 1 | 0.010 |
+
+- Sheep "not a clock": caecum, duodenum, hypothalamus, lung, mammary gland, ovary, oviduct, skin, soft horn, spleen, trachea, uterus. Cause not examined. Eleven of them are among the 35 organs of the sheep host.
+- Atlases: stromal and vascular classes 21 of 26 clock; lymphocyte classes 0 of 38 (34 no pattern). Pooled lymphocytes of the fine map: heart reads "clock" (96 donors), lung and colon no pattern, kidney and liver not decided; the heart's lymphocytes in the atlas (36 donors) read "not a clock".
+- Baboon: 12 animals per organ, cannot be read.
+- **Louder organs couple more, "clock" organs only (post hoc).**
+
+| species | all organs: rho (n; q95 matched / responsive) | clock organs only |
+|---|---|---|
+| human | 0.745 (26; 0.276 / 0.415) | 0.714 (25; 0.286 / 0.432) |
+| sheep | 0.629 (35; 0.425 / 0.532) | 0.673 (21; 0.638 / 0.690) |
+| mouse | 0.476 (16; 0.419 / 0.394) | 0.421 (15; 0.435 / 0.395) |
+
+  In sheep and mouse the size of the relation is kept; with fewer organs the gene-set band widens, so "beyond gene sets" is not decided there.
+- First run failed after sheep and mouse on an import of an old script (tables now read directly); sheep and mouse counts identical in the second run.
+<!-- src: paper/exploratory/A577_between_groups/output/{animals_atlases,volume_coupling}.csv -->
