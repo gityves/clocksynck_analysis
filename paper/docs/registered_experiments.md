@@ -19284,3 +19284,18 @@ U1 is judged first, then U2. Neither: the sequence is kept and nothing else is t
 **Limits.** Without other genes (targeted tables) the third null cannot be read. Three to seven samples per subject leave few shuffles within subjects, so p_arms loses power there. A state standing still along the clock's axis can still pass; rotation and recorded times are separate checks.
 **Code.** `paper/exploratory/A575_unified_pattern/scripts/a575.py`.
 **Correction before any score (loaders opened, shapes only).** Muscle has all 14 genes (ARNTL is in the matrix as BMAL1); the Wu arrays lack NR1D1 (its probe is shared with THRA), so 13 genes there, without the sequence for comparison.
+
+## A576 (2026-12-23, user: "okay let's try to calibrate it"; replaces the margins of A573 / A574; one run; **NOT BLIND**: the GTEx organ map (A123: median error 0.35 h, untimed over timed slope about 0.74); **BLIND**: every group read below, except 120 fits per window run once to check the code, their report not opened): how wrong is a phase difference between two groups, measured against recorded hours of death, and does its interval need more than noise?
+**Why.** Chronic disease compares the same organ, read against the person's other organs, between two groups. Shape, and the under-reading of shifts, were judged so far on planted clocks and on pairs of biopsies.
+**Design (no artificial data).** GTEx sudden deaths (Hardy 1-2), solid tissues. Persons are split at random into "control" and "case"; 6 splits. *Same organ:* nothing is changed, the true shift is 0. *Swap:* in the cases organ k is replaced by their own organ j; true shift = timed offset of j minus k; k and j are kept out of the host. Every ordered pair. A swap changes phase, amplitude and shape as much as two organs differ, more than a disease should. Read with `Dataset.contrast` (offset, bootstrap SE), hours hidden.
+**Truth.** Cosinors of the 14 genes on the recorded hour in *other persons*: a random half (all hours), or the deaths outside 08-18 h (window). Its bootstrap SE is removed from every error below.
+**Windows.** All hours (organs with >= 100 donors) and 08-18 h (>= 60). About 37 persons per arm and organ.
+**Estimates.** Extra error tau: SD of read minus truth beyond both SEs, from pairs within a random half of the organs ("set"); slope: read shift per hour of true shift, truth noise removed. Checked on pairs within the other half ("check"). Intervals: organs resampled.
+- H576.1 (primary): same organ, the noise-only 95 % interval holds 0 in >= 0.93 of the reads, both windows.
+- H576.2 (primary): check pairs, the interval widened by tau holds the truth in 0.90 to 0.98, both windows.
+- H576.3 (primary): check pairs, the reported limit (|read| + 1.96 widened SE) is at or above the true shift in >= 0.95, both windows.
+**Readings.** H576.1 pass: group comparisons of one organ need no shape allowance as long as the disease leaves the organ's shape alone; tau is the worst case, a shape changed as much as between two organs, and both limits are given. H576.1 fail: the interval itself is wrong and is mended first. H576.2 pass: tau is the extra error for comparisons between different organs or tissues. H576.3 fail, or a 90 % interval of the slope below 1: exclusion limits are divided by the slope.
+Descriptive: calls by size of the true shift, with and without tau.
+**Limits.** The reference waveform was learned on these donors. Pairs share organs. Few pairs of organs differ by 2 h outside the brain. Persons near the hour of 18 h are not handled apart.
+**Privacy.** Aggregates per organ only.
+**Code.** `paper/exploratory/A576_timed_calibration/scripts/a576.py`.
