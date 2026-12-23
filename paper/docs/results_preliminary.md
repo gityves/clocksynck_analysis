@@ -15298,3 +15298,21 @@ One-sided 5 %, 200 cohorts per row (corrected: 100). Admissible (<= 0.08, correc
 - **Reading.** The failure is one of sensitivity, not of false calls. No further variant without the user.
 - Code: `exploratory/A574_one_gene_rule/scripts/a574.py`.
 <!-- src: paper/exploratory/A574_one_gene_rule/output/{validate_summary,validate,real}.csv -->
+
+## A572 (scored 2026-12-23; V1 and V2 failed in development, V3 fixed before the unseen data; confirmation and fresh simulation PASS; then POST HOC diagnosis of the fetal organs): the arms test no longer refuses real clocks that depart from the reference, but it is not clock-specific alone: it only qualifies a pattern LR' has detected
+- **Rule V3.** "Clock": T > 0 and separate arms rejected by simulated data (p_rival) and by the data with the night arm taken from other samples (p_shuffle). "Not a clock": T <= 0 and a clock with perturbed genes rejected (p_tol). Else "not decided".
+- **Development.** V1 (p_rival only) FAIL: real night-arm-only data read "clock" in 0.27 (all hours). V2 (p_shuffle only) FAIL in 1 of 32 simulated cells (0.09). V3 = both. All seven seen tissues, adrenal included, read "clock" in both windows.
+- **Confirmation, unseen GTEx tissues.** H572.1 PASS: 31 of 32 tissues that follow the hour read "clock" (old rule 26), 1 "not a clock" (substantia nigra). H572.2 PASS: broken clocks read "clock" in <= 0.027. H572.3 PASS: 1 of 30 "not a clock" at 08-18 h (old rule 7).
+  Fresh simulation PASS (worst cell 0.033). Whole blood reads "clock" though its genes hardly follow the hour (p 0.053). Power for a clock of half strength at 08-18 h is low (0.09-0.45 "clock" in the first simulation, mostly "not decided" otherwise).
+- **Gap found afterwards (post hoc, `why_fetal.py`, `both_tests.py`).** No registered negative was made of ordinary co-varying genes. Sets of 14 non-clock genes of matched abundance read "clock" by V3 alone in 0.09-0.39 (14 units). LR' on such sets: 0.02-0.055; LR' then V3:
+  0-0.045 (mean 0.019). V3 never asks whether the peak times matter; LR' does. **V3 is read only where LR' is positive** (as registered in A569 and as compass runs it).
+- **Fetal kidney and heart: LR' was right, V3 overcalled.**
+  - *Kidney* (LR' 0.0, p 1.0; V3 T +11.8): NR1D1, PER1 and CRY2 move together (r 0.58-0.86) against CLOCK (-0.44 to -0.64), along one line (state SD 1.19 against 0.04). Pairs a clock would link are not (DBP-TEF 0.06, DBP-PER3 -0.39) and a pair it would oppose moves together
+    (ARNTL-NR1D2 0.79). T is not beyond gene sets (p 0.055), and falls to 0.25 without one block (21 of 53 samples). LR', which asks for both clock directions, gives 0. What the programme is was not tested.
+  - *Heart* (LR' p 0.11 / 0.23; T +5.0): not beyond permuted peak times (0.09) nor gene sets (0.12).
+- **Fetal organs with a pattern by LR'.** Blind adrenal (T +16.8) and lung (+18.8): clock, beyond gene sets (0.005, 0.010). Seven-laboratory adrenal: borderline (p_shuffle 0.05-0.11 over runs, gene sets 0.015). Adrenal cortex (single-cell) and liver: LR' positive, arms not decided
+  (p_shuffle 0.17-0.22; T not beyond gene sets, 0.25 and 0.22). Not a loss of power through small blocks: adult tissues cut to the same blocks are detected by the shuffle in 0.90-1.00 (`fetal_blocks.py`). "Not decided" is not "no clock".
+- **Tumours and lines (not blind; `units.csv`; to be read only where LR' is positive).** Oesophageal cancer cells (T -3.1), cancer and fibroblast lines, thyroid (16) and prostate (18) cancer cells: "not a clock", i.e. unlike the reference even with perturbed genes; not a proof that no clock runs.
+- **What p_clock < 0.05 sees** (12 small simulations per case): not peak shifts of 1.5 h, but an arm that also moves on its own. A possible reading of the GTEx adrenal, not shown there.
+- Code: `exploratory/A572_tolerant_arms/scripts/{a572,fetal_blocks,why_fetal,why_kidney,both_tests}.py`.
+<!-- src: paper/exploratory/A572_tolerant_arms/output/{dev,sim,confirm,fresh,units,fetal_shuffle,fetal_design,why_units,why_sets,why_genes,why_kidney,why_kidney_blocks,both_tests,check_package}.csv -->
