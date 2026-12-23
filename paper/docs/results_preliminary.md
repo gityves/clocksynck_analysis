@@ -15281,3 +15281,20 @@ One-sided 5 %, 200 cohorts per row (corrected: 100). Admissible (<= 0.08, correc
 - **Reading (registered: H573.2 fails).** Not adopted as is. The margin handles shape; it does not separate a clock that shifts from one gene that does. The psoriasis call is therefore not, by this rule alone, a whole-clock shift.
 - Code: `exploratory/A573_shape_margin/scripts/a573.py`.
 <!-- src: paper/exploratory/A573_shape_margin/output/{margin,validate_summary,validate,real}.csv -->
+
+## A574 (scored 2026-12-23; registered 333ed246; validation, then the skin series once): asking that no single gene explains a shift removes the one-gene false calls (at most 1.5 %) but lowers the detection of a true 2 h shift to 72 % at 465 pairs (H574.1, H574.2 PASS; H574.3 FAIL): by the registration the rule is not adopted; user decision
+| 14 genes, margin 0.88 h, 400 data sets per cell | 465 pairs: desynchronised / one gene / in step | 129 pairs |
+|---|---|---|
+| normal shapes; and extra amplitude SD 0.25 | 0.000 / 0.000 / 0.918; 0.000 / 0.005 / 0.892 | 0.000 / 0.000 / 0.528; 0.000 / 0.002 / 0.458 |
+| NR1D1 alone 4 h | 0.015 / 0.422 / 0.278 | 0.015 / 0.205 / 0.175 |
+| the 13 other genes alone, largest | 0.005 desynchronised | 0.010 |
+| NR1D1 and NR1D2 together | 0.012 / 0.445 / 0.250 | 0.038 / 0.188 / 0.135 |
+| true shift 1 h | 0.070 / 0.050 / 0.390 | 0.035 / 0.012 / 0.200 |
+| true shift 2 h | **0.715** / 0.130 / 0.012 | 0.365 / 0.058 / 0.012 |
+| true shift 3 h | 0.985 / 0.005 / 0.000 | 0.872 / 0.025 / 0.000 |
+
+- H574.1 PASS (largest 0.015), H574.2 PASS (0.000), **H574.3 FAIL** (0.715 against 0.80). A true 2 h shift is called "one gene" in 0.130: that label is not proof of a one-gene change.
+- **Skin (read once; not usable as a claim under the registration).** Psoriasis discovery 1.54 h (1.29-1.83), lowest without NR1D1 (1.03 h), otherwise 1.47-1.63: *desynchronised*. Held out 0.70 h (0.24-1.16), without NR1D1 0.51: *not decided*. Atopic 0.39 h (0.18-0.65): *in step*.
+- **Reading.** The failure is one of sensitivity, not of false calls. No further variant without the user.
+- Code: `exploratory/A574_one_gene_rule/scripts/a574.py`.
+<!-- src: paper/exploratory/A574_one_gene_rule/output/{validate_summary,validate,real}.csv -->
