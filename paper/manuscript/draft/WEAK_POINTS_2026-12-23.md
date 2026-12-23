@@ -11,6 +11,9 @@ per-figure details in `../figures/notes/figN.md`. Nothing here has changed the s
 - "Detached" is called when the upper bound of coupling is below 0.30. A simulated target truly coupled at about 0.14 is called
   detached in 78-100 % of data sets in hospital hours at n 70 (A509, `partial`), so the word covers "barely coupled". A quiet
   target beside loud stroma, the oesophageal case, was never simulated.
+- **Corrected test (A569):** with the offset measured on other genes and all 14 genes used, the reference clock is rejected in these cells (p 0.002) and separate arms fit better; it is kept in their
+  fibroblasts, lung adenocarcinoma, stomach and the fetal adrenal, lung and liver. "A clock" is not supported in oesophageal cancer cells.
+- The shared-time gate accepts one arm of the clock too (0.99-1.00 of simulated data sets at the clock's strength; A569 Part B). Not corrected yet.
 - **What the data do support:** the clock genes of these cells vary together between patients, and hardly with the patient's time.
 - **Suggested:** (a) the same test in further oesophageal cohorts (the interval misses "one-sided" by 0.008); (b) BMAL1 opposition as a
   condition of "clock-shaped" in the compass, calibrated first; (c) simulate quiet targets beside loud anchors.
@@ -71,7 +74,9 @@ per-figure details in `../figures/notes/figN.md`. Nothing here has changed the s
 - **Suggested, one registered test:** CommonMind prefrontal cortex with hours of death (46 schizophrenia, 46 controls; Seney 2019), access on request. If the donors' other region is
   released too, both halves of the claim can be tested in the same people.
 
-## 7. Psoriasis (Figure 5F-G)
+## 7. Psoriasis (Figure 5F-G): THE DELAY IS NOT SHOWN TO BE A LATE CLOCK (A570, later on 2026-12-23)
+- In simulation the lesion's gene amplitudes alone make our estimator read 0.6 h late. With amplitudes free, nothing is left without NR1D1 (0.12 h, -0.22 to 0.55), and atopic skin reads the same as psoriasis. With peak times free as
+  well: 0.18 h (-0.43 to 1.62), imprecise. **The main text, Summary, Figure 5 and the title still call psoriasis a shifted clock: decision needed.** The points below were written before this test.
 - 14 of 15 series are late. The exception is the largest held-out one (GSE13355, -0.29 h late, 90 % -1.16 to 0.54, 58 patients); the other 14 agree (heterogeneity p 0.56). Its pairing, single patients and single genes do not
   explain it. It has the weakest link between a patient's two biopsies, and its public values were adjusted for batch and sex; but GSE136757 was batch-adjusted too and is 1.6 h late, so the cause is open. **Test:** redo it from the raw CEL files without that adjustment.
 - Held-out pooled q 0.051 on 14 genes, 0.005 on the core loop (the delay itself: p 0.004 and 0.002).

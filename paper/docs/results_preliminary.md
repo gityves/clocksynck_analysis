@@ -15166,3 +15166,57 @@ One-sided 5 %, 200 cohorts per row (corrected: 100). Admissible (<= 0.08, correc
   (ComBat) and reads -1.63 h with the strongest link (0.838). Chance remains possible (heterogeneity p 0.079). The cause is open.
 - Code: `exploratory/A347_inflamed_skin/scripts/posthoc_gse13355{,_pairing}.py`.
 <!-- src: paper/exploratory/A347_inflamed_skin/output/posthoc_gse13355/{per_series,pooled,paired,heterogeneity,genes,pairing,influence,drop_gene,drop_gene_pooled}.csv -->
+
+## A569 (scored 2026-12-23; first runs void, a fitting bug found through the GTEx control; rerun with the same criteria and seeds): the pattern test accepts one arm of the clock for a clock; comparing the clock with two separate arms, offset on other genes, corrects it (H569.1-3 PASS, GTEx control PASS); the oesophageal cancer cells are not described by the reference clock (not blind)
+- **The flaw.** LR' calls a clock when only the morning or only the night genes move: 0.86-0.98 of data sets at the clock's strength and n 65, 0.24-0.57 at half of it; two unlinked arms 1.00 and 0.71-0.77. Cause: the sample offset is
+  taken from the 14 genes, and the nulls know no co-regulated genes. BMAL1 (A567) was one symptom.
+- **Part A (48 cells, 150 data sets each).** H569.1 PASS: one-arm programmes called "two arms" at most 0.047 (two unlinked arms 0.067). H569.2 PASS: clocks called "one arm" at most 0.067, also near BMAL1's crest
+  (18-22 h), where weak clocks read "not decided" in 0.75-0.87. H569.3 PASS: 0.893. A strong clock with a perturbed shape reads "neither" in up to 0.08.
+- **Part B (descriptive; 100 data sets per cell).** The shared-time gate has the same flaw: four compartments that share only a morning-arm programme pass it in 0.99-1.00 at the clock's strength (coupling 0.19-0.22, a clock 0.47) and in
+  0.26 / 0.64 (n 40 / 100) at half (coupling below 0.01). Gene noise passes in 0.01-0.02. The gate and coupling show a shared, coordinated clock-gene programme, not by themselves a clock. Not corrected yet.
+- **Part C, control.** GTEx solid tissues, 08-18 h: 6 of 7 "two arms", none "one arm": PASS, at the limit set. The adrenal is "neither" (p_clock 0.006), though the clock fits it better than separate arms (T +7.6).
+- **Part C, units whose pattern LR' had called (descriptive; about one clock in twenty is rejected by chance).**
+
+  | unit | reading | T | p_rival | p_clock |
+  |---|---|---|---|---|
+  | **oesophageal cancer cells** | **neither** | **-3.1** | 0.028 | **0.002** |
+  | their fibroblasts | two arms | +52.4 | 0.002 | 0.74 |
+  | lung adenocarcinoma, stomach, kidney, mixed lung cancer cells | two arms | +1.5 to +9.7 | 0.002-0.020 | 0.21-0.44 |
+  | pancreatic cancer cells | not decided | -0.6 | 0.084 | 0.070 |
+  | thyroid (16), prostate (18) cancer cells | one arm | -4.0, -3.5 | 0.16, 0.38 | 0.004, 0.022 |
+  | fibroblasts, ten cancers | two arms in 9; colorectal neither | +5.2 to +52.4 | <= 0.010 | 0.13-0.79; colorectal 0.016 |
+  | fetal adrenal (blind; all), lung, liver | two arms | +16.8; +11.8, +18.8, +3.3 | 0.002-0.008 | 0.31-0.54 |
+  | cancer lines / fibroblast lines | neither / one arm | -11.3 / -13.3 | 0.002 / 0.15 | 0.002 / 0.002 |
+
+- **Reading.** Oesophageal cancer cells: the reference clock is rejected and separate arms fit better, though not well either. Their clock genes vary together, but not as a clock's do; "a clock" is not supported for them. The fetal liver, open in A567,
+  passes. Pancreas, called opposite on BMAL1 alone (A567), is not decided on all genes. The lines give no support to a clock of the reference shape; harvest at one phase is covered by the model (any state covariance), so synchrony alone does not
+  explain it, a clock of another shape in culture could.
+- **Limits.** Units not called by LR' are in the table but not read. "Two arms" does not prove that the clock runs: a state standing still along the clock's axis passes. Rejection means unlike the *reference* clock.
+- **Package.** In compass beside the pattern test (`details.pattern.arms`, a flag; no call changes; human genome-wide counts); same T as the prototype on seven GTEx tissues.
+- Code: `exploratory/A569_rival_programmes/scripts/{rival,simulate_a,gate_b,real_c,check_fit,check_package}.py`.
+<!-- src: paper/exploratory/A569_rival_programmes/output/{sim_a_rates,gate_b_rates,real_c,check_package}.csv -->
+
+## A570 (scored 2026-12-23; registered f49fb85; gate V570 PASS, then one scoring run after a crash that showed no value; plus a POST HOC model): the psoriatic delay is not shown to be a late clock. H570.1 PASS but not credible (atopic skin reads the same), H570.2, H570.3 and H570.4 FAIL: what is robust about the delay rests on NR1D1
+
+- **Simulation (200 data sets per case, median, h).** With no delay, the lesion's measured amplitudes and 10 h of sampling alone make the A347 estimator read **0.62 (14 genes) and 0.60 (core)** late. True 1.5 h: 1.90 and 1.36.
+  NR1D1 alone 4 h late: 1.37 and 0.59. Each tissue on its own profile (A521) under-reads: 0.96 for a true 1.5. Free amplitudes: 0.02 and 1.49 (claimed in 4 % and 98 %).
+
+| delay, h (90 %) | psoriasis | held out | atopic dermatitis |
+|---|---|---|---|
+| H570.1 free amplitudes, 14 genes | 2.09 (1.60, 2.49) | 2.61 (1.84, 3.19) | **2.02 (1.57, 2.42)** |
+| H570.2 without NR1D1 | **0.12 (-0.22, 0.55)** | -0.44 (-1.04, 0.18) | 0.17 (-0.23, 0.55) |
+| difference (shared bootstraps) | 1.97 (1.40, 2.45) | 3.05 (2.04, 3.90) | 1.85 (1.35, 2.30) |
+| core loop | -0.03 (-0.18, 0.31) | -0.38 (-0.95, 0.15) | 0.14 (-0.19, 0.56) |
+| 14 genes, GTEx skin peak times | 0.58 (0.37, 0.81) | 0.75 (0.10, 1.42) | 0.16 (-0.06, 0.39) |
+| POST HOC amplitudes and peak times free, 14 genes | 0.18 (-0.43, 1.62) | -0.62 (-3.53, 1.30) | 0.49 (-0.02, 0.89) |
+
+- **H570.1 is not evidence of a delay.** Its size depends on the reference peak times (2.09 or 0.58 h) and atopic skin reads as late (psoriasis minus atopic 0.07, -0.59 to 0.70). The reference puts NR1D1 at 3.6 h; in the paired skin it
+  behaves like a gene peaking near 6-7 h. V570 assumed the reference right and could not see this: a gap of the registration.
+- **H570.3 FAIL.** Seven genes depart from the common delay after Holm, in both directions; mostly the same genes in atopic skin, so largely an error of the reference, not a lesion effect.
+- **H570.4 FAIL.** Own profiles without NR1D1: 0.09 h (p 0.33) with measured amplitudes; 0.73 h (p < 0.001) when peak times are measured too, atopic 0.45 h.
+- **Post hoc model (peak times free, shared by the tissues; simulated: 0 h reads 0.00, 1 h 1.46, 1.5 h 2.25).** No delay shown; imprecise: a true delay up to about 1 h is not excluded, 1.5 h is unlikely. No difference from atopic skin (-0.31, -1.01 to 1.39).
+- **What still favours psoriasis over atopic skin (descriptive):** with skin peak times 0.58 against 0.16 h, genes centred 1.25 against 0.24, without CRY2 and RORA 0.86 against 0.17; all three contain NR1D1.
+- **Reading (registered).** "The delay rests on NR1D1": psoriasis differs from other skin mainly in the timing or behaviour of NR1D1 between the two biopsies. That the whole clock of the lesion runs late is not shown. Every paired offset
+  read with one waveform carries this shape bias: about 0.6 h here, unknown elsewhere. User / PI decision: psoriasis as the paper's shifted clock.
+- Code: `exploratory/A570_lesion_one_clock/scripts/{a570,posthoc_free_peaks}.py`.
+<!-- src: paper/exploratory/A570_lesion_one_clock/output/{sim_summary,real,own_profile,posthoc_free_peaks,posthoc_free_peaks_sim}.csv -->
