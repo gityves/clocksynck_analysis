@@ -15391,9 +15391,9 @@ The new order after brain death was already shown to hold without blood and whic
 | fine cell types, five organs | 80 | 54 | 4 | 9 | 12 | 1 | 0.037 |
 | classes of nine healthy atlases | 108 | 44 | 8 | 8 | 47 | 1 | 0.010 |
 
-- Sheep "not a clock": caecum, duodenum, hypothalamus, lung, mammary gland, ovary, oviduct, skin, soft horn, spleen, trachea, uterus. Cause not examined. Eleven of them are among the 35 organs of the sheep host.
+- Sheep "not a clock": caecum, duodenum, hypothalamus, lung, mammary gland, ovary, oviduct, skin, soft horn, spleen, trachea, uterus. Cause: see the diagnostic below (2026-12-24). Eleven of them are among the 35 organs of the sheep host.
 - Atlases: stromal and vascular classes 21 of 26 clock; lymphocyte classes 0 of 38 (34 no pattern). Pooled lymphocytes of the fine map: heart reads "clock" (96 donors), lung and colon no pattern, kidney and liver not decided; the heart's lymphocytes in the atlas (36 donors) read "not a clock".
-- Baboon: 12 animals per organ, cannot be read.
+- Baboon: 12 animals per organ, too few for the arms test; LR' alone below (2026-12-24).
 - **Louder organs couple more, "clock" organs only (post hoc).**
 
 | species | all organs: rho (n; q95 matched / responsive) | clock organs only |
@@ -15405,3 +15405,15 @@ The new order after brain death was already shown to hold without blood and whic
   In sheep and mouse the size of the relation is kept; with fewer organs the gene-set band widens, so "beyond gene sets" is not decided there.
 - First run failed after sheep and mouse on an import of an old script (tables now read directly); sheep and mouse counts identical in the second run.
 <!-- src: paper/exploratory/A577_between_groups/output/{animals_atlases,volume_coupling}.csv -->
+
+## A577 diagnostic (2026-12-24, POST HOC): why 12 sheep organs read "not a clock"; LR' alone in the baboon
+**The human reference does not fit sheep; the morning and evening genes are linked in the failing organs too.**
+- In 10 of the 12 organs separate programmes are rejected as well (p_rival < 0.05; not caecum, trachea), in 11 also against unlinked evening genes: neither model fits.
+- **Reference learned in sheep.** Peaks and amplitudes learned in half the animals from the "clock" organs (two folds), scored in the other half, the separate-programmes model learning its amplitudes in the same animals: T > 0 and above all 20 copies with unlinked groups in 19 of 19 organ-folds of the failing organs (10 organs; mammary gland and oviduct have too few animals). With the human reference on the same animals T stays <= 0.1 in all ten.
+- Limits: the sign of T alone is not calibrated here (unlinked copies are often > 0, in the lung always: read T against the copies); organs without a pattern also rise (8 of 9 organ-folds above their copies); the learned hours (morning genes near 8 h, evening genes near 20 h, CRY2 with the morning genes) are not sheep peak times, because without sampling times the plane is known only up to a linear map. Linked, not "a full clock".
+- Groups inside projects (age, sex, breed) explain a part: lung, soft horn and uterus become "clock" with strata by group, above random splits of the same sizes; 3 of 13 "not a clock", while cerebellum and pituitary lose the label.
+- Cell mix (marker scores of six classes): no more than random genes do. The 10 % most unusual samples: T turns positive in 5 of the 12 organs (lung, hypothalamus, mammary gland, ovary, uterus) but negative in the colon and abomasum.
+- No single gene or project explains all of them.
+- **Baboon, LR' alone** (user: the default when samples are too few): 52 of 63 organs pass. LR' accepts part of the programmes that move one group only, so this is a weaker statement; the baboon's hours are known.
+- Code: `exploratory/A577_between_groups/scripts/{why_sheep,why_sheep_groups,why_sheep_mix,why_sheep_waveform,why_sheep_fair,baboon_lr}.py`.
+<!-- src: paper/exploratory/A577_between_groups/output/{why_sheep_T,why_sheep_groups,why_sheep_mix,why_sheep_waveform,why_sheep_fair,baboon_lr}.csv -->

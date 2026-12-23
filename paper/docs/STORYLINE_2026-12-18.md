@@ -67,7 +67,8 @@
   separate programmes are rejected too; not that the cells have no clock), "not decided". No phase is read outside "clock".
   Read in animals and atlases as well (A577, descriptive): mouse 20 of 22, fine cell types 54 of 80, stromal-vascular classes 21 of 26, lymphocyte classes 0 of 38, **sheep only 24 of 45** (lung, skin,
   spleen, duodenum, caecum "not a clock"): sheep carries volume and coupling, not phase. Louder organs couple more, on "clock" organs only (post hoc): human 0.71, beyond gene sets; sheep 0.67 and mouse 0.42,
-  similar size but not beyond every gene-set family. Baboon (12 animals per organ) cannot be read; its hours are known.
+  similar size but not beyond every gene-set family. **Too few samples for the second condition (no more than the clock genes, after centring): LR' alone decides (user, 2026-12-24)**; baboon, 12 animals per organ: 52 of 63 organs pass, hours known.
+  Why sheep fails (post hoc, 2026-12-24): the human reference does not fit sheep. With peaks and amplitudes learned in half the animals, the 10 failing organs that can be scored all read as linked in the other half.
 - **Oesophageal cancer** (user): "a detached clock" becomes "clock genes that no longer follow the patient". Its cancer cells read "not a clock": their genes vary
   together, but not as the reference predicts. "Detached" stays as the compass class, about coupling only (§7).
 - **Fetal liver**: pattern (condition 1) only, condition 2 not decided; out of the summary, as in the draft. The adrenal cortex alone and the pooled earlier adrenals are "not decided" too:
