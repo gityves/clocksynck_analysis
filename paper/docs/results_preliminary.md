@@ -15259,3 +15259,25 @@ One-sided 5 %, 200 cohorts per row (corrected: 100). Admissible (<= 0.08, correc
 - Within the lesion the clock targets keep their relation to the clock (Delta 0.14 h, -0.34 to 0.61; without NR1D1 0.38, -0.05 to 0.84). The two comparisons disagree; cause open. The outputs neither confirm nor exclude the late clock.
 - Code: `exploratory/A487_lesion_outputs/scripts/posthoc_direct_output_offset.py`.
 <!-- src: paper/exploratory/A487_lesion_outputs/output/posthoc_direct/offsets.csv -->
+
+## A573 (scored 2026-12-23; registered a25de7c5; margin, validation, then the skin series): a single shape margin (0.88 h on 14 genes, 08-18 h) keeps false desynchrony from normal shapes at or below 1 % and detects a true 2 h shift in 86 % at 465 pairs, but a single gene moving alone passes it (H573.1, .3, .4 PASS; H573.2 FAIL): not adopted as is
+- **Margins (h; 14 genes / core).** 08-18 h 0.88 / 0.94; 08-16 h 0.87 / 0.90; 10-16 h 1.02 / 1.09; 06-20 h 0.74 / 0.84; 24 h 0.41 / 0.62. Random halves of the tissues, 08-18 h: 0.43-1.23 / 0.72-1.11: unstable on 14 genes.
+  *Post hoc:* skeletal muscle alone drives it (mean false shift against the other tissues 1.03 h, next tissue 0.51); without it 0.63 h. The registered margin is kept.
+
+| 14 genes, 400 data sets per cell | 465 pairs: desynchronised / in step | 129 pairs |
+|---|---|---|
+| no difference | 0.000 / 1.000 | 0.000 / 0.640 |
+| normal shapes | 0.002 / 0.940 | 0.002 / 0.520 |
+| and extra amplitude SD 0.25 | 0.008 / 0.870 | 0.000 / 0.462 |
+| extra SD 0.5; 0.75 (beyond normal tissues) | 0.058; 0.118 desynchronised | 0.020; 0.062 |
+| **NR1D1 alone 4 h** | **0.380** / 0.305 | **0.188** / 0.152 |
+| true shift 1 h | 0.085 / 0.355 | 0.050 / 0.205 |
+| true shift 2 h | **0.858** / 0.010 | 0.458 / 0.005 |
+| true shift 3 h | 1.000 / 0.000 | 0.920 / 0.000 |
+
+- H573.1 PASS (largest 0.008), H573.1b PASS (core, 0.020), **H573.2 FAIL** (0.380, 0.188), H573.3 PASS (0.858), H573.4 PASS (0.010, 0.005). On the core loop NR1D1 alone gives no call (0.000), but a true 2 h shift is called in only 0.400.
+- "In step" does not exclude a true 1 h shift: it is called "in step" in 0.355 (465 pairs).
+- **Skin.** Psoriasis discovery: 14 genes 1.54 h (1.31-1.82) *desynchronised*; core 1.09 h (0.83-1.40) *not decided*. Held out, patient weights: 0.70 h (0.25-1.23) and 0.59 h (0.12-1.09) *not decided*. Atopic: 0.39 h (0.16-0.59) and 0.35 h (0.13-0.63) *in step*.
+- **Reading (registered: H573.2 fails).** Not adopted as is. The margin handles shape; it does not separate a clock that shifts from one gene that does. The psoriasis call is therefore not, by this rule alone, a whole-clock shift.
+- Code: `exploratory/A573_shape_margin/scripts/a573.py`.
+<!-- src: paper/exploratory/A573_shape_margin/output/{margin,validate_summary,validate,real}.csv -->
