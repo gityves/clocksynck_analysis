@@ -18,7 +18,7 @@ from joblib import Parallel, delayed
 
 import clocksync as cs
 import scan
-from clocksync._core import core
+from clocksync._core import host as core
 from clocksync.compass import gene_sets
 from clocksync.config import limit_threads
 from clocksync.groups import with_group_baselines
