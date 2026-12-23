@@ -79,7 +79,7 @@ per-figure details in `../figures/notes/figN.md`. Nothing here has changed the s
 
 ### Earlier reading (A570)
 - In simulation the lesion's gene amplitudes alone make our estimator read 0.6 h late. With amplitudes free, nothing is left without NR1D1 (0.12 h, -0.22 to 0.55), and atopic skin reads the same as psoriasis. With peak times free as
-  well: 0.18 h (-0.43 to 1.62), imprecise. **Main text, Summary and Methods reworded on 2026-12-23 (late, on condition of the shape); the title awaits the PI.** The points below were written before this test.
+  well: 0.18 h (-0.43 to 1.62), imprecise. **Main text, Summary and Methods reworded on 2026-12-23 (decision of the user: one message. The lesions run late, 1.5 h, 1.0 h without NR1D1; shape, free amplitudes and output genes in the Methods).** The points below were written before this test.
 - 14 of 15 series are late. The exception is the largest held-out one (GSE13355, -0.29 h late, 90 % -1.16 to 0.54, 58 patients); the other 14 agree (heterogeneity p 0.56). Its pairing, single patients and single genes do not
   explain it. It has the weakest link between a patient's two biopsies, and its public values were adjusted for batch and sex; but GSE136757 was batch-adjusted too and is 1.6 h late, so the cause is open. **Test:** redo it from the raw CEL files without that adjustment.
 - Held-out pooled q 0.051 on 14 genes, 0.005 on the core loop (the delay itself: p 0.004 and 0.002).
@@ -88,9 +88,9 @@ per-figure details in `../figures/notes/figN.md`. Nothing here has changed the s
 - The main text says all this since 2026-12-23 (later the same day).
 
 ## 8. Method (Figure 1)
-- DONE (2026-12-23): Figure 1D and S1J use the current compass (`figures/fig1_organ_map.py`; r 0.936, amplitude r 0.957; the 0.925 and 0.869 noted here were of an older version). The registered test was scored with the first pipeline (0.945).
-- Out-of-window truth: 0.679, below the registered 0.70 (0.686 with the current compass; 0.703 from the donors of the whole day, so daytime sampling is not the cause). In the text and S1J.
-- Phase differences between groups are calibrated on recorded times (A576): Methods, S1M, table of limits per chronic condition. Not covered: tissue with a changed clock shape, two tissues of one person.
+- DONE (2026-12-23): Figure 1D uses the current compass (`figures/fig1_organ_map.py`; r 0.936, amplitude r 0.957; the 0.925 and 0.869 noted here were of an older version). The registered test was scored with the first pipeline (0.945).
+- Out-of-window truth (registered, failed: 0.679 against 0.70): taken out of the paper by the user on 2026-12-23, because a phase fitted on deaths of half the clock is a poor reference (whole-day donors reach only 0.703). It stays in `results_preliminary.md` (A123c). The 111 donors of Figure 1D are part of the recorded whole-day map (legend); the check on other persons is S1J.
+- Phase differences between groups are calibrated on recorded times (A576): Methods, S1J, table of limits per chronic condition. Not covered: tissue with a changed clock shape, two tissues of one person.
 - Person volume passes the stress genes narrowly (0.714 against 0.692; 0.726 against 0.714 in 34 violent deaths).
 
 ## Bookkeeping

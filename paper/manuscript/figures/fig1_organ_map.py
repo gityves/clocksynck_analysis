@@ -1,4 +1,4 @@
-"""Organ phases read without times by the current compass, for Figure 1D and S1J: deaths at 08-18 h and the whole day (GTEx sudden deaths,
+"""Organ phases read without times by the current compass, for Figure 1D (other donors: project record only, not in the paper): deaths at 08-18 h and the whole day (GTEx sudden deaths,
 A475 C3 design, tissues with >= 20 donors), against the recorded-time maps of A123 (truth i, whole day) and A123c (truth iii, other donors).
 Writes data/fig1_compass_map.csv and data/fig1_compass_agreement.csv (tissue aggregates only).
 Intervals: 2000 bootstraps over tissues.      ../../common/run.sh paper/manuscript/figures/fig1_organ_map.py"""
