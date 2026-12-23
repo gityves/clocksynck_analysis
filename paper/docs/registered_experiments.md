@@ -19255,3 +19255,9 @@ Descriptive: 1 and 3 h; 129 pairs for H574.3; the pair of genes; how often a tru
 **Limits.** Two or more genes moving together are not covered. Group contrasts of organs (chronic disease) need their own validation, next entry.
 **Known before registering.** One smoke run (12 per cell), output not read.
 **Code.** `paper/exploratory/A574_one_gene_rule/scripts/a574.py`.
+
+**A572 post hoc diagnosis (2026-12-23, user: why do the fetal kidney and heart read "clock" when LR' and C found nothing?; written before it is run; `scripts/why_fetal.py`).** Same readings on all fetal units and six timed adult tissues.
+1. *Other genes:* 200 sets of 14 non-clock genes of matched abundance put in the clock genes' places, read by the full rule V3. No negative of A572 was made of ordinary co-varying genes. If sets read "clock" in > 0.08, V3 is not specific to clock genes and cannot stand alone; the unit's own T is placed among them.
+2. *Peak times:* T and the clock's likelihood against the same data with the reference peak times permuted over all genes, and within arms only.
+3. *What moves:* the fitted state (variance along its long and short axis, direction in hours, share of the genes' variance), each gene left out, LR' with its two p on the same samples.
+Reading: a weak clock keeps a T beyond gene sets and beyond permuted peak times and moves in two directions or along the clock's main axis; otherwise V3 accepted something else. No text changes before this.
