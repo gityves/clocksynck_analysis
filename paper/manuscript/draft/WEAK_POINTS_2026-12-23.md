@@ -14,6 +14,8 @@ per-figure details in `../figures/notes/figN.md`. Nothing here has changed the s
 - **Corrected test (A569):** with the offset measured on other genes and all 14 genes used, the reference clock is rejected in these cells (p 0.002) and separate arms fit better; it is kept in their
   fibroblasts, lung adenocarcinoma, stomach and the fetal adrenal, lung and liver. "A clock" is not supported in oesophageal cancer cells.
 - The shared-time gate accepts one arm of the clock too (0.99-1.00 of simulated data sets at the clock's strength; A569 Part B). Not corrected yet.
+- **Update (A572, A577; user):** these cells read "not a clock": one clock is rejected (tolerant p 0.005), and separate programmes are rejected too (p 0.025, 0.005), so their two gene groups are
+  linked, but not as the reference predicts. Wording: "clock genes that no longer follow the patient", no phase read.
 - **What the data do support:** the clock genes of these cells vary together between patients, and hardly with the patient's time.
 - **Suggested:** (a) the same test in further oesophageal cohorts (the interval misses "one-sided" by 0.008); (b) BMAL1 opposition as a
   condition of "clock-shaped" in the compass, calibrated first; (c) simulate quiet targets beside loud anchors.

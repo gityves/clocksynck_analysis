@@ -158,6 +158,24 @@ gene sets of the same compartment (Methods, \nameref{met:companions}) and recomp
 (reported beside, not used for the call). For a compartment without a detected pattern, the smallest clock the test
 detects at this design was reported (Methods, \nameref{met:detectionLimits}).
 
+\paragraph{One clock or separate programmes.} The peak times of the clock genes fall into two nearly opposite groups, and
+$\Lambda$ also rises when the genes of one group vary together without the other: in simulations it accepted 46 to 64\% of programmes that move one
+group only. A second condition, added after the main analyses, was therefore read in patterned compartments. The sample offset was
+measured on at least 200 other genes. Two covariance models were fitted by maximum likelihood, both with a factor common to all genes and
+independent noise per gene: one clock state on the reference plane, or two independent programmes, one for the genes that peak before 13~h and one for the
+others. With $T$ the difference of their log-likelihoods, a compartment was called \emph{clock} when $T > 0$ and $T$ exceeded, at $P < 0.05$, both data drawn from the
+fitted separate programmes and the observed data with the evening genes taken from other samples; \emph{not a clock} when $T \leq 0$ and
+$T$ was too low ($P < 0.05$) for clocks whose genes depart from the reference (peak times, SD 1.5~h; log amplitudes, SD 0.3), whether or not separate programmes were
+rejected as well; and \emph{not decided} otherwise. \emph{Not a clock} thus means that the genes do not follow the reference clock, not
+that the cells have no clock: cultured fibroblast lines, whose clocks are known to run, read so. Both conditions held in 38 of 39 GTEx tissues of
+sudden deaths whose genes follow the hour of death (not in the substantia nigra, whose phase in the organ map is therefore not interpreted) and in four of four timed sets
+of living tissue; planted programmes without a clock met them in at most 1.5\% of cases and other gene sets in 2.8\%. The condition is not
+sensitive: over simulated clocks of full and half strength it was met in 51\%. In donors with slow deaths, ventilated donors and organ donors after brain death, 38 of 41, 20 of 22 and 28 of 30
+tissues met both conditions; whole blood met them in no group. Baboon, sheep and mouse organs and the cell-type atlases were not
+read with the second condition. As a separate check (registered; not adopted as the test), the relation between the two groups of genes was tested alone: it
+was shown in 33 of the 39 tissues, in all 25 outside the brain and testis, and not in the testis and five brain areas (amygdala, hippocampus, hypothalamus,
+nucleus accumbens, substantia nigra).
+
 \paragraph{Dimension of the state.} A clock sampled across the day moves the state round the plane, whereas a single
 non-clock process moves it back and forth along one axis. We measured this with the improperness of the complex
 state\cite{picinbono1996secondorder}. For one clock-shaped compartment, with states centred within intercept group and
@@ -324,10 +342,11 @@ while the one-sided 95\% lower limit of its volume ratio to the anchors, $\sqrt{
 \overline{\mathrm{volume}}_{\mathrm{anchors}}}$, exceeded 0.25: it tracks the host with a pattern the waveform does not
 describe, so its coupling may be under-read.
 
-\paragraph{Detached compartments.} A non-anchor compartment was called \emph{detached}, a clock of its own without a
+\paragraph{Detached compartments.} A non-anchor compartment was called \emph{detached}, a coherent state of its own without a
 consistent offset from the host, when all of the following held: its stage-1 pattern was clock-shaped (Benjamini--Hochberg
 $q < 0.05$) and exceeded the companion gene sets; the 95\% bootstrap upper limit of its coupling was below 0.30; and it
-was not shape-limited. A one-axis regulator of the clock genes cannot be told from a detached clock by this rule.
+was not shape-limited. The label concerns coupling: whether the state is one clock is read by the second condition of stage 1
+(Methods, \nameref{met:pattern}), which the one case found, oesophageal cancer cells, did not meet.
 
 \paragraph{Contamination.} For a non-anchor that shares the host's time, we bounded the share of its counts that could
 come from the same donor's other compartments (ambient RNA, doublets, mislabelled cells), using genes it does not

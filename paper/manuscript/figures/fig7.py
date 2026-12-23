@@ -73,7 +73,7 @@ def rings_grid(axs):
                 x, y = pf.on_clock(hh, r)
                 axs[0, 0].annotate(text, (x, y), xytext=xy, ha="center", va="center", fontsize=pf.small(), annotation_clip=False,
                                    arrowprops=dict(arrowstyle="-", color=INK, lw=0.6, shrinkA=0, shrinkB=0), zorder=9)
-        axs[i, 0].text(-1.25, 0, ("own clock", "patient's time")[i], rotation=90, ha="center", va="center")
+        axs[i, 0].text(-1.25, 0, ("own genes", "patient's time")[i], rotation=90, ha="center", va="center")
 
 
 def class_map(ax):

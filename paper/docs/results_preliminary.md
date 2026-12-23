@@ -15371,3 +15371,14 @@ One-sided 5 %, 200 cohorts per row (corrected: 100). Admissible (<= 0.08, correc
 - Same situation (T <= 0, p_tol < 0.05, both separate-arm nulls rejected) in 3 of the 7 units labelled "not a clock": this one, the **oesophageal cancer cells** (T -3.1, p_rival 0.025, p_shuffle 0.005) and the cancer lines (T -11.3, 0.005, 0.005). For these "separate arms" is not shown; "neither model fits" is.
 - Proposed, not applied: "not a clock" only if separate arms are not rejected; otherwise "not decided". No phase reading changes, "clock" is untouched.
 <!-- src: paper/exploratory/A572_tolerant_arms/output/{units,why_paad}.csv; scripts/why_paad.py (jackknife, repeats and gene correlations printed) -->
+
+## A577 descriptive follow-up (2026-12-23): both pattern conditions (LR', then the arms test) in the GTEx donor groups whose organ order is reported
+| group | tissues read (>= 25 donors) | clock | not |
+|---|---|---|---|
+| sudden deaths | 44 | 42 | substantia nigra (not a clock), blood (no pattern) |
+| organ donors after brain death | 30 | 28 | breast (not a clock, although r_cross 0.28), blood |
+| ventilated | 22 | 20 | testis, blood (no pattern) |
+| slow deaths (Hardy 3-4) | 41 | 38 | cerebellar hemisphere (not decided), testis (not a clock), blood |
+
+The new order after brain death was already shown to hold without blood and whichever tissue is left out (A564). Not read: baboon, sheep, mouse, cell-type atlases.
+<!-- src: paper/exploratory/A577_between_groups/output/groups.csv -->

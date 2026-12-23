@@ -19,7 +19,7 @@
 The temporal organisation of organ clocks is thought to be altered in human disease. However, whether and how these
 clocks become desynchronised within individuals remains unknown. We developed an approach to measure the coupling,
 strength and phase of the clocks within one person, from organs to cell types, that works with samples taken during
-hospital hours. In health, organs share one ordered body time, whose clock pattern is present before birth in the adrenal cortex and lung. In four mammals, louder organs follow it more closely, as expected if systemic cues
+hospital hours. In health, organs share one ordered body time, whose clock pattern is present before birth in the adrenal and lung. In four mammals, louder organs follow it more closely, as expected if systemic cues
 drive damped tissue oscillators. Disease could then desynchronise organs systemically, by altering cues that organs
 rely on to different degrees, or locally. We find that diabetes, obesity and ageing, often proposed to desynchronise
 organs, leave synchrony intact, as do four other chronic conditions and inflammatory bowel disease, while intensive
@@ -56,8 +56,11 @@ For each donor and compartment (a tissue or a cell type), the counts of 14 clock
 a fixed human reference waveform. The compartments that carry the body's time (stromal and vascular cells outside the
 central nervous system, glia within it) define a host state per donor. Each compartment then has four readouts: its
 \emph{volume} (how strongly it expresses the host state), its \emph{coupling} to it, its \emph{phase} offset and its own
-noise. A compartment whose clock genes do not covary between donors in the phase relations of a clock is reported as
-unpatterned, and a failed test is reported as uninformative, never as a loss of coupling. Every claim is compared with
+noise. A phase is read only if two conditions hold: the clock genes vary together between donors with the peak times of the reference, and one
+clock explains this better than separate morning and evening programmes, because genes that peak together can covary for reasons
+other than a clock. A compartment that fails the first condition is reported as unpatterned. For the second, ``not a clock'' means that the data
+contradict the reference clock, not that the cells have none, and ``not decided'' that they cannot choose (Methods). A failed test is
+reported as uninformative, never as a loss of coupling. Every claim is compared with
 two families of non-clock gene sets read in the same way, one matched on expression and one responsive to stress and
 glucocorticoids, because donors share many states besides time (Figure~\ref{fig1}).
 
@@ -111,7 +114,8 @@ laboratory, sat in the cortex rather than the medulla, and was not explained by 
 single slow developmental factor was excluded, but the shape of the fetal states does not by itself show a daily turn. In
 the blind glands and the cortex \textit{BMAL1} ran opposite to the morning clock genes, as in adult adrenals; in the pooled earlier
 cohorts it did not, except in one laboratory (post hoc split). The lung carried the pattern with the same opposition. The liver
-carried it less certainly, depending on the statistic and on the removal of cell composition. Heart and kidney did not, at designs that would have detected a clock of half
+carried it less certainly, depending on the statistic and on the removal of cell composition. One clock explained the pattern better than separate
+morning and evening programmes in the blind glands and the lung; in the cortex alone, the pooled earlier glands and the liver this was not decided. Heart and kidney did not, at designs that would have detected a clock of half
 (heart) or three quarters (kidney) of the adult size, and that detect it after birth (Figure~\ref{figS4}). As the fetal adrenal clock cycles
 in rats, a clock already at work before birth is the best explanation of the adrenal pattern; its period, and how far it
 depends on the mother, remain open. In the placenta at delivery, neither the mother's nor the fetus's cell
@@ -165,12 +169,13 @@ six). This
 loss was larger than that of stress genes, but was not shown to be specific to the clock's phase relations. Cancers
 differed. Pancreatic cancer cells still shared the patient's time, at low coupling (0.17, against 0.77 in their fibroblasts). Colorectal, breast and ovarian cancer cells carried no readable
 clock, although normal colonic epithelium next to the tumour did. In oesophageal cancer (squamous tumours mostly) the clock
-genes of the cancer cells varied together between patients but not with the patient's time.
+genes of the cancer cells no longer followed the patient: they varied together between patients, but not with the patient's time.
 
 Whether such cells keep a clock of their own is not settled. In a clock \textit{BMAL1} runs opposite to the morning genes. It
 did in tumour fibroblasts of all cancers pooled, and in the cancer cells of lung adenocarcinoma and pancreatic cancer, but this was not shown
-in oesophageal cancer cells ($r=0.06$, 90\,\% $-0.11$ to $0.23$, against $-0.42$ in their fibroblasts), where the morning genes
-may vary together without the rest of the clock. The opposition can also be missing where a clock runs (post hoc checks): in sudden deaths
+in oesophageal cancer cells ($r=0.06$, 90\,\% $-0.11$ to $0.23$, against $-0.42$ in their fibroblasts), and the
+second condition, added after these readings, was not met there: their genes vary together, but not as the reference clock predicts, so we read no phase. It was met
+in the cancer cells of lung adenocarcinoma and not decided in pancreatic cancer, whose shared time is therefore a statement about coupling only. The opposition can also be missing where a clock runs (post hoc checks): in sudden deaths
 it fades around 20~h, near the crest of \textit{BMAL1}, and cultured fibroblast lines, whose clocks are known to run, do not show it, as expected if
 handling synchronised them and they were harvested near that crest. In the oesophageal cancer cells, however, \textit{BMAL1} varied as much as in the fibroblasts of the same tumours (post hoc). In published reporter recordings 13 of 28
 tumour lines are rhythmic and nine more weakly so; snapshots cannot tell whether they do in patients.

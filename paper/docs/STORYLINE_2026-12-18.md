@@ -61,8 +61,13 @@
 - **Persons' clock volume**: shown in human sudden deaths and, on 14 genes, in healthy sheep killed quickly (A385b); not seen in living women (A366, A368). The
   text now says so (§2, Discussion).
 - **Brain disease**: read with the compass (A565, A566, A568); no loss of coupling holds up (Limits).
-- **Oesophageal cancer** (user): "a detached clock" becomes "a clock no longer in step with the patient" in the summaries, titles and Discussion. BMAL1 is not shown to run
-  opposite to the morning genes there (A567). "Detached" stays as the compass class (§7).
+- **When a phase is read** (user; A572, A575, A577): two conditions. (1) The clock genes vary together with the reference peak times (LR'). (2) One clock explains
+  this better than separate morning and evening programmes (arms test). Labels: "clock" (both hold), "not a clock" (the data contradict the reference clock, whether or not
+  separate programmes are rejected too; not that the cells have no clock), "not decided". No phase is read outside "clock".
+- **Oesophageal cancer** (user): "a detached clock" becomes "clock genes that no longer follow the patient". Its cancer cells read "not a clock": their genes vary
+  together, but not as the reference predicts. "Detached" stays as the compass class, about coupling only (§7).
+- **Fetal liver**: pattern (condition 1) only, condition 2 not decided; out of the summary, as in the draft. The adrenal cortex alone and the pooled earlier adrenals are "not decided" too:
+  the summary says "adrenal and lung".
 
 ---
 
@@ -73,23 +78,22 @@
 **Summary** (187 words; cancer sentence after A524 / A525, psoriasis after Q45, fetal liver after A516, 2026-12-19). The temporal organisation of organ clocks is thought to be altered in human disease. However,
 whether and how these clocks become desynchronised within individuals remains unknown. We developed an approach to
 measure internal circadian synchrony from post-mortem and surgical samples taken in hospital hours. In health, organs
-share one ordered body time, whose clock pattern is present before birth in the adrenal cortex, lung and liver. In four
+share one ordered body time, whose clock pattern is present before birth in the adrenal and lung. In four
 mammals, louder organs follow it more closely, as expected if systemic cues drive damped tissue oscillators. Disease
 could then desynchronise organs systemically, by altering cues that organs rely on to different degrees, or locally.
 We find that diabetes, ageing and inflammatory bowel disease, often proposed to desynchronise organ clocks, leave
 synchrony intact, while intensive care and, in sudden deaths, chronic obstructive pulmonary disease quiet clocks across
 the body without reordering them. Instead, desynchrony is local:
-psoriatic lesions run about 1.5 h late, more than atopic lesions, and cancer cells loosen the link to the patient that their stroma keeps, up
-to a clock no longer in step with the patient in oesophageal cancer. Only brain death reorders the organs.
+psoriatic lesions run about 1.5 h late, more than atopic lesions, and cancer cells loosen the link to the patient that their stroma keeps. Only brain death reorders the organs.
 
-**Proposed summary, 2026-12-22** (192 words with the oesophageal wording of 2026-12-23; linked style chosen by the user over the 146-word version, length accepted; Cell asks for at most 150). The temporal organisation of organ clocks is thought to be altered in human disease. However, whether and how these clocks become
+**Proposed summary, 2026-12-22** (linked style chosen by the user over the 146-word version, length accepted; Cell asks for at most 150). The temporal organisation of organ clocks is thought to be altered in human disease. However, whether and how these clocks become
 desynchronised within individuals remains unknown. We developed an approach to measure the coupling, strength and phase of the clocks within one
 person, from organs to cell types, that works with samples taken during hospital hours. In health, organs share one ordered body time, whose clock pattern is present
-before birth in the adrenal cortex, lung and liver. In four mammals, louder organs follow it more closely, as expected if systemic cues drive damped tissue
+before birth in the adrenal and lung. In four mammals, louder organs follow it more closely, as expected if systemic cues drive damped tissue
 oscillators. Disease could then desynchronise organs systemically, by altering cues that organs rely on to different degrees, or locally. We find that
 diabetes, obesity and ageing, often proposed to desynchronise organs, leave synchrony intact, as do four other chronic conditions and inflammatory bowel
 disease, while intensive care quiets organ clocks without reordering them. Instead, desynchrony is local: psoriatic lesions run late, and cancer
-cells loosen the link to the patient that their stroma keeps, up to a clock no longer in step with the patient in oesophageal cancer. (The draft, `paper/manuscript/draft/main.tex`, holds the current wording.) Only brain death reorders the organs.
+cells loosen the link to the patient that their stroma keeps. (The draft, `paper/manuscript/draft/main.tex`, holds the current wording.) Only brain death reorders the organs.
 
 **The six (user, 2026-12-22):** type 2 diabetes, obesity, hypertension, ischaemic heart disease, COPD, smoking (A233, A380; coupling and phase). Depression is
 left out of the count: fewest cases (62), mostly ventilated donors; it stays in the forest plot with its limits.
@@ -147,12 +151,12 @@ T2D (untimed only) and the other conditions (not decided) are not named.
   - Obesity leaves coupling unchanged across the body (within +-0.15; A546); its skeletal muscle alone couples less (D).
   - The designs are mostly post-mortem or hospital-hours.
 - **"Detached"** means four things together:
-  - the clock genes covary between patients in the clock's pattern;
+  - the clock genes covary between patients in the clock's pattern (condition 1 only);
   - they beat the gene sets;
   - the coupling upper bound is below 0.30;
   - the shape is not limiting (A507, A509).
 
-  It is the name of a compass class, for §7, tables and figures. Summaries and titles say "a clock no longer in step with the patient" (user, 2026-12-23).
+  It is the name of a compass class, for §7, tables and figures. The text says "clock genes that no longer follow the patient" (user, 2026-12-23); the class does not say that a clock runs.
 
   It is called in one cancer on purified cancer cells: oesophageal (A513), the one cancer whose deficit against its
   fibroblasts is also clock-specific (A524). Gastric cancer, detached on loose labels (A478 E3; p53b under LR', A510),
@@ -177,10 +181,10 @@ T2D (untimed only) and the other conditions (not decided) are not named.
 | 1 | Reading each tissue against the person's own clock measures internal synchrony, even in hospital-hours samples | the reading itself | 1 |
 | 2 | Organs and their structural cells share one ordered body time at different volumes; individuals differ in volume (human sudden deaths, sheep) | reference on every axis; lymphocytes unpatterned | 2 |
 | 3 | Louder organs follow body time more closely; organs behave as damped oscillators driven by systemic cues, so disease could desynchronise them systemically (a changed cue, organs shifting by their reliance on it) or locally | coupling, volume; quieter and shifted as positive controls | 3 |
-| 4 | Before birth the adrenal cortex, lung and liver carry the clock's pattern; the heart and kidney do not | unpatterned to patterned | 4 |
+| 4 | Before birth the adrenal and lung, and less certainly the liver, carry the clock's pattern; the heart and kidney do not | unpatterned to patterned | 4 |
 | 5 | Systemic disease and inflamed gut keep internal synchrony; psoriatic lesions break it locally; only brain death reorders the organs | steady, quieter (in order), shifted, reordered | 5 |
 | 6 | The tumour as a whole keeps the patient's time: bulk pairing, stroma in phase at lower volume, a weaker glucocorticoid signal across the tumour bed | steady phase, quieter | 6 |
-| 7 | Within tumours synchrony breaks locally: cancer cells loosen the link to the patient that their stroma keeps, up to a clock no longer in step with the patient in oesophageal cancer | looser than stroma (not shown clock-specific); coupled, detached, unpatterned | 7 |
+| 7 | Within tumours synchrony breaks locally: cancer cells loosen the link to the patient that their stroma keeps | looser than stroma (not shown clock-specific); coupled, detached, unpatterned | 7 |
 
 ## The compass: one reading for every context
 
@@ -189,7 +193,7 @@ the answer pattern, not a separate test. Manifestations are neither stages of a 
 
 | stage | question | readout | when it fails |
 |---|---|---|---|
-| 1. Pattern | Do a compartment's clock genes covary between persons in the clock's phase relations? | LR' (offset-corrected likelihood ratio with both nulls; A501, A510; signed C before); core loop beside it; matched and responsive gene sets; shape iota (a turn, i.e. a clock, against a line) | "Unpatterned": no clock to read, nothing further is read |
+| 1. Pattern | Do a compartment's clock genes covary between persons in the clock's phase relations? | LR' (offset-corrected likelihood ratio with both nulls; A501, A510; signed C before); core loop beside it; matched and responsive gene sets; shape iota (a turn, i.e. a clock, against a line). Second condition: one clock against separate morning and evening programmes (A572) | "Unpatterned": nothing further is read. "Not a clock" or "not decided": no phase is read |
 | 2. Shared time | Do a person's compartments share a clock state? | model-free gate (pairing and acrophase) on the anchors: stromal-vascular cells outside the CNS, microglia and glia in the CNS (A17) | Uninformative, never "decoupled" |
 | 3. Reading | How loudly, how closely and at which phase does each compartment follow the host? | volume, phase, coupling, own noise; detached rule; shape-limited flag (A507, A509) | Per-compartment word such as "undecided" |
 | 4. Contrast | Does a condition change any of these? | label permutations, fit-free gene-set families (K11, A476), TOST equivalence for "steady", common host spread d*, arrangement D_rho, paired core-loop attribution | "Not detected" with a detection limit, or "undecided" |
@@ -613,7 +617,7 @@ text says (user, 2026-12-22): "The fetal adrenal carries the clock's pattern fro
 genes alone, and its states turn rather than move along one line. As the fetal adrenal clock is known to cycle in rats, this is best explained by a clock
 already at work before birth. Its period, and how far it depends on the mother, remain open." Limits beside it: the rat work is close to birth, the blind
 samples are from weeks 7 to 11; hormones acting on the clock genes stay the alternative; the core loop keeps the pattern (A328) but not a measurable size
-(A535). Lung and liver: "pattern" only. The delay between pre-mRNA and mRNA is quoted as compatible with a daily rhythm and too imprecise for a period
+(A535). Lung and liver: "pattern" only (condition 2: lung clock, liver not decided; A572). The delay between pre-mRNA and mRNA is quoted as compatible with a daily rhythm and too imprecise for a period
 (0.90 h, -0.78 to 2.86, 14 genes; core loop 0.04 h, -1.10 to 0.98; liver 0.60 h, -0.11 to 1.08; A328b), all three in S4.
 
 **What we show.**
@@ -1158,7 +1162,7 @@ phase at lower volume in a bed with a weaker glucocorticoid signal.** Size: full
 
 The lung de-duplication erratum is already applied: post-erratum A441 and A447 values are used throughout.
 
-### 7. Within tumours synchrony breaks locally: cancer cells loosen the link to the patient that their stroma keeps, up to a clock no longer in step with the patient in oesophageal cancer
+### 7. Within tumours synchrony breaks locally: cancer cells loosen the link to the patient that their stroma keeps
 
 **What we show.**
 
@@ -1188,14 +1192,19 @@ The lung de-duplication erratum is already applied: post-erratum A441 and A447 v
 - **Range.** From lung adenocarcinoma (-0.072, z -0.73) to ovary (-0.659), breast (-0.658) and colorectal (-0.800).
 
 *Per cancer, the registered classes* (A513: purified cancer cells, LR', Table 7.1):
-- **Detached.** Oesophageal cancer cells are clock-shaped (BH q 0.0035) and beyond both gene-set families, with
+- **Detached.** Oesophageal cancer cells pass the first pattern condition (BH q 0.0035) and beyond both gene-set families, with
   coupling 0.048 (upper 0.256) against anchors at 0.585. Their deficit against fibroblasts is the one beyond both
   families (A524 H524.3). The single-cell patients come mostly from a squamous cohort (GSE160269), so this is an
   oesophageal squamous result (A525).
   - **Limit (A567).** BMAL1 is not shown to run opposite to the morning genes in these cells (r +0.06, 90 % -0.11 to 0.23), as it does in their fibroblasts
     (-0.42): not decided. The pattern test also accepts a programme that moves the morning genes alone. What is shown is that the clock genes vary
     together between patients and hardly with the patient's time, not that a complete clock runs.
-- **Coupled.** Pancreatic cancer cells share the patient's time beyond the gene sets (c 0.171, upper 0.469).
+  - **Second condition (A572).** "Not a clock": one clock is rejected (p 0.005, clocks off the reference allowed), and so are separate programmes (p 0.025 and 0.005). The two gene groups
+    are linked, but not as the reference predicts. No phase is read.
+- **Second condition in the other cancer cells** (A572, descriptive). Clock: lung adenocarcinoma, mixed lung, kidney, stomach (one group hardly predicts the other, r 0.01: no claim rests on it). Not decided:
+  pancreas. Not a clock: thyroid, prostate (16 and 18 samples). Tumour fibroblasts: clock in all ten cancers. Tumour endothelium: clock except stomach and pancreas; the pancreatic one
+  (26 patients) changes when PER2 or ARNTL is left out, so no claim rests on it.
+- **Coupled.** Pancreatic cancer cells share the patient's time beyond the gene sets (c 0.171, upper 0.469). Whether their pattern is one clock is not decided, so this is about coupling only.
 - **Unresolved.**
   - Gastric cancer cells: coupling 0.097, upper bound 0.321, just above the 0.30 threshold. On loose labels the compass
     called them detached (A478 E3; p53b under LR', A510).
@@ -1285,7 +1294,7 @@ The lung de-duplication erratum is already applied: post-erratum A441 and A447 v
 - "Detached" is the one manifestation seen only in cancer cells.
 - The general disengagement (A453) mirrors the lymphocytes:
   - lymphocytes share the person's systemic programmes but carry no readable clock (§2);
-  - cancer cells keep a coherent clock but drop the shared state.
+  - cancer cells keep coherent clock genes but drop the shared state.
 
 **Table 7.1. Cancer cells per cancer type** (14 genes). Column sources:
 - n: cancer-cell pseudobulks, and purified (A423 epi_high) patients.
@@ -1360,7 +1369,7 @@ Notes on Table 7.1:
 | A498 (and post hoc E2, E3) | gene-level follower screen | BMAL1 targets and healthy phases PASS; the raw list is dominated by a patient-level axis (PC1-3); the one-phase cluster is leakage (E); PI Q24 open | R / E | S7 |
 
 **Figure 7. Within tumours synchrony breaks locally: cancer cells loosen the link to the patient that their stroma
-keeps, up to a clock no longer in step with the patient in oesophageal cancer; some carry none.**
+keeps, and some carry no readable clock.**
 Size: full A4, 7 panels.
 - a. Scatterplot. Per cancer, cancer-cell coherence C (x, with the gene-set q95) against purified coupling c (y, 90 %
   intervals).
@@ -1486,7 +1495,7 @@ places health, development and disease on the same few axes:
   - Psoriatic lesions run behind the patient's uninvolved skin (1.5 h; 1.0 h without NR1D1), more than atopic lesions. This holds in nine of nine series, in
     held-out series and in a blind cohort, unlike atopic and other chronic lesions.
   - Cancer cells share less with the patient than the stroma beside them, in every cancer read; in oesophageal cancer
-    their clock is no longer in step with the patient.
+    their clock genes no longer follow the patient.
 - **A new order after brain death.** Brain-dead donors' organs share a clock of unchanged volume in an order of its own. It was first seen
   post hoc and has been re-tested in registered amendments since (A317). The compass calls it too, with a test that allows for clocks of
   different strength (p 0.002, 0.008 after correction; A564, post hoc).
@@ -1507,7 +1516,7 @@ places health, development and disease on the same few axes:
   the loss is specific to the clock is undecided.
 - **Cancer by cancer**, the compass separates behaviours that pooling hides:
   - pancreatic cancer cells keep the patient's time, and lung adenocarcinoma ones lose the least (E);
-  - oesophageal squamous cancer cells keep coherent clock genes that are no longer in step with it;
+  - oesophageal squamous cancer cells have clock genes that vary together but no longer follow it, and not as the reference clock predicts;
   - colorectal, breast and ovarian cancer cells carry no readable clock, although colorectal adjacent epithelium does.
 
 **Why desynchrony is local.** In health, organs behave as damped oscillators driven by systemic cues, differing in how
@@ -1560,7 +1569,7 @@ set such an order (Results, A319); whether one does so in these donors is unknow
     The data do not decide between them.
   - Responsiveness to glucocorticoids does not itself set coupling (A436).
 - **Chronotherapy** assumes that tumours keep the patient's time. Bulk tissue and stroma do. Cancer cells keep it less than
-  their stroma everywhere; in oesophageal cancer their clock is no longer in step with it, and in colorectal cancer they carry no
+  their stroma everywhere; in oesophageal cancer their clock genes no longer follow it, and in colorectal cancer they carry no
   readable clock (which is not shown to be uncoupling). Timing treatment by the body's clock may therefore reach the
   stroma everywhere but the cancer cells only where they are coupled. This hypothesis follows from
   the per-cancer reading. No clock readout predicted outcome (A191-A198).
