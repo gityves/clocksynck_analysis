@@ -17,7 +17,7 @@ per-figure details in `../figures/notes/figN.md`. Nothing here has changed the s
 
 ## 2. The clock that runs in cancer cells (PI question 4)
 - The pattern shared by 1,170 cancer lines has BMAL1 running with the morning genes (+0.12, 0.09 to 0.15), and so do fibroblast lines.
-  Lines do not support a running clock, nor argue against one (unsynchronised cultures). The pre-mRNA lead of the lines (0.61 h) lies
+  Lines do not support a running clock, nor argue against one: cultures synchronised by handling and harvested near BMAL1's flat crest would look like the fibroblast lines (A567 post hoc; BMAL1 is not flat in the cancer lines). The pre-mRNA lead of the lines (0.61 h) lies
   inside the range of matched gene sets (S7I).
 - **Lead worth a registered test:** the two cancers whose cancer cells do show the opposition (lung adenocarcinoma, pancreas) are the two
   whose cancer cells share the patient's time. If it holds in new cohorts, "cancer cells that keep the clock's structure keep the

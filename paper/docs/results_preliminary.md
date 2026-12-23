@@ -15035,11 +15035,22 @@ r_B = mean correlation of ARNTL with NR1D1, DBP, PER3, TEF and CIART between sam
 | GTEx whole blood, all hours | 212 | -0.21 (-0.27 to -0.15); without the offset +0.40 | opposite |
 - **Oesophagus.** An antiphase stronger than -0.11, a quarter of the fibroblasts', is excluded (one-sided 95 %). Not a matter of counts: ARNTL has a median of 72 counts in the cancer cells and 38 in the fibroblasts. By the registered reading the text may not yet be changed to "one-sided", but "a clock of their own" has no support from BMAL1 there.
 - **Why the pattern test does not see it (simulation, post hoc, E).** A factor that moves only the eight morning genes, with no clock, is called clock-shaped by LR' in 0.94-1.00 of data sets at the clock's own size and 0.40-0.60 at half of it (n 32, 65); a clock 0.98-1.00, gene noise 0.02-0.04. r_B is 0.00 for the one-sided factor and -0.21 to -0.47 for the clock. The gene-set families do not replace this check: random genes are not co-regulated as PER, DBP and TEF are.
-- **Cell lines.** The pattern shared by lines (A529) is not a clock's phase relation, in fibroblast lines neither, whose clocks run: unsynchronised cultures have no common phase. A529 cannot be used as evidence that the cancer cells' clock runs.
+- **Cell lines.** The pattern shared by lines (A529) is not a clock's phase relation, in fibroblast lines neither, whose clocks run: (corrected 2026-12-23: "unsynchronised cultures" was the wrong reason, see the post hoc check below). A529 cannot be used as evidence that the cancer cells' clock runs.
 - **Fetal adrenal (post hoc split).** Schroder's laboratory -0.28 (-0.41 to -0.12, n 13); pooled cohorts before 12 weeks +0.09 (-0.11 to 0.27), after +0.14 (-0.01 to 0.33). The blind and the independent series carry the two-sided pattern, the pooled open cohorts do not show it.
 - **Lead (E, seen data).** The two cancers whose cancer cells have BMAL1 opposite (LUAD, PAAD) are the two whose cancer cells share the patient's time (A513). Whether coupling to the patient goes with a two-sided clock across cancers is a test for new cohorts.
 - **For the user / PI:** wording of the oesophageal claim ("detached clock"), PI question 4 (a running clock in cancer cells), and r_B as a further condition of "clock-shaped" in compass.
-<!-- src: paper/exploratory/A567_two_sided_pattern/output/{units,pooled,one_sided_simulation,adrenal_cohorts_posthoc}.csv; logs results/logs/a567.log -->
+- **Post hoc check, hours and a flat BMAL1 (2026-12-23, user's remark; E; `time_of_day.py` noted before it was run; `harvest_phase.py` and `axis_without_bmal1.py` added after, not noted beforehand).**
+  - *Hours, GTEx sudden deaths.* r_B is -0.42 to -0.56 in every 4 h window centred from 06 to 16 h, and fades in the evening: -0.32 at 18 h, **-0.13 (-0.22 to -0.04) at 20 h**, where
+    BMAL1 varies half as much between donors (SD 0.28 against 0.56-0.64). By the rule written before, that one window can hide the opposition; no 6 h window can (weakest -0.19, -0.26 to -0.11).
+    Windows at 22-04 h have too few tissues.
+  - *Cultured fibroblast lines.* A dish of unsynchronised cells averages to a flat clock, so a running clock shows in bulk only if handling synchronised the cells. Lines harvested at a similar
+    time after it share a phase and differ in synchrony; r_B then depends on that phase. Their BMAL1 varies little (SD 0.29, as in the evening window of GTEx). Their axis read without BMAL1 is
+    6.1 h or, equally, 18.1 h (interval -2.2 to +4.5 h); the second is next to BMAL1's flat hours. So r_B of +0.13 (-0.05 to 0.30) fits synchronised lines harvested with BMAL1 near its crest. Not
+    shown: stable differences between lines would also give a signal without synchrony, and the time since the last medium change is not recorded.
+  - *Cancer lines.* BMAL1 is not flat (SD 0.70), so this does not explain their +0.12.
+  - *Oesophageal cancer cells.* BMAL1 is neither flat nor near zero: SD beyond counting 0.51 against 0.50 in their fibroblasts, median 72 counts, none below 5; r_B 0.07 with counting noise removed. It
+    varies, but not with the morning genes, while the fibroblasts sampled at the same hours show -0.42. Their own phase, if it left the patient's, is unknown. The call stays "not decided".
+<!-- src: paper/exploratory/A567_two_sided_pattern/output/{units,pooled,one_sided_simulation,adrenal_cohorts_posthoc,time_of_day_windows,bmal1_variation,harvest_phase,lines_axis,axis_without_bmal1}.csv; logs results/logs/{a567,time_of_day,axis_without_bmal1}.log -->
 
 ## A564 (scored 2026-12-23; 1,200 simulated cohorts, 1 h 56 min): the order test against a third group must keep the strength of each group's clocks in its null; label permutation is not admissible, nor is the reliability correction; brain death holds under the admissible rule (post hoc, E)
 | second arm | label permutation (raw) | divided by reliabilities (compass until now) | **strength kept** |
