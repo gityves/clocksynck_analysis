@@ -25,6 +25,10 @@ def caption(path):
     title = re.sub(r"^Figure S?\d+[a-z]?[.:]?\s*", "", title.lstrip("# ").replace("**", "").strip())
     body = re.sub(r"\s*\((?:[AHVE]\d+[a-z]?(?:\.\d+)?|and|with|[,;/ ])+\)", "", body)  # internal test numbers stay in the md
     body = re.sub(r"\s*\[A\d+[^\]]*\]", "", body)
+    number = r"A\d{2,3}[a-z]?(?: (?:P\d|E\d|B\d|part \d))?"
+    body = re.sub(rf"[;,] {number}(?:(?:,| and) {number})*(?=[);:])", "", body)  # "(..., descriptive; A332)"
+    body = re.sub(rf"; {number}; ", "; ", body)
+    body = body.replace(" on A201 and A257 with", " on the two experiments with").replace("; the registered test is A317", "; an earlier registered test used exchanged labels")
     body = re.sub(r"\((?:[AH]\d+[a-z]?(?:\.\d+)?(?: part \d| [PB]\d)?[,;:]? ?)+", "(", body).replace("()", "")
     body = re.sub(r"\*\*(.+?)\*\*", r"BOLD<\1>", body.strip())
     body = tex(" ".join(line.strip().lstrip("-").strip() for line in body.splitlines() if line.strip()))
