@@ -24,6 +24,7 @@ def caption(path):
     title, _, body = text.partition("\n")
     title = re.sub(r"^Figure S?\d+[a-z]?[.:]?\s*", "", title.lstrip("# ").replace("**", "").strip())
     body = re.sub(r"\s*\((?:[AHVE]\d+[a-z]?(?:\.\d+)?|and|with|[,;/ ])+\)", "", body)  # internal test numbers stay in the md
+    body = re.sub(r"\s*\[A\d+[^\]]*\]", "", body)
     body = re.sub(r"\((?:[AH]\d+[a-z]?(?:\.\d+)?(?: part \d| [PB]\d)?[,;:]? ?)+", "(", body).replace("()", "")
     body = re.sub(r"\*\*(.+?)\*\*", r"BOLD<\1>", body.strip())
     body = tex(" ".join(line.strip().lstrip("-").strip() for line in body.splitlines() if line.strip()))
