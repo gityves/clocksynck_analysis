@@ -50,13 +50,13 @@ per-figure details in `../figures/notes/figN.md`. Nothing here has changed the s
 - The registered p (0.0045, A317) permutes labels. In simulation that rejects in 58-95 % of cohorts when one group's clocks are only quieter (A564).
 - With a null that keeps the strength of the clocks: p 0.001-0.002, 0.0005 without blood, at most 0.011 without any one tissue, z 3.9 against gene-set
   95th percentiles of 1.1 and 1.3. Post hoc: the paper should name both.
-- The whole compass run now says it: "reordered against fast" (p 0.002, 0.008 after correction). The storyline still says that compass "does not show it on its own (p 0.139)".
+- The whole compass run now says it: "reordered against fast" (p 0.002, 0.008 after correction). The storyline says so too since 2026-12-23.
 - The between-arm order test of the compass also permutes labels and has not been simulated with arms of unequal strength.
 
 ## 6c. A person's clock volume (Figure 2F-G) is only shown after sudden death
 - In 680 living women the volume that fat and skin share is not beyond matched genes at the same phase, and what they share at any phase is no more than the shared hour of the
-  biopsy gives (A366, A368, both registered tests fail). A volume as large as in the deaths is excluded, one under half that size is not. The draft now says so; the storyline has it
-  only in a table. Either say "in sudden deaths" in the main text or find living pairs with a known hour.
+  biopsy gives (A366, A368, both registered tests fail). A volume as large as in the deaths is excluded, one under half that size is not. The draft and the storyline
+  now say so. Living pairs with a known hour would be needed to go further.
 
 ## 6d. Brain disease (Discussion)
 - Rerun with compass (A565): no contrast holds. The one lead, less coupling in bipolar disorder (HBCC, p 0.003), was the bank's own controls: against a second bank's

@@ -55,6 +55,11 @@
   pre-mRNA (§2).
 - **Added from 2026-12-20 / 21**: A529, A531, A535, A541-A543, A545, A546.
 
+**Changes of 2026-12-23** (three passages brought up to date, at the user's request).
+- **Brain death**: the compass now calls the new order itself (A564); the earlier p of 0.139 came from a correction that simulation rejects (§5).
+- **Persons' clock volume**: shown in sudden deaths, not in living women (A366, A368); the text now says so (§2, Discussion).
+- **Brain disease**: read with the compass (A565, A566, A568); no loss of coupling holds up (Limits).
+
 ---
 
 ## Abstract
@@ -153,7 +158,8 @@ T2D (untimed only) and the other conditions (not decided) are not named.
   lost" without "or the illness": the two come together. For COPD and the tumour stroma the cause stays open.
 - **"Change neither detectably".** These are equivalence statements at stated limits.
 - **Brain death.** State first that the donors share a new order of organs (A317, registered; label p 0.0045 with a baseline
-  of its own per group, A558). The compass gives the same estimate but does not show it alone (p 0.139, descriptive). The first sight of it was post hoc (A132b, E), and the text says so. Stretching or compression of pair phases is
+  of its own per group, A558). The compass calls it too ("reordered against fast", p 0.002, 0.008 after Holm; A564, post hoc). The label p assumes
+  that both groups' clocks are equally strong, so it is not quoted without the A564 test, which does not. The first sight of it was post hoc (A132b, E), and the text says so. Stretching or compression of pair phases is
   described, never tested.
 - **Lung adenocarcinoma.** Its coupled cancer cells are E: the subgroup was chosen after seeing the per-cancer values,
   and the registered pooled pass (A423 H423.2) was dropped under the gene-noise model (A463c).
@@ -163,7 +169,7 @@ T2D (untimed only) and the other conditions (not decided) are not named.
 | § | claim in one line | manifestations (compass) | main figure |
 |---|---|---|---|
 | 1 | Reading each tissue against the person's own clock measures internal synchrony, even in hospital-hours samples | the reading itself | 1 |
-| 2 | Organs and their structural cells share one ordered body time at different volumes; persons differ in volume | reference on every axis; lymphocytes unpatterned | 2 |
+| 2 | Organs and their structural cells share one ordered body time at different volumes; in sudden deaths, persons differ in volume | reference on every axis; lymphocytes unpatterned | 2 |
 | 3 | Louder organs follow body time more closely; organs behave as damped oscillators driven by systemic cues, so disease could desynchronise them systemically (a changed cue, organs shifting by their reliance on it) or locally | coupling, volume; quieter and shifted as positive controls | 3 |
 | 4 | Before birth the adrenal cortex, lung and liver carry the clock's pattern; the heart and kidney do not | unpatterned to patterned | 4 |
 | 5 | Systemic disease and inflamed gut keep internal synchrony; psoriatic lesions break it locally; only brain death reorders the organs | steady, quieter (in order), shifted, reordered | 5 |
@@ -349,12 +355,14 @@ Packaging (API, tests, tutorials: Phase 8) waits for the PI.
   - Yet every class, lymphocytes included, shares the person's glucocorticoid-target and immediate-early states (A275).
 - **Cell types near one phase.** The fine cell types of an organ sit close to one phase (SD 0.4-1.6 h; A429, A437).
   Offsets of single types are below the atlases' power (A443), so no lead or lag of a single type is claimed.
-- **Persons differ in volume.**
-  - Persons differ in a body-wide clock volume that every organ follows (core-loop leverage 0.714, beyond matched and
+- **Persons differ in volume, shown in sudden deaths.**
+  - In sudden deaths, persons differ in a body-wide clock volume that every organ follows (core-loop leverage 0.714, beyond matched and
     responsive genes; A336).
   - It is not the time of death (A336c).
   - It is present in violent fast deaths (A367) and, on 14 genes, in rapidly killed sheep (A385b, D), where it depends partly on PER1,
     PER2 and NR1D1 (A449).
+  - It is not shown in living people. In 680 women, what fat and skin share is not beyond matched genes at the same phase (A368), nor beyond what the shared
+    biopsy time gives (A366). A volume as large as in the deaths is excluded, one under half that size is not.
   - Persons with a higher glucocorticoid-target state at death have a quieter shared clock (A360, A361). Violent
     fast deaths do not show this link (A367, underpowered), so it reads as agonal.
 - **Exceptions.**
@@ -782,7 +790,8 @@ without a ventilator, and ventilated donors with a living brain, each against su
 
 **Reordered.** Compared here: brain-dead donors against ventilated donors with a living brain.
 - **What comes first.** The organs of brain-dead donors share a clock, and its order is new. The registered test shows it (A317; p 0.0045 with
-  own group baselines, A558). The compass gives the same direction and size, but not beyond chance on its own (D_rho 0.810, p 0.139, descriptive; A558).
+  own group baselines, A558), and the compass calls it on its own: agreement with the order of sudden deaths is 0.74 in ventilated donors and 0.18
+  after brain death (p 0.002, 0.008 after Holm; A564, post hoc).
 - **Volume.** Brain-dead donors' organs keep a shared clock of the same volume (equivalence within +-0.357; A315, A335).
 - **Order.** It is a different order: D_rho 0.621, above every matched and responsive set (A317).
 - **What stays descriptive.** Pair phases of ventilated donors are pressed towards 0 or 12 h (A109), as a state along one axis would do
@@ -806,8 +815,11 @@ without a ventilator, and ventilated donors with a living brain, each against su
     between mice, which without timed food (0.45-0.86, no known daily cue) may partly come from the dissection.
   - Limits: 11 mice, means only; phases recorded in culture, so food may act on the clock's phase in the animal or on how a weak clock (heart, spleen) reacts
     to explantation; the authors read the same data as loss of synchrony within the animal. Which signal could act so in brain-dead donors is unknown.
-- **Compass rerun.** Same direction, with a permutation p of 0.139 (noise-corrected D_rho 0.810, raw 0.755; A558, descriptive; 0.065 before each
-  group had its own baseline, A478 E6).
+- **Compass rerun (A564, post hoc).** "Reordered against fast": D_rho 0.555, of which 0.08 is expected from the strength of the clocks alone; z 3.91 against
+  gene-set 95th percentiles of 1.13 (matched) and 1.31 (responsive). It holds without blood (p 0.0005) and without any one tissue (p at most 0.0105).
+  - The earlier p of 0.139 (A558) came from dividing by the clocks' reliabilities, which simulation rejects. Simulation also rejects permuting labels, as A317
+    did, when one group's clocks are weaker. Of the three, only a null that keeps each group's clock strength is admissible.
+  - The direct comparison of the two groups' orders, without the sudden deaths as reference, moves with gene sets (p 0.045) and is not called.
 
 **Shifted.** Compared here: psoriatic lesions against the same patient's uninvolved skin.
 - **Size.** Pooled over nine series, the lesions run -1.51 h on 14 genes (-0.96 h on the core loop), with nine of nine
@@ -877,7 +889,8 @@ without a ventilator, and ventilated donors with a living brain, each against su
 | A377 | the donors' common axial factor produces the loss of order | no: expected rho 0.602 (0.371-0.755) against observed 0.057 | C | S5 |
 | A457c | the organ donors' clock state is timed by intubation | no: R_reset 0.010, R_frozen 0.036 against q95 0.10 (decidable) | C | S5 |
 | A136, A325, A327 | donor-management glucocorticoids; post-mortem ischaemia; perfusion class | no robust GR difference, the loss stays without PER1 and PER2; ischaemia does not reshape the order; same sign in every perfusion class | R / D | S5 |
-| A478 E6, A558 | brain death in compass | noise-corrected D_rho 0.810, raw 0.755, p 0.139 (descriptive; 0.065 before own group baselines) | consistency check | S5 |
+| A564 | brain death in compass, with a null that keeps each group's clock strength | agreement with the order of sudden deaths 0.74 (ventilated) vs 0.18 (brain death); D_rho 0.555, p 0.002, Holm 0.008; z 3.91 vs 1.13 / 1.31 | E (post hoc) | 5f, S5 |
+| A478 E6, A558 | brain death in compass, earlier test | p 0.139 (0.065 before own group baselines); superseded by A564 | superseded | - |
 | A347 | psoriasis pooled over nine series (465 pairs) | core -0.958 h (q 1.9e-10); 14 genes -1.507 h; 9 of 9 series negative | R | 5g |
 | A451 | psoriasis, held-out series, core loop | -0.907 h, p 0.002; 5 of 6 negative | R | 5g |
 | A183, A335 part 1b | blind single-centre cohort | 14 genes -1.453 h (not clock-specific by the percentile rule: matched 5.5th percentile); core -1.002 h, at the line | C | 5g |
@@ -935,7 +948,7 @@ quieten and reorder the organs.** Size: full A4, 8 panels.
   - Robustness (A318, A325, A327, A377; leave-one-tissue-out, E).
   - Glucocorticoids (A136).
   - Origin (A132, A132b).
-  - The compass reading (A478 E6).
+  - The compass reading (A564).
   - Mice without a central clock: organ phases without and with timed food (A319, re-analysis).
 - **Chronic disease.**
   - Gain and departure (A306).
@@ -958,9 +971,9 @@ quieten and reorder the organs.** Size: full A4, 8 panels.
 **Tests for §5.**
 1. **Needed before the figure is final.**
    - **Done (A511):** e1_icu_timed and e6_brain_death rerun under LR'; the E1 and E6 words stand.
-2. **Decision for the PI.** Which brain-death reading the paper leads with: A317 (registered, PASS) or compass E6
-   (p 0.139 with own group baselines, A558; descriptive). A317 leads for now (user, 2026-12-22). No new test is needed unless the rerun
-   changes the reading.
+2. **Decision for the PI.** Which brain-death reading the paper leads with: A317 (registered, PASS) or the compass
+   (p 0.002, Holm 0.008; A564, post hoc). Both now give the same answer. A317 leads for now (user, 2026-12-22), with A564 named beside it because
+   A317's label p assumes equally strong clocks.
 3. **Done (A518 PASS).** Psoriasis composition (recommended). Re-read the delay after composition adjustment, using marker scores for
    keratinocyte states and infiltrates as A438 did for the fetal adrenal. A mixture shift could carry part of the
    delay: A148's deconvolution failed and A160 could not resolve keratinocytes. A reviewer will ask.
@@ -1417,8 +1430,8 @@ places health, development and disease on the same few axes:
 **Health.**
 - Organs and their structural cells share one ordered body time.
 - They express it at volumes that differ about threefold between solid organs. Neither cell composition, nor post-mortem handling, nor
-  the lifetime of the mRNAs explains the spread: it is there in full in the pre-mRNA. Persons, too, differ in a clock volume that all
-  their organs follow.
+  the lifetime of the mRNAs explains the spread: it is there in full in the pre-mRNA. In sudden deaths,
+  persons too differ in a clock volume that all their organs follow; in living women a volume that large is excluded (A366, A368).
 - Tissue lymphocytes show no clock (in gut T cells, not even one as weak as in mice), yet share the person's glucocorticoid and immediate-early states.
 - In human, baboon, sheep and mouse, louder organs follow the body's time more closely.
 - With known sampling times, an organ's own clock noise barely grows with its volume, unlike its rhythmic outputs.
@@ -1454,8 +1467,8 @@ places health, development and disease on the same few axes:
   - Cancer cells share less with the patient than the stroma beside them, in every cancer read; in oesophageal cancer
     they keep a clock of their own, detached from the patient's time.
 - **A new order after brain death.** Brain-dead donors' organs share a clock of unchanged volume in an order of its own. It was first seen
-  post hoc and has been re-tested in registered amendments since (A317). The compass gives the same direction, but does not show it
-  on its own (p 0.139, descriptive; A558).
+  post hoc and has been re-tested in registered amendments since (A317). The compass calls it too, with a test that allows for clocks of
+  different strength (p 0.002, 0.008 after correction; A564, post hoc).
 
 **Tumours.**
 - **The whole tumour keeps the patient's time.**
@@ -1556,11 +1569,17 @@ The pattern was collected post hoc, so the paper raises it as a question.
 - **Post-mortem organs.** Organ volumes come from post-mortem organs (GTEx); their reproduction in living pairs is not
   shown (A355).
 - **Brain death** rests on one resource.
-- **Brain disease is not read.** Alzheimer's, Parkinson's, Lewy body disease, schizophrenia and bipolar disorder were tried in early
-  analyses of cortex and other brain atlases, before the compass. No disease effect held: most contrasts are noise-driven and the rest
-  depend on which compartments define the brain's host (8 and 4 of 12; A141). Region relations in depression and psychosis are not
-  readable in public cohorts (A253). Depression in GTEx shows no detected change, with a weak brain readout (A233). So "human disease" does
-  not include a brain readout.
+- **Brain disease: no loss of coupling holds up** (compass; A565, A566, A568).
+  - Alzheimer's disease (163 controls, 160 cases): coupling +0.08 (-0.03 to 0.19), own noise x0.90 (0.72 to 1.13). Lewy body disease, Parkinson's disease,
+    vascular dementia and ALS: nothing called, with limits that leave room for a moderate change.
+  - Bipolar disorder: less coupled than the controls of its own bank (-0.27), but not than a second bank's (+0.02, -0.20 to 0.24; post hoc). Those first
+    controls are the unusual ones. Schizophrenia, read against the same controls, does not replicate in a second cohort (-0.05, -0.17 to 0.08).
+  - Between regions of one brain, coupling is kept in psychosis (-0.05, -0.19 to 0.09) and in depression (+0.10, 0.01 to 0.19; not called after Holm).
+  - Exploratory, one cohort (36 against 36): in psychosis the time the regions share follows the hour of death less than in controls (0.21 against 0.55,
+    p 0.021). Hours recorded less exactly in patients would look the same.
+  - In most brain tables other genes share as much time as the clock genes, so these negatives are not shown to be specific to the clock. The title's "human
+    disease" therefore does not rest on the brain.
+  - Depression in GTEx shows no detected change, with a weak brain readout (A233).
 - **Reanalysis only.** All data are public or controlled-access reanalyses; no new samples were collected.
 - **Hospital hours.** Most designs were sampled in hospital hours. Against a truth from night deaths, offsets fall
   below the registered bar (A123c).
@@ -1613,8 +1632,8 @@ before scoring.
 1. **"Desynchrony"**: every manifestation of the compass (user, 2026-12-21), in place of the PI's phase-only sense (COMPASS_STRUCTURE D1);
    confirm with the PI.
 2. **Title**: "Circadian desynchrony in human disease is local, not systemic" (user, 2026-12-18); PI to confirm.
-3. **Brain death**: which reading leads, A317 (registered, PASS) or compass E6 (p 0.139, descriptive; A558). A317 leads for now
-   (user, 2026-12-22). PI questions 5 (brain death) and 6 (fetal wording).
+3. **Brain death**: which reading leads, A317 (registered, PASS) or the compass (p 0.002, Holm 0.008; A564, post hoc), which
+   now agree. A317 leads for now (user, 2026-12-22), with A564 beside it. PI questions 5 (brain death) and 6 (fetal wording).
 4. **The tumour chapter: two main figures** (6 and 7) inside the seven-figure limit, with lesions merged into Figure 5.
    The alternative is to split Figure 5 and give the tumours one denser figure.
 5. **Per-cancer classes**: settled, registered in A513 (2026-12-18).
@@ -1683,7 +1702,7 @@ before scoring.
 | **Systemic disease** | | |
 | A109b | Tabula Sapiens ventilated shared state | underpowered |
 | A109c D109c.3-4 | fatal COVID compression | uninformative designs |
-| A253 | region relations in psychiatric post-mortem brain | the controls' pairing is matched by responsive genes; not scored |
+| A253 | region relations in psychiatric post-mortem brain | the controls' pairing is matched by responsive genes; not scored; the cohorts are read with the compass in A568 (Limits) |
 | A381 | pooled metabolic cases do not change the arrangement | E; adds nothing to A379 |
 | A332 D2 | brain death moves three organs by about an hour | descriptive, not stable across gene sets |
 | **Lesions** | | |
