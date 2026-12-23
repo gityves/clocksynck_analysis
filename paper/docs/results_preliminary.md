@@ -15334,3 +15334,10 @@ One-sided 5 %, 200 cohorts per row (corrected: 100). Admissible (<= 0.08, correc
 - **Limits.** The timed values are noisy (SE about 0.5 and 0.7 h per organ), so H576.2 and H576.3 only exclude large errors, and the noise correction of tau and slope is imprecise (slopes above 1). Reference waveform learned on these donors. Slope is driven by brain against body.
 - Code: `exploratory/A576_timed_calibration/scripts/{a576,posthoc_same_organ}.py`.
 <!-- src: paper/exploratory/A576_timed_calibration/output/{summary,reads,timed,posthoc_same_organ}.csv -->
+
+## A576 post hoc, daytime against all hours (2026-12-23, label E, user question: can the shape caution be settled for hospital hours?)
+- The same organ swaps read at 08-18 h and at all hours (506 pairs, means over 6 splits): difference median 0.34 h, RMS 0.49 h, 95th percentile 0.95 h; between organs of the body (156) 0.35, 0.49, 0.91 h. Sampling noise is included, so this bounds the error added by daytime sampling; the persons of the two reads partly overlap, which lowers it.
+- The false shift predicted from the organs' own GTEx shapes (A573) does not predict these differences: r -0.17 (all), 0.06 (body; p 0.43 against shapes given to the wrong organs); removing it makes them larger (0.49 to 0.65 h). So shape-based corrections and margins are not supported by the real data. Largest mean differences: the two skins and oesophagus mucosa (0.6-0.7 h).
+- The larger daytime errors against timed values (RMS 1.06 h) therefore come at least in part from the timed values of the night deaths.
+- Code: `exploratory/A576_timed_calibration/scripts/posthoc_daytime_shape.py`.
+<!-- src: paper/exploratory/A576_timed_calibration/output/posthoc_daytime_shape.csv -->
