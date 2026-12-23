@@ -38,7 +38,8 @@ def every_collection(ax):
     y = pf.intervals(ax, names, est, lo, hi, groups=kind, colors=[ORANGE if c else BLUE for c in called], margin=0.15, group_gap=1.3, ms=4.4, filled=called)
     ax.text(-0.56, y[0] + 0.75, "cell types of the cortex", color=GREY, ha="left", va="center", fontsize=pf.small())
     ax.text(-0.56, y[10] + 0.75, "regions of one brain", color=GREY, ha="left", va="center", fontsize=pf.small())
-    ax.set(xlim=(-0.58, 0.36), ylim=(-0.7, y[0] + 1.2), xlabel="coupling change")
+    ax.text(0.06, (y[8] + y[9]) / 2, "one brain bank,\nsee B", color=ORANGE, ha="left", va="center", fontsize=pf.small())
+    ax.set(xlim=(-0.58, 0.36), ylim=(-0.7, y[0] + 1.2), xlabel="coupling change, cases minus controls")
     ax.set_xticks([-0.4, -0.2, 0, 0.2])
     print(pd.DataFrame(rows).round(3).to_string(), "second bank", second[["d_star", "lo", "hi"]].round(3).tolist())
 
@@ -46,10 +47,10 @@ def every_collection(ax):
 def second_bank(ax):
     t = pd.read_csv(A565 / "posthoc/c4e_second_controls_30_65.csv").set_index("run")
     get = lambda key: t.filter(like=key, axis=0).iloc[0]
-    rows = [("bipolar", get("HBCC BD minus MSSM"), ORANGE), ("its own controls", get("HBCC control minus MSSM"), DGREY)]
+    rows = [("bipolar donors\nof that bank", get("HBCC BD minus MSSM"), ORANGE), ("controls\nof that bank", get("HBCC control minus MSSM"), DGREY)]
     pf.intervals(ax, [r[0] for r in rows], [r[1].d_star for r in rows], [r[1].lo for r in rows], [r[1].hi for r in rows], colors=[r[2] for r in rows], ms=5, lw=1.5)
-    ax.text(0, 1.72, "controls of a\nsecond bank", color=GREY, ha="center", va="bottom", fontsize=pf.small())
-    ax.set(xlim=(-0.4, 0.75), ylim=(-0.6, 1.65), xlabel="coupling against a second brain bank")
+    ax.text(0, 1.72, "controls of\nanother bank", color=GREY, ha="center", va="bottom", fontsize=pf.small())
+    ax.set(xlim=(-0.4, 0.75), ylim=(-0.6, 1.65), xlabel="coupling minus that of another bank's controls")
     ax.set_xticks([-0.3, 0, 0.3, 0.6])
 
 
@@ -75,9 +76,10 @@ def gene_sets(ax):
     pf.null_strip(ax, [""], [o.link], {"matched": [get("matched")], "stress": [get("responsive")]}, colors=[RED], ms=6)
     ax.axvline(0, color="#cccccc", lw=0.7, zorder=0)
     ax.text(o.link, 0.1, "clock", color=RED, ha="center", va="bottom")
+    ax.text(np.quantile(get("matched"), 0.95), 0.36, "95 %", color="#6E6E6E", ha="center", va="bottom", fontsize=pf.small())
     ax.text(ax.get_xlim()[0], 0.36, "matched genes", color="#8a8a8a", ha="left", va="bottom", fontsize=pf.small())
     ax.text(ax.get_xlim()[0], -0.42, "stress genes", color="#6E6E6E", ha="left", va="top", fontsize=pf.small())
-    ax.set(ylim=(-0.62, 0.6), xlabel="agreement with the hour of death,\ncontrols minus psychosis")
+    ax.set(ylim=(-0.62, 0.6), xlabel="agreement with the hour of death\nlost in psychosis")
     ax.set_yticks([])
     ax.spines["left"].set_visible(False)
 
@@ -92,6 +94,8 @@ def main():
     rose(ax["C"], late["control"], "controls", DGREY)
     rose(ax["D"], late["case"], "psychosis", RED)
     ax["C"].text(1.12, -0.03, "internal time later than the hour of death [h]", transform=ax["C"].transAxes, ha="center", va="top").set_in_layout(False)
+    x, y = pf.on_clock(9.5, 0.36)
+    ax["C"].text(x, y, "no\nrelation", color=INK, ha="left", va="top", fontsize=pf.small(), linespacing=0.9)
     gene_sets(ax["E"])
     save(lay.finalize(), "figS8")
 
