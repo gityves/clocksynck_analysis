@@ -63,6 +63,11 @@ per-figure details in `../figures/notes/figN.md`. Nothing here has changed the s
   controls the patients do not differ (+0.02, -0.20 to 0.24, same ages). **A contrast with one control group cannot tell cases from controls**: worth checking wherever the
   paper has a second control group and has not used it.
 - Alzheimer's: no loss of coupling (+0.08, -0.03 to 0.19) and no noisier clocks (0.90, 0.72 to 1.13) in the largest collection. This is the usable sentence.
+- Four cohorts with several brain regions per person had been set aside in November (A253). Rerun (A568, Figure S8): regions keep step in psychosis (-0.05, -0.19 to 0.09) and in
+  depression (+0.10, 0.01 to 0.19: any loss excluded). In psychosis the brain's time follows the hour of death less (agreement 0.21 against 0.55 in controls, p 0.02, beyond gene sets). It
+  would be the paper's own point in a human disease, out of step with the day but not within, and it is one exploratory test of 36 against 36 on a nearly binary clock state.
+- **Suggested, one registered test:** CommonMind prefrontal cortex with hours of death (46 schizophrenia, 46 controls; Seney 2019), access on request. If the donors' other region is
+  released too, both halves of the claim can be tested in the same people.
 
 ## 7. Psoriasis (Figure 5F-G)
 - The largest held-out series goes the other way (-0.29 h, 58 patients); held-out pooled q 0.051 on 14 genes, 0.005 on the core loop.

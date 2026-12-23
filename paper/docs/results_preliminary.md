@@ -15116,14 +15116,16 @@ One-sided 5 %, 200 cohorts per row (corrected: 100). Admissible (<= 0.08, correc
   region an anchor, own group baselines, matching on age, sex, post-mortem interval and pH, paper mode.
 - **Primary, psychosis: not called.** Body-wide coupling d* -0.048 [-0.190, +0.094], p 0.52. A loss of the HBCC size (-0.27) is excluded, as registered. Own noise and joint offset are not called (joint
   offset p 0.017, 0.051 after Holm). The gate passes, not beyond gene sets (62.2 against 46.7 and 67.8).
-- **Depression (secondary; the only brain contrast of the project whose gate is beyond gene sets, 80.3 against 36.5 and 69.6; 43 against 43 after matching).** Coupling d* **+0.101 [+0.013, +0.189]**, p 0.022, 0.066
+- **Depression (secondary; gate beyond gene sets, 80.3 against 36.5 and 69.6; 43 against 43 after matching).** Elsewhere in brain this is rare and slight (the depression arrays 23.2 against 11.4 and 19.0, bipolar disorder
+  here 40.8 against 33.6 and 35.2, bipolar disorder in A565 with neuronal anchors). Coupling d* **+0.101 [+0.013, +0.189]**, p 0.022, 0.066
   after Holm: not called, and any loss of coupling between regions is excluded at 95 %. Own noise ratio 0.62 [0.37, 1.02]. No region is called.
 - **Diagnoses apart (exploratory).** Schizophrenia (52): coupling -0.142 [-0.286, +0.001] (p 0.057): not called, and a loss of 0.27 is not excluded for this diagnosis alone. Joint offset "reorganized" (p 0.009, Holm
   0.027, z 1.95 against 1.35 and 1.64): caudate 1.0 h earlier, putamen 1.0 h later than in controls; age and pH unbalanced, both regions from one cohort, gate not clock-specific: a lead, not followed (stop
   rule). Bipolar disorder (32): coupling +0.34 [-0.05, +0.74], the sign opposite to HBCC, wide. Arrays (35 and 18 cases against 19 controls): no region called, detection limits above 0.5.
 - **Hour of death (exploratory; statistic fixed in 5c5092f after compass had flagged a weak link in psychosis, before the controls' value was seen; GSE202537, 36 / 36, three striatal regions).** The time the regions
   share follows the recorded hour in controls (R 0.62, p 0.0001; link, R corrected for chance, 0.55; median error 2.5 h) and less in psychosis (R 0.33, p 0.017; link 0.21; 3.5 h). Difference in link **0.34
-  [0.05, 0.62]**, p 0.021; 1.5 % of matched and 3.0 % of responsive gene sets reach it (95th percentiles 0.25 and 0.32).
+  [0.05, 0.62]**, p 0.021; 1.5 % of matched and 3.0 % of responsive gene sets reach it (95th percentiles 0.25 and 0.32). The shared state lies near a line (iota 0.80): the internal
+  time takes mostly two values half a day apart, so what is compared is mainly which half of the day a brain reads (within 4 h of the hour of death 69 % and 53 %, chance 33 %).
 - **Reading.** Within the person the regions keep step in both conditions, at the stated margins. In psychosis the brain as a whole follows the hour less. The second half is known for these donors, gene by gene
   (Ketchesin 2023: a substantial loss of rhythm of the core clock genes against the hour of death); what the untimed reading adds is that this is not accompanied by a loss of step between the regions, so it
   looks like clocks set to other hours in different patients rather than clocks that come apart. Not told apart: a weaker clock, or hours of death recorded less exactly in patients (8 suicides of 36 against 0;

@@ -6,7 +6,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 FIG = HERE.parent / "figures"
-NAMES = [f"fig{i}" for i in range(1, 8)] + [f"figS{i}" for i in range(1, 8)]
+NAMES = [f"fig{i}" for i in range(1, 8)] + [f"figS{i}" for i in range(1, 9)]
 PAGES = {"figS5": ("figS5a", "figS5b")}  # one figure on two pages
 SPECIAL = {"\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "_": r"\_", "#": r"\#", "|": r"$|$", "^": r"\^{}",
            "≥": r"$\geq$", "≤": r"$\leq$", "±": r"$\pm$", "→": r"$\to$", "×": r"$\times$", "−": "$-$", "ρ": r"$\rho$",
