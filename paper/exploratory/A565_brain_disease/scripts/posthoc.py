@@ -1,7 +1,7 @@
 """A565 post hoc checks of the HBCC lead (registered, post hoc, in the A565 entry before running). Clock-gene tables,
 `gene_sets=False`, compass mode as stated. Outputs: output/posthoc/<check>.csv.
 
-    python posthoc.py ref|c1|c2|c3|c4|c4b|c4c|c4d|c5|c6 [--jobs 8] [--mode fast|paper] [--splits 60]
+    python posthoc.py ref|c1|c2|c3|c4|c4b|c4c|c4d|c4e|c5|c6 [--jobs 8] [--mode fast|paper] [--splits 60]
 """
 from __future__ import annotations
 
@@ -242,7 +242,7 @@ def c4c(a):
     save("c4c_mssm_ancestry", rows, cl)
 
 
-def c4d(a):
+def c4d(a, ages=None, pairs=None):
     """Which group is unusual: HBCC controls, BD cases and SCZ cases, each against the MSSM controls of the same ancestry."""
     pb, d = hbcc()
     pm, dm = data.load("psychad_mssm")
@@ -256,7 +256,16 @@ def c4d(a):
     pb = pd.concat([pb, pm], ignore_index=True)
     pb = pb[pb.donor.isin(d.index)].reset_index(drop=True)
     pb["stratum"] = "pooled"  # the bank is the group (own baseline)
-    rows, cl = [], []
+    rows, cl, name = [], [], "c4d_second_controls" if pairs is None else "c4e_second_controls_30_65"
+    if pairs:
+        d = d[(d.genetic_ancestry == "European") & d.age.between(*ages)]
+        for ref_, case in pairs:
+            n = d.who.value_counts()
+            r = compare(pb, d, "who", (ref_, case), covariates=["age", "sex"], mode=a.mode, jobs=a.jobs)
+            rows.append(body_row(r, f"{case} minus {ref_}, European, {ages[0]}-{ages[1]} y ({a.mode})", donors=f"{n[ref_]}/{n[case]}"))
+            cl.append(per_class(r, f"{case} vs {ref_}")); log("c4e", case, ref_)
+            save(name, rows, cl)
+        return
     for anc in ("European", "African"):
         da = d[d.genetic_ancestry == anc]
         n = da.who.value_counts()
@@ -267,8 +276,13 @@ def c4d(a):
             r = compare(pb, da, "who", ("MSSM control", case), covariates=["age", "sex"], mode=a.mode, jobs=a.jobs)
             rows.append(body_row(r, f"{case} minus MSSM control, {anc} ({a.mode})", donors=size))
             cl.append(per_class(r, f"{case} {anc}")); log("c4d", case, anc)
-            save("c4d_second_controls", rows, cl)
-    save("c4d_second_controls", rows, cl)
+            save(name, rows, cl)
+    save(name, rows, cl)
+
+
+def c4e(a):
+    """4d in European donors aged 30-65, where the ages of the two banks overlap."""
+    c4d(a, ages=(30, 65), pairs=(("MSSM control", "HBCC control"), ("MSSM control", "HBCC BD"), ("HBCC control", "HBCC BD")))
 
 
 def c5(a):
@@ -352,7 +366,7 @@ def paired(a, pb, d):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("check", choices=("ref", "c1", "c2", "c3", "c4", "c4b", "c4c", "c4d", "c5", "c6"))
+    ap.add_argument("check", choices=("ref", "c1", "c2", "c3", "c4", "c4b", "c4c", "c4d", "c4e", "c5", "c6"))
     ap.add_argument("--jobs", type=int, default=1)
     ap.add_argument("--mode", default="fast")
     ap.add_argument("--splits", type=int, default=60)
