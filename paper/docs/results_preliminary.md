@@ -15229,3 +15229,33 @@ One-sided 5 %, 200 cohorts per row (corrected: 100). Admissible (<= 0.08, correc
   read with one waveform carries this shape bias: about 0.6 h here, unknown elsewhere. User / PI decision: psoriasis as the paper's shifted clock.
 - Code: `exploratory/A570_lesion_one_clock/scripts/{a570,posthoc_free_peaks}.py`.
 <!-- src: paper/exploratory/A570_lesion_one_clock/output/{sim_summary,real,own_profile,posthoc_free_peaks,posthoc_free_peaks_sim}.csv -->
+
+## A571 (scored 2026-12-23; registered 965a1dcf; gate V571 PASS, grid, then one scoring run; plus a POST HOC part): psoriatic lesions pass the clock filter, and no shape that passes it explains the 14-gene delay (H571.1, H571.2, H571.4 PASS); on the core loop alone, distortions larger than those of any GTEx tissue can (H571.3 FAIL): the delay stands on the condition that the lesion's clock shape is within the range of normal tissues
+- **Gate.** Planted clocks, unaltered shape: no delay reads 0.0 h (14 and core, both baselines); 1.5 h reads 1.07 / 1.18 h (14) and 0.82 / 1.11 h (core): real delays are under-read. The strict filter passes 0.82 / 0.91 of correct clocks and is used.
+- **H571.1 PASS.** Discovery: lesion and uninvolved skin "two arms" (p_LR 0.001, p_rival 0.001, p_clock 0.87 and 1.00). Held out (p_clock 0.80, 0.95) and atopic skin (0.97, 1.00) pass too.
+
+| no delay planted; share of data sets that pass the filter and read as late as the lesions (reference / skin baseline) | 14 genes (1.55 h) | core (1.09 h) |
+|---|---|---|
+| amplitudes, log SD 0.25 | 0.000 / 0.000 | 0.015 / 0.015 |
+| 0.5 | 0.000 / 0.000 | **0.080 / 0.085** |
+| 0.75 | 0.015 / 0.015 | **0.100 / 0.180** |
+| 1.0 | 0.015 / 0.005 | **0.095 / 0.105** |
+| 1.5 | 0.015 / 0.015 | 0.035 / **0.160** |
+| amplitudes and peak times (four cells), largest | 0.025 / 0.015 | **0.075 / 0.100** |
+| a peripheral GTEx tissue | 0.000 / 0.000 | 0.000 / 0.000 |
+| NR1D1 alone 2, 4, 6 h late | 0.000 / 0.000 | 0.000 / 0.000 |
+
+- **H571.2 PASS** (largest 0.025). **H571.3 FAIL** (largest 0.180): fails from amplitude log SD 0.5. **H571.4 PASS:** NR1D1 alone reads at most 0.73 h (median).
+- **POST HOC, scale.** Amplitudes of the 28 GTEx tissues depart from the reference by log SD 0.15 (median), 0.27 (90th percentile), 0.43 (largest); A521's lesion against uninvolved profile 0.29. The core fails only beyond that range (0.5 and more; 0.25 passes; between them not simulated).
+- **POST HOC, systematic shapes (reference baseline, no delay).** A521's measured profiles: 0.40 h (14) and 0.37 h (core); with NR1D1 also 4 h late 0.95 and 0.37 h; BMAL1 arm x 0.75, 0.5, 0.25: 0.10 to 0.43 h (14), 0.18 to 0.61 h (core). None of 200 data sets per shape is as late as the lesions on either readout. Both readouts as late together: at most 0.015 over the grid.
+- **Reading (registered: H571.3 fails).** The delay is stated on condition of the shape. The condition is now a number: it needs a lesion whose clock-gene amplitudes depart from normal skin more than any GTEx tissue does from the average, and even then only the core readout is explained.
+- **What this changes in A570.** Its reading "rests on NR1D1, not shown to be a late clock" was too strong: a late NR1D1, a lesion-like shape or both together read less than the lesions do. A570's 0.6 h for shape falls to 0.4 h with real biopsy noise. NR1D1 still adds to the 14-gene size (14 minus core), and the free-amplitude fits, which need exact peak times, remain unexplained.
+- **Limits.** Discovery series only; the smaller held-out delay (0.9 h) was not put to the grid. Hours assumed 08-18. A non-clock signal acting on the clock genes in lesions only is not simulated. Passing the filter does not show that the shape is the reference one.
+- Code: `exploratory/A571_shape_filter/scripts/{a571,posthoc_systematic}.py`.
+<!-- src: paper/exploratory/A571_shape_filter/output/{gate,grid_summary,observed,real,posthoc_systematic}.csv -->
+
+## A487 post hoc, direct output offset (2026-12-23, label E, user question): against the patient's uninvolved skin the output genes of psoriatic lesions shift little
+- Lesion against uninvolved skin, 465 pairs: A488 clock targets 0.40 h late (90 % 0.09 to 0.74), epidermal outputs 0.56 h early (0.18 to 0.94 early); both inside the matched-gene bands (+-0.4 and +-0.6 h). Clock 1.54 h late (1.28 to 1.81), without NR1D1 1.03 h (0.81 to 1.27).
+- Within the lesion the clock targets keep their relation to the clock (Delta 0.14 h, -0.34 to 0.61; without NR1D1 0.38, -0.05 to 0.84). The two comparisons disagree; cause open. The outputs neither confirm nor exclude the late clock.
+- Code: `exploratory/A487_lesion_outputs/scripts/posthoc_direct_output_offset.py`.
+<!-- src: paper/exploratory/A487_lesion_outputs/output/posthoc_direct/offsets.csv -->

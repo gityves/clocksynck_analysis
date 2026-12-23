@@ -74,7 +74,10 @@ per-figure details in `../figures/notes/figN.md`. Nothing here has changed the s
 - **Suggested, one registered test:** CommonMind prefrontal cortex with hours of death (46 schizophrenia, 46 controls; Seney 2019), access on request. If the donors' other region is
   released too, both halves of the claim can be tested in the same people.
 
-## 7. Psoriasis (Figure 5F-G): THE DELAY IS NOT SHOWN TO BE A LATE CLOCK (A570, later on 2026-12-23)
+## 7. Psoriasis (Figure 5F-G): the delay stands on one condition, the lesion's clock shape (A571, last word of 2026-12-23)
+**A571 supersedes the A570 reading below.** Lesions and uninvolved skin pass the clock filter. Clocks of altered shape planted without delay in the same biopsies pass it and read 1.5 h late on 14 genes in at most 2.5 %; NR1D1 alone late, or the lesion shape of A521, never. On the core loop alone (registered test failed) up to 18 % do, but only when amplitudes depart by a log SD of 0.5 or more; the most distant of 28 GTEx tissues is at 0.43. To write: late, provided the lesion's clock shape is within the range of normal tissues. Open: the exact size, NR1D1's share, output genes that shift by only 0.4 h, the free-amplitude fits of A570.
+
+### Earlier reading (A570)
 - In simulation the lesion's gene amplitudes alone make our estimator read 0.6 h late. With amplitudes free, nothing is left without NR1D1 (0.12 h, -0.22 to 0.55), and atopic skin reads the same as psoriasis. With peak times free as
   well: 0.18 h (-0.43 to 1.62), imprecise. **The main text, Summary, Figure 5 and the title still call psoriasis a shifted clock: decision needed.** The points below were written before this test.
 - 14 of 15 series are late. The exception is the largest held-out one (GSE13355, -0.29 h late, 90 % -1.16 to 0.54, 58 patients); the other 14 agree (heterogeneity p 0.56). Its pairing, single patients and single genes do not
