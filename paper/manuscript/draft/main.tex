@@ -8,6 +8,7 @@
 \usepackage[numbers,sort&compress]{natbib}
 \providecommand{\nameref}[1]{\ref{#1}}
 \captionsetup{singlelinecheck=false,justification=justified}
+% title: "local" now rests on the cancer cells, with psoriasis as support (A571); wording to be settled with the PI
 \title{Circadian desynchrony in human disease is local, not systemic}
 \author{[authors]}
 \date{Draft of 2026-12-23}
@@ -23,8 +24,8 @@ hospital hours. In health, organs share one ordered body time, whose clock patte
 drive damped tissue oscillators. Disease could then desynchronise organs systemically, by altering cues that organs
 rely on to different degrees, or locally. We find that diabetes, obesity and ageing, often proposed to desynchronise
 organs, leave synchrony intact, as do four other chronic conditions and inflammatory bowel disease, while intensive
-care quiets organ clocks without reordering them. Instead, desynchrony is local: psoriatic lesions run about 1.5 h late,
-and cancer cells share less with the patient than the stroma beside them, whose clocks keep the patient's time.
+care quiets organ clocks without reordering them. Instead, desynchrony is local: cancer cells share less with the patient than the stroma beside them, whose clocks keep
+the patient's time, and the clocks of psoriatic lesions read late against the same patient's healthy skin.
 Only brain death reorders the organs.
 
 \section*{Introduction}
@@ -63,14 +64,21 @@ glucocorticoids, because donors share many states besides time (Figure~\ref{fig1
 
 To test whether working-hours sampling suffices, we restricted post-mortem data (GTEx \citep{thegtexconsortium2020gtex})
 to the 111 donors who died between 08:00 and 18:00 and hid the times. The phase map of 40 tissues recovered from these
-donors agreed with the map obtained from recorded times over the whole day (circular $r=0.945$), whereas published
+donors agreed with the map obtained from recorded times over the whole day (circular $r=0.94$, median error 0.4~h), whereas published
 ordering methods lost it in the same window ($r=0.17$ to $0.42$, even when each is turned to the direction that suits it best).
 Untimed offsets matched timed ones in living skin, mouse cell types and 63 baboon tissues. In living people the internal time followed
 the hour of breast surgery and of fat biopsies, moved between morning and afternoon heart surgery in the direction the hours predict, and
 turned with the hours between two biopsies (Figure~\ref{figS1}). A liver without its own clock lost coupling and inverted feeding moved
 the liver's offset, as expected. The test is conservative rather than sensitive: in simulations it claimed no clock where there was none,
-and missed most clocks at a coupling of 0.25. A truth built from other donors, who died at night, was recovered less well ($r=0.68$); that
-reference is itself small and noisy.
+and missed most clocks at a coupling of 0.25. A truth built from other donors, who died outside these hours, was recovered less well ($r=0.69$); reading
+the donors of the whole day did not improve this ($r=0.70$), so the reference, small and noisy, limits the agreement rather than the hours of sampling.
+
+Differences between two groups of people can be checked in the same way. When sudden deaths were split at random, the 95\,\% interval of an organ's phase
+difference contained zero in 94 to 95\,\% of cases, also when only daytime deaths were used. When an organ was replaced by another
+organ of the same people in one of the groups, the shift read without times followed the shift expected from recorded times of other people ($r=0.98$,
+median error 0.3~h; Figure~\ref{figS1}). These checks cover normal tissue. In a tissue whose
+clock genes have changed their relative amplitudes, a shift read from working hours can be partly a change of shape, which such samples
+cannot measure reliably; we state this condition where it matters, for paired lesions.
 
 \subsection*{Organs share one ordered body time at very different volumes}
 Across solid tissues, clocks were arranged in one phase order, but expressed it at volumes differing about threefold
@@ -114,7 +122,9 @@ relation between their clocks could not be asked.
 
 \subsection*{Systemic disease leaves the organs in step}
 Type 2 diabetes, obesity, hypertension, ischaemic heart disease, chronic obstructive pulmonary disease (COPD) and smoking
-left coupling and phase of organ clocks unchanged within stated margins, and so did ageing (Figure~\ref{fig5}). In
+left coupling and phase of organ clocks unchanged within stated margins, and so did ageing (Figure~\ref{fig5}). Read together, the organs of people with any of these conditions, or with depression, moved by less than 0.6~h (90\,\% intervals), from at most
+0.1~h in smoking to at most 0.6~h in depression. A single organ is read less precisely: the change still allowed was typically 0.8 to 1.8~h, depending on the condition,
+and widest in depression, where few cases have each organ (Table~\ref{tab:phaseLimits}). In
 diabetes the organs most exposed to feeding (liver, fat, muscle) kept their phase within a fraction of an hour, and
 organs that rely more on feeding in mice did not lead in people (a graded lead above
 0.5~h in diabetes and 0.8~h in obesity is excluded). In obesity skeletal muscle alone was less coupled, an exploratory finding. Inflammatory bowel disease, read in 563 paired gut
@@ -122,16 +132,18 @@ biopsies of living patients, moved the inflamed gut by at most half an hour on t
 core clock genes (0.7~h on all 14; Figure~\ref{figS5}). COPD lowered clock volume across the
 body in GTEx sudden deaths, but two surgical cohorts did not reproduce this in the lung, and we draw no conclusion from it.
 
-Psoriasis was different. On all 14 clock genes, lesions ran 1.5~h behind the same patient's uninvolved skin (90\,\% 1.3 to 1.7; 465
+Psoriasis was different. On all 14 clock genes, the clock of lesions read 1.5~h behind the same patient's uninvolved skin (90\,\% 1.3 to 1.7; 465
 patients, late in nine of nine series). The delay was found again in six held-out series (0.9~h, 0.3 to 1.5; five of six late) and in a blind
 cohort (1.5~h). Of the 15 discovery and held-out series one, the largest held-out one, did not show it ($-0.3$~h, $-1.2$ to $0.5$); the others agreed with one
-another. The size of the delay depends on the genes read. On the core clock genes it was 1.0~h, and most of the difference came from
-\textit{NR1D1}; when lesion and uninvolved skin were each read with their own measured amplitudes, 1.2~h remained on all 14 genes but only 0.1
-to 0.5~h on the core genes. We therefore claim that lesions run late, not an exact number of hours. The delay was present in
+another. The size of the delay depends on the genes read: on the core clock genes it was 1.0~h, and most of the difference came from
+\textit{NR1D1}. Two alternatives were tested by simulation in the same biopsies. \textit{NR1D1} running late alone never gave a delay as large as observed. Clocks of altered shape
+without any delay did so in at most 2.5\,\% of cohorts on all 14 genes, but in up to 18\,\% on the core genes, when their amplitudes departed from the
+reference by more than those of any normal organ. Allowing each tissue its own amplitudes left 1.2~h on all 14 genes but only 0.1 to 0.5~h on the
+core genes, and known targets of the clock were later by less (0.4~h, 0.1 to 0.7), no more than matched genes. We therefore conclude that lesions run late provided that their clock keeps a shape within the range of
+normal tissues, and we do not claim an exact number of hours. The delay was present in
 pre-mRNA, did not follow the amount of inflammatory infiltrate (an effect above 0.8~h is excluded), and
 exceeded that of atopic dermatitis. Seven other chronic skin diseases showed no such delay on the core genes (a delay above about 0.5~h is
-excluded) and at most a smaller one on all 14 (0.4~h, 0 to 0.8), and lesions of the gums, joints and arteries showed none (above about 0.7~h is excluded). A local, disease-specific shift therefore exists and is detectable, against which the unchanged organ clocks of
-systemic disease are informative.
+excluded) and at most a smaller one on all 14 (0.4~h, 0 to 0.8), and lesions of the gums, joints and arteries showed none (above about 0.7~h is excluded). A delay confined to one diseased tissue is thus within reach of the method.
 
 Two states changed the body's clocks as a whole. Donors who died slowly, or lay in intensive care, no longer had an
 internal time that followed the hour of death; the rhythm their organs shared fell to about a third to a half, their own
@@ -172,8 +184,7 @@ tumour lines are rhythmic and nine more weakly so; snapshots cannot tell whether
 \section*{Discussion}
 Reading each tissue against the person's own clock turns untimed human tissue into a measure of internal synchrony.
 Across health and disease it gives a consistent answer: organ clocks keep their order and coupling through the chronic
-conditions often said to desynchronise them, and departures are found where a local cause acts, in a psoriatic plaque or
-in cancer cells. High-fat feeding desynchronises the organs of mice; the difference may lie in the disturbance, which in the
+conditions often said to desynchronise them, and departures are found where a local cause acts: in cancer cells and, if their clock keeps a normal shape, in psoriatic plaques. High-fat feeding desynchronises the organs of mice; the difference may lie in the disturbance, which in the
 mouse experiments imposes feeding at the wrong time, rather than in the circadian system. This is a hypothesis we did not
 test. The volume of clocks, in contrast, does change with the state of the whole body, where daily cues are lost.
 

@@ -13,9 +13,10 @@ G. Mice fed at the wrong time: shift of a tissue read without times against the 
 When it is wrong
 H. Clock claimed against true coupling, with and without the gene sets; dashed: no clock (A209). C (simulation).
 I. The two pattern tests agree, with and without a clock (A500, A501). C (simulation).
-J. Organ map from deaths at 08-18 h against recorded times of OTHER donors (A123c; below the registered bar as scored). R.
+J. Organ map from deaths at 08-18 h (current compass, fig1_organ_map.py) against recorded times of OTHER donors (A123c; below the registered bar as scored). R.
 K. No pairing: share of cohorts called, eight designs (A154). C (simulation).
 L. Bias of a coupling change when one group is sampled over fewer hours: own spread per group against one for both (A258). R (simulation).
+M. Phase difference between two groups, read without times, against recorded times: an organ replaced by another organ of the same persons in one group (A576). R; pairs averaged over splits post hoc.
 
 GTEx: values per tissue only.      python figS1.py
 """
@@ -217,10 +218,11 @@ def other_donors(ax):
     organ = pd.read_csv(EXP / "A123_working_hours/output/organ_map.csv").set_index("tissue")
     truth = pd.read_csv(EXP / "A123_working_hours/output/a123c/truth_iii.csv")
     truth = truth.set_index("compartment" if "compartment" in truth else "tissue").query("kept")
+    untimed = pd.read_csv(DATA / "fig1_compass_map.csv").query("design.str.startswith('hospital')", engine="python").set_index("tissue").est_h
     common = organ.index.intersection(truth.index)
     centred = lambda x: -wrap(np.asarray(x) - circular_mean(x))  # drawn: later to the right
     x = centred(truth.offset_h_centred[common])
-    pf.identity(ax, x, centred(organ.est_offset_h[common]), color=BLUE, s=11, lim=(-7, 4.2), ticks=[-6, -3, 0, 3])
+    pf.identity(ax, x, centred(untimed[common]), color=BLUE, s=11, lim=(-7, 4.2), ticks=[-6, -3, 0, 3])
     ax.scatter(x, centred(organ.truth_i_offset_h[common]), s=11, facecolor="none", edgecolor=GREY, linewidths=0.8, zorder=2.5)
     key(ax, [dot(BLUE), dot(GREY, "none")], ["untimed, 08-18 h", "timed, whole day"])
     ax.set(xlabel="phase in other donors, timed [h]", ylabel="phase of the organ [h]")
@@ -228,10 +230,23 @@ def other_donors(ax):
     print("J: tissues", len(common))
 
 
+def two_groups(ax):
+    r, t = pd.read_csv(EXP / "A576_timed_calibration/output/reads.csv"), pd.read_csv(EXP / "A576_timed_calibration/output/timed.csv")
+    r = r[(r.window == "all hours") & (r.organ != r.other)]
+    t = t[t.window == "all hours"].set_index(["split", "organ"]).timed
+    at = lambda c: t.reindex(pd.MultiIndex.from_arrays([r.split, r[c]])).to_numpy()
+    r = r.assign(true=wrap(at("other") - at("organ")))
+    m = r[["organ", "other", "d", "true"]].dropna().groupby(["organ", "other"]).mean()
+    pf.identity(ax, -m.true, -m.d, color=BLUE, s=5, lim=(-7.5, 7.5), ticks=[-6, -3, 0, 3, 6])
+    ax.set(xlabel="shift, recorded times [h]", ylabel="shift, untimed [h]")
+    ax.set_title("two groups of persons")
+    print("M: ordered pairs", len(m), "r", round(np.corrcoef(m.d, m.true)[0, 1], 2), "largest", m.abs().max().round(1).to_dict())
+
+
 def main():
     pf.use_style("journal")
-    lay = pf.Layout("ABCD;EEFF;GHIJ;KKLL", width=pf.DOUBLE_COLUMN, row_heights=[37, 40, 37, 32], hgap=9, wgap=7, aspect={k: 1 for k in "ABCDGHIJ"})
-    for k, f in dict(A=breast, B=fat, C=heart, D=two_biopsies, E=one_person, F=knockout, G=feeding, H=claims, I=pattern_tests, J=other_donors, K=no_pairing, L=spread_bias).items():
+    lay = pf.Layout("AAABBBCCCDDD;EEEEEEFFFFFF;GGGHHHIIIJJJ;KKKKLLLLLMMM", width=pf.DOUBLE_COLUMN, row_heights=[37, 40, 37, 37], hgap=9, wgap=7, aspect={k: 1 for k in "ABCDGHIJM"})
+    for k, f in dict(A=breast, B=fat, C=heart, D=two_biopsies, E=one_person, F=knockout, G=feeding, H=claims, I=pattern_tests, J=other_donors, K=no_pairing, L=spread_bias, M=two_groups).items():
         f(lay.axes[k])
     save(lay.finalize(), "figS1")
 

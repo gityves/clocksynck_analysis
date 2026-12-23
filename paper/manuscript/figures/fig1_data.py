@@ -20,7 +20,16 @@ def gtex():
     r["circ_r_best"] = r[["circ_r", "circ_r_reflected"]].max(axis=1)
     m = m.merge(r[["method", "design", "circ_r", "circ_r_best"]], on=["method", "design"])
     m["design"] = m.design.map({"W": "hospital hours (08-18 h)", "F": "whole day"})
+    c = pd.read_csv(DATA / "fig1_compass_map.csv")  # clocksync: the current compass (fig1_organ_map.py), not the first pipeline
+    agree = pd.read_csv(DATA / "fig1_compass_agreement.csv").query("truth == 'whole day'").set_index("design").circ_r
+    for design, q in c.groupby("design"):
+        k = (m.method == "clocksync") & (m.design == design)
+        est = m.loc[k, "tissue"].map(q.set_index("tissue").est_h)
+        turn = np.angle(np.exp(2j * np.pi * (est - m.loc[k, "truth_h"]) / 24).mean()) * 12 / np.pi
+        m.loc[k, "est_h"] = (est - turn + 12) % 24 - 12
+        m.loc[k, ["circ_r", "circ_r_best"]] = agree[design]
     om = pd.read_csv(A123 / "organ_map.csv")
+    om["est_log2_amp"] = om.tissue.map(c[c.design.str.startswith("hospital")].set_index("tissue").log2_amp)
     amp = om.set_index("tissue")[["est_log2_amp", "chiral_log2_amp", "truth_i_log2_amp"]]
     m["log2_amp"] = np.nan
     for meth, col in (("clocksync", "est_log2_amp"), ("chiral", "chiral_log2_amp")):
