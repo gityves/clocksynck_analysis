@@ -77,7 +77,7 @@ These remove inconsistencies a reviewer would find in the supplement. None needs
 1. **Missing tables.** Recompute the fibrotic-lung T-cell Fisher combined p (HLCA p 0.027, Natri p 0.009; quoted as 0.002) from the A17 contrast outputs and write it to `paper/exploratory/WP0_integrity/output/` (inputs: the A17 contrast tables `$SCCC_ARCHIVE/legacy/desync/common_output/a17_unified_*.csv`; script `results/figure_4/scripts/resilience/compute_contrasts_a17.py`). Search the archive `RESULTS_preliminary.md` for every number cited by the figure tables below without a `src` pointer; produce the table or list the number as unsupported in the errata.
 2. **Malignant cells: per-cell synchrony vs coherence.** The 2026-10-08 copy-number check reads malignant cells as no less synchronous than normal epithelium (dR -0.09); A86/A87 read a loss of clock-shaped share and gene coherence. On the same 79 patients (A87 set), compute side by side: A86 share, A87 coherence and alignment, the anchored coupling, and the per-cell D, lambda and R of `x5_vm_human.py --cnv` (migrated as `results/figure_2/scripts/backbone/compute_cancer_split.py`, A18 part 2; legacy `$SCCC_ARCHIVE/legacy/scripts/x5_vm_human.py`). Simulate a compartment with incoherent gene phases (gene phases drawn uniformly, amplitude unchanged) at the real depths and show what each readout returns. Deliverable: a one-paragraph reconciliation for Methods and a decision on which cancer per-cell numbers stay in the paper.
    *Base code:* `results/figure_5/scripts/cancer/{compute_malignant_gate,compute_decomposition}.py` (A86, A87), `results/extended_data/scripts/calibration/compute_vonmises_calibration.py` (V11 simulations at human depths), `clocksync.cells`, `clocksync.simulate`.
-3. **Pre-registration scorecard.** Script that parses every amendment and its run note (archive `docs/PLAN_internal_desync.md` and `docs/RESULTS_preliminary.md` for A1-A108c; `paper/docs/registered_experiments.md` and `results_preliminary.md` from A109; commits from both git histories) into one table: amendment, date, commit, hypothesis id, label (primary, secondary, exploratory, post hoc), estimate, interval, p, MDE, verdict (pass, fail, uninformative, infeasible), output file. This becomes Extended Data Table 1 and the backbone of the cover letter.
+3. **Pre-registration scorecard.** Dropped (user, 2026-12-23): no supplementary table of all tests. Each result keeps its label (registered, post hoc, confirmation) in the evidence tables of the storyline.
 4. **Estimator consistency.** Confirm that every main-text coupling uses the A17+ anchored estimator with A22 confirmation. List any figure panel still built on free-fit or pre-A17 values (for example the early near-1 immune couplings, A20 own-noise "damping") and flag it for removal.
 5. **CHIRAL reanalysis robustness (A101b, A102b).** Rerun the death-type-matched count comparison with TMM normalisation (as CHIRAL) instead of library-size CPM, and add CHIRAL's sex comparison under the same matching. Report beside the existing numbers; no new hypothesis. *Base code:* `results/figure_3/scripts/gtex_cues/{compute_chiral_prep_counts,compute_chiral_age,compute_covariate_sensitivity}.py`, `results/figure_4/scripts/resilience/compute_gtex_chiral_age.py`.
 
@@ -423,7 +423,7 @@ Run in this order; packages on the same line can run in parallel. Each outcome c
 | A127 H127.1-H127.2 pass | SCAN-B replication of the proliferation and ER findings in Figure 5; H127.3 as a panel if A124 passes |
 | A128 (descriptive) | A sentence with its interval and MDE in the Discussion; a clear delay is named as a candidate for a registered test elsewhere |
 
-**Reporting.** After each package: amendment in `paper/docs/registered_experiments.md` (committed before scoring), run note and result in `paper/docs/results_preliminary.md` with `src` pointers, a row in `paper/docs/METHOD.md` when it validates the method, scorecard row, a line in `paper/docs/AMENDMENT_INDEX.md` once a script is promoted to `results/`, and a one-line message to the PI with the verdict. Subagent numbers are checked against the output files before they enter the docs.
+**Reporting.** After each package: amendment in `paper/docs/registered_experiments.md` (committed before scoring), run note and result in `paper/docs/results_preliminary.md` with `src` pointers, a row in `paper/docs/METHOD.md` when it validates the method, a line in `paper/docs/AMENDMENT_INDEX.md` once a script is promoted to `results/`, and a one-line message to the PI with the verdict. Subagent numbers are checked against the output files before they enter the docs.
 
 ## Narrative arc
 
@@ -523,7 +523,7 @@ Five main figures plus a graphical abstract. Each figure states one claim; its t
 
 ### Extended Data
 
-1. Pre-registration scorecard (all amendments, verdicts, MDEs).
+1. (Dropped 2026-12-23: pre-registration scorecard.)
 2. Estimator validation: A17 acceptance simulations, small-n calibration, anchors, A22 group confirmation.
 3. A25 internal collection window, its failures (V25.3, A26) and the non-temporal post-mortem direction.
 4. Gate power and diagnosis of failed fits (blood, lymphoid organs).

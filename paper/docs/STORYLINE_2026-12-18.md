@@ -16,8 +16,9 @@
   - `.../a423/score/per_cancer.csv`;
   - `.../power/bulk_pairing_added.csv`;
   - `exploratory/A478_full_rerun/output_a509/e3_shape_calls.csv`.
-- **Labels (ledger A1).** C: confirmatory. R: registered on partly seen data. D: descriptive. E: exploratory, chosen
-  after seeing the data. Only E is flagged in the paper text.
+- **Labels (ledger A1).** C: confirmation (registered before the data were seen). R: registered, on partly seen data.
+  E: post hoc, chosen after seeing the data. D: descriptive, no test. Only E is flagged in the paper text. The label
+  column of the evidence tables is the record; the paper has no supplementary table of all tests (user, 2026-12-23).
 - **Terms.**
   - Volume: the relative amplitude |z|, how loudly a compartment expresses the shared clock state.
   - Shared rhythm: |z|²V.
@@ -246,10 +247,10 @@ the answer pattern, not a separate test. Manifestations are neither stages of a 
   - Stage 1 uses the offset-corrected likelihood ratio (A501, A510).
   - "Detached" needs a shape that does not limit the call (A507, A509).
 - **Limits, stated in the text.**
-  - Against a truth from night deaths only, offsets reach 0.679, below the registered 0.7 (A123c). Taken out of the text and S1 (user, 2026-12-23: a phase fitted on half the clock is a poor reference); it stays in the table of registered tests:
+  - Against a truth from night deaths only, offsets reach 0.679, below the registered 0.7 (A123c). Taken out of the text and S1 (user, 2026-12-23: a phase fitted on half the clock is a poor reference); recorded here only:
     that truth is itself imprecise (133 donors on a 14 h arc; it agrees with the whole-day truth at 0.821 only, and untimed reads of all donors reach 0.703), and timed estimates from the window donors reach 0.491.
   - No advantage for coupling over other methods is claimed: in a simulation with clock genes only, coupling computed from their times came close
-    (A145; one sentence in Methods and the table of registered tests, no figure; user, 2026-12-22).
+    (A145; one sentence in Methods, no figure; user, 2026-12-22).
   - Absolute coupling is attenuated by about 10 %, so groups are compared at a common host spread (A162, A163, A258).
 - **Full rerun.** A paper-mode rerun of every ported result passes all three positive controls (A478).
 
@@ -259,8 +260,8 @@ the answer pattern, not a separate test. Manifestations are neither stages of a 
 |---|---|---|---|---|
 | A123 | untimed GTEx organ map from 111 donors dying 08-18 h, against the whole-day recorded-time truth (40 tissues) | offsets circular r 0.945 [0.907, 0.972], median error 0.35 h; log2 amplitudes r 0.976 | R | 1d |
 | A123b | the same window for the published orderers (CHIRAL, CoFE, CYCLOPS); then the whole day | window: CHIRAL -0.165, CoFE -0.417, CYCLOPS -0.296 against 0.945. Whole day: 0.877 / 0.856 / 0.115 against 0.966. H123.4 PASS x3 (Holm 0.0015) | R | 1d |
-| A123c | truth from night deaths only (no donor shared with the test set) | offsets 0.679 [0.467, 0.839], below the registered 0.7 (FAIL); amplitudes 0.965 | R | table of registered tests |
-| A145 | idealised simulation: two-step pipelines against clocksync for coupling | advantage not shown after Holm (nominal p 0.021, Holm 0.064) | C | Methods sentence, test table; no figure |
+| A123c | truth from night deaths only (no donor shared with the test set) | offsets 0.679 [0.467, 0.839], below the registered 0.7 (FAIL); amplitudes 0.965 | R | not in the paper |
+| A145 | idealised simulation: two-step pipelines against clocksync for coupling | advantage not shown after Holm (nominal p 0.021, Holm 0.064) | C | Methods sentence; no figure |
 | A37, A342 | untimed against timed epidermis-dermis offset, living skin | -1.69 h vs -2.14 h (A37); +1.33 h vs +1.57 h (A342 H342.3; pairing not clock-specific in that design) | R / C | 1e |
 | A273, A279 | untimed pairwise offsets between cell types against timed ones (mouse colon, 43 pairs; aorta, 6 pairs) | median error 0.31 h, slope 1.005; aorta 0.30 h, slope 1.04 | C / R | 1e |
 | A36, A41 | baboon with recorded times, 63 tissues of 12 animals, human reference | untimed offsets within 0.45 h of timed ones (Fisher-Lee r 0.912), animals ordered within 0.39 h; a baboon reference is no better out of sample | R | 1e, S1 |
