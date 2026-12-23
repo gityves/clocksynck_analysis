@@ -11452,7 +11452,7 @@ calibrated on 2,000 swap draws (V451 pass rates 0.032-0.047, all six family x re
 |---|---|---|
 | pooled offset (one-sided swap p) | -0.925 h (0.004) | **-0.907 h (0.002)** |
 | q matched / narrow responsive / broad responsive | 0.051 / 0.023 / 0.033 | **0.005** / 0.002 / 0.010 |
-| series negative | 4 of 6 | 5 of 6 |
+| series negative | 5 of 6 (corrected 2026-12-23 from `per_series.csv`; 4 of 6 before) | 5 of 6 |
 
 - Per series, core: GSE137218 -2.87 h, GSE193128 -1.53, GSE283313 -0.75, GSE153007 -0.36, GSE69967 -0.26, GSE13355
   +0.25 h (58 pairs; +0.29 h on 14 genes in A54).
@@ -15152,3 +15152,17 @@ One-sided 5 %, 200 cohorts per row (corrected: 100). Admissible (<= 0.08, correc
 - **Companion (other neurological disorders vs control, ~18 vs ~50 donors, one stratum):** coupling -0.094 [-0.268, +0.079], own noise +0.033 [-0.432, +0.498], limits 0.30 and 1.07: undecided.
 - **Reading.** A weak lead in the direction of less coupling and more own noise, wholly moved by gene sets and confounded by processing (arms differ in project / library strata) and unknown agonal state: not a result. Age, sex, PMI, RIN and time of death must come from the consortium before any further step (outward-facing, not done).
 <!-- src: paper/exploratory/A566_als_nygc/output/{power,als_vs_control,other_vs_control}/; paper/exploratory/A565_brain_disease/output/summary_body.csv -->
+
+## Psoriasis: how far the 15 series agree, and GSE13355 (POST HOC, 2026-12-23, user's question; no registration, every offset was known)
+
+- **Per series (14 genes, patient bootstrap 90 %).** 14 of 15 late. GSE13355 (58 pairs) +0.29 h [-0.54, 1.16]. Heterogeneity over the 15: Q 21.97, p 0.079, I2 0.36; without GSE13355 Q 11.61, p 0.56, between-series SD 0. Removing a
+  series because it is the outlier always lowers Q, so this describes, it does not justify leaving it out. Pooled held-out -0.93 h [-1.49, -0.31]; without GSE13355 -1.17 [-1.80, -0.47].
+- **14 genes minus core loop (shared patient bootstraps).** Discovery **-0.55 h [-0.78, -0.30]**: excludes 0, so by the gene-drop rule part of the 14-gene delay rests on the removed genes, not on precision alone. Held out -0.02
+  [-0.58, 0.75]: not decided. Dropping NR1D1 alone gives -0.93 h (discovery) and -0.61 h (held out); dropping PER1 or PER2 changes nothing (-1.52, -1.62 h).
+- **GSE13355, not the cause:** wrong pairing (own uninvolved sample is the best match on 300 person-specific genes in 86 % of patients; without the 6 poorly matched +0.34 h), one patient (jackknife 0.10 to 0.42 h), one gene
+  (0.11 to 0.51 h). Lesional changes of the clock genes look like those of the other series.
+- **GSE13355, what differs:** the weakest link between a patient's two biopsies of the 15 series (|r| 0.445 against 0.459 to 0.838), and GEO states that its values were adjusted for batch and sex. If batches follow
+  collection days or hours, this could remove part of the between-patient clock signal: a hypothesis, not tested (needs the raw CEL files, not on disk). Against it: GSE136757 was batch-adjusted too
+  (ComBat) and reads -1.63 h with the strongest link (0.838). Chance remains possible (heterogeneity p 0.079). The cause is open.
+- Code: `exploratory/A347_inflamed_skin/scripts/posthoc_gse13355{,_pairing}.py`.
+<!-- src: paper/exploratory/A347_inflamed_skin/output/posthoc_gse13355/{per_series,pooled,paired,heterogeneity,genes,pairing,influence,drop_gene,drop_gene_pooled}.csv -->

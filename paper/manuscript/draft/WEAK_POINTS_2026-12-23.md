@@ -72,9 +72,12 @@ per-figure details in `../figures/notes/figN.md`. Nothing here has changed the s
   released too, both halves of the claim can be tested in the same people.
 
 ## 7. Psoriasis (Figure 5F-G)
-- The largest held-out series goes the other way (-0.29 h, 58 patients); held-out pooled q 0.051 on 14 genes, 0.005 on the core loop.
-- With the lesion's own amplitude profile as the reference, the core-loop delay reverses (A521). The delay and a change of the clock genes'
-  relative amplitudes are not fully separated. This is the paper's only shifted clock: it deserves the hardest test.
+- 14 of 15 series are late. The exception is the largest held-out one (GSE13355, -0.29 h late, 90 % -1.16 to 0.54, 58 patients); the other 14 agree (heterogeneity p 0.56). Its pairing, single patients and single genes do not
+  explain it. It has the weakest link between a patient's two biopsies, and its public values were adjusted for batch and sex; but GSE136757 was batch-adjusted too and is 1.6 h late, so the cause is open. **Test:** redo it from the raw CEL files without that adjustment.
+- Held-out pooled q 0.051 on 14 genes, 0.005 on the core loop (the delay itself: p 0.004 and 0.002).
+- The core-loop delay is smaller (1.0 against 1.5 h) and this is not only precision: the paired difference excludes 0 in the discovery series (0.55 h, 0.30 to 0.78), and NR1D1 alone makes it. Not decided in the held-out series.
+- With each tissue on its own measured amplitudes, 1.2 h remain on 14 genes and 0.1-0.5 h on the core loop (A521). The reversal reported there mixes two profiles and moves atopic lesions as much.
+- The main text says all this since 2026-12-23 (later the same day).
 
 ## 8. Method (Figure 1)
 - The organ map in Figure 1 uses the first pipeline (r 0.945, amplitude r 0.976); the current compass gives 0.925 and 0.869. Use one.
