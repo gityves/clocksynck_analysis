@@ -15196,6 +15196,15 @@ One-sided 5 %, 200 cohorts per row (corrected: 100). Admissible (<= 0.08, correc
 - Code: `exploratory/A569_rival_programmes/scripts/{rival,simulate_a,gate_b,real_c,check_fit,check_package}.py`.
 <!-- src: paper/exploratory/A569_rival_programmes/output/{sim_a_rates,gate_b_rates,real_c,check_package}.csv -->
 
+- **Post hoc (2026-12-23, user question; `adrenal.py`): the GTEx adrenal's "neither" is not a lost clock.** The state read by the clock
+  fit follows the recorded hour as in the other organs (all hours: R 0.50, median error 2.8 h, n 60; the six others R 0.46-0.60, 1.7-3.1 h),
+  and the clock fits far better than separate arms (T +32 all hours, +7.6 at 08-18 h). Of the 14 single-gene omissions, only PER3 lifts
+  the rejection in both windows (p_clock 0.036 -> 0.162; 0.008 -> 0.194); CLOCK does so at all hours (0.112), ARNTL at 08-18 h (0.072).
+  PER3's own timed rhythm agrees with the reference (0.65 h, amplitude ratio 1.25), so its departure is in how it covaries, cause open.
+  Chosen among 14 omissions, so a lead, not a result. Loadings learned on the tissue's other donors do not rescue the adrenal (0.002),
+  but they are learned on 29 donors and also fail the colon (0.002): uninformative. The amplitude was not re-tested here.
+  Reading: p_clock tests an exact fit; "neither" with T > 0 (adrenal) and with T < 0 (oesophageal cancer cells, -3.1) differ.
+
 ## A570 (scored 2026-12-23; registered f49fb85; gate V570 PASS, then one scoring run after a crash that showed no value; plus a POST HOC model): the psoriatic delay is not shown to be a late clock. H570.1 PASS but not credible (atopic skin reads the same), H570.2, H570.3 and H570.4 FAIL: what is robust about the delay rests on NR1D1
 
 - **Simulation (200 data sets per case, median, h).** With no delay, the lesion's measured amplitudes and 10 h of sampling alone make the A347 estimator read **0.62 (14 genes) and 0.60 (core)** late. True 1.5 h: 1.90 and 1.36.
