@@ -253,7 +253,7 @@ def real(jobs, n_boot=500):
         y = list(logs(load(name)).values())
         e, x0, xg = estimates(y, V)
         b = pd.DataFrame(Parallel(jobs)(delayed(boot_one)(y, V, x0, xg, [570, 2, s, r]) for r in range(n_boot)))
-        b = e + wrap(b - e)
+        b = pd.DataFrame(wrap(b[e.index] - e), columns=e.index) + e
         e["14 minus without NR1D1"] = e["14"] - e["without NR1D1"]
         b["14 minus without NR1D1"] = b["14"] - b["without NR1D1"]
         B[name] = (e, b)
