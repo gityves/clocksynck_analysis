@@ -19261,3 +19261,26 @@ Descriptive: 1 and 3 h; 129 pairs for H574.3; the pair of genes; how often a tru
 2. *Peak times:* T and the clock's likelihood against the same data with the reference peak times permuted over all genes, and within arms only.
 3. *What moves:* the fitted state (variance along its long and short axis, direction in hours, share of the genes' variance), each gene left out, LR' with its two p on the same samples.
 Reading: a weak clock keeps a T beyond gene sets and beyond permuted peak times and moves in two directions or along the clock's main axis; otherwise V3 accepted something else. No text changes before this.
+
+## A575 (2026-12-23, user: "a unified test or both tests following each other ... ease of justification"; approved; development on GTEx and simulation, one confirmation run on timed tissues outside GTEx; **NOT BLIND**: all GTEx, fetal, tumour and line units under LR' and A572; **BLIND**: LR' with the third null everywhere, every arms or unlinked reading and every held-out-gene prediction in the six living timed sets): one pattern test with one null per simpler explanation
+**Question.** Do the 14 genes move together as one clock, so that a position on the clock plane describes them all? One statistic, three explanations to beat, p = the largest of the three (each must be rejected, so no correction for three tests):
+1. *independent genes*: each gene shuffled over samples (p_gene, as now);
+2. *other peak times*: reference peak times shuffled over genes (p_shape, as now);
+3. *separate arms* (**new**): night-arm genes taken from other samples than morning-arm genes, the sample offset first removed on other genes (p_arms). All shuffles within strata.
+**Statistic.** **U1** (first choice): LR' unchanged. **U2** (only if U1 fails development): likelihood ratio with the offset removed on other genes, no centring over the 14, a common factor for what is left, clock state equal in both directions (EM), same three nulls. "Clock-patterned": p < 0.05. 199 shuffles each (development), 999 (confirmation, units).
+**Effect size (reported, no gate).** Each gene predicted from the clock state read on the others (reference loadings, scales fitted without that gene): r_all = mean correlation of prediction and measurement; r_cross = the same with the state read on the opposite arm only (0 expected if the arms are unlinked).
+**Comparison: the sequence** (LR' p < 0.05, then "clock" by A572's V3).
+**Development.** GTEx sudden deaths, tissues with >= 40 donors that follow the hour (p < 0.01), all hours and 08-18 h; broken clocks of A572 (10 of each kind per tissue and window); 50 sets of non-clock genes of matched abundance per tissue; simulation of A572 (56 cells, new seeds, 150 each). Adopted if:
+- (a) at all hours >= 90 % of the tissues are clock-patterned, adrenal included, and no fewer than by the sequence;
+- (b) each kind of broken clock and the gene sets are called in <= 0.05 on average; each simulated kind without a clock in <= 0.05 on average and <= 0.10 in every cell;
+- (c) power on the simulated clocks, averaged, is not lower than the sequence's by more than 0.05.
+U1 is judged first, then U2. Neither: the sequence is kept and nothing else is tried.
+**Confirmation (chosen test, one run).** Living, timed, repeated sampling, strata = subjects: adipose (GSE104674), muscle (GSE108539; 13 genes, ARNTL not measured), epidermis and dermis of Wu 2020 (GSE139301, GSE139300) and of del Olmo 2022 (GSE205155). Positive if the genes follow the recorded hour (shuffled within subjects, p < 0.01).
+- H575.1 (primary): at most one of the positive sets is missed.
+- H575.2 (primary): broken clocks made of them (30 of each kind per set) and gene sets (100 per set) called in <= 0.05 on average, each kind.
+- H575.3: fresh simulation of the four kinds without a clock (400 per cell): <= 0.05 on average per kind, <= 0.08 in every cell.
+**Then** (descriptive, test fixed): fetal organs, tumours, cell lines, with r_all and r_cross.
+**Use.** All pass: proposed as the single pattern test of compass; since calls may change, the user decides before anything is replaced. Any failure: the sequence stays.
+**Limits.** Without other genes (targeted tables) the third null cannot be read. Three to seven samples per subject leave few shuffles within subjects, so p_arms loses power there. A state standing still along the clock's axis can still pass; rotation and recorded times are separate checks.
+**Code.** `paper/exploratory/A575_unified_pattern/scripts/a575.py`.
+**Correction before any score (loaders opened, shapes only).** Muscle has all 14 genes (ARNTL is in the matrix as BMAL1); the Wu arrays lack NR1D1 (its probe is shared with THRA), so 13 genes there, without the sequence for comparison.
