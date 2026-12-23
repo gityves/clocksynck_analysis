@@ -18,6 +18,7 @@ import sys
 
 import numpy as np
 import pandas as pd
+from matplotlib.legend_handler import HandlerTuple
 from matplotlib.lines import Line2D
 
 import figdata as D
@@ -138,7 +139,7 @@ def sharing(ax):
         ax.plot([ly], [yy], "o", ms=4.6, color=CYAN, mew=0, zorder=3)
     lo, hi = np.min([r[3:] for r in rows]), np.max([r[3:] for r in rows])
     ax.axvspan(lo, hi, color=GREY, alpha=0.2, lw=0, zorder=0)
-    ax.text((lo + hi) / 2, -0.12, "random genes", ha="center", va="bottom", color="#6a6a6a", fontsize=pf.small())
+    ax.text((lo + hi) / 2, -0.12, "matched genes", ha="center", va="bottom", color="#6a6a6a", fontsize=pf.small())
     ax.axhline(2.18, color=LIGHT, lw=0.6)
     ax.set_yticks(y, [r[0] for r in rows])
     ax.tick_params(axis="y", length=0)
@@ -168,8 +169,10 @@ def cell_types(ax):
     ax.set_xticks([-6, -3, 0, 3, 6])
     h = [Line2D([], [], ls="", marker="o", ms=4, color=c, mew=0, label=n) for n, c in
          (("stromal, vascular", BROWN), ("epithelial, parenchyma", PURPLE), ("myeloid", ORANGE), ("lymphocyte", CYAN))]
-    h.append(Line2D([], [], ls="-", lw=6, color=GREY, alpha=0.22, label="random genes"))
-    ax.legend(handles=h, loc="lower left", bbox_to_anchor=(-0.22, 1.0), ncol=2, columnspacing=0.8, handletextpad=0.6, handlelength=0.7, labelspacing=0.25, fontsize=pf.small())
+    h.append(Line2D([], [], ls="-", lw=6, color=GREY, alpha=0.22, label="random genes", solid_capstyle="butt"))
+    h.append((Line2D([], [], ls="", marker="o", ms=2.4, color=GREY, mew=0), Line2D([], [], ls="", marker="o", ms=5.6, color=GREY, mew=0)))
+    ax.legend(h, [*(x.get_label() for x in h[:-1]), "quiet, loud"], handler_map={tuple: HandlerTuple(ndivide=None, pad=0.2)}, loc="lower left", bbox_to_anchor=(-0.22, 1.0),
+              ncol=2, columnspacing=0.8, handletextpad=0.6, handlelength=1.1, labelspacing=0.25, fontsize=pf.small())
 
 
 def persons(ax):

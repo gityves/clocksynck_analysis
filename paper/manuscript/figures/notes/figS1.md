@@ -32,3 +32,11 @@ untimed (A342-A344; `leads.csv` not documented enough to draw safely), adipose o
   drawn: only p values against permuted subjects exist, no gene-set values, and the muscle pass is post hoc.
 - I: the 200 + 200 pooled sets are those of GSE118280 alone (A252 H252.1), recomputed with the scoring code (rho 1.265 reproduces).
 - Heart (B) and core-loop pairing (C, A348) are in the figure as asked.
+
+## Second drawing (2026-12-23, main session)
+- **Error corrected.** The first caption said that the two heart surgery groups "differ by 19.73 h against the 18 h the surgery hours predict". 19.73 h is the
+  direction in which the state moves on the clock face, not a difference in hours. The panel (internal time per group on a 24 h axis) was misleading as well: two groups centred
+  on their common mean always fall about 12 h apart, whatever the hours between them. It is now drawn as the move on the clock plane with the expected direction.
+- Dropped: cell line control (one pair is in Figure 1G, the values are in the caption), hour of death against gene sets (Figure 1G), elapsed time as a one-row panel (caption).
+- Weak points: J is below its registered bar; E falls to the matched genes in the largest cohort (680 twins); in F two of three knockout pairs lie at the 95th percentile, not
+  clearly inside it (0.629 against 0.636; 0.661 against 0.666), and the third is above; H uses 30 cohorts per point with a clock.

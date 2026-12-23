@@ -101,7 +101,7 @@ def compass(ax):
     tail, head = pf.on_clock(h1 - 0.02, rim), pf.on_clock(h1 + 0.2, rim)
     ax.annotate("", xy=head, xytext=tail, arrowprops=dict(arrowstyle="-|>", color=LIGHT, lw=0.8, mutation_scale=8, shrinkA=0, shrinkB=0))
     ax.text(head[0] + 0.03, head[1] - 0.05, "later", ha="left", va="center", color=GREY)
-    x, y = pf.on_clock(-3.25, 0.97)
+    x, y = pf.on_clock(-3.65, 1.02)
     ax.text(x, y, "clock volume", ha="center", va="center", rotation=90 + 15 * h0, rotation_mode="anchor", color=GREY)
     ax.add_patch(Wedge((0, 0), 1.1, 75, 105, width=0.2, fc=GREY, alpha=0.17, lw=0, zorder=1))
     x, y = pf.on_clock(0.52, 0.935)
@@ -117,11 +117,10 @@ def compass(ax):
     ax.annotate("organs in diabetes, obesity,\nhypertension, heart disease,\nCOPD, smoking, depression,\nageing", pf.on_clock(-0.36, 1.0), xytext=(-0.72, 1.16), ha="right",
                 va="center", arrowprops=dict(color=REF, **lead), color=INK, zorder=6)
     e = csv(E + "A554_slow_deaths/output/estimates.csv").iloc[0]
-    for k, name, col, off, y in (("a_icu", "intensive care", ICU, -0.024, 0.70), ("a_slow", "slow death", QUIET, 0.024, 0.55)):
-        r, lo, hi = (np.exp(e[f"{k}{q}"] / 2) for q in ("", "_lo", "_hi"))
-        ax.plot([off, off], [lo, hi], color=col, lw=1.8, solid_capstyle="round", zorder=6)
-        ax.plot([off], [r], "o", ms=5.5, color=col, mec="white", mew=0.5, zorder=7)
-        ax.text(-0.08, y, name, ha="right", va="center", color=col)
+    for k, name, col, y in (("a_icu", "intensive care", ICU, 0.685), ("a_slow", "slow death", QUIET, 0.535)):
+        r = np.exp(e[k] / 2)  # intervals in the caption
+        arc(ax, r, -0.75, 0.75, color=col, lw=3.0, solid_capstyle="round", zorder=6)  # an arc, not a point: the phase of the whole body is not read
+        ax.text(pf.on_clock(-0.9, r)[0], y, name, ha="right", va="center", color=col)
     rows, r0 = lesions(), 1.22
     for name, est, lo, hi, col in rows:
         x, y = pf.on_clock(est, r0)
@@ -210,9 +209,9 @@ def dying(ax, ax_c):
 def brain_death(axs, ax_s):
     p = csv("presentation/output/pair_phases/pairs.csv")
     for ax, k, name, col in ((axs[0], "ventilated", "intensive care", ICU), (axs[1], "brain_death", "brain death", RED)):
-        ax.plot([-3.6, 3.9], [-3.6, 3.9], color=GREY, lw=0.6, ls="--", zorder=0)
+        ax.plot([-3.6, 4.2], [-3.6, 4.2], color=GREY, lw=0.6, ls="--", zorder=0)
         ax.scatter(p.fast, p[k], s=8, color=col, linewidths=0, alpha=0.85, zorder=3)
-        ax.set(xlim=(-3.6, 3.9), ylim=(-3.6, 3.9))
+        ax.set(xlim=(-3.6, 4.2), ylim=(-3.6, 4.2))
         ax.set_xticks([-3, 0, 3])
         ax.set_yticks([-3, 0, 3])
         ax.set_box_aspect(1)
@@ -227,8 +226,8 @@ def brain_death(axs, ax_s):
     pf.null_strip(ax_s, [""], [get("clock").iloc[0]], {"matched": [get("matched")], "responsive": [get("responsive")]}, colors=[RED], ms=6.5, horizontal=False)
     print("brain death z", get("clock").round(2).tolist(), {k: round(get(k).quantile(0.95), 2) for k in ("matched", "responsive")})
     ax_s.axhline(0, color=LIGHT, lw=0.6, zorder=0)
-    ax_s.set(xlim=(-0.6, 0.6), ylim=(-3.4, 5.4), ylabel="loss of order in brain death [z]")
-    ax_s.set_yticks([-2, 0, 2, 4])
+    ax_s.set(xlim=(-0.6, 0.6), ylim=(-7, 5.4), ylabel="loss of order in brain death [z]")
+    ax_s.set_yticks([-4, 0, 4])
     ax_s.set_xticks([-0.3, 0.3], ["stress\ngenes", "matched\ngenes"], fontsize=pf.small())
     ax_s.tick_params(axis="x", length=0)
     ax_s.spines["bottom"].set_visible(False)
@@ -269,8 +268,12 @@ def series(ax):
     d = csv(E + "A254_paired_lesions/output/score_datasets.csv")
     d = d[d.gated.astype(bool) & (d.dataset != "GSE151243")]  # hidradenitis, already in its own row
     pooled = {k: (e, lo, hi) for k, e, lo, hi, _ in lesions()}
+    q = csv(E + "A347_inflamed_skin/output/a451/score/families.csv")
+    q = q[(q.readout.astype(str) == "14") & (q.family == "matched")].iloc[0]
+    pooled["held out"] = tuple(-q.clock_offset_h + s * 1.645 * q.clock_placebo_sd_h for s in (0, -1, 1))
+    print("held out pooled", np.round(pooled["held out"], 2), "q", round(q.q, 3))
     rows = [("psoriasis", a[a.disease == "psoriasis"].offset_h, a[a.disease == "psoriasis"].n_pairs, "psoriasis", ORANGE),
-            ("psoriasis, held out", h.offset_h, h.n_pairs, None, ORANGE),
+            ("psoriasis, held out", h.offset_h, h.n_pairs, "held out", ORANGE),
             ("atopic dermatitis", a[a.disease != "psoriasis"].offset_h, a[a.disease != "psoriasis"].n_pairs, "atopic dermatitis", REF),
             ("hidradenitis", o[hid].offset_h, o[hid].n_pairs, "hidradenitis", REF), ("other skin diseases", o[~hid].offset_h, o[~hid].n_pairs, "other skin diseases", REF),
             ("inflamed gut", g.off, g.n, "inflamed gut", REF), ("gum, joint, artery", d.offset_h, d.pairs, "gum, joint, artery", REF)]
@@ -283,7 +286,8 @@ def series(ax):
         if key:
             e, lo, hi = pooled[key]
             ax.plot([lo, hi], [y, y], color=col, lw=1.8, zorder=3, solid_capstyle="round")
-            ax.plot([e], [y], "D", ms=5.5, color=col, mec="white", mew=0.6, zorder=4)
+            open_ = key == "held out"  # at the line against matched genes (q 0.051): not decided
+            ax.plot([e], [y], "D", ms=5 if open_ else 5.5, mfc="white" if open_ else col, mec=col if open_ else "white", mew=1.1 if open_ else 0.6, zorder=4)
     ax.set_yticks(range(len(rows)), [r[0] for r in rows[::-1]])
     ax.tick_params(axis="y", length=0)
     ax.set(xlim=(-2.2, 3.3), ylim=(-0.6, len(rows) - 0.4), xlabel="lesion later than uninvolved tissue [h]")

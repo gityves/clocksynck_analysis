@@ -57,15 +57,15 @@ def coherence(ax):
     for i, t in enumerate(tests):
         if t in ("heart:all", "kidney:all"):
             v = c.half_size_C[t] if t == "heart:all" else c.three_quarter_C[t]
-            ax.plot([i], [v], "D", ms=6, mfc="white", mec=BLUE, mew=1.0, zorder=5)
+            ax.plot([i], [v], "o", ms=5.6, mfc="white", mec="#4d4d4d", mew=1.1, zorder=5)
     ax.axhline(0, color=LIGHT, lw=0.6, zorder=0)
-    ax.set(xlim=(-0.5, 4.5), ylim=(-0.75, 0.95), ylabel="clock pattern [C]")
+    ax.set(xlim=(-0.5, 4.5), ylim=(-0.9, 0.95), ylabel="clock pattern [C]")
     ax.set_xticks(range(5), [o for o, *_ in ORGANS])
     ax.tick_params(axis="x", length=0)
     ax.set_yticks([-0.5, 0, 0.5])
     ax.spines["bottom"].set_visible(False)
     h = [Line2D([], [], ls="", marker="D", ms=4.6, color=BLUE, mew=0, label="clock genes"),
-         Line2D([], [], ls="", marker="D", ms=4.6, mfc="white", mec=BLUE, mew=1.0, label="as a weaker adult\nclock would read"),
+         Line2D([], [], ls="", marker="o", ms=4.6, mfc="white", mec="#4d4d4d", mew=1.1, label="a weaker adult\nclock"),
          Line2D([], [], ls="", marker="o", ms=3, color=pf.NULL_GREYS[0], mew=0, label="matched genes"),
          Line2D([], [], ls="", marker="o", ms=3, color=pf.NULL_GREYS[1], mew=0, label="stress genes"),
          Line2D([], [], ls="-", lw=1.2, color=pf.NULL_GREYS[1], label="95th percentile")]
@@ -80,7 +80,7 @@ def replications(ax):
     pf.null_strip(ax, [r for r, _ in rows], [c.C[t] for _, t in rows], {"matched genes": get("matched"), "stress genes": get("responsive")}, colors=[BLUE] * 7,
                   ms=5.5, s=1.4)
     ax.axvline(0, color=LIGHT, lw=0.6, zorder=0)
-    ax.set(xlim=(-0.75, 0.95), xlabel="clock pattern [C]")
+    ax.set(xlim=(-0.92, 0.95), xlabel="clock pattern [C]")
     ax.set_xticks([-0.5, 0, 0.5])
     ax.set_title("fetal adrenal", pad=3)
 
@@ -91,8 +91,8 @@ def shape(ax):
     rows = [("adrenal", ("delvalle", "all")), ("adrenal,\ncore genes", ("delvalle", "core")), ("liver", ("liver", "all"))]
     for y, (_, k) in zip((2, 1, 0), rows):
         r = v.loc[k]
-        for lo, hi, col, alpha in ((r.daily_q05, r.daily_q95, BLUE, 0.2), (r.noclock_q05, r.noclock_q95, GREY, 0.2), (r.line_q05, 1.0, INK, 0.55)):
-            ax.fill_between([lo, hi], y - 0.3, y + 0.3, color=col, alpha=alpha, lw=0, zorder=0)
+        for lo, hi, col, alpha, a, b in ((r.daily_q05, r.daily_q95, BLUE, 0.25, 0.02, 0.34), (r.noclock_q05, r.noclock_q95, GREY, 0.3, -0.34, -0.02), (r.line_q05, 1.0, INK, 0.55, -0.34, 0.34)):
+            ax.fill_between([lo, hi], y + a, y + b, color=col, alpha=alpha, lw=0, zorder=0)
         ax.plot([r.iota_lo, r.iota_hi], [y, y], color=BLUE, lw=1.4, solid_capstyle="round", zorder=3)
         ax.plot([r.iota], [y], "o", ms=5.5, color=BLUE, mew=0, zorder=4)
     ax.set_yticks([2, 1, 0], [r for r, _ in rows])

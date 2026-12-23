@@ -168,6 +168,7 @@ def programmes(ax):
         ax.axvline(v, color=GREY, lw=0.8, ls="--", zorder=0)
         ax.text(v, 1.02, lab, transform=ax.get_xaxis_transform(), ha="center", va="bottom", color=GREY, fontsize=pf.small())
     ax.text(est, 0.13, "clock", color=BLUE, ha="center", va="bottom")
+    ax.text(float(c7.b_t.quantile(0.05)), 0.3, "5 %", color="#7a7a7a", ha="center", va="bottom", fontsize=pf.small())
     ax.text(0.74, -0.47, "109 output programmes", color="#7a7a7a", ha="center", va="top", fontsize=pf.small())
     ax.set(xlim=(-0.12, 1.3), ylim=(-0.62, 0.55), xlabel="growth of own noise with volume [slope]")
     ax.set_xticks([0, 0.5, 1])

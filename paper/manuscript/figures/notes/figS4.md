@@ -20,3 +20,21 @@ Script `figS4.py` (sources in its docstring). Aggregates of public data only. Pa
 - Signal layer (c): adrenal cortex W passes, L does not; lung both; liver neither. Two statistics over three organs is a table more than a picture; it may belong in the text.
 - Loudness (l): kidney at >= 12 weeks is loud (1.87) without clock shape, mixing two cohorts; Kang brain not drawn.
 - Nothing fetal shows period or maternal dependence; lead (k) is conditional on a 1 h lifetime.
+
+## Second drawing (2026-12-23)
+Redrawn after `SUPPLEMENT_PLAN.md`; data loading and numbers unchanged (checked against the old caption: every C, LR', lead and z value agrees). Eleven panels became ten.
+- A: composition removal is now one panel, adrenal purple and liver green, one grey area for 95 % of gene sets (higher of matched and stress at each correction); the liver LR' panel moved to the caption.
+- B (new form): core genes alone and, under a line, the cortisol-score-removed readout (old C/E, slope with four marks). One panel instead of two small ones. Bars to the 95 % value, no ticks.
+- C: signal layer reduced to W with matched dots (old panel carried W and L).
+- D: fetal C against adult clocks as rows with a bar from half to full strength, dot at three quarters (the old legend of four markers is gone); "half" and "full" labelled directly.
+- E slope + `end_labels`; F brain, Kang arrays only (forebrain and hindbrain by age are in E); G mouse embryo with bars; H lead as horizontal intervals; I volume as fold on a log2 axis; J gate leave-one-out with the lost fetus red.
+- Words: no LR', W/L, PCs, core loop, loudness, responsive; amendments only in the docstring and caption.
+- Fill is uniform: filled = beyond both gene-set families. D and E show it too (all fetal readouts in D are open).
+
+## Weak points seen
+- B: "core genes alone" is carried by one organ (the blind adrenal); the plan's wording "core genes alone" invites over-reading, the caption says so. I put the cortisol-removed rows (14 genes) on the same axis as the core rows (11 genes); the header text separates them but the 95 % bars differ.
+- D: forebrain and hindbrain lie inside the range of an adult clock at half to full strength (their gene-set bound is wide), so the panel supports "heart and kidney were quieter than expected", not "all fetal organs". Testis is not drawn (no A240 curve).
+- I: only the Cardoso-Moreira series; kidney has no value at 13 y and up (NaN in the table), the kidney line ends one window earlier. Filled/open (p < 0.05) is stated in the caption only. The volume fold uses the natural-log ratio exponentiated.
+- J: six dots and a line; and a single post hoc fetus. Candidate to move to the caption.
+- C: the matched dots exist only here; elsewhere the 95 % value is a bar, so a reader meets two encodings of the same idea.
+- Not in paperfig: a "bar to the 95 % value" helper (the script has `hbar`), and a group header for rows (done with text).

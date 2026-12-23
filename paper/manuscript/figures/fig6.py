@@ -49,6 +49,7 @@ def per_cancer(ax):
     ax.axvline(0, color=GREY, lw=0.6, ls="--", zorder=0)
     if len(pred):
         ax.plot([pred.lo95.iloc[0], pred.hi95.iloc[0]], [0.2, 0.2], color="#dcdcdc", lw=6, solid_capstyle="butt", zorder=1)
+        ax.text(pred.hi95.iloc[0] + 0.012, 0.2, "a further\ncancer", color=GREY, va="center", fontsize=pf.small(), linespacing=0.9)
     ax.plot([pool.lo95, pool.hi95], [0.2, 0.2], color=PURPLE, lw=2.0, zorder=2, solid_capstyle="round")
     ax.plot([pool.effect], [0.2], "D", ms=7, color=PURPLE, mec="white", mew=0.6, zorder=3)
     for yy, (_, r) in zip(y, c.iterrows()):
@@ -117,11 +118,11 @@ def stroma(ax):
             r = s[(s.kind == kind) & (s.readout.astype(str) == read)].iloc[0]
             ax.plot([r.peak_lo90, r.peak_hi90], [r.volume_ratio] * 2, color=col, lw=1.0, zorder=2)
             ax.plot([r.peak_h] * 2, [r.volume_lo90, r.volume_hi90], color=col, lw=1.0, zorder=2)
-            ax.plot([r.peak_h], [r.volume_ratio], "o", ms=5.5, mfc=col if solid else "white", mec=col, mew=1.2, zorder=4)
+            ax.plot([r.peak_h], [r.volume_ratio], "o" if solid else "s", ms=6 if solid else 4.8, color=col, mec="white", mew=0.5, zorder=4)
     ax.text(-1.75, 1.035, "normal stroma", color=REF, ha="left", va="bottom")
     ax.text(-1.75, 0.60, "fibroblasts", color=BROWN, ha="left", va="center")
     ax.text(0.48, 1.09, "endothelium", color="#c07f6f", ha="left", va="center")
-    h = [Line2D([], [], ls="", marker="o", ms=4.6, color=GREY, mew=0, label="all clock genes"), Line2D([], [], ls="", marker="o", ms=4.6, mfc="white", mec=GREY, mew=1.1, label="core genes")]
+    h = [Line2D([], [], ls="", marker="o", ms=4.6, color=GREY, mew=0, label="all clock genes"), Line2D([], [], ls="", marker="s", ms=4.0, color=GREY, mew=0, label="core genes")]
     ax.legend(handles=h, loc="lower left", bbox_to_anchor=(-0.1, 1.0), ncol=2, columnspacing=0.7, handletextpad=0.1, fontsize=pf.small())
     ax.set(xlim=(-1.8, 1.8), ylim=(0.45, 1.25), xlabel="phase against the patient's\nnormal stroma [h]", ylabel="volume [fold]")
     ax.set_xticks([-1, 0, 1])

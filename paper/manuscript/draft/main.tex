@@ -64,11 +64,13 @@ glucocorticoids, because donors share many states besides time (Figure~\ref{fig1
 To test whether working-hours sampling suffices, we restricted post-mortem data (GTEx \citep{thegtexconsortium2020gtex})
 to the 111 donors who died between 08:00 and 18:00 and hid the times. The phase map of 40 tissues recovered from these
 donors agreed with the map obtained from recorded times over the whole day (circular $r=0.945$), whereas published
-ordering methods lost it in the same window ($r=-0.42$ to $-0.17$). Untimed offsets matched timed ones in living skin,
-mouse cell types and 63 baboon tissues, and a person's internal state turned with the hours between two biopsies.
-A liver without its own clock lost coupling and inverted feeding moved the liver's offset, as expected. The test is
-conservative rather than sensitive, and a truth built from night deaths alone was recovered less well ($r=0.68$), itself
-a small and noisy reference.
+ordering methods lost it in the same window ($r=0.17$ to $0.42$, even when each is turned to the direction that suits it best).
+Untimed offsets matched timed ones in living skin, mouse cell types and 63 baboon tissues. In living people the internal time followed
+the hour of breast surgery and of fat biopsies, moved between morning and afternoon heart surgery in the direction the hours predict, and
+turned with the hours between two biopsies (Figure~\ref{figS1}). A liver without its own clock lost coupling and inverted feeding moved
+the liver's offset, as expected. The test is conservative rather than sensitive: in simulations it claimed no clock where there was none,
+and missed most clocks at a coupling of 0.25. A truth built from other donors, who died at night, was recovered less well ($r=0.68$); that
+reference is itself small and noisy.
 
 \subsection*{Organs share one ordered body time at very different volumes}
 Across solid tissues, clocks were arranged in one phase order, but expressed it at volumes differing about threefold
@@ -76,8 +78,10 @@ Across solid tissues, clocks were arranged in one phase order, but expressed it 
 and the differences were present in full in unspliced pre-mRNA, which runs ahead of mature mRNA: an organ's volume is set
 at or before transcription. Within tissues, stromal and vascular cells carried the shared clock state more than
 lymphocytes did, although lymphocytes shared the donor's glucocorticoid and immediate-early states; we find no clock of
-their own in tissue lymphocytes at the sizes we could detect. The fine cell types of an organ sat close to one phase.
-Persons also differed in a body-wide clock volume that all their organs followed.
+their own in tissue lymphocytes at the sizes we could detect. The fine cell types of an organ sat close to one phase, although a shift of
+a single type below 3~h would mostly be missed. Persons who died suddenly also differed in a body-wide clock volume that all their organs
+followed. It was not seen in the living: between the fat and skin of 680 women a shared volume as large is excluded, one below half that
+size is not (Figure~\ref{figS2}).
 
 \subsection*{Louder organs follow body time more closely}
 In human, baboon, sheep and mouse, organs with louder clocks were more tightly coupled to the body's time
@@ -87,7 +91,7 @@ noise barely grew with its volume, unlike that of rhythmic output programmes. Or
 oscillators that differ mainly in how strongly a common drive reaches them. Two experiments agree: a 12~h shift of
 behaviour turned the human muscle clock by only a few hours and halved its daily excursion while its outputs followed
 behaviour, and conflicting feeding drives in mice cost amplitude most where the two drives were balanced. This picture is
-an interpretation; it was not replicated for own noise across mouse organs.
+an interpretation; that own noise hardly grows with volume was not confirmed across mouse organs (Figure~\ref{figS3}).
 
 It suggests two routes to desynchrony. A change of a systemic cue should move organs by different amounts according to
 their reliance on it; a local cause should move one tissue and leave the others in step. A systemic loss of cue strength
@@ -101,7 +105,7 @@ single slow developmental factor was excluded, but the shape of the fetal states
 the blind glands and the cortex \textit{BMAL1} ran opposite to the morning clock genes, as in adult adrenals; in the pooled earlier
 cohorts it did not, except in one laboratory (a split made afterwards). The lung carried the pattern with the same opposition. The liver
 carried it less certainly, depending on the statistic and on the removal of cell composition. Heart and kidney did not, at designs that would have detected a clock of half
-(heart) or three quarters (kidney) of the adult size, and that detect it after birth. As the fetal adrenal clock cycles
+(heart) or three quarters (kidney) of the adult size, and that detect it after birth (Figure~\ref{figS4}). As the fetal adrenal clock cycles
 in rats, a clock already at work before birth is the best explanation of the adrenal pattern; its period, and how far it
 depends on the mother, remain open. In the placenta at delivery, neither the mother's nor the fetus's cell
 types were shown to share a state, so the
@@ -114,7 +118,7 @@ diabetes the organs most exposed to feeding (liver, fat, muscle) kept their phas
 organs that rely more on feeding in mice did not lead in people (a graded lead above
 0.5~h in diabetes and 0.8~h in obesity is excluded). In obesity skeletal muscle alone was less coupled, an exploratory finding. Inflammatory bowel disease, read in 563 paired gut
 biopsies of living patients, moved the inflamed gut by at most half an hour on the
-core clock genes (0.7~h on all 14). COPD lowered clock volume across the
+core clock genes (0.7~h on all 14; Figure~\ref{figS5}). COPD lowered clock volume across the
 body in GTEx sudden deaths, but two surgical cohorts did not reproduce this in the lung, and we draw no conclusion from it.
 
 Psoriasis was different. Lesions ran 1.5~h behind the same patient's uninvolved skin (1.0~h on the core clock genes) in nine of
@@ -130,7 +134,7 @@ noise did not, and their order was kept, the signature expected of a weaker dail
 days of ventilation ($-0.03$ per day, $-0.09$ to $0.01$). Brain-dead organ donors, in contrast, kept the volume of their organ clocks but shared a new order:
 agreement of the organ phase order with that of sudden deaths fell, more than for all but one of 400 gene sets and beyond chance
 ($p=0.0045$ with shuffled labels; $p\leq 0.002$ when the strength of each group's clocks is
-kept, a stricter null added afterwards). This difference was first seen after the planned tests had failed and was then tested by registration;
+kept, a stricter null added afterwards), and whichever organ was left out (Figure~\ref{figS5}). This difference was first seen after the planned tests had failed and was then tested by registration;
 brain death cannot be separated here from organ procurement.
 
 \subsection*{A tumour as a whole keeps the patient's time}
@@ -139,11 +143,12 @@ In bulk, the clock state of a tumour paired with that of the same patient's norm
 (Figure~\ref{fig6}). Tumour fibroblasts kept the phase of the patient's normal stroma at about 70--80\% of
 its volume; endothelium kept the phase too, and was not shown to be quieter. Glucocorticoid-target genes were lower throughout the tumour bed, in stroma as much as in cancer cells,
 which argues that the bed receives or relays a weaker signal; we did not show that this causes the quieter stroma, and no
-clock readout predicted outcome.
+clock readout predicted outcome (Figure~\ref{figS6}).
 
 \subsection*{Cancer cells loosen the link to the patient that their stroma keeps}
 Over 15 cancers, the clock genes of cancer cells still covaried between patients in a clock's phase relations, at about
-half the strength of tumour fibroblasts, but followed the patient's time weakly (Figure~\ref{fig7}). Compared with the
+half the strength of tumour fibroblasts, but followed the patient's time weakly (Figure~\ref{fig7}). Most of that gap is the patient's
+time itself: once it was removed, the pattern of fibroblasts fell close to that of cancer cells (Figure~\ref{figS7}). Compared with the
 fibroblasts of the same tumours, cancer cells shared less with the patient in all ten cancers that could be read (significantly in
 six). This
 loss was larger than that of stress genes, but was not shown to be specific to the clock's phase relations. Cancers
@@ -168,8 +173,11 @@ test. The volume of clocks, in contrast, does change with the state of the whole
 
 Several limits bound these statements. Organ-level results come from post-mortem tissue, though the pairing of clocks
 holds in living skin and fat and heart biopsies follow the hour of surgery. A shift of the whole body against the outside
-day is invisible to this reading by construction, and the sizes available could not test it otherwise. No brain disease
-could be read: early analyses gave no result that survived a change of the brain's reference. The negatives hold at the
+day is invisible to this reading by construction, and the sizes available could not test it otherwise. The brain is read less well than
+the body: between the cell types of the cortex other genes share as much time as the clock genes do. With that reservation, the cortex of
+about 160 people with Alzheimer's disease showed neither a loss of coupling (change $+0.08$, 95\,\% $-0.03$ to $0.19$) nor noisier clocks
+(ratio 0.90, 0.72 to 1.13). In bipolar disorder and schizophrenia the clocks seemed less coupled in one brain bank, but not against the
+controls of a second bank: the first bank's controls were the unusual group. The negatives hold at the
 stated margins and not below them. Intensive care, slow death and brain death come with illness, drugs and procurement
 that the data do not separate from lost cues or a lost central clock. The per-cancer classes rest on 10 to 65 patients
 each.

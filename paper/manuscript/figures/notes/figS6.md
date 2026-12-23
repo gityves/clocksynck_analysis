@@ -21,3 +21,12 @@ d purity, e outcome, f clock-gene deficits and adjustments, g louder stroma / co
 ## Review
 An independent agent read the PNG. Applied: mirrored MDE bands (d, h), legend entries for pooled / prediction interval, "no interval" for the unadjusted point. Not applied (judgement or time):
 merging c and e (single-row panels) into smaller cells, a direction cue on the g axis, dropping the permutation-null tick in a (kept: it is the registered null).
+
+## Second drawing (2026-12-23, SUPPLEMENT_PLAN.md)
+Changed: old B (forest) dropped (Figure 6B); order is now A pairing, B pooled all clock genes / core genes, C purity, D stroma, E deficits (folds, 2^log2, log axis, legend "corrected for"), F cortisol, G survival (short panel beside B). Panel A shows three marks per cancer: diamond, light bar to the median of matched genes, dark tick 95 % of stress genes; the permutation-null tick and the PER-free ring are gone (the PER-free values are still printed by the script). Words per plan ("agreement", "stress genes", "cortisol score", "healthy organs").
+Weak points:
+- The matched 95 % per cancer is not stored (only the median, `matched14_median`), so A draws the median as the bar while B draws 95 %: the same grey bar means two things (legend says which). A per-cancer matched 95 % would need a rerun.
+- In A the diamond lies left of the dark tick in 8 of 10 cancers: the figure shows plainly that agreement beyond stress genes holds only in LIHC and KIRC; the message is the pooled one, not per cancer.
+- E: matched-gene bars are 5 % values of log2 deficits turned into folds; PER1's bar is a sliver near 1, PER3 and RORA bars are wide.
+- The cancer list in the caption includes OV, PAAD, CESC, ESCA from D.
+- F row labels: "healthy organs" stands for GTEx (the caption names it).

@@ -22,7 +22,7 @@ from matplotlib.lines import Line2D
 
 import loaders as L
 import paperfig as pf
-from _common import BLUE, BROWN, DATA, EXP, GREEN, GREY, INK, LIGHT, PURPLE, save
+from _common import BLUE, BROWN, DATA, EXP, GREEN, GREY, INK, LIGHT, PURPLE, csv, save
 
 REF = pf.REFERENCE
 CLASS = {"coupled": (BLUE, True), "detached": (PURPLE, True), "unresolved": (PURPLE, False), "unpatterned": ("#9a9a9a", True),
@@ -33,12 +33,12 @@ FULL = {"lung_mixed": "lung, mixed"}
 def drop(ax):
     a = L.arm_couplings().pivot_table(index="cancer", columns="unit", values="coupling")
     a = a.dropna(subset=["fibroblasts"])
-    k = L.classes().set_index("cancer")["class"]
+    sig = csv("exploratory/A513_cancer_classes/output/a524/per_cancer.csv").set_index("cancer").q < 0.05
+    print("significant loss:", list(sig.index[sig]))
     for c, r in a.iterrows():
-        col, _ = CLASS[k[c]]
-        ax.plot([0, 1], [r.fibroblasts, r["cancer cells"]], color=col, lw=1.3, zorder=2)
-        ax.plot([0], [r.fibroblasts], "o", ms=4.4, color=BROWN, mew=0, zorder=3)
-        ax.plot([1], [r["cancer cells"]], "o", ms=4.4, color=col, mew=0, zorder=3)
+        ax.plot([0, 1], [r.fibroblasts, r["cancer cells"]], color="#c4b3d6", lw=1.3, zorder=2)
+        ax.plot([0], [r.fibroblasts], "o", ms=4.8, color=BROWN, mew=0, zorder=3)
+        ax.plot([1], [r["cancer cells"]], "o", ms=4.8, mfc=PURPLE if sig[c] else "white", mec=PURPLE, mew=1.1, zorder=3)
     ends = a["cancer cells"].sort_values()
     y = ends.to_numpy().copy()
     for _ in range(300):  # spread the labels
@@ -48,7 +48,7 @@ def drop(ax):
                 y[i - 1], y[i] = m - 0.0236, m + 0.0236
     for c, yy in zip(ends.index, y):
         ax.plot([1.03, 1.10], [ends[c], yy], color=LIGHT, lw=0.5)
-        ax.text(1.12, yy, FULL.get(c, c), ha="left", va="center", color=CLASS[k[c]][0], fontsize=pf.small())
+        ax.text(1.12, yy, FULL.get(c, c), ha="left", va="center", color=INK, fontsize=pf.small())
     ax.set(xlim=(-0.12, 1.5), ylim=(-0.1, 0.82), ylabel="coupling to the patient's time")
     ax.set_xticks([0, 1], ["fibro-\nblasts", "cancer\ncells"])
     ax.set_yticks([0, 0.4, 0.8])

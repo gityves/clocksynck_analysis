@@ -31,5 +31,5 @@ def save(fig, name: str):
     """svg, pdf and png of a finished figure; prints what still collides."""
     OUT.mkdir(exist_ok=True)
     found = pf.collisions(fig)
-    print(name, "collisions:", found if found else "none")
+    print(name, "collisions:", found if found else "none", "| outside the axes (panel, marks, intervals):", pf.clipped(fig) or "none")
     pf.save(fig, OUT / name, formats=["svg", "pdf", "png"])

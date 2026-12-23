@@ -16,3 +16,17 @@ Weak points seen while drawing:
 - Depression and COPD volume are "not decided" in A382 and their upper arrangement bounds (0.525 for COPD) approach 0.621.
 - Brain-death arrangement: registered D_rho 0.621 (p 0.0045) against compass 0.810 (p 0.139): the figure should lead with the registered value and call the compass one descriptive.
 - Panel g: removing one tissue changes D_rho by -0.12 to +0.10 (Whole Blood, Nerve lowest; oesophagus highest); never reaching the stress-responsive 95th percentile 0.152.
+
+## Second drawing (2026-12-23, SUPPLEMENT_PLAN.md)
+Changed: page a is now A order intervals (band = sudden-death pair spread), B loud organs lose most (log axes, fold; no table names), C alignment, D order kept (gene-set dots, one legend), E brain death keeps volume, F new (A564 brain_death.csv: all organs / without blood / without one organ, bars to the mean 95 % of the strength-kept null), G new simulation (A564 rates.csv; grey = labels exchanged = `reject_raw`, blue = strength kept = `reject_strength`; the third rule "corrected", the compass default, is not drawn), H mice as `slope` + `end_labels`. The old pair-phase histogram and old G (A317 leave-one-tissue-out) are gone. Page b: I-K in folds on log axes with the smallest change seen as bands, M swapped to all clock genes filled / core genes open, words per plan, state rows in the state colours.
+Weak points:
+- B, I, K: the tables hold log ratios of clock-plane variance (|z|^2-like), not of volume (its square root). Panels are labelled "clock variance ... [fold]" rather than "volume", because exp(log ratio) is a variance fold; a volume fold would be its square root. The plan says "volume [fold]": decide.
+- F: A564 values (all organs 0.57-0.73, five seeds) differ from the old A317 D_rho 0.621 and leave-one-out 0.504-0.719; here 0.429-0.631 (strength-kept null). Same data, different permutation scheme and cohort cut; the registered test is A317. Without blood the loss is smaller (0.36-0.58) but still above its (smaller) null: blood carries part of the order but not all.
+- G is a simulation of one design (244 reference, 79 and 301 donors, 12 compartments), not data; "half reordered" is still called 66 % by the strength null, so the test does not claim a reordering is rare. The old null already gives 8.5 % false calls at equal clocks.
+- L caption of the old figure said fatty liver was the only interval excluding 0: inflamed gut (0.004 to 0.050) also excludes it; corrected.
+- A: grey band meaning is only in the caption. H: the second phase is a culture phase, no intervals. I smoking volume is not powered (open).
+
+## Error found while checking (main session, 2026-12-23)
+- **S5a E, sign.** `A315 descriptive.csv` stores sudden deaths *over* intensive care (`fast_vs_postmortem`, Q* +0.404). Both drawings and both captions had it as intensive care over
+  sudden death, i.e. louder clocks in intensive care, against Figure 5D. Now drawn as intensive care / sudden death = 0.67. The brain-death row was right.
+- S5a C: "intensive care" (74 donors, A554) and "living brain" (79, A314) are the same state; one row is kept (A314, which stores the null).

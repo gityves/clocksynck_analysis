@@ -10,3 +10,13 @@ Panels drawn: a-i. All numbers read from output tables by the script (printed li
 - b: only 19 of 27 tissues beat the responsive 95th percentile: the shared-variance claim is solid against matched genes, weaker against stress-responsive genes.
 - c: the clock is above the matched median in 27 of 27 tissues but above their 95th percentile in 10 of 27 (A294b "above in 27 / 27" in the storyline is the median comparison).
 - i: sign of the drawn needle follows the figures' convention (negated shift); the aligned programme is the grey needle at 0 h.
+
+## Second drawing (2026-12-23, SUPPLEMENT_PLAN.md)
+- Form: one legend row; A with direct labels (measured / if organs followed body time perfectly); B on log axes with direct labels, identity line; C is now a sorted lollipop of the 27 per-organ ratios (fold), filled where beyond 95 % of matched genes (was a log-log scatter with grey bars); D and E use the guide lines "same noise" / "grows with volume" of Figure 3E (the old 0.5 guide is dropped; mouse: registered waveform filled, three alternatives open and thin; the fourth old "waveform" was the registered one, A425 waveform H, now removed as a duplicate); F as a short strip in the third column over G; I as a clock face (before grey, misaligned orange, sector = interval) without the legend.
+- Letters unchanged. Layout: F and G share the third column beside D and E; H and I share the last row.
+- Numbers unchanged against the old caption (all printed lines agree: 0.138 / 0.248, 7.7 / 8.5 / 13.9 days, 7.3 / 13.1 h, 3.96 h / 0.355).
+## Weak points (second drawing)
+- B shows squared volume (S, as in Figure 3D); the plan says "volume of the clock genes": kept squared to stay consistent with Figure 3, the label says so.
+- D and E are tall panels (5 rows each) because they share rows with F and G; some empty space between rows. F is one strip: the least informative panel, kept short.
+- G time constants still rest on typed design constants (6 h / 5 d, 12 h / 3.5 d); no table.
+- H: two bars; the right-hand grey zone label says "beyond half a day", the plan says shade beyond 12 h: done, but the panel remains two marks.

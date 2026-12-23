@@ -433,6 +433,18 @@ halvings of its Spearman--Brown corrected split-half reliability\cite{spearman19
 being at least 0.355; otherwise, for example when the compartments share one phase, the joint offset distance is the
 only arrangement statistic.
 
+When a third group was the reference of both (intensive care and brain death against sudden deaths), the statistic was
+$D_\rho$, the circular correlation of the first group's pair phases with the reference's minus that of the second group's,
+the larger group subsampled to the size of the smaller. Exchanging labels is not a valid null here: a group whose clocks
+are only quieter or noisier reproduces any order less well, and in simulation (244, 79 and 301 donors, 12 organs, 200
+cohorts per condition) label exchange called a new order in 40 to 95\% of cohorts that had none. The null therefore gave
+the three groups the same order and each its own strength: the moduli of a group's pair correlations were kept, their
+arguments replaced by those of the leading eigenvector of the reference's correlation matrix, and donors were drawn from
+the complex normal distribution with that correlation (1,000 draws). It called a new order in 1.5 to 4\% of cohorts without
+one, in 66\% when half of the organs had exchanged their phases and in 98.5\% when all had. $D_\rho$ was compared with the
+same statistic on the gene sets, each standardised by its own null. This null replaced label exchange after brain death had
+been tested.
+
 \paragraph{Clock shape.} The template's shape may not be the compartment's. Each call was re-read with the called
 compartment alone projected with each of 30 plausible shapes (the GTEx tissue waveforms except brain, testis and blood),
 its host unchanged (500 permutations each), and called robust when every shape gave the same direction with $P < 0.05$.
