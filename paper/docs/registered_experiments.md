@@ -19186,3 +19186,23 @@ LR' is run on the same data for comparison.
 **Use.** H570.1 and H570.2 pass and H570.3 holds: "the clock of the lesion runs late" stands. H570.1 passes, H570.2 fails or NR1D1 stands out: the text says which part is NR1D1. H570.1 fails: psoriasis is no longer called a shifted clock without the user's decision.
 **Limits.** Peak times are fixed to a reference: a lesion in which many genes change peak time the same way is a delay by definition. Person-specific non-clock signals shared by two biopsies enter C.
 **Code.** `paper/exploratory/A570_lesion_one_clock/scripts/a570.py`.
+
+## A572 (2026-12-23, user: "improving the shape test, but we should avoid false negative as the adrenal gland"; development on seen tissues and simulation, then one confirmation run on unseen tissues; **NOT BLIND**: A569 on seven GTEx solid tissues and on every disease, fetal and line unit, `adrenal.py`; **BLIND**: every reading of every other GTEx tissue, every shuffled data set, every simulated cell below): can the arms test tolerate a real clock that departs from the reference, without accepting programmes that are not a clock?
+**The flaw.** p_clock (A569) tests an exact fit to the reference loadings, so its power to reject a true clock with one odd gene grows with n and with the strength of the clock; it must not veto. The evidence wanted is comparative (clock or separate arms) and has to tolerate departures.
+**Readings compared.** T as in A569. *clock*: T > 0 and the separate arms rejected; *not a clock*: T <= 0 and p_tol < 0.05; otherwise *not decided*. A clock with p_clock < 0.05 is reported as "clock, departs from the reference" (information).
+- p_tol: as p_clock, but each bootstrap data set is drawn from a clock whose loadings depart from the reference (per gene, peak SD 1.5 h, log amplitude SD 0.3: the perturbation of A569, not tuned here).
+- Separate arms rejected by **V1**: p_rival < 0.05 (parametric, A569); **V2**: p_shuffle < 0.05, T against data sets in which the night-arm genes are taken from other samples than the morning-arm genes (within strata; keeps every real departure within each arm).
+- **Old**: the A569 rule ("two arms").
+**Real positives.** GTEx sudden deaths (Hardy 1-2), tissues with >= 40 donors, all hours, in which the 14 genes follow the recorded hour: mean R2 of the 14 cosinors above its label permutations (1,000) at p < 0.01. This uses neither the covariance nor the reference shape. Each is read at all hours and at 08-18 h (>= 25 donors).
+**Real negatives.** From the same tissues, 10 data sets each: *arms unlinked* (night arm from other donors); *morning arm only* (each night gene shuffled on its own); *night arm only* (the reverse).
+**Simulation.** The A569 kinds, n 30 and 65, strength 0.5 and 1, loadings exact or perturbed, plus one new negative, *both arms together* (one factor raises both arms, reference amplitudes); 100 data sets per cell.
+**Development.** The seven tissues of A569 and the simulation. V1 is kept if its false "clock" rate is <= 0.08 in every simulated negative cell and on average in each kind of real negative of the seven tissues; otherwise V2 on the same terms; otherwise nothing is adopted. The choice does not look at the disease, fetal or line units.
+**Confirmation (one run, every other tissue; brain regions included).**
+- H572.1 (primary, false negatives): all hours, at least 90 % of the positives read "clock" and at most 5 % "not a clock".
+- H572.2 (primary, false positives): each kind of real negative reads "clock" in <= 0.08 on average, all hours and 08-18 h.
+- H572.3: at 08-18 h at most 5 % of the positives read "not a clock" (power there is reported, no threshold).
+Descriptive: the same with the old rule; tissues without a rhythm on the recorded hour; which gene departs (single omissions) where p_clock < 0.05.
+**Real units.** With H572.1 and H572.2 passed, the units of A569 Part C are read again (not blind; T is known, so V1 cannot turn the oesophageal cancer cells, T -3.1, into a clock).
+**Use.** Pass: replaces the A569 reading in compass (information and flag, no call changes). Fail: A569's flag is withdrawn for "neither" with T > 0, and the limit is written down.
+**Limits.** Tissues share donors, so shares over tissues are not independent. The reference shape was learned from GTEx tissues, among them these. A state standing still along the clock's axis still passes.
+**Code.** `paper/exploratory/A572_tolerant_arms/scripts/a572.py`.
