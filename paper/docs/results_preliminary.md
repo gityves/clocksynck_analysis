@@ -15058,9 +15058,9 @@ One-sided 5 %, 200 cohorts per row (corrected: 100). Admissible (<= 0.08, correc
   subsamplings of the larger arm; the strength of the clocks explains 0.07 of it; p 0.001 to 0.002. Without blood 0.36 to 0.58, p 0.0005. Leaving out one tissue
   at a time: p 0.0005 to 0.0105 (weakest without lung). Against gene sets under the same null: z 3.91, 95th percentiles 1.13 (matched) and
   1.31 (responsive), 200 each; one responsive set is higher. The compass p of 0.139 came from the correction, which this simulation rejects.
-- **Implementation.** clocksync branch `order-null` (`compass.order.against_baseline`): the row is called, compared with gene sets and in the Holm family. On identical
+- **Implementation.** clocksync 0a26e98 (`compass.order.against_baseline`; tag `before-order-null` is the version before): the row is called, compared with gene sets and in the Holm family. On identical
   simulated inputs the package and the prototype give the same null (mean 0.137 / 0.138, SD 0.145, 95 % point 0.378 / 0.379); its rejection rate at x0.7, averaged over
-  40 subsamplings, is 0.053. Not merged while other compass runs use the main checkout.
+  40 subsamplings, is 0.053. Test suite: 272 passed.
 - **To check elsewhere:** any other result whose p comes from permuting labels of an *agreement* between groups of unequal rhythm strength (A379 order of the chronic
   conditions are upper bounds, where this error is conservative; the between-arm order test of compass permutes labels too and was not simulated here).
 <!-- src: paper/exploratory/A564_order_null/output/{rates,sims,brain_death,brain_death_sets}.csv; logs results/logs/{sim,brain_death,brain_death_sets}.log -->
