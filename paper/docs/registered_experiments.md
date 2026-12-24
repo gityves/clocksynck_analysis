@@ -19640,3 +19640,10 @@ Expected power for H597.1 with about 40 cohorts: over 0.9 for a ratio of 0.68, 0
 - **H604.2:** the same pooled over (a)-(c).
 - **H604.3:** the clock of inflamed skin runs late (psoriasis: 1.0-1.5 h, A347): shift below 0 in (a).
 **Meaning fixed now.** H604.1 or H604.2 passing: the loosening of inflamed skin holds with hours known. All kappas near 1 with intervals above 0.7: it is not reproduced in mice (another inflammation, one day instead of years). A wide interval: undecided.
+
+**A604, arms and batches fixed before scoring (2026-12-24; data built, no clock or output value seen).**
+- (a) Four of the twelve arrays per arm are from mice fed only at midday or early in the night for 21 days (paper, Methods), which moves the skin clock. Primary: the 8 + 8 arrays of mice fed ad libitum. The 12 + 12 of the text above are shown.
+- (a) The arrays were run in four batches, two of them at ZT9 only. On 12,056 genes outside all clock, responsive and output lists batch explains 52 % of the variance, hour 26 %, arm 24 %. Every batch holds both arms: one level per batch, common to the arms, is fitted together with the daily swing of each arm; residuals of both arms are resampled together. Simulated states on this design: kappa 1.00 and 0.51 for true values 1 and 0.5, coverage 0.92-0.95, called below 1 in 3-4 % (true 1) and 85 % (true 0.5; 29 % at twice the noise). Without batch levels a halving is called in 6 %. The reading without batch levels is shown.
+- Log2 intensities, lowest quarter of the genes and genes with gaps dropped. (b), (c): reading of A602 unchanged. Own outputs of the epidermis are read in all three.
+- H604.1 and H604.3 need a clock read in both arms (signal to noise 3) and, for H604.1, outputs read in the untreated arm; else "not readable". H604.2 pools the primary reading of (a) with (b) and (c). H604.3 passes when the whole interval lies below 0.
+- Code: `paper/exploratory/A604_inflamed_mouse_skin/scripts/{build,a604}.py`; check: `output/check.csv`.
