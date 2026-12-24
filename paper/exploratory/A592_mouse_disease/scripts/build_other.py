@@ -42,7 +42,7 @@ def finish(name, expr, meta, info, files):
     """expr: samples x genes; meta indexed like expr; writes and checks."""
     od = OUT + name; os.makedirs(od, exist_ok=True)
     assert list(meta["sample"]) == list(expr.index) and expr.index.is_unique and expr.columns.is_unique
-    expr.columns = [{"BMAL1": "ARNTL"}.get(str(c).upper(), str(c).upper()) for c in expr.columns]  # NCBI now names Arntl "Bmal1"
+    expr.columns = [{"BMAL1": "ARNTL", "GM129": "CIART", "CHRONO": "CIART", "BHLHB3": "BHLHE41"}.get(str(c).upper(), str(c).upper()) for c in expr.columns]  # NCBI now names Arntl "Bmal1"
     assert expr.columns.is_unique
     expr.astype("float32").to_parquet(od + "/expr.parquet")
     cols = ["sample", "animal", "tissue", "zt", "time_raw", "light", "arm", "age", "genotype", "sex", "replicate", "batch"]
@@ -241,13 +241,67 @@ def masri():
                 kind="log2", tissue="liver", control="control", disease=["tumour"],
                 notes=f"Affymetrix MoGene-2.0 ST (GPL16570), PLIER linear signal from the series matrix; log2-transformed here (max raw {'>100, linear' if lin else 'log scale already'}); "
                       "probe set -> first symbol of GEO platform gene_assignment; several probe sets per symbol: the one with the highest mean kept. Liver of WT and tumour-bearing KrasLSL-G12D;p53fl/fl mice at ZT0/4/8/12/16/20, 3 replicates each (36 samples). "
-                      "LD 12:12 assumed. Tumour burden / age at killing not in GEO. Animal ids unknown. Probe sets without a gene symbol dropped.")
+                      "LD 12:12 assumed. Tumour burden / age at killing not in GEO. Animal ids unknown. Probe sets without a gene symbol dropped. Clipping at 1e-3 before log2 (min raw signal near 0) gives a long low tail; CIART appears on the array as Gm129/Chrono (renamed).")
     finish("GSE73222_lungtumour_liver", x.T, meta, info, [f, pf])
+
+
+# ---------- GSE59404 Haspel 2014, lung, endotoxaemia vs untreated, Illumina MouseRef-8 v2 ----------
+def haspel():
+    import io
+    acc = "GSE59404"; f = f"{IN}{acc}/{acc}_series_matrix.txt.gz"; pf = IN + "GPL6885/GPL6885.txt"
+    s = series_samples(acc)
+    lines = gzip.open(f, "rt").read().split("\n")
+    b = lines.index("!series_matrix_table_begin"); e = lines.index("!series_matrix_table_end")
+    x = pd.read_csv(io.StringIO("\n".join(lines[b + 1:e])), sep="\t", index_col=0); x.columns = [c.strip('"') for c in x.columns]
+    pl = open(pf).read().split("\n"); pb = [i for i, l in enumerate(pl) if l.startswith("!platform_table_begin")][0]
+    pe = [i for i, l in enumerate(pl) if l.startswith("!platform_table_end")][0]
+    ann = pd.read_csv(io.StringIO("\n".join(pl[pb + 1:pe])), sep="\t", dtype=str, usecols=["ID", "Symbol"]).set_index("ID").Symbol.str.upper()
+    x = x.loc[x.index.intersection(ann.index)]; x.index = ann.loc[x.index].values; x = x[x.index.notna()]
+    keep = s[s["c_treatment"].isin(["LPS", "untreated"])].copy()   # 14 samples with treatment NA are dropped (not described in GEO)
+    x = collapse(x[keep.gsm.tolist()], "maxmean")
+    th = keep["c_time collected"].astype(float)
+    meta = pd.DataFrame({"sample": keep.gsm, "animal": "", "tissue": "lung", "zt": (10 + th) % 24, "time_raw": "t=" + keep["c_time collected"] + " h after start (LPS at t=0)",
+                         "light": "constant", "arm": np.where(keep.c_treatment == "LPS", "LPS", "control"), "age": "", "genotype": "WT C57BL/6", "sex": "",
+                         "replicate": "", "batch": "day" + (th // 24).astype(int).astype(str)})
+    info = dict(acc=acc, title="CIRCADIAN RHYTHM REPROGRAMMING DURING LUNG INFLAMMATION / Microarray Experiment #2", paper="Haspel et al. 2014 (circadian rhythm reprogramming during lung inflammation; journal and DOI not verified)",
+                kind="log2", tissue="lung", control="control", disease=["LPS"],
+                notes="Illumina MouseRef-8 v2 (GPL6885) VSN-normalised values from the series matrix (already log-like, quantiles in bundle.json); probe -> platform Symbol, best-mean probe per symbol. "
+                      "Design (GEO overall design): constant conditions (called 'LL 12:12' / CT in GEO, ambiguous), single i.p. LPS 12 mg/kg at CT10 on the day of the experiment; groups of 3-4 mice per time every 4 h for 2-3 days. "
+                      "'time collected' = hours since LPS injection; the zt column is therefore (10 + t) mod 24 = CT of killing, with `batch` giving the day (t//24). "
+                      "Untreated arm 0-72 h (57 samples); LPS arm 0-44 h roughly (41 samples), so LPS animals are sampled at 1-2 passes of each CT and are acutely ill (time since LPS confounded with CT). "
+                      "14 samples with treatment NA were dropped. Two biological samples are technical duplicates on the chip (kept as separate GSMs). Mouse ids unknown. "
+                      "Experiment #1 (GSE59396, basal LD/DD lung only) not built (no disease arm).")
+    finish("GSE59404_lps_lung", x.T, meta, info, [f, pf])
+
+
+# ---------- GSE240689 sleep deprivation, cerebellum / forebrain / liver ----------
+def sleepdep():
+    acc = "GSE240689"; f = f"{IN}{acc}/{acc}_mouse_sleep_design_circadian_readcount.txt.gz"; s = series_samples(acc)
+    x = pd.read_csv(f, sep="\t", index_col=0); x.columns = [c.strip('"') for c in x.columns]
+    gi = pd.read_csv(GENE_INFO, sep="\t", usecols=[2, 5], dtype=str); e2s = {}
+    for sym, db in zip(gi.iloc[:, 0], gi.iloc[:, 1]):
+        mo = re.search(r"Ensembl:(ENSMUSG\d+)", db)
+        if mo: e2s[mo.group(1)] = sym.upper()
+    x.index = [e2s.get(str(i).split(".")[0], np.nan) for i in x.index]; x = collapse(x, "sum")
+    assert set(x.columns) == set(s.title)
+    for tis in ["Cerebellum", "Forebrain", "Liver"]:
+        sub = s[s.c_tissue == tis].copy()
+        ct = sub.title.str.extract(r"^CT(\d+)_")[0].astype(float)
+        arm = np.where(sub.c_treatment == "control", "control", "sleep_deprivation")
+        meta = pd.DataFrame({"sample": sub.gsm, "animal": "", "tissue": tis.lower(), "zt": ct % 24, "time_raw": sub.title + " | " + sub["c_time point"], "light": "DD", "arm": arm,
+                             "age": "", "genotype": "WT C57BL/6", "sex": "", "replicate": sub.title.str.extract(r"-(\d)_")[0], "batch": ""})
+        xx = x[sub.title.tolist()]; xx.columns = sub.gsm.tolist()
+        info = dict(acc=acc, title="Circadian-affected tissue specificity is linked to aging and longevity [sleep deprivation experiment]", paper="Lu lab, 2023 series (Lu et al. 2021 protocol); first author, DOI not verified",
+                    kind="counts", tissue=tis.lower(), control="control", disease=["sleep_deprivation"],
+                    notes="Read counts (Ensembl ids -> NCBI symbols, summed). Sleep deprivation by slowly rotating drum for 10 h (06:00-16:00, the resting phase); controls undisturbed; tissues then collected at six consecutive 4 h time points (CT4 ... CT24) in constant darkness, 2 mice per time and arm. "
+                          "zt column = CT from the sample title (CT24 stored as 0; GEO 'time point' says DD0/DD4/...; DD hours and CT agree for 4..20, 24 = DD0). The sampling starts only after the deprivation, so the SD arm is recovery, not sleep loss in progress; "
+                          "the day of CT relative to deprivation is not stated. 2 replicates per time. Kidney excluded: sleep-deprivation arm has a single time point. Mouse ids shared across organs unknown (suffix -1/-2 is replicate number).")
+        finish(f"GSE240689_sleepdep_{tis.lower()}", xx.T, meta, info, [f, f"{IN}{acc}/{acc}_series_matrix.txt.gz"])
 
 
 if __name__ == "__main__":
     import sys
-    which = sys.argv[1:] or ["arthritis", "kpc", "adtrf", "malaria", "oglcnac", "masri"]
+    which = sys.argv[1:] or ["arthritis", "kpc", "adtrf", "malaria", "oglcnac", "masri", "haspel", "sleepdep"]
     if "arthritis" in which: arthritis()
     if "kpc" in which:
         kpc("GSE337972", "heart", "GSE337972_kpc_heart"); kpc("GSE308727", "diaphragm", "GSE308727_kpc_diaphragm")
@@ -255,3 +309,5 @@ if __name__ == "__main__":
     if "malaria" in which: malaria()
     if "oglcnac" in which: oglcnac()
     if "masri" in which: masri()
+    if "haspel" in which: haspel()
+    if "sleepdep" in which: sleepdep()

@@ -64,12 +64,19 @@ class Animals:
 
 
 class Persons:
-    """Repeated sampling: every person has at least three hours; a person's own mean is removed."""
+    """Repeated sampling: every person (in every arm) has at least three hours; a person's own mean is removed. When the same persons
+    are in both arms, persons are resampled as pairs and labels are exchanged within the person."""
 
     def __init__(self, hours, case, person):
-        t, case, person = np.asarray(hours, float), np.asarray(case, bool), np.asarray(person)
-        self.who = [np.flatnonzero(person == p) for p in np.unique(person)]
-        self.pcase = np.array([case[k][0] for k in self.who])
+        t, case, person = np.asarray(hours, float), np.asarray(case, bool), np.asarray(person).astype(str)
+        ids = np.unique(person)
+        self.paired = all(len(set(case[person == p])) == 2 for p in ids)
+        units = [(p, c) for p in ids for c in (True, False) if np.sum((person == p) & (case == c)) >= 3]
+        if self.paired:
+            keep = [p for p in ids if (p, True) in units and (p, False) in units]
+            units = [(p, c) for p in keep for c in (True, False)]
+        self.who = [np.flatnonzero((person == p) & (case == c)) for p, c in units]
+        self.pcase = np.array([c for _, c in units])
         self.h = [_row(t[k])[0] for k in self.who]
 
     def _each(self, Z):
@@ -80,13 +87,17 @@ class Persons:
         return np.array([A[c].mean(0), A[~c].mean(0)])
 
     def boot(self, Z, n, rng):
-        A, out = self._each(Z), []
-        for k in (np.flatnonzero(self.pcase), np.flatnonzero(~self.pcase)):
-            out.append(A[k][rng.integers(0, len(k), size=(n, len(k)))].mean(1))
-        return np.stack(out, 1)
+        A = self._each(Z)
+        k1, k0 = np.flatnonzero(self.pcase), np.flatnonzero(~self.pcase)
+        i1 = rng.integers(0, len(k1), size=(n, len(k1)))
+        i0 = i1 if self.paired else rng.integers(0, len(k0), size=(n, len(k0)))
+        return np.stack([A[k1][i1].mean(1), A[k0][i0].mean(1)], 1)
 
     def permuted(self, rng):
-        return rng.permutation(self.pcase)
+        if not self.paired:
+            return rng.permutation(self.pcase)
+        flip = np.repeat(rng.random(len(self.pcase) // 2) < .5, 2)
+        return np.where(flip, ~self.pcase, self.pcase)
 
 
 hours_of = lambda z: np.angle(z) * HOURS                                              # noqa: E731

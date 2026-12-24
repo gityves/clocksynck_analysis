@@ -19482,3 +19482,11 @@ Tissues read: R_T beyond companions (p <= 0.05), 0.1 <= kappa_T <= 0.9. Pooled L
 - H592.4: treatment that restores timing (caloric restriction at night, time-restricted feeding) brings kappa back: log kappa(treated against healthy) minus log kappa(diseased against healthy) > 0, pooled.
 **Checks passed before scoring.** Known feeding shifts of A580 recovered (seven tissues, difference 0.6 h at most); planted changes in healthy mouse tissues (120 splits): outputs 4 h or halved found in all, interval coverage 0.80-1.00, false positives 0.05.
 **Limits.** Two to five mice per hour; cell mix changes with disease; genes of one laboratory's healthy mice.
+
+## A593 (2026-12-24, same question as A592 in human cells and tissue; one run; **NOT BLIND**: published gene lists (hepatitis C changes the liver's daily genes; fat of men with diabetes has fewer daily genes; MYC disrupts clock and outputs in cancer lines); times of GSE104674 used in A130 without reading the groups apart; **BLIND**: every value below): human tissue and cells with known hours, disease against control
+**Data.** `outputs_bundles_timed/`, built blind: human hepatocytes in chimeric mice with and without hepatitis C (GSE200812, 18 and 18 mice, 6 times); fat of 6 lean men and 6 men with type 2 diabetes, 4 biopsies each (GSE104674); myotubes of donors with and without type 2 diabetes after synchronisation (GSE182117, 5 and 7 donors, 8 times; no systemic cue there); neuroblastoma and osteosarcoma lines with MYC off and on (GSE221103, GSE237608, GSE221173, two replicates each). Shown: myotubes with saturated fat (GSE205677), sun-exposed against protected skin of 20 persons (GSE326530).
+**Reading.** As A592, with the GTEx programme of the tissue (sudden deaths) and the shared programme; persons resampled where a person gives several hours.
+- H593.1: disease in human tissue (hepatitis C, fat, myotubes): mean log kappa < 0 (random effects), one-sided p < 0.05.
+- H593.2: MYC: outputs lose more than the clock in the three lines pooled, one-sided p < 0.05 (shared programme).
+**Limits.** Three studies, 5 to 18 units per arm; a null is read by its interval.
+**Code.** `paper/exploratory/A592_mouse_disease/scripts/{series,timed,a592}.py`.

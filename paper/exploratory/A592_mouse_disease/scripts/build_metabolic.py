@@ -242,6 +242,53 @@ def b_GSE102072():
             'Hour from GEO sample records (title and characteristics "time: ZTn"); ZT24 stored as zt 0 (time_raw keeps ZT24). WT: 6 times x 2 reps (WT_TRF is missing ZT12 rep 1); Bmal1 LKO 6 times x 1; Cry1Cry2 DKO and Rev-erb LDKO 8 times (3-h spacing) x 1. Sex not on record. TRF window not read from the series page. Series matrix is not served by GEO FTP for this series; samples/metadata taken from the GEO text dump gsm_brief.txt, FPKM from the supplementary csv.'],
            [f, fb, f'{SRC}/{acc}/family_brief.txt'], [ftp(acc, 'GSE102072_FPKM_GRCm38_symbol.csv.gz'), 'https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE102072&targ=gsm&form=text&view=brief'])
 
-ALL = dict(GSE102072=b_GSE102072, GSE190939=b_GSE190939, GSE217853=b_GSE217853, GSE233440=b_GSE233440, GSE52333=b_GSE52333, GSE249343=b_GSE249343, GSE75523=b_GSE75523, GSE93903=b_GSE93903, GSE87425=b_GSE87425)
+def b_GSE252364():
+    acc = 'GSE252364'; m, _ = read_series(gse(acc)); rows = {}
+    for g, r in m.iterrows():
+        mm = re.match(r'(liver|suprachiasmatic nucleus|SCN)?.*?,\s*(control|MCD),\s*(\d+),\s*replicate\s*(\d)', r['Sample_title'])
+        assert mm, r['Sample_title']
+        rows[(r['ch:tissue'], 'CTL' if r['ch:treatment'] == 'control' else 'MCD', int(r['ch:circadian time']), int(mm.group(4)))] = (g, r)
+    for tis, fn, nm in [('liver', 'liver', 'GSE252364_liver'), ('suprachiasmatic nucleus', 'SCN', 'GSE252364_scn')]:
+        f = f'{SRC}/{acc}/GSE252364_{fn}_gene_counts.csv.gz'
+        raw = pd.read_csv(f, index_col=0, header=None, skiprows=1)
+        hdr = pd.read_csv(f, nrows=0).columns[1:]
+        raw.columns = list(hdr); raw.index = [str(i).split('|')[-1] for i in raw.index]
+        pos = {}; cols = []; rec = []
+        for i, c in enumerate(hdr):
+            ct, trt, _ = c.split(); ct = int(ct[2:]); k = (ct, trt); pos[k] = pos.get(k, 0) + 1
+            g, r = rows[(tis, trt, ct, pos[k])]
+            sex_col = 'F' if c.split()[2].startswith('F') else 'M'
+            assert r['ch:Sex'] == {'M': 'male', 'F': 'female'}[sex_col], (c, r['ch:Sex'])
+            rec.append(dict(sample=g, tissue=tis, zt=ct % 24, time_raw=f'CT{ct}', light='DD', arm='control' if trt == 'CTL' else 'MCD', diet='control' if trt == 'CTL' else 'methionine/choline-deficient (11 days)', genotype='C57BL/6', sex=r['ch:Sex'], replicate=str(pos[k])))
+        X = raw.T; X.index = [r['sample'] for r in rec]; X = collapse(X, 'counts')
+        finish(nm, acc, 'Effect of methionine/choline deficient diet on liver and SCN circadian transcriptome', 'GEO series GSE252364 (first author and DOI not read)', 'counts', tis, X, pd.DataFrame(rec), 'control', ['MCD'], [],
+               ['MCD (NASH model) vs control diet for 11 days, ad libitum fed, 6 CT x 3 replicates (2 male, 1 female). Hour given as circadian time (CT) on the records; "zt" column = CT (same numeric hour, light assumed DD, origin not verified). Pairing of the count columns to GEO samples by (tissue, arm, CT, replicate index 1-3 = order within group); the count file labels duplicated for CT8 control (M1 twice), read by position and checked against sex (M,M,F). Liver and SCN of the same mouse (animal ids not given). Gene counts file as deposited (ENSEMBL|symbol ids), duplicates summed.'],
+               [f, gse(acc)], [ftp(acc, f'GSE252364_{fn}_gene_counts.csv.gz')])
+
+def b_GSE217492():
+    acc = 'GSE217492'; f = f'{SRC}/{acc}/GSE217492_raw_counts_data_with_names.xlsx'
+    d = pd.read_excel(f); d.columns = [str(c).strip() for c in d.columns]
+    m, _ = read_series(gse(acc)); d = d.drop(columns=['gene_id']).set_index('gene_name').T
+    rec = []; keep = []
+    for g, r in m.iterrows():
+        t = r['Sample_title'].strip(); assert t in d.index, t
+        mm = re.match(r'(chow|cdHFD)_(male|female)_ZT(\d+)_(?:r)?ep_(\d)', t); diet, sex, zt, rep = mm.groups()
+        keep.append(t); rec.append(dict(sample=g, tissue='liver', zt=int(zt), time_raw=f'ZT{zt}', light='LD', arm=diet, diet='chow' if diet == 'chow' else 'choline-free methionine-low HFD (2 weeks)', genotype='WT', sex=sex, replicate=rep))
+    X = d.loc[keep]; X.index = m.index; X = collapse(X, 'counts')
+    finish('GSE217492_liver', acc, 'Non-alcoholic steatohepatitis disrupts diurnal liver transcriptome rhythms in mice', 'GEO series GSE217492 (first author and DOI not read)', 'counts', 'liver', X, pd.DataFrame(rec), 'chow', ['cdHFD'], [],
+           ['Choline-free, methionine-low HFD (cdHFD, NASH model) vs chow, 2 weeks; 4 times (ZT2, 8, 14, 20; 6-h spacing) x 4 replicates (2 male + 2 female per time, sexes pooled in the arm, sex column kept). One title in the cdHFD ZT14 group reads "male rep 3" (expected female rep 3): sex taken from the title as deposited, possible label typo. Two titles contain typos ("ZT14_ep_1") that were handled. Light regimen assumed LD; counts as deposited in xlsx (named genes, duplicates summed). Only 4 clock times per arm.'],
+           [f, gse(acc)], [ftp(acc, os.path.basename(f))])
+
+def b_GSE84580():
+    for tis, nm, src in [('skeletal muscle stem cells', 'GSE84580_muscle_stem', 'muscle stem cells'), ('epidermal stem cells', 'GSE84580_epidermal_stem', 'epidermal stem cells')]:
+        def f(g, r, tis=tis):
+            t = r['Sample_title']; mm = re.match(r'(?:satellite cells|epidermal stem cells)\s+(.*?)\s+T(\d+),\s*(?:biological )?replicate\s*(\d+)', t); assert mm, t
+            lab, zt, rep = mm.groups(); arm = lab.replace(' animal', '').replace('calorie restriction diet', 'CR').replace('control diet', 'ND').replace('high fat diet', 'HFD').replace(' ', '_')
+            age = 'aged' if 'aged' in lab else 'young' if 'young' in lab else 'adult' if 'adult' in lab else ''
+            return dict(sample=g, tissue=tis if r['Sample_source_name_ch1'] == src else 'x', zt=int(zt), time_raw=f'T{zt}', light='', arm=arm, age=age, diet=arm.split('_')[-1] if arm.split('_')[-1] in ('CR', 'ND', 'HFD') else '', genotype='WT' if tis.startswith('skel') else 'Per1-Venus BAC transgenic', replicate=rep)
+        arr_bundle('GSE84580', 'GPL11180', nm, tis, f, '', [], [], ['Series is the superseries of GSE84521 (epidermal stem cells) and GSE84522 (satellite cells). Arms are the literal title text with "animal" dropped, diet abbreviated: ND normal diet, CR calorie restriction, HFD high fat diet; age words (young / adult / aged) only when in the title. Two labelings of normal diet exist in the titles (e.g. "ND_control" vs "adult_ND") and the title alone does not say which control belongs to HFD vs ageing/CR comparison; they are kept as separate arms (Solanas 2017: HFD vs ND at 15 weeks; adult vs aged and aged+CR). T0..T20 read as hours from the title (Zeitgeber assumed, not verified); light regimen and age in weeks not parsed (GEO characteristic fields are shifted between samples). Sex not parsed. Probe-to-gene via GPL11180; RMA log2 as deposited. Control/disease/rescue arms left to the user.'],
+                   'Adult stem cells undergo circadian reprogramming during ageing (' + tis + ')', 'Solanas 2017 Cell (accession matches title; DOI not read)', tissue_filter=tis)
+
+ALL = dict(GSE84580=b_GSE84580, GSE252364=b_GSE252364, GSE217492=b_GSE217492, GSE102072=b_GSE102072, GSE190939=b_GSE190939, GSE217853=b_GSE217853, GSE233440=b_GSE233440, GSE52333=b_GSE52333, GSE249343=b_GSE249343, GSE75523=b_GSE75523, GSE93903=b_GSE93903, GSE87425=b_GSE87425)
 if __name__ == '__main__':
     for a in (sys.argv[1:] or ALL): ALL[a]()
