@@ -19702,3 +19702,5 @@ Expected power for H597.1 with about 40 cohorts: over 0.9 for a ratio of 0.68, 0
 - Shown: the other groups that pass; as measured; circularity.
 **Readings.** Pass: outputs go with their organ's clock in both directions; one quality factor does not explain A583. Fail with an interval of the circularity that excludes 1: the own part of A583 is mostly not a moved clock. Fail otherwise: not decided. Limits as A608.
 **Code.** `paper/exploratory/A609_circle_organs/scripts/a609.py`.
+
+**A609, power note (2026-12-24, before scoring; `output/{power,power_inputs_*}.csv`, `gate.json`).** Power 0.98, 0.96 and 0.98 (sudden, intensive care, slow); false calls <= 0.02: all pass. In sudden deaths outputs that follow one direction only still give a circularity of 0.47 to 0.50 (0.34 to 0.39 in slow deaths), from a rest of the shared time; none is called, because the reading with 1.25 times the shared time removes it. A circularity near 0.5 is therefore not half a circle.
