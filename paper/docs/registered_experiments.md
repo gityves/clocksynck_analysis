@@ -19575,3 +19575,12 @@ Expected power for H597.1 with about 40 cohorts: over 0.9 for a ratio of 0.68, 0
 
 ### A597, cohorts fixed before scoring (2026-12-24)
 79 bundles were delivered. Left out because they hold persons of a cohort already read: GSE106992, GSE87466, GSE143323 (57 of 58 samples in GSE220915), GSE224783, GSE113439, GSE115650 (some samples correlate above 0.85 with GSE86356 and GSE220915) and GSE54456 (42 samples also in GSE13355 by its record). 72 enter, 67 of them in the pool (1,832 cases, 951 controls); five are a second vessel, layer or tissue of a series already in the pool. Classes: heart failure, atrial fibrillation, COPD, COVID-19, pulmonary hypertension, atherosclerosis, dilated and dissected aorta, fatty liver, cirrhosis, alcoholic hepatitis, biliary atresia, bowel inflammation, eosinophilic and reflux oesophagitis, Barrett's, gastritis, psoriasis, atopic dermatitis, type 2 diabetes, dystrophy, myositis, cachexia, obesity. Not independent of cohorts read before in every case: persons can recur under other accession numbers when neither the record nor the profiles show it.
+
+## A600 (2026-12-24, registered before scoring): inflamed skin again, in new pairs
+**NOT BLIND.** The same cohorts were read in A597 with each arm's own clock (psoriasis, shared outputs, disease / control 0.49 [0.35, 0.67]). Not seen: the reading below.
+**Question.** In A582 the outputs of a lesion followed the person's time less than those of the uninvolved skin of the same person (0.58 [0.44, 0.74], 555 pairs, cell mix removed). Does it hold in pairs that were not in that analysis?
+**Data.** Lesion and uninvolved skin of the same visit: psoriasis GSE14905, GSE41662, GSE67785; atopic dermatitis GSE32924, GSE193309 (about 105 pairs). Series holding samples of earlier ones are out (GSE106992, GSE224783).
+**Reading.** Clock of the uninvolved skin as instrument for both sites; code and settings of `pairs_instrument.py`, unchanged.
+- **H600.1 (primary):** shared outputs, cell mix removed, both diseases together: ratio lesion / uninvolved below 1 (upper end of the 90 % interval below 1; companions p <= 0.05).
+- Descriptive: each disease, not removed, the skin's own outputs.
+**Power.** At the first effect about 0.55 (interval of the first set scaled to 105 pairs). A failure does not speak against the effect; the combined estimate over both sets is reported.

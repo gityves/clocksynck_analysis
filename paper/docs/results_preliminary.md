@@ -15439,20 +15439,22 @@ New reading, own axis; title and summary untouched (user). Per person two states
 - Deviations: GTEx genes adjusted for age, sex and ischaemic time; the tissue programme's false positives and power were read on the donors it was learned in; power draws donors with replacement.
 <!-- src: paper/exploratory/A580_outputs_calibration/output/{gates_mouse,mouse_shifts,mouse_knockout,gates_gtex_gain,gtex_baseline,gtex_false_positives_gain,gtex_power_gain,precision}.csv -->
 
-## A581 (scored 2026-12-24; registration d4394658): mice under conflicting meals: lung and heart outputs stay with their clock, kidney outputs do not (H581.1 mixed); without a feeding rhythm the liver clock keeps 0.73 of its amplitude, its outputs 0.36
+## A581 (scored 2026-12-24; registration d4394658; CORRECTED the same night, see below): mice under conflicting meals: the outputs of heart, lung and kidney stay with their organ's clock, not with the meal (H581.1 clock); without a feeding rhythm the liver clock keeps 0.73 of its amplitude, its outputs 0.36
 S = +1: outputs stay with the local clock; -1: they go with the meal.
 
-| tissue (inverted meals) | clock moves | genes | S [95 %] |
-|---|---|---|---|
-| heart | 1.5 h | 6,012 | 0.15 [0.06, 0.20] |
-| lung | 1.7 h | 1,122 | 0.28 [0.19, 0.35] |
-| kidney | 2.6 h | 6,990 | -0.14 [-0.18, -0.08] |
+| tissue (inverted meals) | clock moves | genes | S, all daily genes [95 %] | S, clearest 100 (ranks 1-50 / 51-100, ranked in other mice) | of these, nearer the clock than the meal |
+|---|---|---|---|---|---|
+| heart | 1.5 h earlier | 6,012 | 0.23 [0.16, 0.26] | 0.67 / 0.76 | 96 % / 96 % |
+| lung | 1.7 h earlier | 1,122 | 0.33 [0.22, 0.42] | 0.48 / 0.56 | 96 % / 90 % |
+| kidney | 2.6 h earlier | 6,990 | 0.13 [0.06, 0.17] | 0.51 / 0.48 | 92 % / 92 % |
 
-- **H581.1 mixed.** Most genes sit at another phase or lose their rhythm: neither drive alone.
-- H581.2 pass, tiny: genes rhythmic in more organs stay more (rho 0.02, 0.06, 0.09; two of three intervals above 0). H581.3 fail: no relation to what stays locked in people (rho 0.03, p 0.10).
+- **Correction.** A later clock turns the clock state by a negative angle and the peak of a gene by a positive one. The first scoring compared the two without changing the sign, so it asked whether genes moved the opposite way to their clock; by that formula even the clock genes scored only 0.35, 0.15 and 0.25. First (wrong) numbers: heart 0.15, lung 0.28, kidney -0.14, "mixed". A587, A592, A594 and A598 compare states with states and are not affected; A595 was (corrected there).
+- **H581.1: clock**, three of three tissues. Weaker daily genes follow less (heart: 0.67 for ranks 1-50, 0.18 for ranks 1601-3200): the clearer the rhythm of an output, the more the organ's clock holds it.
+- Not every organ: outputs of visceral fat go with the meal (S -0.26 [-0.32, -0.13]) while its clock almost stops (0.09 of its swing kept). In the liver clock and outputs both move with the meal.
+- H581.2 pass: genes daily in more organs stay more (rho 0.02, 0.12, 0.13; two of three intervals above 0). H581.3 pass, tiny: genes that stay with the clock in mice stay locked in people (rho 0.04, p 0.019).
 - **H581.4 pass: a lost meal rhythm hits outputs more than the clock.** Liver, arrhythmic against night feeding: clock amplitude kept 0.73 [0.66, 0.82]; 1,806 outputs 0.36; ratio 0.50 [0.38, 0.56]. Outputs that need the liver clock: ratio 0.73 [0.61, 0.79]; that do not: 0.67 [0.56, 0.74] (37 genes).
-- POST HOC, by rank of rhythmicity: the clearest 100 outputs of heart and lung stay with the clock (S 0.3-0.7), kidney near balance (0.1), visceral fat goes with the meal.
-<!-- src: paper/exploratory/A580_outputs_calibration/output/{conflict_tissues,conflict_tests,conflict_by_rank}.csv -->
+- POST HOC, genes ranked in other mice, two studies (Greenwell 2019, GSE301899): the clearest 100 keep what the clock keeps (ratio 0.98 [0.69, 1.08] and 0.95 [0.82, 1.03]), ranks 401-1600 less (0.41 [0.08, 0.79] and 0.76 [0.48, 0.74]). The loss is in the weaker daily genes.
+<!-- src: paper/exploratory/A580_outputs_calibration/output/{conflict_tissues,conflict_tests,conflict_by_rank}.csv (wrong first version: output/wrong_sign); paper/exploratory/A598_clock_in_one_organ/output/posthoc_no_feeding_rhythm_ranks.csv -->
 
 ## A582 (scored 2026-12-24; registrations fe53c0d5 and 755c98d5, cell-mix reading POST HOC cb40e6ae): in chronic disease outputs keep following their tissue's clock (H582.1 fails, a general loss above 18 % excluded); the exception is inflamed skin
 Shared outputs, one contrast per group of persons, random effects (7,408 persons; lesion pairs give two samples):
@@ -15627,13 +15629,14 @@ Daily amplitude in the dish over the living tissue; kappa = outputs left / clock
 - **Reading: a cell's clock by itself moves the shared layer and little of what is daily in its tissue; the rest needs the body.** Limits: serum, forskolin or dexamethasone started the cells; own outputs were chosen for a clear rhythm in the body, the shared ones were not.
 <!-- src: paper/exploratory/A594_cells_and_body/output/{pairs,pooled,knockdown}.csv -->
 
-## A595 (scored 2026-12-24; registration 39537860): genes bound by the clock do not stay with it more than others under inverted meals or in a dish (H595.1-H595.4 fail); the binding data come mostly from liver, and there they do
-- H595.1, H595.2, mice (heart, kidney, lung pooled): genes bound by BMAL1 and CLOCK +0.02 (SE 0.02), 40 % of the other factors do at least as well; REV-ERB +0.02 (0.02), 36 %.
-- H595.3: no cue factor's genes go with the meal (CREB1 -0.04, SE 0.02, the lowest).
-- H595.4, people: BMAL1 and CLOCK -0.04 (0.01), the wrong side. Reason open.
-- **Descriptive, the liver, where most binding was measured:** genes bound by REV-ERB alpha, BMAL1 and CLOCK rank 1, 2 and 3 of 162 factors in moving with the liver clock (+0.20, +0.19, +0.19; SE 0.03). The liver clock itself goes with the meals there (11.5 h), so this shows that the reading finds clock targets, not that they resist meals.
+## A595 (scored 2026-12-24; registration 39537860; CORRECTED the same night: sign error of A581): genes bound by BMAL1 / CLOCK or REV-ERB do not stay with the clock more than others under inverted meals or in a dish (H595.1-H595.4 fail); in the liver, where most binding was measured, they do
+- H595.1, H595.2, mice (heart, kidney, lung pooled): genes bound by BMAL1 and CLOCK -0.01 (SE 0.02), 80 % of the other factors do at least as well; REV-ERB 0.00 (0.02), 66 %.
+- H595.3: no cue factor's genes go with the meal more than others.
+- H595.4, people: BMAL1 and CLOCK +0.01 (0.01), 35 % of the other factors do at least as well.
+- **Descriptive, the liver:** genes bound by REV-ERB alpha, BMAL1 and CLOCK rank 1, 2 and 3 of 162 factors in moving with the liver clock (+0.18, +0.15, +0.15; SE 0.03). The liver clock itself goes with the meals there (11.5 h), so this shows that the reading finds clock targets, not that they resist meals.
+- **Exploratory lead:** in heart, kidney and lung the genes that stay most with their clock are those bound by NFIL3 (+0.08, SE 0.02, the highest of 151 factors) and DBP (+0.06, SE 0.02, 95th percentile), the pair through which the clock acts on its D-box targets.
 - Binding in one organ does not tell what the clock holds in another. The question needs binding from heart, kidney or muscle.
-<!-- src: paper/exploratory/A595_clock_targets/output/{tests,factors}.csv -->
+<!-- src: paper/exploratory/A595_clock_targets/output/{tests,factors}.csv (wrong first version: output/wrong_sign) -->
 
 ## A596 (scored 2026-12-24; registration e1bfa209): lung fibrosis, eleven new series: the weaker link of the shared outputs is not replicated by the registered rule (H596.1, H596.2 fail), the estimate points the same way
 - Shared outputs, disease / control, first group (4 of 6 series readable): 0.67 [0.34, 1.36], p 0.13, below the companions (p 0.035). With cell mix removed (5 of 6): 0.83 [0.58, 1.19], p 0.16.

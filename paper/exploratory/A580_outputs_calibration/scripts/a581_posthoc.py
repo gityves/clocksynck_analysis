@@ -11,8 +11,8 @@ import pandas as pd
 from clocksync.genes import CLOCK_GENES
 from clocksync.waveform import mouse as mouse_waveform
 import mouse as M
-from a580 import MATCH, OUT, h, timed
-from a581 import ARMS, SHOWN, TESTED, fit
+from a580 import MATCH, OUT, h
+from a581 import ARMS, SHOWN, TESTED, fit, later
 from common import clock_outputs as C
 
 BINS = ((0, 50), (50, 100), (100, 200), (200, 400), (400, 800), (800, 1600), (1600, 3200))
@@ -39,7 +39,7 @@ for i, (source, tissue) in enumerate((*TESTED, *SHOWN)):
         for r in draws:
             a, b = r[arm[r] == ctrl], r[arm[r] == case]
             (c0, v0), (c1, _) = fit(Y[a], zt[a]), fit(Y[b], zt[b])
-            sh = h(timed(S.x[b], zt[b]) / timed(S.x[a], zt[a]))
+            sh = later(S.x, b, a, zt)
             got.append((np.sum(c1 * np.conj(c0)) / np.sum(np.abs(c0) ** 2 - 2 * v0), sh, np.mean((c1 / c0 * np.exp(-1j * sh * C.W24)).real > 0)))
         z, sh = np.array([v[0] for v in got]), np.array([v[1] for v in got])
         s = (z * np.exp(-1j * sh * C.W24)).real

@@ -42,6 +42,12 @@ def fit(Y, t):
     return B[1] + 1j * B[2], s2 * (inv[1, 1] + inv[2, 2]) / 2
 
 
+def later(x, case, ctrl, zt) -> float:
+    """Hours by which the clock runs later in the case arm. A later clock turns the state by a NEGATIVE angle and the peak of a gene (fit) by a
+    positive one: the sign is changed here (corrected 2026-12-24; the first scoring compared the two without it)."""
+    return -h(timed(x[case], zt[case]) / timed(x[ctrl], zt[ctrl]))
+
+
 def likelihoods(c0, v0, c1, v1, d_h):
     """genes x (stays, follows the meal, other phase, lost): density of the conflict amplitude given the control one."""
     rho = np.linspace(.05, 2, 40)
@@ -75,7 +81,7 @@ def conflict(source, tissue, rng):
     ctrl, case = ARMS[source]
     arm, zt = d.arm.to_numpy(), d.zt.to_numpy(float)
     S = C.scores(X, mouse_waveform(), [C.restrict(mouse_waveform(), X.level.index)], arm)
-    shift = h(timed(S.x[arm == case], zt[arm == case]) / timed(S.x[arm == ctrl], zt[arm == ctrl]))
+    shift = later(S.x, arm == case, arm == ctrl, zt)
     genes = np.array([g for g in X.y.columns if g not in CLOCK_GENES])
     Y = X.y[genes].to_numpy(float)
     a, b = np.flatnonzero(arm == ctrl), np.flatnonzero(arm == case)
@@ -100,7 +106,7 @@ def conflict(source, tissue, rng):
     for i in range(N_BOOT):
         k = np.concatenate([rng.choice(c, len(c)) for c in cells])
         ia, ib = k[arm[k] == ctrl], k[arm[k] == case]
-        sh = h(timed(S.x[ib], zt[ib]) / timed(S.x[ia], zt[ia]))
+        sh = later(S.x, ib, ia, zt)
         r = score(ia, ib, sh)
         Bs.append((r[4], r[5]))
         Sg.append(r[6].astype(np.float32))

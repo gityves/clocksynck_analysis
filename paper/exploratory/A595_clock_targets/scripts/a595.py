@@ -80,7 +80,7 @@ def dish(tissue, i):
     live, cells = D.Series(lv[0], lv[1], unit=lv[3]), D.Series(b, arm, first, unit)
     clock = C.restrict(C.CLOCK, set(live.X.level.index) & set(cells.X.level.index))
     rng = np.random.default_rng(0)
-    phi = np.angle(cells.amplitude(cells.states([clock]), 2, rng)[0][0] / live.amplitude(live.states([clock]), 2, rng)[0][0])
+    phi = -np.angle(cells.amplitude(cells.states([clock]), 2, rng)[0][0] / live.amplitude(live.states([clock]), 2, rng)[0][0])     # a later clock turns the state by a negative angle, the peak of a gene by a positive one (corrected 2026-12-24)
     a = C.cosinor(live.centred().y.to_numpy(float), live.h).assign(gene=live.X.y.columns, level=live.X.level.to_numpy()).set_index("gene")
     a = a[stats.false_discovery_control(a.p.to_numpy(), method="bh") <= .05]
     d = C.cosinor(cells.centred().y.to_numpy(float), cells.h).assign(gene=cells.X.y.columns).set_index("gene")
