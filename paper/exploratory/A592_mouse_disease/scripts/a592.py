@@ -4,14 +4,15 @@
     python a592.py pool mouse|human            # ../output/{mouse,human}_pooled.csv
 """
 import argparse
+import os
 import sys
 import warnings
-from functools import lru_cache
 from pathlib import Path
 
 HERE = Path(__file__).resolve()
 PAPER = HERE.parents[3]
 sys.path[:0] = [str(HERE.parent), str(PAPER / "exploratory/A580_outputs_calibration/scripts"), str(PAPER / "exploratory/A582_disease_outputs/scripts"), str(PAPER)]
+os.environ["PYTHONPATH"] = os.pathsep.join(sys.path[:4])                              # the workers import the same modules
 import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from joblib import Parallel, delayed  # noqa: E402
@@ -32,7 +33,6 @@ SEED = {"mouse": 592, "human": 593}
 MIN_SNR = 3
 
 
-@lru_cache(None)
 def mouse_programmes():
     """Per tissue of Deota 2023 (ad libitum): its 100 clearest daily genes; `shared`: genes daily in >= 3 tissues at one phase."""
     import mouse as M
@@ -54,7 +54,6 @@ def mouse_programmes():
     return own, Waveform(tuple(g.index), g.amp.to_numpy(float), np.angle(g.z.to_numpy()), name="shared")
 
 
-@lru_cache(None)
 def human_programmes():
     import a582 as A
     P = A.programmes()
@@ -77,7 +76,7 @@ def build(x, kind):
     return C.Expression.from_log2(x) if kind == "log2" else C.Expression.from_tpm(x)
 
 
-def one(species, i, c, n_sets, n):
+def one(species, i, c, programmes, n_sets, n):
     limit_threads(1)
     warnings.filterwarnings("ignore")
     x, m, kind = expression(species, c["bundle"])
@@ -89,7 +88,7 @@ def one(species, i, c, n_sets, n):
     if unit == "replicate":                                                          # cultures: own mean per replicate and arm
         labels = (m.arm.astype(str) + ":" + m.replicate.astype(str)).to_numpy()
     design = T.Persons(hour, case, m.person) if unit == "person" else T.Animals(hour, case)
-    own, shared = mouse_programmes() if species == "mouse" else human_programmes()
+    own, shared = programmes
     rows = []
     for j, (kind_p, w) in enumerate((("tissue", own.get(c.get("tissue"))), ("shared", shared))):
         if w is None or len(C.restrict(w, X.level.index).genes) < 20:
@@ -118,8 +117,8 @@ def main():
     a = a.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     L = [c for c in (MOUSE if a.what == "mouse" else HUMAN) if (ROOT[a.what] / c["bundle"] / "meta.csv").exists()]
-    (mouse_programmes if a.what == "mouse" else human_programmes)()
-    R = Parallel(a.jobs)(delayed(one)(a.what, i, c, a.sets, a.n) for i, c in enumerate(L))
+    P = (mouse_programmes if a.what == "mouse" else human_programmes)()
+    R = Parallel(a.jobs)(delayed(one)(a.what, i, c, P, a.sets, a.n) for i, c in enumerate(L))
     t = pd.DataFrame([r for v in R for r in v])
     t["readable"] = readable(t)
     t.to_csv(OUT / f"{a.what}.csv", index=False)
