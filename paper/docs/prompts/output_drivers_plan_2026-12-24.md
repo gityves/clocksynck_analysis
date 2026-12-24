@@ -1,6 +1,6 @@
 # Plan: what do output genes obey, their organ's clock, the body's time, or the cues? (draft, 2026-12-24)
 
-**Status:** steps 0, 1, 3 and 4 are done (A605 to A609, 2026-12-24; see 8b and 8c); the rest is a plan. Each step becomes its own amendment (next free number: A605),
+**Status:** steps 0 to 4 are done as far as the data allow (A605 to A609 and A598 post hoc, 2026-12-24; see 8b and 8c); step 5 is parked. Each step becomes its own amendment (next free number: A605),
 committed before its data are scored. Metadata, existing result tables and code were read to write it; no expression value was.
 
 ## 1. Question and what is known
@@ -177,6 +177,7 @@ shared library are not told apart (`results_preliminary.md`, A605). What this ch
 | A608 brain, A609 GTEx: own departures round the circle | not shown; GTEx sudden deaths mostly not a moved clock; intensive care and slow deaths not decided |
 | A606 glucocorticoid response | sudden deaths not decidable; intensive care: carries none of the link |
 
+- **Step 2, mice (post hoc):** outputs weaken with the clock (0.79 and 0.76 per unit); cues add 0.13 to the shared outputs only.
 - **By the rule of section 8** (two of three primaries, one of them step 1 or the cell types): not met. In people: outputs go with the
   body's time; whether an organ's own clock adds to it is not decided. "In step with their tissue's clock" stays.
 - **Step 3 was redesigned** before registration: cue, clock and outputs from different organs, instead of factors against each other in

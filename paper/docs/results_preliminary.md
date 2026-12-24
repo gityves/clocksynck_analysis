@@ -15937,3 +15937,16 @@ det K x 1,000, 10 axes removed; not called in any group.
 - **Limits.** Intensive care is not health: steroids, feeding by tube, light at night. A cue that works through the clock counts as body time. No statement about sudden deaths.
 - A bookkeeping error in the output table (column name) stopped the first scoring run; fixed, estimates untouched.
 <!-- src: paper/exploratory/A606_body_time_or_cue/output/{a606,power,gate_factors}.csv -->
+
+## A598, post hoc (2026-12-24, plan step 2, user's idea that weaker clocks give weaker outputs; every value had been seen): in mice outputs weaken in proportion to the clock, and cues add a small part to the shared outputs only
+Knock-out arms against their own controls, hours known. Outputs kept = c0 + s x clock kept + m x (cues present: the rest of the body has its clock, or food comes at set hours). 95 % over studies.
+
+| outputs | arms / studies | left without clock and cues | per unit of clock kept | cues add |
+|---|---|---|---|---|
+| shared | 40 / 16 | 0.02 [-0.03, 0.09] | 0.79 [0.68, 0.90] | **0.13 [0.06, 0.20]** |
+| the organ's own | 31 / 14 | 0.03 [-0.05, 0.11] | 0.76 [0.58, 1.02] | 0.05 [-0.06, 0.16] |
+
+- Same with unreadable arms (shared: cues 0.15 [0.07, 0.21]) and in liver alone (0.14 [0.05, 0.22]); muscle, three studies, not decided.
+- **Limits.** An organ whose clock is missing in one cell type still holds other cells with a clock and its outputs: strength in proportion then follows from the mix. Noise in the clock's strength lowers the slope, and could leave a small part to the cues. Strength is not timing: shifted meals or work are not in this fit (A602).
+- People: strength cannot be read from one untimed sample; the spread between persons mixes strength with how far persons are apart. Not run.
+<!-- src: paper/exploratory/A598_clock_in_one_organ/output/{posthoc_weaker_clock,kept}.csv -->
