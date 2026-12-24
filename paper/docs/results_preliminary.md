@@ -15544,3 +15544,19 @@ Variance of the clock between persons, cases / controls:
 - **H589.5: a slow death alone lowers the brain's clock variance by 30-40 %**, beyond matched genes (p 0.005). How cases and controls died can explain part of the Harvard finding. Intensive care: 19 brains, 1.04 [0.64, 1.50].
 - Drop the Alzheimer's lead of A582. Same caution for Huntington's and Parkinson's from that bank or from slow deaths.
 <!-- src: paper/exploratory/A589_alzheimer_clock/output/{cohorts,pooled,braak,gtex}.csv; paper/exploratory/A582_disease_outputs/output/contrasts_alzheimer{,_axes10}.csv -->
+
+## A587 (scored 2026-12-24; registration bc474857; one lookup error in part 3 fixed, rerun identical): simulated night work moves the muscle's own outputs 7-8 h off their clock, and the reading used in patients finds it without knowing the hours (H587.1 passes); the outputs shared between organs stay closer to the clock
+**Night-shift muscle (GSE106800, 12 men, 47 arrays), outputs ahead of the clock, shifted against aligned [95 %]:**
+
+| outputs | hours hidden (reading of A582) | hours known (post hoc, 11 men) |
+|---|---|---|
+| muscle, learned in other living men | 7.5 h [5.9, 8.9], gain 0.62 [0.40, 0.90], p 0.001, companions 0.005 | 8.3 h [5.1, 9.6] |
+| muscle, learned in GTEx | 7.9 h [5.6, 10.5], gain 0.42 [0.16, 0.72], p 0.001, companions 0.005 | 7.3 h [4.8, 8.9] |
+| shared between organs | 2.7 h [-2.9, 7.2], p 0.16 | 2.2 h [-5.5, 4.4] |
+
+- POST HOC, hours known: the muscle's own outputs move 6.1 h [2.6, 14.6] (living) and 5.1 h [1.3, 13.4] (GTEx) further than the shared ones: the shared programme is the part tied to the clock.
+- **Consequence for A582.** Its primary (shared outputs) would not show a break of the night-work kind; the tissue's own outputs would. There, over 16 contrasts: shift -0.1 h [-1.0, 0.8], gain 0.88 [0.64, 1.21]; 13 of the 17 readable contrasts (9 of 10 classes) exclude a shift of 5.6 h or more. Disease does not do what night work does.
+- **Eating window (GSE129843, 11 men, hours known).** Meals within 8 h instead of 15 h (first meal 3 h later): muscle clock 1.0 h later [0.2, 1.8] and 1.23 times as large [1.04, 1.46]. Outputs against the clock: shared 0.2 h [-1.1, 1.6], GTEx muscle 1.6 h ahead [0.6, 2.6]: together within 3 h (H587.2); living muscle 2.6 h [-1.1, 5.7] not decided.
+- **Early against late eating (GSE287198, fat, 15 women, one biopsy each):** neither the clock (p 0.75) nor outputs (p 0.28, 0.49) move detectably; H587.3 fails (p 0.26, 0.76).
+- Limits: three small studies. Under night work a direct response to sleep, food and light cannot be told from a moved rhythm (masking, see A261).
+<!-- src: paper/exploratory/A587_human_misalignment/output/{nightshift,nightshift_timed,window,early_late}.csv; paper/exploratory/A582_disease_outputs/output/readable_tissue.csv -->

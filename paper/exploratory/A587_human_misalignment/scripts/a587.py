@@ -130,7 +130,7 @@ def main():
     b.to_csv(OUT / "window.csv", index=False)
     print("eating window, times known\n", b.round(3).T.to_string())
     pr = pd.read_csv(PAPER / "exploratory/A580_outputs_calibration/output/precision.csv")
-    g0 = float(pr[(pr.tissue == "Adipose - Subcutaneous") & (pr.axes == 0)].gain.iloc[0])
+    g0 = float(pr[(pr.tissue == "Adipose - Subcutaneous") & (pr["axes"] == 0)].gain.iloc[0])
     pg = pd.read_csv(PAPER / "exploratory/A583_own_or_body/output/tissues_sudden_tissue.csv").set_index("tissue")
     c = early_late([shared, fat], [g0, float(pg.R["Adipose - Subcutaneous"])])
     c.to_csv(OUT / "early_late.csv", index=False)
