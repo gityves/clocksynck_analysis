@@ -19427,3 +19427,16 @@ Tissues read: R_T beyond companions (p <= 0.05), 0.1 <= kappa_T <= 0.9. Pooled L
 **Readings.** H585.1 passes: the link returns with the lesion's healing: disease loosens the link, not the reverse. It fails with an upper limit under +20 %: not repaired. H585.4 passes: association with the course, no proof of cause. It fails with a loss limit under 20 %: a weak link does not foretell failure.
 **Limits.** Cells of a healed lesion differ from those of a lesion beyond what ten axes remove. No clock was treated in any trial: this cannot test resynchronisation as a therapy.
 **Code.** `paper/exploratory/A585_treatment_link/scripts/a585.py`; contrasts in `A582_disease_outputs/scripts/contrasts.py`.
+
+## A586 (2026-12-24, user: cancer reopened "for outputs only"; one run; **NOT BLIND**: tumour clocks follow the patient's normal tissue (H138.4), cancer cells' outputs follow their own clock with the healthy phase (A488, single cells); **BLIND**: every clock-to-output reading in bulk pairs): in a tumour, do outputs still follow a clock, and whose?
+**Why.** A tumour and its adjacent normal tissue leave the patient in one operation, at one hour. Where the tumour's clock departs from the patient's, its outputs must choose, as in A583.
+**Data.** TCGA, primary tumour and adjacent normal tissue of the same patient (recount3 counts), 14 cancers with >= 19 pairs (discovery). CPTAC, same design (replication): all types with >= 15 pairs. `CANCER`, `CANCER2` in `contrasts.py`.
+**Reading 1.** As A585: gain in tumours / gain in normal tissue, labels swapped within patients, min(10, samples / 8) axes of cell mix removed (primary; without removal shown), gates of A582.
+**Reading 2, two clocks.** Tumour outputs y_T on both clocks together, y_T = alpha x_T + beta x_N, with the reading noise of both clocks taken out of their variances. alpha: the tumour's own clock at a given clock of the patient; beta: the patient's clock at a given clock of the tumour. Pooled over cancers (weights 1 / bootstrap variance), in units of the pooled gain in normal tissue. The same for normal outputs. Patients resampled (1,000); companions: 200 matched programmes.
+- H586.1 (primary): tumours loosen the link: pooled gain ratio < 1, one-sided p < 0.05, below 95 % of the companions. If not: is a loss >= 20 % excluded?
+- H586.2 (primary): tumour outputs follow the tumour's own clock: alpha > 0 (95 % interval) and above 95 % of the companions.
+- H586.3: the patient's clock adds to it: beta > 0, same rule.
+- H586.4: CPTAC: same reading; a claim is replicated if it passes there by the same rule.
+**Readings.** H586.2 without H586.3: the tumour's outputs read the tumour's own clock. H586.3 without H586.2: they read the patient. Both: shared.
+**Limits.** Bulk: tumour outputs include stroma. Adjacent tissue is not healthy tissue.
+**Code.** `paper/exploratory/A586_cancer_outputs/scripts/{build_pairs,a586}.py`.

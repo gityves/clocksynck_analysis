@@ -225,6 +225,18 @@ RESPONSE = [
 ]
 
 
+# A586: tumour against the same patient's adjacent normal tissue
+def TUMOUR(name, bundle, gtex=None):
+    return C(name, "cancer", bundle, ALL, design="pairs", gtex=gtex)
+
+
+CANCER = [TUMOUR(f"{c} (TCGA)", f"tcga_{c.lower()}", g) for c, g in
+          dict(BLCA=None, BRCA="Breast - Mammary Tissue", COAD="Colon - Transverse", HNSC=None, KICH=None, KIRC=None, KIRP=None, LIHC=LIVER, LUAD=LUNG, LUSC=LUNG,
+               PRAD=None, STAD="Stomach", THCA="Thyroid", UCEC=None).items()]
+CANCER2 = [TUMOUR(f"{c} (CPTAC)", f"cptac_{c.lower()}", g) for c, g in
+           dict(CCRCC=None, HNSCC=None, LSCC=LUNG, LUAD=LUNG, PDAC="Pancreas", UCEC=None, STAD="Stomach", SKCM=SKIN).items()]
+
+
 def select(meta, c):
     """The samples of a contrast: (rows of meta, case, strata), one sample per person and arm; strata with >= 5 persons per arm."""
     m = meta if c.get("times") else first(meta)

@@ -32,7 +32,8 @@ SKIP = ("Brain", "Whole Blood", "Testis", "Cells", "Spleen", "Pituitary", "Ovary
 ORGAN = {"Adipose - Subcutaneous": "fat", "Adipose - Visceral (Omentum)": "fat", "Artery - Aorta": "artery", "Artery - Coronary": "artery",
          "Artery - Tibial": "artery", "Colon - Sigmoid": "gut wall", "Colon - Transverse": "colon", "Esophagus - Gastroesophageal Junction": "gut wall",
          "Esophagus - Muscularis": "gut wall", "Esophagus - Mucosa": "gullet mucosa", "Heart - Atrial Appendage": "heart", "Heart - Left Ventricle": "heart",
-         "Skin - Not Sun Exposed (Suprapubic)": "skin", "Skin - Sun Exposed (Lower leg)": "skin"}
+         "Skin - Not Sun Exposed (Suprapubic)": "skin", "Skin - Sun Exposed (Lower leg)": "skin",
+         **{f"Brain - {t}": "brain" for t in ("Cerebellum", "Cerebellar Hemisphere", "Cortex", "Frontal Cortex (BA9)")}}      # brain: post hoc only
 SISTERS = [("Skin - Not Sun Exposed (Suprapubic)", "Skin - Sun Exposed (Lower leg)"), ("Heart - Atrial Appendage", "Heart - Left Ventricle"),
            ("Esophagus - Gastroesophageal Junction", "Esophagus - Muscularis"), ("Adipose - Subcutaneous", "Adipose - Visceral (Omentum)"),
            ("Artery - Aorta", "Artery - Tibial")]

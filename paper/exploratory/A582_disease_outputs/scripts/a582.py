@@ -34,7 +34,8 @@ from common import clock_outputs as C  # noqa: E402
 OUT = HERE.parents[1] / "output"
 SEED, N_SETS, N_PERM, N_BOOT = 582, 200, 2000, 2000
 MIN_GENES, MIN_CLOCK, MIN_REL = 30, 10, 0.3
-SETS = dict(first=(K.CONTRASTS, 0), second=(K.SECOND, 200), treatment=(K.TREATMENT, 400), response=(K.RESPONSE, 600))     # the last two: A585
+SETS = dict(first=(K.CONTRASTS, 0), second=(K.SECOND, 200), treatment=(K.TREATMENT, 400), response=(K.RESPONSE, 600),     # A585
+            cancer=(K.CANCER, 800), cancer2=(K.CANCER2, 900))     # A586
 
 
 def log(*a):
