@@ -15417,3 +15417,10 @@ The new order after brain death was already shown to hold without blood and whic
 - **Baboon, LR' alone** (user: the default when samples are too few): 52 of 63 organs pass. LR' accepts part of the programmes that move one group only, so this is a weaker statement; the baboon's hours are known.
 - Code: `exploratory/A577_between_groups/scripts/{why_sheep,why_sheep_groups,why_sheep_mix,why_sheep_waveform,why_sheep_fair,baboon_lr}.py`.
 <!-- src: paper/exploratory/A577_between_groups/output/{why_sheep_T,why_sheep_groups,why_sheep_mix,why_sheep_waveform,why_sheep_fair,baboon_lr}.csv -->
+
+**Why 11 baboon organs fail LR' although timed and untimed offsets agree (2026-12-24, POST HOC): too little power, not absent clocks.**
+- Ten of the 11 are brain or eye (and bone marrow). The recorded hour explains a median 0.10 of their clock-gene variance (clock-shaped part), against 0.41 in the 52 that pass; LR' p follows this share (Spearman -0.83).
+- With the hours, 8 of the 11 are rhythmic (p < 0.05, hours shuffled); lateral hypothalamus, retina and thalamus are not.
+- Median offset error 0.67 h in the 11, 0.34 h in the 52. The offset uses the animal's time from the other organs, LR' only the organ's own 12 samples. Timed and untimed offsets share the same expression data, so part of their agreement is shared noise.
+- Sheep at 12 animals (20 draws from the largest project): "clock" organs pass LR' in 80 % of draws, "not a clock" organs in 68 %, "no pattern" organs in 11 %. The five "no pattern" sheep organs may be the baboon's case (four are brain); the 12 "not a clock" organs pass LR' and fail for another reason (the reference).
+<!-- src: paper/exploratory/A577_between_groups/output/{baboon_failures,sheep_at_12}.csv -->
