@@ -35,7 +35,8 @@ OUT = HERE.parents[1] / "output"
 SEED, N_SETS, N_PERM, N_BOOT = 582, 200, 2000, 2000
 MIN_GENES, MIN_CLOCK, MIN_REL = 30, 10, 0.3
 SETS = dict(first=(K.CONTRASTS, 0), second=(K.SECOND, 200), treatment=(K.TREATMENT, 400), response=(K.RESPONSE, 600),     # A585
-            cancer=(K.CANCER, 800), cancer2=(K.CANCER2, 900))     # A586
+            cancer=(K.CANCER, 800), cancer2=(K.CANCER2, 900),     # A586
+            alzheimer=(K.ALZHEIMER, 1000))     # A589
 
 
 def log(*a):
@@ -220,7 +221,7 @@ def stage_pool(args):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("stage", choices=("score", "pool", "report"))
-    ap.add_argument("--set", default="first", choices=("first", "second"))
+    ap.add_argument("--set", default="first", choices=("first", "second", "alzheimer"))
     ap.add_argument("--axes", type=int, default=0, help="main expression axes removed (cell mix; post hoc reading)")
     ap.add_argument("--jobs", type=int, default=12)
     a = ap.parse_args()

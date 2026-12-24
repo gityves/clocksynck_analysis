@@ -19440,3 +19440,14 @@ Tissues read: R_T beyond companions (p <= 0.05), 0.1 <= kappa_T <= 0.9. Pooled L
 **Readings.** H586.2 without H586.3: the tumour's outputs read the tumour's own clock. H586.3 without H586.2: they read the patient. Both: shared.
 **Limits.** Bulk: tumour outputs include stroma. Adjacent tissue is not healthy tissue.
 **Code.** `paper/exploratory/A586_cancer_outputs/scripts/{build_pairs,a586}.py`.
+
+## A589 (2026-12-24, unplanned lead of A582; one run; **NOT BLIND**: Harvard brain bank, GSE44772 / GSE33000, clock variance between persons in Alzheimer's 0.06-0.42 of controls, Huntington and Parkinson likewise; project's single-nucleus cohorts undecided; **BLIND**: every cohort below): is the brain's clock quieter between persons in Alzheimer's disease?
+**Reading.** Shared variance S_x of the 14 clock genes along the clock's plane (reading noise removed), cases over controls. Cohorts with several regions: S_x averaged over regions, persons resampled. Persons >= 60 years. Age, sex (and PMI, pH, RIN where given) removed from expression, and arms balanced on them by overlap weights (a logistic model per cohort): these covariates can change a variance. 1,000 bootstraps; companions: 200 expression-matched gene sets with the clock's waveform, same weights.
+**Cohorts, primary pool.** GSE132903 (temporal cortex), GSE125583 (fusiform), GSE84422 (19 regions), GSE118553 (4 regions). Descriptive only: GSE15222 and GSE48350 (arm = batch), GSE5281 (persons not known), GSE95587 (subset of GSE125583, with RIN and PMI). Harvard cohorts shown with the same reading.
+- H589.1 (primary): pooled ratio (random effects) < 1, one-sided p < 0.05, change below 95 % of the companions.
+- H589.2: kept with cell mix removed (min(10, persons / 8) axes): < 1, one-sided p < 0.05.
+- H589.3: S_x falls with Braak stage among all persons of GSE125583 and GSE84422 (person-level slope, one-sided).
+- H589.4: outputs keep their link to the clock: A582 reading, one region per cohort (GSE132903, GSE125583, GSE118553 temporal cortex, GSE84422 frontal pole): is a loss >= 20 % excluded?
+- H589.5 (alternative explanation): GTEx brain, same reading, slow (Hardy 3-4) and intensive care deaths against sudden deaths, weights on age and sex. A fall as large as in Alzheimer's means manner of death can explain it.
+**Limits.** Variance between persons = amplitude x spread of internal hours at death; a fall is not by itself a weaker clock. No hour of death in any cohort.
+**Code.** `paper/exploratory/A589_alzheimer_clock/scripts/a589.py`.

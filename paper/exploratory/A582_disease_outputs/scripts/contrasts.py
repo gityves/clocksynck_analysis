@@ -237,6 +237,11 @@ CANCER2 = [TUMOUR(f"{c} (CPTAC)", f"cptac_{c.lower()}", g) for c, g in
            dict(CCRCC=None, HNSCC=None, LSCC=LUNG, LUAD=LUNG, PDAC="Pancreas", UCEC=None, STAD="Stomach", SKCM=SKIN).items()]
 
 
+# A589: the link in independent Alzheimer's cohorts, one region each
+ALZHEIMER = [C(f"Alzheimer, {t.lower()} ({g.upper()})", "neurodegeneration", f"brain_ad_{g}", ALL, tissue=t if many else None) for g, t, many in
+             (("gse132903", "middle temporal gyrus", False), ("gse125583", "fusiform gyrus", False), ("gse118553", "Temporal Cortex", True), ("gse84422", "Frontal Pole", True))]
+
+
 def select(meta, c):
     """The samples of a contrast: (rows of meta, case, strata), one sample per person and arm; strata with >= 5 persons per arm."""
     m = meta if c.get("times") else first(meta)
