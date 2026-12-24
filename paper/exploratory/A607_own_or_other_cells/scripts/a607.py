@@ -86,7 +86,7 @@ def terms(task):
         if rel < MIN_REL:                                                             # no clock read in these cells
             continue
         y = np.array([C._set_terms(Y, v, lab)[0] for v in (w, *C.matched_programmes(X, w, sets, [SEED, j]))]).T
-        out.append(dict(atlas=name, cell=k, donor=donor, x=z, q=q, y=y, rel=rel, genes=len(w.genes), clock_genes=len(clock.genes)))
+        out.append(dict(atlas=name, cell=k, donor=donor, x=z, q=q, y=y, rel=rel, noise2=C.state_covariance(Y, clock, lab)[1], genes=len(w.genes), clock_genes=len(clock.genes)))
     return with_others(out)
 
 

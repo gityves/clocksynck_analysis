@@ -189,6 +189,26 @@ def _set_terms(X: Expression, w: Waveform, labels) -> tuple[np.ndarray, np.ndarr
     return z, (np.abs(z) ** 2 - y**2 @ c) / (1 - h)
 
 
+def state_covariance(X: Expression, w: Waveform, labels) -> tuple[np.ndarray, np.ndarray]:
+    """(M, N), real 2 x 2: covariance of one gene set's state without gene-own noise, and that noise. Unlike `_set_terms` neither is taken as
+    equal on the two axes: clock genes peak at two opposite times, so the state is read less well on one axis than on the other."""
+    genes = list(w.genes)
+    y = X.y[genes].to_numpy(float)
+    y = _centre(y - y.mean(1, keepdims=True), labels)
+    L = plane_projector(w, None if X.counts is None else gene_weights(X.counts[genes].to_numpy(float)[None]))
+    G, W, C = len(genes), w.X - w.X.mean(0), np.cov(y @ L.T, rowvar=False, bias=True)
+    pairs, v = [(0, 0), (0, 1), (1, 1)], np.mean(y**2, 0)
+    A, b = np.eye(3), np.zeros(3)
+    for i, (r, s) in enumerate(pairs):
+        l2 = L[r] * L[s]
+        c = (l2 - l2.sum() / ((1 - 1 / G) * G**2)) / (1 - 2 / G)                      # sum_g c_g y_g^2 estimates sum_g L_rg L_sg sigma_g^2 plus the state's own part
+        b[i] = C[r, s] - v @ c
+        A[i] -= [c @ W[:, 0] ** 2, 2 * c @ (W[:, 0] * W[:, 1]), c @ W[:, 1] ** 2]
+    m = np.linalg.solve(A, b)
+    M = np.array([[m[0], m[1]], [m[1], m[2]]])
+    return M, C - M
+
+
 def _centre(y: np.ndarray, labels) -> np.ndarray:
     labels = np.asarray(labels)
     y = np.array(y, copy=True)

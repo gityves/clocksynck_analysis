@@ -43,11 +43,16 @@ def body_variance(R):
                 num += w * np.mean(O[a]["x"][ok] * np.conj(O[b]["x"][k[ok].astype(int)])).real
                 den += w
         r["B"] = max(num / max(den, 1e-9), 1e-6)
+        has = [np.isin(r["donor"], o["donor"]) * o["rel"] for o in O]
+        q = [float(np.mean((v / np.maximum(sum(has), 1e-9)) ** 2)) for v in has]
+        t = r["offset_h"] * 2 * np.pi / 24
+        T = np.array([[np.cos(t), -np.sin(t)], [np.sin(t), np.cos(t)]])
+        r["noiseh"] = T @ sum(v * o["noise2"] for v, o in zip(q, O)) @ T.T            # noise of h, turned with it
     return R
 
 
 def matrices(r, W, over=1.0, col=0):
-    """K = cov(y, d) and C = cov(d) (gene noise removed, equal on both axes) for each row of W: rows x 2 x 2, in units of the clock's variance."""
+    """K = cov(y, d) and C = cov(d) (gene noise removed, each axis on its own) for each row of W: rows x 2 x 2, in units of the clock's variance."""
     scale = float(np.mean(np.abs(r["x"]) ** 2))
     x, h, y = vec(r["x"]), vec(r["h"]), vec(r["y"][:, col])
     cov = lambda a, b: np.einsum("rn,an,bn->rab", W, a, b) - np.einsum("rn,an->ra", W, a)[:, :, None] * np.einsum("rn,bn->rb", W, b)[:, None, :]      # noqa: E731
@@ -57,8 +62,7 @@ def matrices(r, W, over=1.0, col=0):
     d = x[None] - beta[:, None, None] * h[None] if len(W) == 1 else None
     if d is None:
         return K / scale, None
-    noise = np.mean(np.abs(r["x"]) ** 2 - r["q"]) + beta[0] ** 2 * np.mean(np.abs(r["h"]) ** 2 - r["qh"])
-    C = np.cov(d[0], bias=True) - np.eye(2) * noise / 2
+    C = np.cov(d[0], bias=True) - r["noise2"] - beta[0] ** 2 * r["noiseh"]
     return K / scale, C / scale
 
 
@@ -129,9 +133,10 @@ def simulate(R, truth, rng, link=.2, own=.35):
                 m = np.outer(u, u @ d) * own * np.trace(C) / max(u @ C @ u, 1e-9)
             sig = link * np.sqrt(v["body"]) * b[i] + m[0] + 1j * m[1]
             rest = max(v["Y"] - np.mean(np.abs(sig) ** 2), .1 * v["Y"])
-            x = t + np.sqrt(v["noise"]) * cn(len(i))
+            e = r["noiseroot"] @ rng.standard_normal((2, len(i)))
+            x = t + e[0] + 1j * e[1]
             y = sig + np.sqrt(rest * v["yshare"]) * E[i] + np.sqrt(rest * (1 - v["yshare"])) * cn(len(i))
-            new.append(dict(atlas=at, cell=r["cell"], donor=r["donor"], rel=r["rel"], x=x, q=np.abs(x) ** 2 - v["noise"] * rng.chisquare(24, len(i)) / 24, y=y[:, None]))
+            new.append(dict(atlas=at, cell=r["cell"], donor=r["donor"], rel=r["rel"], noise2=r["noise2"], x=x, q=np.abs(x) ** 2 - np.trace(r["noise2"]) * rng.chisquare(24, len(i)) / 24, y=y[:, None]))
         out += M.with_others(new)
     return body_variance(out)
 
@@ -151,6 +156,9 @@ def prepare(R):
         scale = float(np.mean(np.abs(r["x"]) ** 2))
         C = matrices(r, np.ones((1, n)) / n)[1] * scale
         r["droot"], r["axis"] = root(C)
+        r["noiseroot"] = root(r["noise2"])[0]
+        e = np.linalg.eigvalsh(r["noise2"])
+        r["noiseshape"] = float(e[0] / e[1])
         r["nuis"]["body"] = float(np.mean(r["x"] * np.conj(r["h"])).real ** 2 / r["B"])
         ev = np.linalg.eigvalsh((C + C.T) / 2)
         r["round"] = float(max(ev[0], 0) / max(ev[1], 1e-9))
@@ -165,7 +173,7 @@ def prepare(R):
 
 def stage_power(a):
     R = prepare(M.load(BRAIN, M.AXES, 1, 4))
-    pd.DataFrame([dict(atlas=r["atlas"], cell=r["cell"], donors=len(r["donor"]), shape_minor_over_major=r["round"], **r["nuis"]) for r in R]).to_csv(OUT / "power_inputs.csv", index=False)
+    pd.DataFrame([dict(atlas=r["atlas"], cell=r["cell"], donors=len(r["donor"]), shape_minor_over_major=r["round"], noise_minor_over_major=r["noiseshape"], **r["nuis"]) for r in R]).to_csv(OUT / "power_inputs.csv", index=False)
     slim = [{k: v for k, v in r.items() if k not in ("x", "q", "h", "qh", "y")} for r in R]
     rows = []
     with Pool(a.jobs) as pl:
