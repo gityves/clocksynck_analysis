@@ -319,6 +319,11 @@ def select(meta, c):
 SAME_PERSONS = 0.85      # A597: samples of two cohorts that correlate more than this are one sample (shared_samples.py; read: 0.88-1.00, else <= 0.82)
 
 
+RECORDED_OVERLAP = {"c97_skin_gse54456"}                 # 42 of its samples were also run on arrays in GSE13355 (its GEO record)
+SECOND_SAMPLE = {"c97_artery_femoral_gse100927", "c97_artery_infrapopliteal_gse100927", "c97_aorta_adv_gse26155", "c97_fat_gse20950", "c97_fat_gse133979"}
+#                                                         other vessels, layers or tissues of a series already in the pool (its largest contrast stays)
+
+
 def new_cohorts(root, prefix="c97_", shared=None):
     """A597: one contrast per bundle `c97_*`, read from its bundle.json; case against control, or the same person's two samples (pairs).
     `shared`: table of shared_samples.py; a new cohort that holds samples of an earlier one is left out."""
@@ -328,12 +333,12 @@ def new_cohorts(root, prefix="c97_", shared=None):
 
     if shared is not None:
         t = pd.read_csv(shared)
-        shared = set(t.b[(t.top > SAME_PERSONS) & t.b.str.startswith(prefix)])
+        shared = set(t.b[(t.top > SAME_PERSONS) & t.b.str.startswith(prefix)]) | RECORDED_OVERLAP
 
     out = []
     for f in sorted(root.glob(f"{prefix}*/bundle.json")):
         b = json.loads(f.read_text())
         if b.get("cls") and (f.parent / "expr.parquet").exists() and f.parent.name not in (shared or ()):
             acc = str(b.get("acc", f.parent.name.split("_")[-1])).upper()
-            out.append(C(f"{b['cls']} ({acc})", b["cls"], f.parent.name, ALL, design=b["design"], gtex=b["gtex"], source=b["source"], strata="batch" if b.get("strata") else None))
+            out.append(C(f"{b['cls']} ({acc})", b["cls"], f.parent.name, ALL, design=b["design"], gtex=b["gtex"], source=b["source"], strata="batch" if b.get("strata") else None, pool=f.parent.name not in SECOND_SAMPLE))
     return out
