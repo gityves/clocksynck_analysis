@@ -15645,6 +15645,8 @@ Daily amplitude in the dish over the living tissue; kappa = outputs left / clock
 <!-- src: paper/exploratory/A596_lung_fibrosis/output/pooled.csv; paper/exploratory/A582_disease_outputs/output/contrasts_fibrosis{,_axes10}.csv -->
 
 ## A582, third follow-up (2026-12-24, POST HOC, declared 499ae35b before the run): without a readability gate, the shared outputs keep their clock in disease, a tissue's own outputs lose a third of their link
+**Not confirmed in new cohorts (A597, 2026-12-24): the loss of own outputs is 0.82 [0.62, 1.15] there, 0.97 [0.76, 1.25] with the cell mix removed. The statement on shared outputs stands.**
+
 **Why.** A cohort was readable only if its outputs followed the clock over both arms. Cases outnumber controls, so a disease that cuts the link would have removed its own cohorts. Here numerators and clock variances are summed over cohorts, arm by arm; only the clock has to be read.
 
 | gain, disease / control | cohorts (cases + controls) | shared outputs | tissue's own outputs |
@@ -15786,3 +15788,47 @@ Gain of the outputs on their own tissue's clock, disease / control [95 %]. **kep
 - The other axis, organs against each other within a person, was read before (paper, Figure 5: conditions of GTEx donors, lesions against own tissue).
 - **Not covered, no usable open bulk cohort found:** multiple sclerosis and epilepsy tissue, polycystic ovary, aortic valve, infected solid tissue apart from airway swabs and COVID lung, cystic fibrosis, acne, contact dermatitis, pancreatitis, autoimmune thyroid disease. Undecided for lack of persons: brain diseases, pulmonary hypertension, cachexia, osteoarthritis, placenta, prostate.
 <!-- src: paper/exploratory/A597_own_outputs/output/coverage.csv (scripts/coverage.py) -->
+
+## A602 (scored 2026-12-24; registrations 3a4bb64c, 2897121b): when the day itself is disturbed on purpose, clock and outputs move together; the misalignment lies between the organ and the day (H602.1, H602.2, H602.3 pass)
+Rodents, known hours, ten series built blind; six studies disturb the day (light cycle advanced or delayed, work at rest time, constant light). Disturbed against undisturbed arm of the same study; outputs learned in other mice.
+
+| pooled over studies | shared outputs | organ's own outputs |
+|---|---|---|
+| hours outputs leave their organ's clock (H602.1: inside +-2 h) | 0.0 [-0.6, 0.6], 10 arms, 4 studies | 0.2 [-0.5, 0.8], 8 arms, 3 studies |
+| swing kept by outputs / kept by the clock (H602.2: lower end > 0.8) | 1.00 [0.85, 1.17] | 1.03 [0.88, 1.21] |
+
+- **H602.3: the clock itself moves or quietens** in 9 of 10 readable contrasts (Holm). Against the light cycle: 5.7 h ahead [3.6, 7.9] after one delay of 8 h, 9.2 h behind [8.2, 10.2] after one advance; pancreas after four weeks of advances 4.3 and 4.8 h behind; liver after an advance of 12 h 3.5 h ahead [1.5, 5.4], of 6 h 0.6 h [-0.2, 1.3]; liver under weekly advances on a fat diet 2.0 h ahead in females, 7.2 h behind in males with 0.44 of the swing [0.20, 0.73].
+- **Hour for hour (post hoc):** over all readable arms, food by day in the colon and recovery included, outputs move 0.90 h [0.83, 1.00] (shared, 17 arms) and 0.98 h [0.95, 1.11] (own, 13 arms) for each hour the clock moves, over a range of 9 h.
+- Not carried by the mice killed soon after a shift: without them 0.1 h [-0.6, 0.8] and 1.00 [0.84, 1.19] (shared), 0.0 h [-0.7, 0.7] and 1.08 [0.90, 1.29] (own).
+- **After a sudden shift of 8 h outputs run at most two hours in front of the clock.** The liver clock is still near its old hour; outputs have gone further towards the new cycle by 2.1 h [0.6, 4.1] (shared) and -0.1 h [-2.3, 2.8] (own) after the delay, 1.1 h [-0.9, 3.4] and 1.8 h [0.8, 2.8] after the advance. The clock carries its outputs over an irregular day. Five days after the last of six shifts the clock is back (0.7 h [-0.7, 2.1], -0.6 h [-1.7, 0.5]).
+- **Timed feeding gives the clock back (H602.4, descriptive, two studies).** Islets: constant light leaves 0.06 [0.02, 0.21] of the clock's swing; with food within 8 h 1.10 [0.96, 1.25]; outputs 0.29 and 1.15. Rat heart at shift work: 0.34 [0.13, 0.62] with food at any time, 0.66 [0.51, 0.83] with food at night only (difference 0.32 [0.02, 0.58]); outputs 0.28 and 0.58 (0.30 [-0.04, 0.59]).
+- **Three more series for A598 (descriptive).** Gut without its clock: colon outputs keep 0.26 [0.13, 0.39] at their usual hour. Mice without a liver clock: muscle keeps its clock (1.04) and outputs (0.99 [0.81, 1.20] shared, 0.95 [0.80, 1.13] own): one organ's clock can be missing without a trace in another. Mice with human livers: the muscle clock runs 3.4 h ahead [2.5, 4.3] and outputs go with it (1.2 h behind it [0.3, 2.2] shared, 0.6 h ahead [-0.6, 1.8] own): one organ out of step does pull another.
+- Limits: one study per organ except the liver; hours of GSE355191 and GSE167443 may be those of the old or the new cycle, so their clock shifts are uncertain (outputs against clock are not); constant light and rat heart without timed feeding are not readable for outputs against clock (clock too quiet).
+<!-- src: paper/exploratory/A602_disturbed_days/output/{arms,pooled,tests,more_598,posthoc_chronic,posthoc_hour_for_hour,posthoc_timed_feeding,posthoc_more_598}.csv -->
+
+## A603 (scored 2026-12-24; registration 84ed7302, abstracts known): eight weeks of eating within ten hours change neither the hour nor the size of the clock in the fat of men at risk of diabetes (H603.1, H603.2, H603.4 fail); outputs stay with it (H603.3 passes)
+- **Fat (GSE168705, 12 men, four hours, before and after).** Clock after / before 1.05 [0.98, 1.12]; 0.3 h later [0.0 earlier, 0.7 later]. A gain above 12 % or a shift above 0.7 h is excluded.
+- **There was little to put back in step:** the men's own clocks lay within 0.9 h (circular SD, measurement error included) of each other before, and 0.9 h after (p 0.38, visits exchanged).
+- Outputs against the clock, after minus before: shared 1.0 h later [0.0, 2.1], fat's own 0.6 h earlier [0.2, 1.0]; both inside 3 h. Swing kept by outputs / by the clock 1.20 [0.80, 1.84] and 0.98 [0.77, 1.25].
+- **Daylight in type 2 diabetes (GSE309688, monocytes, 08:00 and 16:00):** clock 1.05 [0.78, 1.45], 0.6 h later [1.1 earlier, 2.2 later]; outputs cannot be read (no more than matched genes).
+- With A587 (muscle of 11 healthy men, five days of meals within 8 h: clock 1.0 h later, 1.23 times as large): the two open trials of meal timing with a tissue read over the day move the human clock by an hour or less. Neither was a trial of people whose clocks were disturbed.
+- Limits: no control group; four hours a day; the ward stay fixes meals and sleep on the days of measurement.
+<!-- src: paper/exploratory/A603_treated_by_timing/output/{fat,men,monocytes,tests}.csv -->
+
+## A601 (scored 2026-12-24; registrations 654c397f, 8d793bce): after treatment of inflamed skin a third to a half of the gap between clock and outputs is closed (H601.1, H601.2, H601.3 pass), but placebo arms rise as much: the recovery is not shown to come from the drug
+Same patients' lesions before and after treatment; gain of the shared outputs on the lesion's own clock, after / before.
+
+| set | trials (patients) | cell mix removed (primary) | as measured |
+|---|---|---|---|
+| **psoriasis, drugs that work, new trials (H601.1 / H601.2)** | 8 (175) | **1.68 [1.13, 2.87], p 0.014, companions 0.015** | **1.46 [1.03, 2.14], p 0.026, companions 0.005** |
+| atopic dermatitis, drugs that work (H601.3) | 4 (49) | 1.76 [1.04, 3.19], p 0.037, companions 0.030 | 1.31 [0.85, 2.01], p 0.17 |
+| first trials (A585), psoriasis, same reading | 6 (237) | 1.38 [1.05, 1.85] | 1.03 [0.63, 1.65] |
+| both sets, psoriasis | 14 (412) | 1.47 [1.19, 1.87], p 0.003 | 1.21 [0.90, 1.63], p 0.10 |
+| both sets, placebo and weaker drugs | 9 (214) | 1.35 [0.99, 1.93], p 0.043 | 1.56 [1.08, 2.37], p 0.023 |
+
+- **How far back (descriptive, 12 psoriasis trials, 364 patients, against their own uninvolved skin at baseline):** the lesion's link is 0.59 [0.46, 0.74] of that of uninvolved skin before treatment and 0.81 [0.66, 1.00] after (as measured 0.61 [0.48, 0.78] and 0.75 [0.54, 0.95]).
+- **POST HOC, drug against placebo inside ten trials with both:** placebo or vehicle after / before 1.74 [1.17, 2.80] (171 patients), drug 1.49 [1.13, 1.90] (287); drug over placebo 0.86 [0.51, 1.36]. Trials of drugs that work: placebo 1.26 [0.86, 1.94], drug 1.55 [1.18, 2.03], drug over placebo 1.24 [0.75, 1.93]; psoriasis 1.25 [0.54, 2.35]. Undecided: the rise may be healing (patients on placebo improve too), or the second visit itself.
+- Responders against non-responders (three trials): 1.21 [0.62, 2.87] and 0.81 [0.36, 1.55]: undecided.
+- Skin's own outputs: not readable before / after (1.59 [0.51, 6.19]).
+- H601.4 (does the lesion's delay go with treatment) not run: three drug trials have uninvolved skin after treatment, 32 patients in all; see A541 for the earlier answer (gone at week 12 in responders).
+<!-- src: paper/exploratory/A601_skin_treatment/output/{pooled,trials_read,trials,same_patients,uninvolved,placebo,responders}.csv -->
