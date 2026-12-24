@@ -98,7 +98,7 @@ def with_others(R):
         n = len(r["donor"])
         num, den, noise = np.zeros(n, complex), np.zeros(n), np.zeros(n)
         for j, o in enumerate(R):
-            if j != i:
+            if j != i and r.get("organ", i) != o.get("organ", j):     # A609: tissues of one organ are not each other's "others"
                 k = pd.Series(np.arange(len(o["donor"])), index=o["donor"]).reindex(r["donor"]).to_numpy()
                 ok = np.isfinite(k)
                 m = k[ok].astype(int)

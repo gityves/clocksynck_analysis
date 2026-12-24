@@ -34,9 +34,11 @@ def body_variance(R):
     (neither gene noise nor their own departures enter)."""
     for i, r in enumerate(R):
         num = den = 0.0
-        O = [o for o in R if o["atlas"] == r["atlas"] and o is not r]
+        O = [o for o in R if o["atlas"] == r["atlas"] and o is not r and ("organ" not in r or o["organ"] != r["organ"])]
         for a in range(len(O)):
             for b in range(a + 1, len(O)):
+                if "organ" in r and O[a]["organ"] == O[b]["organ"]:                   # A609: two tissues of one organ share more than the body's time
+                    continue
                 k = pd.Series(np.arange(len(O[b]["donor"])), index=O[b]["donor"]).reindex(O[a]["donor"]).to_numpy()
                 ok = np.isfinite(k)
                 w = O[a]["rel"] * O[b]["rel"]
@@ -136,15 +138,15 @@ def simulate(R, truth, rng, link=.2, own=.35):
             e = r["noiseroot"] @ rng.standard_normal((2, len(i)))
             x = t + e[0] + 1j * e[1]
             y = sig + np.sqrt(rest * v["yshare"]) * E[i] + np.sqrt(rest * (1 - v["yshare"])) * cn(len(i))
-            new.append(dict(atlas=at, cell=r["cell"], donor=r["donor"], rel=r["rel"], noise2=r["noise2"], x=x, q=np.abs(x) ** 2 - np.trace(r["noise2"]) * rng.chisquare(24, len(i)) / 24, y=y[:, None]))
+            new.append(dict(atlas=at, cell=r["cell"], donor=r["donor"], rel=r["rel"], **({"organ": r["organ"]} if "organ" in r else {}), noise2=r["noise2"], x=x, q=np.abs(x) ** 2 - np.trace(r["noise2"]) * rng.chisquare(24, len(i)) / 24, y=y[:, None]))
         out += M.with_others(new)
     return body_variance(out)
 
 
 def _one(task):
     limit_threads(1)
-    R, truth, seed = task
-    o = reading(simulate(R, truth, np.random.default_rng([SEED, seed])), seed, 300, False)
+    R, truth, seed, *gains = task
+    o = reading(simulate(R, truth, np.random.default_rng([SEED, seed]), *gains), seed, 300, False)
     return called(o, False), o["det"], o["circularity"]
 
 

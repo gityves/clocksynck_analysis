@@ -19690,3 +19690,15 @@ Expected power for H597.1 with about 40 cohorts: over 0.9 for a ratio of 0.68, 0
 **Code.** `paper/exploratory/A608_circle_or_line/scripts/a608.py`.
 
 **A608, estimator changed before scoring, power note (2026-12-24; `output/{power_inputs,power}.csv`, `gate.json`).** The first power check failed (power 0.03). The gene noise had been taken as equal on both axes of the clock plane; clock genes peak at two opposite times, and the noise is in fact 2 to 10 times larger on one axis (minor / major 0.10 to 0.50). Departures then looked like lines in 17 of 18 tables. Now M and N are estimated per axis (`state_covariance` in `common/clock_outputs.py`; simulated genes with known covariance [0.50, 0.20, 0.30]: 0.52, 0.22, 0.30). This enters the simulation and the circularity, not det K. Second check: called in 0.98 when outputs go with the clock, 0.00 for one direction (main axis, 45 degrees) and for the shared time alone. Passed. No link between outputs and clock was read in either check.
+
+## A609 (2026-12-24, follows A608, whose result had been seen (fails: outputs of brain cells follow the donor's shared time round the circle, the cell type's own departures along a line at most); registered before any run): the same between organs, GTEx
+**NOT BLIND:** A583 (outputs go with the clock of their own sample, L 0.92 [0.66, 1.29] in sudden deaths; H583.4, own clock or library, not decided). **BLIND:** every 2 x 2 reading.
+**Why.** L was read from the trace of the link alone. A factor of tissue quality that moves clock genes and outputs of one library along one direction gives a trace as well.
+**Data.** Tissues and donors of A583 (outside brain, blood and testis, >= 60 donors), sudden deaths, intensive care, slow deaths, each on its own. Hours of death not used. Aggregates only.
+**Reading.** As A608, tissue in place of cell type. h: clocks of the donor's tissues of *other organs*; shared time taken off with the covariance of tissues of different organs. Age, sex and ischaemic time adjusted, min(10, donors / 8) axes removed; tissues whose clock is not read (reliability < 0.1) left out.
+**Power first,** per group: as A608, link = median outputs per unit of the body's time (A583), the same for own departures. Gate: called in >= 0.80 for "clock", <= 0.05 for one direction or shared time alone. A group that fails is not scored.
+- **H609.1 (sudden deaths, primary):** outputs follow the organ's own departures round the circle: det K > 0 (95 %), above 97.5 % of the companions, also with 1.25 times the shared time taken off.
+- Positive control: the same for the shared time itself (libraries of different organs, so no library is shared). If it fails, H609.1 is not read.
+- Shown: the other groups that pass; as measured; circularity.
+**Readings.** Pass: outputs go with their organ's clock in both directions; one quality factor does not explain A583. Fail with an interval of the circularity that excludes 1: the own part of A583 is mostly not a moved clock. Fail otherwise: not decided. Limits as A608.
+**Code.** `paper/exploratory/A609_circle_organs/scripts/a609.py`.
