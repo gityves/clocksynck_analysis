@@ -5,6 +5,7 @@
 import argparse
 import sys
 import time
+import traceback
 import warnings
 from pathlib import Path
 
@@ -37,10 +38,10 @@ def load(name):
     x = pd.read_parquet(ROOT / b / "expr.parquet")
     x.index = x.index.astype(str)
     x = x.loc[m["sample"]]
-    if (ROOT / b / "level.csv").exists():                            # ratio arrays: mean level of the gene from other data
+    if (ROOT / b / "level.csv").exists():                            # ratio arrays: mean level of the gene (CPM) from a sequenced cohort, as in A582
         lv = pd.read_csv(ROOT / b / "level.csv", index_col=0).iloc[:, 0]
-        x = x.loc[:, x.columns.isin(lv.index)]
-        x = x + lv.reindex(x.columns).to_numpy()
+        x = x.loc[:, x.columns.isin(lv.index[lv >= 1]) | x.columns.isin(CLOCK_GENES)]
+        x = x + np.log2(lv.reindex(x.columns).fillna(1.0).clip(lower=0.1)).to_numpy()
     x = x.loc[:, x.notna().mean() > .8]
     x = x.fillna(x.mean())
     x, depth, note = inputs.to_counts(x, values)
@@ -68,6 +69,7 @@ def main():
             r.to_dir(out)
         except Exception as e:                                       # one cohort that cannot run does not stop the others
             print(name, "FAILED", type(e).__name__, e, flush=True)
+            traceback.print_exc()
     print(time.strftime("%H:%M:%S"), "done", flush=True)
 
 
