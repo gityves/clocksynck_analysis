@@ -19609,3 +19609,15 @@ Expected power for H597.1 with about 40 cohorts: over 0.9 for a ratio of 0.68, 0
 - Descriptive: order of recovery after a shift in GSE65346 (clock, outputs, hours each has moved after one and two shifts).
 **Meaning fixed now.** H602.1 with H602.3: even where desynchrony is made on purpose and causes disease, it lies between the organ and the day, not between the clock and its outputs. H602.1 failing with outputs nearer to the light cycle or the meals than their clock: the misalignment the user suspects.
 **Limits known now.** Arms of a study share controls; hours after a shift are those of the new light cycle; one study per organ except the liver.
+
+## A603 (2026-12-24, registered before the data are downloaded; **not blind to the authors' abstracts**, quoted below): treating people by timing: does a tissue's clock move or strengthen, and do its outputs go with it?
+**Why.** "Treating disease through resynchronization" has open human trials with a tissue read over the day, not only a health outcome. Two were found on GEO tonight; the third (muscle, eating window, healthy men) is read in A587.
+**1. Eating window (GSE168705, subcutaneous fat, 12 men at risk of diabetes, 06:00, 12:00, 18:00, 24:00, before and after 8 weeks of eating within 10 h, the same men; 96 RNA-seq libraries).** Known from the abstract (Obesity 2023, doi 10.1002/oby.23499): melatonin onset unmoved, CLOCK and NR1D2 up, PER1 and NR1D1 down at midnight, rhythmicity of 450 genes altered.
+**2. Daylight (GSE309688, blood monocytes, sorted, 13 people with type 2 diabetes, natural against artificial light in office hours, 4.5 days each, crossed over, 08:00 and 16:00).** Known from the abstract: better glucose control, the clock of cultured muscle cells advanced.
+**Reading.** That of A587 part 2: clock state and outputs (shared; fat's own from GTEx), men's means removed, daily amplitude and hour per visit, men resampled together with both visits. Monocytes: two hours give amplitude and hour through the difference 16:00 minus 08:00 (= amplitude x i sqrt(3) e^{i w 12 h}); shared outputs only; people resampled if they are named in the records, else samples within groups.
+- **H603.1 (primary):** the eating window strengthens the clock of fat: amplitude after / before > 1 (lower end of the 95 % interval).
+- **H603.2:** it moves that clock: the shift's interval excludes 0.
+- **H603.3:** outputs stay with their clock: change of (outputs minus clock) inside +-3 h for shared and for fat's own.
+- **H603.4:** men agree more with each other after treatment: concentration of the men's own phases (four hours each) after minus before > 0, visits exchanged within men, one-sided p < 0.05.
+- Daylight: clock moved or strengthened, outputs with it: descriptive (two hours, few people).
+**Precision expected** (from A587, 11 men x 6 hours: SE 0.09 on the log amplitude ratio, 0.4 h): about 0.10 and 0.5 h, so 80 % power for a ratio of 1.3 and a shift of 1.4 h. No control group in trial 1: a change over 8 weeks is not proven to come from the meals.
