@@ -2,6 +2,7 @@
 import numpy as np
 import pandas as pd
 import bundle as B
+import build_tx_clockfix  # noqa: F401  (keeps clock genes on multi-gene probes)
 
 n, acc = "tx_mus_gse135066", "GSE135066"
 (m, probes) = B.series_matrix(n, acc)["GPL26966"]        # the series is a super-series; this is its expression-array part

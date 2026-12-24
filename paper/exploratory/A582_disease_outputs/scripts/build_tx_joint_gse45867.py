@@ -1,6 +1,7 @@
 """Bundle: early RA synovial biopsies before and 12 weeks after tocilizumab or methotrexate (GSE45867)."""
 import pandas as pd
 import bundle as B
+import build_tx_clockfix  # noqa: F401  (keeps clock genes on multi-gene probes)
 
 n, acc = "tx_joint_gse45867", "GSE45867"
 (m, probes), = B.series_matrix(n, acc).values()

@@ -91,6 +91,21 @@ class Expression:
         return Expression((self.y - Q[:, 1:] @ B[1:]).astype(np.float32), self.level, self.counts)
 
 
+    def without_axes(self, k: int, exclude=(), labels=None) -> "Expression":
+        """The `k` main axes of the samples' expression (cell mix, tissue quality) removed from every gene. The axes come from genes
+        outside `exclude` and the listed clock-like and responsive genes, centred within `labels` (arm x stratum), so that they are
+        learned neither from the genes under study nor from the difference between the arms."""
+        if k == 0:
+            return self
+        lab = np.zeros(len(self.y), int) if labels is None else pd.factorize(np.asarray(labels))[0]
+        y = self.y.to_numpy(float).copy()
+        for v in np.unique(lab):
+            y[lab == v] -= y[lab == v].mean(0)
+        use = ~np.isin(self.y.columns, list(EXCLUDED | set(exclude)))
+        U = np.linalg.svd(y[:, use], full_matrices=False)[0][:, :k]
+        return Expression((self.y - U @ (U.T @ y)).astype(np.float32), self.level, self.counts)
+
+
 # ---- programmes -------------------------------------------------------------------------------------------------------------------
 
 

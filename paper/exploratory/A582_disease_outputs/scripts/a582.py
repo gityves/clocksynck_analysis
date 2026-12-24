@@ -1,7 +1,8 @@
 """A582 (registered in paper/docs/registered_experiments.md): in disease, do output genes still follow their own tissue's clock?
 
     python a582.py score --jobs 12 [--set first]     # contrasts of contrasts.py (set "first": CONTRASTS, "second": SECOND)
-    python a582.py pool                               # pooled tests over every scored set
+    python a582.py pool                               # pooled tests over both sets
+    ... --axes 10                                     # follow-up: main expression axes (cell mix) removed; files *_axes10
 Outputs (`../output/`): contrasts_<set>.csv (one row per contrast and programme), companions_<set>.npz (changes of the 200 companions),
 pooled.csv, readable.csv.
 """
@@ -97,6 +98,7 @@ def score(i):
     m, case, strata = K.select(meta, c)
     X = expression(c["bundle"], m["sample"]).adjusted(covariates(m))
     labels = np.array([f"{a}|{s}" for a, s in zip(case, strata if strata is not None else [0] * len(case))])
+    axes = min(_P["axes"], len(case) // 8)
     clock = C.restrict(C.CLOCK, X.level.index)
     base = dict(name=c["name"], cls=c["cls"], bundle=c["bundle"], design=c["design"], source=c["source"], blind=c["blind"], pool=c["pool"],
                 n_case=int(case.sum()), n_control=int((~case).sum()), clock_genes=len(clock.genes))
@@ -112,7 +114,8 @@ def score(i):
         if len(w.genes) < MIN_GENES or len(clock.genes) < MIN_CLOCK:
             rows.append(dict(row, readable=False, why="too few genes"))
             continue
-        S = C.scores(X, clock, [w, *C.matched_programmes(X, w, N_SETS, [SEED, i, j])], labels)
+        Y = X.without_axes(axes, exclude=w.genes, labels=labels)
+        S = C.scores(Y, clock, [w, *C.matched_programmes(X, w, N_SETS, [SEED, i, j])], labels)
         b = C.baseline(S, rng=[SEED, i, j, 1])
         r = C.contrast(S, case, strata, N_PERM, N_BOOT, [SEED, i, j, 2], pairs=m.person.to_numpy() if c["design"] == "pairs" else None)
         ctrl = C.reading(S, ~case)
@@ -135,12 +138,13 @@ def programmes():
 
 def stage_score(args):
     _P.update(programmes())
+    _P["axes"], tag = args.axes, f"_axes{args.axes}" if args.axes else ""
     _P["contrasts"] = dict(enumerate(dict(first=K.CONTRASTS, second=getattr(K, "SECOND", []))[args.set], start=0 if args.set == "first" else 200))
     with Pool(args.jobs) as pool:      # forked: the workers inherit _P
         res = pool.map(score, list(_P["contrasts"]), chunksize=1)
-    pd.DataFrame([r for x in res for r in x[0]]).to_csv(OUT / f"contrasts_{args.set}.csv", index=False)
-    np.savez_compressed(OUT / f"companions_{args.set}.npz", **{k: v for x in res for k, v in x[1].items()})
-    report(OUT / f"contrasts_{args.set}.csv")
+    pd.DataFrame([r for x in res for r in x[0]]).to_csv(OUT / f"contrasts_{args.set}{tag}.csv", index=False)
+    np.savez_compressed(OUT / f"companions_{args.set}{tag}.npz", **{k: v for x in res for k, v in x[1].items()})
+    report(OUT / f"contrasts_{args.set}{tag}.csv")
 
 
 def report(f):
@@ -163,17 +167,18 @@ def random_effects(y, se):
     return float(np.sum(w * y) / w.sum()), float(w.sum() ** -0.5), float(t2**0.5), float(stats.chi2.sf(Q, len(y) - 1)), w / w.sum()
 
 
-def stage_pool(_):
-    T = pd.concat([pd.read_csv(f) for f in sorted(OUT.glob("contrasts_*.csv"))], ignore_index=True)
+def stage_pool(args):
+    tag = f"_axes{args.axes}" if args.axes else ""
+    T = pd.concat([pd.read_csv(OUT / f"contrasts_{k}{tag}.csv") for k in ("first", "second")], ignore_index=True)
     comp = {}
-    for f in sorted(OUT.glob("companions_*.npz")):
+    for f in (OUT / f"companions_{k}{tag}.npz" for k in ("first", "second")):
         comp.update({k: v for k, v in np.load(f).items()})
     rows = []
     for prog in ("shared", "tissue"):
         P = T[(T.programme == prog) & T.readable].copy()
         P["q_change"] = stats.false_discovery_control(P.p_change, method="bh")
         P["broken_link"] = (P.q_change < 0.10) & (P.p_change_companion <= 0.05) & (((P.gain_lo > 1) | (P.gain_hi < 1)) | ((P.shift_lo > 0) | (P.shift_hi < 0)))
-        P.to_csv(OUT / f"readable_{prog}.csv", index=False)
+        P.to_csv(OUT / f"readable_{prog}{tag}.csv", index=False)
         for label, k in (("all classes", P.pool), ("same source, no lesions", P["pool"] & (P.source == "same") & (P.design == "groups")),
                          ("lesions", P["pool"] & (P.design == "pairs")), ("source differs", P["pool"] & (P.source == "differs")), ("blind", P["pool"] & P.blind)):
             q = P[k]
@@ -191,12 +196,21 @@ def stage_pool(_):
                              p_companion=float((1 + np.sum(pooled[1:] <= pooled[0])) / len(pooled)), shift_h=sh, shift_lo=sh - 1.96 * sh_se, shift_hi=sh + 1.96 * sh_se, shift_tau=sh_tau,
                              fisher_p=float(stats.chi2.sf(F, 2 * len(q))), clock_rel_ratio=np.exp(rel), clock_rel_lo=np.exp(rel - 1.96 * rel_se), clock_rel_hi=np.exp(rel + 1.96 * rel_se),
                              broken=int(q.broken_link.sum())))
+        q = P[P["pool"]]                                                # one estimate per class (post hoc, declared with the second set)
+        cl = [dict(cls=k, contrasts=len(g), persons=int((g.n_case + g.n_control).sum()), **dict(zip(("log_gain", "se"), random_effects(np.log(g.gain_ratio.to_numpy()), g.log_gain_se.to_numpy())[:2] if len(g) > 1
+                   else (float(np.log(g.gain_ratio.iloc[0])), float(g.log_gain_se.iloc[0]))))) for k, g in q.groupby("cls")]
+        cl = pd.DataFrame(cl)
+        cl["gain_ratio"], cl["lo"], cl["hi"] = np.exp(cl.log_gain), np.exp(cl.log_gain - 1.96 * cl.se), np.exp(cl.log_gain + 1.96 * cl.se)
+        cl.to_csv(OUT / f"classes_{prog}{tag}.csv", index=False)
+        m, se, tau, phet, _ = random_effects(cl.log_gain.to_numpy(), cl.se.to_numpy())
+        rows.append(dict(programme=prog, set="one estimate per class", contrasts=len(q), classes=len(cl), persons=int((q.n_case + q.n_control).sum()), gain_ratio=np.exp(m), lo=np.exp(m - 1.96 * se),
+                         hi=np.exp(m + 1.96 * se), loss_limit_95=1 - np.exp(m - 1.645 * se), p_loss=float(stats.norm.cdf(m / se)), tau=tau, p_het=phet))
     R = pd.DataFrame(rows)
-    R.to_csv(OUT / "pooled.csv", index=False)
+    R.to_csv(OUT / f"pooled{tag}.csv", index=False)
     pd.set_option("display.width", 260, "display.max_columns", 60)
     print(R.round(3).T.to_string())
     for prog in ("shared", "tissue"):
-        P = pd.read_csv(OUT / f"readable_{prog}.csv")
+        P = pd.read_csv(OUT / f"readable_{prog}{tag}.csv")
         print(prog, "readable", len(P), "| broken links:", P[P.broken_link].name.tolist(), "| q<0.1:", P[P.q_change < 0.1].name.tolist())
 
 
@@ -204,6 +218,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("stage", choices=("score", "pool", "report"))
     ap.add_argument("--set", default="first", choices=("first", "second"))
+    ap.add_argument("--axes", type=int, default=0, help="main expression axes removed (cell mix; post hoc reading)")
     ap.add_argument("--jobs", type=int, default=12)
     a = ap.parse_args()
     limit_threads(4)

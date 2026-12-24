@@ -2,6 +2,7 @@
 import numpy as np
 import pandas as pd
 import bundle as B
+import build_tx_clockfix  # noqa: F401  (keeps clock genes on multi-gene probes)
 
 n, acc = "tx_fat_gse199063", "GSE199063"
 (m, probes), = B.series_matrix(n, acc).values()

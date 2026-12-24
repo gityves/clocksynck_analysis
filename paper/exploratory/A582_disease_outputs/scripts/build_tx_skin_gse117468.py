@@ -2,6 +2,7 @@
 import numpy as np
 import pandas as pd
 import bundle as B
+import build_tx_clockfix  # noqa: F401  (keeps clock genes on multi-gene probes)
 import build_tx_local as L
 
 n, acc = "tx_skin_gse117468", "GSE117468"

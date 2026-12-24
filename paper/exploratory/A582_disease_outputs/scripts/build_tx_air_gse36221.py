@@ -1,6 +1,7 @@
 """Bundle: COPD bronchial biopsies at 0, 6 and 30 months of inhaled fluticasone (+/- salmeterol) or placebo (GSE36221, GLUCOLD)."""
 import pandas as pd
 import bundle as B
+import build_tx_clockfix  # noqa: F401  (keeps clock genes on multi-gene probes)
 
 n = "tx_air_gse36221"
 (m, probes), = B.series_matrix(n, "GSE36221").values()
