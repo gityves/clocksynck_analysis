@@ -1,6 +1,6 @@
 # Plan: what do output genes obey, their organ's clock, the body's time, or the cues? (draft, 2026-12-24)
 
-**Status:** steps 0 and 1 are done (A605, 2026-12-24; see 8b); the rest is a plan. Each step becomes its own amendment (next free number: A605),
+**Status:** steps 0, 1, 3 and 4 are done (A605 to A609, 2026-12-24; see 8b and 8c); the rest is a plan. Each step becomes its own amendment (next free number: A605),
 committed before its data are scored. Metadata, existing result tables and code were read to write it; no expression value was.
 
 ## 1. Question and what is known
@@ -168,6 +168,21 @@ shared library are not told apart (`results_preliminary.md`, A605). What this ch
   factor that hits clock targets more than glucocorticoid targets would not.
 - **Step 4:** halves of cells remove counting noise only; dissociation and donor quality stay shared.
 - Rule of section 8: step 1 no longer counts as an "own clock" line by itself.
+
+## 8c. After A606 to A609 (2026-12-24)
+
+| test | result |
+|---|---|
+| A607 cell types, brain | outputs go with the clock of their own cells, plus a factor of the same sample; body underpowered |
+| A608 brain, A609 GTEx: own departures round the circle | not shown; GTEx sudden deaths mostly not a moved clock; intensive care and slow deaths not decided |
+| A606 glucocorticoid response | sudden deaths not decidable; intensive care: carries none of the link |
+
+- **By the rule of section 8** (two of three primaries, one of them step 1 or the cell types): not met. In people: outputs go with the
+  body's time; whether an organ's own clock adds to it is not decided. "In step with their tissue's clock" stays.
+- **Step 3 was redesigned** before registration: cue, clock and outputs from different organs, instead of factors against each other in
+  one sample.
+- **Two lesions of one visit (GSE133477, 39 persons):** not run. Scaled from A605 (227 pairs, half-width 0.15 on a - b) the
+  half-width would be about 0.3 to 0.4, as large as the effect.
 
 ## 9. Order
 

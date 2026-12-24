@@ -15888,3 +15888,52 @@ Outputs = a x clock of the same sample + b x clock of the person's other skin sa
 - With A582 / A600: lesion outputs answer the uninvolved skin's clock about half as much. Here that is no sign of a second input: what they answer goes through what the two clocks share.
 - **Next:** outputs and clock from different samples of the same site and visit. More pairs of the present kind do not help. In hand (metadata count): GSE133477, 39 persons with two lesions at baseline; small, power first.
 <!-- src: paper/exploratory/A605_two_clocks/output/{a605,a605_cohorts,power,power_inputs,duplicates_top}.csv, gate.json -->
+
+## A607 (scored 2026-12-24; registration 1252df95, power note 8e430559): in the healthy brain, outputs go with the clock of their own cell type, not with that of the donor's other cells (H607.2 passes); clock and outputs of one pseudobulk also share something that is not the clock; body not tested (failed its power gate)
+Outputs = a x clock of the same cell type + b x mean clock of the donor's other cell types; 10 axes removed; 95 % over donors.
+
+| set | donors | a, own | b, other cells | a - b |
+|---|---|---|---|---|
+| **healthy brain (H607.2)** | 401 | 0.35 [0.26, 0.48] | -0.15 [-0.26, -0.07] | **0.50 [0.33, 0.73]**, outside the companions, p 0.001 |
+| all donors, three collections | 1,465 | 0.27 [0.22, 0.32] | -0.10 [-0.14, -0.05] | 0.36 [0.27, 0.46] |
+| healthy, as measured | 401 | 0.45 [0.30, 0.68] | -0.26 [-0.46, -0.11] | 0.71 [0.43, 1.14] |
+| healthy, without NR1D1 | 401 | 0.21 [0.15, 0.33] | -0.08 [-0.16, -0.03] | 0.29 [0.19, 0.48] |
+
+- Far above the margin fixed before scoring (0.2 of the link). Both collections agree: HBCC 0.41 [0.23, 0.63], MSSM 0.54 [0.29, 0.92]. Single cell types are mostly imprecise.
+- **Caveat.** No driver gives a negative b. Outputs also answer the cell type's own departure (0.35) more than the shared time (0.20); a clock alone would make the two equal. So part of a is a factor of the same pseudobulk (quality, cell state). A605 shows the same sign.
+- H607.1 (body): bias 0.16, power 0.78: not scored, uninformative.
+<!-- src: paper/exploratory/A607_own_or_other_cells/output/{a607,a607_atlases,power}.csv -->
+
+## A608 (scored 2026-12-24; registration cb1dda03, power note 6a704d8e; question post hoc, reading blind): whether outputs of a brain cell type follow its own clock round the circle is not shown (H608.1 fails); healthy donors not decided, all donors against it
+| set | donors | det K x 1,000 | with 1.25 x the shared time off | circularity (clock 1, one direction 0) |
+|---|---|---|---|---|
+| **healthy (H608.1)** | 401 | 0.59 [lower -0.04], companions' 97.5 % 0.21 | 0.36 [lower -0.26] | 0.67 [-0.22, 1.01] |
+| all donors | 1,465 | -0.17 [lower -0.54] | -0.38 [lower -0.77] | -0.46 [-0.92, 0.49] |
+
+- Healthy: the interval holds both a clock and one direction. All donors: excludes 1, so there the own part is mostly not a moved clock; these include disease (centred by diagnosis).
+- **Positive control, post hoc** (outputs against the donor's shared time): round the circle in all donors (0.52 [0.28, 0.80], circularity 0.98); in healthy donors the lower end is just below 0 (0.62 [-0.04, 1.31]). **Correction:** the A609 entry says without qualification that the shared time is followed round the circle; that holds for all donors only. In healthy donors even this control is not shown, so their failure of H608.1 says little.
+- The estimator was changed between the two power checks, before scoring (power note).
+<!-- src: paper/exploratory/A608_circle_or_line/output/{a608,power,posthoc_shared_time}.csv -->
+
+## A609 (scored 2026-12-24; registration bd8066ce, power note 7e2f3624): GTEx, sudden deaths: outputs follow the body's time round the circle, but an organ's own departures not (H609.1 fails); the own part of A583 is mostly not a moved clock there
+det K x 1,000, 10 axes removed; not called in any group.
+
+| group | donors | body's time (control) | own departures | with 1.25 x the shared time off | circularity |
+|---|---|---|---|---|---|
+| **sudden (H609.1)** | 243 | 7.56 [lower 5.92] | 0.29 [-0.05, 0.72] | -0.17 [-0.30, 0.09] | 0.77 [-0.47, 0.94] |
+| intensive care | 380 | 1.65 [lower 1.08] | 0.67 [0.33, 1.02] | 0.25 [-0.01, 0.58] | 0.90 [0.75, 1.00] |
+| slow | 152 | 2.52 [lower 1.33] | 1.43 [0.36, 2.33] | 0.53 [-0.44, 1.53] | 0.90 [0.58, 1.03] |
+
+- **Registered reading for sudden deaths:** circularity excludes 1 (upper end 0.94, narrowly), so the own part is mostly not a moved clock. The gain on own departures falls from 0.16 to 0.02 when 1.25 times the shared time is taken off: it is hardly separable from a rest of the body's time.
+- **Power at the gains found (post hoc;** the power check had used the larger link of A583): sudden 0.86, intensive care 0.83, slow 0.66. In sudden deaths 0.29 lies near the simulated one direction (0.15, SD 0.12) and far from a clock (0.86, SD 0.13). Intensive care (0.67; clock 0.46, one direction -0.08) and slow deaths (1.43; clock 1.37, one direction 0.18) look like a moved clock but fail the strict reading: not decided.
+- **For A583:** L 0.92 in sudden deaths should not be read as "outputs go with the organ's clock when it departs". What stands is that outputs go with the body's time, read in other organs, so without a shared library.
+<!-- src: paper/exploratory/A609_circle_organs/output/{a609,power,posthoc_power}.csv -->
+
+## A606 (scored 2026-12-24; registration 5d024298, gates 0c6698a7): the glucocorticoid response as the cue behind the outputs: not decidable in sudden deaths (power gate failed, H606.1 not scored); in intensive care it carries none of the link
+- The activity works: it rises in fat after dexamethasone (t 6.4, 2nd of 156 factors).
+- **E = share of the outputs' link to the body's time that the cue carries,** outputs, time and cue from three disjoint sets of organs. Intensive care, 380 donors (shown group, not the primary): NR3C1 -0.15 [-0.29, -0.02], rank 127 of 139 factors; with 10 axes of cell mix removed 0.01 [-0.01, 0.04]. Simulated power at a share of 0.3: 1.00.
+- So in intensive care the glucocorticoid response does not carry the link (a share of a half is excluded). The negative value as measured goes away with cell mix removed; not interpreted.
+- Other cues (no gate of their own, exploratory): as measured none above 0. With axes removed PPARA 0.03 [0.01, 0.06], among 19 of 139 factors with a lower end above 0: a small share, not specific.
+- **Limits.** Intensive care is not health: steroids, feeding by tube, light at night. A cue that works through the clock counts as body time. No statement about sudden deaths.
+- A bookkeeping error in the output table (column name) stopped the first scoring run; fixed, estimates untouched.
+<!-- src: paper/exploratory/A606_body_time_or_cue/output/{a606,power,gate_factors}.csv -->

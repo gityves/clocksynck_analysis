@@ -235,7 +235,7 @@ def stage_score(_):
     R = pd.DataFrame(rows)
     ok = R.reliability >= .1
     R["rank_from_top"] = R[ok].groupby(["group", "axes"]).E.rank(ascending=False)
-    R["factors_read"] = ok.groupby([R.group, R.axes]).transform("sum")
+    R["factors_read"] = ok.groupby([R["group"], R["axes"]]).transform("sum")
     R.to_csv(OUT / "a606.csv", index=False)
     pd.set_option("display.width", 220)
     print(R[R.kind != "other"].round(3).to_string(index=False))
