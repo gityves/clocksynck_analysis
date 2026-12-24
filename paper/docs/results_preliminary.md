@@ -15427,3 +15427,120 @@ The new order after brain death was already shown to hold without blood and whic
 - Median offset error 0.67 h in the 11, 0.34 h in the 52. The offset uses the animal's time from the other organs, LR' only the organ's own 12 samples. Timed and untimed offsets share the same expression data, so part of their agreement is shared noise.
 - Sheep at 12 animals (20 draws from the largest project): "clock" organs pass LR' in 80 % of draws, "not a clock" organs in 68 %, "no pattern" organs in 11 %. The five "no pattern" sheep organs may be the baboon's case (four are brain); the 12 "not a clock" organs pass LR' and fail for another reason (the reference).
 <!-- src: paper/exploratory/A577_between_groups/output/{baboon_failures,sheep_at_12}.csv -->
+
+# Clock against outputs (A580-A589, night of 2026-12-24; user: "where this desynchrony could actually sit", "both designs, all classes")
+New reading, own axis; title and summary untouched (user). Per person two states, no sampling time: clock (14 genes) and outputs (115 genes rhythmic in many tissues, *shared*; or 100 genes of the matching GTEx tissue, *tissue*). **Gain** = outputs per unit of clock; its angle = hours outputs run ahead (+) or late (-). Companions = same waveform on 200 expression-matched gene sets. Code: `common/clock_outputs.py`.
+
+## A580 (scored 2026-12-24; registration d4394658): outputs can be read against their own tissue's clock with one tissue per person and no times
+- **Mouse, known answer: all gates pass.** Untimed against timed shift of outputs against the clock, seven tissues under inverted meals: median error 0.25 h, one of 7 above 2 h (Manella fat, only 17 genes); the 95 % interval holds the timed value in 7 of 7. Liver without its clock: reliability of the clock falls (p 0.035, ratio 0.81).
+- **Human, GTEx sudden deaths, 36 tissues: gates pass.** The shared outputs follow the clock beyond companions in 30 of 36 tissues (27 with donors of 08-18 h only); median alignment 0.44, companions' 95 % 0.29. False positives of the gain test 0.042-0.052.
+- **Power, 100 persons per arm** (mean over tissues, shared / tissue programme): outputs moved by 2 h 0.48 / 0.60, 3 h 0.71 / 0.82, 4 h 0.83 / 0.93; slope halved 0.44 / 0.58. One cohort sees only large changes; pools are needed.
+- Cell mix (10 main expression axes) removed: alignment 0.53, companions 0.21, smallest detectable gain change 0.55 instead of 0.69 and 1.7 h instead of 2.1 h (median of 36 tissues). Brain regions gain nothing.
+- Deviations: GTEx genes adjusted for age, sex and ischaemic time; the tissue programme's false positives and power were read on the donors it was learned in; power draws donors with replacement.
+<!-- src: paper/exploratory/A580_outputs_calibration/output/{gates_mouse,mouse_shifts,mouse_knockout,gates_gtex_gain,gtex_baseline,gtex_false_positives_gain,gtex_power_gain,precision}.csv -->
+
+## A581 (scored 2026-12-24; registration d4394658): mice under conflicting meals: lung and heart outputs stay with their clock, kidney outputs do not (H581.1 mixed); without a feeding rhythm the liver clock keeps 0.73 of its amplitude, its outputs 0.36
+S = +1: outputs stay with the local clock; -1: they go with the meal.
+
+| tissue (inverted meals) | clock moves | genes | S [95 %] |
+|---|---|---|---|
+| heart | 1.5 h | 6,012 | 0.15 [0.06, 0.20] |
+| lung | 1.7 h | 1,122 | 0.28 [0.19, 0.35] |
+| kidney | 2.6 h | 6,990 | -0.14 [-0.18, -0.08] |
+
+- **H581.1 mixed.** Most genes sit at another phase or lose their rhythm: neither drive alone.
+- H581.2 pass, tiny: genes rhythmic in more organs stay more (rho 0.02, 0.06, 0.09; two of three intervals above 0). H581.3 fail: no relation to what stays locked in people (rho 0.03, p 0.10).
+- **H581.4 pass: a lost meal rhythm hits outputs more than the clock.** Liver, arrhythmic against night feeding: clock amplitude kept 0.73 [0.66, 0.82]; 1,806 outputs 0.36; ratio 0.50 [0.38, 0.56]. Outputs that need the liver clock: ratio 0.73 [0.61, 0.79]; that do not: 0.67 [0.56, 0.74] (37 genes).
+- POST HOC, by rank of rhythmicity: the clearest 100 outputs of heart and lung stay with the clock (S 0.3-0.7), kidney near balance (0.1), visceral fat goes with the meal.
+<!-- src: paper/exploratory/A580_outputs_calibration/output/{conflict_tissues,conflict_tests,conflict_by_rank}.csv -->
+
+## A582 (scored 2026-12-24; registrations fe53c0d5 and 755c98d5, cell-mix reading POST HOC cb40e6ae): in chronic disease outputs keep following their tissue's clock (H582.1 fails, a general loss above 18 % excluded); the exception is inflamed skin
+Shared outputs, one contrast per group of persons, random effects (7,408 persons; lesion pairs give two samples):
+
+| set | contrasts (classes) | samples | gain, disease / control | loss excluded above | cell mix removed (post hoc) |
+|---|---|---|---|---|---|
+| all | 48 (19) | 8,032 | 0.91 [0.81, 1.03] | 18 % | 0.87 [0.79, 0.96] |
+| same source, no lesions | 27 (13) | 4,703 | 1.04 [0.89, 1.22] | 9 % | 0.95 [0.84, 1.07] |
+| one estimate per class | 48 (19) | 8,032 | 0.91 [0.77, 1.08] | 21 % | 0.94 [0.83, 1.06] |
+| cases and controls collected differently | 10 (8) | 2,081 | 0.78 [0.57, 1.06] | 40 % | 0.84 [0.68, 1.04] |
+| lesion against own uninvolved tissue | 11 (2) | 1,248 | 0.79 [0.63, 0.98] | 35 % | 0.76 [0.62, 0.93] |
+
+- **H582.1 fails** (p 0.066; below 95 % of the companions). Registered reading: no general break between clock and outputs. With cell mix removed a small general loss is not excluded (0.87, p 0.003), and cohorts of one source without lesions show none.
+- H582.2 passes (Fisher p < 0.001): some cohorts change. H582.3: table.
+- Pooled shift of outputs against the clock -0.15 h [-0.43, 0.12]; the clock is read as well in disease as in health (reliability ratio 1.02 [0.99, 1.04]). Outputs of the tissue itself: 0.88 [0.64, 1.21] (16 contrasts), not decided.
+- **Skin.** Six psoriasis cohorts and four of atopic dermatitis: gain 0.75 [0.60, 0.94]; cell mix removed 0.68 [0.57, 0.80], all ten below 1.
+- Single cohorts called by the rule: lung fibrosis (LGRC) 0.59 [0.38, 0.96], heart failure (GSE57338) 0.59 [0.37, 0.87], rheumatoid synovium 0.19 [0.10, 0.39], psoriasis (GSE117468) 0.53 [0.37, 0.74]; upwards, Alzheimer's prefrontal cortex and cerebellum of one bank (see A589). *Kept* once cell mix is removed: heart failure 0.60 [0.43, 0.83] and psoriasis; a second heart failure cohort does not confirm it (GSE141910 0.85 [0.69, 1.03]). Lung fibrosis over two cohorts 0.60 [0.44, 0.82], mix removed 0.74 [0.62, 0.90]: a candidate, not called.
+- Precision of one cohort is low: a class with one or two cohorts is not decided, only the pool is.
+<!-- src: paper/exploratory/A582_disease_outputs/output/{pooled,pooled_axes10,classes_shared,classes_shared_axes10,readable_shared,readable_shared_axes10}.csv -->
+
+**Paired follow-up (POST HOC, bef1ee91): is it the link, or inflammation moving clock genes?** Clock genes vary more in inflamed skin (variance 1.45 [1.26, 1.65] times the uninvolved skin), which alone would lower the gain. Read instead through the clock of the person's uninvolved skin (taken at the same hour, free of the lesion's inflammation), lesion / uninvolved:
+
+| 555 pairs, 10 cohorts | cell mix removed | not removed |
+|---|---|---|
+| skin, all | 0.58 [0.44, 0.74], companions p 0.005 | 0.85 [0.58, 1.21] |
+| psoriasis | 0.55 [0.39, 0.75] | 0.93 [0.63, 1.56] |
+| atopic dermatitis | 0.63 [0.41, 0.90] | 0.74 [0.19, 1.27] |
+| plaque, cartilage, gum (4 cohorts) | 1.94 [1.04, 5.75] | 0.91 [0.48, 1.53] |
+
+With the cell mix removed outputs of inflamed skin answer the person's time about 40 % less; without it the reading is too wide to decide. Other lesions show no loss.
+<!-- src: paper/exploratory/A582_disease_outputs/output/{pairs_instrument,pairs_instrument_cohorts}.csv -->
+
+## A583, A588 (scored 2026-12-24; registrations fe53c0d5, 755c98d5, cb40e6ae; checks POST HOC 67eacac6): in people, outputs go where the clock of their own sample goes, down to weakly rhythmic genes (H583.1, H588.1 pass); whether that clock is the organ's is not decided
+Local share L = outputs per unit of the clock's own departure from the body / per unit of the body's time. 1: outputs go wherever their clock goes; 0: they stay with the body. Check on simulated persons: 0.02 / 0.51 / 1.00 for 0 / 0.5 / 1, coverage 0.95-0.99.
+
+| donors | shared outputs, L [95 %] | companions 95 % | tissue outputs, L [95 %] |
+|---|---|---|---|
+| sudden deaths (244) | 0.92 [0.66, 1.29] | 0.26 | 0.77 [0.42, 1.31] |
+| intensive care (380) | 2.58 [1.67, 5.90] | 0.62 | 0.50 [0.33, 0.74] |
+| slow deaths (156) | 0.99 [0.54, 3.16] | 0.23 | 0.58 [0.26, 1.71] |
+
+- **H583.1 passes.** H583.2 (L < 1) fails in sudden deaths: no sign that outputs hold to the body against their own clock. In intensive care the two programmes disagree.
+- **A588, ranks of rhythmicity, sudden deaths:** ranks 1-100 1.13 [0.56, 2.57]; 1001-3000 1.31 [0.47, 5.10], companions 0.12. H588.1 passes, H588.2 fails: weak outputs are tied to the clock like strong ones.
+- POST HOC. Outputs per unit of the clock's own departure are above 0 in all 12 readings (three groups, two programmes, cell mix in or out: 0.14-0.48, every interval above 0). With cell mix removed the shared outputs of sudden deaths give L 0.47 [0.30, 0.66], tissue outputs 0.90 [0.67, 1.25]. No single tissue carries it (one left out: 0.80-0.93).
+- **H583.4 not decided, and it matters.** Outputs of one library against the clock of its sister (two skins, two fats...), all 782 donors: 0.18 [-0.60, 0.97]; mix removed 0.20 [-0.24, 0.71]. The body's time makes up 0.7 or more of what two sisters share, so little of a clock's "own departure" is the organ's and most is the sample's. What is shown: clock and outputs stay together within a sample.
+- Association, not direction: a local cue would move both.
+<!-- src: paper/exploratory/A583_own_or_body/output/{check,tests,pooled_*,ranks,ranks_tests,ranks_axes10,posthoc_slopes,posthoc_sisters}.csv -->
+
+## A584 (scored 2026-12-24; registration 2d67c54f): no chronic condition loosens the link in GTEx donors (H584.1 fails for all 12 readable); a 20 % loss is excluded for seven
+- Shared outputs, change of the gain, cases against matched controls over all tissues: type 2 diabetes +0.01 [-0.13, 0.21], obesity -0.06 [-0.23, 0.12], hypertension 0.00 [-0.13, 0.13], ischaemic heart disease +0.11 [-0.02, 0.35], COPD -0.06 [-0.23, 0.22], depression -0.07 [-0.27, 0.25], smoking -0.04 [-0.18, 0.12].
+- **Loss of 20 % excluded:** type 2 diabetes (limit 10 %), hypertension (10 %), ischaemic heart disease (0 %), smoking (16 %), asthma (10 %), arthritis (16 %), cancer history (18 %). Not decided: obesity (21 %), COPD (20 %), depression (23 %), stroke (25 %), kidney failure (31 %). Liver disease not readable (1 of 3 cells).
+- All shifts of outputs against the clock within 0.7 h, none significant. Tissue outputs: nothing after Holm; obesity -0.87 h [-1.58, -0.13] (p 0.007, one of 24 shifts, exploratory; -0.21 h with cell mix removed).
+<!-- src: paper/exploratory/A584_conditions_link/output/{conditions,conditions_axes10}.csv -->
+
+## A585 (scored 2026-12-24; registration 0c8dfece): treating psoriasis raises the gain of the shared outputs (H585.1 passes, weakly); no effect over all diseases; a weak link does not robustly foretell failure
+Cell mix removed (primary, registered), shared outputs:
+
+| test | contrasts, persons | gain ratio | p one-sided, companions | not removed |
+|---|---|---|---|---|
+| H585.1 psoriasis, drugs that work, after / before | 6, 237 | 1.31 [0.98, 1.75] | 0.033, 0.015 | 1.13 [0.82, 1.55] |
+| H585.2 all diseases | 19, 688 | 1.04 [0.86, 1.26] | 0.33 | 0.92 [0.74, 1.15] |
+| H585.3 placebo or vehicle | 2, 61 | 1.24 [0.63, 2.47] | not told from drugs | 1.03 [0.40, 2.64] |
+| H585.4 bowel disease, non-responders / responders before treatment | 4, 468 | 0.62 [0.41, 0.93] | 0.011, 0.030 | 1.23 [0.83, 1.83] |
+
+- H585.1 passes by its rule. The interval touches 1, placebo cannot be told apart, and tissue outputs give 1.25 [0.79, 1.98]. It fits a link that returns with healing (disease first); it does not prove it. The variance of the clock genes falls with treatment (0.69 [0.56, 0.85]).
+- **H585.4 passes by its rule and is not robust:** the sign turns when the cell mix stays in, and tissue outputs point the other way (2.04 [0.82, 5.04]). Not to be used.
+- No trial treated a clock: this does not test resynchronisation.
+<!-- src: paper/exploratory/A585_treatment_link/output/{tests,tests_axes10,pooled,pooled_axes10}.csv -->
+
+## A586 (scored 2026-12-24; registration 67eacac6): bulk tumours: outputs still follow a clock as strongly as in normal tissue (H586.1 fails); whose clock is not decided by the registered reading, estimates point to the tumour's own
+- **H586.1 fails.** Tumour / adjacent normal, cell mix removed: TCGA 1.32 [0.89, 1.95] (11 of 14 cancers read, 592 patients), loss above 5 % excluded; CPTAC 0.85 [0.62, 1.15] (7 of 8, 686 patients), loss above 35 % excluded. The clock's variance between patients is about halved: 0.57 [0.46, 0.72] and 0.46 [0.31, 0.68].
+- **H586.2, both clocks together, in units of the normal gain.** Tumour's own clock: TCGA 1.14 [-0.19, 2.41], CPTAC 0.63 [-0.20, 2.05] (beyond companions, intervals include 0: not decided); tissue outputs in TCGA 1.39 [0.17, 3.10] pass. Cell mix not removed: 1.54 [0.29, 3.29] and 1.55 [0.92, 3.12], both pass.
+- **H586.3 fails everywhere:** the patient's clock adds nothing beyond the tumour's own (-0.15 [-1.01, 0.64] and 0.21 [-0.35, 0.68]).
+- In line with A488 (single cells). Bulk includes stroma.
+<!-- src: paper/exploratory/A586_cancer_outputs/output/{tests,tests_axes10,pooled,pooled_axes10,two_clocks,two_clocks_axes10}.csv -->
+
+## A589 (scored 2026-12-24; registration e36ef6ce; one code error, a clash of column names in the pooling step, fixed before any pooled value was printed): the quieter clock of Alzheimer's brains is a feature of one brain bank (H589.1 fails)
+Variance of the clock between persons, cases / controls:
+
+| cohorts | persons | ratio | cell mix removed |
+|---|---|---|---|
+| Harvard bank, two series (seen) | 433 + 156 | 0.37 [0.21, 0.67] | 0.35 [0.24, 0.53] |
+| four other collections (blind) | 438 + 216 | 1.40 [0.71, 2.73] | 0.88 [0.49, 1.60] |
+| GTEx brains, slow against sudden deaths | 133 + 212 | 0.71 [0.54, 0.90] | 0.60 [0.45, 0.78] |
+
+- H589.1 and H589.2 fail; a fall below 0.43-0.47 would have been found with 80 % power. The best-read cohort (GSE125583, 219 + 70) gives 1.42 [0.92, 2.43].
+- H589.3: with Braak stage it falls at Mount Sinai (-0.40 per stage of the mean [-0.89, 0.01], mix removed -0.37 [-0.63, -0.09]), not in GSE125583 (0.02 [-0.25, 0.23]).
+- H589.4 not decided: outputs are readable in one of four cohorts (gain 0.80 [0.62, 1.03]).
+- **H589.5: a slow death alone lowers the brain's clock variance by 30-40 %**, beyond matched genes (p 0.005). How cases and controls died can explain part of the Harvard finding. Intensive care: 19 brains, 1.04 [0.64, 1.50].
+- Drop the Alzheimer's lead of A582. Same caution for Huntington's and Parkinson's from that bank or from slow deaths.
+<!-- src: paper/exploratory/A589_alzheimer_clock/output/{cohorts,pooled,braak,gtex}.csv; paper/exploratory/A582_disease_outputs/output/contrasts_alzheimer{,_axes10}.csv -->
