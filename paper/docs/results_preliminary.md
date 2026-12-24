@@ -15560,3 +15560,51 @@ Variance of the clock between persons, cases / controls:
 - **Early against late eating (GSE287198, fat, 15 women, one biopsy each):** neither the clock (p 0.75) nor outputs (p 0.28, 0.49) move detectably; H587.3 fails (p 0.26, 0.76).
 - Limits: three small studies. Under night work a direct response to sleep, food and light cannot be told from a moved rhythm (masking, see A261).
 <!-- src: paper/exploratory/A587_human_misalignment/output/{nightshift,nightshift_timed,window,early_late}.csv; paper/exploratory/A582_disease_outputs/output/readable_tissue.csv -->
+
+## A592 (scored 2026-12-24; registrations 4c656ac5, 9c11c254, b8ba6c2f): in mice with a disease, clock and outputs move together: outputs lose at most a tenth more than the clock and stay within two hours of their place (H592.1 fails, a loss of 20 % excluded); the clock itself shifts
+Known hours; 22 disease contrasts in 15 studies: high-fat diet (3 series), fatty liver (2), diabetes (2), ageing (3), arthritis, pancreatic and lung tumours, Alzheimer's model, malaria. 21 contrasts (14 studies) are readable.
+
+| disease against healthy, pooled over studies | tissue's own outputs (primary) | shared outputs |
+|---|---|---|
+| outputs kept / clock kept (H592.1) | 0.95 [0.89, 1.01], p 0.063 | 0.91 [0.86, 0.96], p 0.001 |
+| hours outputs leave the clock (H592.2) | -0.1 [-0.4, 0.2] | -0.2 [-0.5, 0.1] |
+| contrasts with that interval inside +-3 h | 19 of 21 | 20 of 21 |
+| clock amplitude kept (H592.3) | 0.95 [0.90, 1.00] | |
+| treated against untreated (H592.4, 5 contrasts, 4 studies) | 0.99 [0.86, 1.15], p 0.54 | 1.18 [1.01, 1.37], p 0.018 |
+
+- H592.2: the largest departure is 1.8 h (muscle stem cells, high-fat diet). After Holm two leave their place per programme (that one and a liver series, 0.7-0.8 h).
+- **H592.3: diseases do shift the clock:** 13 of 21 intervals exclude 0; median size 0.75 h, largest 3.4 h (choline-deficient high-fat diet, liver). Outputs go with it.
+- H592.4 fails on the primary; caloric restriction or timed feeding raises the shared outputs only.
+- **Infection silences the clock.** Malaria: clock kept 0.05 [0.02, 0.19] in the liver (outputs 0.18 [0.08, 0.29]; not readable further). Endotoxin, lung (shown): 0.27 [0.12, 0.44]. Compare the quieter clocks of human intensive care (A558).
+- **Where outputs do fall behind: meals at the wrong time** (shown, not pooled). Restricted food given by day moves the liver clock 11.6 h (2 h meal) and 5.6 h (12 h meal), its outputs with it (0.1 and -0.7 h apart), and outputs keep less than the clock: 0.60 [0.41, 0.80], 0.77 [0.63, 0.93]. Excess O-GlcNAc in the heart: 0.69 [0.52, 0.88].
+- POST HOC, organs of one study: in arthritis liver, joint and muscle move alike (+0.7, +0.9, +1.3 h; p 0.50 for one shift), as do tumour-bearing heart and diaphragm. Ketogenic diet pulls gut and liver 1.3 h [0.5, 2.1] apart. Sleep loss and fatty liver not decided (p 0.07, 0.08).
+<!-- src: paper/exploratory/A592_mouse_disease/output/{mouse,mouse_pooled,organs}.csv -->
+
+## A593 (scored 2026-12-24; registration 9c11c254): human tissue and cells with known hours: too few to decide whether outputs lose more than the clock (H593.1 undecided, H593.2 not testable); MYC flattens the clock itself
+- H593.1, hepatitis C, fat in type 2 diabetes, myotubes in type 2 diabetes: outputs kept / clock kept 0.98 [0.60, 1.61], p 0.47 (shared outputs 1.05 [0.82, 1.34]).
+- The clock itself: 2.7 h [1.4, 3.9] ahead in human hepatocytes with hepatitis C; 1.5 h [0.7, 2.3] late in fat of men with diabetes, amplitude 0.81 [0.64, 1.01]; myotubes not decided (p 0.25).
+- MYC switched on in three cancer lines: clock kept 0.41 [0.20, 0.72], 0.41 [0.10, 1.04], 0.27 [0.16, 0.42]. The shared outputs are not daily in these lines even without MYC, so H593.2 cannot be read.
+<!-- src: paper/exploratory/A592_mouse_disease/output/{human,human_pooled}.csv -->
+
+## A591 (scored 2026-12-24; registration 35b310a6): the weaker link of psoriasis and atopic dermatitis is not shown in other inflamed skin (H591.1 fails); most small collections cannot be read; lung fibrosis is the second class with a weaker link
+- **Readable: 12 of 27 contrasts as measured, 11 with cell mix removed.** Not readable (outputs do not follow the clock beyond matched genes, or the clock is read too weakly): alopecia areata, cutaneous lupus, rosacea, vitiligo, sarcoidosis, Barrett's, muscle after intensive care, thyroid eye disease, osteoporosis, fetal Down syndrome, and aortic aneurysm as measured. This is no finding about these diseases.
+- **H591.1 fails.** Hidradenitis is the only new skin disease that can be read. With cell mix removed (primary): 1.12 [0.81, 1.56], 2 cohorts, 32 persons; the 0.68 of A582 is excluded. As measured: 0.75 [0.41, 1.38], 4 cohorts.
+- H591.2, other classes (nasal polyps, gastritis, hypertrophic cardiomyopathy, fibroids, prostate, atrial fibrillation): 1.17 [0.87, 1.57] as measured (a 20 % loss excluded), 0.80 [0.58, 1.11] with cell mix removed (not excluded): not decided.
+- **H591.3, 26 classes of the three sets, Holm:** skin (psoriasis and atopic dermatitis) 0.68 [0.58, 0.80] with cell mix removed, p < 0.001; as measured 0.75 [0.60, 0.94], p 0.27. **Lung fibrosis 0.60 [0.44, 0.82] as measured, p 0.027; 0.74 [0.62, 0.90] with cell mix removed, p 0.050** (2 cohorts, 579 persons, controls collected differently in one). Rheumatoid synovium 0.19 [0.09, 0.38], p < 0.001 as measured, gone with cell mix removed (0.90 [0.38, 2.13]): composition.
+- Lung fibrosis needs independent cohorts (A596).
+<!-- src: paper/exploratory/A582_disease_outputs/output/{contrasts_third,contrasts_third_axes10,third_pooled,third_classes}.csv -->
+
+## A590 (scored 2026-12-24; registration 45d3e03c; one collection of three passes the gate): clocks of several tissues in one person: Alzheimer's not decided (H590.1 fails, H590.2 fails), Sjogren's glands agree as in controls
+| cohort | persons (case / control), tissues | shared time | reading |
+|---|---|---|---|
+| Alzheimer's, Harvard bank | 129 / 101, 3 regions | passes, clock-specific, turns like a clock | 81 against 81 after matching |
+| Alzheimer's, Mount Sinai | 61 / 22, 19 regions | fails | none |
+| Alzheimer's, GSE118553 | 47 / 22, 4 regions | fails | none |
+| Huntington's | 18 / 21, 3 regions | carried by one donor | none |
+| Sjogren's, two glands | 36 / 19 | passes, clock-specific | agreement per group only |
+
+- **H590.1:** change of coupling between regions -0.09 [-0.34, 0.16] (mean over three regions). H590.2: a loss of 0.15 is not excluded. No region is called for coupling or amplitude.
+- One exploratory call: cerebellum 1.9 h later [0.7, 3.1] than the other regions. All three regions are anchors, so the shift is relative; cases and controls still differ by 1.5 SD of age after matching. Not used.
+- Sjogren's, clocks of labial and parotid gland of one person: agreement 0.82 [0.69, 0.90] in patients, 0.88 [0.81, 0.94] in controls, p 0.39; matched genes 0.67 and 0.58 (95th percentile).
+- Code: the compass crashed when the unmatched comparison had an arm without a gate; fixed in `clocksync/compass/compare.py` before any value was seen.
+<!-- src: paper/exploratory/A590_several_tissues/output/ad_harvard/details/comparison.csv, output/power/*/details/summary_full.txt, output/sjogren_pair.csv -->
