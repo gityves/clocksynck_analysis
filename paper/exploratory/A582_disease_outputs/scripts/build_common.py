@@ -69,3 +69,23 @@ def local_log(name, files):
 
 
 import json  # noqa: E402
+
+
+def use_local(name, files):
+    """Make local files the bundle's raw files (symlink, path + sha256 recorded) so B.series_matrix / B.fetch do not download them."""
+    from pathlib import Path
+    for f in map(Path, files):
+        t = B.raw(name) / f.name
+        if not t.exists():
+            t.symlink_to(f)
+    local_log(name, files)
+
+
+def ensembl_to_symbol(x):
+    """Columns of Ensembl gene ids -> symbols (NCBI human gene table), counts summed."""
+    import pandas as pd
+    a = B.fetch("_annot_cache", f"{B.NCBI}/annot/Human.GRCh38.p13.annot.tsv.gz")
+    ann = pd.read_csv(a, sep="\t", dtype=str, usecols=["EnsemblGeneID", "Symbol"]).dropna().drop_duplicates("EnsemblGeneID").set_index("EnsemblGeneID").Symbol
+    x = x.copy()
+    x.columns = B._symbols(ann.reindex(x.columns.astype(str).str.split(".").str[0]).fillna(""))
+    return B._collapse(x, "sum")

@@ -49,10 +49,12 @@ def expression(bundle: str, samples) -> C.Expression:
         return C.Expression.from_counts(x, min_cpm=5)
     if kind == "tpm":
         return C.Expression.from_tpm(x)
-    X = C.Expression.from_log2(x)
-    if (d / "level.csv").exists():      # log ratios: companions are matched on the platform's absolute level
-        lv = pd.read_csv(d / "level.csv", index_col=0).iloc[:, 0]
-        X.level = np.log(lv.clip(lower=1e-3)).reindex(X.level.index).fillna(np.log(lv.clip(lower=1e-3)).median())
+    if not (d / "level.csv").exists():
+        return C.Expression.from_log2(x)
+    level = pd.read_csv(d / "level.csv", index_col=0).iloc[:, 0]      # log ratios: absolute level (CPM) from a sequenced cohort of the tissue
+    x = x.loc[:, x.columns.isin(level.index[level >= 1]) | x.columns.isin(C.CLOCK_GENES)]
+    X = C.Expression.from_log2(x, quantile=0)
+    X.level = np.log(level.reindex(X.level.index).fillna(1.0).clip(lower=0.1))
     return X
 
 
@@ -87,8 +89,8 @@ def pattern(X: C.Expression, rows, labels, rng) -> dict:
 _P: dict = {}
 
 
-def score(task):
-    i, c = task
+def score(i):
+    c = _P["contrasts"][i]
     limit_threads(1)
     warnings.filterwarnings("ignore")
     meta = pd.read_csv(ROOT / c["bundle"] / "meta.csv", low_memory=False, dtype={"sample": str, "person": str})
@@ -133,9 +135,9 @@ def programmes():
 
 def stage_score(args):
     _P.update(programmes())
-    tasks = list(enumerate(dict(first=K.CONTRASTS, second=getattr(K, "SECOND", []))[args.set], start=0 if args.set == "first" else 200))
-    with Pool(args.jobs) as pool:
-        res = pool.map(score, tasks, chunksize=1)
+    _P["contrasts"] = dict(enumerate(dict(first=K.CONTRASTS, second=getattr(K, "SECOND", []))[args.set], start=0 if args.set == "first" else 200))
+    with Pool(args.jobs) as pool:      # forked: the workers inherit _P
+        res = pool.map(score, list(_P["contrasts"]), chunksize=1)
     pd.DataFrame([r for x in res for r in x[0]]).to_csv(OUT / f"contrasts_{args.set}.csv", index=False)
     np.savez_compressed(OUT / f"companions_{args.set}.npz", **{k: v for x in res for k, v in x[1].items()})
     report(OUT / f"contrasts_{args.set}.csv")

@@ -14,7 +14,7 @@ def later(s):
 
 
 def first(m):
-    return m[m.timepoint.isna() | (m.timepoint.astype(str).isin(["1", "1.0", "baseline"]))]
+    return m[m.timepoint.isna() | (m.timepoint.astype(str).isin(["1", "1.0", "baseline", "m0"]))]
 
 
 def sev(lo, hi):
@@ -104,11 +104,50 @@ CONTRASTS = [
 ]
 
 
+def pair(case, control):
+    """Two conditions in the same person."""
+    return dict(case=lambda m: m.condition == case, control=lambda m: m.condition == control)
+
+
+# second set (cohorts finished after the first was scored; fixed before any of them is scored). pool=False: persons already in the pool, or
+# very likely the same (GSE44772 and GSE33000: one brain bank; GSE10334: first patients of GSE16134)
+MUSCLE, CORTEX = "Muscle - Skeletal", "prefrontal cortex (DLPFC)"
+SECOND = [
+    C("Alzheimer, prefrontal cortex (GSE33000)", "neurodegeneration", "brain_pfc_gse33000", cond("Alzheimer's disease", "non-demented")),
+    C("Huntington, prefrontal cortex (GSE33000)", "neurodegeneration", "brain_pfc_gse33000", cond("Huntington's disease", "non-demented"), pool=False),
+    C("Alzheimer, prefrontal cortex (GSE44772)", "neurodegeneration", "brain_hbtrc_gse44772", ALL, tissue=CORTEX, strata="batch", pool=False),
+    C("Alzheimer, visual cortex (GSE44772)", "neurodegeneration", "brain_hbtrc_gse44772", ALL, tissue="visual cortex", strata="batch", pool=False),
+    C("Alzheimer, cerebellum (GSE44772)", "neurodegeneration", "brain_hbtrc_gse44772", ALL, tissue="cerebellum", strata="batch", gtex="Brain - Cerebellum", pool=False),
+    C("Parkinson, prefrontal cortex", "neurodegeneration", "brain_pd_gse68719", ALL),
+    C("ALS, cervical spinal cord", "motor neuron disease", "als_nygc_gse153960", ALL, tissue="Spinal Cord Cervical", strata="batch", source="differs"),
+    C("ALS, frontal cortex", "motor neuron disease", "als_nygc_gse153960", ALL, tissue="Cortex Frontal", strata="batch", source="differs", pool=False),
+    C("ALS, motor cortex", "motor neuron disease", "als_nygc_gse153960", ALL, tissue=lambda t: t.str.startswith("Cortex Motor"), strata="batch", source="differs", pool=False),
+    C("ALS, cerebellum", "motor neuron disease", "als_nygc_gse153960", ALL, tissue="Cerebellum", strata="batch", gtex="Brain - Cerebellum", source="differs", pool=False),
+    C("schizophrenia, bipolar, depression, prefrontal cortex", "psychiatric", "psych_3region_gse80655", ALL, tissue="DLPFC"),
+    C("psychosis, caudate", "psychiatric", "psych_striatum_gse202537", ALL, tissue="Caudate"),
+    C("major depression, prefrontal cortex", "psychiatric", "psych_mdd_gse102556", ALL, tissue=lambda t: t.str.startswith("Dorsolateral prefrontal")),
+    C("kidney transplant, rejection against no abnormality", "transplant rejection", "tx_kidney_gse98320",
+      cond(["T-cell-mediated rejection", "antibody-mediated rejection", "mixed rejection"], "no major abnormalities")),
+    C("inflammatory myositis, muscle", "muscle", "myositis_gse220915", ALL, gtex=MUSCLE, source="differs"),
+    C("myotonic dystrophy, limb muscle", "muscle", "dystrophy_dm1_gse86356", ALL, tissue=lambda t: t != "Heart", strata="batch", gtex=MUSCLE, source="differs"),
+    C("periodontitis, gum (GSE16134)", "periodontitis", "mouth_perio_gse16134", ALL, design="pairs"),
+    C("periodontitis, gum (GSE10334)", "periodontitis", "mouth_perio_gse10334", ALL, design="pairs", pool=False),
+    C("endometriosis, endometrium (GSE51981)", "endometriosis", "endometriosis_gse51981", ALL, strata="batch"),
+    C("endometriosis, endometrium (GSE141549)", "endometriosis", "endometriosis_gse141549", cond("endometriosis patient endometrium", "healthy control endometrium"),
+      tissue="Endometrium", strata="batch", source="differs"),
+    C("atopic dermatitis, lesion (GSE121212)", "skin", "skin_gse121212", pair("atopic dermatitis", "atopic dermatitis non-lesional"), design="pairs", gtex=SKIN),
+    C("atopic dermatitis, lesion (GSE157194)", "skin", "skin_ad_gse157194", ALL, design="pairs", gtex=SKIN),
+    C("psoriasis, lesion (GSE121212)", "skin", "skin_gse121212", pair("psoriasis", "psoriasis non-lesional"), design="pairs", gtex=SKIN, blind=False),
+    C("psoriasis, lesion (GSE30999)", "skin", "skin_pso_gse30999", ALL, design="pairs", gtex=SKIN, blind=False),
+    C("psoriasis, lesion (GSE13355)", "skin", "skin_pso_gse13355", pair("psoriasis lesion", "psoriasis non-lesional"), design="pairs", gtex=SKIN, blind=False),
+]
+
+
 def select(meta, c):
     """The samples of a contrast: (rows of meta, case, strata), one sample per person and arm; strata with >= 5 persons per arm."""
     m = first(meta)
     if c["tissue"] is not None:
-        m = m[m.tissue == c["tissue"]]
+        m = m[c["tissue"](m.tissue.astype(str)) if callable(c["tissue"]) else m.tissue == c["tissue"]]
     a, b = np.asarray(c["case"](m), bool), np.asarray(c["control"](m), bool)
     m = m[a | b].assign(is_case=a[a | b])
     m = m.drop_duplicates(["person", "is_case"])
