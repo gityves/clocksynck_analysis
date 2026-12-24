@@ -9,7 +9,7 @@ Largest changes first: Figure 2 shows the method's own map; the cell-type maps c
 |---|---|---|
 | 1H | one sentence, or S1 | two numbers drawn as 300 dots |
 | **2A** | to the supplement | drawn against the recorded hour of death; only its small "volume" column is a result of the method |
-| **2B** | main panel, large, with organ names and intervals: slide `reference_map` | this is the method's result: phase and volume of every organ, read without hours |
+| **2B** | main panel, large, with organ names and intervals: slide `reference_map` | this is the method's result: phase and volume of every organ, read without hours (slide: fit of A263, to be refitted with the current compass) |
 | 2E | name the cell types of two organs; all ten organs in the supplement | dots without names |
 | 2F | S2 | second panel against the hour of death; it validates 2G |
 | 3A | name the 27 organs | the line plot cannot be read without them |
