@@ -242,6 +242,45 @@ ALZHEIMER = [C(f"Alzheimer, {t.lower()} ({g.upper()})", "neurodegeneration", f"b
              (("gse132903", "middle temporal gyrus", False), ("gse125583", "fusiform gyrus", False), ("gse118553", "Temporal Cortex", True), ("gse84422", "Frontal Pole", True))]
 
 
+# third set (A591, 2026-12-24): inflamed-skin diseases not read before (prediction from A582), and disease classes without a cohort so far
+def tis(case, control):
+    return dict(case=lambda m: m.tissue == case, control=lambda m: m.tissue == control)
+
+
+LESION = tis("skin lesional", "skin uninvolved")
+THIRD = [
+    C("alopecia areata, lesion (GSE68801)", "alopecia areata", "dz_skin_aa_gse68801", tis("scalp lesional", "scalp uninvolved"), design="pairs", gtex=SKIN),
+    C("hidradenitis, lesion (GSE155176)", "hidradenitis", "dz_skin_hs_gse155176", LESION, design="pairs", gtex=SKIN),
+    C("hidradenitis, lesion (GSE151243)", "hidradenitis", "dz_skin_hs_gse151243", tis("skin lesional", "skin perilesional"), design="pairs", gtex=SKIN),
+    C("hidradenitis, lesion (GSE72702)", "hidradenitis", "dz_skin_hs_gse72702", LESION, design="pairs", gtex=SKIN),
+    C("hidradenitis, lesion (GSE249027)", "hidradenitis", "dz_skin_hs_gse249027", LESION, design="pairs", gtex=SKIN),
+    C("hidradenitis, lesion against healthy skin (GSE154773)", "hidradenitis", "dz_skin_hs_gse154773", ALL, gtex=SKIN),
+    C("cutaneous lupus, lesion against healthy skin (GSE81071)", "cutaneous lupus", "dz_skin_cle_gse81071", ALL, gtex=SKIN),
+    C("rosacea, lesion against healthy skin (GSE65914)", "rosacea", "dz_skin_rosacea_gse65914", ALL, gtex=SKIN, times=True),
+    C("vitiligo, lesion (GSE75819)", "vitiligo", "dz_skin_vitiligo_gse75819", LESION, design="pairs", gtex=SKIN),
+    C("cutaneous sarcoidosis, lesion (GSE32887)", "cutaneous sarcoidosis", "dz_skin_sarcoid_gse32887", LESION, design="pairs", gtex=SKIN),
+    C("nasal polyp against own turbinate (GSE136825)", "chronic rhinosinusitis", "dz_nose_crs_gse136825", tis("nasal polyp", "inferior turbinate of CRSwNP patient"), design="pairs"),
+    C("nasal polyp against healthy mucosa (GSE179265)", "chronic rhinosinusitis", "dz_nose_crs_gse179265", ALL),
+    C("Barrett metaplasia (GSE26886)", "Barrett's oesophagus", "dz_eso_barrett_gse26886", ALL, gtex="Esophagus - Mucosa"),
+    C("gastritis (GSE233973)", "gastritis", "dz_stomach_gastritis_gse233973", ALL, gtex="Stomach"),
+    C("after intensive care, muscle, day 7 (GSE78929)", "after intensive care", "dz_muscle_icu_gse78929", dict(case=lambda m: m.timepoint == "day 7", control=lambda m: m.arm == "control"),
+      gtex="Muscle - Skeletal", times=True),
+    C("hypertrophic cardiomyopathy (GSE36961)", "hypertrophic cardiomyopathy", "heart_hcm_gse36961", ALL, gtex="Heart - Left Ventricle", source="differs"),
+    C("aortic aneurysm, media (GSE232911)", "aortic aneurysm", "aorta_aaa_gse232911", ALL, tissue="media (thrombus-free)", gtex="Artery - Aorta", source="differs"),
+    C("aortic aneurysm, adventitia (GSE232911)", "aortic aneurysm", "aorta_aaa_gse232911", ALL, tissue="adventitia (thrombus-free)", gtex="Artery - Aorta", source="differs", pool=False),
+    C("aortic aneurysm, wall (GSE57691)", "aortic aneurysm", "aorta_aaa_gse57691", ALL, gtex="Artery - Aorta", source="differs"),
+    C("uterine fibroid against own myometrium (GSE199849)", "uterine fibroids", "uterus_fibroid_gse199849", tis("Fibroid", "Myometrium"), design="pairs", gtex="Uterus"),
+    C("thyroid eye disease, orbit (GSE58331)", "thyroid eye disease", "thyroid_ted_gse58331", ALL, tissue="Anterior Orbit", gtex="Adipose - Subcutaneous"),
+    C("Down syndrome, fetal cortex (GSE301886)", "Down syndrome", "down_fetalbrain_gse301886", ALL, tissue="DLPFC"),
+    C("Down syndrome, fetal hippocampus (GSE301886)", "Down syndrome", "down_fetalbrain_gse301886", ALL, tissue="Hippocampus", pool=False),
+    C("osteoporosis, bone (E-MEXP-1618)", "osteoporosis", "bone_bmd_emexp1618", ALL, strata="batch"),
+    C("prostate hyperplasia, progression (GSE262946)", "prostate hyperplasia", "prostate_bph_gse262946", ALL, gtex="Prostate"),
+    C("atrial fibrillation, right atrium (GSE115574)", "atrial fibrillation", "heart_af_gse115574", ALL, tissue="right atrium", gtex="Heart - Atrial Appendage"),
+    C("atrial fibrillation, left atrium (GSE115574)", "atrial fibrillation", "heart_af_gse115574", ALL, tissue="left atrium", gtex="Heart - Atrial Appendage", pool=False),
+]
+SKIN_NEW = ("alopecia areata", "hidradenitis", "cutaneous lupus", "rosacea", "vitiligo", "cutaneous sarcoidosis")
+
+
 def select(meta, c):
     """The samples of a contrast: (rows of meta, case, strata), one sample per person and arm; strata with >= 5 persons per arm."""
     m = meta if c.get("times") else first(meta)
