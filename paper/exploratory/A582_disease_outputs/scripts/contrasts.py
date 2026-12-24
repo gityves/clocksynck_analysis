@@ -281,8 +281,24 @@ THIRD = [
 SKIN_NEW = ("alopecia areata", "hidradenitis", "cutaneous lupus", "rosacea", "vitiligo", "cutaneous sarcoidosis")
 
 
+# lung fibrosis in series not read before (A596, 2026-12-24); the last five may share persons with the three series already read
+FIBROSIS = [
+    C("lung fibrosis (GSE213001)", "lung fibrosis", "ipf2p_gse213001", ALL, strata="batch", gtex=LUNG, source="differs") | dict(min_stratum=4),
+    C("lung fibrosis (GSE134692)", "lung fibrosis", "ipf2_gse134692", dict(case=lambda m: (m.arm == "case") & (m.batch.astype(str) == "1"), control=lambda m: (m.arm == "control") & (m.batch.astype(str) == "1")), gtex=LUNG, source="differs"),
+    C("lung fibrosis (GSE199949)", "lung fibrosis", "ipf2p_gse199949", ALL, gtex=LUNG, source="differs"),
+    C("lung fibrosis (GSE231693)", "lung fibrosis", "ipf2_gse231693", ALL, gtex=LUNG, source="differs"),
+    C("lung fibrosis (GSE110147)", "lung fibrosis", "ipf2_gse110147", ALL, gtex=LUNG, source="differs"),
+    C("lung fibrosis (GSE53845)", "lung fibrosis", "ipf2_gse53845", ALL, gtex=LUNG, source="differs"),
+    C("lung fibrosis (GSE92592)", "lung fibrosis", "ipf2_gse92592", ALL, gtex=LUNG, source="differs", pool=False),
+    C("lung fibrosis (GSE173355)", "lung fibrosis", "ipf2_gse173355", ALL, gtex=LUNG, source="differs", pool=False),
+    C("lung fibrosis (GSE10667)", "lung fibrosis", "ipf2_gse10667", ALL, gtex=LUNG, source="differs", pool=False),
+    C("lung fibrosis (GSE48149)", "lung fibrosis", "ipf2_gse48149", ALL, gtex=LUNG, source="differs", pool=False),
+    C("lung fibrosis (GSE184316)", "lung fibrosis", "ipf2p_gse184316", ALL, gtex=LUNG, source="differs", pool=False),
+]
+
+
 def select(meta, c):
-    """The samples of a contrast: (rows of meta, case, strata), one sample per person and arm; strata with >= 5 persons per arm."""
+    """The samples of a contrast: (rows of meta, case, strata), one sample per person and arm; strata with >= 5 persons per arm (`min_stratum`)."""
     m = meta if c.get("times") else first(meta)
     if c["tissue"] is not None:
         m = m[c["tissue"](m.tissue.astype(str)) if callable(c["tissue"]) else m.tissue == c["tissue"]]
@@ -296,5 +312,5 @@ def select(meta, c):
     s = c["strata"]
     m = m.assign(stratum="all" if s is None else (s(m) if callable(s) else m[s]).astype(str))
     n = m.groupby(["stratum", "is_case"]).size().unstack(fill_value=0).reindex(columns=[False, True], fill_value=0)
-    m = m[m.stratum.isin(n.index[n.min(axis=1) >= 5])]
+    m = m[m.stratum.isin(n.index[n.min(axis=1) >= c.get("min_stratum", 5)])]
     return m, m.is_case.to_numpy(bool), m.stratum.to_numpy()

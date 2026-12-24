@@ -19501,3 +19501,12 @@ Tissues read: R_T beyond companions (p <= 0.05), 0.1 <= kappa_T <= 0.9. Pooled L
 - H591.3: over the classes of all three sets: which intervals exclude 1 after Holm.
 **Limits.** 11 to 26 pairs per skin cohort; four classes compare surgery with donors; Barrett's compares two epithelia. No hours.
 **Code.** `paper/exploratory/A582_disease_outputs/scripts/{contrasts,a582,third}.py`.
+
+## A596 (2026-12-24, follows A591, whose result had been seen; one run; **NOT BLIND**: lung fibrosis in GSE47460 and GSE150910 (weaker link, 0.60 [0.44, 0.82]); **BLIND**: every reading of the eleven series below): is the weaker link between clock and outputs in lung fibrosis there in series not read before?
+**Data.** Built blind. No known shared persons with the three series already read: GSE213001 (29 cases, 14 controls, pieces of a lung summed), GSE134692 (36, 17), GSE199949 (13, 8), GSE231693 (39, 18), GSE110147 (37, 11), GSE53845 (40, 8). Possibly shared tissue bank (secondary): GSE92592 (20, 19), GSE173355 (23, 14), GSE10667 (31, 15), GSE48149 (26, 9); GSE184316 (19, 6) has few controls.
+**Reading.** As A582, shared outputs; `a582.py score --set fibrosis`, pooled by `a596.py`.
+- H596.1 (primary): pooled gain ratio < 1 over the readable series of the first group, one-sided p < 0.05, as measured, and below 95 % of the companions.
+- H596.2: the same with the main axes of cell mix removed. Replicated: both pass. Partly: one.
+- H596.3 (secondary): all eleven series. Expected power for the size seen before: 0.6 (first group), 0.8 (all), if every series can be read.
+**Limits.** Control lungs are donors, resection margins or not stated: how a lung was obtained differs between the arms everywhere.
+**Code.** `paper/exploratory/A596_lung_fibrosis/scripts/{build,person_level,a596}.py`, `A582_disease_outputs/scripts/contrasts.py` (FIBROSIS).
