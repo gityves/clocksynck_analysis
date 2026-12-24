@@ -160,7 +160,7 @@ def main(a):
     rows = []
     for axes in (0, 10):
         for role in ("pool", "seen"):
-            k = np.flatnonzero((T.role == role) & (T.axes == axes) & np.isfinite(T.log_ratio))
+            k = np.flatnonzero((T.role == role) & (T["axes"] == axes) & np.isfinite(T.log_ratio))
             m, se, tau, phet, w = A.random_effects(T.log_ratio.to_numpy()[k], T.se.to_numpy()[k])
             ch = (w[:, None] * np.array([R[j][1] for j in k])).sum(0)
             rows.append(dict(set=role, axes=axes, cohorts=len(k), cases=int(T.n_case[k].sum()), controls=int(T.n_control[k].sum()), ratio=np.exp(m), lo=np.exp(m - 1.96 * se), hi=np.exp(m + 1.96 * se), p_down=float(stats.norm.cdf(m / se)),
