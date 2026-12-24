@@ -1,4 +1,5 @@
-"""A577, POST HOC: the volume-coupling relation of Figure 3 on the organs that meet both pattern conditions. output/volume_coupling.csv"""
+"""A577, POST HOC: the volume-coupling relation of Figure 3 on the organs that meet both pattern conditions, and in sheep on
+those that pass LR' alone (2026-12-24: the human reference does not fit sheep). output/volume_coupling.csv"""
 import sys
 from pathlib import Path
 
@@ -21,7 +22,11 @@ for s in ("human", "sheep", "mouse"):
     lab = label[s].reindex(per)
     print(s, lab.value_counts(dropna=False).to_dict(), "not clock:", list(lab.index[lab != "clock"]))
     print("  median coupling by label", t.loc[per].groupby(lab.fillna("unread")).coupling.median().round(3).to_dict())
-    for which, use in (("all", per), ("clock only", list(lab.index[lab == "clock"]))):
+    sets = [("all", per), ("clock only", list(lab.index[lab == "clock"]))]
+    if s == "sheep":
+        sets.append(("LR' alone", list(lab.index[lab != "no pattern"])))
+        print("  no pattern:", list(lab.index[lab == "no pattern"]))
+    for which, use in sets:
         r = spearmanr(t.loc[use, "own_amplitude"], t.loc[use, "coupling"])
         c = D.rho_distribution(s, use)
         q = c.groupby("family").rho.quantile(0.95)

@@ -15406,6 +15406,9 @@ The new order after brain death was already shown to hold without blood and whic
 - First run failed after sheep and mouse on an import of an old script (tables now read directly); sheep and mouse counts identical in the second run.
 <!-- src: paper/exploratory/A577_between_groups/output/{animals_atlases,volume_coupling}.csv -->
 
+**Sheep read with LR' alone (user, 2026-12-24, after seeing the 24 of 45).** 40 of 45 organs pass. Louder organs couple more in the 34 of 35 host organs that pass (not the lymph node): rho 0.630, gene sets q95 0.457 matched / 0.556 responsive: beyond both. POST HOC.
+<!-- src: paper/exploratory/A577_between_groups/output/volume_coupling.csv -->
+
 ## A577 diagnostic (2026-12-24, POST HOC): why 12 sheep organs read "not a clock"; LR' alone in the baboon
 **The human reference does not fit sheep; the morning and evening genes are linked in the failing organs too.**
 - In 10 of the 12 organs separate programmes are rejected as well (p_rival < 0.05; not caecum, trachea), in 11 also against unlinked evening genes: neither model fits.

@@ -65,9 +65,10 @@
 - **When a phase is read** (user; A572, A575, A577): two conditions. (1) The clock genes vary together with the reference peak times (LR'). (2) One clock explains
   this better than separate morning and evening programmes (arms test). Labels: "clock" (both hold), "not a clock" (the data contradict the reference clock, whether or not
   separate programmes are rejected too; not that the cells have no clock), "not decided". No phase is read outside "clock".
-  Read in animals and atlases as well (A577, descriptive): mouse 20 of 22, fine cell types 54 of 80, stromal-vascular classes 21 of 26, lymphocyte classes 0 of 38, **sheep only 24 of 45** (lung, skin,
-  spleen, duodenum, caecum "not a clock"): sheep carries volume and coupling, not phase. Louder organs couple more, on "clock" organs only (post hoc): human 0.71, beyond gene sets; sheep 0.67 and mouse 0.42,
-  similar size but not beyond every gene-set family. **Too few samples for the second condition (no more than the clock genes, after centring): LR' alone decides (user, 2026-12-24)**; baboon, 12 animals per organ: 52 of 63 organs pass, hours known.
+  Read in animals and atlases as well (A577, descriptive): mouse 20 of 22, fine cell types 54 of 80, stromal-vascular classes 21 of 26, lymphocyte classes 0 of 38, sheep 24 of 45.
+  **Sheep is read with LR' alone (user, 2026-12-24; chosen after seeing the 24 of 45)**, because the second condition needs a reference that suits the species: 40 of 45 organs have a clock pattern, in 5 it is not shown
+  (cerebral cortex, hippocampus, optic chiasm, pineal, lymph node). Volume and coupling only, no phase. Louder organs couple more among organs with a pattern (post hoc): human 0.71 and sheep 0.63 (34 organs), beyond gene sets;
+  mouse 0.42, similar size but not beyond every gene-set family. **Too few samples for the second condition (no more than the clock genes, after centring): LR' alone decides (user, 2026-12-24)**; baboon, 12 animals per organ: 52 of 63 organs pass, hours known; the other 11 (mostly brain) are weakly rhythmic, 8 of them rhythmic with the hours. A failed LR' reads "clock pattern not shown", never "no clock".
   Why sheep fails (post hoc, 2026-12-24): the human reference does not fit sheep. With peaks and amplitudes learned in half the animals, the 10 failing organs that can be scored all read as linked in the other half.
 - **Oesophageal cancer** (user): "a detached clock" becomes "clock genes that no longer follow the patient". Its cancer cells read "not a clock": their genes vary
   together, but not as the reference predicts. "Detached" stays as the compass class, about coupling only (§7).
@@ -1210,7 +1211,8 @@ The lung de-duplication erratum is already applied: post-erratum A441 and A447 v
 - **Second condition in the other cancer cells** (A572, descriptive). Clock: lung adenocarcinoma, mixed lung, kidney, stomach (one group hardly predicts the other, r 0.01: no claim rests on it). Not decided:
   pancreas. Not a clock: thyroid, prostate (16 and 18 samples). Tumour fibroblasts: clock in all ten cancers. Tumour endothelium: clock except stomach and pancreas; the pancreatic one
   (26 patients) changes when PER2 or ARNTL is left out, so no claim rests on it.
-- **Coupled.** Pancreatic cancer cells share the patient's time beyond the gene sets (c 0.171, upper 0.469). Whether their pattern is one clock is not decided, so this is about coupling only.
+- **Coupled.** In pancreatic cancer cells the clock genes still vary with the patient's, beyond the gene sets, at low coupling (c 0.171, upper 0.469). Whether their pattern is one clock is not decided, and one group of genes shared
+  with the patient could give a coupling of this size (about 0.2 in simulation, A569): coupling only, not a kept clock.
 - **Unresolved.**
   - Gastric cancer cells: coupling 0.097, upper bound 0.321, just above the 0.30 threshold. On loose labels the compass
     called them detached (A478 E3; p53b under LR', A510).
@@ -1521,7 +1523,7 @@ places health, development and disease on the same few axes:
 - **Against their own fibroblasts**, cancer cells share less with the patient in every cancer read (A524); whether
   the loss is specific to the clock is undecided.
 - **Cancer by cancer**, the compass separates behaviours that pooling hides:
-  - pancreatic cancer cells keep the patient's time, and lung adenocarcinoma ones lose the least (E);
+  - in pancreatic cancer cells the clock genes still vary with the patient's, at low coupling, and lung adenocarcinoma ones lose the least (E);
   - oesophageal squamous cancer cells have clock genes that vary together but no longer follow it, and not as the reference clock predicts;
   - colorectal, breast and ovarian cancer cells carry no readable clock, although colorectal adjacent epithelium does.
 
