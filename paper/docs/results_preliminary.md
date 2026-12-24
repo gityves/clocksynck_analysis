@@ -15832,3 +15832,22 @@ Same patients' lesions before and after treatment; gain of the shared outputs on
 - Skin's own outputs: not readable before / after (1.59 [0.51, 6.19]).
 - H601.4 (does the lesion's delay go with treatment) not run: three drug trials have uninvolved skin after treatment, 32 patients in all; see A541 for the earlier answer (gone at week 12 in responders).
 <!-- src: paper/exploratory/A601_skin_treatment/output/{pooled,trials_read,trials,same_patients,uninvolved,placebo,responders}.csv -->
+
+## A604 (scored 2026-12-24; registrations 5d53288c, 77294701): inflamed mouse skin at known hours: one day after imiquimod is not decided (H604.1 fails); the pooled loss (H604.2 passes) is that of aged epidermis, a fifth, not the halving of psoriasis; no late clock (H604.3 fails)
+Disturbed against undisturbed arm of the same study, known hours, outputs learned in other mice. Outputs / clock: swing kept by outputs over swing kept by the clock.
+
+| skin (samples) | clock kept | clock moves, h (+: ahead) | shared outputs / clock | own outputs / clock |
+|---|---|---|---|---|
+| imiquimod, one day (8 + 8 pools of mice) | 0.82 [0.56, 1.18] | 0.3 [-1.4, 2.0] | 0.93 [0.34, 2.04] (H604.1) | not readable |
+| epidermis, 80-90 weeks old (24 + 24) | 0.96 [0.86, 1.08] | -0.3 [-0.7, 0.2] | 0.78 [0.65, 0.93] | 0.84 [0.64, 1.10] |
+| epidermis without collagen XIV, 47 weeks (24 + 24) | 1.03 [0.90, 1.17] | 0.0 [-0.5, 0.5] | 0.91 [0.75, 1.12] | 0.98 [0.83, 1.16] |
+| pooled | | | **0.84 [0.73, 0.96]** (H604.2) | 0.94 [0.81, 1.08] (2 series) |
+
+- **The registered meaning of H604.2 ("the loosening of inflamed skin holds with hours known") is not used.** The rule passes, but the pool rests on the aged epidermis: without it 0.91 [0.75, 1.11] (post hoc). The three series are not one condition, and all mouse diseases together already give 0.91 [0.86, 0.96] (A592).
+- **Psoriasis is not reproduced, and not refuted.** Its loss (0.55 of the link, A582 / A597) lies below the intervals of both epidermis series; one day after imiquimod it is not excluded.
+- H604.3: imiquimod does not move the skin clock detectably; a delay above 1.4 h is excluded (psoriasis: 1.0-1.5 h, A347).
+- Outputs stay within an hour or so of their place against the clock: pooled 0.2 h [-0.4, 0.7] (shared), 0.4 h [-1.1, 1.8] (own).
+- **POST HOC, aged epidermis (exploratory lead):** shared outputs lose more than the clock (p 0.018 with labels exchanged within the hour, matched genes p 0.045). Epidermal stem cells of aged mice (GSE84580, read in A592) point the same way, 0.64 [0.39, 1.01]; both 0.76 [0.64, 0.90]. The two series come from one institute (other mice, other platform): not an independent confirmation.
+- Shown: imiquimod without batch levels 0.95 [0.25, 2.30]; with the mice on timed feeding, outputs not readable; five days of imiquimod 1.52 [0.99, 2.67] (4 arrays).
+- The first scoring run crashed before any value (281 genes with one value in all training mice, now left out of programme learning).
+<!-- src: paper/exploratory/A604_inflamed_mouse_skin/output/{check,arms,pooled,tests,posthoc_a592_test,posthoc_leave_one_out,posthoc_aged_epidermis}.csv -->

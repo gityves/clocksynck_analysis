@@ -59,7 +59,8 @@ def programmes():
     own, shared = S.layers()
     x, m, kind = M.expression("mouse", "GSE190032_epidermis")
     k = (m.arm == "WT").to_numpy()
-    w = C.rhythmic_programme(S.expression(x[k], kind, "exp2"), m.zt[k], name="Epidermis")
+    x = x[k].loc[:, x[k].std() > 0]                                                   # genes with one value in all wild-type mice have no rhythm to test
+    w = C.rhythmic_programme(S.expression(x, kind, "exp2"), m.zt[k], name="Epidermis")
     return own | {"Epidermis": C.restrict(w, set(w.genes) - set(shared.genes))}, shared
 
 
