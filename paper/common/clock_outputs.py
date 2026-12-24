@@ -345,4 +345,17 @@ def baseline(S: Scores, rows=slice(None), n_boot: int = 1000, rng=None) -> dict:
     return out
 
 
+# ---- two clocks (A605) ---------------------------------------------------------------------------------------------------------------
+
+
+def two_clocks(S1, S2, D, u1, u2) -> dict:
+    """Outputs y = a x1 + b x2 + rest, read against two clocks that agree in part. S1, S2: shared variances of the clocks (without
+    the noise of their genes, `_set_terms`), D = Re E[x1 x2*], u1, u2 = Re E[y x1*], Re E[y x2*]. `sign` has the sign of a - b and
+    is a polynomial in the moments: no division by S1 S2 - D^2, which is near 0 when the clocks agree."""
+    det = S1 * S2 - D**2
+    with np.errstate(divide="ignore", invalid="ignore"):
+        a, b = (S2 * u1 - D * u2) / det, (S1 * u2 - D * u1) / det
+    return dict(a=a, b=b, det=det, sign=(S2 + D) * u1 - (S1 + D) * u2)
+
+
 CLOCK = gtex()
