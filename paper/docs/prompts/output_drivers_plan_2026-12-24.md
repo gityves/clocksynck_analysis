@@ -1,6 +1,6 @@
 # Plan: what do output genes obey, their organ's clock, the body's time, or the cues? (draft, 2026-12-24)
 
-**Status:** steps 0 and 1 registered as A605 (2026-12-24, user: "do what you can"); the rest is a plan. Each step becomes its own amendment (next free number: A605),
+**Status:** steps 0 and 1 are done (A605, 2026-12-24; see 8b); the rest is a plan. Each step becomes its own amendment (next free number: A605),
 committed before its data are scored. Metadata, existing result tables and code were read to write it; no expression value was.
 
 ## 1. Question and what is known
@@ -154,6 +154,20 @@ variant, not its interaction with a person's clock state.
   Otherwise: "two inputs, shares not decided".
 - A failed gate or an interval that includes both answers is uninformative.
 - Until then the paper keeps "in step with their tissue's clock", not "follow". No edit to the title, summary or `main.tex`.
+
+## 8b. After A605 (2026-12-24)
+
+Step 1 is scored: H605.1 passes, but uninvolved skin shows the same preference for the clock of its own sample, so own clock and
+shared library are not told apart (`results_preliminary.md`, A605). What this changes:
+
+- **The library is now the first problem.** Every later test needs outputs and clock from different samples, or a contrast in which
+  the library cancels.
+- **Two lesions of one visit:** outputs of one lesion against the clock of the other lesion and of uninvolved skin. GSE133477 has 39
+  such persons; power first, search for more series.
+- **Step 3 moves up:** its primary compares two groups of factors in the same sample, so a factor common to both cancels. A quality
+  factor that hits clock targets more than glucocorticoid targets would not.
+- **Step 4:** halves of cells remove counting noise only; dissociation and donor quality stay shared.
+- Rule of section 8: step 1 no longer counts as an "own clock" line by itself.
 
 ## 9. Order
 

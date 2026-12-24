@@ -15870,3 +15870,21 @@ Hours the outputs move per hour the clock moves (1: with the clock; 0: at their 
 - **Wording.** For people write "in step with their tissue's clock", not "follow": A582 to A597 compare the strength of the link with health, where clock and cues agree, and cannot tell which of the two the outputs obey. "Follow" in those entries is to be read this way.
 - Not blind: every shift had been seen. Koronowski liver: 3.9 h here, 3.6 h in `posthoc_arms.csv`, where the clockless arm is read along and changes the genes kept.
 <!-- src: paper/exploratory/A602_disturbed_days/output/{hour_for_hour,hour_for_hour_cases,hour_for_hour_check}.csv; paper/exploratory/A587_human_misalignment/output/nightshift_timed.csv; paper/exploratory/A487_lesion_outputs/output/posthoc_direct/offsets.csv; paper/exploratory/A598_clock_in_one_organ/output/tests.csv -->
+
+## A605 (scored 2026-12-24; registration d5ea60b3, power note and reading 022f9772): in inflamed skin outputs go with the clock of their own sample, not with that of the person's other skin (H605.1 passes), but uninvolved skin shows the same: the lesion's clock or the shared library, not decided
+Outputs = a x clock of the same sample + b x clock of the person's other skin sample; shared outputs, 10 axes of cell mix removed; 95 % over pairs.
+
+| 227 new pairs, 10 trials | a, own clock | b, other clock | a - b |
+|---|---|---|---|
+| **lesion outputs (H605.1)** | 0.20 [0.14, 0.27] | -0.10 [-0.21, -0.01] | **0.30 [0.16, 0.47]**, outside the companions |
+| uninvolved outputs (control) | 0.29 [0.21, 0.40] | -0.04 [-0.10, 0.02] | 0.33 [0.20, 0.50], outside the companions |
+| lesion minus uninvolved | | | -0.03 [-0.24, 0.18] |
+
+- **Reading fixed before scoring:** a > b counts as "goes with the lesion's clock or shares its library" unless it exceeds what uninvolved skin shows. It does not. So own clock and library are not told apart.
+- **Not supported:** that lesion outputs go with the clock of the person's other skin *beyond* the lesion's own clock. b is not above 0 in any set. A library factor can hide such a part (power note), so it is not excluded.
+- **Sign of a same-sample factor:** b is below 0 in the lesions, and more so as measured (cell mix not removed: a 0.44 [0.30, 0.68], b -0.16 [-0.48, 0.01]; uninvolved a 1.10, b -0.42 [-0.82, -0.23]). No driver of the outputs gives a negative share; something that clock and outputs of one sample have in common does. Interpretation, not tested.
+- Each disease: psoriasis (143) 0.20 [0.06, 0.39], atopic dermatitis (84) 0.44 [0.17, 0.74]. Without NR1D1 0.32 [0.13, 0.96]; psoriasis alone then not decided. Known pairs (660, not blind) 0.21 [0.16, 0.28], uninvolved 0.30 [0.24, 0.37].
+- The two clocks correlate at 0.59 (noise removed), so the pairs do separate them.
+- With A582 / A600: lesion outputs answer the uninvolved skin's clock about half as much. Here that is no sign of a second input: what they answer goes through what the two clocks share.
+- **Next:** outputs and clock from different samples of the same site and visit. More pairs of the present kind do not help. In hand (metadata count): GSE133477, 39 persons with two lesions at baseline; small, power first.
+<!-- src: paper/exploratory/A605_two_clocks/output/{a605,a605_cohorts,power,power_inputs,duplicates_top}.csv, gate.json -->
