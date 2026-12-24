@@ -19402,3 +19402,15 @@ Tissues read: R_T beyond companions (p <= 0.05), 0.1 <= kappa_T <= 0.9. Pooled L
 - Shown: the three groups; tissues and class where L is read; the same with 10 axes removed (cell mix).
 **Readings.** Both pass: every class is tied to its organ's clock, the weak genes less. H588.1 fails with H588.2: the clock drives a core, the body's time drives the rest. Failed gate (class not rhythmic): uninformative.
 **Code.** `paper/exploratory/A583_own_or_body/scripts/a588.py`.
+
+## A584 (2026-12-24, user: "both designs, all classes"; one run; **NOT BLIND**: loudness (A382) and coupling (A233) of seven of these conditions, A582, A583; **BLIND**: every clock-to-output reading by condition, and any reading of the six new conditions): chronic conditions in one body, outputs against their own clocks in all tissues at once
+**Why.** A582 has one tissue per person and cohorts of different origin. GTEx has many tissues per donor, one protocol, and recorded history.
+**Conditions (13).** As A382 with its matched sets: type 2 diabetes, obesity, hypertension, ischaemic heart disease, COPD, depression, smoking. New, same rule (up to 3 controls per case, same sex and death class, age within 5 years, nearest ischaemic time; >= 10 matched cases per tissue): kidney failure, asthma, stroke (cerebrovascular disease), arthritis, cancer history, liver disease. Both cohorts of A164 (sudden deaths; ventilator).
+**Reading.** Per cohort and tissue: relative change of the gain (A580; shared programme) between cases and their matched controls, genes adjusted for age, sex, ischaemic time. Cells read: outputs follow the clock beyond companions in cases and controls together (p <= 0.05), clock reliability >= 0.3 in both arms. Pooled over cells with weights 1 / bootstrap variance (persons resampled for all tissues together, 1,000). p: the case swapped with a member of its set, one draw per person shared by all tissues (2,000). Companions: 200 matched programmes.
+- H584.1 (primary): a weaker link in a condition: change < 0, two-sided p < 0.05 after Holm over 13, and below 95 % of the companions.
+- H584.2: equivalence: 95 % one-sided limit of the loss < 20 %.
+- Shown: shift of outputs against clock (h), clock reliability ratio, tissue programmes, and the same with 10 axes of cell mix removed.
+**Readings.** No H584.1 and H584.2 in most: chronic disease leaves the link intact in the same body. Neither: not decided for that condition.
+**Limits.** Self- or family-reported history; controls carry other conditions; post-mortem.
+**Privacy.** Labels and sets in memory only; aggregates.
+**Code.** `paper/exploratory/A584_conditions_link/scripts/a584.py`.
