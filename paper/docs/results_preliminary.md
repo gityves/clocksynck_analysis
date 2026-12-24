@@ -15950,3 +15950,58 @@ Knock-out arms against their own controls, hours known. Outputs kept = c0 + s x 
 - **Limits.** An organ whose clock is missing in one cell type still holds other cells with a clock and its outputs: strength in proportion then follows from the mix. Noise in the clock's strength lowers the slope, and could leave a small part to the cues. Strength is not timing: shifted meals or work are not in this fit (A602).
 - People: strength cannot be read from one untimed sample; the spread between persons mixes strength with how far persons are apart. Not run.
 <!-- src: paper/exploratory/A598_clock_in_one_organ/output/{posthoc_weaker_clock,kept}.csv -->
+
+## A610 (scored 2026-12-24; registration 085fb19a, power note 6a95a042): the outputs of bulk organs go with the person's clock inside single cell types (H610.2 passes); that one cell type has the same outputs in different organs is not shown (H610.1 fails); cell make-up does not account for the organs' own departures (H610.3 fails)
+Untimed: "output" = goes with the clock of the donor's other cell types.
+
+**1. Same cell type, different organs** (endothelium, fibroblasts, mural cells, macrophages). 1 = the same outputs in the same proportions.
+
+| | same cell type | different cell types | difference | p, exchanged clocks | companion clocks, 95 % |
+|---|---|---|---|---|---|
+| **registered** | 0.11 [0.07, 0.16] | 0.09 [0.05, 0.15] | **0.02 [-0.02, 0.06]** | 0.12 | 0.04 (p 0.34) |
+| as measured | 0.13 [0.07, 0.20] | 0.11 [0.06, 0.17] | 0.02 [-0.02, 0.06] | 0.04 | 0.05 (p 0.49) |
+
+- Alikeness between organs is low for both. It is no higher than with companion clocks (same type 0.16), so it is not specific to the clock.
+- **The scale does not reach 1:** same organ, same cell type, other donors give 0.21 [0.02, 0.99] (five pairs; all cell types 0.44 [0.01, 0.70]; as measured 0.66 [0.57, 0.74]). Post hoc. Small values between organs are partly noise of the strengths.
+- Post hoc, all cell types and all pairs, without balancing pairs: same type 0.13 [0.10, 0.15], different 0.07 [0.06, 0.09]. Unbalanced and without companion clocks: a lead, not a result. Macrophages have the highest estimate (0.15 against 0.09).
+- 32 pairs of atlases were read, not the 51 of the power check (units whose strength came out below 0 are left out). The power check was optimistic: a difference of 0.02 stays open.
+- `conserved_genes.csv`: a ranking, no gene is called. PIK3IP1 leads in endothelium (same direction in 9 of 9 organs), and is high in fibroblasts (7 of 7) and mural cells (4 of 4). The 100 first genes of two cell types share 0 to 10.
+
+**2. Bulk outputs in the cells that express them** (own outputs of each tissue; mean correlation at the bulk's hour).
+
+| | r | p, exchanged | matched genes, 95 % | hours exchanged, 95 % |
+|---|---|---|---|---|
+| **cell type of highest level (H610.2)** | **0.038** | 0.004 | 0.018 (p 0.005) | 0.014 |
+| other cell types | 0.021 | 0.004 | 0.005 | 0.004 |
+| difference | 0.018 | 0.06 | 0.019 (p 0.07) | |
+| shared outputs, highest / others | 0.054 / 0.031 | 0.004 | 0.017 / 0.004 | |
+
+- Passes with Holm over three. The effect is small: single genes are not readable. That a gene cycles more in the cell type that expresses it most is not shown.
+- **Map (`mapping.csv`).** Most outputs are expressed by many cell types: the highest one leads by 1.2 to 1.7 times (median per tissue). Highest level: lung, vessels (capillary, arterial, lymphatic 37 of 97); left ventricle, fibroblasts 23, endothelium 16, neurons 16 of 94; liver, lymphocytes 28, hepatocytes 22 of 97; skin, fibroblasts 25, epithelium 18; fat, adipocytes 41 of 97. Post hoc: more specific to one cell type than genes of the same level in lung and left ventricle, not in liver, colon, atrium or sun-exposed skin.
+
+**3. Make-up and departure (GTEx).** Marker scores taken out of clock and outputs; share of the link between outputs and the organ's own departure that is lost.
+
+| donors | lost with markers | lost with random coherent genes, median (95 %) | p |
+|---|---|---|---|
+| **sudden (H610.3), 8 tissues** | 0.04 [-0.15, 0.19] | 0.24 (0.32) | 0.98 |
+| intensive care, 9 | 0.06 [-0.10, 0.19] | 0.42 (0.54) | 1.00 |
+| slow, 6 | 0.23 [-0.08, 0.42] | 0.25 (0.45) | 0.57 |
+
+- Markers take out less than random coherent genes do. So the make-up read by markers explains at most about a fifth of the link in sudden deaths; the idea that a shifted mix makes the one-directional departures of A609 is not supported. Something that moves many genes together (quality, cell state) takes out more: consistent with a same-sample factor, not shown to be it.
+- Limits: fat has three marker sets, muscle none; markers read cell share and state together.
+<!-- src: paper/exploratory/A610_outputs_cell_types/output/{alike,posthoc_alike,posthoc_specific,carried,mapping,conserved_genes,make_up}.csv -->
+
+## A611 (scored 2026-12-24; registration 69a49aca, power note 478f8221; registered before A610 was read; user's idea): inside single cell types the bulk outputs go with the clock of the same cells at the bulk's hours (H611.2 passes); coherence alone could not be tested (H611.1, gate failed)
+Outputs' state per unit of clock (1 = as large as in the bulk reference); 37 cell types, lung, heart, liver, colon, fat, breast.
+
+| | value | hours exchanged, 95 % | matched genes, 95 % |
+|---|---|---|---|
+| **clock of the same cells (H611.2)** | **0.12 [0.09, 0.16]** | 0.03 (p 0.005) | 0.03 (p 0.005) |
+| clock of the donor's other cells | 0.12 [0.08, 0.16] | 0.03 | 0.02 |
+| same cells, as measured | 0.36 [0.31, 0.41] | 0.09 | 0.07 |
+
+- **With H610.2:** the outputs go with their own cells' clock and with the rest of the person, equally. So these rhythms are not only a matter of cell mix in the bulk. Whether the cells' own clock adds to the person's time is not read here.
+- By cell type (shown): epithelium 0.20 [0.11, 0.30], fibroblasts 0.15 [0.10, 0.20], heart muscle cells 0.24 [0.05, 0.43], adipocytes 0.60 [0.14, 1.11] (22 donors); not shown in endothelium 0.06, macrophages 0.05, mural cells 0.00, T cells.
+- By tissue: above both references in lung, both heart tissues, liver, colon and fat; not in breast (0.06 [-0.03, 0.15]).
+- Coherence, not a test: 6.9 [3.6, 10.8], hours exchanged 2.4, matched genes 2.1.
+<!-- src: paper/exploratory/A611_coherent_outputs/output/{a611,a611_cells,power}.csv -->
