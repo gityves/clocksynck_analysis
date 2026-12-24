@@ -19546,3 +19546,16 @@ Expected power for H597.1 with about 40 cohorts: over 0.9 for a ratio of 0.68, 0
 - H595.4: people: H595.1 pooled over night shift, myotubes and fibroblasts.
 **Limits.** Binding from other mice and many tissues, mostly liver. A tenth of the genes is a convention.
 **Code.** `paper/exploratory/A595_clock_targets/scripts/{fetch_targets.sh,a595.py}`.
+
+## A598 (2026-12-24, user: "why do these very stable oscillators exist if they are not plugged to most rhythmic outputs"; one run; **NOT BLIND**: the picture itself (A581, A587, A594: outputs shared between organs stay with the cell's clock, an organ's own daily outputs mostly need the body); published gene counts for some of the series (Koronowski 2019: about 10 % of the liver's daily genes still cycle with a liver clock alone; Greco 2021: 14 %, and half of the others return with night feeding); **BLIND**: every reading of these series, which are still being built while this is written): what does an organ's clock keep by itself?
+**Why.** A594 compared cells in a dish with tissue. Mice allow the clean version: the clock is present in one organ only, or missing in one organ only, in a living body.
+**Data.** Bundles built blind by one agent (`outputs_bundles_mouse/`, column `clock_here`, `clock_elsewhere`, `feeding`): liver, muscle, epidermis and others, wild type beside (a) clock restored in this organ only, (b) clock missing in this organ only, (c) clock missing everywhere, with and without an imposed feeding rhythm. Every series with >= 4 hours and >= 2 animals per hour in both arms enters.
+**Programmes.** Learned elsewhere (Deota 2023, ad libitum): *shared* = daily in >= 3 organs at one phase; *own* = the 100 clearest daily genes of the organ without the shared ones (nearest organ when it was not sampled: epidermis is not read then). Clock-like and responsive genes left out.
+**Reading.** Kept = daily amplitude of the programme in the arm / in the wild type of the same study, projected on its usual place: against the clock when the arm has a clock in this organ (rotated by the clock's own shift), against the hour otherwise. The projection can be 0 or negative, so noise does not inflate it. Readable: wild-type outputs and clock at SNR > 3 and beyond 95 % of matched genes; in (a) also the arm's clock at SNR > 3. Animals resampled within arms, both programmes together; random effects over studies and organs, one estimate per organ and study.
+- H598.1 (primary), clock in this organ only: shared outputs keep more than own outputs (difference > 0, one-sided p < 0.05).
+- H598.2, clock missing in this organ only: own outputs keep more than shared ones (same rule). H598.1 and H598.2 together are the double dissociation.
+- H598.3, clock missing everywhere but a feeding rhythm imposed: own outputs keep more than shared ones.
+- H598.4, adding cues to a lone clock (night feeding, or a second organ's clock): own outputs gain more than shared ones.
+- Descriptive: fraction kept by each programme in each arm; the clock genes that do not need BMAL1.
+**Limits.** Programmes from one study of mice; the knocked-out gene also has roles outside the clock; three animals per hour in most series.
+**Code.** `paper/exploratory/A598_clock_in_one_organ/scripts/{build.py,a598.py}`.

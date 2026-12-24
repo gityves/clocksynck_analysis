@@ -314,3 +314,16 @@ def select(meta, c):
     n = m.groupby(["stratum", "is_case"]).size().unstack(fill_value=0).reindex(columns=[False, True], fill_value=0)
     m = m[m.stratum.isin(n.index[n.min(axis=1) >= c.get("min_stratum", 5)])]
     return m, m.is_case.to_numpy(bool), m.stratum.to_numpy()
+
+
+def new_cohorts(root, prefix="c97_"):
+    """A597: one contrast per bundle `c97_*`, read from its bundle.json; case against control, or the same person's two samples (pairs)."""
+    import json
+
+    out = []
+    for f in sorted(root.glob(f"{prefix}*/bundle.json")):
+        b = json.loads(f.read_text())
+        if b.get("cls") and (f.parent / "expr.parquet").exists():
+            acc = str(b.get("acc", f.parent.name.split("_")[-1])).upper()
+            out.append(C(f"{b['cls']} ({acc})", b["cls"], f.parent.name, ALL, design=b["design"], gtex=b["gtex"], source=b["source"], strata="batch" if b.get("strata") else None))
+    return out
