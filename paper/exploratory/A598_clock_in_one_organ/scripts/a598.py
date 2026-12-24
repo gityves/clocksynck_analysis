@@ -41,14 +41,24 @@ def layers():
     return {k: C.restrict(w, set(w.genes) - set(shared.genes)) for k, w in own.items()}, shared
 
 
-def arms_of(bundle, organ, programmes, arms, seed):
+def expression(x, kind, scale):
+    """Log2 of normalised counts goes through the TPM route (genes above 1); bead intensities: genes above 50, floor 16."""
+    if scale == "exp2":
+        return C.Expression.from_tpm(2.0**x)
+    if scale == "beads":
+        x = x.loc[:, (x.median() >= 50) | x.columns.isin(C.CLOCK_GENES)]
+        return C.Expression.from_log2(np.log2(x.clip(lower=16)), quantile=0)
+    return M.build(x, kind)
+
+
+def arms_of(bundle, organ, programmes, arms, seed, scale=None):
     """Daily amplitude of clock, layers and their matched genes in every arm: estimates, resampled animals."""
     limit_threads(1)
     warnings.filterwarnings("ignore")
     x, m, kind = M.expression("mouse", bundle)
     hour = pd.to_numeric(m["zt"], errors="coerce")
     keep = (m.arm.isin(arms) & hour.notna()).to_numpy()
-    X, m, hour = M.build(x[keep], kind), m[keep], hour[keep].to_numpy(float)
+    X, m, hour = expression(x[keep], kind, scale), m[keep], hour[keep].to_numpy(float)
     own, shared = programmes
     sets, name = [C.restrict(mouse_waveform(), X.level.index)], ["clock"]
     for j, (layer, w) in enumerate((("shared", shared), ("own", own.get(organ)))):
@@ -89,7 +99,7 @@ def kept(R, case, control, layer, own_clock, matched=False):
 
 def row(R, c):
     """One arm against its wild type: both layers and their difference."""
-    own_clock = c["kind"].startswith("clock here")
+    own_clock = c["kind"] in ("clock here only", "clock here and in one other organ", "clock kept, feeding rhythm removed")
     a, w = R[c["case"]], R[c["control"]]
     r = dict(c, n_case=a["n"], n_control=w["n"], hours_case=a["hours"], clock_kept=abs(a["est"]["clock"] / w["est"]["clock"]), clock_shift_h=float(T.hours_of(a["est"]["clock"] / w["est"]["clock"])),
              clock_snr=snr(a, "clock"), clock_snr_wt=snr(w, "clock"))
@@ -109,11 +119,11 @@ def row(R, c):
 
 
 def gain_of_cues(R, c):
-    """H598.4: what added cues give each layer beyond the lone clock, both against the same wild type (or each against its own)."""
+    """H598.4: what added cues give each layer beyond the lone clock, both against the same wild type (a sister series: against its own)."""
     v = {}
     for s in LAYERS:
-        e1, b1 = kept(R, c["more"], c["more_control"], s, True)
-        e0, b0 = kept(R, c["case"], c["control"], s, True)
+        e1, b1 = kept(R[c.get("more_bundle", c["bundle"])], c["more"], c["more_control"], s, True)
+        e0, b0 = kept(R[c["bundle"]], c["case"], c["control"], s, True)
         v[s] = (e1 - e0, b1 - b0)
     d = v["own"][1] - v["shared"][1]
     return dict(c, own_gain=v["own"][0], shared_gain=v["shared"][0], difference=v["own"][0] - v["shared"][0], diff_lo=np.quantile(d, .025), diff_hi=np.quantile(d, .975), diff_se=d.std())
@@ -130,16 +140,16 @@ def pool(y, se):
 
 
 def main():
-    from series598 import ARMS, CUES
+    from series598 import ARMS, CUES, SCALE
     ap = argparse.ArgumentParser()
     ap.add_argument("--jobs", type=int, default=8)
     a = ap.parse_args()
     P = layers()
     print({k: len(w.genes) for k, w in P[0].items()}, "shared", len(P[1].genes))
     B = sorted({c["bundle"] for c in ARMS})
-    need = {b: sorted({c[k] for c in ARMS + CUES if c["bundle"] == b for k in ("case", "control", "more", "more_control") if k in c}) for b in B}
+    need = {b: sorted({c[k] for c in ARMS if c["bundle"] == b for k in ("case", "control")} | {c[k] for c in CUES if c.get("more_bundle", c["bundle"]) == b for k in ("more", "more_control")}) for b in B}
     organ = {c["bundle"]: c["organ"] for c in ARMS}
-    R = dict(zip(B, Parallel(a.jobs)(delayed(arms_of)(b, organ[b], P, need[b], i) for i, b in enumerate(B))))
+    R = dict(zip(B, Parallel(a.jobs)(delayed(arms_of)(b, organ[b], P, need[b], i, SCALE.get(b)) for i, b in enumerate(B))))
     K = pd.DataFrame([row(R[c["bundle"]], c) for c in ARMS])
     K.to_csv(OUT / "kept.csv", index=False)
     show = ["study", "organ", "kind", "case", "control", "n_case", "hours_case", "clock_kept", "clock_shift_h", "clock_snr", "shared_kept", "shared_lo", "shared_hi", "own_kept", "own_lo", "own_hi", "difference", "diff_lo", "diff_hi", "shared_snr_wt",
@@ -152,7 +162,7 @@ def main():
         g = both[both.kind == kind].groupby(["study", "organ"]).agg(d=("difference", "mean"), se=("diff_se", "mean")).reset_index()
         if len(g):
             rows.append(dict(test=h, kind=kind, what="shared - own" if sign > 0 else "own - shared", **pool(sign * g.d, g.se)))
-    G = pd.DataFrame([gain_of_cues(R[c["bundle"]], c) for c in CUES if both[(both.bundle == c["bundle"]) & (both.case == c["case"])].shape[0]])
+    G = pd.DataFrame([gain_of_cues(R, c) for c in CUES if both[(both.bundle == c["bundle"]) & (both.case == c["case"])].shape[0]])
     if len(G):
         G.to_csv(OUT / "cues.csv", index=False)
         print(G.drop(columns=["bundle"]).round(2).to_string(index=False))
