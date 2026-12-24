@@ -154,7 +154,7 @@ def main(axes, jobs):
                 rows.append(dict(programme=prog, condition=c, cells=len(cells), cells_all=n_all))
                 continue
             d, null, boot, w = pooled(cells)
-            sd = float(np.std(null.real))
+            sd = float(np.quantile(null.real, .84) - np.quantile(null.real, .16)) / 2      # robust: a permuted arm can have almost no clock variance
             lo, hi = np.quantile(boot.real, [.025, .975])
             slo, shi = np.quantile(boot.imag, [.025, .975]) * HOURS
             S = np.exp(w @ np.array([r["logS"] for r in cells]))

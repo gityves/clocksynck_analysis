@@ -30,8 +30,8 @@ def cond(case, control=None):
     return dict(case=f(case), control=f(control) if control else (lambda m: m.arm == "control"))
 
 
-def C(name, cls, bundle, groups, tissue=None, strata=None, design="groups", gtex=None, source="same", blind=True, pool=True):
-    return dict(name=name, cls=cls, bundle=bundle, tissue=tissue, strata=strata, design=design, gtex=gtex, source=source, blind=blind, pool=pool, **groups)
+def C(name, cls, bundle, groups, tissue=None, strata=None, design="groups", gtex=None, source="same", blind=True, pool=True, times=False):
+    return dict(times=times, name=name, cls=cls, bundle=bundle, tissue=tissue, strata=strata, design=design, gtex=gtex, source=source, blind=blind, pool=pool, **groups)
 
 
 LUNG, LIVER, SKIN = "Lung", "Liver", "Skin - Not Sun Exposed (Suprapubic)"
@@ -143,9 +143,91 @@ SECOND = [
 ]
 
 
+# A585: the same persons after against before treatment (case = after), fixed before any of them is scored
+def after(time, drug=None, tissue=None):
+    """Sample at `time` against the baseline sample of the same person. drug: regular expression for the treatment ("~x": not x)."""
+    def keep(m):
+        k = np.ones(len(m), bool)
+        if drug is not None:
+            hit = m.treatment.astype(str).str.contains(drug.lstrip("~"), case=False, regex=True)
+            k &= (~hit if drug.startswith("~") else hit).to_numpy()
+        return k & (True if tissue is None else (m.tissue == tissue).to_numpy())
+    times = [time] if isinstance(time, str) else list(time)
+    return dict(case=lambda m: keep(m) & m.timepoint.isin(times).to_numpy(), control=lambda m: keep(m) & (m.timepoint.isin(["baseline", "m0"])).to_numpy())
+
+
+def TX(name, cls, bundle, groups, kind, **k):
+    """kind: "drug" (a treatment that works), "weak" (one that does not, or not reported to), "placebo"."""
+    return C(name, cls, bundle, groups, design="pairs", times=True, **k) | dict(kind=kind)
+
+
+LES, RESP = "skin lesional", lambda g, r: dict(case=lambda m: g["case"](m) & (m.response == r).to_numpy(), control=lambda m: g["control"](m) & (m.response == r).to_numpy())
+TREATMENT = [
+    TX("psoriasis, brodalumab or ustekinumab, week 12 (GSE117468)", "psoriasis", "tx_skin_gse117468", after("week 12", "~placebo", LES), "drug", gtex=SKIN),
+    TX("psoriasis, secukinumab, week 12 (GSE201827)", "psoriasis", "tx_skin_gse201827", after("week 12", "secukinumab", LES), "drug", gtex=SKIN),
+    TX("psoriasis, guselkumab or adalimumab, week 24 (GSE252029)", "psoriasis", "tx_skin_gse252029", after("week 24", None, LES), "drug", gtex=SKIN),
+    TX("psoriasis, brodalumab, week 12 (GSE268958)", "psoriasis", "tx_skin_gse268958", after("week 12", None, LES), "drug", gtex=SKIN),
+    TX("psoriasis, brodalumab, day 43 (GSE53552)", "psoriasis", "tx_skin_gse53552", after("day 43", "~placebo", LES), "drug", gtex=SKIN),
+    TX("psoriasis, methotrexate or adalimumab, week 16 (GSE85034)", "psoriasis", "tx_skin_gse85034", after("week 16", None, LES), "drug", gtex=SKIN),
+    TX("psoriasis, placebo, week 12 (GSE117468)", "psoriasis", "tx_skin_gse117468", after("week 12", "placebo", LES), "placebo", gtex=SKIN),
+    TX("psoriasis, placebo, week 12 (GSE201827)", "psoriasis", "tx_skin_gse201827", after("week 12", "placebo", LES), "placebo", gtex=SKIN),
+    TX("atopic dermatitis, dupilumab, week 4 (GSE130588)", "atopic dermatitis", "tx_skin_gse130588", after("week 4", "dupilumab", LES), "drug", gtex=SKIN),
+    TX("atopic dermatitis, dupilumab or cyclosporine, month 3 (GSE157194)", "atopic dermatitis", "skin_ad_gse157194",
+       dict(case=lambda m: (m.arm == "case") & (m.timepoint == "m3"), control=lambda m: (m.arm == "case") & (m.timepoint == "m0")), "drug", gtex=SKIN),
+    TX("atopic dermatitis, crisaborole, day 15 (GSE133477)", "atopic dermatitis", "tx_skin_gse133477", after("day 15", None, "skin lesional crisaborole-lesion"), "drug", gtex=SKIN),
+    TX("atopic dermatitis, vehicle, day 15 (GSE133477)", "atopic dermatitis", "tx_skin_gse133477", after("day 15", None, "skin lesional vehicle-lesion"), "placebo", gtex=SKIN),
+    TX("atopic dermatitis, fezakinumab, week 12 (GSE99802)", "atopic dermatitis", "tx_skin_gse99802", after("week 12", "fezakinumab", LES), "weak", gtex=SKIN),
+    TX("atopic dermatitis, ustekinumab or placebo, week 16 (GSE140684)", "atopic dermatitis", "tx_skin_gse140684", after("week 16", None, LES), "weak", gtex=SKIN),
+    TX("ulcerative colitis, golimumab, week 6 (GSE92415)", "gut", "tx_ucb_gse92415", after("week 6", "golimumab"), "drug", gtex="Colon - Transverse"),
+    TX("ulcerative colitis, infliximab, week 8 (GSE23597)", "gut", "tx_ucb_gse23597", after("week 8", "infliximab"), "drug", gtex="Colon - Transverse"),
+    TX("ulcerative colitis or Crohn, infliximab, week 4-6 (GSE16879)", "gut", "tx_ucb_gse16879", after("week 4-6", "infliximab"), "drug", tissue="colon mucosa", gtex="Colon - Transverse"),
+    TX("Crohn, ustekinumab, week 8 (GSE112366)", "gut", "tx_ucb_gse112366", after("week 8", "ustekinumab induction"), "drug"),
+    TX("heart failure, assist device (GSE21610)", "heart failure", "tx_heart_gse21610", after("after VAD"), "drug", gtex="Heart - Left Ventricle"),
+    TX("heart failure, assist device (GSE46224)", "heart failure", "tx_heart_gse46224", after("after LVAD"), "drug", gtex="Heart - Left Ventricle"),
+    TX("rheumatoid arthritis, tocilizumab or methotrexate, week 12 (GSE45867)", "rheumatoid arthritis", "tx_joint_gse45867", after("week 12"), "drug"),
+    TX("rheumatoid arthritis, three drugs, month 6 (GSE97165)", "rheumatoid arthritis", "tx_joint_gse97165", after("month 6"), "drug"),
+    TX("obesity, fat, gastric bypass, year 2 (GSE199063)", "obesity", "tx_fat_gse199063", after("year 2"), "drug", gtex="Adipose - Subcutaneous"),
+    TX("obesity, fat, surgery, year 1 (GSE72158)", "obesity", "tx_fat_gse72158", after("year 1"), "drug", gtex="Adipose - Subcutaneous"),
+    TX("obesity, fat, surgery (GSE59034)", "obesity", "tx_fat_gse59034", after("post-surgery"), "drug", gtex="Adipose - Subcutaneous"),
+    TX("obesity, fat, surgery (GSE53376)", "obesity", "tx_fat_gse53376", after("post-surgery"), "drug", gtex="Adipose - Subcutaneous"),
+    TX("obesity, muscle, surgery, week 52 (GSE135066)", "obesity", "tx_mus_gse135066", after("week 52"), "drug", gtex=MUSCLE),
+    TX("obesity, liver, surgery or diet, month 12 (GSE83452)", "obesity", "tx_liver_gse83452", after("month 12"), "drug", gtex=LIVER),
+    TX("fatty liver, weight loss, month 12 (GSE106737)", "liver", "tx_liver_gse106737", after("month 12"), "drug", gtex=LIVER, pool=False),
+    TX("COPD, inhaled steroid, month 30 (GSE36221)", "airway", "tx_air_gse36221", after("month 30", "30 months.*|fluticasone.*30") | {}, "weak"),
+    TX("asthma, inhaled steroid, week 4 (GSE4302)", "airway", "tx_air_gse4302", after("week 4", "fluticasone"), "drug"),
+    TX("sleep apnoea, fat, CPAP (GSE135917)", "sleep apnoea", "tx_beh_gse135917", after("after CPAP"), "drug", gtex="Adipose - Subcutaneous"),
+]
+for t in TREATMENT:      # the COPD arm: everyone still on an inhaled steroid at month 30
+    if t["bundle"] == "tx_air_gse36221":
+        t.update(after("month 30", "^fluticasone( . salmeterol)? 30 months"))
+
+
+def response(no, yes, drug=None, tissue=None):
+    """Non-responders (case) against responders (control), both before treatment."""
+    def keep(m):
+        k = m.timepoint.isna() | m.timepoint.isin(["baseline", "WEEK I-0"])
+        if drug is not None:
+            hit = m.treatment.astype(str).str.contains(drug.lstrip("~"), case=False)
+            k &= ~hit if drug.startswith("~") else hit
+        return (k & (m.arm == "case") & (True if tissue is None else m.tissue == tissue)).to_numpy()
+    return dict(case=lambda m: keep(m) & (m.response == no).to_numpy(), control=lambda m: keep(m) & (m.response == yes).to_numpy())
+
+
+NR = ("non-responder", "responder")
+RESPONSE = [
+    C("no response: colitis, ustekinumab (UNIFI)", "gut", "gut_unifi_colon_gse206285", response("N", "Y", "~placebo"), gtex="Colon - Transverse", times=True),
+    C("no remission: colitis, steroids or mesalamine (PROTECT)", "gut", "gut_protect_rectum_gse109142", response("No", "Yes"), times=True),
+    C("no response: colitis, golimumab (GSE92415)", "gut", "tx_ucb_gse92415", response(*NR, "golimumab"), gtex="Colon - Transverse", times=True),
+    C("no response: colitis, vedolizumab or infliximab (GSE73661)", "gut", "tx_ucb_gse73661", response(*NR, "~^placebo"), gtex="Colon - Transverse", times=True),
+    C("no response: colitis or Crohn, infliximab (GSE16879)", "gut", "tx_ucb_gse16879", response(*NR, "infliximab", "colon mucosa"), gtex="Colon - Transverse", times=True),
+    C("no response: colitis, infliximab (GSE23597)", "gut", "tx_ucb_gse23597", response(*NR, "infliximab"), gtex="Colon - Transverse", times=True),
+    C("no response: Crohn, ustekinumab (GSE112366)", "gut", "tx_ucb_gse112366", response(*NR, "ustekinumab induction"), times=True),
+]
+
+
 def select(meta, c):
     """The samples of a contrast: (rows of meta, case, strata), one sample per person and arm; strata with >= 5 persons per arm."""
-    m = first(meta)
+    m = meta if c.get("times") else first(meta)
     if c["tissue"] is not None:
         m = m[c["tissue"](m.tissue.astype(str)) if callable(c["tissue"]) else m.tissue == c["tissue"]]
     a, b = np.asarray(c["case"](m), bool), np.asarray(c["control"](m), bool)

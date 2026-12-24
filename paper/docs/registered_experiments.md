@@ -19414,3 +19414,16 @@ Tissues read: R_T beyond companions (p <= 0.05), 0.1 <= kappa_T <= 0.9. Pooled L
 **Limits.** Self- or family-reported history; controls carry other conditions; post-mortem.
 **Privacy.** Labels and sets in memory only; aggregates.
 **Code.** `paper/exploratory/A584_conditions_link/scripts/a584.py`.
+
+## A585 (2026-12-24, user: "treating disease through resynchronization of clocks, and that diseases causes circadian desynchrony and circadian desynchrony causes diseases"; one run; **NOT BLIND**: A582 (weaker link in psoriatic lesions, one heart failure cohort; same cohorts at baseline); **BLIND**: every sample after treatment and every reading by response): does treating the disease bring outputs back to their clock, and does a weak link before treatment foretell failure?
+**Why.** If the broken link is a consequence of the lesion, a drug that never touches the clock should repair it. If the link matters for the course of the disease, patients with a weaker link should respond less.
+**Cohorts.** `TREATMENT` (32 before / after contrasts in the same persons: psoriasis, atopic dermatitis, bowel disease, heart failure, rheumatoid arthritis, obesity, airway, sleep apnoea; 26 with treatments that work, 3 placebo or vehicle, 3 weak or unclear) and `RESPONSE` (7 cohorts of bowel disease, non-responders against responders, both before treatment) in `contrasts.py`, fixed in the commit of this entry. Pooled only with >= 15 persons in the smaller arm (this leaves out GSE23597 for the response, 7 non-responders).
+**Reading.** As A582, with min(10, samples / 8) axes of cell mix removed: primary here, because treatment changes the cells of a lesion (decided before scoring); without removal shown. After against before: labels swapped within persons, persons resampled.
+- H585.1 (primary, treatment): psoriasis, drugs that work: gain ratio after / before > 1, pooled (random effects), one-sided p < 0.05 and above 95 % of the pooled companions.
+- H585.2: the same over all diseases with treatments that work.
+- H585.3 (control): placebo or vehicle: interval contains 1, and drugs raise the gain more than placebo.
+- H585.4 (primary, response): gain ratio non-responders / responders before treatment < 1, pooled, one-sided p < 0.05 and below 95 % of the companions.
+- Shown: ratio of the clock's own variance after / before (does treatment change the clock?); shift of outputs against the clock.
+**Readings.** H585.1 passes: the link returns with the lesion's healing: disease loosens the link, not the reverse. It fails with an upper limit under +20 %: not repaired. H585.4 passes: association with the course, no proof of cause. It fails with a loss limit under 20 %: a weak link does not foretell failure.
+**Limits.** Cells of a healed lesion differ from those of a lesion beyond what ten axes remove. No clock was treated in any trial: this cannot test resynchronisation as a therapy.
+**Code.** `paper/exploratory/A585_treatment_link/scripts/a585.py`; contrasts in `A582_disease_outputs/scripts/contrasts.py`.

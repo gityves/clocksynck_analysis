@@ -34,6 +34,7 @@ from common import clock_outputs as C  # noqa: E402
 OUT = HERE.parents[1] / "output"
 SEED, N_SETS, N_PERM, N_BOOT = 582, 200, 2000, 2000
 MIN_GENES, MIN_CLOCK, MIN_REL = 30, 10, 0.3
+SETS = dict(first=(K.CONTRASTS, 0), second=(K.SECOND, 200), treatment=(K.TREATMENT, 400), response=(K.RESPONSE, 600))     # the last two: A585
 
 
 def log(*a):
@@ -131,7 +132,7 @@ def score(i):
 
 
 def programmes():
-    t = pd.read_csv(OUT / "tissue_programmes.csv")
+    t = pd.read_csv(HERE.parents[1] / "output/tissue_programmes.csv")
     return dict(shared=C.shared_programme(), tissue={k: Waveform(tuple(g.gene), g.amp.to_numpy(float), g.hour.to_numpy(float) * C.W24, name=k)
                                                      for k, g in t.groupby("tissue")})
 
@@ -139,7 +140,8 @@ def programmes():
 def stage_score(args):
     _P.update(programmes())
     _P["axes"], tag = args.axes, f"_axes{args.axes}" if args.axes else ""
-    _P["contrasts"] = dict(enumerate(dict(first=K.CONTRASTS, second=getattr(K, "SECOND", []))[args.set], start=0 if args.set == "first" else 200))
+    contrasts, start = SETS[args.set]
+    _P["contrasts"] = dict(enumerate(contrasts, start=start))
     with Pool(args.jobs) as pool:      # forked: the workers inherit _P
         res = pool.map(score, list(_P["contrasts"]), chunksize=1)
     pd.DataFrame([r for x in res for r in x[0]]).to_csv(OUT / f"contrasts_{args.set}{tag}.csv", index=False)
