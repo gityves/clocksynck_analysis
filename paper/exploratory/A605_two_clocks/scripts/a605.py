@@ -141,10 +141,12 @@ def pooled(R):
             o |= {f"{side}_{k}": float(T[k][0]), f"{side}_{k}_lo": q(T[k])[0], f"{side}_{k}_hi": q(T[k])[1]}
         d = T["a"] - T["b"]
         o |= {f"{side}_diff": float(d[0]), f"{side}_diff_lo": q(d)[0], f"{side}_diff_hi": q(d)[1]}
+        o[f"{side}_boot"] = d
         if "c" + side + own in R[0]:
             cs = C.two_clocks(S1[0], S2[0], D[0], s("c" + side + own), s("c" + side + oth))["sign"]
             o |= {f"{side}_companion_lo": float(np.quantile(cs, .025)), f"{side}_companion_hi": float(np.quantile(cs, .975))}
-    return o
+    d = o.pop("L_boot") - o.pop("N_boot")                                              # lesion against uninvolved outputs: own minus other clock
+    return o | dict(L_minus_N=float(d[0]), L_minus_N_lo=q(d)[0], L_minus_N_hi=q(d)[1])
 
 
 # ---- power ------------------------------------------------------------------------------------------------------------------------
