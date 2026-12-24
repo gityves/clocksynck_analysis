@@ -15453,7 +15453,7 @@ S = +1: outputs stay with the local clock; -1: they go with the meal.
 - Not every organ: outputs of visceral fat go with the meal (S -0.26 [-0.32, -0.13]) while its clock almost stops (0.09 of its swing kept). In the liver clock and outputs both move with the meal.
 - H581.2 pass: genes daily in more organs stay more (rho 0.02, 0.12, 0.13; two of three intervals above 0). H581.3 pass, tiny: genes that stay with the clock in mice stay locked in people (rho 0.04, p 0.019).
 - **H581.4 pass: a lost meal rhythm hits outputs more than the clock.** Liver, arrhythmic against night feeding: clock amplitude kept 0.73 [0.66, 0.82]; 1,806 outputs 0.36; ratio 0.50 [0.38, 0.56]. Outputs that need the liver clock: ratio 0.73 [0.61, 0.79]; that do not: 0.67 [0.56, 0.74] (37 genes).
-- POST HOC, genes ranked in other mice, two studies (Greenwell 2019, GSE301899): the clearest 100 keep what the clock keeps (ratio 0.98 [0.69, 1.08] and 0.95 [0.82, 1.03]), ranks 401-1600 less (0.41 [0.08, 0.79] and 0.76 [0.48, 0.74]). The loss is in the weaker daily genes.
+- POST HOC, genes ranked in other mice, two studies (Greenwell 2019, GSE301899): the clearest 100 keep what the clock keeps (ratio 0.98 [0.76, 1.15] and 0.95 [0.84, 1.06]), ranks 401-1600 less (0.41 [0.08, 0.79] and 0.76 [0.64, 0.90]). The loss is in the weaker daily genes.
 <!-- src: paper/exploratory/A580_outputs_calibration/output/{conflict_tissues,conflict_tests,conflict_by_rank}.csv (wrong first version: output/wrong_sign); paper/exploratory/A598_clock_in_one_organ/output/posthoc_no_feeding_rhythm_ranks.csv -->
 
 ## A582 (scored 2026-12-24; registrations fe53c0d5 and 755c98d5, cell-mix reading POST HOC cb40e6ae): in chronic disease outputs keep following their tissue's clock (H582.1 fails, a general loss above 18 % excluded); the exception is inflamed skin
@@ -15666,3 +15666,71 @@ Daily amplitude in the dish over the living tissue; kappa = outputs left / clock
 - Calibration: with exchanged labels the pooled log ratio has mean 0 and 1.05 to 1.08 times the SD of the bootstrap.
 - Confirmation on new cohorts: A597.
 <!-- src: paper/exploratory/A582_disease_outputs/output/{ungated,ungated_classes,identity,ungated_cancer}.csv -->
+
+## A585, follow-up (2026-12-24, POST HOC, declared 71ddb73d before the run): treatment cohorts without a readability gate: no return of the link shown
+Gain after / before treatment, drugs that work, pooled as in the third follow-up of A582:
+
+| outputs | trials, patients | as measured | cell mix removed |
+|---|---|---|---|
+| shared, all diseases | 23, 796 | 0.90 [0.72, 1.13] | 0.99 [0.80, 1.25] |
+| shared, skin | 9, 328 | 1.04 [0.73, 1.48] | 1.23 [0.98, 1.58] |
+| tissue's own, all diseases | 20, 690 | 1.15 [0.74, 1.90] | 0.89 [0.55, 1.39] |
+| tissue's own, skin | 9, 328 | 0.86 [0.21, 2.32] | 0.90 [0.51, 1.57] |
+
+- Skin alone leans up, as in A585. The gut's own outputs rise as measured (gain 0.00 to 0.33) and not once the cell mix is removed. Obesity surgery: no rise (0.75 [0.49, 1.14]).
+- More skin trials: A601.
+<!-- src: paper/exploratory/A582_disease_outputs/output/ungated_treatment.csv -->
+
+## A597 (scored 2026-12-24; registration 56afcef6, cohorts fixed 229ba028): in 59 new cohorts the loss of the link of a tissue's own outputs is NOT confirmed (H597.1, H597.2 fail); the shared outputs keep their clock in disease (H597.3 passes); inflamed skin is the exception again
+Gain, disease / control, 72 new cohorts (67 in the pool; 59 to 63 with a readable clock; 1,723 cases, 892 controls at most):
+
+| | own outputs | shared outputs | own / shared |
+|---|---|---|---|
+| as measured | 0.82 [0.62, 1.15], p 0.13 (H597.1 fail) | 1.27 [1.03, 1.61] (H597.3 pass) | 0.65 [0.43, 0.96], p 0.015 (H597.4 pass) |
+| cell mix removed | 0.97 [0.76, 1.25], p 0.41 (H597.2 fail) | 1.06 [0.86, 1.29] (pass) | 0.92 [0.68, 1.28], p 0.30 (fail) |
+
+- **Reading.** The 0.68 of the first set does not repeat. With the cell mix removed the new set excludes it (lower end 0.76). Power for the first estimate was about 0.8, so this failure counts. "A tissue's own outputs lose a third of their link in disease" is not to be claimed.
+- **What holds in both sets: outputs follow their tissue's clock in disease as in health.** Shared outputs, all 141 cohorts (7,831 cases, 5,026 controls; 60 disease classes, a few of them groups such as "liver"): 0.99 [0.90, 1.08]; cell mix removed (150 cohorts) 0.89 [0.80, 0.98].
+- **Inflamed skin, replicated** (class known from A582, not a registered test here): psoriasis, 7 new series, 126 lesions and 110 controls: shared outputs 0.49 [0.35, 0.67], cell mix removed 0.49 [0.33, 0.70]; p 0.001 for both. See A600.
+- **Failing heart: open.** First set (3 series) own outputs 0.60 [0.46, 0.79]. New series: 0.91 [0.60, 1.54] as measured (4), 0.45 [0.24, 0.70] with the cell mix removed (5); shared 1.51 [0.84, 3.18] and 0.54 [0.28, 1.05]. The sign depends on the cell mix.
+- Lung fibrosis had no new series (A596). Other groups (bowel, liver, arteries, muscle, metabolic, other lung) give no loss in both sets.
+- POST HOC, both sets, own outputs: 0.72 [0.63, 0.83], without inflamed skin and lung fibrosis 0.80 [0.69, 0.93]; where controls were collected like the cases, cell mix removed: 0.99 [0.79, 1.22]. The first set chose this hypothesis, so the pooled value leans towards it.
+- **Deviation.** Three two-colour series need expression levels from a sequenced cohort. The step was left out in the first scoring and added after it. First scoring: own 0.82 [0.60, 1.15] and 0.98 [0.77, 1.27], shared 1.26 [1.02, 1.58] and 1.01 [0.82, 1.23]: same verdicts.
+- Three vessels (GSE100927) and two wall layers (GSE26155) of one series each: one contrast of each is pooled.
+<!-- src: paper/exploratory/A597_own_outputs/output/{tests,cohorts,all_pooled,all_classes}.csv; first scoring: output/first_scoring_without_levels/tests.csv -->
+
+## A600 (scored 2026-12-24; registration 59d9870e): new pairs confirm that inflamed skin loosens from the person's time (H600.1 passes)
+Outputs of lesion and uninvolved skin, both read through the clock of the uninvolved skin; lesion / uninvolved:
+
+| 105 pairs, 5 series | cell mix removed (primary) | as measured |
+|---|---|---|
+| both diseases | 0.49 [0.13, 0.93], companions p 0.015 | 0.50 [0.27, 0.74], companions p 0.005 |
+| psoriasis (66 pairs) | 0.43 [-0.04, 0.93] | 0.49 [0.22, 0.74] |
+| atopic dermatitis (39 pairs) | 0.62 [-0.76, 3.39] | 0.52 [0.02, 1.79] |
+
+- First set (555 pairs): 0.58 [0.44, 0.74]. The two sets share no series and agree.
+- Atopic dermatitis alone is too small here. The skin's own outputs are not readable in pairs (uninvolved skin 0.06).
+<!-- src: paper/exploratory/A600_lesion_link_again/output/{a600,a600_cohorts}.csv -->
+
+## A598 (scored 2026-12-24; registrations 55299c8a, arms 4ac05dce): what an organ's clock keeps by itself: about half of the swing of its outputs; the body's cues without that clock keep up to a third; no layer of outputs belongs to one of them only (H598.1 to H598.4 fail)
+Known hours, mice, outputs learned in other mice. Share of the wild type's daily swing kept at its usual place against the clock (0: none, 1: all), pooled over organs and studies:
+
+| mice with | n | clock itself | own outputs | shared outputs | own minus shared |
+|---|---|---|---|---|---|
+| a clock in this organ only (liver, muscle; epidermis: shared only) | 3; 5 | 0.20 to 0.66 | 0.54 [0.43, 0.66] | 0.35 [0.21, 0.49] | 0.06 [-0.07, 0.18] (H598.1 fail) |
+| a clock in the brain only | 2; 3 | 0.04 to 0.26 | 0.32 [0.18, 0.46] | 0.26 [0.10, 0.42] | |
+| no clock, usual conditions | 7; 8 | 0.04 to 0.16 | 0.06 [0.02, 0.10] | 0.11 [0.06, 0.17] | -0.08 [-0.13, -0.02] |
+| no clock, night feeding imposed | 5 | 0.05 to 0.20 | 0.08 [0.00, 0.16] | 0.27 [0.22, 0.33] | -0.17 [-0.23, -0.10] (H598.3 fail, other sign) |
+| no clock in the main cell type of this organ only | 6 | 0.42 to 0.93 | 0.47 [0.35, 0.59] | 0.72 [0.59, 0.86] | -0.24 [-0.36, -0.11] (H598.2 fail, other sign) |
+| muscle: clock in brain and muscle | 1 | 0.63, 0.80 | 0.83, 1.10 | 0.49, 0.59 | |
+
+- **Two layers, one tied to the clock and one to the body's cues, are not supported in mice.** An organ's own daily genes need its clock at least as much as the shared ones do.
+- H598.2 in part follows from its design: the knock-out sits in one cell type, the shared outputs in all cells, and the clock genes of the whole tissue still keep 0.42 to 0.93.
+- **POST HOC: a lone clock is plugged in.** Outputs keep what their lone clock keeps: outputs / clock 1.09 [0.69, 1.72] (own) and 0.84 [0.69, 1.03] (shared), mostly within an hour of it. What a lone clock lacks is its own swing and its hour (liver 2.5 and 4.8 h, muscle 2.1 h off the wild type's place).
+- POST HOC: lone clock plus body without that clock add up to about the whole: own 1.01 [0.85, 1.18], shared 1.07 [0.88, 1.26].
+- POST HOC: feeding alone gives own outputs a swing (0.21 to 0.35 of normal) at a wrong hour (3.5 to 6.5 h off), hence the 0.08 at the usual place.
+- **POST HOC, meals moved by 12 h (A581 mice), same outputs:** heart, kidney and lung: outputs keep as much of their place against the clock as the clock keeps of its swing (own 0.69, 0.60, 0.51; clock 0.58, 0.66, 0.51).
+- H598.4 (cues added to a lone clock): two contrasts, not decided (-0.10 [-0.47, 0.28]).
+- n: organs x studies with own; with shared outputs. The epidermis was first left out of the pooled shared values by a missing organ label; corrected, tests unchanged.
+- Not read: Kumar muscle-only arms (clock too weak), one epidermis arm. Human programmes in these mice are mostly unreadable. Light and feeding are assumed in some records, Welz 2019 hours are relative, deleted exons were not checked.
+<!-- src: paper/exploratory/A598_clock_in_one_organ/output/{kept,cues,tests,posthoc_arms,posthoc_sum,posthoc_lone_clock,posthoc_conflict}.csv -->

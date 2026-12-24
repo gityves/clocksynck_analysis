@@ -19584,3 +19584,16 @@ Expected power for H597.1 with about 40 cohorts: over 0.9 for a ratio of 0.68, 0
 - **H600.1 (primary):** shared outputs, cell mix removed, both diseases together: ratio lesion / uninvolved below 1 (upper end of the 90 % interval below 1; companions p <= 0.05).
 - Descriptive: each disease, not removed, the skin's own outputs.
 **Power.** At the first effect about 0.55 (interval of the first set scaled to 105 pairs). A failure does not speak against the effect; the combined estimate over both sets is reported.
+
+## A601 (2026-12-24, registered before the data are built or scored): does treating inflamed skin bring the clock and its outputs back together?
+**Why.** Inflamed skin is where outputs loosen from the clock, in two independent sets (A582; A597 and A600: about half). In the first treatment trials the link rose after drugs that work (A585: 1.31 [0.98, 1.75], 237 patients), at the limit. Trials not used so far double the number of patients.
+**Data (built blind by two agents, bundles `c601_*`).** Skin trials with a lesion biopsy before and after treatment that were not in A585 (psoriasis: about 20 candidate series; atopic dermatitis: about 8; hidradenitis: 2). A trial enters with at least 8 patients. Patients of one trial deposited twice count once (check on correlation, as A597).
+**Visit.** The one nearest to week 12 from week 4 on. Trials with earlier visits only are shown, not pooled.
+**Drugs that work** (list fixed from the metadata before scoring): blockers of IL-17, IL-23, IL-12/23 and TNF, JAK/TYK2 inhibitors, cyclosporine, IL-4 receptor blocker, phototherapy. Apart: placebo, vehicle, drugs without clear effect in the disease.
+**Reading.** `ungated.py`, unchanged: gain of the shared outputs on the lesion's own clock, numerators and clock variances summed over trials, cell mix removed (the primary of A585); null: visits exchanged within patients; yardstick: matched genes.
+- **H601.1 (primary):** psoriasis, drugs that work: gain after / before above 1 (one-sided p < 0.05 and companions p <= 0.05).
+- H601.2: the same as measured. H601.3: atopic dermatitis and hidradenitis.
+- H601.4, the lesion's clock: in trials with uninvolved skin at both visits (needs 3 trials, 60 patients), the delay of the lesion after treatment is less than half of the delay before (upper 95 % bound), on the core loop and on 14 genes (estimator of A347 / A541).
+- Descriptive: placebo and vehicle; both sets of trials together; the skin's own outputs; responders and non-responders.
+**Meaning fixed now.** A rise says that the loosening is an effect of the disease that ends with it. It does not say that repairing a clock treats a disease: no trial here treats a clock.
+**Power** for the first estimate (1.31) with as many patients as before: about 0.6; for a full return (about 1.8): above 0.95.

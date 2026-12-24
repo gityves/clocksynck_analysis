@@ -56,11 +56,11 @@ def main():
         E = {}
         for kind in k.kind.unique():
             for v in S.LAYERS:
-                q = k[(k.kind == kind) & k[f"{v}_kept"].notna()].groupby(["study", "organ"]).agg(e=(f"{v}_kept", "mean"), se=(f"{v}_se", "mean"))
+                q = k[(k.kind == kind) & k[f"{v}_kept"].notna()].groupby(["study", "organ"], dropna=False).agg(e=(f"{v}_kept", "mean"), se=(f"{v}_se", "mean"))
                 if len(q):
                     E[kind, v] = S.pool(q.e, q.se)
                     out.append(dict(genes=g, kind=kind, layer=v, **E[kind, v]))
-            q = k[(k.kind == kind) & k.difference.notna()].groupby(["study", "organ"]).agg(e=("difference", "mean"), se=("diff_se", "mean"))
+            q = k[(k.kind == kind) & k.difference.notna()].groupby(["study", "organ"], dropna=False).agg(e=("difference", "mean"), se=("diff_se", "mean"))
             if len(q):
                 out.append(dict(genes=g, kind=kind, layer="shared - own", **S.pool(q.e, q.se)))
         for v in S.LAYERS:

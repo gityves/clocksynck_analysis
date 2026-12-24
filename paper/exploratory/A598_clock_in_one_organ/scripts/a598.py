@@ -159,18 +159,18 @@ def main():
     rows = []
     both = K[K.readable & K.difference.notna()]
     for h, kind, sign in (("H598.1", "clock here only", 1), ("H598.2", "clock missing here only", -1), ("H598.3", "no clock, feeding rhythm imposed", -1), ("no clock, usual conditions", "no clock", -1)):
-        g = both[both.kind == kind].groupby(["study", "organ"]).agg(d=("difference", "mean"), se=("diff_se", "mean")).reset_index()
+        g = both[both.kind == kind].groupby(["study", "organ"], dropna=False).agg(d=("difference", "mean"), se=("diff_se", "mean")).reset_index()
         if len(g):
             rows.append(dict(test=h, kind=kind, what="shared - own" if sign > 0 else "own - shared", **pool(sign * g.d, g.se)))
     G = pd.DataFrame([gain_of_cues(R, c) for c in CUES if both[(both.bundle == c["bundle"]) & (both.case == c["case"])].shape[0]])
     if len(G):
         G.to_csv(OUT / "cues.csv", index=False)
         print(G.drop(columns=["bundle"]).round(2).to_string(index=False))
-        g = G.groupby(["study", "organ"]).agg(d=("difference", "mean"), se=("diff_se", "mean")).reset_index()
+        g = G.groupby(["study", "organ"], dropna=False).agg(d=("difference", "mean"), se=("diff_se", "mean")).reset_index()
         rows.append(dict(test="H598.4", kind="cues added to a lone clock", what="own - shared", **pool(g.d, g.se)))
     for kind in K.kind.unique():
         for v in LAYERS:
-            q = K[(K.kind == kind) & K.readable & K[f"{v}_kept"].notna()].groupby(["study", "organ"]).agg(e=(f"{v}_kept", "mean"), se=(f"{v}_se", "mean"))
+            q = K[(K.kind == kind) & K.readable & K[f"{v}_kept"].notna()].groupby(["study", "organ"], dropna=False).agg(e=(f"{v}_kept", "mean"), se=(f"{v}_se", "mean"))
             if len(q):
                 rows.append(dict(test="descriptive", kind=kind, what=f"{v} outputs kept", **pool(q.e, q.se)))
     Q = pd.DataFrame(rows)
