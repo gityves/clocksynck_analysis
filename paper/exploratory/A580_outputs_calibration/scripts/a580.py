@@ -68,7 +68,7 @@ def stage_mouse(_):
             clock, outputs = c["x", True] / c["x", False], c["y", True] / c["y", False]
             rows.append(dict(source=source, tissue=t, genes=len(w.genes), timed_shift_h=h(outputs / clock), clock_shift_h=h(clock),
                              outputs_shift_h=h(outputs), clock_amp_ratio=abs(clock), outputs_amp_ratio=abs(outputs),
-                             **{k: v for k, v in r.items() if k not in ("dr", "da", "null")}))
+                             **{k: v for k, v in r.items() if k not in ("dr", "da", "null", "null_a")}))
             log(source, t, "done")
     T = pd.DataFrame(rows)
     err = (T.shift_h - T.timed_shift_h + 12) % 24 - 12
@@ -84,7 +84,7 @@ def stage_mouse(_):
     r = C.contrast(S, ko, rng=[SEED, 99, 1])
     a = {(n, g): timed(v[ko == g], d.zt[ko == g]) for n, v in (("x", S.x), ("y", S.y)) for g in (True, False)}
     ko_row = dict(clock_amp_ratio=abs(a["x", True] / a["x", False]), outputs_amp_ratio=abs(a["y", True] / a["y", False]),
-                  **{k: v for k, v in r.items() if k not in ("dr", "da", "null")})
+                  **{k: v for k, v in r.items() if k not in ("dr", "da", "null", "null_a")})
     pd.DataFrame([ko_row]).to_csv(OUT / "mouse_knockout.csv", index=False)
     gates = [dict(gate="G580.1", value=float(err.abs().median()), detail=f"{int((err.abs() > 2).sum())} of 7 above 2 h",
                   passed=bool(err.abs().median() <= 1 and (err.abs() > 2).sum() <= 1)),

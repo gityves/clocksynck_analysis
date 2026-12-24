@@ -235,7 +235,7 @@ def _p(observed, null) -> float:
     return float((1 + np.sum(null >= observed)) / (1 + len(null)))
 
 
-def contrast(S: Scores, case, strata=None, n_perm: int = 2000, n_boot: int = 2000, rng=None) -> dict:
+def contrast(S: Scores, case, strata=None, n_perm: int = 2000, n_boot: int = 2000, rng=None, pairs=None) -> dict:
     """Case against control for programme 0, the other programmes being its companions.
 
     Change of the alignment, dr = r_case - r_control (complex, turned so that the pooled alignment is real): its real part is a
@@ -245,7 +245,8 @@ def contrast(S: Scores, case, strata=None, n_perm: int = 2000, n_boot: int = 200
     moves less: change = (a_case - a_control) / a_pooled (real part: relative gain, imaginary part: shift in radians), p_change for
     its modulus, p_gain for the log ratio, p_change_companion among the companions on the scale of the programme's pooled gain.
     Effect sizes with 95 % intervals (persons resampled within arm and stratum): shift (h), slope
-    ratio, ratio of the clock's reliability and of its spread."""
+    ratio, ratio of the clock's reliability and of its spread. `pairs`: the person of each sample when everyone gives one sample to
+    each arm: labels are then swapped within persons, and persons resampled."""
     rng, case = np.random.default_rng(rng), np.asarray(case, bool)
     strata = np.zeros(len(case), int) if strata is None else pd.factorize(np.asarray(strata))[0]
 
@@ -259,15 +260,21 @@ def contrast(S: Scores, case, strata=None, n_perm: int = 2000, n_boot: int = 200
     m = {k: np.concatenate([a[k], c[k]]) for k in a}
     dr, drel, da = (m["r"][0] - m["r"][1]) * turn, m["rel"][0] - m["rel"][1], (m["a"][0] - m["a"][1]) / a0
     groups = [np.flatnonzero(strata == v) for v in np.unique(strata)]
-    P = np.tile(case, (n_perm, 1))
-    for k in groups:
-        P[:, k] = rng.permuted(np.tile(case[k], (n_perm, 1)), axis=1)
+    if pairs is None:
+        P = np.tile(case, (n_perm, 1))
+        for k in groups:
+            P[:, k] = rng.permuted(np.tile(case[k], (n_perm, 1)), axis=1)
+    else:
+        unit, persons = pd.factorize(np.asarray(pairs))
+        P = case ^ (rng.random((n_perm, len(persons))) < 0.5)[:, unit]
     a, c = two(P)
     null, null_rel = (a["r"] - c["r"]) * turn, a["rel"] - c["rel"]
     null_slope, null_gain = (np.log(np.abs(a[k][:, 0] / c[k][:, 0])) for k in ("b", "a"))
     null_a = (a["a"][:, 0] - c["a"][:, 0]) / a0
     w = np.zeros((n_boot, len(case)))
-    for v in np.unique(strata):
+    if pairs is not None:
+        w = rng.multinomial(len(persons), np.ones(len(persons)) / len(persons), size=n_boot)[:, unit].astype(float)
+    for v in np.unique(strata) if pairs is None else ():
         for arm in (True, False):
             k = np.flatnonzero((strata == v) & (case == arm))
             if len(k):
@@ -300,7 +307,7 @@ def contrast(S: Scores, case, strata=None, n_perm: int = 2000, n_boot: int = 200
         p_change_companion=_p(abs(da[0]), np.abs(da[1:])) if len(da) > 1 else np.nan,
         p_companion=_p(abs(dr[0]), np.abs(dr[1:])) if len(dr) > 1 else np.nan,
         companion_align=float(np.median(dr[1:].real)) if len(dr) > 1 else np.nan,
-        null_sd=float(np.sqrt(np.mean(np.abs(null[:, 0]) ** 2) / 2)), dr=dr, da=da, null=null)
+        null_sd=float(np.sqrt(np.mean(np.abs(null[:, 0]) ** 2) / 2)), dr=dr, da=da, null=null, null_a=null_a)
 
 
 def baseline(S: Scores, rows=slice(None), n_boot: int = 1000, rng=None) -> dict:
