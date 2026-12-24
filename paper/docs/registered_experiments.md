@@ -19631,3 +19631,12 @@ Expected power for H597.1 with about 40 cohorts: over 0.9 for a ratio of 0.68, 0
 - **H601.4 is not run:** only two drug trials have uninvolved skin after treatment (26 patients; the registration asks for 3 trials and 60 patients).
 - Left out: GSE51440 (7 patients), GSE31652 (6, week 2), GSE212836, GSE226244, GSE189266 (patients not named), GSE72246 (one visit), GSE53431 (epidermis only), GSE47751 (6 patients), GSE193128, GSE150797, GSE213761 (not built in time), GSE120899 (4,151 genes).
 - **Descriptive, added now:** the lesion before and after treatment, each against the same patients' uninvolved skin at baseline, both sets of trials: how far back does the link come?
+
+## A604 (2026-12-24, registered before the data are downloaded; only sample titles and the authors' summaries read): inflamed mouse skin at known hours: do outputs come off the clock as in psoriasis?
+**Why.** Psoriatic skin is the one human tissue in which clock and outputs come apart (0.55 of the link, 13 cohorts, A582 / A597 / A600), read without hours. In mice hours are known and inflammation is given on purpose.
+**Data.** (a) GSE142165, whole back skin, imiquimod (psoriasis-like inflammation), one day after the first dose (12 arrays) against untreated wild type (11-12), each a pool of 5-7 mice, ZT1, 7, 9, 13, 19; five days of doses (4 arrays, 4 hours) shown only. (b) GSE294336, epidermis, aged (80-90 weeks, low-grade inflammation) against adult, 6 hours x 4. (c) GSE294339, epidermis without collagen XIV against wild type, 47 weeks, 6 hours x 4 (the authors' model of the aged, inflamed epidermis).
+**Reading.** That of A602: swing kept by outputs / kept by the clock (kappa), hours by which outputs leave the clock. Shared outputs (Deota 2023) as in people; second, the epidermis's own: the 100 clearest daily genes of wild-type epidermis in other mice (GSE190032, light-dark), shared ones left out.
+- **H604.1 (primary):** imiquimod: kappa of the shared outputs < 1 (upper end of the 95 % interval).
+- **H604.2:** the same pooled over (a)-(c).
+- **H604.3:** the clock of inflamed skin runs late (psoriasis: 1.0-1.5 h, A347): shift below 0 in (a).
+**Meaning fixed now.** H604.1 or H604.2 passing: the loosening of inflamed skin holds with hours known. All kappas near 1 with intervals above 0.7: it is not reproduced in mice (another inflammation, one day instead of years). A wide interval: undecided.
