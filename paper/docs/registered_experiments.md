@@ -19523,3 +19523,16 @@ Tissues read: R_T beyond companions (p <= 0.05), 0.1 <= kappa_T <= 0.9. Pooled L
 **Check passed before scoring.** Living against living (four persons play the dish): median kappa 1.14, 0.87, 1.12; 48 of 51 intervals hold 1.
 **Limits.** Few donors; fetal serum, forskolin or dexamethasone started the cells; one cell type against a whole tissue (genes the dish does not express are left out and counted).
 
+
+## A597 (2026-12-24, follows the third follow-up of A582, whose result had been seen; confirmation on cohorts not read before; one run; **NOT BLIND**: the 51 cohorts of A582, A591 and A596 (tissue's own outputs: gain in disease / control 0.68 [0.58, 0.80], shared outputs 0.95 [0.86, 1.04]); **BLIND**: every reading of the new cohorts, which are still being built while this is written): in disease, do the outputs that are a tissue's own lose their link to the clock, while the outputs shared between organs keep it?
+**Why.** The same split appears where outputs leave the clock for a known reason: in night-shift muscle (own 7-8 h off, shared 2.7 h, A587) and in cells without a body (own 0.07-0.09 of their swing per unit of clock, shared 0.4, A594).
+**Data.** New bulk cohorts of heart, lung, arteries, liver, colon, stomach, oesophagus, thyroid, skin, muscle and fat, disease against control, built blind by three agents from a common instruction (bundles `c97_*`, one contrast each, at least 8 persons per arm or 10 pairs). Every delivered bundle with a GTEx programme enters; none is dropped after scoring. Cohorts that share persons with one already read are dropped before scoring.
+**Reading.** `ungated.py`: numerators and clock variances summed over cohorts, each arm on its own; only the clock has to be read (reliability >= 0.3 in both arms, >= 10 clock genes, >= 30 programme genes). Labels exchanged within cohorts, expression-matched companions. Check: with exchanged labels the pooled log ratio has mean 0.01 or less and an SD 1.05-1.08 times that of the bootstrap.
+- H597.1 (primary): tissue's own outputs, as measured: ratio of the gains < 1, one-sided p < 0.05 by exchanged labels, and below 95 % of the companions.
+- H597.2: the same with the main axes of cell mix removed.
+- H597.3: shared outputs: is a loss of 20 % excluded?
+- H597.4: own outputs lose more than shared ones (difference of the log ratios < 0, one-sided p < 0.05).
+- Descriptive: by class, by source of the controls, genes of stable level only (`identity.py`).
+Expected power for H597.1 with about 40 cohorts: over 0.9 for a ratio of 0.68, 0.7 for 0.80.
+**Limits.** No hours. A lower gain can also come from cells that carry a gene without its rhythm (dilution); the reading by stable genes addresses it only in part.
+**Code.** `paper/exploratory/A597_own_outputs/scripts/`, `A582_disease_outputs/scripts/{ungated,identity}.py`.
