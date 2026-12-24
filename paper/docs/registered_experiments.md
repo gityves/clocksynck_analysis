@@ -19463,3 +19463,11 @@ Tissues read: R_T beyond companions (p <= 0.05), 0.1 <= kappa_T <= 0.9. Pooled L
 - H587.3: |e| > 0 by swapping conditions within women, p < 0.05, beyond companions.
 **Limits.** Three small studies. In 1 and 3 an acute response to sleep or food cannot be told from a moved rhythm.
 **Code.** `paper/exploratory/A587_human_misalignment/scripts/a587.py`.
+
+## A590 (2026-12-24, user: both designs, one and several tissues per person; power first, then one scoring run; **NOT BLIND**: clock variance between persons in the three Alzheimer's collections (A589), outputs of one region (A582); single-nucleus Alzheimer's cohorts undecided (A565); **BLIND**: every coupling, noise and offset between tissues below): in disease, do the clocks of several tissues of one person stay in step?
+**Cohorts.** Alzheimer's: Harvard bank GSE44772 (129 cases, 101 controls, 3 regions), Mount Sinai GSE84422 (probable and definite 61, controls 22, 19 regions), GSE118553 (47, 22, 4 regions). Huntington's GSE3790 (18, 21, 3 regions). Sjögren's GSE173808 (parotid and labial gland, 36, 19 sicca controls). Kidney GSE104948/54 has one control with both compartments: not read. Gut pairs were read in A479.
+**Reading.** `cs.compass(..., mode="paper", anchors=every tissue)`; matching on age, sex, post-mortem interval, pH, RIN where recorded; arrays as approximate counts. Coupling at a common spread (d*).
+- H590.1 (primary): Alzheimer's lowers coupling between brain regions. Pooled change of d* over the three collections (random effects; body-wide value, for the three-region Harvard bank the mean over regions with the mean of their SEs, an upper bound), p < 0.05, below the change of both gene-set families in at least two collections.
+- H590.2: if not, is a loss of 0.15 excluded (95 %)?
+- Descriptive: own noise, offsets; Huntington's, Sjögren's (small). A failed gate is uninformative.
+**Code.** `paper/exploratory/A590_several_tissues/scripts/a590.py`.
