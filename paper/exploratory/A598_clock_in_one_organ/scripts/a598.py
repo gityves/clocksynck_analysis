@@ -48,6 +48,8 @@ def expression(x, kind, scale):
     if scale == "beads":
         x = x.loc[:, (x.median() >= 50) | x.columns.isin(C.CLOCK_GENES)]
         return C.Expression.from_log2(np.log2(x.clip(lower=16)), quantile=0)
+    if scale == "ln_ratio":                                                           # two-colour arrays (A602): natural log against a reference, no level
+        return C.Expression.from_log2(x / np.log(2), quantile=0)
     return M.build(x, kind)
 
 

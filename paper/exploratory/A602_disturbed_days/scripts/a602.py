@@ -17,7 +17,7 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from joblib import Parallel, delayed  # noqa: E402
 from scipy import stats  # noqa: E402
-from series602 import ARMS, SCALE  # noqa: E402
+from series602 import ARMS, MORE_598, SCALE  # noqa: E402
 
 import timed as T  # noqa: E402
 
@@ -36,7 +36,7 @@ def one(r, w, c):
     q = lambda v: tuple(np.quantile(v, [.025, .975]))                                  # noqa: E731
     two = lambda v, x: 2 * min((1 + np.sum(v <= x)) / (1 + len(v)), (1 + np.sum(v >= x)) / (1 + len(v)))          # noqa: E731
     sh = about(bc, ck)
-    o = {x: c[x] for x in ("study", "organ", "disturbance", "case", "control", "pool")} | dict(n_case=r["n"], n_control=w["n"], hours=r["hours"], snr_case=S.snr(r, "clock"), snr_control=S.snr(w, "clock"), clock_kept=abs(ck), clock_lo=q(abs(bc))[0], clock_hi=q(abs(bc))[1],
+    o = {x: c[x] for x in ("study", "organ", "disturbance", "role", "case", "control", "pool")} | dict(n_case=r["n"], n_control=w["n"], hours=r["hours"], snr_case=S.snr(r, "clock"), snr_control=S.snr(w, "clock"), clock_kept=abs(ck), clock_lo=q(abs(bc))[0], clock_hi=q(abs(bc))[1],
                                                                                           clock_moves_h=float(T.hours_of(ck)), moves_lo=q(sh)[0], moves_hi=q(sh)[1], p_kept=two(abs(bc), 1), p_moves=two(sh, 0))
     o["readable"] = min(o["snr_case"], o["snr_control"]) >= S.MIN_SNR
     draws = {}
@@ -71,6 +71,8 @@ def main():
     a = ap.parse_args()
     OUT.mkdir(exist_ok=True)
     P = S.layers()
+    more = [S.row(S.arms_of(c["bundle"], c["organ"], P, [c["case"], c["control"]], 650 + i), c) for i, c in enumerate(MORE_598)]
+    pd.DataFrame(more).to_csv(OUT / "more_598.csv", index=False)
     B = sorted({c["bundle"] for c in ARMS})
     organ = {c["bundle"]: c["organ"] for c in ARMS}
     need = {b: sorted({c[k] for c in ARMS if c["bundle"] == b for k in ("case", "control")}) for b in B}
@@ -93,10 +95,11 @@ def main():
     t = pd.DataFrame(t)
     t.to_csv(OUT / "tests.csv", index=False)
     pd.set_option("display.width", 250, "display.max_columns", 60, "display.max_rows", 200)
-    print(Q[["study", "organ", "disturbance", "case", "n_case", "hours", "snr_control", "snr_case", "clock_kept", "clock_lo", "clock_hi", "clock_moves_h", "moves_lo", "moves_hi", "readable", "pool"]].round(2).to_string(index=False))
+    print(Q[["study", "organ", "role", "case", "n_case", "hours", "snr_control", "snr_case", "clock_kept", "clock_lo", "clock_hi", "clock_moves_h", "moves_lo", "moves_hi", "readable", "pool"]].round(2).to_string(index=False))
     print(Q[["study", "organ", "case"] + [f"{v}_{x}" for v in S.LAYERS for x in ("kappa", "lo", "hi", "leaves_h", "leaves_lo", "leaves_hi", "moves_h") if f"{v}_{x}" in Q]].round(2).to_string(index=False))
     print(M.round(2).to_string(index=False))
     print(t.round(3).to_string(index=False))
+    print("three more series read as A598\n", pd.DataFrame(more).round(2).T.to_string())
 
 
 if __name__ == "__main__":
