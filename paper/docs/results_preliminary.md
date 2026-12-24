@@ -15734,3 +15734,55 @@ Known hours, mice, outputs learned in other mice. Share of the wild type's daily
 - n: organs x studies with own; with shared outputs. The epidermis was first left out of the pooled shared values by a missing organ label; corrected, tests unchanged.
 - Not read: Kumar muscle-only arms (clock too weak), one epidermis arm. Human programmes in these mice are mostly unreadable. Light and feeding are assumed in some records, Welz 2019 hours are relative, deleted exons were not checked.
 <!-- src: paper/exploratory/A598_clock_in_one_organ/output/{kept,cues,tests,posthoc_arms,posthoc_sum,posthoc_lone_clock,posthoc_conflict}.csv -->
+
+## Which diseases has the clock-output reading covered? (2026-12-24, descriptive table over A582, A591, A596 and A597; shared outputs, bulk tissue)
+Gain of the outputs on their own tissue's clock, disease / control [95 %]. **kept**: a halving is excluded in at least one reading and no estimate lies below 0.7; **loosened**: below 1 in both readings; **leans down**: below 1 in one of them; **undecided**: the rest.
+
+| organ | disease | cohorts (cases + controls) | as measured | cell mix removed | reading |
+|---|---|---|---|---|---|
+| skin | psoriasis | 13 (518 + 502) | 0.55 [0.44, 0.65] | 0.57 [0.47, 0.69] | loosened |
+| skin | atopic dermatitis | 6 (202 + 202) | 1.03 [0.75, 1.43] | 0.74 [0.59, 0.91] | leans down |
+| skin | hidradenitis | 5 (87 + 75) | 0.60 [0.31, 1.04] | 1.08 [0.62, 2.26] | undecided |
+| skin | scleroderma | 2 (161 + 77) | 1.37 [0.89, 2.33] | 1.39 [0.95, 2.24] | kept |
+| skin | other (lupus, rosacea, vitiligo, sarcoid, alopecia) | 5 (161 + 75) | not read | not read | undecided |
+| lung, airway | lung fibrosis | 9 (790 + 337) | 0.63 [0.47, 0.88] | 0.83 [0.67, 1.04] | leans down |
+| lung, airway | COPD | 6 (330 + 238) | 0.92 [0.66, 1.25] | 1.00 [0.71, 1.37] | kept |
+| lung, airway | pulmonary hypertension | 2 (76 + 38) | 0.65 [0.21, 1.31] | 0.58 [0.08, 2.43] | undecided |
+| lung, airway | asthma | 2 (482 + 282) | 1.11 [0.72, 1.71] | 0.31 [0.01, 0.72] | leans down |
+| lung, airway | COVID-19 | 2 (165 + 110) | 1.62 [0.40, 8.45] | 0.19 [-1.46, 3.10] | undecided |
+| lung, airway | nasal polyps | 2 (47 + 37) | 1.32 [0.77, 2.15] | 0.78 [0.21, 2.56] | kept |
+| heart, vessels | heart failure, cardiomyopathy | 9 (845 + 402) | 0.87 [0.73, 1.06] | 0.65 [0.53, 0.81] | leans down |
+| heart, vessels | atrial fibrillation | 2 (24 + 36) | 1.68 [0.63, 5.25] | 1.48 [0.66, 5.02] | kept |
+| heart, vessels | atherosclerosis | 2 (61 + 44) | 1.25 [0.57, 3.16] | not read | kept |
+| heart, vessels | aneurysm, dissection | 4 (115 + 64) | 2.11 [1.01, 6.86] | not read | kept |
+| liver | fatty liver, fibrosis, cirrhosis, hepatitis | 14 (805 + 495) | 1.27 [0.97, 1.84] | 1.05 [0.86, 1.34] | kept |
+| gut | inflammatory bowel disease | 15 (1318 + 535) | 1.16 [0.92, 1.46] | 1.17 [0.91, 1.57] | kept |
+| gut | oesophagitis, reflux, Barrett | 8 (111 + 91) | not read | 1.50 [0.84, 3.22] | kept |
+| gut | gastritis | 3 (51 + 25) | 0.95 [0.36, 2.75] | 1.20 [0.43, 3.21] | undecided |
+| metabolism | obesity, insulin resistance | 8 (280 + 352) | 1.23 [0.93, 1.62] | 1.15 [0.73, 1.78] | kept |
+| metabolism | type 2 diabetes | 7 (147 + 164) | 1.27 [0.62, 2.86] | 0.52 [0.18, 1.01] | undecided |
+| muscle | dystrophy, myositis, sarcopenia | 6 (312 + 137) | 1.18 [0.82, 1.90] | 0.76 [0.54, 1.05] | kept |
+| muscle | muscle in COPD | 2 (94 + 28) | 1.09 [0.38, 4.14] | 1.28 [0.72, 2.50] | kept |
+| muscle | cachexia | 2 (45 + 27) | 0.66 [0.15, 1.62] | 0.71 [0.37, 1.35] | undecided |
+| muscle | after intensive care | 1 (14 + 8) | not read | not read | undecided |
+| kidney | chronic kidney disease | 2 (107 + 43) | 2.12 [0.66, 4.62] | 0.90 [0.39, 2.09] | kept |
+| kidney | transplant rejection | 1 (343 + 274) | 1.23 [0.89, 1.70] | 0.85 [0.69, 1.06] | kept |
+| brain, nerve, eye | Alzheimer, Parkinson, Huntington | 3 (386 + 224) | 0.60 [0.05, 1.80] | 0.41 [-0.40, 1.46] | undecided |
+| brain, nerve, eye | motor neuron disease | 1 (155 + 41) | 0.98 [0.43, 2.27] | not read | undecided |
+| brain, nerve, eye | depression, bipolar, schizophrenia | 3 (132 + 82) | 1.12 [0.32, 3.81] | 0.77 [0.13, 1.76] | undecided |
+| brain, nerve, eye | macular degeneration | 1 (193 + 126) | 0.95 [0.69, 1.26] | not read | kept |
+| joint, gland, mouth | rheumatoid arthritis | 1 (152 + 28) | 0.21 [0.11, 0.41] | 0.91 [0.45, 3.77] | leans down |
+| joint, gland, mouth | osteoarthritis | 1 (33 + 33) | not read | not read | undecided |
+| joint, gland, mouth | Sjögren, other autoimmune | 1 (37 + 20) | not read | 1.39 [0.44, 3.16] | undecided |
+| joint, gland, mouth | thyroid eye disease | 1 (22 + 21) | 1.40 [0.80, 2.96] | not read | kept |
+| joint, gland, mouth | periodontitis | 1 (69 + 69) | 1.14 [0.71, 1.65] | 1.32 [0.93, 2.08] | kept |
+| reproduction | endometriosis | 2 (151 + 99) | 1.17 [0.88, 1.61] | 1.40 [0.49, 4.35] | kept |
+| reproduction | fibroids | 1 (27 + 27) | 2.17 [0.92, 9.89] | not read | kept |
+| reproduction | pre-eclampsia (placenta) | 1 (80 + 77) | not read | not read | undecided |
+| reproduction | prostate hyperplasia | 1 (16 + 22) | 0.79 [-0.43, 4.49] | 0.51 [-0.18, 1.37] | undecided |
+
+- 40 classes: 19 kept, 1 loosened (psoriasis), 5 lean down, 15 undecided. With so many classes one or two of the leaning ones are expected by chance. The loss in heart failure, asthma and atopic dermatitis appears only with the cell mix removed, that in lung fibrosis and rheumatoid arthritis only without.
+- Tumours: read in A586 (22 cohorts): the link of outputs and clock is kept.
+- The other axis, organs against each other within a person, was read before (paper, Figure 5: conditions of GTEx donors, lesions against own tissue).
+- **Not covered, no usable open bulk cohort found:** multiple sclerosis and epilepsy tissue, polycystic ovary, aortic valve, infected solid tissue apart from airway swabs and COVID lung, cystic fibrosis, acne, contact dermatitis, pancreatitis, autoimmune thyroid disease. Undecided for lack of persons: brain diseases, pulmonary hypertension, cachexia, osteoarthritis, placenta, prostate.
+<!-- src: paper/exploratory/A597_own_outputs/output/coverage.csv (scripts/coverage.py) -->
