@@ -15554,7 +15554,7 @@ Variance of the clock between persons, cases / controls:
 |---|---|---|
 | muscle, learned in other living men | 7.5 h [5.9, 8.9], gain 0.62 [0.40, 0.90], p 0.001, companions 0.005 | 8.3 h [5.1, 9.6] |
 | muscle, learned in GTEx | 7.9 h [5.6, 10.5], gain 0.42 [0.16, 0.72], p 0.001, companions 0.005 | 7.3 h [4.8, 8.9] |
-| shared between organs | 2.7 h [-2.9, 7.2], p 0.16 | 2.2 h [-5.5, 4.4] |
+| shared between organs | 2.7 h [-2.9, 7.2], p 0.16 | 2.1 h [-5.5, 4.4] |
 
 - POST HOC, hours known: the muscle's own outputs move 6.1 h [2.6, 14.6] (living) and 5.1 h [1.3, 13.4] (GTEx) further than the shared ones: the shared programme is the part tied to the clock.
 - **Consequence for A582.** Its primary (shared outputs) would not show a break of the night-work kind; the tissue's own outputs would. There, over 16 contrasts: shift -0.1 h [-1.0, 0.8], gain 0.88 [0.64, 1.21]; 13 of the 17 readable contrasts (9 of 10 classes) exclude a shift of 5.6 h or more. Disease does not do what night work does.
@@ -15839,8 +15839,8 @@ Disturbed against undisturbed arm of the same study, known hours, outputs learne
 | skin (samples) | clock kept | clock moves, h (+: ahead) | shared outputs / clock | own outputs / clock |
 |---|---|---|---|---|
 | imiquimod, one day (8 + 8 pools of mice) | 0.82 [0.56, 1.18] | 0.3 [-1.4, 2.0] | 0.93 [0.34, 2.04] (H604.1) | not readable |
-| epidermis, 80-90 weeks old (24 + 24) | 0.96 [0.86, 1.08] | -0.3 [-0.7, 0.2] | 0.78 [0.65, 0.93] | 0.84 [0.64, 1.10] |
-| epidermis without collagen XIV, 47 weeks (24 + 24) | 1.03 [0.90, 1.17] | 0.0 [-0.5, 0.5] | 0.91 [0.75, 1.12] | 0.98 [0.83, 1.16] |
+| epidermis, 80-90 weeks old (24 + 24) | 0.96 [0.86, 1.08] | -0.3 [-0.7, 0.2] | 0.78 [0.64, 0.93] | 0.84 [0.64, 1.10] |
+| epidermis without collagen XIV, 47 weeks (24 + 24) | 1.03 [0.90, 1.17] | 0.0 [-0.5, 0.5] | 0.91 [0.74, 1.12] | 0.98 [0.83, 1.16] |
 | pooled | | | **0.84 [0.73, 0.96]** (H604.2) | 0.94 [0.81, 1.08] (2 series) |
 
 - **The registered meaning of H604.2 ("the loosening of inflamed skin holds with hours known") is not used.** The rule passes, but the pool rests on the aged epidermis: without it 0.91 [0.75, 1.11] (post hoc). The three series are not one condition, and all mouse diseases together already give 0.91 [0.86, 0.96] (A592).
