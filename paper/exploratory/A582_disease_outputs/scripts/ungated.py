@@ -7,8 +7,8 @@ variances are summed over cohorts before dividing, each arm on its own; only the
 
     gain(arm) = sum_c w_c Re E_arm[y x*] / sum_c w_c S_x,arm      w: harmonic group size over the cohort's clock variance
 
-    python ungated.py score [--jobs 10]     # ../output/ungated_terms{,_axes10}.pkl
-    python ungated.py pool                  # ../output/{ungated,ungated_classes}.csv
+    python ungated.py score [--cohorts disease|cancer|new] [--jobs 10]     # ../output/ungated_terms{,_axes10}[_cancer|_new].pkl
+    python ungated.py pool  [--cohorts ...]                                 # ../output/{ungated,ungated_classes}[_cancer|_new].csv
 """
 import argparse
 import pickle
@@ -29,7 +29,8 @@ from clocksync.config import limit_threads  # noqa: E402
 from clocksync.waveform import HOURS  # noqa: E402
 from common import clock_outputs as C  # noqa: E402
 
-SETS = [(k, *A.SETS[k]) for k in ("first", "second", "third", "fibrosis")]
+SETS = [(k, *A.SETS[k]) for k in ("first", "second", "third", "fibrosis")]                  # disease
+GROUPS = {"disease": SETS, "cancer": [(k, *A.SETS[k]) for k in ("cancer", "cancer2")]}
 N_SETS, N, SEED = 200, 1000, 5823
 _T: list = []
 
@@ -97,32 +98,37 @@ def pooled(R):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=("score", "pool"))
+    ap.add_argument("--cohorts", default="disease", choices=("disease", "cancer", "new"))
     ap.add_argument("--jobs", type=int, default=10)
     a = ap.parse_args()
+    if a.cohorts == "new":                                                            # A597: one contrast per bundle c97_*
+        GROUPS["new"] = [("new", K.new_cohorts(ROOT), 1300)]
+    tag = "" if a.cohorts == "disease" else f"_{a.cohorts}"
     if a.stage == "score":
         A._P.update(A.programmes())
         for axes in (0, 10):
-            _T[:] = [(s, c, p, axes) for s, L, _ in SETS for c in L for p in ("shared", "tissue")]
+            _T[:] = [(s, c, p, axes) for s, L, _ in GROUPS[a.cohorts] for c in L for p in ("shared", "tissue")]
             with Pool(a.jobs) as pl:
                 R = [r for r in pl.map(terms, range(len(_T)), chunksize=1) if r]
-            pickle.dump(R, open(A.OUT / f"ungated_terms{'_axes10' if axes else ''}.pkl", "wb"))
+            pickle.dump(R, open(A.OUT / f"ungated_terms{'_axes10' if axes else ''}{tag}.pkl", "wb"))
             A.log("axes", axes, len(R), "readings")
     rows, cls = [], []
     for axes in (0, 10):
-        T = pickle.load(open(A.OUT / f"ungated_terms{'_axes10' if axes else ''}.pkl", "rb"))
+        T = pickle.load(open(A.OUT / f"ungated_terms{'_axes10' if axes else ''}{tag}.pkl", "rb"))
         for prog in ("shared", "tissue"):
             ok = [r for r in T if r["programme"] == prog and r["pool"] and min(r["rel"]) >= A.MIN_REL]
             skin, fib = lambda r: r["cls"] == "skin", lambda r: r["cls"] == "lung fibrosis"                  # noqa: E731
             for label, f in (("all cohorts", lambda r: True), ("without psoriasis, atopic dermatitis, lung fibrosis", lambda r: not skin(r) and not fib(r)), ("same source, separate persons", lambda r: r["source"] == "same" and r["design"] == "groups"),
-                             ("psoriasis, atopic dermatitis", skin), ("lung fibrosis, all", fib), ("lung fibrosis, new series", lambda r: fib(r) and r["set"] == "fibrosis")):
+                             ("psoriasis, atopic dermatitis", skin), ("lung fibrosis, all", fib), ("lung fibrosis, new series", lambda r: fib(r) and r["set"] == "fibrosis"), ("TCGA", lambda r: r["set"] == "cancer"), ("CPTAC", lambda r: r["set"] == "cancer2"),
+                             ("controls from donors", lambda r: r["source"] == "differs"), ("lesion against own tissue", lambda r: r["design"] == "pairs")):
                 q = [r for r in ok if f(r)]
                 if q:
                     rows.append(dict(reading="cell mix removed" if axes else "as measured", programme=prog, set=label, classes=len({r["cls"] for r in q}), **pooled(q)))
             for k in sorted({r["cls"] for r in ok}):
                 cls.append(dict(reading="cell mix removed" if axes else "as measured", programme=prog, cls=k, **pooled([r for r in ok if r["cls"] == k])))
     R, S = pd.DataFrame(rows), pd.DataFrame(cls)
-    R.to_csv(A.OUT / "ungated.csv", index=False)
-    S.to_csv(A.OUT / "ungated_classes.csv", index=False)
+    R.to_csv(A.OUT / f"ungated{tag}.csv", index=False)
+    S.to_csv(A.OUT / f"ungated_classes{tag}.csv", index=False)
     pd.set_option("display.width", 300, "display.max_columns", 60, "display.max_rows", 200, "display.max_colwidth", 52)
     show = ["reading", "programme", "set", "classes", "cohorts", "n_case", "n_control", "gain_control", "control_lo", "control_companion_q95", "gain_case", "case_lo", "case_companion_q95", "ratio", "ratio_lo", "ratio_hi", "difference", "diff_lo", "diff_hi", "p", "p_companion", "shift_h"]
     print(R[show].round(3).to_string(index=False))

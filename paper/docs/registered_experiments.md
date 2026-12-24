@@ -19536,3 +19536,13 @@ Tissues read: R_T beyond companions (p <= 0.05), 0.1 <= kappa_T <= 0.9. Pooled L
 Expected power for H597.1 with about 40 cohorts: over 0.9 for a ratio of 0.68, 0.7 for 0.80.
 **Limits.** No hours. A lower gain can also come from cells that carry a gene without its rhythm (dilution); the reading by stable genes addresses it only in part.
 **Code.** `paper/exploratory/A597_own_outputs/scripts/`, `A582_disease_outputs/scripts/{ungated,identity}.py`.
+
+## A595 (2026-12-24, user: "why do these very stable oscillators exist if they are not plugged to most rhythmic outputs"; one run; **NOT BLIND**: the gene scores as a whole (A581: heart 0.15, lung 0.28, kidney -0.14; mean scores of the other experiments, printed when the inputs were checked: night shift -0.19, dish -0.03 to 0.04); **BLIND**: every relation of the scores to what binds the genes): when the clock and the body's cues disagree, or the cues are gone, do the genes that the clock binds stay with it?
+**Data.** Score s per daily gene (+1 stays with the local clock, 0 lost, -1 goes with the other drive). Mice with inverted meals: heart 5,320 genes, kidney 6,445, lung 1,002 (A581). Men after a 12 h shift of behaviour, muscle (GSE106800; expected difference from other living men). Cells in a dish against living tissue (A594): myotubes (7 and 2 donors), fibroblasts. Clock-like and responsive genes left out. Binding at the start site (within 1 kb): ChIP-Atlas, mouse, 162 factors.
+**Reading** (`scripts/a595.py`). For each factor: s of the tenth of the daily genes it binds most, against the other daily genes, at equal amplitude, level and promoter occupancy (weighted regression). Yardstick: all factors that are not clock factors (about 150). Sensitivity: peak hour held equal.
+- H595.1 (primary): genes bound by BMAL1 and CLOCK stay more in mice (three organs pooled): difference > 0 (one-sided p < 0.05) and above 95 % of the other factors.
+- H595.2: genes bound by REV-ERB alpha and beta: same rule.
+- H595.3: genes bound by factors that carry the body's cues (glucocorticoid receptor, CREB1, CRTC2, SRF, HSF1, FOXO1, PPAR alpha, SREBP1, ATF4) go with the cues: difference < 0, Holm over nine, and in the lowest fifth of the factors.
+- H595.4: people: H595.1 pooled over night shift, myotubes and fibroblasts.
+**Limits.** Binding from other mice and many tissues, mostly liver. A tenth of the genes is a convention.
+**Code.** `paper/exploratory/A595_clock_targets/scripts/{fetch_targets.sh,a595.py}`.
