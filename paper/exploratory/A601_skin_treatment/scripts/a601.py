@@ -107,6 +107,49 @@ def score(jobs):
     print(E[E.what == "shared outputs"].round(2).to_string(index=False))
 
 
+def uninvolved(jobs):
+    """Descriptive: the same patients' lesion before and after treatment, both against their uninvolved skin at baseline."""
+    A._P.update(A.programmes())
+    out = left_out()
+    known = {"tx_skin_gse117468": ("week 12", "~placebo"), "tx_skin_gse201827": ("week 12", "secukinumab"), "tx_skin_gse252029": ("week 24", None), "tx_skin_gse268958": ("week 12", None), "tx_skin_gse53552": ("day 43", "~placebo"), "tx_skin_gse85034": ("week 16", None)}
+    L = []
+    for b, cls, drug, is_after in [*[(b, "psoriasis", d, (lambda m, t=t: (m.timepoint == t).to_numpy())) for b, (t, d) in known.items()],
+                                   *[(c["bundle"], c["cls"], R.WORKS[c["cls"]], (lambda m, w=c["visit"]: np.isclose(pd.to_numeric(m.week, errors="coerce"), w))) for c in R.trials()[0] if c["late"] and c["kind"] == "drug" and c["bundle"] not in out]]:
+        m = R.meta(b)
+        a = np.ones(len(m), bool) if drug is None else m.treatment.astype(str).str.contains(drug.lstrip("~").replace("(", "(?:"), case=False, regex=True).to_numpy() ^ drug.startswith("~")
+        base = m.timepoint.isin(["baseline", "m0"]).to_numpy()
+        sick, own = (m.tissue == "skin lesional").to_numpy(), (m.tissue == "skin uninvolved").to_numpy()
+        k = [set(m.person[v]) for v in (a & sick & base, a & sick & is_after(m), a & own & base)]
+        who = set.intersection(*k)
+        if len(who) < R.MIN_PERSONS:
+            print(b, "no", [len(v) for v in k])
+            continue
+        g = lambda f: (lambda m, f=f, who=who: (m.person.isin(who) & f(m)).to_numpy())          # noqa: E731
+        ctrl = g(lambda m: (m.tissue == "skin uninvolved") & m.timepoint.isin(["baseline", "m0"]))
+        for when, f in (("before", lambda m: (m.tissue == "skin lesional") & m.timepoint.isin(["baseline", "m0"])), ("after", lambda m, h=is_after: (m.tissue == "skin lesional") & h(m))):
+            L.append(K.TX(f"{b} {when}", cls, b, dict(case=g(f), control=ctrl), when, gtex=K.SKIN))
+    rows = []
+    for axes, reading in ((10, "cell mix removed"), (0, "as measured")):
+        U._T[:] = [("a601", c, p, axes) for c in L for p in ("shared", "tissue")]
+        with Pool(jobs) as pl:
+            T = [r for r in pl.map(U.terms, range(len(U._T)), chunksize=1) if r]
+        for prog, what in (("shared", "shared outputs"), ("tissue", "skin's own outputs")):
+            ok = {}
+            for r in T:
+                if r["programme"] == prog and min(r["rel"]) >= A.MIN_REL:
+                    ok.setdefault(r["name"].split()[0], {})[r["kind"]] = r
+            for cls in ("psoriasis", "atopic dermatitis"):
+                both = [v for v in ok.values() if len(v) == 2 and v["before"]["cls"] == cls]
+                for when in ("before", "after"):
+                    if both:
+                        P = U.pooled([v[when] for v in both])
+                        rows.append(dict(reading=reading, what=what, cls=cls, lesion=when, trials=P["cohorts"], patients=P["n_case"], uninvolved=P["gain_control"], lesion_gain=P["gain_case"], ratio=P["ratio"], lo=P["ratio_lo"], hi=P["ratio_hi"]))
+    Q = pd.DataFrame(rows)
+    Q.to_csv(OUT / "uninvolved.csv", index=False)
+    pd.set_option("display.width", 220)
+    print(Q.round(3).to_string(index=False))
+
+
 def delay():
     """Lesion against uninvolved skin of the same visit, before and after, estimator of A347 (pooled angle of the noise-corrected correlation)."""
     import a347 as G
@@ -162,9 +205,9 @@ def delay():
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=("same", "score", "delay"))
+    ap.add_argument("stage", choices=("same", "score", "uninvolved", "delay"))
     ap.add_argument("--jobs", type=int, default=10)
     a = ap.parse_args()
     warnings.filterwarnings("ignore")
     OUT.mkdir(exist_ok=True)
-    {"same": same, "score": lambda: score(a.jobs), "delay": delay}[a.stage]()
+    {"same": same, "score": lambda: score(a.jobs), "uninvolved": lambda: uninvolved(a.jobs), "delay": delay}[a.stage]()
