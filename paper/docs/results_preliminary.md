@@ -15608,3 +15608,58 @@ Known hours; 22 disease contrasts in 15 studies: high-fat diet (3 series), fatty
 - Sjogren's, clocks of labial and parotid gland of one person: agreement 0.82 [0.69, 0.90] in patients, 0.88 [0.81, 0.94] in controls, p 0.39; matched genes 0.67 and 0.58 (95th percentile).
 - Code: the compass crashed when the unmatched comparison had an arm without a gate; fixed in `clocksync/compass/compare.py` before any value was seen.
 <!-- src: paper/exploratory/A590_several_tissues/output/ad_harvard/details/comparison.csv, output/power/*/details/summary_full.txt, output/sjogren_pair.csv -->
+
+## A594 (scored 2026-12-24; registration 38f1f9e6): cells in a dish keep a clock as large as in the body, but only a tenth of their tissue's own daily outputs (H594.1 passes); of the outputs shared between organs they keep 40 %
+Daily amplitude in the dish over the living tissue; kappa = outputs left / clock left.
+
+| cells against tissue | clock left | own daily outputs: kappa | shared outputs: kappa |
+|---|---|---|---|
+| myotubes, 7 donors, against muscle | 1.26 [0.65, 1.89] | 0.09 [0.06, 0.15] | 0.37 [0.28, 0.59] |
+| myotubes, 2 donors, against muscle | 1.55 [1.27, 1.90] | 0.07 [0.04, 0.12] | 0.37 [0.24, 0.57] |
+| fibroblasts, 6 donors, against dermis | 1.41 [1.03, 1.92] | 0.04 [0.01, 0.15] | 0.51 [0.15, 0.98] |
+| hepatocytes, 1 donor, against the same cells in living mice | 0.37 [0.27, 0.51] | 0.59 [0.28, 1.07] (GTEx liver genes) | 0.47 [0.14, 1.09] |
+| pooled | | **0.13 [0.03, 0.63], p(below one half) 0.047** | 0.40 [0.28, 0.57] |
+
+- H594.1 passes narrowly: muscle and skin agree (0.07 [0.05, 0.12] without the liver), the liver does not (heterogeneity p < 0.001). With the GTEx genes of each tissue: 0.24 [0.08, 0.70], p 0.09.
+- H594.2: what is left is above matched genes in myotubes and hepatocytes (p 0.002), not in fibroblasts (p 0.25). The dishes express 70 to 99 % of the tissue's daily genes: absence of the genes is not the reason.
+- H594.3 mixed: left at its place in one of three readable series; 2.5 h late [-3.5, -1.5] in the other myotubes, 3.2 h late [-5.9, -0.5] in hepatocytes.
+- H594.4: CLOCK knock-down in myotubes: clock kept 0.68 [0.56, 0.81], shared outputs 0.68; kappa 1.00 [0.64, 1.47]: they fall together. Own outputs not decided (1.19 [0.55, 2.31]). The BMAL1 knock-down did not lower the clock (1.15 [0.83, 1.58], 4 hours only).
+- **Reading: a cell's clock by itself moves the shared layer and little of what is daily in its tissue; the rest needs the body.** Limits: serum, forskolin or dexamethasone started the cells; own outputs were chosen for a clear rhythm in the body, the shared ones were not.
+<!-- src: paper/exploratory/A594_cells_and_body/output/{pairs,pooled,knockdown}.csv -->
+
+## A595 (scored 2026-12-24; registration 39537860): genes bound by the clock do not stay with it more than others under inverted meals or in a dish (H595.1-H595.4 fail); the binding data come mostly from liver, and there they do
+- H595.1, H595.2, mice (heart, kidney, lung pooled): genes bound by BMAL1 and CLOCK +0.02 (SE 0.02), 40 % of the other factors do at least as well; REV-ERB +0.02 (0.02), 36 %.
+- H595.3: no cue factor's genes go with the meal (CREB1 -0.04, SE 0.02, the lowest).
+- H595.4, people: BMAL1 and CLOCK -0.04 (0.01), the wrong side. Reason open.
+- **Descriptive, the liver, where most binding was measured:** genes bound by REV-ERB alpha, BMAL1 and CLOCK rank 1, 2 and 3 of 162 factors in moving with the liver clock (+0.20, +0.19, +0.19; SE 0.03). The liver clock itself goes with the meals there (11.5 h), so this shows that the reading finds clock targets, not that they resist meals.
+- Binding in one organ does not tell what the clock holds in another. The question needs binding from heart, kidney or muscle.
+<!-- src: paper/exploratory/A595_clock_targets/output/{tests,factors}.csv -->
+
+## A596 (scored 2026-12-24; registration e1bfa209): lung fibrosis, eleven new series: the weaker link of the shared outputs is not replicated by the registered rule (H596.1, H596.2 fail), the estimate points the same way
+- Shared outputs, disease / control, first group (4 of 6 series readable): 0.67 [0.34, 1.36], p 0.13, below the companions (p 0.035). With cell mix removed (5 of 6): 0.83 [0.58, 1.19], p 0.16.
+- All eleven (H596.3): 0.68 [0.41, 1.12], p 0.065; cell mix removed 0.80 [0.60, 1.05], p 0.055.
+- The lung's own outputs lie below 1 in all eleven series (0.02 to 0.90), but only four pass the readability gate: see the next entry.
+<!-- src: paper/exploratory/A596_lung_fibrosis/output/pooled.csv; paper/exploratory/A582_disease_outputs/output/contrasts_fibrosis{,_axes10}.csv -->
+
+## A582, third follow-up (2026-12-24, POST HOC, declared 499ae35b before the run): without a readability gate, the shared outputs keep their clock in disease, a tissue's own outputs lose a third of their link
+**Why.** A cohort was readable only if its outputs followed the clock over both arms. Cases outnumber controls, so a disease that cuts the link would have removed its own cohorts. Here numerators and clock variances are summed over cohorts, arm by arm; only the clock has to be read.
+
+| gain, disease / control | cohorts (cases + controls) | shared outputs | tissue's own outputs |
+|---|---|---|---|
+| all | 82 (6,405 + 4,189); own 51 (3,227 + 2,300) | 0.95 [0.86, 1.04] | **0.68 [0.58, 0.80]**, p 0.001 |
+| without psoriasis, atopic dermatitis, lung fibrosis | 65; 34 | 1.03 [0.92, 1.14] | 0.80 [0.67, 0.95], p 0.010 |
+| controls collected like the cases, separate persons | 43; 19 | 1.06 [0.92, 1.21] | 0.68 [0.52, 0.88], p 0.005 |
+| psoriasis, atopic dermatitis | 10 | 0.70 [0.57, 0.84] | 0.72 [0.28, 1.86] |
+| lung fibrosis | 7 | 0.63 [0.47, 0.88] | 0.34 [0.22, 0.50] |
+| all, cell mix removed | 87; 55 | 0.84 [0.74, 0.95], p 0.002 | 0.71 [0.60, 0.83], p 0.001 |
+| controls collected like the cases, separate persons, cell mix removed | 44; 20 | 0.82 [0.68, 0.98] | 0.84 [0.64, 1.08] |
+
+- **The headline of A582 stands for the shared outputs** (declared rule: revised if the whole interval lies below 0.8). It does not extend to the tissues' own outputs.
+- Outputs follow the clock in both groups, far beyond matched genes: shared 0.53 (controls) and 0.50 (cases) against 0.05; own 0.30 and 0.20 against 0.04.
+- **Lost identity is part of it, not all.** Genes whose level falls in the disease lose most (0.44 [0.28, 0.65]); genes of stable level still lose (0.70 [0.59, 0.82]; cell mix removed 0.79 [0.68, 0.93]).
+- By disease class the own outputs fall clearly in lung fibrosis and heart failure (0.66 [0.50, 0.90]).
+- **Tumours do not show it** (TCGA and CPTAC, tumour against adjacent tissue, 11 cohorts, 749 pairs): own outputs 0.90 [0.58, 1.25], shared 2.07 [1.68, 2.56] as measured and 0.97 [0.76, 1.20] with cell mix removed.
+- Neither do mice with a disease at known hours (A592: 0.95 [0.89, 1.01]).
+- Calibration: with exchanged labels the pooled log ratio has mean 0 and 1.05 to 1.08 times the SD of the bootstrap.
+- Confirmation on new cohorts: A597.
+<!-- src: paper/exploratory/A582_disease_outputs/output/{ungated,ungated_classes,identity,ungated_cancer}.csv -->
