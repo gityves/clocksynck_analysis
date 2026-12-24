@@ -19559,3 +19559,7 @@ Expected power for H597.1 with about 40 cohorts: over 0.9 for a ratio of 0.68, 0
 - Descriptive: fraction kept by each programme in each arm; the clock genes that do not need BMAL1.
 **Limits.** Programmes from one study of mice; the knocked-out gene also has roles outside the clock; three animals per hour in most series.
 **Code.** `paper/exploratory/A598_clock_in_one_organ/scripts/{build.py,a598.py}`.
+
+### A597, addition before scoring (2026-12-24)
+- Cohorts that hold samples of a cohort already read (`shared_samples.py`: correlation of centred profiles above 0.85; duplicates read 0.88-1.00, all others <= 0.82) are left out: GSE106992 (= GSE30999), GSE87466 (in GSE92415), GSE224783 (7 samples in GSE121212), GSE113439 (4 in GSE110147), and any found among the bundles still to come.
+- **A585, follow-up (POST HOC, declared before the run):** the same ungated reading on the treatment cohorts, after against before. If the loss of a tissue's own outputs is a consequence of the disease, drugs that work raise it (ratio > 1); weak drugs and placebo as comparison. The psoriasis and atopic dermatitis cohorts overlap with the disease cohorts at baseline.

@@ -316,14 +316,24 @@ def select(meta, c):
     return m, m.is_case.to_numpy(bool), m.stratum.to_numpy()
 
 
-def new_cohorts(root, prefix="c97_"):
-    """A597: one contrast per bundle `c97_*`, read from its bundle.json; case against control, or the same person's two samples (pairs)."""
+SAME_PERSONS = 0.85      # A597: samples of two cohorts that correlate more than this are one sample (shared_samples.py; read: 0.88-1.00, else <= 0.82)
+
+
+def new_cohorts(root, prefix="c97_", shared=None):
+    """A597: one contrast per bundle `c97_*`, read from its bundle.json; case against control, or the same person's two samples (pairs).
+    `shared`: table of shared_samples.py; a new cohort that holds samples of an earlier one is left out."""
     import json
+
+    import pandas as pd
+
+    if shared is not None:
+        t = pd.read_csv(shared)
+        shared = set(t.b[(t.top > SAME_PERSONS) & t.b.str.startswith(prefix)])
 
     out = []
     for f in sorted(root.glob(f"{prefix}*/bundle.json")):
         b = json.loads(f.read_text())
-        if b.get("cls") and (f.parent / "expr.parquet").exists():
+        if b.get("cls") and (f.parent / "expr.parquet").exists() and f.parent.name not in (shared or ()):
             acc = str(b.get("acc", f.parent.name.split("_")[-1])).upper()
             out.append(C(f"{b['cls']} ({acc})", b["cls"], f.parent.name, ALL, design=b["design"], gtex=b["gtex"], source=b["source"], strata="batch" if b.get("strata") else None))
     return out

@@ -7,8 +7,8 @@ variances are summed over cohorts before dividing, each arm on its own; only the
 
     gain(arm) = sum_c w_c Re E_arm[y x*] / sum_c w_c S_x,arm      w: harmonic group size over the cohort's clock variance
 
-    python ungated.py score [--cohorts disease|cancer|new] [--jobs 10]     # ../output/ungated_terms{,_axes10}[_cancer|_new].pkl
-    python ungated.py pool  [--cohorts ...]                                 # ../output/{ungated,ungated_classes}[_cancer|_new].csv
+    python ungated.py score [--cohorts disease|cancer|treatment|new] [--jobs 10]     # ../output/ungated_terms{,_axes10}[_<cohorts>].pkl
+    python ungated.py pool  [--cohorts ...]                                 # ../output/{ungated,ungated_classes}[_<cohorts>].csv
 """
 import argparse
 import pickle
@@ -30,7 +30,7 @@ from clocksync.waveform import HOURS  # noqa: E402
 from common import clock_outputs as C  # noqa: E402
 
 SETS = [(k, *A.SETS[k]) for k in ("first", "second", "third", "fibrosis")]                  # disease
-GROUPS = {"disease": SETS, "cancer": [(k, *A.SETS[k]) for k in ("cancer", "cancer2")]}
+GROUPS = {"disease": SETS, "cancer": [(k, *A.SETS[k]) for k in ("cancer", "cancer2")], "treatment": [("treatment", *A.SETS["treatment"])]}
 N_SETS, N, SEED = 200, 1000, 5823
 _T: list = []
 
@@ -73,7 +73,7 @@ def terms(i):
     obs = [mean(a[None]) for a in arms]
     boot, null = [mean(a * W, [0]) for a in arms], [mean(1.0 * v, [0]) for v in (P, ~P)]
     x2 = [float((a * np.abs(S.x) ** 2).sum() / a.sum()) for a in arms]
-    return dict(set=s, name=c["name"], cls=c["cls"], programme=prog, axes=axes, design=c["design"], source=c["source"], pool=c["pool"], n_case=int(case.sum()), n_control=int((~case).sum()),
+    return dict(set=s, name=c["name"], cls=c["cls"], programme=prog, axes=axes, design=c["design"], source=c["source"], pool=c["pool"], kind=c.get("kind", ""), n_case=int(case.sum()), n_control=int((~case).sum()),
                 rel=[float(o[1][0] / v) for o, v in zip(obs, x2)], p=np.array([o[0][0] for o in obs]), s=np.array([o[1][0] for o in obs]),
                 p_boot=np.array([b[0][:, 0] for b in boot]), s_boot=np.array([b[1] for b in boot]), p_null=np.array([b[0][:, 0] for b in null]), s_null=np.array([b[1] for b in null]))
 
@@ -98,11 +98,11 @@ def pooled(R):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=("score", "pool"))
-    ap.add_argument("--cohorts", default="disease", choices=("disease", "cancer", "new"))
+    ap.add_argument("--cohorts", default="disease", choices=("disease", "cancer", "treatment", "new"))
     ap.add_argument("--jobs", type=int, default=10)
     a = ap.parse_args()
     if a.cohorts == "new":                                                            # A597: one contrast per bundle c97_*
-        GROUPS["new"] = [("new", K.new_cohorts(ROOT), 1300)]
+        GROUPS["new"] = [("new", K.new_cohorts(ROOT, shared=HERE.parents[2] / "A597_own_outputs/output/shared_samples.csv"), 1300)]
     tag = "" if a.cohorts == "disease" else f"_{a.cohorts}"
     if a.stage == "score":
         A._P.update(A.programmes())
@@ -118,9 +118,13 @@ def main():
         for prog in ("shared", "tissue"):
             ok = [r for r in T if r["programme"] == prog and r["pool"] and min(r["rel"]) >= A.MIN_REL]
             skin, fib = lambda r: r["cls"] == "skin", lambda r: r["cls"] == "lung fibrosis"                  # noqa: E731
+            for r in ok:
+                r.setdefault("kind", "")
             for label, f in (("all cohorts", lambda r: True), ("without psoriasis, atopic dermatitis, lung fibrosis", lambda r: not skin(r) and not fib(r)), ("same source, separate persons", lambda r: r["source"] == "same" and r["design"] == "groups"),
                              ("psoriasis, atopic dermatitis", skin), ("lung fibrosis, all", fib), ("lung fibrosis, new series", lambda r: fib(r) and r["set"] == "fibrosis"), ("TCGA", lambda r: r["set"] == "cancer"), ("CPTAC", lambda r: r["set"] == "cancer2"),
-                             ("controls from donors", lambda r: r["source"] == "differs"), ("lesion against own tissue", lambda r: r["design"] == "pairs")):
+                             ("controls from donors", lambda r: r["source"] == "differs"), ("lesion against own tissue", lambda r: r["design"] == "pairs" and not r["kind"]), ("drugs that work, after / before", lambda r: r["kind"] == "drug"),
+                             ("  skin", lambda r: r["kind"] == "drug" and r["cls"] in ("psoriasis", "atopic dermatitis")), ("  gut", lambda r: r["kind"] == "drug" and r["cls"] == "gut"), ("  obesity", lambda r: r["kind"] == "drug" and r["cls"] == "obesity"),
+                             ("weak drugs and placebo, after / before", lambda r: r["kind"] in ("weak", "placebo"))):
                 q = [r for r in ok if f(r)]
                 if q:
                     rows.append(dict(reading="cell mix removed" if axes else "as measured", programme=prog, set=label, classes=len({r["cls"] for r in q}), **pooled(q)))
