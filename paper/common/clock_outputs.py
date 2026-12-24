@@ -121,6 +121,18 @@ def rhythmic_programme(X: Expression, hours, n_genes: int = 100, q: float = 0.05
     return Waveform(tuple(np.array(use)[top]), c.amp.to_numpy()[top], c.hour.to_numpy()[top] * W24, name=name)
 
 
+def shared_programme(min_tissues: int = 3, min_r: float = 0.8) -> Waveform:
+    """The pan-tissue programme of A488: genes rhythmic in >= 3 of 12 GTEx tissues (A100, sudden deaths) that peak at the same time
+    in them, outside the clock-like and responsive genes; median amplitude, circular mean peak time."""
+    from common.paths import PAPER
+    t = pd.read_csv(PAPER / "results/figure_3/output/gtex_cues/a100_rhythmic_pairs.csv.gz")
+    t = t[~t.gene.isin(set(CLOCK_LIKE) | set(RESPONSIVE_GENES) | set(CLOCK_GENES))]
+    t = t.assign(e=np.exp(1j * t.acro_h.to_numpy() * W24))
+    g = t.groupby("gene").agg(tissues=("tissue", "nunique"), amp=("amp_fast", "median"), z=("e", lambda x: np.mean(x)))
+    g = g[(g.tissues >= min_tissues) & (np.abs(g.z) >= min_r)]
+    return Waveform(tuple(g.index), g.amp.to_numpy(float), np.angle(g.z.to_numpy()), name="shared")
+
+
 def restrict(w: Waveform, genes) -> Waveform:
     """The waveform on the genes that are measured."""
     here = [i for i, g in enumerate(w.genes) if g in genes]
@@ -199,10 +211,14 @@ def scores(X: Expression, clock: Waveform, programmes: list[Waveform], labels) -
 # ---- readings --------------------------------------------------------------------------------------------------------------------
 
 
+MIN_REL = 0.1    # floor of the clock's reliability in a gain (relabelled and resampled groups only: read groups are gated higher)
+
+
 def _moments(S: Scores, W: np.ndarray) -> dict:
-    """Weighted means over samples (rows of W sum to 1): b, r (one column per programme) and rel of the clock."""
+    """Weighted means over samples (rows of W sum to 1): slope b, alignment r, gain a (one column per programme) and rel of the clock."""
     P, X2, Y2 = W @ S.p, W @ np.abs(S.x) ** 2, W @ S.y2
-    return dict(b=P / X2[:, None], r=P / np.sqrt(X2[:, None] * Y2), rel=(W @ S.q) / X2, x2=X2, y2=Y2)
+    rel = (W @ S.q) / X2
+    return dict(b=P / X2[:, None], r=P / np.sqrt(X2[:, None] * Y2), a=P / X2[:, None] / np.maximum(rel, MIN_REL)[:, None], rel=rel, x2=X2, y2=Y2)
 
 
 def reading(S: Scores, rows=slice(None), j: int = 0) -> dict:
@@ -225,37 +241,40 @@ def contrast(S: Scores, case, strata=None, n_perm: int = 2000, n_boot: int = 200
     Change of the alignment, dr = r_case - r_control (complex, turned so that the pooled alignment is real): its real part is a
     loss (-) or gain of alignment, its imaginary part a shift. Permutation p (labels exchanged within strata): p_any for |dr|,
     p_align and p_shift for its parts; p_slope for the slope ratio; p_clock for a change of the clock's own reliability. p_companion: share of the companions
-    whose |dr| is at least as large. Effect sizes with 95 % intervals (persons resampled within arm and stratum): shift (h), slope
+    whose |dr| is at least as large. The same for the gain a = b / rel, which does not change when the clock is read less well or
+    moves less: change = (a_case - a_control) / a_pooled (real part: relative gain, imaginary part: shift in radians), p_change for
+    its modulus, p_gain for the log ratio, p_change_companion among the companions on the scale of the programme's pooled gain.
+    Effect sizes with 95 % intervals (persons resampled within arm and stratum): shift (h), slope
     ratio, ratio of the clock's reliability and of its spread."""
     rng, case = np.random.default_rng(rng), np.asarray(case, bool)
     strata = np.zeros(len(case), int) if strata is None else pd.factorize(np.asarray(strata))[0]
 
-    def two(c, w=None):
-        w = np.ones(len(c)) if w is None else w
-        W = np.array([w * c, w * ~c])
-        return _moments(S, W / W.sum(1, keepdims=True))
+    def two(C, w=1.0):
+        """Moments of the cases and of the controls for each row of labels C (and sample weights w)."""
+        return [_moments(S, W / W.sum(1, keepdims=True)) for W in (w * C, w * ~C)]
 
-    turn = np.exp(-1j * np.angle(_moments(S, np.ones((1, len(case))) / len(case))["r"][0]))
-    m = two(case)
-    dr, drel = (m["r"][0] - m["r"][1]) * turn, m["rel"][0] - m["rel"][1]
+    pool = _moments(S, np.ones((1, len(case))) / len(case))
+    turn, a0 = np.exp(-1j * np.angle(pool["r"][0])), pool["a"][0, 0]
+    a, c = two(case[None])
+    m = {k: np.concatenate([a[k], c[k]]) for k in a}
+    dr, drel, da = (m["r"][0] - m["r"][1]) * turn, m["rel"][0] - m["rel"][1], (m["a"][0] - m["a"][1]) / a0
     groups = [np.flatnonzero(strata == v) for v in np.unique(strata)]
-    null, null_rel, null_slope = np.empty((n_perm, S.p.shape[1]), complex), np.empty(n_perm), np.empty(n_perm)
-    for i in range(n_perm):
-        c = case.copy()
-        for k in groups:
-            c[k] = case[rng.permutation(k)]
-        t = two(c)
-        null[i], null_rel[i] = (t["r"][0] - t["r"][1]) * turn, t["rel"][0] - t["rel"][1]
-        null_slope[i] = np.log(abs(t["b"][0, 0] / t["b"][1, 0]))
-    cells = [np.flatnonzero((strata == v) & (case == c)) for v in np.unique(strata) for c in (True, False)]
-    B = {k: [] for k in ("ratio", "rel", "sd", "dr")}
-    for _ in range(n_boot):
-        t = two(case, np.bincount(np.concatenate([rng.choice(k, len(k)) for k in cells if len(k)]), minlength=len(case)).astype(float))
-        B["ratio"].append(t["b"][0, 0] / t["b"][1, 0])
-        B["rel"].append(t["rel"])
-        B["sd"].append(t["rel"] * t["x2"])
-        B["dr"].append((t["r"][0, 0] - t["r"][1, 0]) * turn[0])
-    B = {k: np.array(v) for k, v in B.items()}
+    P = np.tile(case, (n_perm, 1))
+    for k in groups:
+        P[:, k] = rng.permuted(np.tile(case[k], (n_perm, 1)), axis=1)
+    a, c = two(P)
+    null, null_rel = (a["r"] - c["r"]) * turn, a["rel"] - c["rel"]
+    null_slope, null_gain = (np.log(np.abs(a[k][:, 0] / c[k][:, 0])) for k in ("b", "a"))
+    null_a = (a["a"][:, 0] - c["a"][:, 0]) / a0
+    w = np.zeros((n_boot, len(case)))
+    for v in np.unique(strata):
+        for arm in (True, False):
+            k = np.flatnonzero((strata == v) & (case == arm))
+            if len(k):
+                w[:, k] = rng.multinomial(len(k), np.ones(len(k)) / len(k), size=n_boot)
+    a, c = two(np.tile(case, (n_boot, 1)), w)
+    B = dict(ratio=a["b"][:, 0] / c["b"][:, 0], rel=np.c_[a["rel"], c["rel"]], sd=np.c_[a["rel"] * a["x2"], c["rel"] * c["x2"]],
+             dr=(a["r"][:, 0] - c["r"][:, 0]) * turn[0], gain=np.log(np.abs(a["a"][:, 0] / c["a"][:, 0])), da=(a["a"][:, 0] - c["a"][:, 0]) / a0)
     D = m["b"][0, 0] / m["b"][1, 0]
     sh = np.angle(B["ratio"] / D) * HOURS + np.angle(D) * HOURS
     with np.errstate(invalid="ignore", divide="ignore"):
@@ -274,9 +293,14 @@ def contrast(S: Scores, case, strata=None, n_perm: int = 2000, n_boot: int = 200
         p_any=_p(abs(dr[0]), np.abs(null[:, 0])), p_align=_p(abs(dr[0].real), np.abs(null[:, 0].real)),
         p_shift=_p(abs(dr[0].imag), np.abs(null[:, 0].imag)), p_clock=_p(abs(drel), np.abs(null_rel)),
         p_slope=_p(abs(np.log(abs(D))), np.abs(null_slope)),
+        gain_ratio=float(abs(m["a"][0, 0] / m["a"][1, 0])), gain_lo=float(np.exp(q(B["gain"])[0])), gain_hi=float(np.exp(q(B["gain"])[1])),
+        log_gain_se=float(np.std(B["gain"])), change_re=float(da[0].real), change_re_se=float(np.std(B["da"].real)), change_im=float(da[0].imag),
+        change_im_se=float(np.std(B["da"].imag)), p_change=_p(abs(da[0]), np.abs(null_a)),
+        p_gain=_p(abs(np.log(abs(m["a"][0, 0] / m["a"][1, 0]))), np.abs(null_gain)),
+        p_change_companion=_p(abs(da[0]), np.abs(da[1:])) if len(da) > 1 else np.nan,
         p_companion=_p(abs(dr[0]), np.abs(dr[1:])) if len(dr) > 1 else np.nan,
         companion_align=float(np.median(dr[1:].real)) if len(dr) > 1 else np.nan,
-        null_sd=float(np.sqrt(np.mean(np.abs(null[:, 0]) ** 2) / 2)), dr=dr, null=null)
+        null_sd=float(np.sqrt(np.mean(np.abs(null[:, 0]) ** 2) / 2)), dr=dr, da=da, null=null)
 
 
 def baseline(S: Scores, rows=slice(None), n_boot: int = 1000, rng=None) -> dict:

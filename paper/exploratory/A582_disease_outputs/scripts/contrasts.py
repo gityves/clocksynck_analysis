@@ -1,0 +1,123 @@
+"""A582: case against control, one row per contrast, fixed before any of them is scored (2026-12-24).
+
+name, class, bundle, tissue (None: all samples), case / control (conditions, or a function of the metadata), strata (column or
+function; None: one stratum), design ("groups" | "pairs": same person), gtex (tissue whose own programme is the second reading),
+source ("same" | "differs": cases and controls were collected differently), blind (False: outputs read before in this project),
+pool (False: shares its controls with a larger contrast, left out of the pooled estimate)."""
+from __future__ import annotations
+
+import numpy as np
+
+
+def later(s):
+    return s.batch.astype(str).str.split("/").str[-1]
+
+
+def first(m):
+    return m[m.timepoint.isna() | (m.timepoint.astype(str).isin(["1", "1.0", "baseline"]))]
+
+
+def sev(lo, hi):
+    """Advanced against mild disease by a severity score: case >= hi, control <= lo."""
+    return dict(case=lambda m: (m.arm == "case") & (m.severity >= hi), control=lambda m: (m.arm == "case") & (m.severity <= lo))
+
+
+ALL = dict(case=lambda m: m.arm == "case", control=lambda m: m.arm == "control")
+
+
+def cond(case, control=None):
+    f = lambda v: (lambda m: m.condition.isin([v] if isinstance(v, str) else v))   # noqa: E731
+    return dict(case=f(case), control=f(control) if control else (lambda m: m.arm == "control"))
+
+
+def C(name, cls, bundle, groups, tissue=None, strata=None, design="groups", gtex=None, source="same", blind=True, pool=True):
+    return dict(name=name, cls=cls, bundle=bundle, tissue=tissue, strata=strata, design=design, gtex=gtex, source=source, blind=blind, pool=pool, **groups)
+
+
+LUNG, LIVER, SKIN = "Lung", "Liver", "Skin - Not Sun Exposed (Suprapubic)"
+CONTRASTS = [
+    # airway and lung
+    C("asthma, nasal brushing", "airway", "asthma_nasal_gse152004", ALL),
+    C("asthma, airway brushing", "airway", "tx_air_gse4302", cond("asthma", "healthy")),
+    C("COPD, airway brushing", "COPD", "copd_brush_gse37147", ALL, strata="batch"),
+    C("COPD, lung (LGRC)", "COPD", "copd_ild_lung_gse47460", cond("COPD", "control"), strata="batch", gtex=LUNG, pool=False),
+    C("COPD, lung (GSE57148)", "COPD", "copd_lung_gse57148", ALL, gtex=LUNG),
+    C("COPD, lung (GSE76925)", "COPD", "copd_lung_gse76925", ALL, gtex=LUNG),
+    C("lung fibrosis (LGRC)", "lung fibrosis", "copd_ild_lung_gse47460", cond("ILD", "control"), strata="batch", gtex=LUNG),
+    C("lung fibrosis (GSE150910)", "lung fibrosis", "ild_lung_gse150910", ALL, strata=later, gtex=LUNG, source="differs"),
+    C("lung fibrosis (GSE32537)", "lung fibrosis", "ild_lung_gse32537", ALL, gtex=LUNG, source="differs"),
+    C("pulmonary hypertension", "pulmonary hypertension", "pah_lung_gse117261", ALL, gtex=LUNG, source="differs"),
+    # heart and vessels
+    C("heart failure (GSE141910)", "heart failure", "heart_failure_gse141910", ALL, strata="batch", gtex="Heart - Left Ventricle", source="differs"),
+    C("heart failure (GSE57338)", "heart failure", "heart_failure_gse57338", ALL, gtex="Heart - Left Ventricle", source="differs"),
+    C("carotid plaque against intact wall", "atherosclerosis", "carotid_atheroma_gse43292", ALL, design="pairs", gtex="Artery - Tibial"),
+    # joint, autoimmune
+    C("rheumatoid arthritis, synovium", "rheumatoid arthritis", "ra_synovium_gse89408", cond(["RA early", "RA established"], "control"), source="differs"),
+    C("osteoarthritis, damaged against preserved cartilage", "osteoarthritis", "oa_cartilage_gse57218",
+      dict(case=lambda m: m.tissue == "cartilage damaged", control=lambda m: m.tissue == "cartilage preserved"), design="pairs"),
+    C("scleroderma, skin (GSE130955)", "autoimmune", "ssc_skin_gse130955", ALL, gtex=SKIN),
+    C("scleroderma, skin (GSE181549)", "autoimmune", "ssc_skin_gse181549", ALL, gtex=SKIN),
+    C("Sjogren, parotid gland", "autoimmune", "sjogren_glands_gse173808", ALL, tissue="parotid gland"),
+    # infection, eye, pregnancy
+    C("viral infection, nasal swab", "infection", "swab_virus_gse156063", ALL),
+    C("macular degeneration, retina", "eye", "amd_retina_gse115828", cond(["AMD MGS3", "AMD MGS4"], "no AMD (MGS1)"), strata="batch"),
+    C("preeclampsia, placenta", "pregnancy", "preeclampsia_placenta_gse75010", ALL),
+    # muscle, fat, islets
+    C("sarcopenia, muscle", "muscle", "sarcopenia_muscle_gse111016", ALL, strata="batch", gtex="Muscle - Skeletal"),
+    C("type 2 diabetes, muscle", "type 2 diabetes", "t2d_muscle_gse18732", cond("type 2 diabetes", "normal glucose"), gtex="Muscle - Skeletal"),
+    C("type 2 diabetes, islets", "type 2 diabetes", "t2d_islets_gse164416", cond("T2D", ["ND", "IGT", "IFG"]), strata="batch"),
+    C("obesity, fat (GSE70353)", "obesity", "t2d_fat_gse70353", ALL, gtex="Adipose - Subcutaneous"),
+    C("obesity, fat (GSE25401)", "obesity", "t2d_fat_gse25401", ALL, gtex="Adipose - Subcutaneous"),
+    # liver, kidney
+    C("fatty liver disease (GSE162694)", "liver", "liver_nafld_gse162694", ALL, gtex=LIVER, source="differs"),
+    C("fatty liver disease (GSE213621)", "liver", "liver_nafld_gse213621", ALL, gtex=LIVER, source="differs"),
+    C("fatty liver, fibrosis 3-4 against 0-1 (GSE135251)", "liver", "liver_masld_gse135251", sev(1, 3), gtex=LIVER),
+    C("fatty liver, fibrosis 2-4 against 0-1 (GSE130970)", "liver", "liver_nafld_gse130970", sev(1, 2), gtex=LIVER),
+    C("fatty liver, fibrosis 3-4 against 0-1 (GSE193066)", "liver", "liver_nafld_gse193066", sev(1, 3), gtex=LIVER),
+    C("hepatitis B, score 3-4 against 0-1", "liver", "liver_hbv_gse84044", sev(1, 3), strata="batch", gtex=LIVER),
+    C("kidney disease, tubules (GSE175759)", "kidney", "kidney_tubint_gse175759", ALL),
+    C("kidney disease, tubules (ERCB)", "kidney", "kidney_ercb_gse104948_54", ALL, tissue="tubulointerstitium", strata="batch", source="differs"),
+    C("kidney disease, glomeruli (ERCB)", "kidney", "kidney_ercb_gse104948_54", ALL, tissue="glomerulus", strata="batch", source="differs", pool=False),
+    # gut
+    C("Crohn, ileum (RISK)", "gut", "gut_risk_ileum_gse57945", cond("CD", "not IBD")),
+    C("Crohn, ileum (UNITI)", "gut", "tx_ucb_gse112366", cond("Crohn's disease", "healthy")),
+    C("colitis, rectum (RISK)", "gut", "gut_risk_rectum_gse117993", cond(["UC", "colonic CD"], "not IBD")),
+    C("ulcerative colitis, rectum (PROTECT)", "gut", "gut_protect_rectum_gse109142", ALL),
+    C("ulcerative colitis, colon (PURSUIT)", "gut", "tx_ucb_gse92415", cond("ulcerative colitis", "healthy"), gtex="Colon - Transverse"),
+    C("inflamed bowel, rectum (MSCCR)", "gut", "gut_msccr_gse193677", cond(["CD.I", "UC.I"], "Control.NonI"), tissue="Rectum"),
+    C("inflamed bowel, ileum (MSCCR)", "gut", "gut_msccr_gse193677", cond("CD.I", "Control.NonI"), tissue="Ileum", pool=False),
+    C("coeliac disease, duodenum", "gut", "gut_celiac_gse131705", ALL, strata="batch"),
+    # brain
+    C("Huntington, caudate", "neurodegeneration", "hd_brain_gse3790", ALL, tissue="caudate"),
+    C("Huntington, cerebellum", "neurodegeneration", "hd_brain_gse3790", ALL, tissue="cerebellum", gtex="Brain - Cerebellum", pool=False),
+    # skin, lesion against the same person's uninvolved skin
+    C("psoriasis, lesion (GSE117468)", "skin", "tx_skin_gse117468", dict(case=lambda m: m.tissue == "skin lesional", control=lambda m: m.tissue == "skin uninvolved"),
+      design="pairs", gtex=SKIN, blind=False),
+    C("psoriasis, lesion (GSE201827)", "skin", "tx_skin_gse201827", dict(case=lambda m: m.tissue == "skin lesional", control=lambda m: m.tissue == "skin uninvolved"),
+      design="pairs", gtex=SKIN, blind=False),
+    C("psoriasis, lesion (GSE252029)", "skin", "tx_skin_gse252029", dict(case=lambda m: m.tissue == "skin lesional", control=lambda m: m.tissue == "skin uninvolved"),
+      design="pairs", gtex=SKIN, blind=False),
+    C("atopic dermatitis, lesion (GSE130588)", "skin", "tx_skin_gse130588", dict(case=lambda m: m.tissue == "skin lesional", control=lambda m: m.tissue == "skin uninvolved"),
+      design="pairs", gtex=SKIN),
+    C("atopic dermatitis, lesion (GSE133477)", "skin", "tx_skin_gse133477", dict(case=lambda m: m.tissue == "skin lesional crisaborole-lesion", control=lambda m: m.tissue == "skin uninvolved"),
+      design="pairs", gtex=SKIN),
+]
+
+
+def select(meta, c):
+    """The samples of a contrast: (rows of meta, case, strata), one sample per person and arm; strata with >= 5 persons per arm."""
+    m = first(meta)
+    if c["tissue"] is not None:
+        m = m[m.tissue == c["tissue"]]
+    a, b = np.asarray(c["case"](m), bool), np.asarray(c["control"](m), bool)
+    m = m[a | b].assign(is_case=a[a | b])
+    m = m.drop_duplicates(["person", "is_case"])
+    if c["design"] == "pairs":
+        m = m[m.groupby("person").is_case.transform("nunique") == 2].sort_values(["person", "is_case"])
+        return m, m.is_case.to_numpy(bool), None
+    m = m.drop_duplicates("person")
+    s = c["strata"]
+    m = m.assign(stratum="all" if s is None else (s(m) if callable(s) else m[s]).astype(str))
+    n = m.groupby(["stratum", "is_case"]).size().unstack(fill_value=0).reindex(columns=[False, True], fill_value=0)
+    m = m[m.stratum.isin(n.index[n.min(axis=1) >= 5])]
+    return m, m.is_case.to_numpy(bool), m.stratum.to_numpy()

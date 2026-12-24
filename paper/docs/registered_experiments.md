@@ -19352,3 +19352,38 @@ Descriptive: calls by size of the true shift, with and without tau.
 **Readings.** H581.1 meal: the clock keeps its time but most of what it could drive goes with the cue: a break between clock and outputs is the expected form of misalignment. H581.1 clock: the oscillator is plugged in, and a cue out of place is mostly ignored. H581.2 pass: what a local clock secures is a small programme common to organs.
 **Limits.** Mice, one week or one month of inverted meals. s cannot tell a lost rhythm from two balanced drives. Two laboratories.
 **Code.** `paper/exploratory/A580_outputs_calibration/scripts/a581.py`.
+
+**A580, statistic added after its first run (2026-12-24, before any disease contrast).** Planted on real persons, a clock whose own swing is halved lowers slope and alignment although the outputs still follow it. *Gain* a = b / rel corrects for this. Rerun (`--tag _gain`): false positives 0.04-0.05; the halved clock is called in 0.20 at 100 per arm, against 0.29 for the slope and 0.62 for the alignment. A582 uses the gain. The tissue programme was not read in part H (no tissue has 20 rhythmic genes in each half of the donors): in A582 it is learned on the donors' internal phase (rule of A373).
+
+## A582 (2026-12-24, user: "a more exhaustive view ... not sure if we have looked for all major classes of diseases"; "both designs, all classes"; one run per set of cohorts; **NOT BLIND**: psoriasis outputs (A487), coupling of some of these cohorts (inflammatory bowel disease, COPD, plaque, cartilage); **BLIND**: every clock-to-output reading below): in disease, do the output genes still follow their own tissue's clock?
+**Question.** Clocks keep their order in most chronic diseases (A233, A382, A479). Is the break one step further down, between a kept clock and the genes it should drive?
+**Cohorts.** Open bulk cohorts, one per disease class or more, chosen by class and size, never by result: `A582_disease_outputs/scripts/contrasts.py`, 51 contrasts, 21 classes, >= 20 persons in the smaller arm (hepatitis B 19). Fixed in the commit of this entry. A second set (Alzheimer's, ALS, psychiatric, transplant rejection, muscle disease, periodontitis, endometriosis, more skin) is being built; its contrasts are committed before it is scored.
+**Reading.** A580: clock 14 genes, outputs = shared programme (115 genes, primary) and the tissue's own (second reading, where GTEx has it). Genes adjusted for age and sex, centred within arm and batch. One sample per person; lesions against the same person's uninvolved tissue by swapping the pair.
+**Readable** (both arms pooled, so that a loss in disease does not remove a cohort): outputs follow the clock beyond 200 matched programmes (p <= 0.05) and the clock's reliability is >= 0.3 in both arms.
+**Per contrast.** change = (gain in cases - gain in controls) / pooled gain; gain ratio and shift (h) with 95 % intervals; p by relabelling (2,000); share of the 200 companions that change as much. *Broken link*: p_change with BH q < 0.10 over readable contrasts, companion share <= 0.05, and an interval of gain ratio or shift that excludes no change. Smallest detectable change: 2.8 x SD of the relabelled changes.
+**The clock itself** in each arm: LR' and the two-arm test (n >= 20), ratio of its reliability and of its variance.
+- H582.1 (primary): pooled over readable contrasts (random effects; one contrast per group of persons; all classes), log gain ratio, case / control, one-sided < 0 at 0.05, and lower than 95 % of the pooled companions. This is the user's hypothesis: outputs leave a kept clock.
+- H582.2: more change than chance somewhere: Fisher's combination of p_change over the same contrasts, p < 0.05.
+- H582.3: sensitivity of H582.1 without cohorts whose cases and controls were collected differently, and without lesions.
+**Readings.** H582.1 fails with an upper loss limit (95 %) under 20 %: no general break between clock and outputs. Fails with a wider limit: not decided. Passes: the break exists; the classes that carry it are named only if they pass alone. Single contrasts that pass are candidates; each needs a second cohort of its class, where the same table has one.
+**Limits.** One tissue per person: the clock is not placed against the body. A constant shift shared by clock and outputs is invisible. Cell composition changes in inflamed tissue; companions judge this only on average. Biopsies are taken in working hours.
+**Code.** `paper/exploratory/A582_disease_outputs/scripts/a582.py`.
+
+## A583 (2026-12-24, user: "why do these very stable oscillators exist if they are not plugged to most rhythmic outputs"; one run; **NOT BLIND**: coupling and own noise of the organs (A164, A412), outputs follow internal more than recorded time (A91), baboon outputs against their clock's departure not shown (A413); **BLIND**: everything below): when an organ's clock and the body's time part, which one do its outputs follow?
+**Why.** In mice, inverted meals part the two (A581). In people nobody inverts meals, but organs differ from the rest of the body by themselves, a little after sudden death and more in intensive care. A clock that is plugged into its outputs takes them along.
+**Data.** GTEx, tissues outside the brain, blood and testis with >= 60 donors, one group at a time: sudden deaths (Hardy 1-2), intensive care (ventilator, Hardy 0), slow deaths (Hardy 3-4). Hours of death are not used. Shared programme (primary), tissue programme (second reading).
+**Moments** (centred within group, adjusted for age, sex, ischaemic time). x_T, y_T: clock and output state of tissue T.
+- body part of T's clock: rank-one fit c_T c_S* to E[x_T x_S*] over pairs of tissues of different organs; kappa_T = |c_T|^2 / S_x: share of the clock's variation that is the body's time;
+- R_T: outputs per unit of clock, through what T shares with other organs = regression of E[y_T x_S*] on E[x_T x_S*] over S;
+- g_T = E[y_T x_T*] / S_x: outputs per unit of clock, all variation of T's own clock;
+- outputs per unit of the clock's *own departure*: o_T = (g_T - kappa_T R_T) / (1 - kappa_T). **Local share L_T = Re(o_T / R_T)**: 1 = outputs go wherever their own clock goes, 0 = they stay with the body.
+Tissues read: R_T beyond companions (p <= 0.05), 0.1 <= kappa_T <= 0.9. Pooled L: inverse-variance mean over tissues; donors resampled for all tissues together (1,000).
+**Checked first on simulated persons** (real donor-by-tissue table, true L = 0, 0.5, 1): pooled bias <= 0.1, 95 % intervals cover >= 0.90. If this fails nothing is scored.
+- H583.1 (primary): sudden deaths, pooled L > 0 (95 % interval) and above 95 % of 200 companions (matched genes, on the scale of the programme's R_T).
+- H583.2: pooled L < 1.
+- H583.3: the same two in intensive care; difference between the groups with its interval.
+- H583.4 (two libraries, so no shared tissue quality): sister tissues of one organ (two skins, two heart chambers, gullet muscle and junction, two fats, two arteries), outputs of one against the clock of the other: pooled L > 0.
+**Readings.** L near 1: the local clock is what its outputs read; its stability is their stability. L near 0: outputs read the body, and an organ clock out of step does not matter for them. Between: share of each.
+**Limits.** The own departure of a clock is small in sudden deaths. Cell composition moves clock and outputs of one library together; companions and H583.4 address this. No direction of cause: a local cue moves both.
+**Privacy.** Aggregates per tissue only.
+**Code.** `paper/exploratory/A583_own_or_body/scripts/a583.py`.
