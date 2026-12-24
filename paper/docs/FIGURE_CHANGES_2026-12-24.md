@@ -29,7 +29,7 @@ Largest changes first: Figure 2 shows the method's own map; the cell-type maps c
 | Panel | Shows | Table (`exploratory/`) |
 |---|---|---|
 | A | scheme: day, organ's clock, outputs; the two places where misalignment could sit | |
-| B | shifted light cycles in rodents: hours the clock moved against hours its outputs moved, 17 arms | `A602_disturbed_days/output/arms.csv` |
+| B | **the key panel:** hours the clock moved against hours its outputs moved, by what moved the clock (lone clock, food by day, shifted light, disease in mice; night work and psoriasis in people); diagonal: with the clock, flat line: with the body | `A602_disturbed_days/output/hour_for_hour_cases.csv`; people: `A587_human_misalignment/output/nightshift_timed.csv`, `A487_lesion_outputs/output/posthoc_direct/offsets.csv` |
 | C | mice with a clock in one organ, in the brain only, nowhere: swing kept by the outputs | `A598_clock_in_one_organ/output/kept.csv` |
 | D | meals at the wrong time: outputs stay with the clock of heart, lung, kidney, the clearest genes most | `A580_outputs_calibration/output/conflict_by_rank.csv` |
 | E | 40 disease classes: link of outputs and clock, disease / control | `A597_own_outputs/output/coverage.csv` |

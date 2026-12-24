@@ -15851,3 +15851,22 @@ Disturbed against undisturbed arm of the same study, known hours, outputs learne
 - Shown: imiquimod without batch levels 0.95 [0.25, 2.30]; with the mice on timed feeding, outputs not readable; five days of imiquimod 1.52 [0.99, 2.67] (4 arrays).
 - The first scoring run crashed before any value (281 genes with one value in all training mice, now left out of programme learning).
 <!-- src: paper/exploratory/A604_inflamed_mouse_skin/output/{check,arms,pooled,tests,posthoc_a592_test,posthoc_leave_one_out,posthoc_aged_epidermis}.csv -->
+
+## A602 post hoc, do outputs go with a clock that is moved? (2026-12-24, label E, user question): in mice yes, also when the organ's clock is the only one in the body; in people it is not shown, and the two cases that could show it point the other way
+Hours the outputs move per hour the clock moves (1: with the clock; 0: at their usual hour), the error of both shifts removed; interval from the measured errors (90-94 % coverage in simulated arms).
+
+| what moved the clock (mice) | clock moves | own outputs [95 %] | shared outputs [95 %] |
+|---|---|---|---|
+| it is the only clock of the body (liver twice, muscle; shared outputs also epidermis) | 2.1 to 4.8 h (epidermis 0.2 h) | 0.92 [0.70, 1.17] | 0.87 [0.64, 1.09] |
+| food by day: heart, lung, kidney (the meal moves 12 h) | 1.6 to 2.7 h | 0.84 [0.59, 1.11] | 0.69 [0.35, 1.04] |
+| light cycle shifted | up to 9.2 h | 0.98 [0.89, 1.08] | 0.93 [0.84, 1.02] |
+| disease, light and food untouched (14 and 21 contrasts) | median 0.8 h, up to 3.4 h | 1.00 [0.78, 1.25] | 0.87 [0.58, 1.19] |
+
+- **Only the first two rows tell the clock from the body's cues.** A lone clock runs off its usual hour (liver 2.5 and 4.8 h, muscle 2.1 h) and the organ's own outputs run off with it (2.5, 3.9, 2.7 h, every interval above 0); without any clock own outputs keep 0.06 of their swing. Shared outputs in muscle do not show it (0.4 h [-1.3, 2.2]).
+- Shifted light and disease do not: with the light cycle the rest of the body moves too, and in arthritis and tumour-bearing mice several organs move alike (A592).
+- Small shifts in disease looked as if outputs went half as far (five contrasts of 1 to 2 h). With the errors removed that is not seen. Without the largest shift 0.90 [0.58, 1.24] and 0.81 [0.39, 1.25]. Intervals over studies instead of measured errors are far wider (own outputs: no bounds; shared -0.13 to 1.28): one study holds most of the shift.
+- **People, two cases, different from each other.** Night work (A587, 11 men at known hours): the muscle clock moves 2.5 h [1.4, 3.6], the muscle's own outputs about half a day (13.2 h [11.9, 17.1]) with sleep and meals; shared outputs stay near the clock. The outputs left, not the clock. Psoriasis (A487 post hoc, 465 pairs, 90 %): the lesion's clock is 1.5 h late (1.0 h without NR1D1), its outputs 0.4 h; outputs minus clock 1.1 h [0.7, 1.6] and 0.6 h [0.3, 1.0]. Within lesions, though, outputs keep their normal hour against the lesion's clock (0.1 h [-0.3, 0.6]).
+- **Reading, not tested in people: two inputs**, the organ's clock and the body's daily cues, that agree in health. Mice: own clock alone 0.54 of the swing, brain clock alone 0.32, none 0.06 (A598). Cancer cells' outputs go with their own clock and, apart from it, with the patient's time (A488).
+- **Wording.** For people write "in step with their tissue's clock", not "follow": A582 to A597 compare the strength of the link with health, where clock and cues agree, and cannot tell which of the two the outputs obey. "Follow" in those entries is to be read this way.
+- Not blind: every shift had been seen. Koronowski liver: 3.9 h here, 3.6 h in `posthoc_arms.csv`, where the clockless arm is read along and changes the genes kept.
+<!-- src: paper/exploratory/A602_disturbed_days/output/{hour_for_hour,hour_for_hour_cases,hour_for_hour_check}.csv; paper/exploratory/A587_human_misalignment/output/nightshift_timed.csv; paper/exploratory/A487_lesion_outputs/output/posthoc_direct/offsets.csv; paper/exploratory/A598_clock_in_one_organ/output/tests.csv -->
