@@ -1,7 +1,7 @@
 """A616 (registered in paper/docs/registered_experiments.md, POST HOC): is the loss of the organs' own part the clock's, condition by condition?
 
     python a616.py companions [--jobs 6]     # ../output/companions.csv: the programmes of A615 in psoriasis, tumours, other sets, intensive care
-    python a616.py score                     # ../output/{tests,clock,skin_pairs}.csv
+    python a616.py score                     # ../output/{tests,clock,skin_pairs,turned}.csv
 Aggregates only."""
 import argparse
 import copy
@@ -155,6 +155,25 @@ def score(n=2000):
             for arm, k in zip(("lesion", "uninvolved skin"), D.pooled(e)):
                 lo, hi = L.interval(k)
                 rows.append(dict(disease=cls, cohorts=len(P), persons=sum(int(h.case.sum()) for h in P), outputs_of=arm, read_against=what, common=k[0, 0], common_lo=lo[0], common_hi=hi[0], own=k[0, 1], own_lo=lo[1], own_hi=hi[1]))
+    # lost, or kept at another hour? both parts of the complex k: at the hour of the yardstick, and a quarter of a day later
+    both = []
+
+    def parts(k):
+        """draws x (common, own), complex -> estimate and interval of the two parts."""
+        out = {}
+        for j, name in enumerate(PARTS[:2]):
+            for what, v in (("same_hour", k[:, j].real), ("six_hours_later", k[:, j].imag)):
+                lo, hi = L.interval(v)
+                out |= {f"{name}_{what}": v[0], f"{name}_{what}_lo": lo, f"{name}_{what}_hi": hi}
+        return out
+    for name in ("psoriasis", "tumours", "without inflamed skin"):
+        P = [h for h in hs if SETS[name](h)]
+        e = [D.terms(h, D.read_clock(h, C.CLOCK, _Z["offset"][h.organ]), Y, *(v[:, :n + 1] for v in D.draws(h, n, [SEED, 8, i]))) for i, h in enumerate(P)]
+        both += [dict(set=name, arm=arm, **parts(k)) for arm, k in zip(("cases", "controls"), D.solved(e))]
+    keep, T.line = T.line, parts
+    both.append(dict(set="intensive care", arm="patients", **T.kept(_Z["icu"], Y, n, [SEED, 9])))
+    T.line = keep
+    pd.DataFrame(both).to_csv(OUT / "turned.csv", index=False)
     pairs = pd.DataFrame(rows)
     pairs.to_csv(OUT / "skin_pairs.csv", index=False)
     # tests
@@ -175,6 +194,7 @@ def score(n=2000):
     pd.set_option("display.width", 250, "display.max_columns", 30)
     print(t.round(3).to_string(index=False))
     print(pairs.round(2).to_string(index=False))
+    print(pd.DataFrame(both).round(2).T.to_string())
 
 
 if __name__ == "__main__":

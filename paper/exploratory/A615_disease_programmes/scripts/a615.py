@@ -5,6 +5,7 @@ and what it adds. Cohorts of A582, A589, A591, A596, A597 (tumours: A586), read 
     python a615.py companions [--jobs 6]    # other programmes read like the clock, before the clock itself is read: ../output/companions.csv
     python a615.py companions --outside      # the same with the yardstick of the donors' other organs: ../output/companions_outside.csv
     python a615.py score                    # ../output/{tests,cohorts,classes,health,timed,new_table,new_classes}.csv
+    python a615.py as_measured              # ../output/as_measured.csv: main axes of expression left in, everywhere
 Aggregates only."""
 import copy
 import re
@@ -479,6 +480,23 @@ def run_companions(jobs, outside):
     print(Q[["cohorts", "reliability", "control_common", "control_own", "common", "own", "own_over_common", "common_se", "own_se", "new_z"]].quantile([.05, .5, .95]).round(2).to_string())
 
 
+def as_measured(n=1000):
+    """The pooled readings with the main axes of expression (cell mix, quality) left in the yardstick and in the cohorts."""
+    X.AXES = 0
+    Z = T.load(groups=(), elsewhere=False, axes=0)
+    Y, rows = T.yardstick([T.with_(t, states=t.states[:1]) for t in Z["sudden"]], Z["genes"]), []
+    for cancer in (False, True):
+        hs = [h.clean(Z["genes"]) for h in (cohort(c) for c in contrasts(Z["organs"], cancer=cancer)) if h is not None]
+        cs = [read_clock(h, C.CLOCK, Z["offset"][h.organ]) for h in hs]
+        k = [i for i, (h, c) in enumerate(zip(hs, cs)) if readable(c, h)]
+        E = dict(zip(k, score_cohorts([hs[i] for i in k], [cs[i] for i in k], Y, n, 2)))
+        for name, inside in (("tumours", lambda h: True),) if cancer else (("all", lambda h: True), ("without inflamed skin", lambda h: h.organ != "skin"), ("psoriasis", lambda h: h.cls == "psoriasis")):
+            rows.append(dict(set=name, **result([E[i] for i in k if inside(hs[i])], n)))
+    t = pd.DataFrame(rows)
+    t.to_csv(OUT / "as_measured.csv", index=False)
+    print(t.round(3).T.to_string())
+
+
 def main():
     import argparse
     import json
@@ -486,7 +504,7 @@ def main():
     from clocksync.config import limit_threads
     from statsmodels.stats.multitest import multipletests
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["companions", "score"])
+    ap.add_argument("stage", choices=["companions", "score", "as_measured"])
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--outside", action="store_true", help="companions: yardstick from the state in the donor's other organs, as for the clock")
     a = ap.parse_args()
@@ -494,6 +512,8 @@ def main():
     limit_threads(8)
     if a.stage == "companions":
         return run_companions(a.jobs, a.outside)
+    if a.stage == "as_measured":
+        return as_measured()
     gate, n, rng = json.load(open(OUT / "gate.json")), N_BOOT, np.random.default_rng(SEED)
     Z = T.load(groups=(), elsewhere=False, second="own")
     genes, sudden = Z["genes"], Z["sudden"]

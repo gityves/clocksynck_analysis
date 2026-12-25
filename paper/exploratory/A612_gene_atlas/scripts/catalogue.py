@@ -1,7 +1,7 @@
 """A612, descriptive: the catalogue of daily genes (`atlas.py` writes it). In how many organs is a gene daily, does it peak at one hour in all of them,
 which are the clearest genes that organs share and that are an organ's own.
 
-    python catalogue.py       # ../output/{organs_per_gene,common_genes,own_genes}.csv
+    python catalogue.py       # ../output/{organs_per_gene,common_genes,own_genes,daily_genes}.csv; daily_genes: every daily gene of every organ
 """
 import sys
 from pathlib import Path
@@ -42,6 +42,7 @@ def main(group="sudden"):
         k = d[d.gene.map(g.organs) == 1].sort_values("p").head(25)
         own.append(k[["organ", "tissue", "gene", "size", "hour", "p", "q"]].assign(others_measuring=B[B.gene.isin(k.gene)].groupby("gene").organ.nunique().reindex(k.gene).to_numpy() - 1))
     pd.concat(own).to_csv(OUT / "own_genes.csv", index=False)
+    D.assign(organs=D.gene.map(g.organs)).sort_values(["organ", "q"])[["organ", "tissue", "gene", "kind", "hour", "size", "q", "organs"]].to_csv(OUT / "daily_genes.csv", index=False)
     pd.set_option("display.width", 200)
     print("daily in at least one organ:", len(q), "outputs of", B[B.kind == "output"].gene.nunique(), "measured;", n_org, "organs")
     print(t.round(2).to_string())

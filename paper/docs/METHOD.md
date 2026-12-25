@@ -214,6 +214,17 @@ One call runs the stages in order; a stage that fails stops what depends on it a
 - **Several runs** are combined by `clocksync.pool`, each estimate weighted by its own permutation SD (corrected 2026-12-22; earlier pooled
   comparison estimates used another statistic's z; no published number was found to depend on them).
 
+## 4c. Output genes: an organ's daily programme and its two parts (`paper/common/gene_link.py`, A612 to A616, 2026-12-25)
+Which genes go with the clock, how strongly and when, and how much of that another context keeps. Not in `clocksync`.
+- **Model.** log expression of a gene = beta . h + rest; h = clock state (2 axes) of the donor's *other* organs, or of the sample itself where a person gives one organ (cohorts), its error taken out. Design and 10 main axes of expression are removed from genes and state alike. Clock, clock-like and responsive genes are never outputs.
+- **Programme.** Genes at p < 0.003 with weight beta / variance, learned in four fifths of the donors and read as one score per sample in the last fifth, or in another context. No donor is read with what it taught: no link reads 0, and choosing genes costs nothing. (A sum over all genes drowns in genes that move together.)
+- **Two parts.** Common: mean programme of the other organs, one vote each, turned to the hour of this organ. Own: the rest.
+- **Reading a context.** k_common, k_own: slope of the scores on the context's own clock state over the slope in the yardstick (sudden deaths), on the same genes and free of the main axes of both. 1 = kept whole, 0 = gone. Cases and controls are solved together, because removing design and axes from both at once carries a part of each arm's state into the other.
+- **Errors.** Persons of the context resampled; the yardstick learned again, genes chosen again, without each of 20 groups of donors (holding the genes gives errors up to half too small); three splits into fifths averaged; centred intervals.
+- **Specificity.** 172 other programmes of the same organs (processes, targets of factors that are not of the clock) through the same code; random genes share no state and cannot be read.
+- **Is it time?** Programmes read this way are those by the hour of death (alikeness 0.97 and 0.98, H612.1). Not testable where hours mean nothing (intensive care).
+- **Limits.** Real parts only: a part kept at another hour reads as lost (`A616_own_part_companions/output/turned.csv` shows both). Without removing main axes the cohorts are too noisy to read.
+
 ## 5. Covariates of coupling (`Dataset.covariate`, `_core/covariate.py`, A19)
 - **Model.** beta = a_g + b x + M(z) f + M(w) x f + e, with e ~ N(0, (psi e^{gamma x} + |z + w x|^2 s_u) I + V),
   where s_u = tr S_u / 2.
