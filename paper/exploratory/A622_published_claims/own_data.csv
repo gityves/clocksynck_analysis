@@ -1,0 +1,43 @@
+series,claims,disease,tissue,cases,controls,n_cases,n_controls,use,collection,seen,note
+GSE104674,30737520,type 2 diabetes,subcutaneous fat,"type 2 diabetes, obese",lean healthy,6,6,hours,same,A593,four hours per person
+GSE202537,36302706,psychosis,striatum (caudate),schizophrenia or bipolar psychosis,no psychiatric illness,36,36,hours,same,"A568, A619",one hour of death per person; caudate as in A619
+GSE182117,34669477 40495716,type 2 diabetes,cultured muscle cells,type 2 diabetes,normal glucose,5,7,hours,same,A593,eight hours per person after synchronisation
+GSE109142,38338765,ulcerative colitis (children),rectum,colitis,no bowel disease,206,20,size,same,A619,
+GSE117993,38338765,inflammatory bowel disease (children),rectum,inflamed rectum,no bowel disease,75,55,size,same,A619,
+GSE76925,40337332,COPD,lung,COPD,smokers without COPD,111,40,size,same,A619,
+GSE47460,31879343,lung fibrosis,lung,interstitial lung disease,no chronic lung disease,254,108,size,same,A619,
+GSE75010,36284122,pre-eclampsia,placenta,pre-eclampsia,no pre-eclampsia,80,77,size,same,A619,
+GSE135251,39173955,liver fibrosis,liver,fibrosis 3-4,fibrosis 0-1,68,85,size,same,A619,
+GSE53306,37762536,ulcerative colitis,colon,active colitis,no bowel disease,16,12,size,same,no,the same patients' quiet stage is left out
+GSE182120,34669477,type 2 diabetes,"thigh muscle, fasting biopsies",type 2 diabetes,normal glucose,25,24,size,same,no,two laboratories (strata)
+GSE249298,40057615,type 2 diabetes,subcutaneous fat,type 2 diabetes,"no diabetes, normal weight or overweight",8,15,size,same,no,all biopsies between 7:00 and 8:00; pre-diabetes left out
+GSE131617,40799385,Alzheimer's disease,frontal cortex,Braak V-VI,Braak 0-II,19,33,size,same,no,"three regions of equal size: the frontal one, as A619's Alzheimer cohort"
+GSE138260,41588460,Alzheimer's disease,brain,Alzheimer's disease,no neurological illness,17,19,size,same,no,
+GSE29378,41588460,Alzheimer's disease,hippocampus CA1,Alzheimer's disease,no dementia,16,16,size,same,no,two brain banks (strata); CA3: 15 / 16
+GSE174415,36712876,spontaneous preterm birth,placenta,"preterm birth, 30 weeks","term, 39 weeks",16,16,size,same,no,weeks of pregnancy and disease cannot be told apart
+GSE6011,35917173,Duchenne muscular dystrophy,thigh muscle,"Duchenne, first years of life",children without muscle disease,23,14,size,same,no,
+GSE48350,40799385 41588460 42483877,Alzheimer's disease,postcentral gyrus,Alzheimer's disease,"no dementia, 60 years or older",25,24,size,differs,no,patients added and scanned later than all controls
+GSE5281,41588460 42483877,Alzheimer's disease,"visual cortex, captured neurons",Alzheimer's disease,no dementia,19,12,size,differs,no,"patients: 10 ng RNA, controls: 10 ug"
+GSE120642,39633575,critical limb ischaemia,calf muscle,critical limb ischaemia,healthy older adults,16,15,size,differs,no,"patients: amputated legs, controls: needle biopsies"
+GSE55235,42147794,rheumatoid arthritis,synovium,rheumatoid arthritis,healthy joints,10,10,size,differs,no,healthy joints: after death or injury
+GSE3307,35917173,Duchenne muscular dystrophy,thigh muscle,Duchenne,healthy volunteers,10,13,size,differs,no,children against adult volunteers
+GSE126848,39173955 42783754,fatty liver,liver,fatty liver,normal weight,31,14,size,differs,A597,controls collected elsewhere (A597)
+GSE57338,36699999,heart failure,left ventricle,heart failure,organ donors,177,136,size,differs,A582,controls are organ donors; the claim's own new samples are blood
+GSE5406,36699999,heart failure,left ventricle,heart failure,organ donors,194,16,size,differs,A597,controls are organ donors
+"E-MTAB-11937, E-MTAB-11938",36810732,chronic tendinopathy,patellar tendon,tendinopathy,healthy men,9,5,counts,differs,no,"healthy: five men, day and night; patients: one hour each (five day, four night)"
+"GSE54456, GSE63979",32132203,psoriasis,skin,lesion,healthy or own uninvolved skin,,,no,,"A570, A617","psoriasis has its own study (A570, A617)"
+GSE73712,36712876,spontaneous preterm birth,placenta,preterm birth,term,10,5,no,,no,too few: 5 term placentas
+GSE109178,35917173,Duchenne muscular dystrophy,thigh muscle,Duchenne,normal,17,6,no,,no,too few: 6 controls
+GSE133099,39351493,obesity,fat cells,obese,lean,6,6,no,,no,too few: 6 and 6
+GSE133666,39351493,obesity,omental fat,obese,,18,0,no,,no,no lean people
+GSE55008,39351493,obesity,omental fat,obese,lean,3,4,no,,no,too few: 3 and 4
+GSE155960,39351493,obesity,"fat, single cells",obese,lean,3,3,no,,no,too few: 3 and 3
+GSE231656,39351493,obesity,two fat depots,,,,,no,,no,too few: 6 men
+GSE74000,38822329,acute liver failure,liver,acetaminophen,healthy,3,2,no,,no,too few: 3 and 2
+GSE38941,38822329,acute liver failure,liver,hepatitis B,normal,4,10,no,,no,too few: 4 patients (17 pieces)
+GSE206528,42304925,erectile dysfunction,"corpus cavernosum, single cells",erectile dysfunction,normal,5,3,no,,no,too few: 5 and 3
+GSE41571,36946412,carotid plaque,captured macrophages,ruptured,stable,5,6,no,,no,too few: 5 and 6
+CommonMind,31399567,schizophrenia,prefrontal cortex,schizophrenia,no psychiatric illness,46,46,no,,no,not public: access by application
+ROSMAP single nuclei,40774247,Alzheimer's disease,prefrontal cortex,Alzheimer's disease,no dementia,159,250,no,,no,not public: access by application
+GSE45642,23671070,major depression,six brain regions,depression,no psychiatric illness,34,55,no,,no,only the controls were deposited
+Lille liver cohort,42479835,fatty liver and fibrosis,liver,steatohepatitis,normal liver,71,71,no,,no,not public; hours of biopsy recorded

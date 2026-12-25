@@ -5,6 +5,7 @@
 The query was fixed before any abstract was sorted. It asks for a clock word in the title, a clock gene (or rhythmic genes) in the abstract, people with a
 condition, and a word of change; papers with cancer in the title and reviews are left out."""
 import csv
+import html
 import json
 import re
 import time
@@ -55,7 +56,8 @@ def fetch(query):
 
 
 def text(s):
-    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", s or "")).strip()
+    """Tags out, "P < 0.05 ... > 0.05" kept (a first version cut the text between such signs: 2026-12-26)."""
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"</?[a-zA-Z][a-zA-Z0-9]*(\s[^<>]*)?/?>", " ", html.unescape(s or "")))).strip()
 
 
 if __name__ == "__main__":
