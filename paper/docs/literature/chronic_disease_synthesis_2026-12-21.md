@@ -8,8 +8,9 @@ a systematic review.
 ## Prior knowledge in one paragraph
 Human clock studies in chronic disease are single-tissue, small, and mostly untimed. They report a lower clock in the
 affected organ: lower clock-gene levels in lung, sputum and blood cells in COPD and smokers (Rahman lab; mean level,
-not rhythm amplitude); fewer and weaker rhythms in subcutaneous fat (Stenvers 2019, 6 vs 6) and muscle in T2D, with a
-timed null in fat (Otway 2011, n = 27); weaker, shifted rhythms in post-mortem depressed brain (Li 2013). Mouse work
+not rhythm amplitude); fewer and weaker rhythms in subcutaneous fat (Stenvers 2019, 6 vs 6) and in cultured muscle cells
+in T2D (Gabriel 2021, 5 vs 7 donors; its biopsies were taken at one hour, corrected 2026-12-26), with a timed null in fat
+(Otway 2011, n = 27); weaker, shifted rhythms in post-mortem depressed brain (Li 2013). Mouse work
 adds systemic routes (cytokines, hypoxia, glucocorticoids, flattened feeding) and phase shifts between organs (the
 high-fat liver advances by hours). Reviews treat "internal desynchrony" as a driver of chronic disease, on laboratory
 and shift-work evidence. The one body-wide human amplitude result concerns ageing (Talamanca 2023, GTEx). **No human
@@ -21,7 +22,7 @@ organs other than the diseased one.**
 |---|---|---|---|
 | COPD | lung-local clock loss (human mean level; amplitude animal only); systemic only by animal routes | organs stay coupled and in phase (A233, A380); in fast deaths clock amplitude lower body-wide, timed ratio 0.82, lung among the lowest but no organ beyond the rest, not steroid users, beyond companions (A545, registered on seen data) | **extends**: first human evidence that COPD lowers the clock beyond the lung, across organs, with synchrony kept |
 | smoking | lung and blood-cell clock lower; systemic rhythms disturbed in mice | coupling and phase unchanged (A233); amplitude not decided (A545 Q -0.10, Holm p 0.17) | no systemic smoking effect shown; COPD's is not reproduced by smoking alone (comorbidity not separable) |
-| T2D | fewer / weaker rhythms in fat, muscle, islets (small, mixed; timed null in fat); inter-organ desynchrony inferred, never measured | metabolic organs stay coupled (A164, equivalence), no phase shift and the mouse multi-hour advance excluded (A235); untimed amplitude lower across organs in fast deaths, not in timed form (A545); pooled loss beyond 10 % excluded (A382) | **contradicts** the inferred desynchrony; amplitude mixed |
+| T2D | fewer / weaker rhythms in fat, cultured muscle cells, islets (small, mixed; timed null in fat); inter-organ desynchrony inferred, never measured | metabolic organs stay coupled (A164, equivalence), no phase shift and the mouse multi-hour advance excluded (A235); untimed amplitude lower across organs in fast deaths, not in timed form (A545); pooled loss beyond 10 % excluded (A382) | **contradicts** the inferred desynchrony; amplitude mixed |
 | obesity | weak or no amplitude change in humans; mouse phase advance and feeding-driven desynchrony | no phase shift (A235), coupling equivalent pooled (A164); post hoc fast-death coupling lean, muscle-led (A450); amplitude not decided (A545) | the mouse paradigm does not transfer; coupling lean pending registration |
 | hypertension | local kidney / vessel / adrenal clocks, animal only | nothing changes (A233, A380, A382, A545) | consistent: no systemic effect |
 | IHD / heart failure | peripheral heart clock intact (n = 64 transplant hearts); central outputs dampened | nothing decided (A233, A380, A545) | consistent |
