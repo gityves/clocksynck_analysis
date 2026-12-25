@@ -16005,3 +16005,100 @@ Outputs' state per unit of clock (1 = as large as in the bulk reference); 37 cel
 - By tissue: above both references in lung, both heart tissues, liver, colon and fat; not in breast (0.06 [-0.03, 0.15]).
 - Coherence, not a test: 6.9 [3.6, 10.8], hours exchanged 2.4, matched genes 2.1.
 <!-- src: paper/exploratory/A611_coherent_outputs/output/{a611,a611_cells,power}.csv -->
+
+## A612 (scored 2026-12-25; registration ae5f089b, power note 00f38d20): the genes that go with the body's clock are daily genes; a third of an organ's daily programme is common to the organs, the rest its own; intensive care loses more of the own part (H612.1 and H612.3 pass; H612.2 passes in living persons and baboons, not in mice or single cell types)
+17 organs of sudden deaths, 239 donors, 17,545 genes (clock genes left out). Common part: what goes with the clock in the other organs. Own part: the rest. Other contexts: share of each part kept per unit of their own clock (1 = as in sudden deaths).
+
+- **It is time (H612.1).** Programmes read from the clock of the donor's other organs, without hours, against the programmes by the hour of death: alikeness common 0.97 [0.94, 1.01], own 0.98 [0.93, 1.02] (1 = the same genes, sizes and hours).
+- **Share of the common part: 0.33 [0.30, 0.36]** (as measured 0.33 [0.26, 0.39]). Low in skin 0.10, liver 0.11, muscle 0.11, brain 0.16; high in artery 0.71, gut wall 0.59, heart 0.58, fat 0.55 (organs with an interval narrower than 0.3).
+- **The own part is found again in the same organ (H612.2):** living persons p < 0.001 (Holm < 0.001; best match in 3 of 3 organs), baboons 0.013 (Holm 0.038; 3 of 13 best: heart, liver, muscle), mice 0.087 (Holm 0.17; brain, liver), single cell types 0.11 (Holm 0.17; brain, liver).
+
+| kept of | common part | own part | own minus common |
+|---|---|---|---|
+| **intensive care (H612.3)** | 0.78 [0.67, 0.88] | 0.54 [0.44, 0.64] | -0.23 [-0.34, -0.12] |
+| intensive care, age and sex balanced | 0.83 [0.72, 0.93] | 0.57 [0.45, 0.68] | -0.26 [-0.39, -0.14] |
+| slow deaths | 0.90 [0.74, 1.06] | 0.76 [0.59, 0.93] | -0.13 [-0.32, 0.06] |
+| living persons | 0.73 [0.53, 0.92] | 1.17 [0.86, 1.49] | 0.45 [0.12, 0.78] |
+| single cell types of healthy organs | 0.63 [0.47, 0.79] | 0.29 [0.18, 0.40] | -0.34 [-0.52, -0.16] |
+| cells in a dish | 0.65 [0.40, 0.90] | 0.03 [-0.06, 0.13] | -0.62 [-0.90, -0.33] |
+| baboons | 0.76 [0.55, 0.98] | 0.34 [0.08, 0.60] | -0.42 [-0.81, -0.04] |
+| mice (orthologues) | 0.32 [0.24, 0.40] | 0.07 [0.03, 0.12] | -0.25 [-0.34, -0.15] |
+
+- **Intensive care:** the own part suffers more in lung (-0.95), liver (-0.62), skin (-0.62), gut wall (-0.49); organs differ (p 0.006). Other programmes lose at least as much of their own part (A616), so this is not shown to be the clock's. 0.59 [0.43, 0.75] of what goes with the clock in these patients is not in the yardstick: either new rhythms or illness that moves clock and genes together; without hours this is not decided. As measured the difference is -0.90 [-1.79, -0.02].
+- **A dish keeps the common part and not the own one** (five series: myotubes, fibroblasts, liver cells). Liver cells are the exception (0.25 [0.16, 0.34]).
+- **Cell types (shown):** the liver's own part is in hepatocytes (0.56 [0.30, 0.82]; other liver cells 0.19 to 0.27), the brain's in oligodendrocytes (0.80 [0.44, 1.17]) and excitatory neurons (0.56 [0.26, 0.85]).
+- **Catalogue** (`$SCCC_DATA/a612_cache/catalogue.parquet`: size, hour, p of every gene in every tissue). 7,347 genes daily (q < 0.05) in at least one organ, 4,349 in one only, 12 in 11 or more (FAM76A, THRA, MTERF2, MMP14, CAMKK1, LPCAT3). Where a gene is daily in 7 or more organs its hour is within 3 h of its mean in 95%. "In one only" depends on power; the share above does not. Among the 25 clearest of the liver's own: FTCD, SGK2, G6PC1, GCKR; of the brain's: KCNH4, NIM1K, ZFYVE28, MAPK10, HOMER1.
+- **Limits.** Nothing about hours in intensive care. Three organs only in living persons. An own part is relative to the 17 organs. In breast, prostate, colon and adrenal the split is too imprecise to read. H612.3 called 4 of 40 simulations without a difference, the most its gate allows; the difference here is four errors from 0.
+<!-- src: paper/exploratory/A612_gene_atlas/output/{tests,organs,contexts,catalogue_counts,organs_per_gene,common_genes,own_genes,same_organ_*}.csv -->
+
+## A613 (scored 2026-12-25; registered with A612): the clock's own factors stand behind the common part; no cue factor does; nothing is found behind the own part (H613.1 passes, H613.2 and H613.3 fail)
+- **Control (H613.1):** genes bound by the clock's factors are more daily in the common part than random sets of factors (41 against 9, 95 % 20; p < 0.001). Of 156 factors 4 are called at q < 0.05, all of the clock: CRY1, ARNTL, HLF, TEF. Hours after BMAL1's own peak: genes bound by BMAL1 10 h, by HLF and TEF 15 h, the known order of E-box and D-box genes.
+- **Cues (H613.2):** none of nine; best CREB1 (p 0.083) and PPARA (0.13); glucocorticoid receptor 0.95. What could have been seen, over BMAL1's activity: PPARA 0.3, SREBF1 0.5, SRF 0.6, NR3C1 0.8, CREB1 1.0: a cue as strong as BMAL1 would have been seen (CREB1 at the limit), one half as strong only for PPARA and SREBF1.
+- **Own part (H613.3):** the factors that set an organ apart do not do so again in the same organ of baboons and mice (p 0.39).
+- **Binding explains little:** of the common part 5.2% (clock's factors 2.1%, random ones 0.8%), of the own part 2.9% (clock's factors 0.7%, random ones 0.7%).
+- **Processes (descriptive, 50 Hallmark sets):** none stands out, common part (lowest q 0.65) or own parts (lowest q 0.82).
+<!-- src: paper/exploratory/A613_regulators/output/{control.json,tests,factors_common,factors_organs,explained,processes_common,processes_organs} -->
+
+## A614 (scored 2026-12-25; registered with A612): in the human liver, genes that need the liver's own clock and genes the body drives do not part, in intensive care or in disease (H614.1 and H614.2 fail)
+- **Intensive care (74 livers):** kept of the genes that need the liver's clock 0.20 [-0.01, 0.42], of those the body drives 0.36 [-0.01, 0.72]; difference 0.15 [-0.19, 0.50], p 0.82. Both lose most of their programme. Slow deaths: 0.78 and 0.77.
+- **Liver disease (13 cohorts, 766 cases):** cases keep 0.96 [0.82, 1.12] and 0.95 [0.77, 1.18] of the controls'; one over the other 1.01 [0.85, 1.21], p 0.55. A loss beyond a quarter of either group is excluded.
+- Whether human genes divide as in mice stays open: the human liver keeps the mouse programme (power note), not shown to keep its division of work.
+<!-- src: paper/exploratory/A614_own_clock_or_body/output/{gate.json,tests,cohorts_disease,cohorts_tumour}.csv -->
+
+## A615 (scored 2026-12-25; registered with A612): disease as a whole leaves the common part; the organ's own part is lost in inflamed skin, all of it in psoriasis, and is not shown to be lost elsewhere (H615.1 passes; H615.2 and H615.3 pass against labels, not against other programmes)
+114 cohorts, 5,042 cases, 3,276 controls, 24 diseases with two cohorts or more. Ratio case / control (1 = nothing lost).
+
+| | value | p, labels | clock read as the companions | companions, mean | p, companions | Holm |
+|---|---|---|---|---|---|---|
+| **own part (H615.1)** | **0.73 [0.62, 0.86]** | < 0.001 | 0.66 | 1.03 | 0.002 | **0.007** |
+| own over common (H615.2) | 0.76 [0.64, 0.91] | 0.003 | 0.72 | 0.93 | 0.038 | 0.075 |
+| new rhythms, same disease minus others (H615.3) | 0.35 (z 2.1) | 0.018 | z 1.8 | z 0.7 (95 % 2.4) | 0.11 | 0.11 |
+| common part (shown) | 0.95 [0.86, 1.05] | 0.13 | 0.92 | 1.15 | | |
+
+| set | cohorts | common part | own part | p, own |
+|---|---|---|---|---|
+| **psoriasis** | 12 | 0.82 [0.67, 1.00] | 0.07 [0.03, 0.15] | < 0.001 |
+| all without psoriasis (post hoc) | 102 | 0.99 [0.89, 1.11] | 0.84 [0.72, 0.99] | 0.012 |
+| other inflamed skin (post hoc) | 18 | 0.95 [0.75, 1.21] | 0.54 [0.35, 0.85] | 0.006 |
+| organs other than skin | 84 | 1.02 [0.91, 1.14] | 0.91 [0.77, 1.07] | 0.089 |
+| tumours against the same organ of the person | 9 | 1.25 [0.89, 1.77] | 0.20 [0.07, 0.55] | < 0.001 |
+
+- **The pooled pass is mostly the skin.** Of 41 diseases only psoriasis holds after correction (own part, Holm 0.02); in 11 of its 12 cohorts the lesion keeps less than 0.2 of the own part, control skin 0.79. Without psoriasis the diseases do not differ (p 0.40). Next is hypertrophic cardiomyopathy (0.17 [0.04, 0.66], two cohorts, q 0.09): a lead.
+- **Organs other than skin:** no loss shown; a loss beyond a quarter is excluded.
+- **Exception (shown): diseased hearts keep less of the common part**, 0.76 [0.63, 0.91] (10 cohorts, 822 cases; Holm over 11 organs 0.005), mostly hypertrophic cardiomyopathy (0.46 [0.29, 0.73], two cohorts); without it 0.86 [0.70, 1.05]. Not compared with other programmes.
+- **New rhythms (H615.3):** cohorts of one disease share changes more than cohorts of different diseases, but so do other programmes: not shown to be the clock's, so no gene is listed.
+- **As measured** (main axes left in) the cohorts are too noisy to read: own part 0.59 [0.26, 1.33], common 0.84 [0.56, 1.26]; psoriasis, own part 0.81 [0.13, 5.05]. The loss in psoriasis therefore rests on taking out the main axes.
+- **Series with known hours (shown):** fat in type 2 diabetes keeps 0.56 and 0.42, lean healthy 0.72 and 0.68 (common, own; six persons each): not told apart. Muscle cells in a dish have no own part, ill or healthy.
+- **Limits.** Clock and genes of one library: healthy organs read by their own clock give 0.8 to 2.3 of the common part (organs with >= 100 donors), the same for cases and controls. A gene that a lesion makes in cells that do not cycle looks lost. No hours.
+<!-- src: paper/exploratory/A615_disease_programmes/output/{tests,classes,cohorts,new_table,new_classes,as_measured,posthoc_sets,companions}.csv -->
+
+## A616 (scored 2026-12-25; registration d8daf3cd, **post hoc**): the loss of the skin's own programme in psoriasis is the clock's; that of tumours is not (any programme loses its organ's part); intensive care stays undecided
+| | clock | other programmes, mean | number | p | Holm |
+|---|---|---|---|---|---|
+| psoriasis, own part, case / control | 0.17 | 0.83 [0.70, 0.98] | 38 | < 0.001 | 0.002 |
+| tumours, own part, tumour / same organ | 0.48 | 0.33 [0.24, 0.44] | 21 | 0.72 | 0.72 |
+| intensive care, own minus common part | -0.23 | -0.50 [-0.60, -0.40] | 8 | 0.96 | not tested |
+| shown: other inflamed skin, own part | 0.32 | 0.94 [0.86, 1.03] | 67 | 0.002 | not tested |
+| shown: organs other than skin, own part | 0.88 | 1.00 [0.94, 1.07] | 74 | 0.17 | not tested |
+
+- **Tumours:** the organ's part of every programme goes, as expected of a tumour that loses its organ's identity; nothing in it is shown to be the clock's.
+- **Intensive care:** only 8 programmes hold both parts there (20 needed). They lose more of their own part than the clock does, so nothing suggests that the loss of A612 is the clock's.
+- **Lost, not moved to another hour (shown).** Own part in psoriasis at the yardstick's hour: uninvolved skin 0.79 [0.60, 0.97], lesion 0.05 [-0.09, 0.19]; six hours off: -0.34 and -0.28, the same in both. Tumours: 0.51 to 0.10, six hours off -0.10 and 0.04.
+- **Not a matter of level (shown; reading fixed before any value).** On the half of the skin's own genes whose level the plaque keeps (1,250 genes, median change 7%) the own part is lost as much: 0.06 [0.03, 0.15] of the control skin's; on the half that changes most (32%) 0.11 [0.05, 0.24]. The plaque still makes these genes; they no longer go with its clock.
+
+**Two clocks at once** (`two_clocks.py`, exploratory; the direct test the user asked for first). Outputs of one skin sample against its own clock and that of the same person's other sample, together; the samples share no library. 458 persons with psoriasis (9 series), 202 with atopic dermatitis (6).
+
+| outputs of | common part: own clock | common part: other sample's | own part: own clock | own part: other sample's |
+|---|---|---|---|---|
+| **psoriasis, lesion** | 1.24 [0.96, 1.52] | -0.15 [-0.53, 0.24] | -0.02 [-0.23, 0.18] | 0.26 [-0.05, 0.57] |
+| psoriasis, uninvolved skin | 1.50 [1.04, 1.96] | -0.09 [-0.45, 0.28] | 0.77 [0.41, 1.14] | -0.12 [-0.40, 0.16] |
+| atopic dermatitis, lesion | 1.36 [0.91, 1.81] | -0.04 [-0.66, 0.59] | 0.72 [0.32, 1.12] | -0.07 [-0.62, 0.48] |
+| atopic dermatitis, uninvolved skin | 1.73 [1.21, 2.24] | -0.16 [-0.56, 0.25] | 1.02 [0.25, 1.78] | -0.01 [-0.68, 0.65] |
+| tumours | 0.98 [0.74, 1.22] | -0.05 [-0.25, 0.15] | 0.09 [-0.24, 0.41] | 0.03 [-0.23, 0.28] |
+| tissue beside the tumour | 0.55 [0.32, 0.78] | 0.65 [0.33, 0.97] | 0.49 [0.27, 0.70] | -0.13 [-0.43, 0.17] |
+
+- **In a plaque the genes common to all organs go with the plaque's clock**, not with that of the uninvolved skin; **the skin's own genes no longer go with the plaque's clock** (-0.02, uninvolved skin 0.77).
+- **Not decided: whether the skin's own genes in the plaque go on with the body** (0.26 [-0.05, 0.57]; 3 of 9 series carry it). About 1,100 paired patients would decide a value of this size (80 % at one-sided 5 %).
+- **Check on a known truth** (`power_two_clocks.py`: the same series, planted programmes, 96 runs at each of two strengths). The other clock's part: a true 0 is read as -0.05 to 0.02, a true 0.30 as 0.18 to 0.25; intervals hold the truth in 88% to 100%. Intervals of values near 1 are too narrow (77% to 90%; the yardstick's own error is not in them). A first p value for the other clock (its samples exchanged between persons) called 8% to 26% of true zeros and was dropped.
+- **Limits.** How ill the plaque is may move clock genes and the skin's own genes together and hide a link to the plaque's clock. The two samples of a person may share a batch.
+<!-- src: paper/exploratory/A616_own_part_companions/output/{tests,clock,skin_pairs,turned,levels,two_clocks,two_clocks_series,power_two_clocks,companions}.csv -->
