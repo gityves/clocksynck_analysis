@@ -16257,7 +16257,7 @@ At margins of 30 % and 1.5 h, 51 of the 70 sortable readings stay "not decided";
 | gum disease (69 pairs) | 0.91 | 0.001 | 0.80 | 0.65 |
 | carotid plaque (32 pairs) | 0.69 | 0.11 | 0.76 | 0.72 |
 
-The studies could see the loss; the check could not have let it pass. This does not show that the loss is the clock's: other genes of similar expression often lose as much in the same lesions, which is why the bar is so high.
+The studies could see the loss; the check could not have let it pass. This does not show that the loss is the clock's: sets of genes of similar expression vary widely in the same lesions (gum: median amplitude 0.90, one in twenty below 0.65; plaque: 0.96 and 0.72), which is why the bar is so high.
 
 **A gap in the compass.** The lesion route tests only whether the lesion has MORE clock variance than its reference (`paired.calibrated_r`, upper tail). `log_var_ratio_beats_gene_sets = False` therefore says nothing about a loss. Five readings with a loss at p < 0.05 are concerned: gum disease, carotid plaque, uterine fibroid (0.67, p 0.032; its A254 reading passed the gene sets but was not one of the scored tests) and one bowel series read twice (GSE179285, 0.87 and 0.85; the largest bowel series, 454 pairs, gives 0.99). Hours are tested on both sides and are not touched, so the psoriasis delay is not either.
 
