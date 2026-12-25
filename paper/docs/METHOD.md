@@ -42,7 +42,8 @@ Three questions are answered by different statistics and reported separately:
   generic person-level variation can create a difference on its own (CLAUDE.md, statistics).
 - Before writing "not clock-specific", state the smallest change the gene sets would have let pass. If it is larger than a
   change that matters (20 % of amplitude, 1 h), the verdict is "not decided" (A620: 62 of 70 failed checks). The lesion route
-  of the compass tests only a GAIN of clock variance; it says nothing about a loss (A620).
+  of the compass tested only a GAIN of clock variance until A621; it now reads both directions and gives the change needed to
+  pass. In three real lesions it sees a 20 % loss in at most 0.14 of draws (A621).
 - With recorded times the clock clears its companions easily (A200, breast surgery: rho 0.558 against pseudo-clock q95 0.215):
   the weakness is the untimed design at our sizes, not the companions as such.
 - Worked example, breast tumour stroma: fibroblasts are clock-shaped (C 0.668, 69 patients; A492) and the stromal classes share

@@ -16277,3 +16277,29 @@ The studies could see the loss; the check could not have let it pass. This does 
 
 **Ileum macrophages, inflamed Crohn's disease (later; A560).** Steroid treatment is recorded in none of the gut tables searched. GSE266616 records biologics only (three inflamed ileum samples without any). **Status unchanged:** a direct response of PER1, PER2 and NR1D1 is not excluded.
 <!-- src: $SCCC_DATA/atlas/{reichart2022_dcm,heart_global,heart_myocarditis}/donors.csv; $SCCC_DATA/gse266616/raw/*series_matrix; paper/exploratory/A558_group_baselines/output/after/heart_*/details/comparison.csv, untimed/intensive_care/details/comparison.csv -->
+
+## A621 (scored 2026-12-25; all three lesions SEEN, outcome predicted in the registration): the lesion test of the compass now works in both directions; gum disease, carotid plaque and uterine fibroid are not called and stay "not decided"
+**Simulation on the real pairs (200 draws per cell).** "Real lesion": an expression-matched set plays the clock, so the other genes change as they do in the lesion.
+
+| | pairs | largest false-call rate | 20 % loss seen | 30 % | 40 % | 50 % | 20 % loss seen if other genes were untouched |
+|---|---|---|---|---|---|---|---|
+| gum disease | 69 | 0 | 0.005 | 0.015 | 0.105 | 0.355 | 0.24 |
+| carotid plaque | 32 | 0.015 | 0.14 | 0.275 | 0.545 | 0.785 | 0.195 |
+| uterine fibroid | 30 | 0.045 | 0.025 | 0.08 | 0.24 | 0.51 | 0.095 |
+
+- **H621.1 (validity) passes** in all three. **H621.2 (a 20 % loss seen in 80 % of draws) fails** in all three.
+
+**Rerun (paper mode, seed of A478).**
+
+| | amplitude, lesion / own tissue (95 %) | swap p | p against matched sets | p against responsive sets | amplitude needed |
+|---|---|---|---|---|---|
+| gum disease | 0.80 [0.70, 0.91] | 0.001 | 0.21 | 0.44 | 0.62 |
+| carotid plaque | 0.76 [0.64, 0.90] | 0.003 | 0.072 | 0.18 | 0.66 |
+| uterine fibroid | 0.67 [0.51, 0.88] | 0.025 | 0.016 | 0.12 | 0.62 |
+
+- The 93 values A478 had saved come out identical (31 per lesion).
+- The fibroid had passed the two quantile checks of A254 (range of the sets as measured, not calibrated). The calibrated test asks for more and does not pass.
+
+**Reading.** The clock plane varies less in these lesions than in the person's own tissue. Whether that belongs to the clock is not decided, and these patients cannot decide it: many genes change their variance in a lesion, and that hides a moderate loss even when the test looks in the right direction. More pairs of the same kind help only if the gene sets agree better among themselves: gum has the most pairs and the lowest power.
+**Limits.** One test per lesion, no correction over the three (none passes anyway). The simulation scales the whole plane; a loss in some clock genes only is not covered.
+<!-- src: paper/exploratory/A621_two_sided_lesions/output/{simulation,h621,lesions,unchanged}.csv; code scripts/{a621,simulate}.py; clocksync tag before-two-sided-lesions for the previous package -->
