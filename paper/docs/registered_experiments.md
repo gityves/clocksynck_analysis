@@ -19931,4 +19931,12 @@ Expected power for H597.1 with about 40 cohorts: over 0.9 for a ratio of 0.68, 0
 - **set aside rightly:** F <= M. The check could see a change of the margin; what is there is smaller, or shared with other genes.
 Shown for all contrasts, detected or not: the chance that a true change of size M passes, Phi((M - F) / SD), and the same without gene sets (label threshold only): what the check costs.
 **Limits known now.** Among many readings 5 % have p < 0.05 by chance: "not decided" does not mean "real". Several contrasts share persons. F is itself estimated from a finite number of gene sets.
+**Note before any floor is computed (from reading the code and the headers).**
+1. The paired route of the compass asks only whether the lesion has MORE clock variance than its reference
+   (`paired.calibrated_r`, upper tail; `p_swap_upper`). A loss cannot pass there whatever its size, and the lower quantile of
+   the gene sets is not saved. Such readings (loss, p_upper >= 0.95) get a third label, **never tested**. A254 kept both tails
+   and is sorted by the rule.
+2. In the two-group route the gene sets are compared on the moment estimate, whose null SD is not saved. F uses the null SD of
+   the reported estimate, so it is approximate; the pass or fail is the saved one.
+3. Own noise is judged against changes of total variance of the gene sets, which are not saved: **cannot be audited**.
 **Code.** `paper/exploratory/A620_specificity_audit/scripts/a620.py`.
