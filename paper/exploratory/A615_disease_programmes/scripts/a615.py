@@ -6,6 +6,7 @@ and what it adds. Cohorts of A582, A589, A591, A596, A597 (tumours: A586), read 
     python a615.py companions --outside      # the same with the yardstick of the donors' other organs: ../output/companions_outside.csv
     python a615.py score                    # ../output/{tests,cohorts,classes,health,timed,new_table,new_classes}.csv
     python a615.py as_measured              # ../output/as_measured.csv: main axes of expression left in, everywhere
+    python a615.py post_hoc                 # ../output/posthoc_sets.csv: without psoriasis, other inflamed skin, the heart (sets chosen after scoring)
 Aggregates only."""
 import copy
 import re
@@ -497,6 +498,25 @@ def as_measured(n=1000):
     print(t.round(3).T.to_string())
 
 
+def post_hoc(n=N_BOOT):
+    """Sets of cohorts chosen after scoring, on the registered yardstick."""
+    Z = T.load(groups=(), elsewhere=False, second="own")
+    Y = T.yardstick(Z["sudden"], Z["genes"], learn=(0,), groups=T.GROUPS)
+    hs = [h.clean(Z["genes"]) for h in (cohort(c) for c in contrasts(Z["organs"])) if h is not None]
+    cs = [read_clock(h, C.CLOCK, Z["offset"][h.organ]) for h in hs]
+    k = [i for i, (h, c) in enumerate(zip(hs, cs)) if readable(c, h)]
+    hs, rows = [hs[i] for i in k], []
+    E, hcm = score_cohorts(hs, [cs[i] for i in k], Y, n, 0), "hypertrophic cardiomyopathy"
+    for name, inside in (("all (as registered)", lambda h: True), ("without psoriasis", lambda h: h.cls != "psoriasis"), ("inflamed skin without psoriasis", lambda h: h.organ == "skin" and h.cls != "psoriasis"),
+                         ("psoriasis", lambda h: h.cls == "psoriasis"), ("psoriasis, pairs of one person", lambda h: h.cls == "psoriasis" and h.pairs), ("psoriasis, without the two largest cohorts", lambda h: h.cls == "psoriasis" and h.case.sum() < 81),
+                         ("heart", lambda h: h.organ == "heart"), ("heart without hypertrophic cardiomyopathy", lambda h: h.organ == "heart" and h.cls != hcm), ("all without psoriasis and hypertrophic cardiomyopathy", lambda h: h.cls not in ("psoriasis", hcm))):
+        j = [i for i, h in enumerate(hs) if inside(h)]
+        rows.append(dict(set=name, cases=sum(int(hs[i].case.sum()) for i in j), controls=sum(int((~hs[i].case).sum()) for i in j), **result([E[i] for i in j], n)))
+    t = pd.DataFrame(rows)
+    t.to_csv(OUT / "posthoc_sets.csv", index=False)
+    print(t.round(3).T.to_string())
+
+
 def main():
     import argparse
     import json
@@ -504,7 +524,7 @@ def main():
     from clocksync.config import limit_threads
     from statsmodels.stats.multitest import multipletests
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["companions", "score", "as_measured"])
+    ap.add_argument("stage", choices=["companions", "score", "as_measured", "post_hoc"])
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--outside", action="store_true", help="companions: yardstick from the state in the donor's other organs, as for the clock")
     a = ap.parse_args()
@@ -514,6 +534,8 @@ def main():
         return run_companions(a.jobs, a.outside)
     if a.stage == "as_measured":
         return as_measured()
+    if a.stage == "post_hoc":
+        return post_hoc()
     gate, n, rng = json.load(open(OUT / "gate.json")), N_BOOT, np.random.default_rng(SEED)
     Z = T.load(groups=(), elsewhere=False, second="own")
     genes, sudden = Z["genes"], Z["sudden"]
