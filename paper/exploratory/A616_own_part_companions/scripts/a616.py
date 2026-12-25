@@ -2,6 +2,7 @@
 
     python a616.py companions [--jobs 6]     # ../output/companions.csv: the programmes of A615 in psoriasis, tumours, other sets, intensive care
     python a616.py score                     # ../output/{tests,clock,skin_pairs,turned}.csv
+    python a616.py levels                    # ../output/levels.csv: psoriasis, on the skin's genes whose level the plaque keeps, and on the others
 Aggregates only."""
 import argparse
 import copy
@@ -197,9 +198,49 @@ def score(n=2000):
     print(pd.DataFrame(both).round(2).T.to_string())
 
 
+def levels(n=2000):
+    """Is the skin's own part lost because the plaque no longer makes its genes? Read on the half of them whose level changes least, and most."""
+    limit_threads(8)
+    prepare()
+    Y, genes, rows = T.yardstick(_Z["sudden"], _Z["genes"]), pd.Index(_Z["genes"]), []
+    hs, cs = [], []
+    for h in _Z["cohorts"]:
+        c = D.read_clock(h, C.CLOCK, _Z["offset"][h.organ])
+        if h.cls == "psoriasis" and D.readable(c, h):
+            hs.append(h), cs.append(c)
+    y = [h.tissue.Y for h in hs]
+    change = pd.DataFrame({h.name: v[h.case].mean() - v[~h.case].mean() for h, v in zip(hs, y)}).reindex(genes)      # natural log
+    w = change.notna() * [h.case.sum() for h in hs]
+    d = ((change.fillna(0) * w).sum(1) / w.sum(1).where(w.sum(1) > 0)).to_numpy()
+    P0 = Y.P[:, 0, Y.organs.index("skin")]                                             # folds x (common, own, whole) x 2 x genes
+    used = np.any(P0[:, 1] != 0, (0, 1)) & np.isfinite(d)
+    half = np.median(np.abs(d[used]))
+    for name, keep in (("all genes", np.isfinite(d)), ("level changes least", np.abs(d) <= half), ("level changes most", np.abs(d) > half), ("made less in the plaque", d < -half), ("made more in the plaque", d > half)):
+        E = []
+        for i, (h, c) in enumerate(zip(hs, cs)):
+            R, (U, V) = L.Reading(c, Y, h.organ, programme=(P0 * keep).astype(np.float32)), (v[:, :n + 1] for v in D.draws(h, n, [SEED, 10, i]))
+            ref = R.reference()[0]
+            E.append(D.arm_equations(c, U, V, [(m[:, :2], S, size) for m, S, size in (R.moments(u) for u in U)], lambda S, R=R, ref=ref: R.regressors(S, ref), R.scale[:2]))
+        k = D.pooled(E)
+        r = D.log_ratios(k)
+        q, row = L.interval(r), dict(genes=name, own_genes=int((used & keep).sum()), median_fold_change=float(np.exp(np.median(np.abs(d[used & keep])))), series=len(hs))
+        for a, v in zip(("lesion", "control"), k):
+            lo, hi = L.interval(v)
+            for j, part in enumerate(PARTS[:2]):
+                row |= {f"{a}_{part}": v[0, j], f"{a}_{part}_lo": lo[j], f"{a}_{part}_hi": hi[j]}
+        for j, part in enumerate(PARTS):
+            row |= {f"ratio_{part}": np.exp(r[0, j]), f"ratio_{part}_lo": np.exp(q[0, j]), f"ratio_{part}_hi": np.exp(q[1, j])}
+        row["read"] = bool(row["control_own"] > 3 * (row["control_own_hi"] - row["control_own_lo"]) / 3.92)
+        rows.append(row)
+        D.log(name, "read")
+    t = pd.DataFrame(rows)
+    t.to_csv(OUT / "levels.csv", index=False)
+    print(t.round(3).T.to_string())
+
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["companions", "score"])
+    ap.add_argument("stage", choices=["companions", "score", "levels"])
     ap.add_argument("--jobs", type=int, default=6)
     a = ap.parse_args()
-    companions(a.jobs) if a.stage == "companions" else score()
+    companions(a.jobs) if a.stage == "companions" else levels() if a.stage == "levels" else score()

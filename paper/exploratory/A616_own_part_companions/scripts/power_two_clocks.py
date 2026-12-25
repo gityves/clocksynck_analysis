@@ -2,6 +2,8 @@
 of the two samples of a person drawn anew with the covariance the series show (between the samples too) and read with the clock's known error;
 programmes planted in GTEx (as A612) and in both samples. The uninvolved skin goes with its own clock; the lesion as CASES says.
 
+(`called` in the table as scored: the exchange test that `two_clocks.py` had then.)
+
     python power_two_clocks.py [--jobs 6] [--runs 96]       # ../output/power_two_clocks{,_runs}.csv; programmes as strong as in A612 and weaker (SIZES)
 """
 import argparse
@@ -95,8 +97,7 @@ def main():
     for (strength, case), r in R.groupby(["strength", "case"], sort=False):
         truth = CASES[case]
         for k, t in zip(KEYS, truth):
-            rows.append(dict(strength=strength, case=case, value=k, truth=t, mean=r[k].mean(), sd=r[k].std(), stated_se=((r[f"{k}_hi"] - r[f"{k}_lo"]) / 3.92).mean(), coverage=((r[f"{k}_lo"] <= t) & (r[f"{k}_hi"] >= t)).mean(),
-                             called=(r[f"{k}_p"] < .05).mean() if f"{k}_p" in r else np.nan, runs=len(r)))
+            rows.append(dict(strength=strength, case=case, value=k, truth=t, mean=r[k].mean(), sd=r[k].std(), stated_se=((r[f"{k}_hi"] - r[f"{k}_lo"]) / 3.92).mean(), coverage=((r[f"{k}_lo"] <= t) & (r[f"{k}_hi"] >= t)).mean(), runs=len(r)))
     pd.DataFrame(rows).to_csv(P.OUT / "power_two_clocks.csv", index=False)
     pd.set_option("display.width", 200)
     print(pd.DataFrame(rows).round(3).to_string(index=False))

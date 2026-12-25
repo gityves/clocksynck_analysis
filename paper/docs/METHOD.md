@@ -223,6 +223,7 @@ Which genes go with the clock, how strongly and when, and how much of that anoth
 - **Errors.** Persons of the context resampled; the yardstick learned again, genes chosen again, without each of 20 groups of donors (holding the genes gives errors up to half too small); three splits into fifths averaged; centred intervals.
 - **Specificity.** 172 other programmes of the same organs (processes, targets of factors that are not of the clock) through the same code; random genes share no state and cannot be read.
 - **Is it time?** Programmes read this way are those by the hour of death (alikeness 0.97 and 0.98, H612.1). Not testable where hours mean nothing (intensive care).
+- **Two clocks at once** (`A616_own_part_companions/scripts/two_clocks.py`). Scores of one sample on its own clock and on that of the person's other sample, together. Intervals only: exchanging the other clocks between persons is not a valid test (8 to 26 % false calls at 5 %).
 - **Limits.** Real parts only: a part kept at another hour reads as lost (`A616_own_part_companions/output/turned.csv` shows both). Without removing main axes the cohorts are too noisy to read.
 
 ## 5. Covariates of coupling (`Dataset.covariate`, `_core/covariate.py`, A19)
