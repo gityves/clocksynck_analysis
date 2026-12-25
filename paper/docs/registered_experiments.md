@@ -19940,3 +19940,20 @@ Shown for all contrasts, detected or not: the chance that a true change of size 
    the reported estimate, so it is approximate; the pass or fail is the saved one.
 3. Own noise is judged against changes of total variance of the gene sets, which are not saved: **cannot be audited**.
 **Code.** `paper/exploratory/A620_specificity_audit/scripts/a620.py`.
+
+## A621 (2026-12-25, user: "Yes add it"; method extension + rerun of three lesions, **ALL THREE SEEN**): a lesion test of clock strength that works in both directions
+**Why.** A620: the lesion route of the compass (`paired.calibrated_r`) tests only a gain of clock variance.
+**Method, fixed here.** Same statistic and same draws as now: t = (r of the clock - median r of the gene sets) / their SD, against t under label swaps applied alike to the clock and to every set. New: the lower tail.
+1. Change of the clock: r (log variance ratio) with a two-sided swap p < 0.05.
+2. Beyond the gene sets: for BOTH families, twice the tail of t on the side of r < 0.05.
+3. Both: "louder" or "quieter". Only 1: "moves with gene sets". Not 1: "kept" if the 95 % interval of the amplitude lies in 0.80 to 1.25, else "undecided". A family without a readable null: not called.
+4. Reported beside it: the smallest loss and gain that pass each family (2.5 % and 97.5 % quantiles of the null t, back in units of amplitude).
+Existing columns keep their meaning and their values.
+**Simulations on the pairs of the three lesions (array and sequencing values as deposited), 1,000 swaps, 200 + 200 sets.**
+- *Quiet tissue:* labels swapped at random within persons, clock of the case scaled by 1, 0.8, 0.7, 0.6, 0.5; 200 draws. Shows what the test sees when a lesion leaves other genes alone.
+- *Real lesion:* labels kept; each expression-matched set in turn plays the clock (left out of its family), scaled the same way. Shows what it sees among the changes the lesion really makes.
+- **H621.1 (validity, per lesion):** calls at scale 1 in at most 5 % of draws, allowing Monte Carlo error (exact 95 % lower limit <= 0.05), in both settings. A lesion that fails is not read.
+- **H621.2 (use, per lesion):** a 20 % loss is seen in >= 80 % of draws in the real-lesion setting. Otherwise a clock not beyond its gene sets reads "not decided".
+**Readings.** Gum disease (GSE16134), carotid plaque (GSE43292), uterine fibroid (GSE192352), as in A478, paper mode, same seed. **Expected, from the saved upper tails (1 - p):** gum about 0.10 and 0.22 one-sided, plaque 0.04 and 0.09, fibroid 0.01 and 0.06, for the matched and responsive sets. Twice the larger one is above 0.05 in all three, so **no call is expected**. A call or none is no replication either way: same patients.
+**Not done here.** No other lesion is reread (psoriasis belongs to another session; the bowel series are close to 1).
+**Code.** `clocksync` (`paired`, `compass/pairs`), `paper/exploratory/A621_two_sided_lesions/scripts/{a621,simulate}.py`.
