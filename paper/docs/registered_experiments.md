@@ -19917,3 +19917,18 @@ Expected power for H597.1 with about 40 cohorts: over 0.9 for a ratio of 0.68, 0
 - **Added before scoring, all towards wider limits or fewer verdicts.** (1) Exchanged labels cannot show what the disease itself (cell mix, inflammation) does to P. Matched gene sets in place of the clock can: with the true labels their P changes 1.12 times as much as the persons' sampling explains (median; 1.05 with exchanged labels). The excess enters each cohort's variance (0.02 of the log size at the median). (2) Hour and clock against the day also block "less than a known disturbance".
 - **Details fixed now.** (1) Organs after death: outside brain, blood and testis, states centred within the arms, error = the larger of persons drawn again and labels exchanged. (2) A class is read if the error of its log size is below 0.5 (A618); the others do not enter Holm. (3) "Without any one cohort": upper limit below 1 each time one is left out; needs two sources. (4) An hour or day reading of A618 beyond its margin speaks against; "something to restore" by the hour needs every reading beyond 1 h. (5) Limits of the mean are widened by the same factor. (6) Persons needed: an unchanged rhythm would then be called "little to restore" in 80 % of cases.
 - The scoring code ran on exchanged labels first (`score --exchanged 1`): no class passes Holm, H619.2 p = 0.998.
+
+## A620 (2026-12-25, user: "Yes go ahead"; audit of saved tables, rule written before any floor is computed): could the specificity checks of the disease contrasts have seen a change that matters?
+**Why.** In A254 the clock variance of gum disease and carotid plaque was lower than in the person's own tissue (p 0.0001, 0.003) and was set aside, because matched gene sets lose variance too. A clock-specific loss had to bring the amplitude below 0.65 and 0.72 to pass; 0.80 and 0.76 were seen. That is "not decided", not "generic". The two are **SEEN**, and so is every effect audited here; the floors of the other contrasts have not been looked at. No new claim can come out of this: it sorts old verdicts.
+**What is audited.** Saved contrasts of a disease or condition in humans that kept the range of their gene sets. Out: cancer (closed), fetal, other species, technical variants of a contrast (`_cal02`, `_auto`, neuronal anchors).
+- Compass, two groups: A558 `after` (intensive care: `untimed`), A560, A565, A566, A568, A590.
+- Compass, lesion against own tissue: A478 `lesion_*` and psoriasis, A479 `gut_*` and `taurus_pair_*`.
+- Earlier tables in the same units: A254, A382, A545, A555.
+**Floor F** = smallest change that passes both families of gene sets: their 95th percentile in z times the null SD of the contrast (or their 5 % quantile as saved).
+**Margins M.** Clock volume: amplitude 0.80 or 1/0.80. Hour: 1 h. Own noise: x1.5 or 1/1.5. Coupling has no floor of its own (it follows volume or noise) and is not audited.
+**Sorting** of every reading with label p < 0.05 (as reported; adjusted p shown beside it) that failed the gene sets:
+- **not decided:** F > M. A change of the margin would fail more often than pass.
+- **set aside rightly:** F <= M. The check could see a change of the margin; what is there is smaller, or shared with other genes.
+Shown for all contrasts, detected or not: the chance that a true change of size M passes, Phi((M - F) / SD), and the same without gene sets (label threshold only): what the check costs.
+**Limits known now.** Among many readings 5 % have p < 0.05 by chance: "not decided" does not mean "real". Several contrasts share persons. F is itself estimated from a finite number of gene sets.
+**Code.** `paper/exploratory/A620_specificity_audit/scripts/a620.py`.
