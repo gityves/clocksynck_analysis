@@ -16046,6 +16046,7 @@ Outputs' state per unit of clock (1 = as large as in the bulk reference); 37 cel
 <!-- src: paper/exploratory/A614_own_clock_or_body/output/{gate.json,tests,cohorts_disease,cohorts_tumour}.csv -->
 
 ## A615 (scored 2026-12-25; registered with A612): disease as a whole leaves the common part; the organ's own part is lost in inflamed skin, all of it in psoriasis, and is not shown to be lost elsewhere (H615.1 passes; H615.2 and H615.3 pass against labels, not against other programmes)
+**Corrected by A617 (2026-12-25): the loss in psoriasis is not confirmed in 11 new series at the registered bar (own part 0.46 [0.18, 1.15] of uninvolved skin, Holm 0.058) and is smaller than here. It stays out of every text.**
 114 cohorts, 5,042 cases, 3,276 controls, 24 diseases with two cohorts or more. Ratio case / control (1 = nothing lost).
 
 | | value | p, labels | clock read as the companions | companions, mean | p, companions | Holm |
@@ -16073,6 +16074,7 @@ Outputs' state per unit of clock (1 = as large as in the bulk reference); 37 cel
 <!-- src: paper/exploratory/A615_disease_programmes/output/{tests,classes,cohorts,new_table,new_classes,as_measured,posthoc_sets,companions}.csv -->
 
 ## A616 (scored 2026-12-25; registration d8daf3cd, **post hoc**): the loss of the skin's own programme in psoriasis is the clock's; that of tumours is not (any programme loses its organ's part); intensive care stays undecided
+**Corrected by A617 (2026-12-25): the loss in psoriasis is not confirmed in 11 new series at the registered bar (own part 0.46 [0.18, 1.15] of uninvolved skin, Holm 0.058) and is smaller than here. It stays out of every text.**
 | | clock | other programmes, mean | number | p | Holm |
 |---|---|---|---|---|---|
 | psoriasis, own part, case / control | 0.17 | 0.83 [0.70, 0.98] | 38 | < 0.001 | 0.002 |
@@ -16102,6 +16104,46 @@ Outputs' state per unit of clock (1 = as large as in the bulk reference); 37 cel
 - **Check on a known truth** (`power_two_clocks.py`: the same series, planted programmes, 96 runs at each of two strengths). The other clock's part: a true 0 is read as -0.05 to 0.02, a true 0.30 as 0.18 to 0.25; intervals hold the truth in 88% to 100%. Intervals of values near 1 are too narrow (77% to 90%; the yardstick's own error is not in them). A first p value for the other clock (its samples exchanged between persons) called 8% to 26% of true zeros and was dropped.
 - **Limits.** How ill the plaque is may move clock genes and the skin's own genes together and hide a link to the plaque's clock. The two samples of a person may share a batch.
 <!-- src: paper/exploratory/A616_own_part_companions/output/{tests,clock,skin_pairs,turned,levels,two_clocks,two_clocks_series,power_two_clocks,companions}.csv -->
+
+## A617 (scored 2026-12-25; registration f566b8c5, power note 24196e2d): psoriasis under treatment. The plaque's clock runs late in new patients too (H617.4 passes); the loss of the skin's own programme is about half there, not all, and misses the bar (H617.1, Holm 0.058); that programme rises in plaques that clear (H617.2 passes), not shown to be because they clear (H617.3, undecided)
+18 series; 592 patients with a plaque before and after treatment in the 16 that can be read and have a skin reference. New and never seen: PSORT (E-MTAB-14509, 139 patients). Cleared or still inflamed is read from ten plaque genes of the later biopsy.
+
+| test | value | p, labels exchanged | p, 35 other programmes | Holm | |
+|---|---|---|---|---|---|
+| H617.1 own part, plaque / uninvolved skin before treatment, 11 series never read for it (345 patients) | 0.46 [0.18, 1.15] | 0.021 | 0.012 | 0.058 | not passed |
+| **H617.2 own part, cleared plaques, after minus before** | **+0.61 [0.17, 1.04]** | < 0.001 | 0.004 | **0.016** | **passed** |
+| H617.3 that rise minus the rise in plaques still inflamed | +0.25 [-0.31, 0.81] | 0.20 | 0.034 | 0.20 | not passed |
+| **H617.4 PSORT before treatment, plaque against uninvolved skin (138 patients)** | **-1.09 h [-1.48, -0.71]** core loop; -1.39 h [-1.75, -1.02] 14 genes | < 0.001 both | | **< 0.001** | **passed** |
+| H617.5 after treatment, cleared minus still inflamed, core loop (290 patients) | +0.53 h [0.05, 1.06] | 0.019 | | 0.058 | not passed |
+
+**By the rules fixed before scoring**
+- **H617.1:** the loss that A615 found is not confirmed at the registered bar, with enough power to see a full loss. **It stays out of every text.** Same direction as before, but plaques of new patients keep 0.34 [0.11, 0.56] where uninvolved skin has 0.73 [0.49, 0.96]; the first value (0.07 [0.03, 0.15]) was too strong. In 10 of 11 series the plaque keeps -0.12 to 0.35; in one (GSE85034, 29 patients) both skins keep all of it.
+- **H617.2 passes, H617.3 does not:** the skin's own programme rises in plaques that clear; not shown to go with the clearing.
+
+**What each skin keeps** (1 = as in sudden deaths of GTEx)
+
+| | own part | its uninvolved skin | common part | its uninvolved skin |
+|---|---|---|---|---|
+| plaque before treatment, 11 new series | 0.34 [0.11, 0.56] | 0.73 [0.49, 0.96] | 0.93 [0.69, 1.18] | 1.48 [1.23, 1.72] |
+| cleared, after | 0.79 [0.53, 1.06] | 0.57 [0.32, 0.82] | 1.52 [1.17, 1.87] | 1.48 [1.22, 1.74] |
+| still inflamed, after | 0.34 [0.02, 0.66] | 0.71 [0.34, 1.08] | 1.36 [1.05, 1.68] | 1.13 [0.68, 1.58] |
+
+- **Cleared plaques read like uninvolved skin**, in both parts (ratio 1.39 [0.77, 2.50] and 1.03 [0.77, 1.36]).
+- **The second visit changes nothing by itself:** uninvolved skin after / before 0.91 [0.65, 1.28] (own) and 1.00 [0.77, 1.31] (common), 4 series.
+- **PSORT alone (unseen):** plaque / uninvolved skin 0.30 [0.09, 1.06] (labels 0.002); rise in cleared plaques +1.00 [0.28, 1.71] (labels < 0.001); that minus the rise in inflamed ones +0.65 [-0.38, 1.68] (labels 0.09).
+- **Six series had their "before" seen in A615.** Without them the rise in cleared plaques is +0.46 [-0.05, 0.96] (labels 0.035).
+- **Common part (shown, not corrected):** rises in cleared plaques (+0.66 [0.17, 1.15]), not in inflamed ones (1.16 and 1.14).
+- **Week 1 of PSORT**, when plaque genes have hardly moved: own part 0.46 [0.17, 0.76] against 0.20 [-0.07, 0.47] before. Undecided.
+
+**The hour of the plaque's clock**
+- **Before treatment** 0 % to 1.5 % of matched or responsive gene sets are as late: the delay of A347 holds in patients never seen.
+- **After treatment** the delay is less than half of what it was in cleared plaques (four series: -0.95 to +0.15 h on the core loop, rule of H601.4 met; PSORT alone -0.78 to +0.01 h, not met).
+- **It shrinks in plaques still inflamed as well** on the core loop (-1.63 to -0.43 h), not on 14 genes (-1.36 to -1.02 h). The difference between outcomes comes from the two earlier trials (+0.84 h [0.17, 1.56]); PSORT alone +0.15 h [-0.54, 0.89]. 10 % to 14 % of other gene sets differ as much: not shown to be the clock's.
+
+**Post hoc, after scoring (`within617.py`): the answer to H617.3 hangs on how trials are pooled.** Compared strictly within each trial and then averaged, the rise that goes with clearing is +0.52 [0.11, 0.93], and the plaque's loss -0.57 [-0.81, -0.33] (registered fit: +0.25 and -0.39); PSORT alone +0.49 [-0.36, 1.34]. On planted programmes both ways are equally good (120 runs; a full return found in 0.93 and 0.96, false calls 0.03 to 0.06), so nothing speaks for the second except its answer. The common part goes the other way (+0.93 to +0.52 [-0.11, 1.14]). The registered calls stand; only new patients can settle it.
+
+**Limits.** Who clears is not random and no trial treats a clock. Cleared is a state of the biopsy, not of the patient. No hours. Clock and genes of one library.
+<!-- src: paper/exploratory/A617_treatment_own_part/output/{tests,arms,ratios,per_series,series,companions,power,delay,delay_power,delay_companions,within,within_series,within_check}.csv; code scripts/{build_psort,a617,power617,score617,delay617,within617}.py -->
 
 ## A618 (scored 2026-12-25; registration 7ed7c428, power note 60454a92): over 120 disease contrasts the clock keeps its strength, 1.00 [0.95, 1.06] (H618.1 passes; no general loss, H618.2 fails); no single disease is shown to lose it (H618.3); disease by disease most stay unknown
 Strength: amplitude of the clock that the persons of a group share, cases / controls; cell mix removed, minus what matched genes do in the same arm (the primary reading, picked on planted clocks). One-sided 95 % limits.

@@ -224,6 +224,7 @@ Which genes go with the clock, how strongly and when, and how much of that anoth
 - **Specificity.** 172 other programmes of the same organs (processes, targets of factors that are not of the clock) through the same code; random genes share no state and cannot be read.
 - **Is it time?** Programmes read this way are those by the hour of death (alikeness 0.97 and 0.98, H612.1). Not testable where hours mean nothing (intensive care).
 - **Two clocks at once** (`A616_own_part_companions/scripts/two_clocks.py`). Scores of one sample on its own clock and on that of the person's other sample, together. Intervals only: exchanging the other clocks between persons is not a valid test (8 to 26 % false calls at 5 %).
+- **More than two arms** (`A617_treatment_own_part/scripts/a617.py: terms`, e.g. before and after x two outcomes): the same equations, equal to those for two arms to 1e-6. Trials are pooled in one fit; how a change splits between the two parts can hang on that pooling (A617: +0.25 or +0.52 for the same patients, both ways sound on planted programmes), so show the fit within trials beside it.
 - **Limits.** Real parts only: a part kept at another hour reads as lost (`A616_own_part_companions/output/turned.csv` shows both). Without removing main axes the cohorts are too noisy to read.
 
 ## 4d. Strength of the clock between two groups of persons (`paper/exploratory/A618_room_for_repair/scripts/a618.py`, 2026-12-25)
