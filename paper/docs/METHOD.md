@@ -226,6 +226,14 @@ Which genes go with the clock, how strongly and when, and how much of that anoth
 - **Two clocks at once** (`A616_own_part_companions/scripts/two_clocks.py`). Scores of one sample on its own clock and on that of the person's other sample, together. Intervals only: exchanging the other clocks between persons is not a valid test (8 to 26 % false calls at 5 %).
 - **Limits.** Real parts only: a part kept at another hour reads as lost (`A616_own_part_companions/output/turned.csv` shows both). Without removing main axes the cohorts are too noisy to read.
 
+## 4d. Strength of the clock between two groups of persons (`paper/exploratory/A618_room_for_repair/scripts/a618.py`, 2026-12-25)
+For cohorts with one tissue per person and no hours. Not in `clocksync`.
+- **Reading.** Variance between persons that the 14 clock genes share on the clock's plane, reading noise out; strength = root of cases / controls. Age, sex and strata out of the expression, arms balanced on them by overlap weights.
+- **Pooling.** Ratio of sums over cohorts, each on the scale of its whole clock state. No cohort is dropped for a weak clock: a disease that quiets the clock would drop its own cohorts.
+- **Excess.** Minus what 200 expression-matched gene sets share in the same arm, 10 main axes of expression (cell mix) removed. Chosen among four readings on clocks of known strength planted in the same cohorts (error at most 0.02); finds the loss of slow deaths in GTEx (0.69) in 100 of 100 draws of 32 + 20 donors.
+- **p values** need many matched sets: with 200 of them no test over 36 diseases can pass.
+- **Limits.** Strength and the spread of the persons' hours are not told apart. Controls from organ donors hide a loss. More variable clock genes (inflamed skin) read as strength: check through the outputs (`posthoc.py`).
+
 ## 5. Covariates of coupling (`Dataset.covariate`, `_core/covariate.py`, A19)
 - **Model.** beta = a_g + b x + M(z) f + M(w) x f + e, with e ~ N(0, (psi e^{gamma x} + |z + w x|^2 s_u) I + V),
   where s_u = tr S_u / 2.

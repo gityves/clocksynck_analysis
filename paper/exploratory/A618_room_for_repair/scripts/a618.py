@@ -6,7 +6,8 @@ Strength of the clock in disease / control: square root of the ratio of S, the v
     python a618.py power             # known truth, picks the primary reading: ../output/{planted,precision}.csv, primary.json
     python a618.py gtex --jobs 6     # known loss, slow against sudden deaths: ../output/{gtex,gtex_draws}.csv
     python a618.py gtex --jobs 6 --group icu --draws 0    # yardstick: intensive care against sudden deaths, ../output/gtex_icu.csv
-    python a618.py score             # ../output/{tests,classes,cohorts}.csv
+    python a618.py score             # ../output/first_scoring/{tests,classes,cohorts}.csv
+    python a618.py terms --fine --jobs 6 && python a618.py score --fine    # deviation after scoring: 2,000 control sets, 10,000 exchanges of labels -> ../output/{tests,classes,cohorts,between}.csv
 """
 from __future__ import annotations
 
@@ -44,6 +45,7 @@ MARGIN, Z95, MIN_COHORTS = 0.80, 1.645, 5
 ORGANS = ["Skin - Not Sun Exposed (Suprapubic)", "Lung", "Heart - Left Ventricle", "Heart - Atrial Appendage", "Liver", "Colon - Transverse", "Colon - Sigmoid", "Esophagus - Mucosa", "Muscle - Skeletal",
           "Adipose - Subcutaneous", "Adipose - Visceral (Omentum)", "Artery - Tibial", "Artery - Aorta", "Stomach", "Thyroid"]
 _T: list = []
+_FINE: dict = {}
 
 
 def log(*a):
@@ -87,7 +89,7 @@ def resample(case, strata, unit, rng, n=N):
     return W, P
 
 
-def read(X: C.Expression, case, strata, unit, w, seed, planted=True, n_sets=N_SETS) -> dict | None:
+def read(X: C.Expression, case, strata, unit, w, seed, planted=True, n_sets=N_SETS, n=N) -> dict | None:
     """S of the clock, of the control sets and of planted clocks per arm (0: cases), for both numbers of axes."""
     clock = C.restrict(C.CLOCK, X.level.index)
     if len(clock.genes) < A.MIN_CLOCK:
@@ -99,7 +101,7 @@ def read(X: C.Expression, case, strata, unit, w, seed, planted=True, n_sets=N_SE
     matched = C.matched_programmes(X, clock, n_sets, [*seed, 1])
     resp = [Waveform(tuple(s), clock.amp, clock.psi) for s in responsive_pseudo_genes(X.level, n_sets, np.random.default_rng([*seed, 2]), genes=clock.genes, responsive=RESPONSIVE_BROAD)]
     rng = np.random.default_rng([*seed, 3])
-    W, P = resample(case, strata, unit, rng)
+    W, P = resample(case, strata, unit, rng, n)
     arms = np.array([case, ~case], float) * w
     out = {}
     for k in (0, 10):
@@ -126,17 +128,22 @@ def read(X: C.Expression, case, strata, unit, w, seed, planted=True, n_sets=N_SE
     return dict(reads=out, eff=e, h=1 / (1 / e[0] + 1 / e[1]), n_case=int(case.sum()), n_control=int((~case).sum()))
 
 
-def cohort(i):
-    c = _T[i]
-    limit_threads(1)
-    warnings.filterwarnings("ignore")
+def load_contrast(c):
+    """(expression without age and sex, case, strata, person of each sample if paired, weights that balance the arms)."""
     m, case, strata = K.select(pd.read_csv(ROOT / c["bundle"] / "meta.csv", low_memory=False, dtype={"sample": str, "person": str}), c)
     st = np.zeros(len(case), int) if strata is None else pd.factorize(strata)[0]
     D = A.covariates(m)
     X = A.expression(c["bundle"], m["sample"]).adjusted(D)
     pairs = c["design"] == "pairs"
     w = np.ones(len(case)) if pairs else overlap_weights(pd.concat([D, pd.get_dummies(pd.Series(st, index=m.index, name="s").astype(str), drop_first=True).astype(float)], axis=1), case)
-    r = read(X, case, st, pd.factorize(m.person)[0] if pairs else None, w, (SEED, i))
+    return X, case, st, pd.factorize(m.person)[0] if pairs else None, w
+
+
+def cohort(i):
+    c = _T[i]
+    limit_threads(1)
+    warnings.filterwarnings("ignore")
+    r = read(*load_contrast(c), (SEED, i), **_FINE)
     log(c["name"], "read" if r else "too few clock genes")
     return r and dict(r, name=c["name"], cls=c["cls"], design=c["design"], source=c["source"], bundle=c["bundle"])
 
@@ -150,12 +157,13 @@ def sums(Q, reading, key, family=1):
     out = []
     for r in Q:
         d = r["reads"][k]
+        n_sets = (d["obs"].shape[1] - 1) // 2
         if key == "obs":
-            v = d["obs"][:, 0] - (d["obs"][:, 1:1 + N_SETS].mean(1) if family == 1 else d["obs"][:, 1 + N_SETS:].mean(1)) * excess
+            v = d["obs"][:, 0] - (d["obs"][:, 1:1 + n_sets].mean(1) if family == 1 else d["obs"][:, 1 + n_sets:].mean(1)) * excess
         elif key in ("boot", "null"):
             v = d[key][..., 0] - d[key][..., family] * excess
         elif key == "planted":
-            v = d[key] - d["obs"][:, 1:1 + N_SETS].mean(1)[:, None, None] * excess
+            v = d[key] - d["obs"][:, 1:1 + n_sets].mean(1)[:, None, None] * excess
         else:
             v = d[key] - d["boot"][:, :d[key].shape[1], 1][:, :, None, None] * excess
         out.append(v * r["h"] / d["scale"])
@@ -202,11 +210,13 @@ def contrasts():
 
 
 def stage_terms(a):
+    if a.fine:
+        _FINE.update(planted=False, n_sets=2000, n=10000)
     _T[:] = contrasts()
     log(len(_T), "contrasts")
     with Pool(a.jobs) as p:
         R = [r for r in p.map(cohort, range(len(_T)), chunksize=1) if r]
-    pickle.dump(R, open(OUT / "terms.pkl", "wb"))
+    pickle.dump(R, open(OUT / ("terms_fine.pkl" if a.fine else "terms.pkl"), "wb"))
     log(len(R), "read,", len(main_pool(R)), "in the main pool")
 
 
@@ -269,7 +279,6 @@ def organ(j):
 
 
 def stage_gtex(a):
-    global N_SETS
     from common import gtex
     primary = json.load(open(OUT / "primary.json"))["primary"]
     ill = (3, 4) if a.group == "slow" else (0,)
@@ -281,14 +290,12 @@ def stage_gtex(a):
     del pb
     with Pool(a.jobs) as p:
         R = p.map(organ, range(len(_T)), chunksize=1)
-    rng, rows, keep = np.random.default_rng([SEED, 91]), [], N_SETS
+    rng, rows = np.random.default_rng([SEED, 91]), []
     for d in range(a.draws + 1):
         Q = usable([r["draws"][d] for r in R])
-        N_SETS = keep if d == 0 else 50
         for name in READINGS:
             p = pooled(Q, name, rng)
             rows.append(dict(draw=d, reading=name, organs=len(Q), **{k: float(p[k]) for k in ("strength", "lower", "upper", "sd")}))
-    N_SETS = keep
     T = pd.DataFrame(rows)
     if not a.draws:
         T.to_csv(OUT / f"gtex_{a.group}.csv", index=False)
@@ -310,23 +317,24 @@ def calls(Q, name, rng) -> dict:
     null = log_strength(z[:, 0].sum(0), z[:, 1].sum(0))
     h = np.array([r["h"] / r["reads"][k]["scale"] for r in Q])
     O = np.tensordot(h, np.array([r["reads"][k]["obs"] for r in Q]), 1)                                        # arms x sets
-    change = O[0] - O[1]
+    change, n_sets = O[0] - O[1], (O.shape[1] - 1) // 2
     comp = lambda v: float((1 + np.sum(v <= change[0])) / (1 + len(v)))                                        # noqa: E731
     return dict(cohorts=len(Q), cases=sum(r["n_case"] for r in Q), controls=sum(r["n_control"] for r in Q), strength=float(p["strength"]), lower=float(p["lower"]), upper=float(p["upper"]), sd=float(p["sd"]),
-                p_labels=float((1 + np.sum(null <= p["log"])) / (1 + len(null))), p_matched=comp(change[1:1 + N_SETS]), p_responsive=comp(change[1 + N_SETS:]), clock_over_matched_control=float(O[1, 0] / O[1, 1:1 + N_SETS].mean()))
+                p_labels=float((1 + np.sum(null <= p["log"])) / (1 + len(null))), p_matched=comp(change[1:1 + n_sets]), p_responsive=comp(change[1 + n_sets:]))
 
 
 def stage_score(a):
     import coverage as V
-    primary = json.load(open(OUT / "primary.json"))["primary"]
-    R = usable(pickle.load(open(OUT / "terms.pkl", "rb")))
+    primary, out = json.load(open(OUT / "primary.json"))["primary"], OUT if a.fine else OUT / "first_scoring"
+    out.mkdir(exist_ok=True)
+    R = usable(pickle.load(open(OUT / ("terms_fine.pkl" if a.fine else "terms.pkl"), "rb")))
     M, rng = main_pool(R), np.random.default_rng([SEED, 92])
     skin = {"psoriasis", "psoriatic arthritis (skin)", "atopic dermatitis", *K.SKIN_NEW}
     inflamed = lambda r: r["cls"] in skin or (r["cls"] == "skin")                                              # noqa: E731
     pools = {"main pool": M, "controls from elsewhere": [r for r in R if r["source"] != "same"], "main pool, separate persons": [r for r in M if r["design"] == "groups"], "main pool, lesion against own tissue": [r for r in M if r["design"] == "pairs"],
              "main pool, without inflamed skin": [r for r in M if not inflamed(r)]}
     T = pd.DataFrame([dict(pool=n, reading=x, primary=x == primary, **calls(Q, x, rng)) for n, Q in pools.items() for x in READINGS])
-    T.to_csv(OUT / "tests.csv", index=False)
+    T.to_csv(out / "tests.csv", index=False)
     rows = []
     for x in READINGS:
         for where, S in (("main pool", M), ("controls from elsewhere", pools["controls from elsewhere"])):
@@ -341,11 +349,18 @@ def stage_score(a):
     order = D[k].sort_values("p")
     D.loc[order.index, "p_holm"] = np.minimum(np.maximum.accumulate(order.p * np.arange(len(order), 0, -1)), 1)
     D["little_to_restore"] = D.lower > MARGIN
-    D.to_csv(OUT / "classes.csv", index=False)
+    D.to_csv(out / "classes.csv", index=False)
+    rows = []                                                      # one estimate per disease, and how far diseases differ
+    for x in READINGS:
+        g = D[(D.reading == x) & (D.controls_from == "main pool") & (D.sd < 0.5)]
+        m, se, tau, p_het, _ = A.random_effects(np.log(g.strength.to_numpy()), g.sd.to_numpy())
+        rows.append(dict(reading=x, primary=x == primary, diseases=len(g), strength=np.exp(m), lower=np.exp(m - Z95 * se), upper=np.exp(m + Z95 * se), sd_between=tau, p_het=p_het, next_disease_lower=np.exp(m - Z95 * np.hypot(se, tau)), next_disease_upper=np.exp(m + Z95 * np.hypot(se, tau))))
+    B = pd.DataFrame(rows)
+    B.to_csv(out / "between.csv", index=False)
     pd.DataFrame([dict(reading=x, primary=x == primary, name=r["name"], cls=r["cls"], design=r["design"], source=r["source"], clock_rel_case=r["reads"][READINGS[x][0]]["rel"][0], clock_rel_control=r["reads"][READINGS[x][0]]["rel"][1], **calls([r], x, rng))
-                  for x in READINGS for r in R]).drop(columns="cohorts").to_csv(OUT / "cohorts.csv", index=False)
+                  for x in READINGS for r in R]).drop(columns="cohorts").to_csv(out / "cohorts.csv", index=False)
     pd.set_option("display.width", 260, "display.max_columns", 40, "display.max_rows", 200)
-    print(T.round(3).to_string(index=False), "\n\n", D[D.primary].drop(columns=["reading", "primary"]).round(3).to_string(index=False))
+    print(T.round(3).to_string(index=False), "\n\n", D[D.primary].drop(columns=["reading", "primary"]).round(4).to_string(index=False), "\n\n", B.round(3).to_string(index=False))
 
 
 if __name__ == "__main__":
@@ -353,6 +368,7 @@ if __name__ == "__main__":
     ap.add_argument("stage", choices=("terms", "power", "gtex", "score"))
     ap.add_argument("--jobs", type=int, default=6)
     ap.add_argument("--draws", type=int, default=100)
+    ap.add_argument("--fine", action="store_true")
     ap.add_argument("--group", choices=("slow", "icu"), default="slow")
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)

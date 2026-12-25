@@ -15811,7 +15811,7 @@ Rodents, known hours, ten series built blind; six studies disturb the day (light
 - **There was little to put back in step:** the men's own clocks lay within 0.9 h (circular SD, measurement error included) of each other before, and 0.9 h after (p 0.38, visits exchanged).
 - Outputs against the clock, after minus before: shared 1.0 h later [0.0, 2.1], fat's own 0.6 h earlier [0.2, 1.0]; both inside 3 h. Swing kept by outputs / by the clock 1.20 [0.80, 1.84] and 0.98 [0.77, 1.25].
 - **Daylight in type 2 diabetes (GSE309688, monocytes, 08:00 and 16:00):** clock 1.05 [0.78, 1.45], 0.6 h later [1.1 earlier, 2.2 later]; outputs cannot be read (no more than matched genes).
-- With A587 (muscle of 11 healthy men, five days of meals within 8 h: clock 1.0 h later, 1.23 times as large): the two open trials of meal timing with a tissue read over the day move the human clock by an hour or less. Neither was a trial of people whose clocks were disturbed.
+- With A587 (muscle of 11 overweight or obese men, not healthy ones as first written here; five days of meals within 8 h: clock 1.0 h later, 1.23 times as large): the two open trials of meal timing with a tissue read over the day move the human clock by an hour or less. Neither was a trial of people whose clocks were disturbed.
 - Limits: no control group; four hours a day; the ward stay fixes meals and sleep on the days of measurement.
 <!-- src: paper/exploratory/A603_treated_by_timing/output/{fat,men,monocytes,tests}.csv -->
 
@@ -16102,3 +16102,48 @@ Outputs' state per unit of clock (1 = as large as in the bulk reference); 37 cel
 - **Check on a known truth** (`power_two_clocks.py`: the same series, planted programmes, 96 runs at each of two strengths). The other clock's part: a true 0 is read as -0.05 to 0.02, a true 0.30 as 0.18 to 0.25; intervals hold the truth in 88% to 100%. Intervals of values near 1 are too narrow (77% to 90%; the yardstick's own error is not in them). A first p value for the other clock (its samples exchanged between persons) called 8% to 26% of true zeros and was dropped.
 - **Limits.** How ill the plaque is may move clock genes and the skin's own genes together and hide a link to the plaque's clock. The two samples of a person may share a batch.
 <!-- src: paper/exploratory/A616_own_part_companions/output/{tests,clock,skin_pairs,turned,levels,two_clocks,two_clocks_series,power_two_clocks,companions}.csv -->
+
+## A618 (scored 2026-12-25; registration 7ed7c428, power note 60454a92): over 120 disease contrasts the clock keeps its strength, 1.00 [0.95, 1.06] (H618.1 passes; no general loss, H618.2 fails); no single disease is shown to lose it (H618.3); disease by disease most stay unknown
+Strength: amplitude of the clock that the persons of a group share, cases / controls; cell mix removed, minus what matched genes do in the same arm (the primary reading, picked on planted clocks). One-sided 95 % limits.
+
+| contrasts | cohorts | samples, cases + controls | strength | p of a loss: labels, matched genes |
+|---|---|---|---|---|
+| **controls collected like the cases (registered)** | 120 | 6,332 + 4,498 | **1.00 [0.95, 1.06]** | 0.49, 0.65 |
+| of these, separate persons | 92 | 5,352 + 3,518 | 0.96 [0.90, 1.03] | 0.033, 0.015 |
+| of these, lesion against own tissue | 28 | 980 + 980 | 1.13 [1.03, 1.25] | 1, 1 |
+| of these, without inflamed skin | 92 | 5,382 + 3,660 | 0.95 [0.90, 1.01] | 0.006, 0.010 |
+| controls from elsewhere (organ donors among them) | 40 | 2,871 + 1,131 | 1.20 [1.07, 1.35] | 1, 1 |
+
+- **H618.1 passes.** On average disease takes at most 5 % of the clock's strength. In the same units: slow against sudden death 0.69 [0.64, 0.74], intensive care 0.65 [0.60, 0.70], sleep, light and meals moved by 12 h for three days 0.59 [0.50, 0.68] (muscle, A587).
+- **An average, not a statement on each disease.** One estimate per disease (35): 0.97 [0.91, 1.03]. Diseases differ beyond chance (SD 0.17 of the log, p < 0.001); one more disease is expected between 0.73 and 1.29.
+- **H618.2 fails.** Outside inflamed skin these cohorts lose about 5 % on average (shown, not a registered test; more than 10 % excluded). Exchanged labels find it; the interval, which also draws the cohorts anew, reaches 1: not shown to hold in other cohorts.
+- **Controls from elsewhere** make diseases look stronger, as expected where donors' own clocks are quiet; they are not read.
+- **POST HOC (`posthoc.py`): can disease hide a loss by making clock genes more variable?** Read through the outputs, where such variance does not enter (a looser link lowers this reading too, so it errs towards a loss), all 120 contrasts give 0.95 [0.88, 1.03]: a hidden loss above about 12 % is excluded. The same reading finds the known loss of slow deaths (0.70 [0.63, 0.77]). Inflamed skin falls from 1.23 [1.15, 1.32] to 1.01 [0.88, 1.16]: its value above 1 is not a stronger clock (as in A582).
+
+**H618.3: no disease called, and as registered none could be.** 200 matched sets give p >= 0.005; times 36 classes that is 0.18. **Deviation, decided after the scoring:** 2,000 matched sets and 10,000 exchanges of labels (estimates move by at most 0.002). Three classes then pass (Holm 0.018, the smallest value possible). Each rests on one cohort, alone or by its weight; none is to be claimed:
+- Alzheimer's, Parkinson's, Huntington's 0.68 [0.57, 0.81]: the Harvard series (0.60); four other Alzheimer's collections do not show it, and slow deaths alone quiet the brain's clock (A589).
+- Chronic kidney disease 0.56 [0.45, 0.68]: one series (68 + 22). The other, with controls from elsewhere, gives 1.32 [0.96, 1.82].
+- Periodontitis 0.75 [0.66, 0.85]: one series (69 pairs), known from A254, where it lay inside the range of matched genes.
+- Not passing, but the only loss of strength seen in two separate series: **fibroids** 0.78 [0.63, 0.98] (27 pairs) and, in A254, 0.67 (30 pairs, beyond matched genes, not scored there). Further leads: carotid plaque 0.66 [0.53, 0.83] (32 pairs, also A254), depression, bipolar disorder and schizophrenia 0.80 [0.69, 0.93] (3 cohorts).
+
+**Table for the figure (descriptive, registered rule and margins, 44 conditions).**
+
+| verdict | number | conditions |
+|---|---|---|
+| little to restore | 5 | hypertension, ischaemic heart disease, smoking (organs after death); bowel disease, scleroderma (biopsies) |
+| something to restore | 1 | psoriasis: outputs keep 0.56 and 0.58 of their link (as measured, cell mix removed); clock 1.5 h late, 1.0 h on the core loop |
+| not known | 38 | limits too wide 19; a change in one reading or one cohort only 11; controls from elsewhere only 4 (failing heart, rheumatoid arthritis, pulmonary hypertension, motor neuron disease); one axis or none read 4 |
+
+- **By strength alone** a loss above 20 % is excluded in 21 of the 39 conditions read. The width of the outputs is what most often prevents a verdict.
+- **Type 2 diabetes is not known.** Organs after death lie inside every margin (hour within 0.4 h; outputs lose at most 10 %, the clock against the hour of death at most 4 %), with a small loss of strength in sudden deaths (0.91 [0.87, 0.95], A545). In biopsies the two readings of the outputs contradict each other: 1.27 [0.69, 2.49] and 0.52 [0.22, 0.92].
+- **Choice made after a first version of the table was seen.** The registration did not say which reading of an axis counts where there are several. Now all have to agree, and one reading beyond its margin blocks "little to restore": this can only take verdicts away (first version, 39 conditions: 6 little, 2 something, 31 not known). Atopic dermatitis left "something to restore": its outputs are lower in one of two readings.
+- **What meal timing did to a clock, same units:** within 8 h for five days (muscle, 11 overweight or obese men, A587) 1.23 [1.07, 1.42], 1.0 h later; within 10 h for eight weeks (fat, 12 men at risk of diabetes, A603) 1.05 [0.99, 1.11], 0.3 h later.
+
+**Reading (meaning fixed before scoring).** Over the diseases read, a treatment of the clock has on average at most 5 % of strength to give back. This does not say that such treatments fail: a normal clock might still be strengthened with profit, and a clock disturbed years before the disease is not seen. It is no statement on a single disease: 38 of the 44 conditions are not known.
+
+**Errata.**
+- The registration calls the strength blind in all cohorts it does not list. That is wrong for at least eight: periodontitis, carotid plaque, osteoarthritis and hidradenitis GSE151243 (A254, same data), COPD GSE57148 (A555), and bowel series GSE107499, GSE179285 and GSE193677 (A479, other pairings).
+- A603 called the men of GSE129843 healthy. They are overweight or obese (corrected there).
+
+**Limits.** Strength and the spread of the persons' hours are read together: patients further apart in time would hide a weaker clock. No hours in biopsies; a shift of the whole body against the day is not seen (A519). Fewer cycling cells read as a quieter clock.
+<!-- src: paper/exploratory/A618_room_for_repair/output/first_scoring/{tests,classes,between}.csv (registered scoring), output/{tests,classes,cohorts,between}.csv (finer p), output/{room,verdicts,yardsticks,posthoc_hidden_loss,gtex,gtex_icu}.csv; code scripts/{a618,posthoc,room}.py -->
