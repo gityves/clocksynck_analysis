@@ -54,13 +54,13 @@ class Training:
     person: np.ndarray
     tissue: np.ndarray
 
-    def weights(self, measured, without=(), penalty: float = PENALTY):
+    def weights(self, measured, without=(), penalty: float | None = None):
         """(genes used, weights genes x 2) of the ridge regression on the genes in `measured`, without the persons in `without`."""
         g = self.genes.isin(list(measured))
         k = ~np.isin(self.person, list(without))
         z, h = self.Z[np.ix_(k, g)], self.H[k]
         K = (z @ z.T).astype(float)
-        a = np.linalg.solve(K + penalty * np.trace(K) / len(K) * np.eye(len(K)), h)
+        a = np.linalg.solve(K + (PENALTY if penalty is None else penalty) * np.trace(K) / len(K) * np.eye(len(K)), h)
         return self.genes[g], (z.T @ a.astype(np.float32)).astype(np.float32)
 
 

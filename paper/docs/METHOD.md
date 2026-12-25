@@ -233,7 +233,17 @@ For cohorts with one tissue per person and no hours. Not in `clocksync`.
 - **Pooling.** Ratio of sums over cohorts, each on the scale of its whole clock state. No cohort is dropped for a weak clock: a disease that quiets the clock would drop its own cohorts.
 - **Excess.** Minus what 200 expression-matched gene sets share in the same arm, 10 main axes of expression (cell mix) removed. Chosen among four readings on clocks of known strength planted in the same cohorts (error at most 0.02); finds the loss of slow deaths in GTEx (0.69) in 100 of 100 draws of 32 + 20 donors.
 - **p values** need many matched sets: with 200 of them no test over 36 diseases can pass.
+- **Errors of classes:** use 4e. A618 counted the persons' noise twice with five cohorts or more, and left out the spread between cohorts with fewer.
 - **Limits.** Strength and the spread of the persons' hours are not told apart. Controls from organ donors hide a loss. More variable clock genes (inflamed skin) read as strength: check through the outputs (`posthoc.py`).
+
+## 4e. Size of the rhythm that clock genes and outputs share (`paper/common/learned_outputs.py`, `paper/exploratory/A619_sharper_reading/scripts/kept.py`, 2026-12-25)
+The reading to use for a disease in several cohorts without hours; replaces strength plus outputs as two separate axes. Not in `clocksync`.
+- **Outputs.** One score per sample: ridge regression of the clock state of a donor's *other* organs on an organ's genes (GTEx, sudden deaths, 23 tissues in one fit, penalty 1 = mean eigenvalue). Clock, clock-like and responsive genes and all within 200 kb of a clock-like gene are left out. No patient cohort is learned from. The large penalty is what lets the weights pass to biopsies: 0.01 fits donors better and biopsies worse.
+- **Size** = root of P case / P control, P = Re E[y x*] (x: clock state, y: score), 10 main axes of expression out, states centred within arm and stratum. The geometric mean of what is left of both amplitudes; it also falls when outputs follow their clock less closely. Variance that disease adds to one of the two does not enter.
+- **Model.** Cohorts ~ N(disease, tau), diseases ~ mean + omega t(4); grid, no sampler. Verdicts use the disease's own cohorts only (likelihood limits), with tau learned from all diseases, so one cohort never stands for a disease without the spread between cohorts. Values drawn towards the other diseases are shown, never used as evidence.
+- **Variance** of a moment belongs to the size that is assumed, not to the one observed: else a quiet clock looks certain. Added to it: how much more matched gene sets in place of the clock change between the arms than sampling explains (what cell mix does; exchanged labels cannot show it).
+- **Calibration.** Losses planted under exchanged labels; limits widened by the factor (1.16) that keeps false verdicts at 5 %. A known loss (slow deaths, 0.66) is found in 40 of 40 draws.
+- **Limits.** No sharper than the clock genes alone: the number of persons decides. Size and the spread of the persons' hours are not told apart.
 
 ## 5. Covariates of coupling (`Dataset.covariate`, `_core/covariate.py`, A19)
 - **Model.** beta = a_g + b x + M(z) f + M(w) x f + e, with e ~ N(0, (psi e^{gamma x} + |z + w x|^2 s_u) I + V),

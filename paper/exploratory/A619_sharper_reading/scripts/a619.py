@@ -41,6 +41,7 @@ OUT = HERE.parents[1] / "output"
 SEED, AXES, N_SETS, N_BOOT, N_PERM, N_STRUCT = 619, 10, 2000, 1000, 10000, 500      # N_STRUCT: matched sets behind the error that disease itself adds
 LITTLE, KNOWN = np.log(.80), np.log(.70)                                # margins: A618's, and the least that a known disturbance takes (slow death 0.69)
 MEASURES = {"rhythm": "size of the shared rhythm", "clock": "clock genes alone"}
+PRESENT = False
 _T: list = []
 _D: dict = {}
 log = M.log
@@ -69,6 +70,8 @@ def sample_terms(X: C.Expression, labels, n_sets, seed, without=None, fold=None,
     for f in [None] if fold is None else np.unique(fold):
         genes, W = T.weights(g, () if f is None else without[f])
         s = O.score(Y[:, g.get_indexer(genes)], W)
+        if PRESENT:                                                       # sensitivity only: the reading of A582 / A618
+            s = M.set_terms(X, C.restrict(M.A._P["shared"], X.level.index), labels, U)[0]
         k = slice(None) if f is None else fold == f
         y[k] = s[k]
     sets = [M.set_terms(X, s, labels, U) for s in C.matched_programmes(X, clock, n_sets, [*seed, 1])]

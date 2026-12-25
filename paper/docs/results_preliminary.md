@@ -16186,6 +16186,52 @@ Strength: amplitude of the clock that the persons of a group share, cases / cont
 **Errata.**
 - The registration calls the strength blind in all cohorts it does not list. That is wrong for at least eight: periodontitis, carotid plaque, osteoarthritis and hidradenitis GSE151243 (A254, same data), COPD GSE57148 (A555), and bowel series GSE107499, GSE179285 and GSE193677 (A479, other pairings).
 - A603 called the men of GSE129843 healthy. They are overweight or obese (corrected there).
+- **Limits of the classes (found in A619).** With five cohorts or more, and in the pools, the persons' noise was counted twice: too wide (A619's are 0.87 times as wide). With one to four cohorts the spread between cohorts of one disease was left out: the limits hold for those cohorts, not for the disease (A619's are 1.4 to 1.5 times as wide). By strength alone a loss above 20 % is then excluded in 14 of 35 classes of biopsies, not in 16. H618.1 stands (mean over diseases 0.99 [0.92, 1.07]).
+- **The table of 44 conditions is replaced by that of A619.**
 
 **Limits.** Strength and the spread of the persons' hours are read together: patients further apart in time would hide a weaker clock. No hours in biopsies; a shift of the whole body against the day is not seen (A519). Fewer cycling cells read as a quieter clock.
 <!-- src: paper/exploratory/A618_room_for_repair/output/first_scoring/{tests,classes,between}.csv (registered scoring), output/{tests,classes,cohorts,between}.csv (finer p), output/{room,verdicts,yardsticks,posthoc_hidden_loss,gtex,gtex_icu}.csv; code scripts/{a618,posthoc,room}.py -->
+
+## A619 (scored 2026-12-25; registration 744d1910, power note 1706a80b): same cohorts, sharper reading: 20 of 44 conditions get a verdict, not 6. Disease leaves on average 0.93 [0.87, 1.00] of the rhythm that clock genes and outputs share (H619.1 passes; the small loss is real, H619.2 passes); two single cohorts pass H619.3, no disease is claimed
+Size: root of what clock genes and outputs share, cases / controls (1: nothing lost). Outputs read with weights learned in healthy organs. One-sided 95 % limits, widened by 1.16 (gate). Link: outputs per unit of the clock.
+
+| contrasts | cohorts | size, mean over diseases | p of a loss | link |
+|---|---|---|---|---|
+| **controls collected like the cases (registered)** | 120 | **0.93 [0.87, 1.00]** | **0.0005** | 0.89 [0.85, 0.93] |
+| of these, separate persons | 92 | 0.96 [0.89, 1.03] | 0.001 | 0.97 [0.92, 1.02] |
+| of these, lesion against own tissue | 28 | 0.87 [0.77, 1.00] | 0.0009 | 0.66 [0.61, 0.71] |
+| of these, skin | 30 | 0.97 [0.83, 1.13] | 0.22 | 0.65 [0.61, 0.70] |
+| of these, without skin | 90 | 0.92 [0.86, 0.99] | 0.0005 | 0.97 [0.92, 1.02] |
+| of these, without skin and brain | 83 | 0.94 [0.87, 1.02] | 0.001 | 0.96 [0.91, 1.01] |
+
+Only the first row is registered; the others are shown. p: exchanged labels or matched gene sets, the larger.
+- **H619.1 passes.** On average a disease takes at most 13 %. Same measure: slow against sudden death 0.66 [0.62, 0.70], intensive care 0.55 [0.53, 0.57].
+- **H619.2 passes** (p is the smallest that 2,000 sets allow). About 7 % is lost on average, 6 % if every person counts alike. The clock genes alone show no loss: 0.99 [0.92, 1.07].
+- **H619.3: two classes pass (Holm 0.017), one cohort each, no claim.** Gum disease 0.70 [0.55, 0.89], below 1 in all six other settings (0.67 to 0.79). Chronic kidney disease 0.54 [0.38, 0.77]: hardly there without removing cell mix (0.89 [0.57, 1.52]).
+- **The weaker link is inflamed skin** (psoriasis 0.52 [0.46, 0.57], eczema 0.83 [0.74, 0.93]). Elsewhere outputs follow their clock as in controls, as in A582 and A597.
+
+**Conditions (registered rule; organs after death enter as one more source).**
+
+| verdict | number | conditions |
+|---|---|---|
+| little to restore (a loss above 20 % excluded) | 14 | firm: type 2 diabetes, COPD, bowel disease, eczema, scleroderma, muscle in COPD; firm but one cohort: lung fibrosis, Sjögren's; not in every setting: obesity, smoking, transplant rejection, atrial fibrillation, oesophagitis, osteoarthritis |
+| less than a known disturbance (above 30 % excluded) | 6 | in every setting: hypertension, ischaemic heart disease, muscle disease, fatty liver and hepatitis; not in every setting: asthma, hidradenitis |
+| something to restore | 0 | |
+| not known | 24 | hour moved, size kept: psoriasis; smaller, not firm: 5; too few persons: 14; only controls are organ donors: 4 |
+
+- **Firm** (shown, not registered): same verdict with 0, 5 and 20 axes of expression removed, penalty 0.3 and 3, genes near clock genes kept, and without any one cohort. The six that are not firm still exclude a loss above 32 % in every setting.
+- **Four conditions have both the size and the hour of controls, firmly:** type 2 diabetes (0.98 [0.89, 1.13]), COPD (0.94 [0.85, 1.04]), bowel disease (0.94 [0.87, 1.02]), eczema (1.13 [1.02, 1.22]). Hours: A618's table (within 1 h). In seven of the 14 the hour is not read, in osteoarthritis too weakly. One open point in COPD: in organs after death its clock follows the hour of death less closely, 0.82 [0.72, 0.93] (A545). That is not beyond the margin, so by the rule it does not count against; two surgical series show no quieter lung clock (A555).
+- **Read above 1 at the lower limit:** muscle in COPD, lung fibrosis, eczema. There the groups differ in more than the clock (cells, hours of the biopsies), and a loss could hide behind it.
+- **Psoriasis** is "not known" by the letter of the rule: size 0.85 [0.79, 0.94], but its two readings of the hour lie on both sides of 1 h (1.5 h and 1.0 h late). What is off is the hour (A570, A617) and the link.
+- **Smaller, not firm (leads, no claim):** gum disease, kidney disease, carotid plaque 0.63 [0.46, 0.84] (one cohort each); depression, bipolar disorder and schizophrenia 0.79 [0.66, 0.94] (3 cohorts, below 1 in all six settings, not without each cohort); Alzheimer's, Parkinson's, Huntington's 0.59 [0.31, 0.87]. Brain and eye are the only system below 1 without any one cohort (0.76 [0.62, 0.92], 7 cohorts). All of these are organs after death, and slow deaths alone quiet the brain's clock (A589): not a finding on disease.
+- **Too few persons:** about 70 per arm would do for depression (organs), 90 to 130 for cachexia, nasal polyps and prostate hyperplasia, 200 to 280 for gastritis, fibroids and aneurysm, more for the others (`table.csv`).
+- **Against A618:** of its five "little to restore", bowel disease, scleroderma and smoking stay; hypertension and ischaemic heart disease step down, because a disease seen in one cohort now carries the spread between cohorts.
+
+**Where the gain comes from.** One measure that holds clock and outputs, in place of two axes that both had to pass. It needs outputs read as sharply as the clock; the learned weights do that (error of a disease's size 0.14, with the old 115 genes 0.20). The number of verdicts hardly depends on them: the old outputs in the new model decide 19 (their limits are not calibrated). Corrected errors cut both ways (errata of A618). What limits the rest is persons: the shared rhythm is no sharper than the clock genes alone (power note).
+
+**Scouting reproduced** (`scout.py`, both arms pooled): alignment with the tissue's clock 0.41 to 0.64, error of the link 0.57 to 0.31 (3.4 times the persons), living tissue with known hours 0.20 to 0.72 before, 0.69 to 0.91 now. Against the clock of the same person's other biopsy the weights beat chance in 89 % of 28 series; the registration said 93 %.
+
+**Reading (meaning fixed before scoring).** In tissue, at this stage, most common diseases that can be read leave little of the clock to give back. This does not say that treating the clock fails: a normal clock might be strengthened with profit, treatments may be timed by it, and a clock disturbed before the disease is not seen.
+
+**Limits.** Same persons as A618: a sharper look, not a replication. Size and the spread of the persons' hours are not told apart. With five cohorts or more a true 20 % loss is called "little" in 8 % of cases, not 5 %.
+<!-- src: paper/exploratory/A619_sharper_reading/output/{tests,diseases,systems,cohorts,table,subpools,firm,limits_against_a618,sensitivity,sensitivity_counts,known,power,expected}.csv, scout_{weights,donors,living,other_sample}.csv; code scripts/{a619,kept,score619,sensitivity,scout}.py, paper/common/learned_outputs.py -->
