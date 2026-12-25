@@ -19865,3 +19865,10 @@ Expected power for H597.1 with about 40 cohorts: over 0.9 for a ratio of 0.68, 0
 **Shown.** Every arm's k_common and k_own; plaque / uninvolved skin before, cleared, still inflamed (uninvolved skin of the same visit where there is one); uninvolved skin after / before (does the second visit change anything?); week 1 / before in PSORT, when plaque genes have hardly moved; PSORT alone for every test; shared outputs in the same words as own ones.
 **Limits known now.** Six of the 18 series gave their biopsies before treatment to A615, so their "before" is seen and low (PSORT and the others are not). No hours. Cleared is a state of the biopsy, not of the patient. Clock and genes of one library.
 **Code.** `paper/exploratory/A617_treatment_own_part/scripts/{build_psort,a617,power617,score617,delay617}.py`.
+
+**A618, power note (2026-12-25, before scoring; no case / control value of the clock has been read).** Tables: `A618_room_for_repair/output/{planted,precision,gtex,gtex_draws,gtex_icu}.csv`, `primary.json`.
+- 160 contrasts read, 120 in the main pool.
+- **Planted clocks (40 runs):** all four readings are right within 0.02 at every strength (1, 0.9, 0.8, 0.6). Primary by the rule: **cell mix removed, excess** (1 read as 0.991, 0.8 as 0.801; a true 0.8 "excluded" in 0 of 40, a false loss in 0 of 40, a true 0.9 found in 40 of 40). If nothing has changed, the pool excludes a loss above 4 %.
+- **Real loss, GTEx, slow against sudden deaths, 14 organs:** found in 100 of 100 draws of 32 and 20 donors per organ, never read as "little to restore". All donors: strength 0.69 [0.64, 0.74]. Intensive care (15 organs): 0.65 [0.60, 0.71]. Both serve as yardsticks in the units of the diseases.
+- **What classes can show:** if nothing has changed, 19 of 36 classes in the main pool can exclude a loss of 20 % (psoriasis, bowel disease, asthma, COPD, liver, obesity, type 2 diabetes, brain and psychiatric classes among them); 17 cannot. Failing hearts have donors as controls only.
+- **All gates pass.**
