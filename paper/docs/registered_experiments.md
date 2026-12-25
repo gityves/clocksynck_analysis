@@ -19866,6 +19866,16 @@ Expected power for H597.1 with about 40 cohorts: over 0.9 for a ratio of 0.68, 0
 **Limits known now.** Six of the 18 series gave their biopsies before treatment to A615, so their "before" is seen and low (PSORT and the others are not). No hours. Cleared is a state of the biopsy, not of the patient. Clock and genes of one library.
 **Code.** `paper/exploratory/A617_treatment_own_part/scripts/{build_psort,a617,power617,score617,delay617}.py`.
 
+**A617, power note (2026-12-25, before scoring; no link between the clock and a gene has been read in these series, only exchanged states and planted programmes).** Tables: `A617_treatment_own_part/output/{power,delay_power}.csv`, `gate.json`.
+- **Planted strength.** 0.55, chosen for its errors, not for its power: own part of plaques 0.102, of uninvolved skin 0.131 in the 11 new series; A615 had 0.071 and 0.094 on 493 to 509 samples, about 0.086 and 0.114 at the size of these series. So the check is slightly stricter than needed. 120 runs. 16 of the 17 series with both visits and a skin reference can be read.
+- **H617.1:** a full loss is found in 120 of 120 runs, half a loss in 0.81; called without a loss in 0.03. Gate passed.
+- **H617.2:** a full return is found in 1.00, half a return in 0.88; called without a return in 0.06; mean 0.99 for a true 1. Gate passed. PSORT alone: 0.88 and 0.49.
+- **H617.3:** a full return in cleared plaques only is found in 0.91, half a return in 0.51; called in 0.05 when nothing returns and in 0.05 when both outcomes rise alike. Gate passed. So a miss leaves a partial return open. PSORT alone: 0.64 and 0.28, shown only.
+- **H617.4:** a delay of 0.60 h (core loop) and 0.66 h (14 genes) can be found. Gate passed.
+- **H617.5:** a difference of 0.71 h can be found (core loop, 290 patients). Gate passed. PSORT alone 1.16 h: shown only.
+- **All five enter the Holm correction.**
+- **Details fixed now.** (1) Companions count if both of their parts are there in uninvolved skin at 3 SE (rule of A615) and at least 6 series can be read after and before treatment, 4 before; with fewer than 20 of them the test is not decided. The clock is then read as they are, in the organ itself. (2) H617.4: p = the larger of the two readouts. (3) The code was tested end to end on exchanged states only (`--dry`).
+
 **A618, power note (2026-12-25, before scoring; no case / control value of the clock has been read).** Tables: `A618_room_for_repair/output/{planted,precision,gtex,gtex_draws,gtex_icu}.csv`, `primary.json`.
 - 160 contrasts read, 120 in the main pool.
 - **Planted clocks (40 runs):** all four readings are right within 0.02 at every strength (1, 0.9, 0.8, 0.6). Primary by the rule: **cell mix removed, excess** (1 read as 0.991, 0.8 as 0.801; a true 0.8 "excluded" in 0 of 40, a false loss in 0 of 40, a true 0.9 found in 40 of 40). If nothing has changed, the pool excludes a loss above 4 %.

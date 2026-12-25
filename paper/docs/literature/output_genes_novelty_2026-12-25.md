@@ -44,12 +44,12 @@ Prediction, resting mostly on the first two: in an IL-17 disease of the epidermi
 
 | Data | Content | Use |
 |---|---|---|
-| **E-MTAB-14509** (PSORT) [22, F] | Counts open, never used here. 146 patients on adalimumab or ustekinumab, discovery (89) and replication (57) sets. Lesion at weeks 0 / 1 / 12: 139 / 139 / 125; uninvolved skin at weeks 0 / 12: 139 / 134; all four 125; blood 318. Severity at both visits for these 125: 71 improved by 75% or more, 21 by less than half | the only series here with both skins before and after. Paper says 718 samples, sample table lists 994: settle before use |
+| **E-MTAB-14509** (PSORT) [22, F] | Counts open, never used here. 146 patients on adalimumab or ustekinumab, discovery (89) and replication (57) sets. Lesion at weeks 0 / 1 / 12: 139 / 139 / 125; uninvolved skin at weeks 0 / 12: 139 / 134; all four 125; blood 318. Severity at both visits for these 125: 71 improved by 75% or more, 21 by less than half | both skins before and after in 125 patients (corrected 2026-12-25: not the only one, GSE117468 and GSE201827 have both too). The paper's 718 samples are the discovery set with its blood; the replication set adds 276 (994). Registered as A617 |
 | GSE294070, GSE294069, GSE329011 [19] | mouse epidermis, adult and aged: BMAL1, YAP, p65, histone marks; pooled, one hour | mechanism, suggestive only |
 | GSE110602 [15] | BMAL1 in mouse liver, kidney, heart, one protocol | same |
 | GSE149064 [18] | BMAL1 in human omental preadipocytes, lean and obese | same |
 
-## 6. Next steps, ranked (none registered)
+## 6. Next steps, ranked (the first is registered as A617, 2026-12-25)
 
 1. **Does the skin's own programme return when the plaque clears?** PSORT (unseen) with the 14 trials on disk (412 patients), placebo and weaker arms (214) as comparison. Gate: uninvolved skin reads the own part; first check: the lesion's loss at week 0 again. Week 1 tells an early switch from a healed tissue. Every outcome says something: it returns (loss follows inflammation), returns by week 1 (a switch), or stays lost in clear skin (a trace). With the older yardstick this was undecided (A601, 14 trials: 1.25 [0.79, 2.23]; placebo and weaker drugs 1.50 [0.90, 2.63]). Rough power from today's errors: a full return 0.60 in PSORT alone, 0.99 in the pool; half a return 0.62 in the pool. A proper power check comes first.
 2. **Are the lost genes those where BMAL1 sits with YAP in epidermis?** Cheap, but mouse, one pooled sample per condition, and a role its authors call non-circadian. Suggestive at best.

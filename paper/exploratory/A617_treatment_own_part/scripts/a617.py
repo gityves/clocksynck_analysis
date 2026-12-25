@@ -270,18 +270,26 @@ def prepare():
     return _Z
 
 
-def read(Y, wave, offset, n, seed, contrasts=tuple(CONTRASTS)):
-    """Equations of all cohorts for the state of one gene set: (series, four arms), {contrast: (series, equations of A615)}."""
+def read(Y, wave, offset, n, seed, contrasts=tuple(CONTRASTS), dry=False):
+    """Equations of all cohorts for the state of one gene set: (series, four arms), {contrast: (series, equations of A615)}. dry: states exchanged
+    between the biopsies of an arm, to test the code without a real value."""
     enough = lambda h: len(C.restrict(wave, set(h.context.genes)).genes) >= D.MIN_CLOCK      # noqa: E731
     four, two = [], {}
+
+    def exchanged(c, h):
+        rng, arm, i = np.random.default_rng([SEED, 99]), 2 * h.stratum + h.case, np.arange(len(h.case))
+        for a in np.unique(arm):
+            i[arm == a] = rng.permutation(i[arm == a])
+        c.h = [c.project(c.h[0][i])]
+        return c
     for i, (s, h) in enumerate(_Z["four"]):
         if enough(h) and readable(c := D.read_clock(h, wave, offset), h):
-            four.append((s, terms(h, c, Y, *draws(h, n, [seed, 0, i]))))
+            four.append((s, terms(h, exchanged(c, h) if dry else c, Y, *draws(h, n, [seed, 0, i]))))
     for j, name in enumerate(contrasts):
         two[name] = []
         for i, (s, h) in enumerate(_Z["two"][name]):
             if enough(h) and readable(c := D.read_clock(h, wave, offset), h):
-                two[name].append((s, D.terms(h, c, Y, *D.draws(h, n, [SEED, seed, 1 + j, i]))))
+                two[name].append((s, D.terms(h, exchanged(c, h) if dry else c, Y, *D.draws(h, n, [SEED, seed, 1 + j, i]))))
     return four, two
 
 
@@ -319,6 +327,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=["series", "companions", "score"])
     ap.add_argument("--jobs", type=int, default=6)
+    ap.add_argument("--dry", action="store_true", help="score: exchanged states, few draws, output/dry")
     a = ap.parse_args()
     OUT.mkdir(exist_ok=True)
     limit_threads(8)
@@ -331,7 +340,7 @@ def main():
         companions(a.jobs)
     else:
         import score617
-        score617.score(N)
+        score617.score(200 if a.dry else N, a.dry)
 
 
 if __name__ == "__main__":
