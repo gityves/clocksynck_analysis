@@ -1,5 +1,7 @@
 # Output genes of the clock: what is known, what is new, what next (2026-12-25)
 
+**Update after A617 (2026-12-25): the loss of the skin's own programme in psoriasis is not confirmed at the registered bar in 11 new series (0.46 [0.18, 1.15] of uninvolved skin, Holm 0.058) and is no claim of ours. Rows and sections below on it are kept as background. The plaque's delay is confirmed in 138 new patients (-1.09 h [-1.48, -0.71]).**
+
 Bounded search for A612 to A616 (Europe PMC, GEO, publisher pages; PubMed blocked), not a systematic review. "Not found" means these searches did not return it. **F** = passages of the full text read, **A** = abstract only, **P** = publisher page read in part. Complements `clock_output_uncoupling_2026-12-24.md` and `../literature_positioning.md` (sections 5 and 11).
 
 ## 1. Our results against the literature
@@ -11,7 +13,7 @@ Bounded search for A612 to A616 (Europe PMC, GEO, publisher pages; PubMed blocke
 | **A third of an organ's daily programme is common, the rest its own** (0.33 [0.30, 0.36]) | that both exist | the split as one number per human organ, read without hours, own part found again in living persons and baboons | new measure, not a new phenomenon |
 | **A dish keeps the common part (0.65) and not the own one (0.03)** | cells in a dish lose most rhythms: over 3,000 cycling transcripts in liver, fewer than a dozen in two cell lines [4, F] | that the loss falls on the organ's own part | new, small |
 | **114 disease cohorts: common part kept (0.95 [0.86, 1.05]), own part lower (0.73 [0.62, 0.86])**, mostly psoriasis | outputs can change while the clock runs: aged stem cells [5, A], inflamed mouse lung [6, A], Alzheimer's cortex (Hollis 2025, earlier note) | a systematic reading over many human diseases with companions: not found elsewhere | new |
-| **Psoriatic plaque: genes common to all organs go with the plaque's own clock; the skin's own programme is gone** (0.07 [0.03, 0.15] of uninvolved skin), beyond 38 other programmes, also where the genes keep their level | clock genes altered in plaques, directions conflict between studies | not found: any study of output genes against the clock in lesional skin | **new; the strongest of the set** |
+| **Psoriatic plaque: genes common to all organs go with the plaque's own clock; the skin's own programme is gone** (0.07 [0.03, 0.15] of uninvolved skin), beyond 38 other programmes, also where the genes keep their level | clock genes altered in plaques, directions conflict between studies | not found: any study of output genes against the clock in lesional skin | **no claim: not confirmed by A617** (see the update above) |
 | Two samples of one person read against both clocks | not found | method and result | new |
 | Intensive care: own part lower | GTEx donors on ventilation: clock weaker in digestive and metabolic tissues, output genes over-represented among changed genes in 10 tissues [7, F] | ours is not shown to be the clock's (A616) | no claim |
 
@@ -30,7 +32,7 @@ Measured binding of BMAL1, in three settings:
 - **Inflammation moves it:** active NF-kB draws CLOCK and BMAL1 to its own sites genome-wide and represses PER, CRY and REV-ERB (mouse) [17, A]; obesity moves BMAL1 in human omental fat, near NF-kB motifs [18, A].
 - **In mouse epidermis** BMAL1 sits with YAP at enhancers of epidermal identity genes; in aged, inflamed epidermis the pair favours enhancers of inflammation genes, and IL-17 activates YAP [19, A]. The authors call this role independent of the clock, so it may not carry the rhythm.
 
-Prediction, resting mostly on the first two: in an IL-17 disease of the epidermis the skin's own daily genes lose their clock and the genes common to all organs (sites common to organs are the strongest [15]) keep it. This is what A615 and A616 show. **It is an interpretation: binding was never measured in a plaque.** Our own search for factors behind the own part found none (A613).
+Prediction, resting mostly on the first two: in an IL-17 disease of the epidermis the skin's own daily genes lose their clock and the genes common to all organs (sites common to organs are the strongest [15]) keep it. A615 and A616 pointed that way; A617 did not confirm it. **It is an interpretation: binding was never measured in a plaque.** Our own search for factors behind the own part found none (A613).
 
 ## 4. What speaks against a simple reading
 
@@ -51,7 +53,7 @@ Prediction, resting mostly on the first two: in an IL-17 disease of the epidermi
 
 ## 6. Next steps, ranked (the first is registered as A617, 2026-12-25)
 
-1. **Does the skin's own programme return when the plaque clears?** PSORT (unseen) with the 14 trials on disk (412 patients), placebo and weaker arms (214) as comparison. Gate: uninvolved skin reads the own part; first check: the lesion's loss at week 0 again. Week 1 tells an early switch from a healed tissue. Every outcome says something: it returns (loss follows inflammation), returns by week 1 (a switch), or stays lost in clear skin (a trace). With the older yardstick this was undecided (A601, 14 trials: 1.25 [0.79, 2.23]; placebo and weaker drugs 1.50 [0.90, 2.63]). Rough power from today's errors: a full return 0.60 in PSORT alone, 0.99 in the pool; half a return 0.62 in the pool. A proper power check comes first.
+1. **(Done, A617: it rises in cleared plaques, not shown to be because they clear.) Does the skin's own programme return when the plaque clears?** PSORT (unseen) with the 14 trials on disk (412 patients), placebo and weaker arms (214) as comparison. Gate: uninvolved skin reads the own part; first check: the lesion's loss at week 0 again. Week 1 tells an early switch from a healed tissue. Every outcome says something: it returns (loss follows inflammation), returns by week 1 (a switch), or stays lost in clear skin (a trace). With the older yardstick this was undecided (A601, 14 trials: 1.25 [0.79, 2.23]; placebo and weaker drugs 1.50 [0.90, 2.63]). Rough power from today's errors: a full return 0.60 in PSORT alone, 0.99 in the pool; half a return 0.62 in the pool. A proper power check comes first.
 2. **Are the lost genes those where BMAL1 sits with YAP in epidermis?** Cheap, but mouse, one pooled sample per condition, and a role its authors call non-circadian. Suggestive at best.
 3. **One sentence in the Discussion** on time stamps taken from a lesion (section 2). No new test.
 4. Not now: which cells lose it (12 patients with both cell families on disk, too few); hypertrophic cardiomyopathy (more cohorts first).
