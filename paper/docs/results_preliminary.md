@@ -16267,3 +16267,13 @@ The studies could see the loss; the check could not have let it pass. This does 
 
 **Limits.** Floors of the two-group route are approximate (the gene sets are judged on a second estimator). Own noise could not be audited. Contrasts share persons, and A254 and A478 are the same lesions.
 <!-- src: paper/exploratory/A620_specificity_audit/output/{readings,flagged,summary}.csv; code scripts/a620.py; adjusted p from the source tables -->
+
+### After A620: two single-cell leads checked on their records (2026-12-25; no clock value computed, nothing registered)
+**Heart endothelium, dilated cardiomyopathy (louder: x1.84, x1.59, x1.36 in A558, by control group).** The planned test, patients against controls who were not organ donors, cannot be made: no such control was found.
+- The 18 controls of Reichart 2022 and of the myocarditis atlas are the same persons, all deceased (stroke 14, injury 2, suicide 2, as recorded in the myocarditis atlas).
+- Pooled healthy atlas: Koenig 2022 (25 of 50 donors) took hearts "donation after brain death" (PMC9364913); Tucker 2020 (7) deceased organ donors (PMID 32403949); Litvinukova 2020 (14) deceased, 12 of them in the list above. Kuppe 2022 (4): origin not checked.
+- Two saved readings, neither decisive. In GTEx, the atrial appendage of ventilated against sudden deaths has amplitude 0.85 [0.67, 1.09]: bulk tissue, not endothelium. In the DCM comparisons only vessel cells are louder (endothelium; mural cells 1.02 to 1.24): cardiomyocytes 0.65 to 0.83, myeloid cells 0.46 to 0.75, fibroblasts 0.86 to 0.98. A clock weaker by the same factor in every cell of a donor does not explain this; brain death may act differently by cell type.
+- **Status: not decided, disease and donor state cannot be separated.** A second series with donor controls would repeat the problem. It needs hearts of living persons without failure.
+
+**Ileum macrophages, inflamed Crohn's disease (later; A560).** Steroid treatment is recorded in none of the gut tables searched. GSE266616 records biologics only (three inflamed ileum samples without any). **Status unchanged:** a direct response of PER1, PER2 and NR1D1 is not excluded.
+<!-- src: $SCCC_DATA/atlas/{reichart2022_dcm,heart_global,heart_myocarditis}/donors.csv; $SCCC_DATA/gse266616/raw/*series_matrix; paper/exploratory/A558_group_baselines/output/after/heart_*/details/comparison.csv, untimed/intensive_care/details/comparison.csv -->
