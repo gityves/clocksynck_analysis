@@ -40,6 +40,9 @@ Three questions are answered by different statistics and reported separately:
 - A failed companion test therefore reads "not shown clock-specific", never "no clock" or "not linked to the clock". Detection
   rests on the shape tests; time rests on timed data. Companions remain required for group and disease contrasts, where
   generic person-level variation can create a difference on its own (CLAUDE.md, statistics).
+- Before writing "not clock-specific", state the smallest change the gene sets would have let pass. If it is larger than a
+  change that matters (20 % of amplitude, 1 h), the verdict is "not decided" (A620: 62 of 70 failed checks). The lesion route
+  of the compass tests only a GAIN of clock variance; it says nothing about a loss (A620).
 - With recorded times the clock clears its companions easily (A200, breast surgery: rho 0.558 against pseudo-clock q95 0.215):
   the weakness is the untimed design at our sizes, not the companions as such.
 - Worked example, breast tumour stroma: fibroblasts are clock-shaped (C 0.668, 69 patients; A492) and the stromal classes share

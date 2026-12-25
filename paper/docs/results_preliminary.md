@@ -16235,3 +16235,35 @@ Only the first row is registered; the others are shown. p: exchanged labels or m
 
 **Limits.** Same persons as A618: a sharper look, not a replication. Size and the spread of the persons' hours are not told apart. With five cohorts or more a true 20 % loss is called "little" in 8 % of cases, not 5 %.
 <!-- src: paper/exploratory/A619_sharper_reading/output/{tests,diseases,systems,cohorts,table,subpools,firm,limits_against_a618,sensitivity,sensitivity_counts,known,power,expected}.csv, scout_{weights,donors,living,other_sample}.csv; code scripts/{a619,kept,score619,sensitivity,scout}.py, paper/common/learned_outputs.py -->
+
+## A620 (scored 2026-12-25; audit of saved tables, every effect SEEN, no new claim): the specificity checks could rarely have seen a 20 % loss of rhythm; gum disease and carotid plaque move from "not clock-specific" to "not decided", and the lesion route of the compass never tested a loss
+**What was read.** 1,021 saved readings (clock volume or hour) of disease or condition contrasts; 77 had label p < 0.05 and failed the gene sets. Margins: 20 % of amplitude, 1 h.
+
+| label | readings |
+|---|---|
+| not decided (the check needed more than the margin) | 62 |
+| set aside rightly | 8 |
+| never tested | 5 |
+| cannot be audited | 2 |
+
+At margins of 30 % and 1.5 h, 51 of the 70 sortable readings stay "not decided"; at 40 % and 2 h, 34.
+
+**Most of the 62 are not leads.** They come from many readings: in the two-group route 107 of 947 have p < 0.05 where about 47 are expected by chance. Eleven of the 77 have adjusted p < 0.05: gum disease, carotid plaque, the bipolar series with the odd controls (three cell classes, A565), heart endothelium in dilated cardiomyopathy (louder, two versions of one contrast), ileum myeloid cells in Crohn's disease (later; followed up in A560), whole blood in obesity (hour), and two brain regions of the Alzheimer's series of A590 (hour; one "set aside rightly").
+
+**Gum disease and carotid plaque.** Chance that a true 20 % loss passes in A254:
+
+| | label test alone | with the gene sets | amplitude seen | amplitude needed |
+|---|---|---|---|---|
+| gum disease (69 pairs) | 0.91 | 0.001 | 0.80 | 0.65 |
+| carotid plaque (32 pairs) | 0.69 | 0.11 | 0.76 | 0.72 |
+
+The studies could see the loss; the check could not have let it pass. This does not show that the loss is the clock's: other genes of similar expression often lose as much in the same lesions, which is why the bar is so high.
+
+**A gap in the compass.** The lesion route tests only whether the lesion has MORE clock variance than its reference (`paired.calibrated_r`, upper tail). `log_var_ratio_beats_gene_sets = False` therefore says nothing about a loss. Five readings with a loss at p < 0.05 are concerned: gum disease, carotid plaque, uterine fibroid (0.67, p 0.032; its A254 reading passed the gene sets but was not one of the scored tests) and one bowel series read twice (GSE179285, 0.87 and 0.85; the largest bowel series, 454 pairs, gives 0.99). Hours are tested on both sides and are not touched, so the psoriasis delay is not either.
+
+**Two-group route.** Precision is the first limit, not the gene sets: the median chance to see a 20 % change of volume in one compartment is 0.17 with the label test alone and 0.11 with the gene sets. For the hour (1 h): 0.28 and 0.19.
+
+**Reading.** "Not clock-specific" for a loss in A254 and in the lesion route is replaced by "not decided". No storyline claim rests on these readings, and none is added.
+
+**Limits.** Floors of the two-group route are approximate (the gene sets are judged on a second estimator). Own noise could not be audited. Contrasts share persons, and A254 and A478 are the same lesions.
+<!-- src: paper/exploratory/A620_specificity_audit/output/{readings,flagged,summary}.csv; code scripts/a620.py; adjusted p from the source tables -->
