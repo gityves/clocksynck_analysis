@@ -171,6 +171,9 @@ oscillator: lambda = the rate at which cells dephase from one another, K = how s
 G = K / lambda = the synchrony the cue maintains, sigma^2 / 2 lambda = a fluctuation shared by the cells of a sample
 (tissue level; A408). A rigid organ-level limit cycle is not supported: it would give one amplitude for all organs and a
 phase-dominated fluctuation shrinking with K (A311: phase share 0.49; organ gains span about ninefold).
+**The damped oscillator itself is not identified (2026-12-26).** A tissue without an oscillator that follows daily signals, and self-sustained cells loosely in step (up to about a third of
+each cell's rhythm visible in the tissue), give the same fingerprint when the daily signal weakens; one rigid clock per tissue and cells mostly in step do not (calculation in
+`results_preliminary.md`, "kinds of oscillator").
 **Not identified.** lambda, K and sigma separately (only ratios); whether sigma is local cue noise or intrinsic tissue
 noise. A frequency response (re-alignment time after a shift of known size, about 1 / lambda) would separate K from
 lambda: similar re-alignment times in loud and quiet organs would confirm that loudness is drive (A257 gives one point:

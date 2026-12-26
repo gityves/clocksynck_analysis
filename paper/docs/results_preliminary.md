@@ -16503,3 +16503,24 @@ Loss called where there is none: 0.031. The cohorts at hand hold a median of 32 
 
 **Limits.** The living series hold 6 to 20 healthy people: these numbers are good to a factor of about two. Planted losses. What moves with the body's time need not all be clock, and an organ's own hour counts here as not following it: the share is an estimate, not a bound. Patients' tissue is read as it was sampled, at unknown hours.
 <!-- src: paper/exploratory/scouts_2026-12-26/output/{body_time,daily_share,real_changes,conditions,patients,patients_needed,living,living_draws,donors,delay_pairs}.csv; code scripts/design.py; V52: archive legacy/desync/validation/paired_damping/output/v52_{summary,pairs}.csv -->
+
+## Calculation on kinds of oscillator (2026-12-26, user: "a lot of other types of oscillators could produce a similar dynamic, no?"; not registered: no data scored): yes; what slow deaths show (shared rhythm down, own variation unchanged) does not single out a damped oscillator, nor any oscillator
+Measured in slow deaths (A554, gene-level noise taken out): shared part of the variance x0.35, own part x0.98 (0.78 to 1.23). Below, the shared part is brought down to the same 0.35, starting from the median coupling of sudden deaths (0.69; A349); by how much does the own part change?
+
+| the tissue's clock | the daily signal weakens | the tissue loses its rhythm faster |
+|---|---|---|
+| none: the tissue only responds to daily signals | **1.00** | |
+| one damped oscillator | **1.00** | 0.59 |
+| many self-sustained cells, no contact, up to 0.3 of each cell's rhythm visible in the tissue | **1.02 to 1.18** | 0.38 to 0.53 |
+| the same, 0.4 visible | 1.23 to 1.31 | 0.41 to 0.53 |
+| the same, 0.6 to 0.8 visible (cells mostly in step) | 1.53 to 2.06 | 0.37 to 0.49 |
+| one self-sustained clock per tissue, only its phase free | 2.44 | |
+
+Bold: inside the measured interval. Ranges: disturbances common to the tissue that last 6, 24 or 96 h.
+
+- **Not told apart by snapshots:** a damped oscillator, a tissue without an oscillator that follows daily signals, and self-sustained cells loosely in step. For the last the equation of the mean is that of a damped oscillator as long as little of the cells' rhythm is visible (Ott and Antonsen 2008; "Cell level" in METHOD 3b).
+- **Excluded:** one rigid clock per tissue, cells mostly in step, and a faster loss of rhythm in the tissue as the only cause.
+- **Still assumed:** the own part is the clock's; each cause acts alone.
+- **For the paper (proposal, the user decides).** Keep the measurement ("the organs share less rhythm, their own variation does not change") and one sentence "as expected if a weaker daily signal reaches them"; take "organs behave as damped oscillators" out of the introduction and the results.
+- **To cite there:** Hollis, Francis and Anafi 2022 (Front Physiol, doi 10.3389/fphys.2022.942704) reported weaker co-expression of clock genes in ventilated GTEx donors in 11 of 25 tissues. The draft does not cite it. They left out deaths of Hardy 3 and 4 and read each tissue by itself: slow deaths without a ventilator and the order between organs are not in that paper.
+<!-- src: paper/exploratory/scouts_2026-12-26/output/oscillators.csv; paper/exploratory/A554_slow_deaths/output/estimates.csv; code scouts_2026-12-26/scripts/oscillators.py -->
