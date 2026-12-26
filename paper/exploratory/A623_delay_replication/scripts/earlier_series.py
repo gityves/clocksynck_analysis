@@ -20,17 +20,16 @@ def patterns():
 
 
 def delays(n=2000):
-    """90 % intervals from resampled patients. A347 weights: those behind the paper's 1.5 h (14 genes); stored for the discovery series only."""
-    w = pd.read_csv(M.A.OUT / "score/per_series.csv").query("disease == 'psoriasis' and readout == '14'").set_index("series").weight
+    """90 % intervals from resampled patients, series weighted by their patients or as registered in A347 / A451 (precision of each series on the genes read)."""
     rows = []
-    for name in SERIES[:2]:
+    for j, name in enumerate(SERIES[:2]):
         data, rng = M.load(name), np.random.default_rng(1)
         picks = {k: rng.integers(0, len(v[0]), (n, len(v[0]))) for k, v in data.items()}
         for genes, wave in X.WAVES.items():
-            p = X.states(data, wave)
+            p, w = X.states(data, wave), M.A.weights_of(data, wave, j, genes, 1000)
             z = {k: (M.A.ccorr_one(v), np.array([M.A.ccorr_one(tuple(a[i] for a in v)) for i in picks[k]])) for k, v in p.items()}
-            for label, u in (("patients", X.share(p)), *((("A347", (w / w.sum()).to_dict()),) if name == "psoriasis" else ())):
-                o, b = (-np.angle(sum(u[k] * z[k][j] for k in p)) * X.Z.HRS for j in (0, 1))
+            for label, u in (("patients", X.share(p)), ("registered", {k: v / sum(w.values()) for k, v in w.items()})):
+                o, b = (-np.angle(sum(u[k] * z[k][i] for k in p)) * X.Z.HRS for i in (0, 1))
                 lo, hi = np.quantile(o + M.wrap(b - o), [.05, .95])
                 rows.append(dict(series=name, genes=genes, weights=label, later_h=o, lo90=lo, hi90=hi, series_late=sum(-np.angle(v[0]) > 0 for v in z.values()), n_series=len(z)))
     return pd.DataFrame(rows)
