@@ -81,7 +81,7 @@ def pattern(y, side, rng, n):
 # ---- planted clocks ------------------------------------------------------------------------------------------------------------------------------
 
 
-def planted(P, tissues, cell, base, strength, delay, seed, test, exchanges=0):
+def planted(P, tissues, cell, base, strength, delay, test, seed, exchanges=0):
     """One cohort: a clock planted in both skins of every patient. test: None, or a rule on the delays that says whether to test the pattern."""
     rng = np.random.default_rng([SEED, *seed])
     b = Z.base_shape(base)
@@ -157,8 +157,9 @@ def shapes(R, seen):
     rows = []
     for key, x in R.groupby(["base", "kind", "amp_sd", "peak_h"], sort=False):
         row = dict(zip(("base", "kind", "amp_sd", "peak_h"), key), n=len(x), normal=key[1:] in NORMAL)
-        for name, late in {k: x[k] >= seen[k] for k in WAVES}.items() | {"14 and 13": (x["14"] >= seen["14"]) & (x["13"] >= seen["13"])}.items():
-            row |= {f"as_late_{name}": late.mean(), f"as_late_and_clock_{name}": (late & x.passes).mean() if name != "13" else np.nan}      # pattern tested only where 14 or core are late
+        late = {k: x[k] >= seen[k] for k in WAVES}
+        for name, v in {**late, "14 and 13": late["14"] & late["13"]}.items():
+            row |= {f"as_late_{name}": v.mean()} | ({f"as_late_and_clock_{name}": (v & x.passes).mean()} if name != "13" else {})      # pattern tested where 14 or core are late
         rows.append(row | {f"q95_{k}": x[k].quantile(.95) for k in WAVES})
     return pd.DataFrame(rows)
 
