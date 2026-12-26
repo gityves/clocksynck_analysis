@@ -2,7 +2,7 @@
 
     python own.py terms --jobs 6     # ../output/own_terms.pkl, per-sample terms of every series; prints numbers of people only
     python own.py power --jobs 6     # groups exchanged, losses planted: ../output/own_power.{csv,json}; the real groups are not compared
-    python own.py score              # ../output/own_{series,pools}.csv, other_patients.csv
+    python own.py score              # ../output/own_{series,pools,without_one}.csv, other_patients.csv
 
 Hours not known: size of the rhythm that clock genes and outputs share (A619, limits widened). Hours known: amplitude of the clock state against the hour (A592 / A593).
 Controlled access: none (public series only)."""
@@ -231,16 +231,18 @@ def stage_score(a):
             r |= dict(hours_later=-T.hours_of(e), later_lower=-turn[1] * T.HOURS, later_upper=-turn[0] * T.HOURS, p_hour=(1 + np.sum(np.abs(np.angle(null)) >= abs(np.angle(e)))) / (1 + N_BOOT))
         else:
             lim = np.exp(K.own_limits(np.exp(L[s.series] - L[s.series].max()), widen))
-        rows.append(r | dict(estimate=lim[0], lower=lim[1], upper=lim[2], verdict=verdict(lim[1], lim[2]), readable=P.readable[s.series], smallest_loss_80=P.smallest_loss_80[s.series], finds_30=P.finds_30[s.series]))
+        rows.append(r | dict(estimate=lim[0], lower=lim[1], upper=lim[2], verdict=verdict(lim[1], lim[2]) if P.readable[s.series] else "cannot tell", readable=P.readable[s.series], smallest_loss_80=P.smallest_loss_80[s.series], finds_30=P.finds_30[s.series]))
     R = pd.DataFrame(rows)
     R.to_csv(OUT / "own_series.csv", index=False)
-    out = []
+    out, one = [], []
     for name, use in pools(t).items():
         p, tau = pool([L[k] for k in use])
         e = np.exp(K.own_limits(p, widen))
         single = [K.own_limits(pool([L[k] for k in use if k != j])[0], widen) for j in use]
+        one += [dict(pool=name, without=j, **dict(zip(("estimate", "lower", "upper"), np.exp(v)))) for j, v in zip(use, single)]
         out.append(dict(pool=name, series=len(use), estimate=e[0], lower=e[1], upper=e[2], tau=tau, verdict=verdict(e[1], e[2]), lowest_lower_without_one=np.exp(min(v[1] for v in single)), highest_upper_without_one=np.exp(max(v[2] for v in single))))
     pd.DataFrame(out).to_csv(OUT / "own_pools.csv", index=False)
+    pd.DataFrame(one).to_csv(OUT / "own_without_one.csv", index=False)
     other = other_patients(widen)
     pd.set_option("display.width", 260, "display.max_columns", 40, "display.max_rows", 100)
     print(R.drop(columns=["claims", "tissue"]).round(2).to_string(index=False), "\n", pd.DataFrame(out).round(3).to_string(index=False), "\n", other.round(2).to_string(index=False))

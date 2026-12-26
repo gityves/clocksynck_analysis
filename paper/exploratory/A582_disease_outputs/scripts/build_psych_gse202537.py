@@ -19,5 +19,5 @@ m = m.assign(person=m["patients_id"], tissue=m.tissue, arm=np.where(ds == "match
 B.save(n, x, m, acc="GSE202537", disease_class="psychiatric", kind="counts",
        title="Striatum (NAc, caudate, putamen) in schizophrenia and bipolar psychosis with matched controls",
        notes="Authors' 'corrected' count matrix (local). Same donor id over the three regions. batch = sequence id (flow cell). tod_estimate_authors is the "
-             "authors' expression-derived time-of-day estimate, kept only as given (derived from expression: do not use it as an independent covariate). "
+             "recorded hour of death on a scale from sunrise (-6 to 18; the authors' `corrected.tod`, see their Methods, PMID 36302706). "
              "Cases are matched to controls by the authors; manner of death differs (suicide in cases).")

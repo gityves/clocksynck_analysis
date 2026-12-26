@@ -248,6 +248,7 @@ The reading to use for a disease in several cohorts without hours; replaces stre
 - **Variance** of a moment belongs to the size that is assumed, not to the one observed: else a quiet clock looks certain. Added to it: how much more matched gene sets in place of the clock change between the arms than sampling explains (what cell mix does; exchanged labels cannot show it).
 - **Calibration.** Losses planted under exchanged labels; limits widened by the factor (1.16) that keeps false verdicts at 5 %. A known loss (slow deaths, 0.66) is found in 40 of 40 draws.
 - **Limits.** No sharper than the clock genes alone: the number of persons decides. Size and the spread of the persons' hours are not told apart.
+- **A changed level is not a smaller size (A622).** Over the 120 cohorts the size is the same where clock genes change most and where they do not change (1.05 [0.95, 1.22]); this holds for BMAL1 alone too. Two hours between the biopsies of patients and of comparison people move clock genes by about half the change seen in a typical cohort.
 
 ## 5. Covariates of coupling (`Dataset.covariate`, `_core/covariate.py`, A19)
 - **Model.** beta = a_g + b x + M(z) f + M(w) x f + e, with e ~ N(0, (psi e^{gamma x} + |z + w x|^2 s_u) I + V),

@@ -16303,3 +16303,121 @@ The studies could see the loss; the check could not have let it pass. This does 
 **Reading.** The clock plane varies less in these lesions than in the person's own tissue. Whether that belongs to the clock is not decided, and these patients cannot decide it: many genes change their variance in a lesion, and that hides a moderate loss even when the test looks in the right direction. More pairs of the same kind help only if the gene sets agree better among themselves: gum has the most pairs and the lowest power.
 **Limits.** One test per lesion, no correction over the three (none passes anyway). The simulation scales the whole plane; a loss in some clock genes only is not covered.
 <!-- src: paper/exploratory/A621_two_sided_lesions/output/{simulation,h621,lesions,unchanged}.csv; code scripts/{a621,simulate}.py; clocksync tag before-two-sided-lesions for the previous package -->
+
+## A622 (scored 2026-12-26; registration a00fd383, list b82b7aaf, power note 7e513912): what stands behind the published claims of a disturbed clock in human disease? Of 278 papers, 12 followed a rhythm in the diseased tissue. Changed levels of clock genes are real and return in other patients, but say nothing about the strength of the rhythm. The claims' own data show a small loss, 0.89 [0.77, 0.98]
+**What the 278 papers measured** (`claims.csv`; cancer left out)
+
+| | papers | changed | mixed | unchanged |
+|---|---|---|---|---|
+| tissue: level at one hour, or hour not stated | 76 | 73 | 2 | 1 |
+| tissue: two hours | 5 | 3 | 2 | 0 |
+| tissue: hours inferred from the genes | 3 | 2 | 1 | 0 |
+| **tissue: rhythm (three known hours or more, or hour of death)** | **12** | 9 | 1 | 2 |
+| blood: level | 71 | 66 | 4 | 1 |
+| blood: rhythm (two hours: 4 more, 3 changed) | 34 | 31 | 2 | 1 |
+| cells in culture: rhythm | 41 | 29 | 5 | 7 |
+| cells in culture: level | 13 | 12 | 1 | 0 |
+| hair or swabs: rhythm (level: 5 more, all changed) | 14 | 12 | 0 | 2 |
+
+- Of the 40 papers on the level in tissue with an open full text, 31 do not say at which hour the samples were taken.
+- Of the 67 full texts that follow hours, 38 test the two groups against each other; 17 judge each group on its own, 7 compare levels only, 5 are not clear.
+- Smaller group: median 16 people (146 papers that state both numbers). Metabolic disease and mood or psychosis lead (32 papers each). 157 papers are from 2021 or later.
+- 21 of the 278 claims rest on human data that are public, genome-wide and large enough to be read here.
+
+**Tests**
+
+| | result | |
+|---|---|---|
+| H622.1 own data, 17 series collected alike | **0.89 [0.77, 0.98]** | upper limit < 1: a loss is there on average. It is small, and for 10 of the 17 series, leaving that one out lifts the upper limit to 1.00 or 1.02 |
+| the eight not read before | 0.82 [0.61, 1.11] | undecided, as expected |
+| all 25 series (sensitivity) | 0.94 [0.84, 1.06] | |
+| H622.3 rhythm where clock genes change most (upper tenth of D) against no change | **1.05 [0.95, 1.22]**, p 0.75 | not weaker, lower limit > 0.80: a changed level says nothing about the rhythm (120 cohorts) |
+| H622.4 change of clock genes over matched genes | 1.33, p 0.001 (needed 1.10) | passes: clock genes change more than other genes |
+| H622.5 published directions in other patients | 0.69 of 286 pairs, p < 0.001 (chance 0.50) | passes: the changes of level are real |
+| H622.6 counts of rhythmic genes, patients / others | GSE104674 0.78 (p 0.41), GSE182117 0.07 (0.09), GSE202537 0.19 (0.10), tendon 0.38 (0.054) | none is beyond chance (Holm 0.22 or more) |
+
+Holm over H622.3 to H622.5: H622.4 and H622.5 stay.
+
+**Own data, patients and comparison people collected alike** (limits: one-sided 95 %)
+
+| series | disease, tissue | people, disease / comparison | read before | size of the rhythm, disease / comparison | smallest loss found in 80 % | chance to find a 30 % loss | verdict |
+|---|---|---|---|---|---|---|---|
+| GSE104674 | type 2 diabetes, subcutaneous fat | 6 / 6 | yes | 0.81 [0.66, 0.98] | 0.26 | 0.89 | loss seen |
+| GSE202537 | psychosis, striatum (caudate) | 36 / 36 | yes | 0.62 [0.34, 1.12] | 0.54 | 0.36 | cannot tell |
+| GSE182117 | type 2 diabetes, cultured muscle cells | 5 / 7 | yes | 0.65 [0.31, 1.34] | 0.70 | 0.20 | cannot tell |
+| GSE109142 | ulcerative colitis (children), rectum | 206 / 20 | yes | 0.74 [0.58, 0.98] | 0.52 | 0.10 | loss seen |
+| GSE117993 | inflammatory bowel disease (children), rectum | 75 / 55 | yes | 0.89 [0.74, 1.11] | 0.28 | 0.74 | less than a known disturbance |
+| GSE76925 | COPD, lung | 111 / 40 | yes | 1.00 [0.84, 1.25] | 0.30 | 0.62 | little lost |
+| GSE47460 | lung fibrosis, lung | 254 / 108 | yes | 1.22 [1.08, 1.40] | 0.18 | 0.97 | little lost |
+| GSE75010 | pre-eclampsia, placenta | 80 / 77 | yes | 0.79 [0.49, 1.17] | 0.44 | 0.25 | cannot tell |
+| GSE135251 | liver fibrosis, liver | 68 / 85 | yes | 0.77 [0.63, 0.94] | 0.26 | 0.85 | loss seen |
+| GSE53306 | ulcerative colitis, colon | 16 / 12 | no | 1.40 [0.05, 4.48] | 0.88 | 0.03 | cannot tell |
+| GSE182120 | type 2 diabetes, thigh muscle, fasting biopsies | 25 / 24 | no | 0.85 [0.59, 1.20] | 0.41 | 0.45 | cannot tell |
+| GSE249298 | type 2 diabetes, subcutaneous fat | 8 / 15 | no | 0.64 [0.05, 1.25] | 0.77 | 0.19 | cannot tell |
+| GSE131617 | Alzheimer's disease, frontal cortex | 19 / 33 | no | no shared rhythm seen | none | 0.02 | cannot tell |
+| GSE138260 | Alzheimer's disease, brain | 17 / 19 | no | no shared rhythm seen | none | 0.05 | cannot tell |
+| GSE29378 | Alzheimer's disease, hippocampus CA1 | 16 / 16 | no | no shared rhythm seen | none | 0.01 | cannot tell |
+| GSE174415 | spontaneous preterm birth, placenta | 16 / 16 | no | 0.76 [0.05, 3.00] | 0.90 | 0.06 | cannot tell |
+| GSE6011 | Duchenne muscular dystrophy, thigh muscle | 23 / 14 | no | 0.73 [0.40, 1.38] | 0.55 | 0.16 | cannot tell |
+
+**Collected or processed differently, shown apart**
+
+| series | disease, tissue | people, disease / comparison | read before | size of the rhythm, disease / comparison | smallest loss found in 80 % | chance to find a 30 % loss | verdict |
+|---|---|---|---|---|---|---|---|
+| GSE48350 | Alzheimer's disease, postcentral gyrus | 25 / 24 | no | no shared rhythm seen | none | 0.00 | cannot tell |
+| GSE5281 | Alzheimer's disease, visual cortex, captured neurons | 19 / 12 | no | no shared rhythm seen | none | 0.00 | cannot tell |
+| GSE120642 | critical limb ischaemia, calf muscle | 16 / 15 | no | 0.74 [0.41, 1.25] | 0.54 | 0.25 | cannot tell |
+| GSE55235 | rheumatoid arthritis, synovium | 10 / 10 | no | 0.84 [0.05, 3.53] | 0.74 | 0.05 | cannot tell |
+| GSE3307 | Duchenne muscular dystrophy, thigh muscle | 10 / 13 | no | 1.11 [0.49, 3.06] | 0.67 | 0.11 | cannot tell |
+| GSE126848 | fatty liver, liver | 31 / 14 | yes | 1.38 [1.02, 1.90] | 0.36 | 0.29 | little lost |
+| GSE57338 | heart failure, left ventricle | 177 / 136 | yes | 1.46 [1.27, 1.72] | 0.20 | 0.95 | little lost |
+| GSE5406 | heart failure, left ventricle | 194 / 16 | yes | 0.96 [0.73, 1.46] | 0.38 | 0.32 | less than a known disturbance |
+
+- Loss seen in 3 of the 17, little lost in 2, less than a known disturbance in 1, cannot tell in 11.
+- *Hour moved:* fat in type 2 diabetes runs 1.5 h later [0.8, 2.3], hours counted from waking (p 0.008, 6 against 6); cultured muscle cells of patients 1.5 h earlier [0.9, 3.2] (p 0.004, 5 against 7). Psychosis: 1.3 h earlier [-1.6, 4.6]. Intervals from so few persons are too narrow; the p values exchange whole persons.
+- *Heart failure* reads stronger than organ donors (1.46): the donors are the weak side. McTiernan 2021 (PMID 33301345) saw the same with known hours: rhythms in failing hearts, shifted or weak ones in hearts of brain-dead donors.
+
+**Other patients with the same disease and tissue** (H622.2; cohorts of A619, SEEN, a description)
+
+| disease, tissue | claims | cohorts | people | size | verdict |
+|---|---|---|---|---|---|
+| Alzheimer, cortex | 6 | 1 | 310 / 157 | 0.58 [0.05, 1.06] | cannot tell |
+| COPD, lung | 2 | 5 | 277 / 177 | 0.98 [0.85, 1.17] | little lost |
+| COPD, lung (without the own cohort of one claim) | 1 | 4 | 166 / 137 | 0.98 [0.80, 1.20] | little lost |
+| Sjögren, salivary gland | 1 | 1 | 37 / 20 | 1.17 [0.82, 1.68] | little lost |
+| asthma, airways | 1 | 2 | 482 / 282 | 0.87 [0.70, 1.06] | cannot tell |
+| bowel disease, gut | 9 | 14 | 1285 / 514 | 0.94 [0.85, 1.04] | little lost |
+| bowel disease, gut (without the own cohort of one claim) | 1 | 12 | 1004 / 439 | 0.98 [0.87, 1.08] | little lost |
+| depression, cortex | 1 | 1 | 26 / 22 | 1.02 [0.68, 1.58] | cannot tell |
+| fatty liver and fibrosis, liver | 4 | 5 | 177 / 233 | 0.85 [0.71, 1.00] | less than a known disturbance |
+| fatty liver and fibrosis, liver (without the own cohort of one claim) | 1 | 4 | 109 / 148 | 0.90 [0.73, 1.11] | less than a known disturbance |
+| gum disease, gum | 3 | 1 | 69 / 69 | 0.70 [0.55, 0.89] | loss seen |
+| kidney disease, kidney | 2 | 1 | 68 / 22 | 0.54 [0.38, 0.77] | loss seen |
+| lung fibrosis, lung | 1 | 1 | 254 / 108 | 1.22 [0.98, 1.55] | little lost |
+| obesity, fat | 12 | 8 | 280 / 352 | 1.00 [0.85, 1.20] | little lost |
+| psoriasis, skin | 2 | 11 | 491 / 477 | 0.85 [0.77, 0.94] | loss seen |
+| reflux, oesophagus | 1 | 2 | 28 / 16 | 2.41 [1.40, 4.48] | little lost |
+| schizophrenia, cortex | 1 | 1 | 70 / 24 | 0.67 [0.48, 0.92] | loss seen |
+| thoracic aneurysm, aorta | 1 | 1 | 22 / 31 | 0.94 [0.53, 1.52] | cannot tell |
+| type 2 diabetes, fat | 3 | 1 | 12 / 11 | 1.17 [0.52, 3.13] | cannot tell |
+| type 2 diabetes, islets | 2 | 1 | 34 / 42 | 1.06 [0.67, 1.72] | cannot tell |
+| type 2 diabetes, muscle | 1 | 5 | 101 / 111 | 1.11 [0.85, 1.43] | little lost |
+
+None of the three losses in own data returns: children's colitis (12 other bowel cohorts 0.98 [0.87, 1.08]), liver fibrosis (4 other cohorts 0.90 [0.73, 1.11]), fat in type 2 diabetes (one small cohort, cannot tell). So no disease meets the registered condition "own data and other patients both show a loss". Psychosis comes closest: own data 0.62 [0.34, 1.12] against the hour of death, one cortex cohort of mixed psychiatric diagnoses 0.67 [0.48, 0.92].
+
+**POST HOC** (`posthoc.py`)
+- *BMAL1,* the gene named most often (24 of the 30 papers in tissue that give it a direction report it lower), has the published direction in 0.57 of 35 other cohorts (p 0.25): not shown to return. Its level does not go with the rhythm: 1.00 [0.95, 1.05]; 0.92 [0.85, 1.00] where it is clearly lower (26 cohorts), 0.89 [0.82, 0.98] where it is clearly higher (20).
+- *One gene of the 14 does:* where CLOCK is lower the rhythm is weaker (0.86 [0.82, 0.91], adjusted p 0.03). A lead, no claim: CLOCK itself hardly cycles.
+- *How large is the extra change of clock genes?* As much as a difference of 1.8 h [0, 2.9] in the hour of biopsy would give. Most of the change (0.66 of 0.76, mean D^2) is what matched genes show too.
+- *Second route for H622.3:* rank correlation of D and size -0.02 (p 0.82); regression on the share of clock genes changed 1.01 (error 0.10).
+- *Counts:* all four ratios are below 1. They were not put together into one test, because the series were published for this very result. In tendon the healthy men give as many day-night genes in the patients' design (1,423) as in pairs (1,396), so the design does not explain the gap; nine patients against five men may.
+
+**Reading.**
+1. Most papers show that the level of clock genes differs. This is true and returns in other patients, but it is not a weaker rhythm, and in most papers a difference in the hour of sampling is not excluded.
+2. Where the rhythm can be read, disease leaves most of it: 0.89 in the claims' own data, 0.93 [0.87, 1.00] over 44 conditions (A619).
+3. Most own data could not have shown a loss: 14 of the 17 series find a loss of 30 % in less than 80 % of draws. "Cannot tell" is the most frequent verdict, and it is no evidence for a healthy clock.
+4. The claim that follows: *the published evidence does not show that clocks are broken in most diseases; a treatment meant to repair a clock should first show the defect in the patients' tissue, at known hours.* It does not follow that such treatments are useless. A normal clock at the wrong hour is not read here, and two small studies with known hours do find a shift.
+
+**Limits.** English abstracts from one database, read by a language model with checks; 132 papers without an open full text are classed by their abstract. The size of the rhythm and the spread of the persons' hours are not told apart where hours are missing. H622.3 speaks of cohorts, not of persons. One study with recorded hours of liver biopsies (Johanns 2024, 290 patients, data not public) was missed by the search; it reports a robust liver clock.
+**Deviations.** 1,649 papers and 912 abstracts instead of 1,651 and 911 (addendum 1). Five brain series without a visible rhythm are "cannot tell" whatever their limits (addendum 2).
+<!-- src: paper/exploratory/A622_published_claims/{claims,own_data}.csv; output/{own_series,own_pools,own_without_one,own_power,other_patients,level_tests,level_cohorts,level_thirds,directions,directions_test,counts,counts_power,hour_shift,hour_shift_D,posthoc_genes,posthoc_bmal1,posthoc_hours,methods}.csv; code scripts/{freeze,build_own,own,levels,rhythm_level,directions,counts,hour_shift,posthoc}.py -->
