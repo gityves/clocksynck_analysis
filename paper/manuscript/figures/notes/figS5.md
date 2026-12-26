@@ -30,3 +30,6 @@ Weak points:
 - **S5a E, sign.** `A315 descriptive.csv` stores sudden deaths *over* intensive care (`fast_vs_postmortem`, Q* +0.404). Both drawings and both captions had it as intensive care over
   sudden death, i.e. louder clocks in intensive care, against Figure 5D. Now drawn as intensive care / sudden death = 0.67. The brain-death row was right.
 - S5a C: "intensive care" (74 donors, A554) and "living brain" (79, A314) are the same state; one row is kept (A314, which stores the null).
+
+## 2026-12-26
+Row "new cohort" in M (A623, PSORT, 138 patients before treatment; bootstrap intervals). The row of GSE154200 (A183), before "new cohort, blind", is now "blind cohort", as in the text.

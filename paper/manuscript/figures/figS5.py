@@ -18,7 +18,7 @@ Page b, chronic disease and psoriasis
  J  obesity and overweight, coupling change (A546; own group baselines, A558).
  K  COPD in the lungs of living patients (A555), clock variance [fold].
  L  coupling change of the body in every design read (A558 details/body.csv).
- M  the psoriatic delay under every check: composition (A518), pre-mRNA (A345), the lesion's own profile (A521), treatment (A541).
+ M  the psoriatic delay under every check: blind cohort (A183), new cohort (A623), composition (A518), pre-mRNA (A345), the lesion's own profile (A521), treatment (A541).
  N  other lesions against the person's own tissue (A542, A254).
 Peak-time sign: + = later. GTEx: aggregates only.
 """
@@ -292,13 +292,15 @@ def psoriasis_checks(ax):
     a521 = rd("A521_lesion_profile/output/score/tests.csv").query("disease == 'psoriasis'").set_index("readout")
     a541 = rd("A541_psoriasis_treatment/output/score/main.csv").set_index("readout")
     a183 = pd.read_csv(E / "A336_two_readouts/output/part1/a183.csv").set_index("id").loc["A183_H183.1"]
+    a623 = rd("A623_delay_replication/output/delay.csv").query("biopsies == 'both sets'").set_index("genes")
     z = 1.645
     # (label, {readout: (later h, lo, hi or None)})
     R = [("nine series", {"core": (-f.loc["core", "clock_offset_h"], f.loc["core", "clock_placebo_sd_h"] * z),
                                        "14": (-f.loc["14", "clock_offset_h"], f.loc["14", "clock_placebo_sd_h"] * z)}),
          ("held-out series", {"core": (-h.loc["core", "clock_offset_h"], h.loc["core", "clock_placebo_sd_h"] * z),
                               "14": (-h.loc["14", "clock_offset_h"], h.loc["14", "clock_placebo_sd_h"] * z)}),
-         ("new cohort, blind", {"core": (-float(a183.value_core), None), "14": (-float(a183.value_14), None)}),
+         ("blind cohort", {"core": (-float(a183.value_core), None), "14": (-float(a183.value_14), None)}),
+         ("new cohort", {k: (a623.later_h[k], ("ci", a623.lo90[k], a623.hi90[k])) for k in ("core", "14")}),
          ("cell mix adjusted", {"core": (-a518.loc["core", "offset_h"], a518.loc["core", "null_sd_h"] * z),
                                    "14": (-a518.loc["14", "offset_h"], a518.loc["14", "null_sd_h"] * z)}),
          ("pre-mRNA", {"core": (-p345.loc["core", "u_offset_h"], ("ci", -p345.loc["core", "u_hi"], -p345.loc["core", "u_lo"])),

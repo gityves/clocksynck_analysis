@@ -17,7 +17,8 @@ E. Phase differences of 65 organ pairs in sudden deaths against ventilated donor
    own null, in which the order is kept and every group keeps the strength of its clocks (A564, post hoc; registered test: A317).
 F. Clock genes of psoriatic lesions and uninvolved skin on the phase of the same patient's uninvolved skin
    (data/fig5_psoriasis_wave.csv; 465 patients; illustration of A347).
-G. Phase of lesions per series, dot area by patients, diamonds pooled (A347, A451, A542, A479, A254).
+G. Phase of lesions per series, dot area by patients, diamonds pooled (A347, A451, A542, A479, A254; new cohort, two sets of
+   patients: A623).
 
     python fig5.py
 """
@@ -272,8 +273,12 @@ def series(ax):
     q = q[(q.readout.astype(str) == "14") & (q.family == "matched")].iloc[0]
     pooled["held out"] = tuple(-q.clock_offset_h + s * 1.645 * q.clock_placebo_sd_h for s in (0, -1, 1))
     print("held out pooled", np.round(pooled["held out"], 2), "q", round(q.q, 3))
+    c = csv(E + "A623_delay_replication/output/delay.csv")
+    c = c[c.genes.astype(str) == "14"].set_index("biopsies")
+    pooled["new cohort"] = tuple(c.loc["both sets", ["later_h", "lo90", "hi90"]].astype(float))
+    c = c.drop("both sets")
     rows = [("psoriasis", a[a.disease == "psoriasis"].offset_h, a[a.disease == "psoriasis"].n_pairs, "psoriasis", ORANGE),
-            ("psoriasis, held out", h.offset_h, h.n_pairs, "held out", ORANGE),
+            ("psoriasis, held out", h.offset_h, h.n_pairs, "held out", ORANGE), ("psoriasis, new cohort", -c.later_h, c.patients, "new cohort", ORANGE),
             ("atopic dermatitis", a[a.disease != "psoriasis"].offset_h, a[a.disease != "psoriasis"].n_pairs, "atopic dermatitis", REF),
             ("hidradenitis", o[hid].offset_h, o[hid].n_pairs, "hidradenitis", REF), ("other skin diseases", o[~hid].offset_h, o[~hid].n_pairs, "other skin diseases", REF),
             ("inflamed gut", g.off, g.n, "inflamed gut", REF), ("gum, joint, artery", d.offset_h, d.pairs, "gum, joint, artery", REF)]
