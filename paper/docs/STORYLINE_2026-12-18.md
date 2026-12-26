@@ -212,7 +212,7 @@ the answer pattern, not a separate test. Manifestations are neither stages of a 
 | noisier | own noise rises | not seen at our limits |
 | detached | clock genes coherent between persons but not following the person's time | oesophageal (squamous) cancer cells (A513; clock-specific against fibroblasts, A524); gastric unresolved (§7) |
 | steady | nothing, at stated limits | chronic disease, ageing, non-psoriatic lesions, gut disease cell atlases (§5) |
-| shifted | the compartment keeps the body's time at an offset | psoriatic lesions run late: 1.5 h on 14 genes, 1.0 h without NR1D1 (§5); night-shift muscle, the positive control, partial (§3) |
+| shifted | the compartment keeps the body's time at an offset | psoriatic lesions run late: 1.5 h on 14 genes, 0.9 h without NR1D1 (§5); night-shift muscle, the positive control, partial (§3) |
 | reordered | the organs' arrangement | brain death (§5) |
 | dispersed (not read) | the cells of one tissue disagree in phase | Discussion |
 
@@ -848,7 +848,7 @@ without a ventilator, and ventilated donors with a living brain, each against su
 **Shifted.** Compared here: psoriatic lesions against the same patient's uninvolved skin.
 - **Size.** Pooled over nine series, the lesions run -1.51 h on 14 genes (-0.96 h on the core loop), with nine of nine
   series negative (A347). The paper leads with the 14 genes (user, Q45, 2026-12-19).
-  Without NR1D1 1.03 h (0.81 to 1.27); without any other single gene 1.5 to 1.6 h (A574). One message in the paper: they run late (user, 2026-12-23).
+  Without NR1D1 0.94 h (0.74 to 1.19), series weighted as for the size above (A623; 1.03 h weighted by patients; user, 2026-12-26); without any other single gene 1.5 to 1.6 h (A574). One message in the paper: they run late (user, 2026-12-23).
 - **Replication.**
   - Held-out series: -0.907 h, p 0.002 (A451).
   - A blind cohort: core -1.00 h, at the line (A183, A335).
@@ -1500,7 +1500,7 @@ places health, development and disease on the same few axes:
   falls to a half or a third, without a change of order. The daily signal weakens and the organs' own clocks do not. A body without daily cues still
   keeps its organs together.
 - **Local breaks.**
-  - Psoriatic lesions run behind the patient's uninvolved skin (1.5 h; 1.0 h without NR1D1), more than atopic lesions. This holds in nine of nine series, in
+  - Psoriatic lesions run behind the patient's uninvolved skin (1.5 h; 0.9 h without NR1D1), more than atopic lesions. This holds in nine of nine series, in
     held-out series and in a blind cohort, unlike atopic and other chronic lesions.
   - Cancer cells share less with the patient than the stroma beside them, in every cancer read; in oesophageal cancer
     their clock genes no longer follow the patient.

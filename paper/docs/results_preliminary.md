@@ -16447,7 +16447,7 @@ PSORT (E-MTAB-14509, 81 + 57 patients about to start adalimumab or ustekinumab; 
 
 **Beside the test (all values seen before, descriptive).**
 - The nine discovery, six held-out and eight atopic series meet both pattern conditions in both skins as they stand since A577 (`earlier_pattern.csv`).
-- **One number of the paper's paragraph is weighted differently.** Its 1.5 h (14 genes), 1.0 h (core) and 0.9 h (held out) weight the series by their precision, as registered; its 1.0 h without NR1D1 (0.8 to 1.3) weights them by patients (1.03 [0.81, 1.28]). With the registered weights it is **0.94 h [0.74, 1.19]** beside 1.51 [1.28, 1.75] on 14 and 0.96 [0.72, 1.25] on core genes (`earlier_delay.csv`). The draft's number waits for the user.
+- **One number of the paper's paragraph is weighted differently.** Its 1.5 h (14 genes), 1.0 h (core) and 0.9 h (held out) weight the series by their precision, as registered; its 1.0 h without NR1D1 (0.8 to 1.3) weights them by patients (1.03 [0.81, 1.28]). With the registered weights it is **0.94 h [0.74, 1.19]** beside 1.51 [1.28, 1.75] on 14 and 0.96 [0.72, 1.25] on core genes (`earlier_delay.csv`). Changed in the draft and the storyline on 2026-12-26 (user).
 - Two of the sample labels that A617 gave back touch a biopsy before treatment. With the labels as published 1.39, 1.03 and 1.08 h, without the two patients 1.39, 1.05 and 1.10 h (14, 13, core; `labels.csv`, post hoc).
 
 **Limits.** No hour of biopsy; the two biopsies of a patient share it. Moderate to severe disease only (PASI > 10). A signal other than the clock that acts on several clock genes in plaques only is not excluded, here as in A571. A planted 1.5 h reads as 1.16 to 1.22 h on 14 genes: the true delay is rather longer than read.
