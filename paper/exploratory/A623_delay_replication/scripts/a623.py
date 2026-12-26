@@ -1,11 +1,11 @@
-"""A623 (registered in paper/docs/registered_experiments.md): the paper's reading of the psoriatic delay in a trial that played no part in finding it
+"""A623 (registered in paper/docs/registered_experiments.md): the paper's reading of the psoriatic delay in a cohort that played no part in finding it
 (PSORT, E-MTAB-14509, biopsies before treatment): do both skins carry a clock, is the plaque late without NR1D1 as well, and could a clock of altered
 shape, without a delay, read as late?
 
     python a623.py gate [--n 200 --jobs 6]     planted clocks of unaltered shape: ../output/{gate,gate_runs}.csv, setup.json
     python a623.py grid [--n 1000 --jobs 6]    planted clocks of altered shape, no delay: ../output/grid.csv
     python a623.py score [--dry]               the biopsies, after gate and grid: ../output/{pattern,delay,differences,left_out,shape}.csv, verdict.json
-Positive = plaque later. Estimator of A347, the two sets of the trial weighted by their patients, as in A617. Aggregates only."""
+Positive = plaque later. Estimator of A347, the two sets of the cohort weighted by their patients, as in A617. Aggregates only."""
 import argparse
 import json
 import sys
@@ -33,7 +33,7 @@ BASES, SKINS = ("reference", "skin"), ("plaque", "uninvolved skin")
 
 
 def biopsies():
-    """Set of the trial -> (plaque, uninvolved skin, counts), one row per patient, before treatment."""
+    """Set of the cohort -> (plaque, uninvolved skin, counts), one row per patient, before treatment."""
     m = pd.read_csv(BUNDLE / "meta.csv", dtype={"sample": str, "person": str})
     x = pd.read_parquet(BUNDLE / "expr.parquet")
     x.index = x.index.astype(str)

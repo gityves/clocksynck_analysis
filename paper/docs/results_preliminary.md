@@ -16421,3 +16421,36 @@ None of the three losses in own data returns: children's colitis (12 other bowel
 **Limits.** English abstracts from one database, read by a language model with checks; 132 papers without an open full text are classed by their abstract. The size of the rhythm and the spread of the persons' hours are not told apart where hours are missing. H622.3 speaks of cohorts, not of persons. One study with recorded hours of liver biopsies (Johanns 2024, 290 patients, data not public) was missed by the search; it reports a robust liver clock.
 **Deviations.** 1,649 papers and 912 abstracts instead of 1,651 and 911 (addendum 1). Five brain series without a visible rhythm are "cannot tell" whatever their limits (addendum 2).
 <!-- src: paper/exploratory/A622_published_claims/{claims,own_data}.csv; output/{own_series,own_pools,own_without_one,own_power,other_patients,level_tests,level_cohorts,level_thirds,directions,directions_test,counts,counts_power,hour_shift,hour_shift_D,posthoc_genes,posthoc_bmal1,posthoc_hours,methods}.csv; code scripts/{freeze,build_own,own,levels,rhythm_level,directions,counts,hour_shift,posthoc}.py -->
+
+## A623 (scored 2026-12-26; registration ac87af28, gate note 85b2b392): the psoriatic delay holds in a new cohort under the paper's own reading: plaques 1.4 h [1.1, 1.7] later than uninvolved skin on 14 genes, 1.0 h [0.7, 1.3] without NR1D1, and no clock with a normal organ's shape reads as late by itself (H623.1-3 passed)
+**In plain words.** In 138 patients who played no part in finding it, the clock genes of the plaque run about an hour or more behind those of the same patient's uninvolved skin. Both skins carry a clock, the delay does not hang on NR1D1, and an odd but normal clock shape does not fake it.
+
+PSORT (E-MTAB-14509, 81 + 57 patients about to start adalimumab or ustekinumab; an observational cohort, not a trial). Positive = plaque later; intervals 90 %, patients resampled. The values on 14 and core genes were known from A617; pattern, 13 genes, single sets, single genes and shapes were blind.
+
+| test | result | bar | |
+|---|---|---|---|
+| **H623.1** both skins carry one clock | plaque: LR' p 0.001, T 159, p_rival 0.001; uninvolved: p 0.001, T 133, p_rival 0.001; both "clock" | both conditions in both skins | **passed** |
+| **H623.2** late without NR1D1 | **1.03 h [0.72, 1.34]**, skins exchanged p 0.0001 | p < 0.05, interval above 0 | **passed** |
+| **H623.3** normal shapes, no delay planted, as late on 14 genes and a clock | 0 of 1,000 in each of four cases | at most 5 % | **passed** |
+
+| | both sets (138) | discovery (81) | replication (57) |
+|---|---|---|---|
+| 14 genes | 1.39 [1.08, 1.70] | 1.12 [0.73, 1.52] | 1.73 [1.25, 2.26] |
+| without NR1D1 | 1.03 [0.72, 1.34] | 0.72 [0.33, 1.14] | 1.43 [0.96, 1.91] |
+| core genes | 1.09 [0.74, 1.42] | 0.87 [0.41, 1.39] | 1.36 [0.86, 1.82] |
+
+**Shown.**
+- **NR1D1 adds to the size:** 14 minus 13 genes 0.35 h [0.21, 0.50]; 14 minus core 0.30 h [0.08, 0.52] (shared resamples). Leaving out any other gene gives 1.33 to 1.48 h. As in the discovery series.
+- **NR1D1 alone late (2, 4, 6 h)** reads as late on 14 genes in at most 1.2 %, on 13 genes in none.
+- **Shapes beyond any normal organ** can do it at this size: at most 5.8 % on 14 genes (amplitudes of log SD 1.0; 1.0 % at 0.5, just beyond the largest of 28 GTEx tissues, 0.43), 3.8 % on 14 and 13 genes at once. A571 gave 2.5 % with 465 patients.
+- **Core genes are weaker evidence, as in A571:** up to 27 % beyond normal shapes, and 2.5 and 3.8 % at the edge of the normal range.
+
+**Beside the test (all values seen before, descriptive).**
+- The nine discovery, six held-out and eight atopic series meet both pattern conditions in both skins as they stand since A577 (`earlier_pattern.csv`).
+- **The paper mixes two weightings.** Its 1.5 h (1.3 to 1.7) weights the series as in A347, its 1.0 h without NR1D1 (0.8 to 1.3) by patients. By patients both: 1.54 [1.29, 1.81] and 1.03 [0.81, 1.28]; as in A347 both: 1.51 [1.28, 1.75] and 0.93 [0.74, 1.18] (`earlier_delay.csv`).
+- Two of the sample labels that A617 gave back touch a biopsy before treatment. With the labels as published 1.39, 1.03 and 1.08 h, without the two patients 1.39, 1.05 and 1.10 h (14, 13, core; `labels.csv`, post hoc).
+
+**Limits.** No hour of biopsy; the two biopsies of a patient share it. Moderate to severe disease only (PASI > 10). A signal other than the clock that acts on several clock genes in plaques only is not excluded, here as in A571. A planted 1.5 h reads as 1.16 to 1.22 h on 14 genes: the true delay is rather longer than read.
+**Deviations.** None from the rules. Two code errors were fixed on planted data before anything was read (f91c2ad5).
+**Use (rule fixed in the registration: holds).** Added to the psoriasis paragraph, its Methods paragraph and Figures 5G and S5M; Summary, title and Discussion unchanged.
+<!-- src: paper/exploratory/A623_delay_replication/output/{gate,grid,pattern,delay,differences,left_out,shape,labels,earlier_pattern,earlier_delay}.csv, setup.json, verdict.json; code scripts/{a623,labels623,earlier_series}.py -->
