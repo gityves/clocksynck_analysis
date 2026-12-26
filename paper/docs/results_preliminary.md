@@ -16524,3 +16524,22 @@ Bold: inside the measured interval. Ranges: disturbances common to the tissue th
 - **For the paper (proposal, the user decides).** Keep the measurement ("the organs share less rhythm, their own variation does not change") and one sentence "as expected if a weaker daily signal reaches them"; take "organs behave as damped oscillators" out of the introduction and the results.
 - **To cite there:** Hollis, Francis and Anafi 2022 (Front Physiol, doi 10.3389/fphys.2022.942704) reported weaker co-expression of clock genes in ventilated GTEx donors in 11 of 25 tissues. The draft does not cite it. They left out deaths of Hardy 3 and 4 and read each tissue by itself: slow deaths without a ventilator and the order between organs are not in that paper.
 <!-- src: paper/exploratory/scouts_2026-12-26/output/oscillators.csv; paper/exploratory/A554_slow_deaths/output/estimates.csv; code scouts_2026-12-26/scripts/oscillators.py -->
+
+## Check of a published result (2026-12-26, user: "for the Hollis paper their conclusion is somewhat different of ours"; not registered, descriptive, post hoc): Hollis 2022 and we agree on the core clock in intensive care; what they read as disturbed organisation is mostly what a weaker clock gives
+Hollis, Francis and Anafi 2022 (Front Physiol, doi 10.3389/fphys.2022.942704; full text read): GTEx, ventilated donors (Hardy 0) against deaths within an hour (Hardy 1 and 2), 25 tissues.
+- *Core clock:* how well 12 clock genes vary together in their usual pattern (delta-CCD, a distance of correlations): worse in 11 of 25 tissues, most in fat, thyroid, oesophagus and colon. This is their "oscillator organization". The levels of clock genes change little (enriched among changed genes in no tissue).
+- *Output genes:* levels only (genes daily in most mouse tissues are enriched among changed genes in 10 tissues). No rhythm is read, no order between organs, no slow deaths (Hardy 3 and 4 left out), no effect of the time on the ventilator.
+
+| change of their score, ventilated minus sudden | 23 solid tissues | the 11 they call |
+|---|---|---|
+| their table | 0.84 | 1.16 |
+| ours, same score on our table (24 tissues, Spearman 0.85 with theirs) | 0.76 | 1.06 |
+| **sudden deaths alone, shared rhythm weakened to the 0.48 (0.35 to 0.67) measured in ventilated donors (A549), nothing else changed** | **0.64 (0.36 to 0.88)** | 0.68 (0.38 to 0.95) |
+| clock genes that no longer vary together at all | 2.49 | 2.77 |
+
+- **Same direction.** We read the shared rhythm at 0.48 in all ventilated donors (361) and at 0.52 (0.34 to 0.78) in the 73 with a living brain (A549).
+- **Weaker, not dissolved.** The score cannot tell a weaker clock from a disorganised one: weakening alone gives about three quarters of the change on average, six tenths in the tissues they call (chosen for a large change). The rest is not explained here: drugs or illness that move single clock genes, or a real change of the pattern.
+- **The pattern is still there** in all 11 tissues they call, in ventilated donors with a living brain and after brain death (both pattern conditions, A577; 20 of 22 and 28 of 30 tissues over all).
+- **Which organs.** Over 11 organs the loss of shared rhythm (compass, living brain) goes with their change (Spearman 0.68, p 0.02). Oesophagus (p 0.007) and thyroid (p 0.001) lose more than the other organs in ours as well (uncorrected); fat does not stand out (visceral p 0.17; subcutaneous loses less than the others, p 0.03). Their score also changes most where the pattern was clearest in sudden deaths (Spearman -0.67), so "metabolic tissues are hit hardest" is not to be taken over as it stands.
+- **A sentence of the draft does contradict them, wrongly.** "Brain-dead organ donors, in contrast, kept the volume of their organ clocks" (main.tex, states of death; the storyline has "unchanged volume" too) is true only against the other ventilated donors (A315, A335). Both groups are weaker than sudden deaths. Of the 379 ventilated donors in our table 300 are organ donors, so this is most of their group. Proposed: "Brain-dead organ donors had organ clocks as weak as those of other ventilated donors, but these appeared to share a new order".
+<!-- src: paper/exploratory/scouts_2026-12-26/output/coexpression_score.csv; paper/exploratory/A549_quieting_fingerprint/output/estimates.csv; paper/exploratory/A577_between_groups/output/groups.csv; paper/exploratory/A478_full_rerun/output/e1_icu_timed/comparison.csv; code scouts_2026-12-26/scripts/coexpression_score.py -->
