@@ -47,11 +47,12 @@ def log_values(x, genes, counts):
 
 
 def prepare(which):
-    """Per series: clock genes and other genes, natural log, sample offset (median of the genes as abundant as the clock
-    genes) removed, centred within tissue; others = genes measured in every series."""
+    """which: name of a set of series, or the series themselves (name -> case, reference, counts). Per series: clock genes and
+    other genes, natural log, sample offset (median of the genes as abundant as the clock genes) removed, centred within
+    tissue; others = genes measured in every series."""
     raw, common = {}, None
     exclude = {canonical(g) for g in (*CLOCK_LIKE, *RESPONSIVE_GENES, *CLOCK_GENES, *GENES)}
-    for k, (case, ref, counts) in M.load(which).items():
+    for k, (case, ref, counts) in (M.load(which) if isinstance(which, str) else which).items():
         cm = {}
         for c in case.columns:
             if c in ref.columns and c not in M.A.T.META and pd.api.types.is_numeric_dtype(case[c]):
