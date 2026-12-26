@@ -16188,6 +16188,7 @@ Strength: amplitude of the clock that the persons of a group share, cases / cont
 - A603 called the men of GSE129843 healthy. They are overweight or obese (corrected there).
 - **Limits of the classes (found in A619).** With five cohorts or more, and in the pools, the persons' noise was counted twice: too wide (A619's are 0.87 times as wide). With one to four cohorts the spread between cohorts of one disease was left out: the limits hold for those cohorts, not for the disease (A619's are 1.4 to 1.5 times as wide). By strength alone a loss above 20 % is then excluded in 14 of 35 classes of biopsies, not in 16. H618.1 stands (mean over diseases 0.99 [0.92, 1.07]).
 - **The table of 44 conditions is replaced by that of A619.**
+- **Percentages (2026-12-26, "Design calculation", end of this file).** Without hours the strength may show only part of a loss: a limit of 20 % here is, read cautiously, one of 34 %.
 
 **Limits.** Strength and the spread of the persons' hours are read together: patients further apart in time would hide a weaker clock. No hours in biopsies; a shift of the whole body against the day is not seen (A519). Fewer cycling cells read as a quieter clock.
 <!-- src: paper/exploratory/A618_room_for_repair/output/first_scoring/{tests,classes,between}.csv (registered scoring), output/{tests,classes,cohorts,between}.csv (finer p), output/{room,verdicts,yardsticks,posthoc_hidden_loss,gtex,gtex_icu}.csv; code scripts/{a618,posthoc,room}.py -->
@@ -16206,6 +16207,7 @@ Size: root of what clock genes and outputs share, cases / controls (1: nothing l
 
 Only the first row is registered; the others are shown. p: exchanged labels or matched gene sets, the larger.
 - **H619.1 passes.** On average a disease takes at most 13 %. Same measure: slow against sudden death 0.66 [0.62, 0.70], intensive care 0.55 [0.53, 0.57].
+- **Correction (2026-12-26, "Design calculation", end of this file).** Without hours this reading may show only part of a loss: 30 % as 18 %, a halving as 28 %. Read cautiously, a disease takes on average at most 22 % of the daily rhythm, not 13 %; in the table below "above 20 % excluded" means above 34 %, and "above 30 %" means above 55 %. Verdicts, their order and the comparison with slow deaths and intensive care stand: all are read on the same scale.
 - **H619.2 passes** (p is the smallest that 2,000 sets allow). About 7 % is lost on average, 6 % if every person counts alike. The clock genes alone show no loss: 0.99 [0.92, 1.07].
 - **H619.3: two classes pass (Holm 0.017), one cohort each, no claim.** Gum disease 0.70 [0.55, 0.89], below 1 in all six other settings (0.67 to 0.79). Chronic kidney disease 0.54 [0.38, 0.77]: hardly there without removing cell mix (0.89 [0.57, 1.52]).
 - **The weaker link is inflamed skin** (psoriasis 0.52 [0.46, 0.57], eczema 0.83 [0.74, 0.93]). Elsewhere outputs follow their clock as in controls, as in A582 and A597.
@@ -16337,6 +16339,7 @@ The studies could see the loss; the check could not have let it pass. This does 
 | H622.6 counts of rhythmic genes, patients / others | GSE104674 0.78 (p 0.41), GSE182117 0.07 (0.09), GSE202537 0.19 (0.10), tendon 0.38 (0.054) | none is beyond chance (Holm 0.22 or more) |
 
 Holm over H622.3 to H622.5: H622.4 and H622.5 stay.
+**Correction (2026-12-26, "Design calculation", end of this file).** Without hours the size may show only part of a loss: read cautiously, 0.89 [0.77, 0.98] is 0.82 [0.60, 0.97] of the daily rhythm itself.
 
 **Own data, patients and comparison people collected alike** (limits: one-sided 95 %)
 
@@ -16454,3 +16457,49 @@ PSORT (E-MTAB-14509, 81 + 57 patients about to start adalimumab or ustekinumab; 
 **Deviations.** None from the rules. Two code errors were fixed on planted data before anything was read (f91c2ad5).
 **Use (rule fixed in the registration: holds).** Added to the psoriasis paragraph, its Methods paragraph and Figures 5G and S5M; Summary, title and Discussion unchanged.
 <!-- src: paper/exploratory/A623_delay_replication/output/{gate,grid,pattern,delay,differences,left_out,shape,labels,earlier_pattern,earlier_delay}.csv, setup.json, verdict.json; code scripts/{a623,labels623,earlier_series}.py -->
+
+## Design calculation (2026-12-26, user: "to have enough power we would need either a timed cohorts [...] a full cycle [...] or vers large cohorts [...], am I right?"; not registered: losses are planted, no disease is compared with its controls): the number of biopsies decides, a recorded hour does not replace it; without hours the size may show only part of a loss, which corrects the percentages of A618, A619 and A622
+**1. How much of a loss shows without hours.** The size holds all that clock genes and outputs share between persons, and not all of that is the daily rhythm.
+- **Share that follows the person's own body time** (clock of the same person's other organs, other libraries; deaths at 8 to 18 h): median **0.64** of 13 organs, 0.50 (lung, skin) to 0.79 (atrium); whole day 0.64 as well. The recorded hour accounts for 0.25 (whole day 0.39).
+- Living muscle and skin with several biopsies per person: the persons' own daily curves (24 h and 12 h) are 0.67 to 0.75 of it over the whole day. In fat the common curve alone is 0.91.
+- **If only that share is lost and the rest stays** (cautious reading), a loss of 30 % reads as 0.82 and a halving as 0.72; a limit of 0.80 on the size is one of 0.66 on the daily rhythm, 0.70 is 0.45. Planted on every person's own curve: 30 % reads as 0.80 to 0.85 (fat 0.70), in working hours 0.82 to 0.89; a halving 0.70 to 0.77 (fat 0.51), in working hours 0.71 to 0.84. Epidermis in working hours is the worst case and lies outside the range of the organs.
+- Known before for pairs of organs (V52: slope 0.64 to 0.68, without the brain 0.43 to 0.49) and written in METHOD for loudness ratios, but not carried into the margins of A618 and A619.
+- **Real losses show more than that.** Intensive care reads 0.55, below the 0.60 left if all of the body's time were lost and the rest stayed: the rest shrinks too. Night work, muscle: 0.54 [0.45, 0.64] without hours, 0.55 [0.43, 0.69] with them (samples 12 h apart, the best case). Meals within 8 h 1.16 [1.02, 1.32] and 1.12 [0.84, 1.51]; fat in type 2 diabetes 0.80 [0.61, 1.02] and 0.76 [0.60, 0.99]. Sun-exposed skin disagrees: 0.94 [0.83, 1.06] and 1.39 [1.06, 1.95]. Cultured muscle cells: too wide. The truth lies between "in full" and "cautious".
+
+**2. What the 40 conditions of A619 exclude** (`conditions.csv`; cautious share 0.64, in brackets shares 0.50 and 0.79)
+
+| a loss of the daily rhythm above | excluded, read cautiously | if the size shows it in full |
+|---|---|---|
+| 20 % | 7 (4 to 10) | 14 |
+| 30 % | 12 (9 to 16) | 21 |
+| 50 % | 21 (14 to 25) | 32 |
+
+- Largest loss left, cautious / in full: type 2 diabetes and obesity 18 / 11 %, bowel disease 21 / 13 %, COPD 24 / 15 %, eczema none. Mean over diseases 0.89 [0.78, 0.99] / 0.93 [0.87, 1.00].
+
+**3. People needed in patients' biopsies, hour not known** (85 cohorts of A619 with 30 samples or more and a readable rhythm, groups exchanged): per group, loss found in 80 % of draws, median [quartiles]
+
+| loss of the daily rhythm | patients and other people (63 cohorts) | diseased and healthy tissue of the same person (22) |
+|---|---|---|
+| halved: cautious; shown in full | 124 [77, 184]; 47 [28, 70] | 79 [55, 123]; 35 [23, 54] |
+| 30 %: cautious; shown in full | 249 [197, 424]; 104 [69, 160] | 160 [129, 240]; 67 [46, 104] |
+| halving excluded when nothing is lost, cautious | 87 [55, 110] | 47 [35, 70] |
+
+Loss called where there is none: 0.031. The cohorts at hand hold a median of 32 people per group; 10 of the 85 are large enough alone for a halving (cautious), 2 for 30 %. The verdicts come from pooling cohorts.
+
+**4. Do recorded hours or a full cycle help?** Healthy living tissue, every person's own daily curve 30 % flatter: biopsies per group
+
+| tissue (people in the series) | one each, hour not recorded | one each, hour recorded | every person followed over the day (people) | one each, 8 to 18 h only: hour not recorded; recorded |
+|---|---|---|---|---|
+| fat (6) | 25 | 16 | 19 (5) | |
+| muscle (10) | 52 | 71 | 71 (12) | 72; 85 |
+| dermis (11) | 68 | 84 | 65 (9) | 241; 314 |
+| sun-protected skin (20) | 135 | 199 | 117 (29) | |
+| epidermis (11) | 174 | 114 | 75 (11) | > 480; 283 |
+
+- **A recorded hour does not replace people.** Median 68 biopsies without the hour, 84 with it; it helps in fat and epidermis, not in the others. What persons differ in (their own hour, their own amplitude) is noise against the clock on the wall and signal between clock genes and outputs.
+- **Following people over the day** saves people (5 to 29 per group), not biopsies (median 71).
+- **What costs is sampling in working hours only:** 1.4 times the biopsies in muscle, 3.5 times in dermis, more in epidermis.
+- **A clock at another hour is cheaper if the patient has healthy tissue to compare.** From the errors of real pairs, a delay of 1.5 h needs about 18 patients in psoriasis and hidradenitis, 28 in gum, 72 in cartilage, 114 to 118 in fibroid and carotid plaque (two-sided 5 %, power 80 %; that both tissues carry a readable clock is a separate condition). Against the day, one sample per person and recorded hours, organs after death: 98 per group [80, 116] if sampled around the clock; in working hours half of the organs do not get there with 240.
+
+**Limits.** The living series hold 6 to 20 healthy people: these numbers are good to a factor of about two. Planted losses. What moves with the body's time need not all be clock, and an organ's own hour counts here as not following it: the share is an estimate, not a bound. Patients' tissue is read as it was sampled, at unknown hours.
+<!-- src: paper/exploratory/scouts_2026-12-26/output/{body_time,daily_share,real_changes,conditions,patients,patients_needed,living,living_draws,donors,delay_pairs}.csv; code scripts/design.py; V52: archive legacy/desync/validation/paired_damping/output/v52_{summary,pairs}.csv -->

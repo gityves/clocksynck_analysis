@@ -249,6 +249,8 @@ The reading to use for a disease in several cohorts without hours; replaces stre
 - **Calibration.** Losses planted under exchanged labels; limits widened by the factor (1.16) that keeps false verdicts at 5 %. A known loss (slow deaths, 0.66) is found in 40 of 40 draws.
 - **Limits.** No sharper than the clock genes alone: the number of persons decides. Size and the spread of the persons' hours are not told apart.
 - **A changed level is not a smaller size (A622).** Over the 120 cohorts the size is the same where clock genes change most and where they do not change (1.05 [0.95, 1.22]); this holds for BMAL1 alone too. Two hours between the biopsies of patients and of comparison people move clock genes by about half the change seen in a typical cohort.
+- **How much of a loss shows (2026-12-26).** In working hours 0.64 of what the size holds follows the person's own body time (median of 13 organs, 0.50 to 0.79). If only that is lost, 30 % reads as 0.82 and a halving as 0.72: kept^2 = 1 - (1 - L^2) / 0.64, so a limit L of 0.80 is 0.66 of the daily rhythm and 0.70 is 0.45. Real severe losses show more. Give limits both ways, or against slow deaths (0.66) and intensive care (0.55), which are read on the same scale.
+- **People needed** (`exploratory/scouts_2026-12-26/scripts/design.py`): one biopsy each at unknown hours finds a halved rhythm with 47 to 124 people per group (35 to 79 pairs of diseased and own healthy tissue), a loss of 30 % with 104 to 249 (67 to 160 pairs). A recorded hour hardly changes this; biopsies spread over day and night do.
 
 ## 5. Covariates of coupling (`Dataset.covariate`, `_core/covariate.py`, A19)
 - **Model.** beta = a_g + b x + M(z) f + M(w) x f + e, with e ~ N(0, (psi e^{gamma x} + |z + w x|^2 s_u) I + V),
