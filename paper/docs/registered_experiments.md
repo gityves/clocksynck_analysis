@@ -20038,3 +20038,9 @@ Existing columns keep their meaning and their values.
 **Limits.** Hours of the biopsies unknown (planted at 08-18). A replication of the delay, not of its cause. Same estimator and same reference as before, so an error common to all cohorts is not excluded.
 **Known before registering.** The code was run on two planted cohorts, and on the biopsies only to reproduce the two values of A617.
 **Code.** `paper/exploratory/A623_delay_replication/scripts/a623.py`; `a571.prepare` now also takes a cohort that is not in its list.
+
+**A623, gate note (2026-12-26, before the grid and before any blind value of the biopsies).** Table: `A623_delay_replication/output/gate.csv`, `setup.json`. Planted strength 0.4 of the clock genes' variance (the link between the two skins is 0.71; planted 0.68 to 0.72). 200 cohorts per case.
+- **(a) passes.** No delay planted: medians -0.01 to 0.03 h on 14, 13 and core genes, both baselines. One cohort of this size scatters by 0.19 to 0.24 h (SD).
+- **(b) passes.** Planted clocks pass the pattern test in both skins in 1.00 (the stricter filter of A571: 0.84 and 0.97 without a delay).
+- **(c) passes.** A planted 1.5 h reads as 1.10 to 1.16 h without NR1D1 and is found in 1.00; 1.0 h reads as 0.75 h and is found in 0.98 and 0.99. Called without a delay in 0.06 and 0.08 (nominal 0.05).
+- **Wording.** PSORT is a prospective observational cohort (six UK centres, 2015 to 2018, patients about to start adalimumab or ustekinumab), not a trial, as A617 and this entry call it. Plaque biopsies from the plaque's edge, uninvolved skin at least 2 cm from the nearest plaque (Rider et al. 2026, Methods).
