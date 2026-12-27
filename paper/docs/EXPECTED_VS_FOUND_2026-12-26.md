@@ -4,11 +4,12 @@ Repository copy of the document "The human tissue clock: what was expected and w
 (<https://claude.ai/artifact/BWZ1wjRt43KSxGw73enp9A>, private to the user), with the entry behind every row at the end. Asked for by the user on
 2026-12-26; the first version (35 rows, commit 407ed252) holds more p-values.
 
-- **Order.** A judgement, not a test. Rows 1 to 12 could carry the paper, 13 to 40 are worth a sentence or a supplementary panel, 41 to 52 came out
-  as expected.
+- **Order.** A judgement, not a test. Rows 1 to 12a could carry the paper, 13 to 40 are worth a sentence or a supplementary panel, 41 to 52 came out
+  as expected. Rows with a letter (12a, 23a to 23d: cell types) were added on 2026-12-27 at the user's request; letters keep the older row numbers valid.
 - **Numbers** were checked on 2026-12-26 in the output tables or, for some, only in the entry of `results_preliminary.md`. Go back to the table named
   in the entry before a number enters the paper. Intervals are those of the entries (90 % or 95 %).
-- **Literature.** 120 papers looked up in Europe PMC (title, authors, abstract); most were read as abstracts only. Read each before citing.
+- **Literature.** 120 papers looked up in Europe PMC (title, authors, abstract), 30 more for the rows with a letter; most were read as abstracts only. Read
+  each before citing.
 - **Direction of an offset.** Positive = the tissue runs ahead (its genes peak earlier), negative = late (`clocksync.timed.departures`). The adrenal of
   row 35 is ahead.
 - This file changes neither the storyline nor the draft.
@@ -24,7 +25,7 @@ It does change in four places:
 - **Cancer cells** keep the clock’s pattern at about half the strength of the tumour’s fibroblasts.
 - **Cells in a dish** keep the clock but lose most of their tissue’s own daily genes.
 
-**Order of the rows.** They are sorted by interest: would a reader have guessed otherwise, and how well does the result stand? This is a judgement, not a test.
+**Order of the rows.** They are sorted by interest: would a reader have guessed otherwise, and how well does the result stand? This is a judgement, not a test. Rows 12a and 23 to 23d belong together: what sets the rhythm of a healthy organ, and which cells carry it.
 
 **Compared** says how a result sits against the literature. *Further* means the same direction but beyond what was known; *new* means that no clear expectation was found.
 
@@ -32,7 +33,7 @@ It does change in four places:
 
 ## Could carry the paper
 
-Twelve results go against the literature or clearly beyond it, and are solid or striking enough for a main figure.
+Thirteen results go against the literature or clearly beyond it, and are solid or striking enough for a main figure.
 
 | # | Expected from the literature | What we found | Compared | How sure |
 | --- | --- | --- | --- | --- |
@@ -48,10 +49,11 @@ Twelve results go against the literature or clearly beyond it, and are solid or 
 | 10 | Patients’ tumour cells lose their rhythm: colorectal organoids ([Chun 2022](https://doi.org/10.1126/sciadv.abo2389)), breast epithelium ([Broadberry 2018](https://doi.org/10.1186/s13058-018-1053-4)). Luminal A breast organoids keep a damped one ([Li 2024](https://doi.org/10.1073/pnas.2311854121)). | Over 15 cancers (603 patients), the clock genes of cancer cells still vary together as in a clock, at about half the strength of the tumour’s fibroblasts. Colorectal, breast and ovarian cancer cells show no readable clock. | Partly against | Good for the pattern. Whether it runs in patients is open: of 28 cancer lines recorded in the literature, 13 are rhythmic and 9 weakly so. |
 | 11 | Cells carry their own clock, but dishes lose most daily genes ([Hughes 2009](https://doi.org/10.1371/journal.pgen.1000442), [Perrin 2018](https://doi.org/10.7554/eLife.34114)). | Muscle and skin cells keep the whole clock. Per unit of clock, their tissue’s own daily genes keep only 4 to 9 % of their swing; genes shared by organs keep 40 % (28 to 57). | Further | Small series (15 donors). Liver cells differ. |
 | 12 | Ordering samples in time takes data from the whole cycle, and biopsies come from the day ([Anafi 2017](https://doi.org/10.1073/pnas.1619320114)). With one sample per person, the recorded hour beats three current methods ([Gorczyca 2026](https://doi.org/10.64898/2026.02.11.705208), preprint). | 111 donors who died between 8:00 and 18:00 give the hours of 40 tissues: r 0.95 (0.91 to 0.97), median error 0.4 h. | Against | Firm, given a reference. |
+| 12a | Daily genes differ between organs ([Zhang 2014](https://doi.org/10.1073/pnas.1408886111), [Mure 2018](https://doi.org/10.1126/science.aao0318)), and between the cell types of one organ: in mouse skin, fibroblasts and immune cells share 79 of 2,299 ([Duan 2024](https://doi.org/10.1038/s41467-024-48041-6)). But organs are also built of different cells, and we found no study that separates the two. One hint: the molecules that guide immune cells out of vessels have a different day in each of eight mouse organs ([He 2018](https://doi.org/10.1016/j.immuni.2018.10.007)). | The organ counts most. Of a daily gene’s rhythm, 70 % (61 to 79) goes with the organ, 20 % (11 to 29) with the cell type that makes it, and 10 % (8 to 11) with the gene itself. Clock strength differs by organ too, more than cell mix explains (row 23). | New | Good: no single organ decides it. The organ’s share includes errors in who makes what; allowing for them, the cell type has 29 %. Sudden deaths only. What in the organ acts is open. |
 
 ## Worth a sentence or a supplementary panel
 
-These 28 results also say something a reader may not expect, but each is narrower, less certain or further from the paper’s main line.
+These 32 results also say something a reader may not expect, but each is narrower, less certain or further from the paper’s main line.
 
 | # | Expected from the literature | What we found | Compared | How sure |
 | --- | --- | --- | --- | --- |
@@ -65,7 +67,11 @@ These 28 results also say something a reader may not expect, but each is narrowe
 | 20 | Changed levels of clock genes are read as a disrupted clock (row 7). | The changes are real: 69 % of 286 published directions return in other patients (at most 56 % by chance). But the rhythm is as strong where levels change most (1.05, 0.95 to 1.22). | New | Good. |
 | 21 | Telling a running clock from a still one takes a time series, as in mouse liver ([Menet 2012](https://doi.org/10.7554/eLife.00011)). We found no published test on single samples. | Without hours, the pre-mRNA of clock genes runs 1.2 to 1.4 h ahead of their mRNA in living skin and muscle, close to the timed 1.2 to 1.75 h. Muscle biopsies from 8:00 to 16:00 are enough (1.7 h). | New | Good in two tissues. In muscle, the core genes alone read too low. |
 | 22 | Power depends on number, effect size and sampling design ([Zong 2023](https://doi.org/10.1002/sim.9803)). Guidelines give no consensus on design ([Hughes 2017](https://doi.org/10.1177/0748730417728663)). | The number of biopsies decides, more than the recorded hour. Finding a clock 30 % weaker takes a median of 68 biopsies per group without the hour, 84 with it, and 71 if each person is followed over the day. Sampling only in working hours takes 1.4 (muscle) to 3.5 times (dermis) as many. | New | A calculation on 6 to 20 healthy people per tissue, good to a factor of two. |
-| 23 | No clear expectation. The usual guesses are cell mix and mRNA lifetime. | Clock strength differs threefold between organs, and the whole range is already there in pre-mRNA (slope 1.05, 0.98 to 1.12). Cell mix explains less than half. | New | Good. GTEx only. |
+| 23 | No clear expectation. The usual guesses are cell mix and mRNA lifetime. In mouse colon, the clock is strong in stroma and muscle but weak in epithelium ([Carmona-Alcocer 2026](https://doi.org/10.1038/s41467-026-76318-5)). In culture, stiff surroundings strengthen the clock of fibroblasts and weaken that of epithelium ([Williams 2018](https://doi.org/10.1242/jcs.208223)). Why some mouse organs have more daily genes than others is open ([Littleton 2020](https://doi.org/10.1038/s41598-020-78851-9)). | Clock strength differs threefold between organs, and the whole range is already there in pre-mRNA (slope 1.05, 0.98 to 1.12). Cell mix explains less than half. The pattern of the daily genes also goes mostly with the organ (row 12a). | New | Good. GTEx only. |
+| 23a | In mice, single-cell studies cover one or two organs at a time: colon ([Carmona-Alcocer 2026](https://doi.org/10.1038/s41467-026-76318-5), the lab took part), liver and muscle ([Yang 2026](https://doi.org/10.1093/lifemeta/loag032)), aorta ([Auerbach 2026](https://doi.org/10.64898/2026.09.03.749170), preprint). In people, we found daily genes by cell type only for cortex ([Hollis 2025](https://doi.org/10.1016/j.neuron.2025.07.010)) and blood ([Dobreva 2020](https://doi.org/10.1038/s41598-020-77073-3)). | For 96 % of the daily genes of 27 human tissues, we know which cells make the mRNA. One cell type makes most of it for 62 %; several share it for 34 %. The makers are those of the organ’s other genes: no special cell type keeps the day. Nor do changing cell numbers make it: they go with the clock in 1 of 138 cases. | New | Firm for who makes the mRNA. When several cell types share a gene, we cannot say which of them cycles. |
+| 23b | In mice, the cells that support an organ have strong clocks: stroma, muscle and vessels in the colon ([Carmona-Alcocer 2026](https://doi.org/10.1038/s41467-026-76318-5)), smooth muscle and fibroblasts in the aorta ([Auerbach 2026](https://doi.org/10.64898/2026.09.03.749170), preprint). Whether they keep one day from organ to organ was not shown. | Fibroblasts, smooth muscle, endothelium and macrophages have a day of their own, in step with the body in 7 to 12 organs. Genes made by fibroblasts keep 0.54 of their rhythm in another organ where fibroblasts make them, 0.15 where other cells do. In 74 living volunteers, genes of fibroblasts and endothelium peak at the hours learned in other organs (0.4 and 0.5 h apart). | Further | Good for fibroblasts. Endothelium is confirmed in the living but keeps less from organ to organ (0.30 against 0.18). Smooth muscle and macrophages: not shown in the living. |
+| 23c | Whole tissue cannot tell whether genes change inside the cells. In people, single cells with recorded hours exist for blood (four people, [Dobreva 2020](https://doi.org/10.1038/s41598-020-77073-3)) and for failing hearts, sampled to study sleep apnoea ([Jia 2024](https://doi.org/10.1093/cvr/cvae212)). | They do. In Jia’s 16 living hearts, the genes each cell type makes differ between morning and afternoon inside those cells, by 0.98 (0.41 to 1.54) of what whole tissue predicts. Heart muscle cells (0.87, 0.17 to 1.56) and fibroblasts (1.78, 0.96 to 2.60) show it on their own. Read without hours, fibroblasts agree in all eight groups of donors. | Further | Good for these two, but the hearts are few and failing. Neurons of the cortex and brain vessels agree in both brain collections. Endothelium, smooth muscle, macrophages and microglia are undecided. |
+| 23d | Intensive care changes the clock most in metabolic tissues ([Hollis 2022](https://doi.org/10.3389/fphys.2022.942704)). In mice, endotoxin gives the lung a new set of daily genes ([Haspel 2014](https://doi.org/10.1038/ncomms5753)). We found no study by cell type. | On the ventilator, the daily genes of 11 of 13 kinds of cells stay in step with the patient’s clock. For the same swing of that clock, they keep half to two thirds of theirs. Supporting and working cells lose about alike (0.59 and 0.56 left; difference -0.10 to 0.16). The organs’ clock genes keep theirs (0.95, 0.84 to 1.06), so daily genes fade more than the clock beside them. | Partly against | Good on average. Muscle fibres (0.30) and liver cells (0.17) are lowest, as Hollis would predict, but not beyond chance. New rhythms would be missed. GTEx only. |
 | 24 | A mouse liver with the body’s only clock keeps about 10 % of its daily genes ([Koronowski 2019](https://doi.org/10.1016/j.cell.2019.04.025)). Without a liver clock, 31 genes still cycle ([Kornmann 2007](https://doi.org/10.1371/journal.pbio.0050034)). | Measured by swing, a lone clock keeps half for the organ’s own daily genes (0.54, 0.43 to 0.66) and a third for the shared ones (0.35, 0.21 to 0.49). Without any clock little is left (0.06 and 0.11). Timed food then adds to the shared genes only (0.27). | Further | Mice, three and five series. |
 | 25 | Body-wide signals set daily genes in peripheral organs: glucocorticoids ([Balsalobre 2000](https://doi.org/10.1126/science.289.5488.2344)) and fasting, through factors such as GR and CREB ([Kinouchi 2018](https://doi.org/10.1016/j.celrep.2018.11.077)). | Of 156 DNA-binding factors, only four mark the daily genes common to organs, and all belong to the clock (CRY1, BMAL1, HLF, TEF). None of nine factors that carry body signals does. | Against | Good for a signal as strong as BMAL1’s. Binding explains only 5 % of the pattern. |
 | 26 | Genes that respond to glucocorticoids are lower in bulk tumours ([Shen 2020](https://doi.org/10.21037/atm-20-3650)). | They are as low in the tumour’s fibroblasts as in its cancer cells, and low in its vessels too. | Further | Good; cause open. |
@@ -135,13 +141,15 @@ None of these supports a conclusion yet, in either direction.
 
 ## What was checked, and what to check before citing
 
-On 26 December 2026, all 636 headed results of the project were gone through, and the literature was searched by theme (about 130 searches, 120 papers looked up). Most papers were read as abstracts only, so each needs a full reading before it is cited.
+On 26 December 2026, all 636 headed results of the project were gone through, and the literature was searched by theme (about 130 searches, 120 papers looked up). Rows 12a and 23a to 23d were added on 27 December, after about 40 more searches and 30 more papers. Most papers were read as abstracts only, so each needs a full reading before it is cited.
 
 **Already reported in part by others**
 
 - Row 1: [Hollis 2022](https://doi.org/10.3389/fphys.2022.942704) compared intensive care with other deaths in the same GTEx donors. A clock that is only weaker gives about three quarters of their change. They did not read slow deaths or the order between organs.
 - Row 4: [Johanns 2024](https://doi.org/10.1016/j.jhepr.2023.100948) found the clock genes kept in fatty liver.
+- Row 12a: [del Olmo 2022](https://doi.org/10.1093/nargab/lqac097) found that the two layers of human skin, built of different cells, share two thirds of their daily genes.
 - Row 17: [Civelek 2026](https://doi.org/10.3390/cimb48101009) found clock genes mutated at the background rate.
+- Row 23c: [Jia 2024](https://doi.org/10.1093/cvr/cvae212) compared morning and afternoon in the same hearts.
 - Row 33: [Manella 2021](https://doi.org/10.1038/s42255-021-00395-7) reported the smaller swing under daytime meals.
 - Row 39: [Ketchesin 2023](https://doi.org/10.1016/j.biopsych.2022.08.013) reported the loss of rhythm in psychosis, in the same donors.
 
@@ -156,6 +164,9 @@ On 26 December 2026, all 636 headed results of the project were gone through, an
 - Human fetal organs, other than in a dish.
 - The clock’s noise against its strength in tissue.
 - The adrenal’s hour against other organs.
+- What counts more for a daily gene: the organ or the cell type.
+- Why organs differ in clock strength.
+- Single cells with recorded hours from intensive care.
 
 The search engine favours recent reviews, so an older study may have been missed.
 
@@ -165,8 +176,10 @@ The search engine favours recent reviews, so an older study may have been missed
 - Row 3: compare diseases on the same genes. On all 14 clock genes, the other skin diseases lean 0.4 h late.
 - Row 7: sizes read without recorded hours are cautious. A true loss of 30 % may read as 18 %.
 - Row 8: after brain death the clock is as weak as in other ventilated donors, and weaker than in sudden deaths.
+- Row 12a: cell types matter too (row 23b). The organ’s share also holds any difference between, say, the fibroblasts of two organs.
+- Rows 23a to 23c: in the “healthy” single-cell collections, all hearts and more than half of the lungs and livers come from organ donors who had been on a ventilator.
 
-**Not in the paper’s draft yet:** rows 4, 7, 11, 16, 17, 18, 20, 21 (in part), 22, 24, 25, 28, 29, 31, 34, 35, 37 and 39.
+**Not in the paper’s draft yet:** rows 4, 7, 11, 12a, 16, 17, 18, 20, 21 (in part), 22, 23a to 23d, 24, 25, 28, 29, 31, 34, 35, 37 and 39.
 
 ## Entry behind each row (`results_preliminary.md`)
 
@@ -184,6 +197,7 @@ The search engine favours recent reviews, so an older study may have been missed
 | 10 | A441, A513, A536, A537 | yes |
 | 11 | A594, A612 | no |
 | 12 | A123, A123b | yes |
+| 12a | A624 | no |
 | 13 | A254, A479, A542, A619 | yes |
 | 14 | A275, A561-A563, A577 | yes |
 | 15 | A488, A491, A523 | supplement |
@@ -195,6 +209,10 @@ The search engine favours recent reviews, so an older study may have been missed
 | 21 | A337, A342, A344, A353 | in part |
 | 22 | design calculation of 2026-12-26 (`scouts_2026-12-26`) | no |
 | 23 | A323, A548 | yes |
+| 23a | A624 | no |
+| 23b | A624, A625 | no |
+| 23c | A626 | no |
+| 23d | A627 | no |
 | 24 | A598 | no |
 | 25 | A613 | no |
 | 26 | A439 | yes |
@@ -234,3 +252,24 @@ Ranks of organs across species: A384, A394.
 
 **Corrections made while checking.** The first version named Damato as first author of the glioblastoma paper; it is Gonzalez-Aponte (Cancer Cell 2025). It
 also called row 4 "against": the literature is mostly about a tissue's own daily genes, which we could not decide, so it is "partly against".
+
+**Rows 12a and 23a to 23d (2026-12-27).** Intervals written as value ± error in the entries are given here as 95 % intervals (1.96 errors). In A624 the
+three parts are G, C and R; each organ is taken in units of the size of its own programme, so the 70 % says which genes and at what hour, not how
+strong the organ's clock is: rows 12a and 23 are two separate facts. Whether the same cell type swings more in an organ with a stronger clock has not
+been tested. Donors of the single-cell collections, by origin: `A626_cells_of_the_day/scripts/settings.py` (organ donors: hearts 50 of 50, lungs 156 of 211 with
+known origin, livers 44 of 80).
+
+**Literature behind them.** Read in full text for the statements used: Carmona-Alcocer 2026, Yang 2026, He 2018, del Olmo 2022, Dobreva 2020, Duan 2024.
+Abstract only: Mure 2018, Auerbach 2026, Jia 2024, Haspel 2014, Williams 2018, Littleton 2020. Of use when the section is written, not in the table:
+
+- *Why organs differ:* BMAL1 binds mostly at different places, < 6 % of its peaks being common to mouse liver, kidney and heart
+  ([Beytebiere 2019](https://doi.org/10.1101/gad.322198.118)), but whole organs were compared, so cell types are not told apart. Feeding in liver, sodium in kidney, and
+  tissue factors beside the clock at the same enhancers ([Yeung 2018](https://doi.org/10.1101/gr.222430.117), the lab's own paper). Models of the clock itself need
+  other feedback loops in other tissues ([Pett 2018](https://doi.org/10.26508/lsa.201800078)).
+- *Surroundings and clock strength:* stiffness in the breast epithelium ([Yang 2017](https://doi.org/10.1038/ncomms14287)); actin and cell-matrix contact
+  ([Xiong 2022](https://doi.org/10.1242/jcs.260094)); acidity in macrophages ([Knudsen-Clark 2024](https://doi.org/10.1038/s44319-024-00288-2)).
+- *Cell types of one organ, mouse:* the clock of hepatocytes shapes the rhythms of the liver's other cells ([Guan 2020](https://doi.org/10.1126/science.aba8984)); glia of the
+  cortex have cell-type-specific programmes ([Sheehan 2025](https://doi.org/10.1038/s41593-025-02067-1)); two more liver studies
+  ([Veltri 2026](https://doi.org/10.1177/07487304261453628), [Tong 2026](https://doi.org/10.1093/gpbjnl/qzag050)).
+- *To read before row 23c is written up:* a preprint reports a loss of order in some cell types only of diseased human hearts
+  ([Zhang 2026](https://doi.org/10.64898/2026.10.18.759931); abstract only, data not checked).
