@@ -1,0 +1,11 @@
+organ,strength_mouse,error_mouse,fibroblast,endothelium,smooth muscle,macrophage
+fat,1.318,0.034,54,108,0,141
+heart,1.36,0.029,17,115,0,33
+kidney,1.484,0.037,0,117,0,26
+liver,1.691,0.046,13,23,0,23
+lung,1.487,0.034,63,106,24,23
+muscle,1.199,0.035,30,61,0,11
+pancreas,1.592,0.037,47,93,0,34
+small intestine,1.513,0.031,45,25,34,45
+spleen,0.606,0.046,0,63,0,129
+stomach,1.18,0.032,37,14,44,0
