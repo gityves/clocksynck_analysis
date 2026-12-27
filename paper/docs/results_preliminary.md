@@ -16601,3 +16601,83 @@ Seven living sets with recorded hours (skin, muscle, fat; 74 volunteers), refere
 - **The cell more than the gene (post hoc).** The same genes against organs where other cells make them keep little: fibroblasts 0.62 ± 0.11 (same cells) against 0.18 ± 0.14 (other cells), difference 0.44 ± 0.14; endothelium 0.98 ± 0.39 against -0.08 ± 0.13, difference 1.05 ± 0.39 (sizes from independent donors, errors of donors and volunteers). Organs where other cells make a gene are also other organs (brain, liver, muscle), so this does not separate cell from organ; H624.3 does, within gene and pair of organs (0.20 [0.11, 0.29]).
 - *Limits.* Errors of the table's sizes hold the volunteers only. Skin, muscle and fat are all the organs of the living we have. Blood vessels of the skin rest on 17 to 36 genes.
 <!-- src: paper/exploratory/A625_living_supporting/output/{power,tests,sets,genes,posthoc_same_or_other}.csv -->
+
+## A626 (scored 2026-12-27; registration accfa363): in living hearts with recorded hours the genes that the cells make differ between morning and afternoon as the bulk predicts (H626.3 passes); against the clock of the donor's other cells, neurons, brain vessels, fibroblasts, hepatocytes and astrocytes pass (H626.1), and so do organ donors (H626.2); living donors do not, because one breast atlas goes the other way
+Genes that one kind of cell makes (>= 0.5 of the mRNA in the bulk), read inside that kind of cell. 1 = the rhythm of the bulk of sudden deaths.
+
+**1. Hours recorded: nuclei of 16 living hearts** (dilated cardiomyopathy, taken at 6 to 10 am or 2 to 6 pm; GSE270258; exact exchange within sleep apnoea or not).
+
+| cells | clock genes | genes the cells make | p | reference by recorded hour | p |
+|---|---|---|---|---|---|
+| **all together** (gate; **H626.3**) | 0.83 ± 0.25 (p < 0.001) | **0.98 ± 0.29** | < 0.001 | 1.28 ± 0.44 | 0.002 |
+| heart muscle cells | 0.54 ± 0.20 | 0.87 ± 0.35 | 0.007 | 1.02 ± 0.49 | 0.016 |
+| fibroblasts | 1.28 ± 0.33 | 1.78 ± 0.42 | < 0.001 | 1.67 ± 0.50 | < 0.001 |
+| endothelium | 0.94 ± 0.33 | 0.57 ± 0.42 | 0.085 | 1.25 ± 1.17 | 0.15 |
+| mural cells | 1.27 ± 0.40 | 0.34 ± 0.53 | 0.27 | not readable | |
+| macrophages, neurons | 0.96 ± 0.27, 0.69 ± 0.25 | not readable (39 and 31 genes, expected evidence 0.5 and 0.6) | | | |
+
+- Free of level, length and GC content of the genes: 0.90 ± 0.28 (p < 0.001). Without sleep apnoea 1.09 ± 0.51 (p 0.014, the lowest possible), with it 0.44 ± 0.30 (0.086); the two are not told apart.
+- *Single genes, post hoc:* the predicted direction is found in 43 of the 50 fibroblast genes clearest in the bulk (p 0.002) and in 74 of the 100 clearest of heart muscle cells (p 0.002), not in endothelium (52 of 100).
+- *Where in the day, post hoc:* the clock genes of all six cell types place the middle between the two times at 14.3 to 14.9 h of the sudden deaths' day (recorded: 12), the outputs at 16.0 ± 0.3 h. By their clock genes these hearts stand where sudden deaths stand about 2.6 h later by the wall clock, and the outputs lie on the same side. A description, not a phase: two times of day, 16 hospital patients, and the hour of death as the reference.
+
+**2. No hour, against the clock of the donor's other cells (H626.1; 905 donors, 88 readings of one cell type in one group of donors; a group = one atlas and one origin of the donors, so an atlas with organ donors and living donors gives two).**
+
+| cells | expected evidence | kept | hours apart | Holm | own hours, p | recorded hour as reference, p | groups that agree (post hoc) |
+|---|---|---|---|---|---|---|---|
+| **neurons of the cortex** | 19.8 | 0.97 ± 0.05 | -3.0 ± 0.2 | 0.001 | < 0.001 | < 0.001 | 2 of 2 |
+| **brain vessels** | 4.5 | 2.14 ± 0.22 | -2.4 ± 0.3 | 0.001 | < 0.001 | < 0.001 | 2 of 2 |
+| **fibroblasts** | 9.2 | 0.97 ± 0.11 | -2.3 ± 0.3 | 0.001 | < 0.001 | < 0.001 | 8 of 8, in 7 atlases |
+| **hepatocytes** | 6.0 | 0.63 ± 0.17 | 0.2 ± 0.7 | 0.003 | < 0.001 | 0.002 | one group |
+| astrocytes | 10.0 | 0.67 ± 0.10 | -4.6 ± 0.2 | 0.001 | < 0.001 | < 0.001 | 0.03 and 1.13; one axis only |
+| oligodendrocytes | 7.6 | 0.33 ± 0.13 | -1.8 ± 1.5 | 0.0504 | < 0.001 | 0.015 | 2 of 2 |
+| smooth muscle | 6.3 | 0.34 ± 0.16 | -5.1 ± 0.4 | 0.090 | < 0.001 | 0.33 | 3 of 6 |
+| precursors, microglia | 4.4, 3.6 | 0.41 ± 0.23, 0.01 ± 0.28 | | 0.17, 1 | | | 1 of 2 each |
+| heart muscle cells (organ donors) | 6.3 | 0.08 ± 0.16 | | 1 | | | one group |
+| endothelium | 9.9 | **-0.61 ± 0.10** | -8.2 ± 0.3 | 1 | | | 5 of 7 |
+| breast epithelium | 5.0 | **-0.80 ± 0.20** | -9.3 ± 0.8 | 1 | | | 1 of 2 |
+
+- **The null is not enough.** Endothelium and breast epithelium stand 4 to 6 errors on the wrong side: exchanged donors know chance, not something that moves clock genes and outputs of a whole atlas together. It comes from one atlas (breast, Kumar, 126 women: endothelium -1.16 ± 0.13, epithelium -1.20 ± 0.21) and on one axis of the clock plane only (endothelium -4.0 ± 0.1, the other axis +1.7 ± 0.2). The cause is not known. The clock itself is read well there: clock-shaped (gate, `gate.csv`; 16 of 17 groups of donors pass, not liver Xu's 8 organ donors), and the clock genes of its endothelium go with the other cells' clock at -0.8 h. A positive call can come about the same way, so one atlas proves little.
+- **The clock genes themselves (post hoc, `clock_genes.py`):** in all 55 cell types with >= 25 donors they go with the clock of the donor's other cells, in 51 within 2 h (median 0.7 h), in 54 on both axes. RNA that leaks between cells of a library helps this, so it is a check of the reading, not a result on coupling.
+- **Groups as single observations (post hoc, `posthoc.py`; spread between groups in the error).** Fibroblasts 1.43 ± 0.46 (p 0.009), and 0.71 ± 0.13 (11 of 12 groups, 9 atlases, p < 0.001) for genes they make among others; macrophages 1.04 ± 0.41 for the latter (6 of 7, p 0.023); endothelium 0.24 ± 0.29 (10 of 11, p 0.22), smooth muscle 0.49 ± 0.31 (6 of 7, p 0.086). The brain has two atlases, too few for this.
+- The kinds that pass lie 2 to 5 h before the bulk's hours, hepatocytes excepted. Not explained; hours from the atlases are not used.
+
+**3. Where the donors came from (H626.2).**
+
+| donors | registered | hours apart | Holm | groups as observations (post hoc) | genes made among others (post hoc) |
+|---|---|---|---|---|---|
+| **organ donors (ventilated, 193)** | 0.43 ± 0.09 | -0.4 ± 0.6 | < 0.001 | 0.30 ± 0.26 (3 of 4) | 0.34 ± 0.11 (4 of 6, p 0.012) |
+| living (316) | -0.10 ± 0.08 | | 0.90 | 0.73 ± 0.30 (5 of 6, p 0.030) | 0.64 ± 0.10 (8 of 8, p < 0.001) |
+| after death, brain (397) | 0.86 ± 0.04 | -3.3 ± 0.1 | < 0.001 | 0.86 ± 0.04 (2 of 2, p 0.015) | 0.55 ± 0.05 (2 of 2) |
+
+- **Organ donors by kind** (Holm over five): fibroblasts 0.86 ± 0.17 (< 0.001), hepatocytes 0.63 ± 0.17 (0.002), smooth muscle 0.58 ± 0.27 (0.039; not with the recorded hour as reference, p 0.62); endothelium 0.23 ± 0.24 and heart muscle cells 0.08 ± 0.16 not shown. Hearts (0.40 ± 0.10) and livers (0.56 ± 0.15) hold each on their own; lungs and muscles cannot decide.
+- *Lead, post hoc:* in the same 50 ventilated hearts fibroblasts keep more than heart muscle cells (0.79 ± 0.25, p 0.002; recorded hour as reference 0.80 ± 0.31, p 0.010). In the bulk of ventilated patients the left ventricle points the same way (0.82 ± 0.25 and 0.37 ± 0.27), the atrium does not (0.86 ± 0.12 and 1.03 ± 0.24).
+
+- **Reading.** That daily genes change with the time of day inside the cells is shown where the hour is known: heart muscle cells and fibroblasts. Fibroblasts also in every group of donors that can be read; neurons, brain vessels and hepatocytes in the one or two groups there are. Astrocytes pass by the registered rule but not on both axes, nor in both atlases: not decided. Endothelium, smooth muscle, breast epithelium, macrophages, microglia: not decided in single cells (endothelium is shown in whole tissue of living people, A625).
+- **Limits.** The hearts are 16 and failing. Sizes against the clock are diluted by what else moves the state read; compare them within an atlas only.
+<!-- src: paper/exploratory/A626_cells_of_the_day/output/{kinds,units,timed,timed_genes,gate,posthoc_units,posthoc_kinds,posthoc_settings,posthoc_clock_genes,posthoc_hearts_hours,posthoc_contrast,power_sets}.csv -->
+
+## A627 (scored 2026-12-27; registration accfa363): in intensive care the genes of almost every kind of cell stay in step with the patient's clock, at half to two thirds of their strength (H627.1 passes for 11 of 13 supporting and working kinds); working cells do not lose more than supporting cells (H627.2: 0.03 [-0.10, 0.16])
+19 tissues, programme learned in sudden deaths, read in ventilated donors (Hardy 0); share kept per unit of the patient's clock state (read in the other organs), corrected by planted programmes.
+
+| made by | intensive care | hours apart | Holm | slow deaths |
+|---|---|---|---|---|
+| fibroblasts | 0.65 ± 0.05 | 0.2 | < 0.001 | 0.73 ± 0.09 |
+| endothelium | 0.50 ± 0.06 | 0.9 | < 0.001 | 0.52 ± 0.17 |
+| smooth muscle of vessels in other organs | 0.62 ± 0.08 | 0.0 | < 0.001 | 0.68 ± 0.28 |
+| macrophages | 0.71 ± 0.30 | -0.2 | 0.044 | 0.36 ± 0.60 |
+| **supporting cells** | **0.60 ± 0.04** | 0.4 | | 0.65 ± 0.10 |
+| stratified epithelium (skin, gullet) | 0.63 ± 0.07 | 0.0 | < 0.001 | 0.86 ± 0.24 |
+| heart muscle cells | 0.63 ± 0.15 | 0.8 | < 0.001 | 1.29 ± 0.30 |
+| thyrocytes | 0.56 ± 0.06 | -0.6 | < 0.001 | 0.77 ± 0.13 |
+| smooth muscle of artery and gut wall | 0.55 ± 0.07 | 0.4 | < 0.001 | 0.57 ± 0.14 |
+| muscle fibres | 0.30 ± 0.09 | 2.3 | 0.003 | 0.41 ± 0.14 |
+| adipocytes, breast and prostate epithelium | 0.70 ± 0.25, 0.88 ± 0.29 | 0.2, 0.4 | 0.021, 0.010 | 0.66 ± 0.28, not readable |
+| alveolar epithelium, hepatocytes | 0.49 ± 0.26, 0.17 ± 0.15 | | 0.10, 0.13 | 1.27 ± 0.45, 0.49 ± 0.19 |
+| **working cells** | **0.51 ± 0.05** | 0.2 | | 0.68 ± 0.10 |
+
+- **H627.2 is not called, and the interval lies within 0.2 of 0:** at the same balance of tissues supporting cells keep 0.59 ± 0.06, working cells 0.56 ± 0.05. The expectation from A612, that the working cells leave the day first, does not hold. Slow deaths the same: -0.07 ± 0.13.
+- **The clock of the tissues holds:** the organ's own clock against the body's is 0.95 ± 0.06 of that in sudden deaths (17 tissues, 0.47 in liver to 1.38 in leg skin), median 0.4 h apart. The outputs of all kinds of cells fade more than the clock they sit beside. In slow deaths 1.03 ± 0.03, with outputs at 0.65 ± 0.10 and 0.68 ± 0.10: nothing here is special to the ventilator.
+- *Post hoc:* the loss is not shown to go by organ (variance of the share between tissues 0.014; planted runs with an even loss 0.010, p 0.32) nor by kind of cell (0.003 and -0.001, p 0.08). Muscle fibres and hepatocytes have the lowest values. Planted runs with an even loss read 0.58 ± 0.13 and 0.91 ± 0.48 there, so with 13 kinds neither is singled out. Nor is it shown that outputs fade most where the organ's own clock fades most (liver, muscle and left ventricle are lowest in both; Spearman 0.41 over 16 tissues, p 0.11).
+- *Shown:* of 8,763 daily gene-tissue pairs with a maker 787 are still daily in intensive care by the same rule; a count that depends on power, used nowhere.
+- **Limits.** As A616: the loss is not shown to be the clock's alone. The programme is that of sudden deaths; new rhythms of ventilated patients are not read. Makers come from healthy atlases.
+<!-- src: paper/exploratory/A627_cells_in_intensive_care/output/{icu,slow}_{kinds,tissues,contrast,clock,counts,organ_or_kind,by_tissue,own_clock}.csv, power_{icu,slow}{,_contrast,_runs}.csv -->
