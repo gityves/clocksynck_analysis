@@ -140,9 +140,9 @@ def bias(residuals: dict, without: str) -> pd.Series:
     return organs.median(axis=1) * n / (n + 1)
 
 
-def maps(organs=None, donors=None, rounds=2, **kw) -> dict:
-    """Maps of all organs with the weights of their GTEx tissues."""
-    M = {o: Map(o, **kw) for o in organs or A.ORGANS if len(A.there(o))}
+def maps(organs=None, donors=None, rounds=2, use=None, **kw) -> dict:
+    """Maps of all organs with the weights of their GTEx tissues. `use`: organ -> atlases (default all)."""
+    M = {o: Map(o, use=(use or {}).get(o), **kw) for o in organs or A.ORGANS if len(A.there(o))}
     b = {o: None for o in M}
     for _ in range(rounds):
         for o, m in M.items():
