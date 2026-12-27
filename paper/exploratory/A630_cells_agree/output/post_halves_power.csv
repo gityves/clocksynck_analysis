@@ -1,0 +1,13 @@
+donors,common,scatter,runs,found,lowest
+icu,0.0,little,40,0.075,0.025
+icu,0.0,middle,40,0.075,0.008
+icu,0.0,much,40,0.175,0.001
+icu,0.5,little,40,0.25,0.006
+icu,0.5,middle,40,0.575,0.001
+icu,0.5,much,40,0.575,0.001
+sudden,0.0,little,40,0.1,0.006
+sudden,0.0,middle,40,0.15,0.007
+sudden,0.0,much,40,0.1,0.001
+sudden,0.5,little,40,0.525,0.001
+sudden,0.5,middle,40,0.6,0.001
+sudden,0.5,much,40,0.8,0.001

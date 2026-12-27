@@ -1,0 +1,35 @@
+source,organ,people
+GTEx,artery,476
+GTEx,breast,341
+GTEx,colon,333
+GTEx,fat,468
+GTEx,gullet mucosa,422
+GTEx,gut wall,391
+GTEx,heart,320
+GTEx,liver,197
+GTEx,lung,412
+GTEx,muscle,533
+GTEx,nerve,452
+GTEx,ovary,97
+GTEx,pancreas,222
+GTEx,prostate,206
+GTEx,salivary gland,82
+GTEx,skin,503
+GTEx,stomach,250
+GTEx,thyroid,454
+GTEx,uterus,78
+single cell,breast,180
+single cell,colon,48
+single cell,endometrium,60
+single cell,eye,67
+single cell,optic nerve,83
+single cell,heart,126
+single cell,ileum,337
+single cell,kidney,61
+single cell,liver,154
+single cell,lung,278
+single cell,muscle,43
+single cell,fat,47
+single cell,skin,9
+single cell,artery,10
+single cell,islets,34
