@@ -1,4 +1,6 @@
-"""Healthy skin (Ganier et al., normal groups), all genes: donor x compartment pseudobulks of every gene (input of `Dataset.gene_rhythms`; used by A31b (skin, confirmatory)).
+"""DO NOT USE (2026-12-27): the gene names of this atlas are shifted against its counts at the source (erratum in paper/docs/results_preliminary.md).
+
+Healthy skin (Ganier et al., normal groups), all genes: donor x compartment pseudobulks of every gene (input of `Dataset.gene_rhythms`; used by A31b (skin, confirmatory)).
 Raw input $SCCC_DATA/atlas_wg/skin_ganier. Legacy builder replaced: desync/validation/gonogo/scripts/sc_predict.py::load and
 gonogo_new/scripts/atlases.py::table. Only build() exists (the legacy genome-wide tables were never stored); the
 clock-gene columns are checked against the clock-gene dataset of the same rows. Choices: see `_atlas/genome.py`.

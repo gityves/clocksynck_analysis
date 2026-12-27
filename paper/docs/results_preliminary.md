@@ -16543,3 +16543,22 @@ Hollis, Francis and Anafi 2022 (Front Physiol, doi 10.3389/fphys.2022.942704; fu
 - **Which organs.** Over 11 organs the loss of shared rhythm (compass, living brain) goes with their change (Spearman 0.68, p 0.02). Oesophagus (p 0.007) and thyroid (p 0.001) lose more than the other organs in ours as well (uncorrected); fat does not stand out (visceral p 0.17; subcutaneous loses less than the others, p 0.03). Their score also changes most where the pattern was clearest in sudden deaths (Spearman -0.67), so "metabolic tissues are hit hardest" is not to be taken over as it stands.
 - **A sentence of the draft does contradict them, wrongly.** "Brain-dead organ donors, in contrast, kept the volume of their organ clocks" (main.tex, states of death; the storyline has "unchanged volume" too) is true only against the other ventilated donors (A315, A335). Both groups are weaker than sudden deaths. Of the 379 ventilated donors in our table 300 are organ donors, so this is most of their group. Proposed: "Brain-dead organ donors had organ clocks as weak as those of other ventilated donors, but these appeared to share a new order".
 <!-- src: paper/exploratory/scouts_2026-12-26/output/coexpression_score.csv; paper/exploratory/A549_quieting_fingerprint/output/estimates.csv; paper/exploratory/A577_between_groups/output/groups.csv; paper/exploratory/A478_full_rerun/output/e1_icu_timed/comparison.csv; code scouts_2026-12-26/scripts/coexpression_score.py -->
+
+## Erratum (2026-12-27): the single-cell skin atlas of Ganier has its gene names shifted against its counts; no main verdict changes without it
+Found while building the maker map of A624: fibroblasts of `$SCCC_DATA/atlas_wg/skin_ganier` have ZNF500 on top and no COL1A1. Two separate extractions of CELLxGENE Census 2025-11-08 (dataset e7c5ba7e) show the same, so the fault is at the source; re-sorting by symbol, Ensembl id or length does not repair it. Every number read from this atlas is noise. All other genome-wide atlases on disk pass the same check (correlation with bulk tissue 0.29 to 0.52; Ganier 0.03; `A624_makers/scripts/check_names.py`). The face skin of the same authors in `healthy_skin_sites` (E-MTAB-13085, their own files) is not concerned.
+
+Each test was reproduced with the atlas, then run without it (`A624_makers/output/names_rescore/`):
+
+| test | with skin | without | verdict |
+|---|---|---|---|
+| A31b, pooled followers (primary) | R 0.438, p 0.059; sign p 0.82 | R 0.431, p 0.059; sign p 0.75 | fails, unchanged |
+| A31b, clock genes | R 0.61, p 0.020 | R 0.68, p 0.020 | passes, unchanged |
+| A85, immune cells follow cues more | +0.097, p 0.002 | +0.098, p 0.002 | unchanged |
+| A122, H122.1 / H122.2 | p 0.65 / 0.25 | p 0.69 / 0.24 | fail, unchanged |
+| A321, lymphocytes | combined p 0.465 | the same (skin was not informative and never entered it) | unchanged |
+| A610, make-up (sudden / intensive care / slow) | 0.04 / 0.06 / 0.23 | -0.27 / 0.05 / 0.05 | not supported, unchanged |
+
+- **Struck:** in A610 the makers of skin ("skin, fibroblasts 25, epithelium 18") and "nor in sun-exposed skin"; in A321 the skin T cells as "an exception to check" (their coherence is that of unrelated genes). A298 was closed before scoring; A390 is a feasibility count.
+- One secondary, post hoc row of A31b crosses 0.05 without skin (genes at p < 0.01 outside the clock, second truth: R 0.095, p 0.22 to R 0.221, p 0.020). It was never a claim and is not made one.
+- `skin_ganier_genome` must not be used again. Nothing in the storyline, the draft or the table "expected against found" rests on it.
+<!-- src: paper/exploratory/A624_makers/output/{names.csv,names_rescore/*.csv} -->
