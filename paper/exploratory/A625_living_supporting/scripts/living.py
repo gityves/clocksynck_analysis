@@ -75,14 +75,16 @@ def hash_(s):
     return h
 
 
-def reference(P, organ, cell, genes, folds=None):
-    """(2 x genes slopes from other organs, noise over both axes, number of tissues), genes made there mainly by `cell`; zero where none."""
+def reference(P, organ, cell, genes, folds=None, others=False):
+    """(2 x genes slopes from other organs, noise over both axes, number of tissues), genes made there mainly by `cell` (`others`: made there by other cells,
+    the share of `cell` below 0.1); zero where none."""
     num, den, n = np.zeros((2, len(genes))), np.zeros(len(genes)), np.zeros(len(genes), int)
     k = P.cells(folds)
     for i, t in enumerate(P.names):
         if P.organ[i] == organ or cell not in P.atlas.common[t]:
             continue
-        made = P.atlas.common[t][cell].reindex(P.genes[i]).fillna(0).to_numpy() >= MAKES
+        share = P.atlas.common[t][cell].reindex(P.genes[i])
+        made = (share < .1).to_numpy() if others else share.fillna(0).to_numpy() >= MAKES
         b, _, S, v = P.beta(i, k)
         Si = np.linalg.inv(S)
         noise = v * np.trace(Si @ P.hh[i][k].sum(0) @ Si)
@@ -116,6 +118,30 @@ def plan(P, sets, folds=None):
             if len(j) >= 5:
                 out[s.name, c] = j, shrink(b[:, j], var[j]), n[j]
     return out
+
+
+def compare(P, sets):
+    """Post hoc: genes that the cell type makes in the living tissue, with a reference from organs where the same kind of cell makes them and one from organs
+    where other cells do: share kept of either, their difference, errors from volunteers left out one by one."""
+    same, other = {}, {}
+    for s in sets:
+        here = P.atlas.common[MAP[s.organ]]
+        for c in (c for c in CELLS if c in here):
+            made = here[c].reindex(s.genes).fillna(0).to_numpy() >= MAKES
+            (b, v, n), (b2, v2, n2) = reference(P, s.organ, c, s.genes), reference(P, s.organ, c, s.genes, others=True)
+            j = np.flatnonzero(made & (n > 0) & (n2 > 0))
+            if len(j) >= 5:
+                same[s.name, c], other[s.name, c] = (j, shrink(b[:, j], v[j]), n[j]), (j, shrink(b2[:, j], v2[j]), n2[j])
+    f = lambda keep=None: {c: np.array([np.real(evidence(sets, u, keep=keep)[1][c]) for u in (same, other)]) for c in CELLS}      # noqa: E731
+    full, var = f(), {c: np.zeros(3) for c in CELLS}
+    for g in dict.fromkeys(s.people for s in sets):
+        who = sorted(set(np.concatenate([s.person for s in sets if s.people == g])))
+        k = [f({s.name: (s.person != w) | (s.people != g) for s in sets}) for w in who]
+        for c in CELLS:
+            v = np.array([[*x[c], x[c][0] - x[c][1]] for x in k])
+            var[c] += (len(v) - 1) / len(v) * np.sum((v - v.mean(0)) ** 2, 0)
+    return pd.DataFrame([dict(cell=c, genes=len(set().union(*[set(s.genes[same[s.name, c][0]]) for s in sets if (s.name, c) in same])), same_cells=full[c][0], same_se=np.sqrt(var[c][0]), other_cells=full[c][1], other_se=np.sqrt(var[c][1]),
+                              difference=full[c][0] - full[c][1], difference_se=np.sqrt(var[c][2])) for c in CELLS])
 
 
 def evidence(sets, use, seeds=None, plant=None, keep=None):
@@ -153,6 +179,7 @@ def holm(p):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--power", action="store_true")
+    ap.add_argument("--compare", action="store_true", help="post hoc: reference from the same cells against reference from other cells")
     ap.add_argument("--runs", type=int, default=200)
     ap.add_argument("--null", type=int, default=5000)
     a = ap.parse_args()
@@ -162,6 +189,11 @@ if __name__ == "__main__":
     P, sets = setup()
     use = plan(P, sets)
     print(pd.Series({f"{k[0]} | {k[1]}": f"{len(v[0])} genes, {int((np.sum(v[1]**2, 0) > 0).sum())} with a reference rhythm, {np.median(v[2]):.0f} tissues" for k, v in use.items()}).to_string(), flush=True)
+    if a.compare:
+        r = compare(P, sets)
+        r.to_csv(OUT / "posthoc_compare.csv", index=False)
+        print(r.round(3).to_string(index=False))
+        sys.exit()
     if a.power:
         # truth from folds 0 and 1 of the donors, reference from the others: the reference is noisier than in the scoring
         truth, ref, rows = plan(P, sets, [0, 1]), plan(P, sets, [2, 3, 4]), []

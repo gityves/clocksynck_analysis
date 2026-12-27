@@ -16587,3 +16587,17 @@ Each test was reproduced with the atlas, then run without it (`A624_makers/outpu
 - **Reading, as fixed:** organs differ in their day partly because they are built of different cells; the larger part belongs to the organ even for one kind of cell.
 - **Limits.** Sudden deaths. The day by maker in living people rests on skin only (H624.1, at the edge). For endothelium and macrophages the recorded hour does not confirm the call under the strict rule. R holds errors of the map and whatever differs between organs, subtypes of one cell type included. A gene shared by several cell types is not given to one.
 <!-- src: paper/exploratory/A624_makers/output/{mixture,support,units,parts,labels,map_error,kept,amounts,makers_of_daily_genes,daily_genes_by_maker,posthoc_amounts,posthoc_strict,posthoc_organs,posthoc_pairs}.csv -->
+
+## A625 (scored 2026-12-27; registration cf805837, power note in the commit after it): in living people genes made by fibroblasts and by endothelium have the hours that the same kind of cell has in other organs of sudden deaths (H625.1 passes for both; smooth muscle not decided)
+Seven living sets with recorded hours (skin, muscle, fat; 74 volunteers), reference from other organs only.
+
+| made by | genes | z | Holm | share kept | hours apart (living minus reference) |
+|---|---|---|---|---|---|
+| fibroblasts | 294 | 9.7 | < 0.001 | 0.56 ± 0.06 | -0.4 ± 0.4 |
+| endothelium | 346 | 9.7 | < 0.001 | 0.83 ± 0.06 | -0.5 ± 0.4 |
+| smooth muscle (gate failed: not read) | 295 | 7.2 | < 0.001 | 0.60 ± 0.09 | -0.6 ± 0.6 |
+
+- **Reading, as fixed:** the daily programme of these two cell types is not an effect of death and is shared between organs, living and dead. Endothelium passed its gate at the limit (0.80).
+- **The cell more than the gene (post hoc).** The same genes against organs where other cells make them keep little: fibroblasts 0.62 ± 0.11 (same cells) against 0.18 ± 0.14 (other cells), difference 0.44 ± 0.14; endothelium 0.98 ± 0.39 against -0.08 ± 0.13, difference 1.05 ± 0.39 (sizes from independent donors, errors of donors and volunteers). Organs where other cells make a gene are also other organs (brain, liver, muscle), so this does not separate cell from organ; H624.3 does, within gene and pair of organs (0.20 [0.11, 0.29]).
+- *Limits.* Errors of the table's sizes hold the volunteers only. Skin, muscle and fat are all the organs of the living we have. Blood vessels of the skin rest on 17 to 36 genes.
+<!-- src: paper/exploratory/A625_living_supporting/output/{power,tests,sets,genes,posthoc_same_or_other}.csv -->
