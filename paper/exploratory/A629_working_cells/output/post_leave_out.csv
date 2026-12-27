@@ -1,0 +1,61 @@
+data,without,what,est,lo,hi,p,organs
+baboon,,working cells,-0.5,-1.35,0.4,0.2496,18
+baboon,,supporting cells,0.1,-0.75,0.8,0.8001,18
+baboon,artery,working cells,-0.4,-1.3,0.5,0.3557,17
+baboon,artery,supporting cells,0.2,-0.7,0.9,0.6168,17
+baboon,bladder,working cells,-0.5,-1.4,0.4,0.2739,17
+baboon,bladder,supporting cells,0.1,-0.8,0.8,0.8073,17
+baboon,colon,working cells,-0.5,-1.4,0.4,0.2607,17
+baboon,colon,supporting cells,-0.0,-0.8,0.7,0.9722,17
+baboon,fat,working cells,-0.55,-1.45,0.35,0.2208,17
+baboon,fat,supporting cells,0.1,-0.85,0.85,0.8359,17
+baboon,gullet,working cells,-0.25,-1.05,0.55,0.5309,17
+baboon,gullet,supporting cells,0.2,-0.65,0.9,0.5889,17
+baboon,heart,working cells,-0.5,-1.35,0.45,0.2751,17
+baboon,heart,supporting cells,0.1,-0.75,0.85,0.764,17
+baboon,kidney,working cells,-0.45,-1.3,0.45,0.3082,17
+baboon,kidney,supporting cells,0.1,-0.8,0.85,0.7787,17
+baboon,liver,working cells,-0.5,-1.35,0.4,0.2712,17
+baboon,liver,supporting cells,0.1,-0.8,0.8,0.8143,17
+baboon,lung,working cells,-0.55,-1.4,0.35,0.2015,17
+baboon,lung,supporting cells,0.05,-0.85,0.75,0.9217,17
+baboon,lymph node,working cells,-1.3,-2.15,-0.4,0.0098,17
+baboon,lymph node,supporting cells,-0.2,-1.55,0.85,0.7398,17
+baboon,muscle,working cells,-0.55,-1.45,0.35,0.233,17
+baboon,muscle,supporting cells,0.1,-0.85,0.8,0.8317,17
+baboon,pancreas,working cells,-0.15,-1.1,0.8,0.7382,17
+baboon,pancreas,supporting cells,0.3,-0.5,1.0,0.463,17
+baboon,prostate,working cells,-0.5,-1.45,0.4,0.2571,17
+baboon,prostate,supporting cells,0.05,-0.85,0.75,0.9154,17
+baboon,skin,working cells,-0.5,-1.4,0.4,0.2654,17
+baboon,skin,supporting cells,0.1,-0.7,0.75,0.7798,17
+baboon,small intestine,working cells,-0.45,-1.3,0.35,0.2564,17
+baboon,small intestine,supporting cells,0.1,-0.75,0.8,0.7938,17
+baboon,spleen,working cells,-0.5,-1.5,0.5,0.3017,17
+baboon,spleen,supporting cells,0.1,-0.8,0.85,0.803,17
+baboon,stomach,working cells,-0.5,-1.4,0.35,0.2523,17
+baboon,stomach,supporting cells,0.1,-0.75,0.75,0.8136,17
+baboon,thyroid,working cells,-0.45,-1.4,0.45,0.2995,17
+baboon,thyroid,supporting cells,-0.0,-0.95,0.75,0.9822,17
+mouse,,working cells,0.8,0.2,1.35,0.0171,10
+mouse,,supporting cells,0.35,-0.25,1.0,0.2325,10
+mouse,fat,working cells,0.8,0.2,1.4,0.0193,9
+mouse,fat,supporting cells,0.35,-0.3,1.0,0.272,9
+mouse,heart,working cells,0.8,0.15,1.4,0.025,9
+mouse,heart,supporting cells,0.35,-0.3,1.05,0.2525,9
+mouse,kidney,working cells,0.85,0.2,1.45,0.0169,9
+mouse,kidney,supporting cells,0.35,-0.35,1.05,0.2786,9
+mouse,liver,working cells,0.85,0.15,1.5,0.0302,9
+mouse,liver,supporting cells,0.35,-0.5,1.1,0.3298,9
+mouse,lung,working cells,0.7,0.25,1.1,0.0078,9
+mouse,lung,supporting cells,0.3,-0.15,0.8,0.2378,9
+mouse,muscle,working cells,0.8,0.2,1.45,0.0179,9
+mouse,muscle,supporting cells,0.45,-0.25,1.05,0.1767,9
+mouse,pancreas,working cells,0.75,0.05,1.35,0.0439,9
+mouse,pancreas,supporting cells,0.45,-0.15,1.05,0.1139,9
+mouse,small intestine,working cells,0.85,0.25,1.45,0.0135,9
+mouse,small intestine,supporting cells,0.4,-0.25,1.1,0.1851,9
+mouse,spleen,working cells,0.95,-0.35,2.25,0.1325,9
+mouse,spleen,supporting cells,0.1,-1.0,1.35,0.7956,9
+mouse,stomach,working cells,0.75,0.05,1.25,0.0378,9
+mouse,stomach,supporting cells,0.35,-0.4,1.0,0.324,9

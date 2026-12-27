@@ -1,0 +1,9 @@
+what,part,sd_common,sd_own,p
+"sudden, same donors",0.6418152350081037,0.198997487421324,0.14866068747318506,0.0006
+"icu, same donors",0.8661087866108786,0.24919871588754225,0.09797958971132714,0.0001
+"one kind in sudden deaths, the other in intensive care",,,,0.0705
+"baboon, same animals",0.846740638002774,0.349428104193123,0.14866068747318506,0.0001
+"baboon, no animal in both kinds",,,,0.0004
+"mouse, same animals",0.8048780487804877,0.198997487421324,0.09797958971132714,0.0025
+"mouse, no animal in both kinds",,,,0.0032
+"baboon and mouse, no animal in both kinds",,,,0.0001

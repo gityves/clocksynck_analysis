@@ -1,0 +1,270 @@
+data,reading,cell,organ,log_strength,log_size,lo,hi
+gtex,between,working cells,artery,0.261612060758091,-0.2,-0.2,-0.2
+gtex,between,working cells,breast,0.03020110024326056,-0.2,-0.5,0.0
+gtex,between,working cells,colon,0.08194965168821455,0.0,-0.1,0.1
+gtex,between,working cells,fat,0.12329236313545845,0.3,0.2,0.3
+gtex,between,working cells,gullet mucosa,0.13566058731191374,0.0,0.0,0.0
+gtex,between,working cells,gut wall,0.26001978441996815,-0.1,-0.1,-0.1
+gtex,between,working cells,heart,0.12387870908184884,0.1,0.1,0.1
+gtex,between,working cells,liver,-0.17487889595308506,0.3,0.3,0.3
+gtex,between,working cells,lung,-0.05561119663095111,0.1,0.1,0.2
+gtex,between,working cells,muscle,-0.23069238895949576,0.2,0.2,0.2
+gtex,between,working cells,nerve,-0.27137308552244727,-0.2,-0.3,-0.1
+gtex,between,working cells,ovary,-0.07400839810101612,0.1,-0.1,0.3
+gtex,between,working cells,pancreas,-0.061113777188026214,-0.2,-0.5,0.0
+gtex,between,working cells,prostate,-0.019123977674042895,-0.3,-0.3,-0.2
+gtex,between,working cells,salivary gland,0.23322832716723085,-0.2,-0.4,0.1
+gtex,between,working cells,skin,-0.506032166598449,-0.3,-0.3,-0.3
+gtex,between,working cells,stomach,0.13407105212584644,0.4,0.1,0.6
+gtex,between,working cells,thyroid,0.2948624119903026,-0.1,-0.1,-0.1
+gtex,between,working cells,uterus,0.06643931748363813,-0.2,-0.5,0.0
+gtex,between,fibroblast,artery,0.261612060758091,-0.3,-0.4,-0.2
+gtex,between,fibroblast,breast,0.03020110024326056,-0.4,-0.4,-0.4
+gtex,between,fibroblast,colon,0.08194965168821455,0.0,0.0,0.0
+gtex,between,fibroblast,fat,0.12329236313545845,0.0,0.0,0.0
+gtex,between,fibroblast,gullet mucosa,0.13566058731191374,0.3,0.3,0.4
+gtex,between,fibroblast,gut wall,0.26001978441996815,0.2,0.2,0.2
+gtex,between,fibroblast,heart,0.12387870908184884,0.1,0.1,0.2
+gtex,between,fibroblast,liver,-0.17487889595308506,-0.2,-0.3,-0.1
+gtex,between,fibroblast,lung,-0.05561119663095111,-0.3,-0.3,-0.2
+gtex,between,fibroblast,muscle,-0.23069238895949576,0.3,0.2,0.4
+gtex,between,fibroblast,nerve,-0.27137308552244727,-0.3,-0.4,-0.3
+gtex,between,fibroblast,pancreas,-0.061113777188026214,0.0,-0.2,0.3
+gtex,between,fibroblast,prostate,-0.019123977674042895,-0.1,-0.1,0.0
+gtex,between,fibroblast,salivary gland,0.23322832716723085,-0.1,-0.4,0.1
+gtex,between,fibroblast,skin,-0.506032166598449,-0.3,-0.3,-0.3
+gtex,between,fibroblast,stomach,0.13407105212584644,0.3,0.0,0.5
+gtex,between,fibroblast,thyroid,0.2948624119903026,0.1,0.0,0.1
+gtex,between,fibroblast,uterus,0.06643931748363813,0.1,-0.4,0.4
+gtex,between,endothelium,artery,0.261612060758091,-0.1,-0.2,-0.1
+gtex,between,endothelium,breast,0.03020110024326056,-0.1,-0.2,-0.1
+gtex,between,endothelium,colon,0.08194965168821455,0.1,0.0,0.1
+gtex,between,endothelium,fat,0.12329236313545845,0.1,0.1,0.1
+gtex,between,endothelium,gullet mucosa,0.13566058731191374,0.3,0.2,0.3
+gtex,between,endothelium,gut wall,0.26001978441996815,0.0,0.0,0.0
+gtex,between,endothelium,heart,0.12387870908184884,0.2,0.1,0.2
+gtex,between,endothelium,liver,-0.17487889595308506,-1.1,-3.5,-0.3
+gtex,between,endothelium,lung,-0.05561119663095111,-0.2,-0.2,-0.1
+gtex,between,endothelium,muscle,-0.23069238895949576,0.4,0.3,0.4
+gtex,between,endothelium,nerve,-0.27137308552244727,-0.2,-0.4,-0.1
+gtex,between,endothelium,ovary,-0.07400839810101612,-0.2,-0.5,0.1
+gtex,between,endothelium,pancreas,-0.061113777188026214,0.1,-0.1,0.4
+gtex,between,endothelium,prostate,-0.019123977674042895,0.0,-0.1,0.1
+gtex,between,endothelium,salivary gland,0.23322832716723085,0.0,-0.4,0.3
+gtex,between,endothelium,skin,-0.506032166598449,-0.3,-0.4,-0.1
+gtex,between,endothelium,stomach,0.13407105212584644,0.3,0.0,0.5
+gtex,between,endothelium,thyroid,0.2948624119903026,-0.1,-0.1,-0.1
+gtex,between,endothelium,uterus,0.06643931748363813,0.2,-0.1,0.4
+gtex,between,smooth muscle,breast,0.03020110024326056,-0.3,-0.5,-0.2
+gtex,between,smooth muscle,colon,0.08194965168821455,-0.5,-0.7,-0.3
+gtex,between,smooth muscle,fat,0.12329236313545845,0.4,0.3,0.4
+gtex,between,smooth muscle,gullet mucosa,0.13566058731191374,0.3,0.2,0.4
+gtex,between,smooth muscle,heart,0.12387870908184884,0.5,0.4,0.5
+gtex,between,smooth muscle,lung,-0.05561119663095111,-0.2,-0.4,-0.1
+gtex,between,smooth muscle,muscle,-0.23069238895949576,0.5,0.4,0.6
+gtex,between,smooth muscle,nerve,-0.27137308552244727,0.0,0.0,0.0
+gtex,between,smooth muscle,ovary,-0.07400839810101612,-0.4,-1.2,0.0
+gtex,between,smooth muscle,prostate,-0.019123977674042895,-0.4,-0.6,-0.3
+gtex,between,smooth muscle,salivary gland,0.23322832716723085,-3.5,-3.5,-0.5
+gtex,between,smooth muscle,skin,-0.506032166598449,0.2,0.2,0.2
+gtex,between,smooth muscle,stomach,0.13407105212584644,0.0,-0.2,0.3
+gtex,between,smooth muscle,thyroid,0.2948624119903026,0.4,0.3,0.4
+gtex,between,macrophage,artery,0.261612060758091,0.0,-0.1,0.0
+gtex,between,macrophage,breast,0.03020110024326056,-0.7,-1.0,-0.5
+gtex,between,macrophage,colon,0.08194965168821455,0.3,0.1,0.4
+gtex,between,macrophage,fat,0.12329236313545845,0.1,0.0,0.1
+gtex,between,macrophage,gullet mucosa,0.13566058731191374,0.8,0.5,1.0
+gtex,between,macrophage,gut wall,0.26001978441996815,0.0,-0.1,0.1
+gtex,between,macrophage,heart,0.12387870908184884,0.0,-0.1,0.2
+gtex,between,macrophage,liver,-0.17487889595308506,-3.5,-3.5,0.7
+gtex,between,macrophage,lung,-0.05561119663095111,-0.3,-0.5,-0.2
+gtex,between,macrophage,nerve,-0.27137308552244727,-0.1,-0.2,0.0
+gtex,between,macrophage,ovary,-0.07400839810101612,0.2,-0.2,0.5
+gtex,between,macrophage,pancreas,-0.061113777188026214,0.4,0.0,0.7
+gtex,between,macrophage,prostate,-0.019123977674042895,-0.6,-2.5,-0.2
+gtex,between,macrophage,salivary gland,0.23322832716723085,-0.2,-0.7,0.2
+gtex,between,macrophage,skin,-0.506032166598449,-0.2,-0.5,0.1
+gtex,between,macrophage,stomach,0.13407105212584644,0.4,0.1,0.7
+gtex,between,macrophage,thyroid,0.2948624119903026,-0.1,-0.4,0.2
+gtex,between,macrophage,uterus,0.06643931748363813,0.2,-0.3,0.7
+gtex,change,working cells,artery,0.03917234738363515,0.5,0.5,0.5
+gtex,change,working cells,breast,0.3686148192369118,1.0,0.4,2.2
+gtex,change,working cells,colon,-0.05275177854918639,-0.2,-0.4,0.1
+gtex,change,working cells,fat,0.1580913584462225,0.7,0.6,0.9
+gtex,change,working cells,gullet mucosa,-0.24251065638493616,0.5,0.5,0.5
+gtex,change,working cells,gut wall,-0.06060357734747752,0.1,0.1,0.1
+gtex,change,working cells,heart,-0.23889927066445793,0.5,0.4,0.5
+gtex,change,working cells,liver,-0.5621217708251199,-0.2,-0.3,-0.2
+gtex,change,working cells,lung,0.1491785056673946,0.6,0.5,0.7
+gtex,change,working cells,muscle,-0.32174037572206327,0.2,0.2,0.2
+gtex,change,working cells,nerve,0.132127983807141,-0.2,-0.4,0.0
+gtex,change,working cells,prostate,0.02510386551317774,0.3,0.1,0.4
+gtex,change,working cells,skin,0.3074579460409182,0.3,0.3,0.3
+gtex,change,working cells,thyroid,-0.20780792991028144,-0.1,-0.2,-0.1
+gtex,change,fibroblast,artery,0.03917234738363515,0.5,0.2,0.8
+gtex,change,fibroblast,breast,0.3686148192369118,0.6,0.5,0.7
+gtex,change,fibroblast,colon,-0.05275177854918639,0.4,0.3,0.5
+gtex,change,fibroblast,fat,0.1580913584462225,0.1,0.1,0.2
+gtex,change,fibroblast,gullet mucosa,-0.24251065638493616,0.8,0.7,0.9
+gtex,change,fibroblast,gut wall,-0.06060357734747752,0.1,0.1,0.1
+gtex,change,fibroblast,heart,-0.23889927066445793,0.2,0.2,0.3
+gtex,change,fibroblast,liver,-0.5621217708251199,0.9,0.7,1.2
+gtex,change,fibroblast,lung,0.1491785056673946,0.3,0.2,0.4
+gtex,change,fibroblast,muscle,-0.32174037572206327,1.1,0.9,1.4
+gtex,change,fibroblast,nerve,0.132127983807141,0.3,0.2,0.3
+gtex,change,fibroblast,prostate,0.02510386551317774,0.2,0.1,0.4
+gtex,change,fibroblast,skin,0.3074579460409182,0.7,0.7,0.8
+gtex,change,fibroblast,thyroid,-0.20780792991028144,0.0,-0.1,0.1
+gtex,change,endothelium,artery,0.03917234738363515,0.4,0.2,0.6
+gtex,change,endothelium,breast,0.3686148192369118,-0.1,-0.2,0.0
+gtex,change,endothelium,colon,-0.05275177854918639,0.2,0.1,0.3
+gtex,change,endothelium,fat,0.1580913584462225,0.1,0.1,0.2
+gtex,change,endothelium,gullet mucosa,-0.24251065638493616,0.6,0.5,0.8
+gtex,change,endothelium,gut wall,-0.06060357734747752,-0.3,-0.4,-0.1
+gtex,change,endothelium,heart,-0.23889927066445793,0.1,0.0,0.2
+gtex,change,endothelium,liver,-0.5621217708251199,-3.5,-3.5,1.1
+gtex,change,endothelium,lung,0.1491785056673946,0.6,0.5,0.8
+gtex,change,endothelium,muscle,-0.32174037572206327,0.2,0.0,0.3
+gtex,change,endothelium,nerve,0.132127983807141,-0.1,-0.5,0.2
+gtex,change,endothelium,prostate,0.02510386551317774,0.1,-0.1,0.4
+gtex,change,endothelium,skin,0.3074579460409182,0.1,-0.4,0.4
+gtex,change,endothelium,thyroid,-0.20780792991028144,-0.5,-0.6,-0.4
+gtex,change,smooth muscle,breast,0.3686148192369118,-1.7,-3.5,-0.3
+gtex,change,smooth muscle,colon,-0.05275177854918639,2.7,1.1,3.4
+gtex,change,smooth muscle,fat,0.1580913584462225,0.0,0.0,0.1
+gtex,change,smooth muscle,gullet mucosa,-0.24251065638493616,3.5,2.0,3.5
+gtex,change,smooth muscle,heart,-0.23889927066445793,0.2,0.0,0.3
+gtex,change,smooth muscle,lung,0.1491785056673946,0.2,-0.3,0.6
+gtex,change,smooth muscle,muscle,-0.32174037572206327,0.1,-0.1,0.4
+gtex,change,smooth muscle,nerve,0.132127983807141,-0.2,-0.3,0.0
+gtex,change,smooth muscle,prostate,0.02510386551317774,0.5,0.2,0.9
+gtex,change,smooth muscle,skin,0.3074579460409182,0.2,0.1,0.3
+gtex,change,smooth muscle,thyroid,-0.20780792991028144,-0.6,-0.9,-0.4
+gtex,change,macrophage,artery,0.03917234738363515,0.7,0.5,0.9
+gtex,change,macrophage,breast,0.3686148192369118,1.2,0.4,3.0
+gtex,change,macrophage,colon,-0.05275177854918639,2.2,1.1,3.5
+gtex,change,macrophage,fat,0.1580913584462225,0.6,0.5,0.7
+gtex,change,macrophage,gullet mucosa,-0.24251065638493616,2.9,1.0,3.5
+gtex,change,macrophage,gut wall,-0.06060357734747752,-0.5,-0.8,-0.3
+gtex,change,macrophage,heart,-0.23889927066445793,0.7,0.3,1.0
+gtex,change,macrophage,liver,-0.5621217708251199,-3.5,-3.5,1.0
+gtex,change,macrophage,lung,0.1491785056673946,1.4,0.9,3.5
+gtex,change,macrophage,nerve,0.132127983807141,0.3,0.1,0.6
+gtex,change,macrophage,prostate,0.02510386551317774,0.0,-3.5,1.7
+gtex,change,macrophage,skin,0.3074579460409182,-0.3,-3.5,0.5
+gtex,change,macrophage,thyroid,-0.20780792991028144,-3.5,-3.5,-0.3
+baboon,between,working cells,artery,0.3285918090261908,-0.5,-0.5,-0.5
+baboon,between,working cells,bladder,-0.04222774548368244,0.3,0.3,0.3
+baboon,between,working cells,colon,-0.1661873527450915,0.0,0.0,0.0
+baboon,between,working cells,fat,0.23943624933180632,0.2,0.2,0.2
+baboon,between,working cells,gullet,0.3537048513842628,-1.1,-1.1,-1.1
+baboon,between,working cells,heart,-0.09777063707543074,0.1,0.1,0.1
+baboon,between,working cells,kidney,-0.13991864748436553,0.5,0.5,0.5
+baboon,between,working cells,liver,-0.003102221142566058,0.3,0.3,0.3
+baboon,between,working cells,lung,0.1457732959065358,0.5,0.5,0.5
+baboon,between,working cells,lymph node,-0.7013184519102027,-0.6,-0.6,-0.6
+baboon,between,working cells,muscle,0.15893070668969242,0.3,0.3,0.3
+baboon,between,working cells,pancreas,0.5945432131948037,-0.9,-0.9,-0.9
+baboon,between,working cells,prostate,-0.20258689837713353,0.0,-0.1,0.0
+baboon,between,working cells,skin,0.019181781562509152,-0.3,-0.3,-0.3
+baboon,between,working cells,small intestine,-0.030792819990073036,0.7,0.7,0.7
+baboon,between,working cells,spleen,-0.38145094792720496,0.2,0.2,0.2
+baboon,between,working cells,stomach,0.017813034342246844,0.5,0.4,0.5
+baboon,between,working cells,thyroid,0.24457477067670919,-0.2,-0.2,-0.2
+baboon,between,fibroblast,artery,0.3285918090261908,0.1,0.0,0.2
+baboon,between,fibroblast,bladder,-0.04222774548368244,0.1,0.1,0.1
+baboon,between,fibroblast,colon,-0.1661873527450915,-0.2,-0.2,-0.2
+baboon,between,fibroblast,fat,0.23943624933180632,0.1,0.1,0.1
+baboon,between,fibroblast,gullet,0.3537048513842628,-0.5,-0.6,-0.3
+baboon,between,fibroblast,heart,-0.09777063707543074,0.6,0.4,0.7
+baboon,between,fibroblast,liver,-0.003102221142566058,0.4,0.1,0.5
+baboon,between,fibroblast,lung,0.1457732959065358,0.3,0.2,0.3
+baboon,between,fibroblast,lymph node,-0.7013184519102027,-0.3,-0.4,-0.3
+baboon,between,fibroblast,muscle,0.15893070668969242,0.0,0.0,0.0
+baboon,between,fibroblast,pancreas,0.5945432131948037,-1.0,-1.4,-0.8
+baboon,between,fibroblast,prostate,-0.20258689837713353,0.1,0.1,0.1
+baboon,between,fibroblast,skin,0.019181781562509152,-0.7,-0.8,-0.6
+baboon,between,fibroblast,small intestine,-0.030792819990073036,0.2,0.1,0.2
+baboon,between,fibroblast,stomach,0.017813034342246844,0.6,0.6,0.6
+baboon,between,fibroblast,thyroid,0.24457477067670919,0.4,0.3,0.4
+baboon,between,endothelium,artery,0.3285918090261908,-1.2,-3.5,-0.9
+baboon,between,endothelium,bladder,-0.04222774548368244,0.2,0.1,0.2
+baboon,between,endothelium,colon,-0.1661873527450915,-0.2,-0.2,-0.2
+baboon,between,endothelium,fat,0.23943624933180632,0.1,0.1,0.2
+baboon,between,endothelium,gullet,0.3537048513842628,-0.7,-1.1,-0.5
+baboon,between,endothelium,heart,-0.09777063707543074,0.1,0.0,0.2
+baboon,between,endothelium,kidney,-0.13991864748436553,0.3,0.3,0.4
+baboon,between,endothelium,liver,-0.003102221142566058,0.2,0.1,0.4
+baboon,between,endothelium,lung,0.1457732959065358,0.6,0.6,0.7
+baboon,between,endothelium,lymph node,-0.7013184519102027,-0.2,-0.2,-0.2
+baboon,between,endothelium,muscle,0.15893070668969242,0.2,0.1,0.3
+baboon,between,endothelium,pancreas,0.5945432131948037,-0.3,-0.6,-0.1
+baboon,between,endothelium,prostate,-0.20258689837713353,-0.8,-1.1,-0.6
+baboon,between,endothelium,skin,0.019181781562509152,0.0,-0.1,0.1
+baboon,between,endothelium,small intestine,-0.030792819990073036,0.5,0.4,0.6
+baboon,between,endothelium,spleen,-0.38145094792720496,0.1,0.1,0.2
+baboon,between,endothelium,stomach,0.017813034342246844,0.5,0.4,0.6
+baboon,between,endothelium,thyroid,0.24457477067670919,0.2,0.2,0.2
+baboon,between,smooth muscle,bladder,-0.04222774548368244,-0.1,-0.1,0.0
+baboon,between,smooth muscle,colon,-0.1661873527450915,-0.6,-0.6,-0.5
+baboon,between,smooth muscle,fat,0.23943624933180632,0.2,0.1,0.2
+baboon,between,smooth muscle,lung,0.1457732959065358,0.3,0.1,0.5
+baboon,between,smooth muscle,prostate,-0.20258689837713353,-0.3,-0.4,-0.3
+baboon,between,smooth muscle,skin,0.019181781562509152,-0.6,-0.8,-0.4
+baboon,between,smooth muscle,small intestine,-0.030792819990073036,0.1,0.0,0.3
+baboon,between,smooth muscle,stomach,0.017813034342246844,0.3,0.3,0.3
+baboon,between,smooth muscle,thyroid,0.24457477067670919,0.6,0.5,0.7
+baboon,between,macrophage,artery,0.3285918090261908,-0.2,-0.5,0.0
+baboon,between,macrophage,bladder,-0.04222774548368244,-0.1,-0.1,0.0
+baboon,between,macrophage,colon,-0.1661873527450915,-0.6,-0.6,-0.5
+baboon,between,macrophage,fat,0.23943624933180632,-0.1,-0.2,0.0
+baboon,between,macrophage,gullet,0.3537048513842628,-0.2,-0.5,0.0
+baboon,between,macrophage,kidney,-0.13991864748436553,0.1,0.0,0.2
+baboon,between,macrophage,liver,-0.003102221142566058,0.6,0.5,0.6
+baboon,between,macrophage,lung,0.1457732959065358,0.3,0.3,0.4
+baboon,between,macrophage,lymph node,-0.7013184519102027,-0.3,-0.4,-0.3
+baboon,between,macrophage,skin,0.019181781562509152,-1.0,-1.5,-0.7
+baboon,between,macrophage,small intestine,-0.030792819990073036,0.4,0.3,0.4
+baboon,between,macrophage,spleen,-0.38145094792720496,-0.1,-0.1,-0.1
+baboon,between,macrophage,stomach,0.017813034342246844,0.6,0.4,0.7
+baboon,between,macrophage,thyroid,0.24457477067670919,0.4,0.3,0.5
+mouse,between,working cells,fat,-0.02451129450089355,0.2,0.2,0.2
+mouse,between,working cells,heart,0.017211533618401633,-0.1,-0.1,-0.1
+mouse,between,working cells,kidney,0.13852027605615638,-0.1,-0.1,-0.1
+mouse,between,working cells,liver,0.34037180525924743,0.2,0.2,0.2
+mouse,between,working cells,lung,0.14233825828177737,0.6,0.6,0.6
+mouse,between,working cells,muscle,-0.1420243011977488,0.0,0.0,0.0
+mouse,between,working cells,pancreas,0.24544117438166688,0.3,0.3,0.4
+mouse,between,working cells,small intestine,0.16844657723200537,-0.1,-0.1,-0.1
+mouse,between,working cells,spleen,-0.7205506988040049,-0.5,-0.5,-0.5
+mouse,between,working cells,stomach,-0.16157261936762476,-0.4,-0.4,-0.4
+mouse,between,fibroblast,fat,-0.02451129450089355,-0.2,-0.3,-0.2
+mouse,between,fibroblast,heart,0.017211533618401633,0.2,0.1,0.3
+mouse,between,fibroblast,liver,0.34037180525924743,0.0,-0.1,0.2
+mouse,between,fibroblast,lung,0.14233825828177737,0.3,0.3,0.3
+mouse,between,fibroblast,muscle,-0.1420243011977488,0.2,0.1,0.3
+mouse,between,fibroblast,pancreas,0.24544117438166688,-0.2,-0.3,-0.1
+mouse,between,fibroblast,small intestine,0.16844657723200537,0.1,0.0,0.1
+mouse,between,fibroblast,stomach,-0.16157261936762476,-0.3,-0.4,-0.2
+mouse,between,endothelium,fat,-0.02451129450089355,-0.1,-0.1,-0.1
+mouse,between,endothelium,heart,0.017211533618401633,0.1,0.1,0.1
+mouse,between,endothelium,kidney,0.13852027605615638,0.1,0.1,0.1
+mouse,between,endothelium,liver,0.34037180525924743,0.0,-0.1,0.1
+mouse,between,endothelium,lung,0.14233825828177737,0.3,0.3,0.3
+mouse,between,endothelium,muscle,-0.1420243011977488,0.1,0.0,0.1
+mouse,between,endothelium,pancreas,0.24544117438166688,0.1,0.0,0.1
+mouse,between,endothelium,small intestine,0.16844657723200537,-0.1,-0.2,-0.1
+mouse,between,endothelium,spleen,-0.7205506988040049,-0.2,-0.3,-0.2
+mouse,between,endothelium,stomach,-0.16157261936762476,-0.1,-0.2,0.1
+mouse,between,smooth muscle,lung,0.14233825828177737,0.5,0.4,0.6
+mouse,between,smooth muscle,small intestine,0.16844657723200537,-0.3,-0.3,-0.3
+mouse,between,smooth muscle,stomach,-0.16157261936762476,-0.2,-0.2,-0.1
+mouse,between,macrophage,fat,-0.02451129450089355,-0.1,-0.1,-0.1
+mouse,between,macrophage,heart,0.017211533618401633,0.0,-0.1,0.1
+mouse,between,macrophage,kidney,0.13852027605615638,0.1,0.0,0.1
+mouse,between,macrophage,liver,0.34037180525924743,0.4,0.3,0.5
+mouse,between,macrophage,lung,0.14233825828177737,0.6,0.4,0.7
+mouse,between,macrophage,muscle,-0.1420243011977488,0.3,0.1,0.4
+mouse,between,macrophage,pancreas,0.24544117438166688,-0.5,-0.8,-0.3
+mouse,between,macrophage,small intestine,0.16844657723200537,-0.3,-0.3,-0.2
+mouse,between,macrophage,spleen,-0.7205506988040049,-0.4,-0.5,-0.4

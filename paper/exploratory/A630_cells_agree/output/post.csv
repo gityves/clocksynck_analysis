@@ -1,0 +1,36 @@
+data,what,how,p,note
+gtex,supporting cells,"sudden, same donors",0.0003,"organ's part 0.64, SD 0.20 and 0.15"
+gtex,working and supporting cells,"sudden, same donors",0.0321,"organ's part 0.64, SD 0.20 and 0.15"
+gtex,supporting cells,"icu, same donors",0.0001,"organ's part 0.87, SD 0.25 and 0.10"
+gtex,working and supporting cells,"icu, same donors",0.0003,"organ's part 0.64, SD 0.20 and 0.15"
+gtex,supporting cells,"one in sudden deaths, the other in intensive care",0.0669,
+gtex,working and supporting cells,"one in sudden deaths, the other in intensive care",0.1087,
+gtex,"supporting cells, minus the rest of the variance","sudden, same donors",0.0003,"organ's part 0.61, SD 0.25 and 0.20"
+gtex,"working and supporting cells, minus the rest of the variance","sudden, same donors",0.0009,"organ's part 0.50, SD 0.20 and 0.20"
+gtex,"supporting cells, minus the rest of the variance","icu, same donors",0.0001,"organ's part 0.80, SD 0.20 and 0.10"
+gtex,"working and supporting cells, minus the rest of the variance","icu, same donors",0.0003,"organ's part 0.64, SD 0.20 and 0.15"
+gtex,"supporting cells, minus the rest of the variance","one in sudden deaths, the other in intensive care",0.2724,
+gtex,"working and supporting cells, minus the rest of the variance","one in sudden deaths, the other in intensive care",0.1587,
+gtex,"supporting cells, own genes only","sudden, same donors",0.0003,
+gtex,"supporting cells, own genes only","icu, same donors",0.0162,
+gtex,"supporting cells, own genes only","one in sudden deaths, the other in intensive care",0.9379,
+gtex,size of the supporting cells' rhythm against the factor of women-men differences,sudden,0.405,"r -0.27, 13 organs"
+gtex,size of the supporting cells' rhythm against the factor of women-men differences,icu,0.9872,"r -0.00, 16 organs"
+baboon,supporting cells,same animals,0.0001,"organ's part 0.85, SD 0.35 and 0.15"
+baboon,working and supporting cells,same animals,0.0001,"organ's part 0.80, SD 0.40 and 0.20"
+baboon,supporting cells,no animal in both,0.0006,
+baboon,working and supporting cells,no animal in both,0.001,
+baboon,"supporting cells, minus the rest of the variance",same animals,0.0001,"organ's part 0.74, SD 0.25 and 0.15"
+baboon,"working and supporting cells, minus the rest of the variance",same animals,0.0001,"organ's part 0.69, SD 0.30 and 0.20"
+baboon,"supporting cells, minus the rest of the variance",no animal in both,0.0009,
+baboon,"working and supporting cells, minus the rest of the variance",no animal in both,0.0842,
+baboon,"supporting cells, own genes only",no animal in both,0.0175,
+mouse,supporting cells,same animals,0.004,"organ's part 0.80, SD 0.20 and 0.10"
+mouse,working and supporting cells,same animals,0.0052,"organ's part 0.64, SD 0.20 and 0.15"
+mouse,supporting cells,no animal in both,0.0037,
+mouse,working and supporting cells,no animal in both,0.0008,
+mouse,"supporting cells, minus the rest of the variance",same animals,0.0003,"organ's part 0.87, SD 0.25 and 0.10"
+mouse,"working and supporting cells, minus the rest of the variance",same animals,0.0003,"organ's part 0.90, SD 0.30 and 0.10"
+mouse,"supporting cells, minus the rest of the variance",no animal in both,0.0003,
+mouse,"working and supporting cells, minus the rest of the variance",no animal in both,0.0002,
+mouse,"supporting cells, own genes only",no animal in both,0.2922,

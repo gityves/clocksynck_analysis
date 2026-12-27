@@ -7417,6 +7417,7 @@ GTEx fast deaths, 27 peripheral tissues, A294b fit. Validation passed (A104 rho 
   ("organs drive their cells at different strengths"). Within a tissue, composition still moves gain (A295,
   stromal-vascular +0.041 per SD). Model part 2 is reworded accordingly.
 - **Limits.** 8 tissues (low power for the rank test); class gains from other atlases; snRNA nuclei, not cells.
+- **Pointer (2026-12-27).** The factor was inferred for clock genes only. Daily genes do not show it: those of supporting cells and of working cells do not swing more in organs with a stronger clock (A628, A629). That strong organs are only measured louder is excluded there by women-men differences, which are equal in organs with strong and weak clocks.
 - **Wording note (2026-11-19, REVIEW_2026-11-19 section 7 item 5).** The result reads "composition and conserved class
   gains do not explain the organ gain range". The "organ-level factor" above is an inference by elimination over 8
   tissues; a tissue-specific technical attenuation in GTEx would produce the same pattern. It leaves the results until
@@ -16707,8 +16708,46 @@ Size of the rhythm of the genes that one kind of cell makes, organ against organ
 - **Post hoc, needed to read it (`post628.py`).**
   - *The method finds a slope where there is one:* the 14 clock genes, read like any other genes, give 1.00 [0.90, 1.10].
   - *Daily genes in general go only partly with the strength of the clock:* genes that everybody makes (no kind of cell makes half of the mRNA) 0.40 [0.05, 0.75], p 0.031; humans 0.50 [0.10, 0.90], baboon -0.05 [-0.90, 0.80], mouse 1.05 [0.35, 1.85]. They stand above the genes of the supporting cells by 0.45 [0.20, 0.65] (p 0.004).
-  - So the second half of the registered reading ("what makes an organ's clock strong or weak are its working cells") **is not drawn**: it took for granted that a cell's daily genes swing in proportion to its clock. The working cells are read in A629.
+  - So the second half of the registered reading ("what makes an organ's clock strong or weak are its working cells") **is not drawn**: it took for granted that a cell's daily genes swing in proportion to its clock. Read in A629: the working cells show no link either.
   - Animals, only tissues whose own clock is read: 0.30 [-0.25, 0.80], same reading.
 - **Bearing on A293 and A323.** Their "organ-wide drive" was inferred from clock genes: classes keep their gain relative to endothelium within a factor of 1.4, and the mix does not explain the organs. If it exists, it does not reach the daily genes of the supporting cells in proportion.
+- **In plain terms.** Where an organ's clock swings twice as much, the daily genes of its supporting cells swing 7 % more (from 16 % less to 37 % more; 2 ** s).
 - **Limits.** Outputs are read, not the clock inside each kind of cell. Intervals end at 0.45 to 0.65, so a weak link is not excluded. 19 human organs, 12 baboons.
+- **Brown fat of the mouse series left out.** Its clock genes show no wave on the recorded hours (R2 0.02 to 0.13 per gene and feeding arm; six other tissues 0.65 to 0.97, `brown_fat.csv`): hours or labels are not those of the animals. A394 used it; without it its correlation of strength and coupling is a little higher (0.53 against 0.48), A395 and A397 had left it out.
 <!-- src: paper/exploratory/A628_louder_organs/output/{slopes,sizes,companions,women_men,checks,post_slopes,post_sizes,power}.csv -->
+
+## A629 (scored 2026-12-27, one run; registration 7d852749): the daily genes of an organ's working cells do not go with the strength of its clock either (H629.1 fails: s 0.10 [-0.25, 0.50]), and are not shown to differ from those of its supporting cells (H629.2 fails: 0.10 [-0.25, 0.45]); the three species do not agree (mouse 0.80, humans 0.35, baboon -0.50)
+s as in A628 (0: the same swing in every organ; 1: in proportion to the organ's clock); 95 % intervals.
+
+| genes made by | all three | humans | baboon | mouse |
+|---|---|---|---|---|
+| **working cells (H629.1)** | **0.10 [-0.25, 0.50]**, p 0.55 | 0.35 [-0.05, 0.75] | -0.50 [-1.35, 0.35] | 0.80 [0.20, 1.35], p 0.018 |
+| supporting cells (A628) | 0.10 [-0.25, 0.50] | 0.05 [-0.50, 0.60] | 0.10 [-0.80, 0.80] | 0.35 [-0.25, 1.00] |
+| **working minus supporting (H629.2)** | **0.10 [-0.25, 0.45]**, p 0.64 | 0.25 [-0.35, 0.80] | -0.25 [-0.90, 0.45] | 0.45 [-0.30, 1.15] |
+| *companion:* rest of the variance, working cells' genes | -0.05 [-0.30, 0.15] | 0.05 [-0.15, 0.30] | -0.30 [-0.80, 0.20] | 0.05 [-0.85, 0.90] |
+| *post hoc:* everybody (no main maker) | 0.40 [0.05, 0.75], p 0.031 | 0.50 [0.10, 0.90] | -0.05 [-0.90, 0.75] | 1.05 [0.35, 1.90] |
+| *post hoc:* any gene, whoever makes it | 0.25 [-0.15, 0.65], p 0.28 | 0.40 [-0.00, 0.75], p 0.062 | -0.35 [-1.35, 0.65] | 0.95 [0.20, 1.95], p 0.023 |
+
+- **Reading, as fixed: not decided by the letter.** The interval holds 0 but ends at 0.50, not below it, so "the clock's strength says little about the daily genes of any cell" is met at its limit only. What is excluded in the three together is "in full".
+- **The species disagree, so the common value is an average of unlike things.** In mice working cells go with their organ's clock. The estimate does not hang on one organ (0.70 to 0.95 with each left out), its significance does: without the spleen, weak clock and quiet cells, 0.95 [-0.35, 2.25]. In baboons nothing points that way (-0.50; without the lymph node -1.30 [-2.15, -0.40]).
+- **What to expect if every kind of cell's daily genes went with its own clock:** 0.58 in humans (working cells make 0.54 of the clock mRNA, mean over organs), 0.92 in mice, above 1 in baboons. Humans and mice are compatible with that, baboons are not.
+- **Within an organ rather than between organs (humans).** What an organ's clock loses in intensive care, its working cells' daily genes lose at 0.60 [-0.15, 1.35], everybody's genes at 0.70 [0.05, 1.40] (post hoc, p 0.044); between organs 0.05 [-0.40, 0.50] and 0.25 [-0.35, 0.80]. Suggestive, the intervals overlap.
+- **Together with A628.** An organ with a clock twice as strong does not have daily genes twice as strong: excluded for the genes of supporting cells, of working cells, and for all genes together (upper limits 0.45, 0.50, 0.65). The clock genes themselves, read in the same way, give 1.00. A partial link remains, best seen in the genes that all cells make.
+- **Limits.** Power for half of the full link is 0.33 to 0.90. Working cells of two organs are different cells. Human maps for animals.
+<!-- src: paper/exploratory/A629_working_cells/output/{slopes,sizes,post_slopes,post_leave_out,power}.csv -->
+
+## A630 (scored 2026-12-27, one run; registration 7d852749): in mice the supporting cells of one organ agree on how strongly their daily genes swing (H630.1 passes: p 0.003, the two kinds of cell read in different animals), but much of it is the lung; in humans it is not shown between groups of donors (H630.2: p 0.07)
+
+| sizes of two kinds of cell go together over organs | p (one-sided) | organ's part of the scatter |
+|---|---|---|
+| **mouse, no animal in both kinds (H630.1)** | **0.0032** (Holm 0.006) | |
+| **humans, one kind in sudden deaths, the other in intensive care (H630.2, not blind)** | **0.07** | |
+| mouse, same animals | 0.003 | 0.80 |
+| humans, same donors: sudden deaths; intensive care | 0.0006; 0.0001 | 0.64; 0.87 |
+| baboon (test calls too often, no claim): same animals; no animal in both | 0.0001; 0.0004 | 0.85 |
+
+- **Reading, as fixed:** the organ sets how strongly the daily genes of its different cells swing. *Post hoc, it is a lead rather than a finding:* without the lung, the loudest mouse organ, p 0.078 (any other organ left out: 0.0006 to 0.008); genes of one kind of cell only, p 0.29 (few genes; baboon 0.018). The organs that are loud are not the same in mouse, baboon and human (r -0.63 to 0.41 over 5 to 10 organs), nor in the two groups of human donors (r 0.20, 14 organs).
+- **Not a matter of samples that are flat or noisy as a whole (post hoc).** Taken over the rest of the variance of the same genes the agreement stays (mouse p 0.0003). In humans the size of an organ's rhythm does not go with how strongly women and men differ there (r -0.27 and -0.00).
+- **Working cells name the same organs as supporting cells (post hoc):** mouse p 0.0008 (different animals), humans p 0.03 and 0.0003 within a group of donors, 0.11 between the groups.
+- **With A628 and A629:** the cells of an organ share something that makes their day loud or quiet, and it is not the strength of the organ's clock genes. What it is, is not known.
+<!-- src: paper/exploratory/A630_cells_agree/output/{agree,organs,post,post_leave_out,post_same_organs,power}.csv -->

@@ -1,0 +1,16 @@
+left_out,name,p
+all,,0.0032
+organ,fat,0.0072
+organ,heart,0.002
+organ,kidney,0.0039
+organ,liver,0.0006
+organ,lung,0.0784
+organ,muscle,0.0039
+organ,pancreas,0.006
+organ,small intestine,0.0036
+organ,spleen,0.0077
+organ,stomach,0.0033
+kind of cell,fibroblast,0.0084
+kind of cell,endothelium,0.0919
+kind of cell,smooth muscle,0.0032
+kind of cell,macrophage,0.0641

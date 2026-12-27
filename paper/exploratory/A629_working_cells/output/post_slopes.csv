@@ -1,0 +1,29 @@
+data,reading,what,est,lo,hi,p,organs
+gtex,between,any gene,0.1,-0.4,0.65,0.6613,19
+gtex,change,any gene,0.55,-0.05,1.15,0.074,14
+gtex,both,any gene,0.4,-0.0,0.75,0.0618,19
+gtex,between,genes everybody makes,0.25,-0.35,0.8,0.4033,19
+gtex,change,genes everybody makes,0.7,0.05,1.4,0.0441,14
+gtex,both,genes everybody makes,0.5,0.1,0.9,0.0177,19
+gtex,between,working cells,0.05,-0.35,0.5,0.7827,19
+gtex,change,working cells,0.6,-0.15,1.35,0.1112,14
+gtex,both,working cells,0.35,-0.05,0.75,0.1219,19
+gtex,between,everybody's minus working cells',0.15,-0.4,0.75,0.5555,19
+gtex,change,everybody's minus working cells',0.05,-0.65,0.7,0.8889,14
+gtex,both,everybody's minus working cells',0.1,-0.3,0.5,0.6188,19
+baboon,between,any gene,-0.35,-1.35,0.65,0.4853,18
+baboon,between,genes everybody makes,-0.05,-0.9,0.75,0.8872,18
+baboon,between,working cells,-0.5,-1.4,0.35,0.2553,18
+baboon,between,everybody's minus working cells',0.4,-0.0,0.8,0.0759,18
+mouse,between,any gene,0.95,0.2,1.95,0.0234,10
+mouse,between,genes everybody makes,1.05,0.35,1.9,0.0063,10
+mouse,between,working cells,0.8,0.2,1.35,0.0184,10
+mouse,between,everybody's minus working cells',0.25,-0.55,1.15,0.4914,10
+animals,between,any gene,0.1,-0.6,0.8,0.7435,28
+all three,both,any gene,0.25,-0.15,0.65,0.2777,47
+animals,between,genes everybody makes,0.35,-0.25,0.9,0.2652,28
+all three,both,genes everybody makes,0.4,0.05,0.75,0.0309,47
+animals,between,working cells,-0.05,-0.65,0.6,0.9061,28
+all three,both,working cells,0.1,-0.25,0.5,0.5575,47
+animals,between,everybody's minus working cells',0.35,-0.0,0.7,0.075,28
+all three,both,everybody's minus working cells',0.25,-0.0,0.5,0.0802,47
