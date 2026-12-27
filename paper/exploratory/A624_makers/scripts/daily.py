@@ -124,6 +124,31 @@ class Panel:
         v = np.maximum(yy - fit, 1e-9) / max(n - 2, 1)
         return np.linalg.solve(S, hy), fit / v, S, v
 
+    def split(self, i, f, without=None):
+        """Tissue i, slopes learned without fold f and read in fold f: (b, noise of b over both axes, slopes in the fold, v, M, share of the fold). Added for A626
+        and A627. Both sides lost the same covariates, so their errors agree a little: cov(b, slopes in the fold) = v M (2 x 2)."""
+        learn = self.cells([k for k in range(self.n_folds) if k != f], without)
+        read, both = self.cells([f], without), self.cells(None, without)
+        b, _, S, v = self.beta(i, learn)
+        whole = self.beta(i, both)[2]
+        Si = np.linalg.inv(S)
+        cell, B, h = self.F[i] * self.n_groups + self.G[i], self.c[i].basis, self.h[i]
+        G = lambda k: h[k[cell]].T @ B[k[cell]]                                        # noqa: E731  state x covariates taken out
+        M = -Si @ G(learn) @ G(read).T @ np.linalg.inv(whole)
+        noise = v * np.trace(Si @ self.hh[i][learn].sum(0) @ Si)
+        return b, noise, np.linalg.solve(whole, self.hy[i][read].sum(0)), v, M, self.q[i][read].sum() / self.q[i][both].sum()
+
+
+def shrink(b, noise, M=None):
+    """Slopes shrunk by their noise (0 where the noise explains them); with M: also what the shared covariates add to the product with the slopes of the fold,
+    per gene and unit of its variance (Stein)."""
+    size = np.maximum(np.sum(b**2, 0), 1e-12)
+    clear = size > noise
+    r = b * np.where(clear, 1 - noise / size, 0)
+    if M is None:
+        return r
+    return r, np.where(clear, (1 - noise / size) * np.trace(M) + 2 * noise * np.einsum("ag,ab,bg->g", b, M, b) / size**2, 0)
+
 
 # ---- H624.2: genes made by one cell type, against the body's clock --------------------------------------------------------------------------
 
