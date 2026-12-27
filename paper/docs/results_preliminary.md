@@ -16681,3 +16681,4 @@ Genes that one kind of cell makes (>= 0.5 of the mRNA in the bulk), read inside 
 - *Shown:* of 8,763 daily gene-tissue pairs with a maker 787 are still daily in intensive care by the same rule; a count that depends on power, used nowhere.
 - **Limits.** As A616: the loss is not shown to be the clock's alone. The programme is that of sudden deaths; new rhythms of ventilated patients are not read. Makers come from healthy atlases.
 <!-- src: paper/exploratory/A627_cells_in_intensive_care/output/{icu,slow}_{kinds,tissues,contrast,clock,counts,organ_or_kind,by_tissue,own_clock}.csv, power_{icu,slow}{,_contrast,_runs}.csv -->
+<!-- inventories (public records, read 2026-12-27): paper/exploratory/A626_cells_of_the_day/inventory/{intensive_care_single_cell,timed_single_cell,donor_origin_by_study}.csv -->
