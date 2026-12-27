@@ -1,0 +1,56 @@
+data,reading,cell,est,lo,hi,p,organs,spread,share,leak
+gtex,between,fibroblast,0.4,-0.1,0.9,0.1346,18,,,
+gtex,change,fibroblast,-0.25,-1.2,0.55,0.5545,14,,,
+gtex,both,fibroblast,0.05,-0.4,0.55,0.8194,18,,,
+gtex,between,endothelium,0.3,-0.2,0.85,0.2301,19,,,
+gtex,change,endothelium,-0.0,-1.4,1.35,0.9893,14,,,
+gtex,both,endothelium,0.15,-0.4,0.75,0.5901,19,,,
+gtex,between,smooth muscle,-0.0,-1.0,0.85,0.9612,14,,,
+gtex,change,smooth muscle,-0.65,-3.05,0.95,0.424,11,,,
+gtex,both,smooth muscle,-0.3,-1.2,0.5,0.4592,14,,,
+gtex,between,macrophage,0.4,-0.45,1.45,0.3507,18,,,
+gtex,change,macrophage,0.55,-4.0,6.0,0.7948,13,,,
+gtex,both,macrophage,0.45,-0.75,2.05,0.4707,18,,,
+gtex,between,all,0.3,-0.25,0.8,0.3094,19,,,
+gtex,change,all,-0.2,-1.45,0.95,0.6957,14,,,
+gtex,both,all,0.05,-0.45,0.6,0.8515,19,,,
+gtex,between,no smooth muscle,0.35,-0.15,0.9,0.1749,19,,,
+gtex,change,no smooth muscle,-0.1,-1.3,0.95,0.8742,14,,,
+gtex,both,no smooth muscle,0.15,-0.35,0.7,0.5595,19,,,
+gtex,"between, sudden",all,0.4,-0.05,0.85,0.1043,14,,,
+gtex,"between, icu",all,-0.25,-1.1,0.6,0.5281,19,,,
+gtex,every cell its own way,fibroblast,0.41646123363434884,,,,18,0.21531363329699016,0.18520589113119254,0.2261469043711356
+gtex,every cell its own way,endothelium,0.2721947487081382,,,,19,0.15253696140931478,0.09298979359396156,0.22200761211672626
+gtex,every cell its own way,smooth muscle,0.4270708356007613,,,,14,0.3057973446826465,0.10299167027557267,0.22106420339759258
+gtex,every cell its own way,macrophage,0.21703003667780343,,,,18,0.16214890199837023,0.025073366144490655,0.20125520364333238
+baboon,between,fibroblast,-0.15,-1.05,0.6,0.6781,16,,,
+baboon,between,endothelium,-0.15,-0.9,0.55,0.6857,18,,,
+baboon,between,smooth muscle,1.85,0.35,3.4,0.0223,9,,,
+baboon,between,macrophage,0.4,-0.5,1.15,0.3649,14,,,
+baboon,between,all,0.1,-0.75,0.75,0.8036,18,,,
+baboon,between,no smooth muscle,-0.0,-0.75,0.6,0.9906,18,,,
+baboon,every cell its own way,fibroblast,0.41982897959532195,,,,16,0.36957615945311106,0.12655019738012302,0.21689537748838628
+baboon,every cell its own way,endothelium,0.3215816291143777,,,,18,0.3873188617465466,0.06509695708110053,0.20959669092919275
+baboon,every cell its own way,smooth muscle,0.7478247533095209,,,,9,0.35170986590176256,0.10965301786878418,0.2181040857251929
+baboon,every cell its own way,macrophage,0.28997246206174687,,,,14,0.3782994694897429,0.04950749202533509,0.2029565165357875
+mouse,between,fibroblast,0.2,-1.1,1.5,0.693,8,,,
+mouse,between,endothelium,0.3,-0.1,0.6,0.1116,10,,,
+mouse,between,smooth muscle,,,,,0,,,
+mouse,between,macrophage,0.45,-0.45,1.25,0.2671,9,,,
+mouse,between,all,0.35,-0.25,1.0,0.2278,10,,,
+mouse,between,no smooth muscle,0.35,-0.25,1.0,0.2278,10,,,
+mouse,every cell its own way,fibroblast,0.2874023652153358,,,,8,0.17531350036748602,0.07083646943464986,0.2208583425045888
+mouse,every cell its own way,endothelium,0.20942495635340358,,,,10,0.13537278173535858,0.06456682288679366,0.19628244659017957
+mouse,every cell its own way,macrophage,0.2572540054752085,,,,9,0.30473251411778407,0.06433862340257643,0.19606572279254397
+animals,both,fibroblast,-0.1,-0.8,0.55,0.7539,24,,,
+animals,both,endothelium,-0.0,-0.45,0.45,0.9434,28,,,
+animals,both,smooth muscle,1.85,0.35,3.4,0.0223,9,,,
+animals,both,macrophage,0.4,-0.1,0.95,0.1333,23,,,
+animals,both,all,0.2,-0.35,0.65,0.5086,28,,,
+animals,both,no smooth muscle,0.1,-0.35,0.55,0.6188,28,,,
+all three,both,fibroblast,-0.0,-0.4,0.35,0.9206,42,,,
+all three,both,endothelium,0.05,-0.25,0.4,0.6837,47,,,
+all three,both,smooth muscle,0.05,-0.7,0.8,0.9341,23,,,
+all three,both,macrophage,0.4,-0.05,0.9,0.0997,41,,,
+all three,both,all,0.1,-0.25,0.45,0.5217,47,,,
+all three,both,no smooth muscle,0.15,-0.2,0.45,0.4489,47,,,

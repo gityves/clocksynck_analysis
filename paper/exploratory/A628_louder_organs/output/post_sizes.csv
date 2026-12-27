@@ -1,0 +1,123 @@
+data,reading,what,organ,log_strength,log_size
+gtex,between,clock genes,artery,0.261612060758091,0.2
+gtex,between,clock genes,breast,0.03020110024326056,-0.1
+gtex,between,clock genes,colon,0.08194965168821455,0.1
+gtex,between,clock genes,fat,0.12329236313545845,0.1
+gtex,between,clock genes,gullet mucosa,0.13566058731191374,0.2
+gtex,between,clock genes,gut wall,0.26001978441996815,0.3
+gtex,between,clock genes,heart,0.12387870908184884,0.1
+gtex,between,clock genes,liver,-0.17487889595308506,-0.1
+gtex,between,clock genes,lung,-0.05561119663095111,-0.1
+gtex,between,clock genes,muscle,-0.23069238895949576,-0.2
+gtex,between,clock genes,nerve,-0.27137308552244727,-0.4
+gtex,between,clock genes,ovary,-0.07400839810101612,-0.3
+gtex,between,clock genes,pancreas,-0.061113777188026214,0.0
+gtex,between,clock genes,prostate,-0.019123977674042895,0.1
+gtex,between,clock genes,salivary gland,0.23322832716723085,0.4
+gtex,between,clock genes,skin,-0.506032166598449,-0.4
+gtex,between,clock genes,stomach,0.13407105212584644,0.1
+gtex,between,clock genes,thyroid,0.2948624119903026,0.3
+gtex,between,clock genes,uterus,0.06643931748363813,0.0
+gtex,change,clock genes,artery,0.03917234738363515,0.1
+gtex,change,clock genes,breast,0.3686148192369118,0.3
+gtex,change,clock genes,colon,-0.05275177854918639,-0.1
+gtex,change,clock genes,fat,0.1580913584462225,0.0
+gtex,change,clock genes,gullet mucosa,-0.24251065638493616,-0.3
+gtex,change,clock genes,gut wall,-0.06060357734747752,0.0
+gtex,change,clock genes,heart,-0.23889927066445793,-0.1
+gtex,change,clock genes,liver,-0.5621217708251199,-0.8
+gtex,change,clock genes,lung,0.1491785056673946,0.4
+gtex,change,clock genes,muscle,-0.32174037572206327,-0.4
+gtex,change,clock genes,nerve,0.132127983807141,0.0
+gtex,change,clock genes,prostate,0.02510386551317774,0.3
+gtex,change,clock genes,skin,0.3074579460409182,0.2
+gtex,change,clock genes,thyroid,-0.20780792991028144,0.0
+gtex,between,genes everybody makes,artery,0.261612060758091,0.1
+gtex,between,genes everybody makes,breast,0.03020110024326056,-0.4
+gtex,between,genes everybody makes,colon,0.08194965168821455,-0.2
+gtex,between,genes everybody makes,fat,0.12329236313545845,-0.1
+gtex,between,genes everybody makes,gullet mucosa,0.13566058731191374,0.3
+gtex,between,genes everybody makes,gut wall,0.26001978441996815,0.2
+gtex,between,genes everybody makes,heart,0.12387870908184884,0.1
+gtex,between,genes everybody makes,liver,-0.17487889595308506,0.3
+gtex,between,genes everybody makes,lung,-0.05561119663095111,-0.5
+gtex,between,genes everybody makes,muscle,-0.23069238895949576,0.3
+gtex,between,genes everybody makes,nerve,-0.27137308552244727,-0.4
+gtex,between,genes everybody makes,ovary,-0.07400839810101612,0.4
+gtex,between,genes everybody makes,pancreas,-0.061113777188026214,-0.1
+gtex,between,genes everybody makes,prostate,-0.019123977674042895,-0.2
+gtex,between,genes everybody makes,salivary gland,0.23322832716723085,0.0
+gtex,between,genes everybody makes,skin,-0.506032166598449,-0.1
+gtex,between,genes everybody makes,stomach,0.13407105212584644,0.2
+gtex,between,genes everybody makes,thyroid,0.2948624119903026,0.1
+gtex,between,genes everybody makes,uterus,0.06643931748363813,-0.1
+gtex,change,genes everybody makes,artery,0.03917234738363515,0.2
+gtex,change,genes everybody makes,breast,0.3686148192369118,0.7
+gtex,change,genes everybody makes,colon,-0.05275177854918639,0.6
+gtex,change,genes everybody makes,fat,0.1580913584462225,0.4
+gtex,change,genes everybody makes,gullet mucosa,-0.24251065638493616,0.6
+gtex,change,genes everybody makes,gut wall,-0.06060357734747752,-0.1
+gtex,change,genes everybody makes,heart,-0.23889927066445793,0.2
+gtex,change,genes everybody makes,liver,-0.5621217708251199,-0.1
+gtex,change,genes everybody makes,lung,0.1491785056673946,0.8
+gtex,change,genes everybody makes,muscle,-0.32174037572206327,0.2
+gtex,change,genes everybody makes,nerve,0.132127983807141,0.3
+gtex,change,genes everybody makes,prostate,0.02510386551317774,0.4
+gtex,change,genes everybody makes,skin,0.3074579460409182,0.3
+gtex,change,genes everybody makes,thyroid,-0.20780792991028144,-0.2
+baboon,between,clock genes,artery,0.3285918090261908,0.1
+baboon,between,clock genes,bladder,-0.04222774548368244,-0.3
+baboon,between,clock genes,colon,-0.1661873527450915,-0.2
+baboon,between,clock genes,fat,0.23943624933180632,0.2
+baboon,between,clock genes,gullet,0.3537048513842628,0.3
+baboon,between,clock genes,heart,-0.09777063707543074,0.0
+baboon,between,clock genes,kidney,-0.13991864748436553,-0.1
+baboon,between,clock genes,liver,-0.003102221142566058,0.2
+baboon,between,clock genes,lung,0.1457732959065358,0.2
+baboon,between,clock genes,lymph node,-0.7013184519102027,-0.9
+baboon,between,clock genes,muscle,0.15893070668969242,0.2
+baboon,between,clock genes,pancreas,0.5945432131948037,0.4
+baboon,between,clock genes,prostate,-0.20258689837713353,-0.4
+baboon,between,clock genes,skin,0.019181781562509152,-0.1
+baboon,between,clock genes,small intestine,-0.030792819990073036,0.2
+baboon,between,clock genes,spleen,-0.38145094792720496,-0.2
+baboon,between,clock genes,stomach,0.017813034342246844,0.2
+baboon,between,clock genes,thyroid,0.24457477067670919,0.3
+baboon,between,genes everybody makes,artery,0.3285918090261908,-0.3
+baboon,between,genes everybody makes,bladder,-0.04222774548368244,0.1
+baboon,between,genes everybody makes,colon,-0.1661873527450915,-0.4
+baboon,between,genes everybody makes,fat,0.23943624933180632,0.2
+baboon,between,genes everybody makes,gullet,0.3537048513842628,-0.8
+baboon,between,genes everybody makes,heart,-0.09777063707543074,0.4
+baboon,between,genes everybody makes,kidney,-0.13991864748436553,0.5
+baboon,between,genes everybody makes,liver,-0.003102221142566058,0.2
+baboon,between,genes everybody makes,lung,0.1457732959065358,0.5
+baboon,between,genes everybody makes,lymph node,-0.7013184519102027,-0.7
+baboon,between,genes everybody makes,muscle,0.15893070668969242,0.1
+baboon,between,genes everybody makes,pancreas,0.5945432131948037,-0.7
+baboon,between,genes everybody makes,prostate,-0.20258689837713353,-0.2
+baboon,between,genes everybody makes,skin,0.019181781562509152,-0.5
+baboon,between,genes everybody makes,small intestine,-0.030792819990073036,0.3
+baboon,between,genes everybody makes,spleen,-0.38145094792720496,0.1
+baboon,between,genes everybody makes,stomach,0.017813034342246844,0.6
+baboon,between,genes everybody makes,thyroid,0.24457477067670919,0.5
+mouse,between,clock genes,fat,-0.02451129450089355,-0.1
+mouse,between,clock genes,heart,0.017211533618401633,0.1
+mouse,between,clock genes,kidney,0.13852027605615638,0.1
+mouse,between,clock genes,liver,0.34037180525924743,0.3
+mouse,between,clock genes,lung,0.14233825828177737,0.2
+mouse,between,clock genes,muscle,-0.1420243011977488,0.0
+mouse,between,clock genes,pancreas,0.24544117438166688,0.4
+mouse,between,clock genes,small intestine,0.16844657723200537,0.1
+mouse,between,clock genes,spleen,-0.7205506988040049,-0.8
+mouse,between,clock genes,stomach,-0.16157261936762476,-0.2
+mouse,between,genes everybody makes,fat,-0.02451129450089355,-0.5
+mouse,between,genes everybody makes,heart,0.017211533618401633,-0.2
+mouse,between,genes everybody makes,kidney,0.13852027605615638,0.1
+mouse,between,genes everybody makes,liver,0.34037180525924743,0.3
+mouse,between,genes everybody makes,lung,0.14233825828177737,0.3
+mouse,between,genes everybody makes,muscle,-0.1420243011977488,0.0
+mouse,between,genes everybody makes,pancreas,0.24544117438166688,0.7
+mouse,between,genes everybody makes,small intestine,0.16844657723200537,0.4
+mouse,between,genes everybody makes,spleen,-0.7205506988040049,-0.5
+mouse,between,genes everybody makes,stomach,-0.16157261936762476,-0.5

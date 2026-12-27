@@ -1,0 +1,22 @@
+data,reading,what,est,lo,hi,p,organs
+gtex,between,clock genes,1.0,0.85,1.2,0.0001,19
+gtex,change,clock genes,1.0,0.6,1.4,0.0002,14
+gtex,both,clock genes,1.0,0.8,1.2,0.0001,19
+gtex,between,genes everybody makes,0.25,-0.35,0.8,0.4002,19
+gtex,change,genes everybody makes,0.7,0.05,1.35,0.0409,14
+gtex,both,genes everybody makes,0.5,0.1,0.9,0.0168,19
+gtex,between,everybody's minus supporting cells',0.05,-0.4,0.45,0.8217,19
+gtex,change,everybody's minus supporting cells',0.9,0.25,1.65,0.0145,14
+gtex,both,everybody's minus supporting cells',0.45,0.05,0.8,0.0301,19
+baboon,between,clock genes,0.9,0.7,1.15,0.0001,18
+baboon,between,genes everybody makes,-0.05,-0.9,0.8,0.8935,18
+baboon,between,everybody's minus supporting cells',0.25,-0.05,0.45,0.1157,18
+mouse,between,clock genes,1.1,0.9,1.3,0.0001,10
+mouse,between,genes everybody makes,1.05,0.35,1.85,0.0053,10
+mouse,between,everybody's minus supporting cells',0.75,-0.5,1.85,0.1917,10
+animals,between,clock genes,1.0,0.85,1.15,0.0001,28
+all three,both,clock genes,1.0,0.9,1.1,0.0001,47
+animals,between,genes everybody makes,0.35,-0.25,0.9,0.2686,28
+all three,both,genes everybody makes,0.4,0.05,0.75,0.0312,47
+animals,between,everybody's minus supporting cells',0.4,-0.0,0.75,0.0557,28
+all three,both,everybody's minus supporting cells',0.45,0.2,0.65,0.004,47

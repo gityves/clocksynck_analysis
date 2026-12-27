@@ -16682,3 +16682,33 @@ Genes that one kind of cell makes (>= 0.5 of the mRNA in the bulk), read inside 
 - **Limits.** As A616: the loss is not shown to be the clock's alone. The programme is that of sudden deaths; new rhythms of ventilated patients are not read. Makers come from healthy atlases.
 <!-- src: paper/exploratory/A627_cells_in_intensive_care/output/{icu,slow}_{kinds,tissues,contrast,clock,counts,organ_or_kind,by_tissue,own_clock}.csv, power_{icu,slow}{,_contrast,_runs}.csv -->
 <!-- inventories (public records, read 2026-12-27): paper/exploratory/A626_cells_of_the_day/inventory/{intensive_care_single_cell,timed_single_cell,donor_origin_by_study}.csv -->
+
+## A628 (scored 2026-12-27, one run; registration ed45c313): fibroblasts, vessels, smooth muscle and macrophages do not swing more in organs with a stronger clock (H628.1: s 0.10 [-0.25, 0.45], where 1 would be "in full"), in humans and in animals alike; that the working cells make the difference instead is not shown by it (post hoc)
+Size of the rhythm of the genes that one kind of cell makes, organ against organ, ~ (strength of the organ's own clock) ** s. 95 % intervals from strengths exchanged between organs.
+
+| | s | p | organs |
+|---|---|---|---|
+| **all three data sets (H628.1)** | **0.10 [-0.25, 0.45]** | 0.52 | 47 |
+| humans (H628.2): both readings | 0.05 [-0.45, 0.60] | 0.85 | 19 |
+| - organ against organ | 0.30 [-0.25, 0.80] | 0.31 | 19 |
+| - change of the same organ in intensive care | -0.20 [-1.45, 0.95] | 0.70 | 14 |
+| animals (H628.3) | 0.20 [-0.35, 0.65] | 0.51 | 28 |
+| - baboon | 0.10 [-0.75, 0.75] | 0.80 | 18 |
+| - mouse | 0.35 [-0.25, 1.00] | 0.23 | 10 |
+| endothelium, all three (H628.4) | 0.05 [-0.25, 0.40] | 0.68 | 47 |
+| fibroblasts | -0.00 [-0.40, 0.35] | 0.92 | 42 |
+| smooth muscle (where it is not the wall) | 0.05 [-0.70, 0.80] | 0.93 | 23 |
+| macrophages | 0.40 [-0.05, 0.90] | 0.10 | 41 |
+
+- **Reading, as fixed:** the interval holds 0 and ends below 0.5, so supporting cells swing about the same in every organ, whatever the strength of its clock. "In full" (1) is excluded in humans, in animals and for each kind of cell on its own (smooth muscle, macrophages: 0.80, 0.90). A slope up to 0.45 is not. The only single reading above 0 is smooth muscle in baboons (1.85 [0.35, 3.40], nine organs; humans -0.30 [-1.20, 0.50]).
+- **Part of the whole.** If every kind of cell went its own way, its share of the clock mRNA and what other cells add to its genes would alone give 0.42 (fibroblasts), 0.27 (endothelium), 0.43 (smooth muscle), 0.22 (macrophages) in humans. What is found is no more than that.
+- **Not measured wrongly.** Genes read from both X chromosomes differ between women and men by the same amount in organs with strong and weak clocks (-0.05 [-0.20, 0.10]); so does the rest of the variance of the same genes (humans -0.00 [-0.10, 0.10], baboon -0.05, mouse 0.20). The clock's s minus that of the donors' other differences: 0.50 [-0.25, 1.25], not told apart.
+- **Checks (humans).** Each organ left out: -0.10 to 0.20. Own genes only 0.25 [-0.40, 0.85]; amounts of the cell types left in 0.15 [-0.25, 0.60]; strength taken without the body's clock 0.30 [-0.35, 1.00] (agrees with the registered strength, r 0.83). Without smooth muscle, all three data sets: 0.15 [-0.20, 0.45]. Sudden deaths alone 0.40 [-0.05, 0.85], intensive care alone -0.25 [-1.10, 0.60].
+- **Post hoc, needed to read it (`post628.py`).**
+  - *The method finds a slope where there is one:* the 14 clock genes, read like any other genes, give 1.00 [0.90, 1.10].
+  - *Daily genes in general go only partly with the strength of the clock:* genes that everybody makes (no kind of cell makes half of the mRNA) 0.40 [0.05, 0.75], p 0.031; humans 0.50 [0.10, 0.90], baboon -0.05 [-0.90, 0.80], mouse 1.05 [0.35, 1.85]. They stand above the genes of the supporting cells by 0.45 [0.20, 0.65] (p 0.004).
+  - So the second half of the registered reading ("what makes an organ's clock strong or weak are its working cells") **is not drawn**: it took for granted that a cell's daily genes swing in proportion to its clock. The working cells are read in A629.
+  - Animals, only tissues whose own clock is read: 0.30 [-0.25, 0.80], same reading.
+- **Bearing on A293 and A323.** Their "organ-wide drive" was inferred from clock genes: classes keep their gain relative to endothelium within a factor of 1.4, and the mix does not explain the organs. If it exists, it does not reach the daily genes of the supporting cells in proportion.
+- **Limits.** Outputs are read, not the clock inside each kind of cell. Intervals end at 0.45 to 0.65, so a weak link is not excluded. 19 human organs, 12 baboons.
+<!-- src: paper/exploratory/A628_louder_organs/output/{slopes,sizes,companions,women_men,checks,post_slopes,post_sizes,power}.csv -->

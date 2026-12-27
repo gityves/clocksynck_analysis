@@ -1,0 +1,70 @@
+check,reading,est,lo,hi,p,organs
+as registered,between,0.3,-0.25,0.8,0.3057,19
+as registered,change,-0.2,-1.45,0.95,0.6978,14
+as registered,both,0.05,-0.5,0.6,0.8545,19
+without artery,between,0.35,-0.2,0.85,0.2244,18
+without artery,change,-0.2,-1.55,0.95,0.6981,13
+without artery,both,0.05,-0.5,0.7,0.8082,18
+without breast,between,0.3,-0.2,0.75,0.2598,18
+without breast,change,-0.2,-1.8,1.25,0.7557,13
+without breast,both,0.1,-0.45,0.7,0.7651,18
+without colon,between,0.3,-0.25,0.85,0.2921,18
+without colon,change,-0.2,-1.5,1.0,0.7398,13
+without colon,both,0.05,-0.45,0.65,0.7983,18
+without fat,between,0.25,-0.3,0.8,0.3726,18
+without fat,change,-0.2,-1.55,1.1,0.7552,13
+without fat,both,0.05,-0.5,0.65,0.8454,18
+without gullet mucosa,between,0.2,-0.3,0.7,0.392,18
+without gullet mucosa,change,0.1,-1.05,1.1,0.8158,13
+without gullet mucosa,both,0.15,-0.3,0.65,0.4844,18
+without gut wall,between,0.25,-0.3,0.8,0.3494,18
+without gut wall,change,-0.3,-1.5,0.85,0.5973,13
+without gut wall,both,-0.0,-0.5,0.6,0.9801,18
+without heart,between,0.25,-0.3,0.75,0.3819,18
+without heart,change,-0.25,-1.75,1.15,0.6699,13
+without heart,both,-0.0,-0.55,0.65,0.9514,18
+without liver,between,0.25,-0.3,0.75,0.3819,18
+without liver,change,-0.15,-1.25,0.95,0.7842,13
+without liver,both,0.05,-0.45,0.6,0.7819,18
+without lung,between,0.25,-0.25,0.75,0.346,18
+without lung,change,-0.3,-1.6,0.9,0.6083,13
+without lung,both,-0.0,-0.55,0.6,0.9843,18
+without muscle,between,0.45,-0.05,0.9,0.0992,18
+without muscle,change,-0.15,-1.65,1.3,0.8191,13
+without muscle,both,0.2,-0.4,0.8,0.5698,18
+without nerve,between,0.2,-0.35,0.8,0.462,18
+without nerve,change,-0.15,-1.45,1.1,0.7871,13
+without nerve,both,0.05,-0.55,0.65,0.9122,18
+without ovary,between,0.25,-0.25,0.8,0.3178,18
+without ovary,change,-0.2,-1.45,0.95,0.6978,14
+without ovary,both,0.05,-0.5,0.6,0.8661,18
+without pancreas,between,0.3,-0.25,0.85,0.2866,18
+without pancreas,change,-0.2,-1.45,0.95,0.6978,14
+without pancreas,both,0.05,-0.5,0.65,0.8293,18
+without prostate,between,0.25,-0.25,0.8,0.3173,18
+without prostate,change,-0.2,-1.55,1.0,0.7169,13
+without prostate,both,0.05,-0.5,0.65,0.8687,18
+without salivary gland,between,0.35,-0.2,0.85,0.2308,18
+without salivary gland,change,-0.2,-1.45,0.95,0.6978,14
+without salivary gland,both,0.1,-0.45,0.65,0.7961,18
+without skin,between,0.3,-0.45,1.0,0.4316,18
+without skin,change,-0.3,-1.85,1.05,0.626,13
+without skin,both,-0.05,-0.75,0.75,0.9189,18
+without stomach,between,0.25,-0.3,0.75,0.3585,18
+without stomach,change,-0.2,-1.45,0.95,0.6978,14
+without stomach,both,0.05,-0.5,0.6,0.9004,18
+without thyroid,between,0.25,-0.35,0.85,0.3712,18
+without thyroid,change,-0.5,-1.6,0.55,0.3258,13
+without thyroid,both,-0.1,-0.6,0.5,0.7571,18
+without uterus,between,0.25,-0.25,0.8,0.3176,18
+without uterus,change,-0.2,-1.45,0.95,0.6978,14
+without uterus,both,0.05,-0.5,0.6,0.8619,18
+strength of the organ's clock without the body's,between,0.7,-0.0,1.35,0.0605,19
+strength of the organ's clock without the body's,change,-0.05,-1.4,1.2,0.9042,14
+strength of the organ's clock without the body's,both,0.3,-0.35,1.0,0.4039,19
+own genes only,between,0.35,-0.2,0.9,0.1954,19
+own genes only,change,-0.0,-2.05,1.7,0.9765,14
+own genes only,both,0.25,-0.4,0.85,0.4613,19
+amounts of the cell types left in,between,0.35,-0.2,0.8,0.2219,19
+amounts of the cell types left in,change,-0.05,-0.85,0.75,0.8592,14
+amounts of the cell types left in,both,0.15,-0.25,0.6,0.5197,19

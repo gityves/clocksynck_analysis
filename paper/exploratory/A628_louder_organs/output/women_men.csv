@@ -1,0 +1,20 @@
+,sudden,icu
+artery,-0.026,0.076
+breast,-0.051,-0.122
+colon,-0.103,0.032
+fat,-0.141,-0.051
+gullet mucosa,-0.027,0.039
+gut wall,-0.086,-0.031
+heart,-0.28,-0.071
+liver,0.357,0.49
+lung,-0.183,0.031
+muscle,0.027,-0.007
+nerve,-0.006,0.051
+ovary,,
+pancreas,,0.045
+prostate,,
+salivary gland,,0.01
+skin,-0.089,0.074
+stomach,,0.024
+thyroid,0.005,0.012
+uterus,,
