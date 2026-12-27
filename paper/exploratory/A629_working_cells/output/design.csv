@@ -1,0 +1,48 @@
+data,organ,genes
+gtex,artery,2295
+gtex,breast,210
+gtex,colon,263
+gtex,fat,156
+gtex,gullet mucosa,2086
+gtex,gut wall,1309
+gtex,heart,546
+gtex,liver,2066
+gtex,lung,307
+gtex,muscle,1772
+gtex,nerve,137
+gtex,ovary,2168
+gtex,pancreas,2222
+gtex,prostate,574
+gtex,salivary gland,2034
+gtex,skin,2213
+gtex,stomach,391
+gtex,thyroid,1881
+gtex,uterus,1613
+baboon,artery,1144
+baboon,bladder,323
+baboon,colon,1508
+baboon,fat,204
+baboon,gullet,2217
+baboon,heart,337
+baboon,kidney,2459
+baboon,liver,1537
+baboon,lung,391
+baboon,lymph node,1941
+baboon,muscle,1626
+baboon,pancreas,1515
+baboon,prostate,238
+baboon,skin,709
+baboon,small intestine,2120
+baboon,spleen,1317
+baboon,stomach,574
+baboon,thyroid,2038
+mouse,fat,234
+mouse,heart,791
+mouse,kidney,1501
+mouse,liver,1220
+mouse,lung,315
+mouse,muscle,1048
+mouse,pancreas,817
+mouse,small intestine,1541
+mouse,spleen,1236
+mouse,stomach,1127

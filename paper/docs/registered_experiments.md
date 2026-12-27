@@ -20165,3 +20165,56 @@ The estimate is right at 0 (median 0.00) and up to 15 % low at 1 (0.85 to 0.90; 
 **Limits.** Organs are few and not drawn at random. Strength and size are read in the same donors or animals (planted runs: no bias from it). Maps are human, healthy and adult. An association over organs does not tell what sets the size (temperature, blood flow, cues, stiffness of the tissue).
 **Use.** To the user. The table of what was expected and what was found says today that this has not been tested; that sentence is brought up to date. Draft and storyline are not touched.
 **Code.** `paper/exploratory/A628_louder_organs/scripts/` (`score628.py`; ran through with the strengths handed to other organs, `blind`).
+
+## A629 (2026-12-27, follow-up of A628, message of the user as there; registered, with its power, before the working cells' genes are set against the strength of any organ's clock): do the daily genes of an organ's working cells swing more where the organ's clock is stronger, and more so than those of its supporting cells?
+**Why.** A628: the daily genes of fibroblasts, vessels, smooth muscle and macrophages swing about the same whatever the strength of the organ's clock (s 0.10 [-0.25, 0.45]). Its registered reading went on to say that the working cells then make the difference. That takes for granted that a cell's daily genes swing in proportion to its clock, and genes that everybody makes go only partly with it (0.40 [0.05, 0.75]). So the working cells have to be read themselves.
+**Seen.** All of A628, with "everybody's genes" and their distance from the supporting cells (0.45 [0.20, 0.65]); these are made in large part by working cells, so the direction of H629.2 is half known. Genes per organ and the mean rhythm of working cells' genes over all organs together. **BLIND:** every size of a working cell's rhythm by organ.
+**Data, reading, test.** As A628 (`loud.py`; humans, baboon, mouse; exchange of the strengths between organs, 9,999 times). Only the genes differ: a gene counts for an organ's working cells if they make >= 0.6 of its mRNA together, and it is compared between organs whose working cells make it, whatever kind of cell that is there (hepatocytes in the liver, keratinocytes in the skin). Working cells: epithelia, glands, hepatocytes, thyrocytes, muscle fibres, heart muscle cells, ovarian stroma; smooth muscle in artery, gut wall and uterus; adipocytes in fat and breast; Schwann cells in nerve; lymphocytes in spleen and lymph node. 200 genes drawn per organ (all where there are fewer), which is 3,026 genes in humans, 2,945 in baboons and 1,782 in mice.
+- **H629.1.** s of the working cells above 0, three data sets together.
+- **H629.2.** s of the working cells minus s of the supporting cells above 0 (difference of their log sizes, organ by organ), three data sets together.
+- Two-sided 5 %, Holm over the two.
+**Readings, fixed now.**
+- *Both:* the strength of an organ's clock shows in the daily genes of its working cells and not in those of its supporting cells.
+- *H629.1 holds 0 and ends below 0.5:* how strongly an organ's clock genes swing says little about how strongly the daily genes of its cells swing, whichever cell makes them; A628 is then nothing special to supporting cells.
+- *H629.1 passes, H629.2 does not:* working cells go with the clock; that supporting cells differ from them is not shown.
+- *Anything else:* not decided. If s of the working cells is below 1 with its interval, "partly".
+**Companion.** The rest of the variance of the same genes in the same organs. If it goes with the clock's strength too (above 0) and the rhythm minus it holds 0, what is stronger is everything in these organs, not their day.
+**Estimates, no test.** Humans and animals alone, organ against organ and change in intensive care, each organ left out.
+**Power** (`work.py power`; planted as in A628, 40 runs per case).
+Share of 40 runs that found it (two-sided 5 %, before Holm); scatter of the sizes between organs little / middle / much:
+
+| three data sets together | working cells' s | supporting cells' s | found | estimate |
+|---|---|---|---|---|
+| H629.1 | 1 | 1 | 1.00 / 1.00 / 0.95 | 0.93 / 0.83 / 0.88 |
+| H629.1 | 1 | 0 | 1.00 / 1.00 / 0.98 | 1.00 / 0.90 / 0.95 |
+| H629.1 | 0.5 | 0 | 0.90 / 0.55 / 0.33 | 0.50 / 0.45 / 0.40 |
+| H629.1 | 0 | 0 | 0.00 / 0.00 / 0.03 | -0.08 / -0.05 / -0.08 |
+| H629.2 | 1 | 0 | 1.00 / 0.98 / 0.63 | 1.00 / 0.90 / 0.95 |
+| H629.2 | 0.5 | 0 | 0.68 / 0.30 / 0.10 | 0.50 / 0.45 / 0.33 |
+| H629.2 | 1 | 1 | 0.05 / 0.03 / 0.03 | 0.00 / 0.00 / 0.10 |
+
+Intervals hold the truth in 0.88 to 0.98 of the runs. So the test sees working cells that go with their clock in full; half of that is a matter of luck.
+**Limits.** Working cells of two organs are different cells, so a gene's rhythm may differ for reasons other than the organ. In human organs they make a median of 0.66 of the clock mRNA, but the supporting cells make most of it in fat, breast, nerve, colon, lung and prostate; so the strength of an organ's clock belongs to one or the other, and s below 1 is expected even if every cell's daily genes go with its own clock (this value is given with the result, as in A628).
+**Use.** As A628. **Code.** `paper/exploratory/A629_working_cells/scripts/work.py`.
+
+## A630 (2026-12-27, follow-up of A628, message of the user as there; registered, with its power, before the sizes of two kinds of cell are compared in any animal): do the different kinds of supporting cell of one organ agree on how strongly their daily genes swing?
+**Why.** In the human sizes of A628 fibroblasts and endothelium, read from different genes, name the same organs as loud (muscle, stomach, gullet) and quiet (skin, nerve, lung). It is not the order of the organs' clocks. If it holds, an organ does set how strongly its cells' daily genes swing, but not through the strength of its clock genes.
+**Seen.** The human sizes per organ and kind of cell (`A628_louder_organs/output/sizes.csv`, printed). **BLIND:** any comparison of two kinds of cell in baboon or mouse (only their rank correlation with the clock and their spread were printed), and between human donors who share nobody.
+**Reading** (`agree.py`). Sizes as in A628 (likelihood curves; every kind of cell from its own genes). Size of kind c in organ o = level of c + organ + own scatter; *part* = share of the variance that is the organ's (maximum likelihood). Test, one-sided 5 %: sizes of two kinds go together over organs, all pairs of the four kinds; organs exchanged for each kind on its own, 9,999 times.
+- **H630.1 (mouse).** The two kinds of a pair read in animals that share nobody (halves of the animals, three ways). What a group of animals has in common by chance cannot make them agree.
+- **H630.2 (humans, NOT BLIND).** One kind in sudden deaths, the other in intensive care: other donors, other cells, other genes. Seen in part, so it counts as support, not as proof.
+- Holm over the two. **Baboon left out of the tests:** with planted sizes that have nothing in common, the test calls in 10 to 30 % of the runs (one animal per hour; noise that differs between organs looks like size). It is given as an estimate only.
+**Readings, fixed now.** *H630.1 passes:* the organ sets how strongly the daily genes of its different cells swing. *Only H630.2:* so in humans; a human sample shares more than its organ (handling, time after death), so "of the organ" is not shown. *Neither:* not shown, with the power below.
+**Estimates, no test.** The organ's part in each data set, same donors or animals (shared chance errors can raise it: see the planted case without a common part); the organs' common sizes.
+**Power** (`agree.py power`; planted as in A628 with sizes that do not depend on the clock; scatter of the sizes 0, half or all common to the kinds of cell of an organ; 40 runs per case).
+Share of 40 runs that found it (one-sided 5 %, before Holm); scatter of the sizes between organs little / middle / much:
+
+| part of the scatter that is the organ's | none | half | all |
+|---|---|---|---|
+| H630.1, mouse (10 organs) | 0.03 / 0.08 / 0.05 | 0.20 / 0.30 / 0.33 | 0.65 / 0.85 / 0.95 |
+| H630.2, humans (14 organs in both states) | 0.10 / 0.08 / 0.08 | 0.38 / 0.78 / 0.58 | 0.80 / 0.93 / 1.00 |
+| baboon (not tested) | 0.30 / 0.25 / 0.10 | 0.58 / 0.68 / 0.73 | 0.78 / 0.93 / 0.93 |
+
+The mouse can only show a part near all: a miss there says nothing.
+**Limits.** Maps are human. Agreement says that the organ matters, not what in it.
+**Use.** As A628. **Code.** `paper/exploratory/A630_cells_agree/scripts/agree.py`.

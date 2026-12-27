@@ -1,0 +1,73 @@
+what,scatter,common,runs,found,part,low,high
+"baboon and mouse, no animal in both kinds",little,0.0,40,0.28,,,
+"baboon and mouse, no animal in both kinds",little,0.5,40,0.65,,,
+"baboon and mouse, no animal in both kinds",little,1.0,40,0.88,,,
+"baboon and mouse, no animal in both kinds",middle,0.0,40,0.25,,,
+"baboon and mouse, no animal in both kinds",middle,0.5,40,0.68,,,
+"baboon and mouse, no animal in both kinds",middle,1.0,40,1.0,,,
+"baboon and mouse, no animal in both kinds",much,0.0,40,0.12,,,
+"baboon and mouse, no animal in both kinds",much,0.5,40,0.85,,,
+"baboon and mouse, no animal in both kinds",much,1.0,40,1.0,,,
+"baboon, no animal in both kinds",little,0.0,40,0.3,,,
+"baboon, no animal in both kinds",little,0.5,40,0.57,,,
+"baboon, no animal in both kinds",little,1.0,40,0.78,,,
+"baboon, no animal in both kinds",middle,0.0,40,0.25,,,
+"baboon, no animal in both kinds",middle,0.5,40,0.68,,,
+"baboon, no animal in both kinds",middle,1.0,40,0.92,,,
+"baboon, no animal in both kinds",much,0.0,40,0.1,,,
+"baboon, no animal in both kinds",much,0.5,40,0.72,,,
+"baboon, no animal in both kinds",much,1.0,40,0.92,,,
+"baboon, same animals",little,0.0,40,0.32,0.2,0.0,0.5
+"baboon, same animals",little,0.5,40,0.72,0.5,0.2,0.65
+"baboon, same animals",little,1.0,40,0.85,0.64,0.35,0.95
+"baboon, same animals",middle,0.0,40,0.3,0.06,0.0,0.43
+"baboon, same animals",middle,0.5,40,0.78,0.45,0.19,0.7
+"baboon, same animals",middle,1.0,40,0.98,0.85,0.69,0.95
+"baboon, same animals",much,0.0,40,0.28,0.11,0.0,0.34
+"baboon, same animals",much,0.5,40,0.8,0.5,0.19,0.76
+"baboon, same animals",much,1.0,40,1.0,0.9,0.8,0.97
+"icu, same donors",little,0.0,40,0.25,0.33,0.0,0.7
+"icu, same donors",little,0.5,40,0.4,0.5,0.0,0.87
+"icu, same donors",little,1.0,40,0.57,0.63,0.13,0.93
+"icu, same donors",middle,0.0,40,0.2,0.09,0.0,0.5
+"icu, same donors",middle,0.5,40,0.65,0.5,0.19,0.7
+"icu, same donors",middle,1.0,40,0.92,0.8,0.43,1.0
+"icu, same donors",much,0.0,40,0.08,0.11,0.0,0.31
+"icu, same donors",much,0.5,40,0.65,0.5,0.1,0.69
+"icu, same donors",much,1.0,40,0.92,0.82,0.57,0.97
+"mouse, no animal in both kinds",little,0.0,40,0.02,,,
+"mouse, no animal in both kinds",little,0.5,40,0.2,,,
+"mouse, no animal in both kinds",little,1.0,40,0.65,,,
+"mouse, no animal in both kinds",middle,0.0,40,0.08,,,
+"mouse, no animal in both kinds",middle,0.5,40,0.3,,,
+"mouse, no animal in both kinds",middle,1.0,40,0.85,,,
+"mouse, no animal in both kinds",much,0.0,40,0.05,,,
+"mouse, no animal in both kinds",much,0.5,40,0.32,,,
+"mouse, no animal in both kinds",much,1.0,40,0.95,,,
+"mouse, same animals",little,0.0,40,0.05,0.04,0.0,0.5
+"mouse, same animals",little,0.5,40,0.22,0.5,0.0,0.87
+"mouse, same animals",little,1.0,40,0.68,0.87,0.29,1.0
+"mouse, same animals",middle,0.0,40,0.05,0.0,0.0,0.27
+"mouse, same animals",middle,0.5,40,0.28,0.36,0.0,0.81
+"mouse, same animals",middle,1.0,40,0.88,0.87,0.5,1.0
+"mouse, same animals",much,0.0,40,0.08,0.01,0.0,0.36
+"mouse, same animals",much,0.5,40,0.38,0.41,0.15,0.58
+"mouse, same animals",much,1.0,40,0.98,0.92,0.8,1.0
+"one kind in sudden deaths, the other in intensive care",little,0.0,40,0.1,,,
+"one kind in sudden deaths, the other in intensive care",little,0.5,40,0.38,,,
+"one kind in sudden deaths, the other in intensive care",little,1.0,40,0.8,,,
+"one kind in sudden deaths, the other in intensive care",middle,0.0,40,0.08,,,
+"one kind in sudden deaths, the other in intensive care",middle,0.5,40,0.78,,,
+"one kind in sudden deaths, the other in intensive care",middle,1.0,40,0.92,,,
+"one kind in sudden deaths, the other in intensive care",much,0.0,40,0.08,,,
+"one kind in sudden deaths, the other in intensive care",much,0.5,40,0.57,,,
+"one kind in sudden deaths, the other in intensive care",much,1.0,40,1.0,,,
+"sudden, same donors",little,0.0,40,0.15,0.12,0.0,0.5
+"sudden, same donors",little,0.5,40,0.4,0.37,0.0,0.7
+"sudden, same donors",little,1.0,40,1.0,0.82,0.69,0.97
+"sudden, same donors",middle,0.0,40,0.05,0.0,0.0,0.2
+"sudden, same donors",middle,0.5,40,0.82,0.5,0.15,0.66
+"sudden, same donors",middle,1.0,40,0.95,0.9,0.73,0.98
+"sudden, same donors",much,0.0,40,0.08,0.0,0.0,0.31
+"sudden, same donors",much,0.5,40,0.72,0.42,0.16,0.76
+"sudden, same donors",much,1.0,40,1.0,0.94,0.84,0.99

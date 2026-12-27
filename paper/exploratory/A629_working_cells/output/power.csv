@@ -1,0 +1,253 @@
+data,reading,what,scatter,s_work,s_support,runs,est,sd,found,covered,below_half,half_width
+all three,both,supporting cells,little,0.0,0.0,40,-0.0,0.123,0.025,0.975,0.975,0.275
+all three,both,supporting cells,little,0.5,0.0,40,-0.0,0.126,0.025,0.975,0.95,0.25
+all three,both,supporting cells,little,1.0,0.0,40,0.05,0.138,0.0,0.95,0.925,0.25
+all three,both,supporting cells,little,1.0,1.0,40,0.9,0.146,1.0,0.925,0.0,0.3
+all three,both,supporting cells,middle,0.0,0.0,40,0.075,0.168,0.05,0.95,0.6,0.325
+all three,both,supporting cells,middle,0.5,0.0,40,-0.0,0.178,0.05,0.95,0.725,0.325
+all three,both,supporting cells,middle,1.0,0.0,40,0.05,0.192,0.0,0.975,0.65,0.338
+all three,both,supporting cells,middle,1.0,1.0,40,0.9,0.205,1.0,0.95,0.0,0.4
+all three,both,supporting cells,much,0.0,0.0,40,0.075,0.202,0.025,0.95,0.425,0.425
+all three,both,supporting cells,much,0.5,0.0,40,0.1,0.192,0.0,1.0,0.375,0.425
+all three,both,supporting cells,much,1.0,0.0,40,0.05,0.236,0.025,0.975,0.5,0.438
+all three,both,supporting cells,much,1.0,1.0,40,0.875,0.261,0.975,0.95,0.0,0.475
+all three,both,working cells,little,0.0,0.0,40,-0.075,0.128,0.0,0.95,0.975,0.25
+all three,both,working cells,little,0.5,0.0,40,0.5,0.145,0.9,0.9,0.1,0.25
+all three,both,working cells,little,1.0,0.0,40,1.0,0.191,1.0,0.875,0.0,0.25
+all three,both,working cells,little,1.0,1.0,40,0.925,0.147,1.0,0.9,0.0,0.275
+all three,both,working cells,middle,0.0,0.0,40,-0.05,0.187,0.0,0.925,0.85,0.35
+all three,both,working cells,middle,0.5,0.0,40,0.45,0.228,0.55,0.9,0.075,0.375
+all three,both,working cells,middle,1.0,0.0,40,0.9,0.225,1.0,0.875,0.0,0.375
+all three,both,working cells,middle,1.0,1.0,40,0.825,0.258,1.0,0.9,0.0,0.375
+all three,both,working cells,much,0.0,0.0,40,-0.075,0.265,0.025,0.925,0.575,0.488
+all three,both,working cells,much,0.5,0.0,40,0.4,0.233,0.325,0.975,0.025,0.475
+all three,both,working cells,much,1.0,0.0,40,0.95,0.234,0.975,0.925,0.0,0.525
+all three,both,working cells,much,1.0,1.0,40,0.875,0.356,0.95,0.875,0.0,0.5
+all three,both,working minus supporting,little,0.0,0.0,40,-0.05,0.169,0.0,0.95,0.625,0.4
+all three,both,working minus supporting,little,0.5,0.0,40,0.5,0.208,0.675,0.95,0.025,0.375
+all three,both,working minus supporting,little,1.0,0.0,40,1.0,0.218,1.0,0.95,0.0,0.4
+all three,both,working minus supporting,little,1.0,1.0,40,-0.0,0.229,0.05,0.925,0.55,0.4
+all three,both,working minus supporting,middle,0.0,0.0,40,-0.1,0.233,0.0,0.925,0.65,0.525
+all three,both,working minus supporting,middle,0.5,0.0,40,0.45,0.31,0.3,0.925,0.05,0.525
+all three,both,working minus supporting,middle,1.0,0.0,40,0.9,0.236,0.975,0.975,0.0,0.55
+all three,both,working minus supporting,middle,1.0,1.0,40,-0.0,0.298,0.025,0.95,0.35,0.587
+all three,both,working minus supporting,much,0.0,0.0,40,-0.2,0.369,0.0,0.975,0.4,0.712
+all three,both,working minus supporting,much,0.5,0.0,40,0.325,0.353,0.1,0.95,0.05,0.688
+all three,both,working minus supporting,much,1.0,0.0,40,0.95,0.384,0.625,0.95,0.0,0.75
+all three,both,working minus supporting,much,1.0,1.0,40,0.1,0.405,0.025,0.975,0.25,0.75
+animals,both,supporting cells,little,0.0,0.0,40,-0.0,0.16,0.0,0.975,0.75,0.35
+animals,both,supporting cells,little,0.5,0.0,40,0.05,0.148,0.0,1.0,0.75,0.325
+animals,both,supporting cells,little,1.0,0.0,40,0.025,0.164,0.025,0.95,0.775,0.325
+animals,both,supporting cells,little,1.0,1.0,40,0.825,0.188,1.0,0.925,0.0,0.375
+animals,both,supporting cells,middle,0.0,0.0,40,0.05,0.222,0.05,0.925,0.525,0.425
+animals,both,supporting cells,middle,0.5,0.0,40,-0.0,0.222,0.025,0.975,0.525,0.45
+animals,both,supporting cells,middle,1.0,0.0,40,-0.05,0.241,0.0,0.95,0.55,0.45
+animals,both,supporting cells,middle,1.0,1.0,40,0.875,0.276,0.9,0.85,0.0,0.5
+animals,both,supporting cells,much,0.0,0.0,40,0.05,0.26,0.05,0.95,0.35,0.575
+animals,both,supporting cells,much,0.5,0.0,40,0.075,0.274,0.0,0.975,0.25,0.575
+animals,both,supporting cells,much,1.0,0.0,40,0.05,0.29,0.025,0.95,0.25,0.575
+animals,both,supporting cells,much,1.0,1.0,40,0.875,0.291,0.8,0.9,0.0,0.587
+animals,both,working cells,little,0.0,0.0,40,-0.05,0.16,0.0,0.975,0.875,0.325
+animals,both,working cells,little,0.5,0.0,40,0.5,0.168,0.775,0.925,0.05,0.312
+animals,both,working cells,little,1.0,0.0,40,1.0,0.229,1.0,0.9,0.0,0.338
+animals,both,working cells,little,1.0,1.0,40,0.9,0.179,1.0,0.95,0.0,0.35
+animals,both,working cells,middle,0.0,0.0,40,-0.1,0.237,0.0,0.975,0.625,0.475
+animals,both,working cells,middle,0.5,0.0,40,0.4,0.316,0.45,0.875,0.1,0.475
+animals,both,working cells,middle,1.0,0.0,40,0.9,0.242,0.95,0.925,0.0,0.5
+animals,both,working cells,middle,1.0,1.0,40,0.85,0.314,0.95,0.95,0.0,0.5
+animals,both,working cells,much,0.0,0.0,40,-0.0,0.301,0.025,0.95,0.35,0.638
+animals,both,working cells,much,0.5,0.0,40,0.45,0.3,0.225,1.0,0.0,0.625
+animals,both,working cells,much,1.0,0.0,40,0.95,0.368,0.75,0.975,0.0,0.675
+animals,both,working cells,much,1.0,1.0,40,0.875,0.425,0.775,0.9,0.0,0.638
+animals,both,working minus supporting,little,0.0,0.0,40,-0.05,0.206,0.0,0.975,0.475,0.525
+animals,both,working minus supporting,little,0.5,0.0,40,0.425,0.224,0.4,0.975,0.025,0.462
+animals,both,working minus supporting,little,1.0,0.0,40,1.0,0.282,0.9,0.9,0.0,0.512
+animals,both,working minus supporting,little,1.0,1.0,40,0.05,0.22,0.025,0.975,0.325,0.5
+animals,both,working minus supporting,middle,0.0,0.0,40,-0.075,0.285,0.0,0.975,0.425,0.662
+animals,both,working minus supporting,middle,0.5,0.0,40,0.4,0.392,0.2,0.875,0.05,0.7
+animals,both,working minus supporting,middle,1.0,0.0,40,0.925,0.271,0.725,1.0,0.0,0.725
+animals,both,working minus supporting,middle,1.0,1.0,40,-0.0,0.34,0.05,0.95,0.275,0.725
+animals,both,working minus supporting,much,0.0,0.0,40,-0.025,0.431,0.05,0.925,0.2,0.888
+animals,both,working minus supporting,much,0.5,0.0,40,0.325,0.418,0.05,0.925,0.075,0.913
+animals,both,working minus supporting,much,1.0,0.0,40,1.05,0.492,0.475,0.95,0.0,0.975
+animals,both,working minus supporting,much,1.0,1.0,40,-0.0,0.502,0.025,0.95,0.25,0.938
+baboon,between,supporting cells,little,0.0,0.0,40,0.05,0.223,0.025,0.95,0.45,0.475
+baboon,between,supporting cells,little,0.5,0.0,40,0.05,0.182,0.0,1.0,0.4,0.45
+baboon,between,supporting cells,little,1.0,0.0,40,-0.0,0.186,0.05,0.95,0.525,0.413
+baboon,between,supporting cells,little,1.0,1.0,40,0.775,0.24,0.825,0.875,0.0,0.475
+baboon,between,supporting cells,middle,0.0,0.0,40,-0.025,0.279,0.05,0.925,0.425,0.525
+baboon,between,supporting cells,middle,0.5,0.0,40,-0.0,0.263,0.0,1.0,0.425,0.588
+baboon,between,supporting cells,middle,1.0,0.0,40,-0.0,0.28,0.0,0.975,0.375,0.55
+baboon,between,supporting cells,middle,1.0,1.0,40,0.75,0.321,0.6,0.825,0.0,0.638
+baboon,between,supporting cells,much,0.0,0.0,40,-0.0,0.323,0.025,0.975,0.25,0.712
+baboon,between,supporting cells,much,0.5,0.0,40,0.025,0.311,0.025,0.95,0.25,0.675
+baboon,between,supporting cells,much,1.0,0.0,40,0.15,0.345,0.0,0.975,0.225,0.675
+baboon,between,supporting cells,much,1.0,1.0,40,0.875,0.329,0.575,0.925,0.0,0.712
+baboon,between,working cells,little,0.0,0.0,40,-0.05,0.214,0.0,1.0,0.7,0.45
+baboon,between,working cells,little,0.5,0.0,40,0.45,0.191,0.575,0.925,0.075,0.412
+baboon,between,working cells,little,1.0,0.0,40,1.0,0.286,0.975,0.9,0.0,0.462
+baboon,between,working cells,little,1.0,1.0,40,0.875,0.289,0.875,0.85,0.0,0.475
+baboon,between,working cells,middle,0.0,0.0,40,-0.1,0.25,0.0,0.95,0.6,0.575
+baboon,between,working cells,middle,0.5,0.0,40,0.4,0.347,0.275,0.925,0.05,0.625
+baboon,between,working cells,middle,1.0,0.0,40,0.85,0.292,0.825,0.9,0.0,0.65
+baboon,between,working cells,middle,1.0,1.0,40,0.825,0.391,0.625,0.775,0.0,0.662
+baboon,between,working cells,much,0.0,0.0,40,-0.175,0.431,0.025,0.95,0.3,0.775
+baboon,between,working cells,much,0.5,0.0,40,0.325,0.345,0.1,0.975,0.025,0.762
+baboon,between,working cells,much,1.0,0.0,40,0.775,0.553,0.55,0.9,0.0,0.888
+baboon,between,working cells,much,1.0,1.0,40,0.9,0.551,0.55,0.875,0.0,0.788
+baboon,between,working minus supporting,little,0.0,0.0,40,-0.05,0.288,0.0,1.0,0.425,0.65
+baboon,between,working minus supporting,little,0.5,0.0,40,0.45,0.229,0.175,0.95,0.025,0.562
+baboon,between,working minus supporting,little,1.0,0.0,40,0.95,0.325,0.75,0.975,0.0,0.675
+baboon,between,working minus supporting,little,1.0,1.0,40,0.175,0.305,0.075,0.925,0.225,0.638
+baboon,between,working minus supporting,middle,0.0,0.0,40,-0.15,0.316,0.0,1.0,0.275,0.812
+baboon,between,working minus supporting,middle,0.5,0.0,40,0.325,0.449,0.15,0.95,0.025,0.825
+baboon,between,working minus supporting,middle,1.0,0.0,40,0.9,0.334,0.475,1.0,0.0,0.838
+baboon,between,working minus supporting,middle,1.0,1.0,40,-0.0,0.378,0.025,0.975,0.15,0.875
+baboon,between,working minus supporting,much,0.0,0.0,40,0.025,0.559,0.075,0.925,0.15,1.138
+baboon,between,working minus supporting,much,0.5,0.0,40,0.3,0.44,0.0,1.0,0.0,1.088
+baboon,between,working minus supporting,much,1.0,0.0,40,0.85,0.646,0.25,0.975,0.0,1.2
+baboon,between,working minus supporting,much,1.0,1.0,40,0.05,0.536,0.025,0.975,0.1,1.112
+gtex,between,supporting cells,little,0.0,0.0,40,-0.0,0.293,0.025,0.975,0.425,0.538
+gtex,between,supporting cells,little,0.5,0.0,40,-0.05,0.315,0.025,0.9,0.425,0.55
+gtex,between,supporting cells,little,1.0,0.0,40,0.075,0.313,0.075,0.9,0.325,0.488
+gtex,between,supporting cells,little,1.0,1.0,40,1.075,0.328,0.875,0.975,0.0,0.575
+gtex,between,supporting cells,middle,0.0,0.0,40,0.15,0.335,0.025,0.975,0.175,0.75
+gtex,between,supporting cells,middle,0.5,0.0,40,0.075,0.345,0.025,0.975,0.275,0.7
+gtex,between,supporting cells,middle,1.0,0.0,40,0.075,0.418,0.075,0.9,0.175,0.638
+gtex,between,supporting cells,middle,1.0,1.0,40,0.825,0.408,0.575,0.975,0.0,0.85
+gtex,between,supporting cells,much,0.0,0.0,40,0.1,0.413,0.05,0.925,0.2,0.9
+gtex,between,supporting cells,much,0.5,0.0,40,0.075,0.396,0.025,0.95,0.125,0.775
+gtex,between,supporting cells,much,1.0,0.0,40,0.2,0.432,0.075,0.925,0.05,0.888
+gtex,between,supporting cells,much,1.0,1.0,40,0.95,0.522,0.425,0.875,0.0,1.088
+gtex,between,working cells,little,0.0,0.0,40,0.05,0.286,0.025,0.975,0.275,0.625
+gtex,between,working cells,little,0.5,0.0,40,0.5,0.286,0.375,1.0,0.0,0.575
+gtex,between,working cells,little,1.0,0.0,40,1.125,0.336,0.875,0.9,0.0,0.575
+gtex,between,working cells,little,1.0,1.0,40,0.975,0.304,0.95,0.975,0.0,0.6
+gtex,between,working cells,middle,0.0,0.0,40,-0.0,0.471,0.05,0.925,0.25,0.825
+gtex,between,working cells,middle,0.5,0.0,40,0.575,0.471,0.3,0.95,0.025,0.825
+gtex,between,working cells,middle,1.0,0.0,40,0.9,0.451,0.6,0.9,0.0,0.812
+gtex,between,working cells,middle,1.0,1.0,40,1.025,0.393,0.6,0.925,0.0,0.875
+gtex,between,working cells,much,0.0,0.0,40,-0.05,0.546,0.05,0.925,0.175,1.075
+gtex,between,working cells,much,0.5,0.0,40,0.525,0.509,0.125,0.975,0.025,1.038
+gtex,between,working cells,much,1.0,0.0,40,0.975,0.527,0.475,0.875,0.0,1.0
+gtex,between,working cells,much,1.0,1.0,40,1.375,0.64,0.6,0.9,0.0,1.125
+gtex,between,working minus supporting,little,0.0,0.0,40,0.025,0.45,0.05,0.925,0.225,0.8
+gtex,between,working minus supporting,little,0.5,0.0,40,0.55,0.522,0.3,0.875,0.05,0.788
+gtex,between,working minus supporting,little,1.0,0.0,40,1.0,0.457,0.575,0.95,0.0,0.8
+gtex,between,working minus supporting,little,1.0,1.0,40,-0.05,0.496,0.05,0.925,0.275,0.888
+gtex,between,working minus supporting,middle,0.0,0.0,40,-0.1,0.572,0.05,0.925,0.2,1.188
+gtex,between,working minus supporting,middle,0.5,0.0,40,0.4,0.668,0.125,0.875,0.1,1.05
+gtex,between,working minus supporting,middle,1.0,0.0,40,0.95,0.604,0.425,0.9,0.0,1.112
+gtex,between,working minus supporting,middle,1.0,1.0,40,0.15,0.587,0.0,0.975,0.125,1.25
+gtex,between,working minus supporting,much,0.0,0.0,40,-0.2,0.754,0.05,0.925,0.175,1.425
+gtex,between,working minus supporting,much,0.5,0.0,40,0.35,0.708,0.05,0.925,0.05,1.438
+gtex,between,working minus supporting,much,1.0,0.0,40,0.7,0.781,0.225,0.925,0.025,1.4
+gtex,between,working minus supporting,much,1.0,1.0,40,0.225,0.72,0.05,0.925,0.05,1.712
+gtex,both,supporting cells,little,0.0,0.0,40,0.025,0.209,0.025,0.95,0.475,0.45
+gtex,both,supporting cells,little,0.5,0.0,40,-0.0,0.208,0.0,0.95,0.525,0.475
+gtex,both,supporting cells,little,1.0,0.0,40,0.05,0.21,0.025,0.975,0.45,0.425
+gtex,both,supporting cells,little,1.0,1.0,40,1.0,0.258,0.975,0.975,0.0,0.55
+gtex,both,supporting cells,middle,0.0,0.0,40,0.125,0.298,0.05,0.95,0.275,0.612
+gtex,both,supporting cells,middle,0.5,0.0,40,0.075,0.292,0.05,0.925,0.225,0.588
+gtex,both,supporting cells,middle,1.0,0.0,40,0.1,0.284,0.025,0.975,0.275,0.55
+gtex,both,supporting cells,middle,1.0,1.0,40,0.875,0.332,0.775,0.95,0.0,0.65
+gtex,both,supporting cells,much,0.0,0.0,40,0.1,0.281,0.0,1.0,0.125,0.75
+gtex,both,supporting cells,much,0.5,0.0,40,0.15,0.335,0.05,0.95,0.2,0.712
+gtex,both,supporting cells,much,1.0,0.0,40,0.05,0.385,0.0,0.975,0.175,0.725
+gtex,both,supporting cells,much,1.0,1.0,40,0.95,0.446,0.525,0.95,0.0,0.888
+gtex,both,working cells,little,0.0,0.0,40,-0.05,0.211,0.0,0.975,0.55,0.475
+gtex,both,working cells,little,0.5,0.0,40,0.425,0.286,0.425,0.925,0.075,0.425
+gtex,both,working cells,little,1.0,0.0,40,1.05,0.303,0.95,0.95,0.0,0.45
+gtex,both,working cells,little,1.0,1.0,40,1.0,0.27,0.95,0.9,0.0,0.475
+gtex,both,working cells,middle,0.0,0.0,40,-0.075,0.329,0.025,0.925,0.325,0.625
+gtex,both,working cells,middle,0.5,0.0,40,0.425,0.366,0.275,0.9,0.05,0.6
+gtex,both,working cells,middle,1.0,0.0,40,0.825,0.355,0.675,0.925,0.0,0.625
+gtex,both,working cells,middle,1.0,1.0,40,0.925,0.3,0.875,0.925,0.0,0.638
+gtex,both,working cells,much,0.0,0.0,40,-0.125,0.459,0.0,0.925,0.35,0.812
+gtex,both,working cells,much,0.5,0.0,40,0.425,0.374,0.125,0.925,0.075,0.775
+gtex,both,working cells,much,1.0,0.0,40,1.0,0.416,0.7,0.925,0.0,0.8
+gtex,both,working cells,much,1.0,1.0,40,1.125,0.544,0.65,0.925,0.0,0.9
+gtex,both,working minus supporting,little,0.0,0.0,40,-0.075,0.314,0.0,1.0,0.3,0.725
+gtex,both,working minus supporting,little,0.5,0.0,40,0.425,0.334,0.225,1.0,0.0,0.7
+gtex,both,working minus supporting,little,1.0,0.0,40,0.975,0.296,0.75,1.0,0.0,0.712
+gtex,both,working minus supporting,little,1.0,1.0,40,-0.05,0.406,0.025,0.95,0.25,0.775
+gtex,both,working minus supporting,middle,0.0,0.0,40,-0.075,0.453,0.0,0.95,0.25,0.975
+gtex,both,working minus supporting,middle,0.5,0.0,40,0.425,0.474,0.15,0.95,0.025,0.925
+gtex,both,working minus supporting,middle,1.0,0.0,40,0.95,0.42,0.425,0.95,0.0,0.9
+gtex,both,working minus supporting,middle,1.0,1.0,40,0.175,0.469,0.0,0.975,0.125,1.05
+gtex,both,working minus supporting,much,0.0,0.0,40,-0.225,0.615,0.05,0.925,0.25,1.275
+gtex,both,working minus supporting,much,0.5,0.0,40,0.3,0.637,0.1,0.9,0.075,1.212
+gtex,both,working minus supporting,much,1.0,0.0,40,0.85,0.593,0.325,0.975,0.0,1.212
+gtex,both,working minus supporting,much,1.0,1.0,40,0.1,0.753,0.05,0.9,0.05,1.475
+gtex,change,supporting cells,little,0.0,0.0,40,0.05,0.421,0.05,0.95,0.15,0.975
+gtex,change,supporting cells,little,0.5,0.0,40,0.025,0.453,0.0,0.975,0.125,0.988
+gtex,change,supporting cells,little,1.0,0.0,40,0.05,0.415,0.0,0.925,0.15,0.962
+gtex,change,supporting cells,little,1.0,1.0,40,1.0,0.45,0.4,0.975,0.0,1.1
+gtex,change,supporting cells,middle,0.0,0.0,40,0.1,0.555,0.025,0.975,0.05,1.35
+gtex,change,supporting cells,middle,0.5,0.0,40,0.1,0.466,0.0,1.0,0.1,1.538
+gtex,change,supporting cells,middle,1.0,0.0,40,-0.05,0.442,0.025,0.975,0.025,1.175
+gtex,change,supporting cells,middle,1.0,1.0,40,0.925,0.544,0.225,0.975,0.0,1.375
+gtex,change,supporting cells,much,0.0,0.0,40,0.15,0.621,0.0,1.0,0.025,1.788
+gtex,change,supporting cells,much,0.5,0.0,40,0.225,0.636,0.025,0.975,0.05,1.8
+gtex,change,supporting cells,much,1.0,0.0,40,-0.05,0.629,0.025,0.975,0.025,2.0
+gtex,change,supporting cells,much,1.0,1.0,40,0.95,0.765,0.125,1.0,0.0,2.188
+gtex,change,working cells,little,0.0,0.0,40,-0.075,0.379,0.0,0.875,0.275,0.738
+gtex,change,working cells,little,0.5,0.0,40,0.425,0.454,0.175,0.85,0.15,0.7
+gtex,change,working cells,little,1.0,0.0,40,1.0,0.53,0.725,0.925,0.025,0.688
+gtex,change,working cells,little,1.0,1.0,40,0.95,0.458,0.6,0.925,0.0,0.788
+gtex,change,working cells,middle,0.0,0.0,40,-0.125,0.496,0.025,0.925,0.275,1.025
+gtex,change,working cells,middle,0.5,0.0,40,0.4,0.551,0.125,0.925,0.05,1.012
+gtex,change,working cells,middle,1.0,0.0,40,0.85,0.613,0.4,0.925,0.0,1.2
+gtex,change,working cells,middle,1.0,1.0,40,0.975,0.503,0.45,0.95,0.0,1.075
+gtex,change,working cells,much,0.0,0.0,40,-0.225,0.688,0.0,0.975,0.15,1.5
+gtex,change,working cells,much,0.5,0.0,40,0.45,0.611,0.025,0.95,0.05,1.412
+gtex,change,working cells,much,1.0,0.0,40,0.95,0.837,0.3,0.9,0.0,1.463
+gtex,change,working cells,much,1.0,1.0,40,1.0,0.918,0.275,0.925,0.025,1.675
+gtex,change,working minus supporting,little,0.0,0.0,40,-0.25,0.54,0.0,1.0,0.15,1.825
+gtex,change,working minus supporting,little,0.5,0.0,40,0.375,0.582,0.05,0.95,0.025,1.65
+gtex,change,working minus supporting,little,1.0,0.0,40,0.95,0.49,0.1,1.0,0.0,1.575
+gtex,change,working minus supporting,little,1.0,1.0,40,-0.15,0.654,0.0,1.0,0.025,1.938
+gtex,change,working minus supporting,middle,0.0,0.0,40,-0.175,0.898,0.025,0.95,0.15,2.35
+gtex,change,working minus supporting,middle,0.5,0.0,40,0.35,0.686,0.025,1.0,0.0,2.338
+gtex,change,working minus supporting,middle,1.0,0.0,40,0.8,0.734,0.025,0.95,0.0,2.2
+gtex,change,working minus supporting,middle,1.0,1.0,40,0.1,0.792,0.025,0.975,0.0,2.55
+gtex,change,working minus supporting,much,0.0,0.0,40,-0.425,1.048,0.025,0.95,0.025,2.838
+gtex,change,working minus supporting,much,0.5,0.0,40,0.4,1.067,0.0,0.975,0.025,3.15
+gtex,change,working minus supporting,much,1.0,0.0,40,1.175,1.005,0.05,0.975,0.025,2.975
+gtex,change,working minus supporting,much,1.0,1.0,40,0.275,1.583,0.0,1.0,0.025,3.787
+mouse,between,supporting cells,little,0.0,0.0,40,-0.05,0.224,0.0,0.95,0.35,0.662
+mouse,between,supporting cells,little,0.5,0.0,40,0.05,0.271,0.025,0.975,0.225,0.638
+mouse,between,supporting cells,little,1.0,0.0,40,0.025,0.257,0.025,0.975,0.175,0.663
+mouse,between,supporting cells,little,1.0,1.0,40,1.075,0.235,0.925,1.0,0.0,0.688
+mouse,between,supporting cells,middle,0.0,0.0,40,0.175,0.423,0.075,0.875,0.125,0.962
+mouse,between,supporting cells,middle,0.5,0.0,40,-0.075,0.443,0.025,0.925,0.2,0.9
+mouse,between,supporting cells,middle,1.0,0.0,40,-0.075,0.429,0.0,1.0,0.175,0.9
+mouse,between,supporting cells,middle,1.0,1.0,40,1.125,0.453,0.575,0.975,0.0,1.05
+mouse,between,supporting cells,much,0.0,0.0,40,0.25,0.535,0.0,0.95,0.125,1.2
+mouse,between,supporting cells,much,0.5,0.0,40,0.25,0.542,0.025,0.975,0.1,1.287
+mouse,between,supporting cells,much,1.0,0.0,40,-0.05,0.472,0.0,0.95,0.075,1.25
+mouse,between,supporting cells,much,1.0,1.0,40,0.975,0.502,0.15,0.95,0.0,1.3
+mouse,between,working cells,little,0.0,0.0,40,-0.0,0.209,0.025,0.95,0.3,0.6
+mouse,between,working cells,little,0.5,0.0,40,0.55,0.329,0.425,0.95,0.025,0.562
+mouse,between,working cells,little,1.0,0.0,40,0.975,0.323,0.85,0.9,0.0,0.625
+mouse,between,working cells,little,1.0,1.0,40,0.975,0.312,0.9,0.95,0.0,0.612
+mouse,between,working cells,middle,0.0,0.0,40,-0.1,0.431,0.0,0.975,0.225,0.975
+mouse,between,working cells,middle,0.5,0.0,40,0.5,0.55,0.275,0.925,0.05,0.875
+mouse,between,working cells,middle,1.0,0.0,40,0.95,0.484,0.475,0.875,0.0,0.875
+mouse,between,working cells,middle,1.0,1.0,40,0.95,0.393,0.425,0.975,0.0,0.975
+mouse,between,working cells,much,0.0,0.0,40,0.1,0.642,0.0,0.95,0.25,1.212
+mouse,between,working cells,much,0.5,0.0,40,0.5,0.579,0.175,0.975,0.0,1.2
+mouse,between,working cells,much,1.0,0.0,40,1.05,0.494,0.4,1.0,0.0,1.2
+mouse,between,working cells,much,1.0,1.0,40,0.975,0.777,0.325,0.875,0.0,1.238
+mouse,between,working minus supporting,little,0.0,0.0,40,0.025,0.317,0.0,0.95,0.05,1.012
+mouse,between,working minus supporting,little,0.5,0.0,40,0.4,0.44,0.15,0.925,0.025,0.975
+mouse,between,working minus supporting,little,1.0,0.0,40,0.975,0.429,0.325,0.9,0.0,1.012
+mouse,between,working minus supporting,little,1.0,1.0,40,-0.1,0.317,0.0,1.0,0.175,0.988
+mouse,between,working minus supporting,middle,0.0,0.0,40,-0.2,0.584,0.0,1.0,0.15,1.463
+mouse,between,working minus supporting,middle,0.5,0.0,40,0.5,0.751,0.125,0.95,0.025,1.438
+mouse,between,working minus supporting,middle,1.0,0.0,40,1.0,0.623,0.275,0.975,0.0,1.475
+mouse,between,working minus supporting,middle,1.0,1.0,40,-0.275,0.587,0.0,1.0,0.1,1.612
+mouse,between,working minus supporting,much,0.0,0.0,40,0.05,0.911,0.05,0.95,0.075,1.95
+mouse,between,working minus supporting,much,0.5,0.0,40,0.525,0.844,0.075,0.95,0.025,1.85
+mouse,between,working minus supporting,much,1.0,0.0,40,1.125,0.61,0.1,1.0,0.0,1.925
+mouse,between,working minus supporting,much,1.0,1.0,40,-0.05,1.039,0.05,0.925,0.1,1.925
