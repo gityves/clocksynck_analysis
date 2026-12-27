@@ -20094,3 +20094,4 @@ Existing columns keep their meaning and their values.
 **Readings, fixed now.** *Passes:* the daily programme of this cell type is not an effect of death and is shared between organs of the living and of the dead. *Fails with power:* the statement on this cell type is limited to sudden deaths. *No power:* not decided, and said so.
 **Estimates.** Share kept, hours apart (volunteers left out one by one), per set.
 **Code.** `paper/exploratory/A625_living_supporting/scripts/living.py`.
+**Power note (2026-12-27, before scoring; 200 runs per case).** Found when 0.3 / 0.5 / 0.75 of the reference is planted: fibroblasts 0.89 / 1.00 / 1.00, endothelium 0.34 / 0.80 / 0.99, smooth muscle 0.19 / 0.48 / 0.83; without a link 0.015, 0.005, 0.005. **Fibroblasts and endothelium are read (endothelium at the limit of its gate); smooth muscle is not** (not decided, whatever its value). Holm stays over the three.
