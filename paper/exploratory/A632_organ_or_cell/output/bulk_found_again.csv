@@ -1,0 +1,22 @@
+tissue,keep
+Adipose - Subcutaneous,0.25964281694854613
+Adipose - Visceral (Omentum),0.5554543440820049
+Artery - Aorta,0.6763055983754818
+Artery - Coronary,0.7398791648610255
+Artery - Tibial,0.47394522320494076
+Breast - Mammary Tissue,0.6822461814262922
+Colon - Sigmoid,0.4472013380959026
+Colon - Transverse,0.5513455520285037
+Esophagus - Gastroesophageal Junction,0.5893077971892274
+Esophagus - Mucosa,0.47187236866685256
+Esophagus - Muscularis,0.519514772019665
+Heart - Atrial Appendage,0.443619660177772
+Heart - Left Ventricle,0.5344032870588328
+Liver,1.0536388620885082
+Lung,0.38492646311401646
+Muscle - Skeletal,0.30214153960606804
+Nerve - Tibial,0.5752906257918478
+Prostate,0.6981117823518581
+Skin - Not Sun Exposed (Suprapubic),0.36163028188745866
+Skin - Sun Exposed (Lower leg),0.19342223074736675
+Thyroid,0.5546182850080648

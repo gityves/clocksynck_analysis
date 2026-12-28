@@ -16777,3 +16777,34 @@ s as in A628 (0: the same swing in every organ; 1: in proportion to the organ's 
 - **It leans on the optic nerve:** without it 0.30 [-0.05, 0.65]; without the eye 0.75 [0.35, 1.35]; without any other atlas 0.55. Alone: cortex 0.55 and 0.40, breast 0.45, heart 0.40, eye -0.25, optic nerve 2.50; only the optic nerve excludes 0. Without fibroblasts 0.55 [-0.05, 1.20], without endothelium 0.50 [-0.05, 1.10].
 - **What can be said.** Cell types with a stronger clock are cells in which more moves together with the person's state, daily genes or not. That a stronger clock brings stronger daily genes is not shown inside an organ either. It is not excluded either. Not a finding for the paper.
 <!-- src: paper/exploratory/A631_cells_inside_organs/output/{score,sizes,sets,power,readable}.csv -->
+
+## A632 (scored 2026-12-28; registered as f5e135a0): the cell type's part of a gene's day is confirmed in other people, and it is inside the cells; whether the organ's own part is inside them too is not decided
+
+**Test 1: learned in sudden deaths, read in donors who died on a ventilator (GTEx).** The gate passes: all 21 tissues show their programme again in the same organ (median 0.53 of its size).
+
+| learned in, read in | gene | cell type | organ |
+|---|---|---|---|
+| **sudden deaths, ventilated donors (registered)** | 0.24 [0.04, 0.44] | **0.23 [0.07, 0.39]** | 0.53 [0.22, 0.83] |
+| the same, amounts of the cell types out | 0.21 [0.15, 0.27] | 0.24 [0.13, 0.34] | 0.55 [0.44, 0.67] |
+| ventilated donors, sudden deaths | 0.20 [0.13, 0.28] | 0.42 [0.24, 0.61] | 0.37 [0.16, 0.59] |
+| sudden deaths alone, same tissues | 0.13 [0.12, 0.15] | 0.22 [0.16, 0.28] | 0.65 [0.58, 0.71] |
+
+- **H632.1b passes: the cell type counts in other people, as much as in sudden deaths.** Lower limit 0.10; makers exchanged between similar genes give 0.04 (p 0.005); 0.20 to 0.28 without any one organ.
+- **H632.1a is not called: that the organ counts more than the cell type is likely there, not shown.** Difference 0.29, lower limit -0.10. With the amounts of the cell types out it is 0.32, lower limit 0.13; read the other way round -0.05. The case "only 1b" was not foreseen in the readings.
+- **Limit.** Both groups are GTEx donors: one tissue bank, one laboratory. What GTEx does to an organ's samples would count as the organ's part.
+
+**Test 2: supporting cells of 16 untimed atlases, day learned in GTEx.** 1 = as large as in whole tissue; "all errors" = atlases left out and GTEx donors left out, added.
+
+| part | kept in the cells | [as registered] | [all errors] | donors exchanged, p | sets of genes in place of the clock, p | wrong organ, p |
+|---|---|---|---|---|---|---|
+| shared: what the cell type does in other organs | **1.37** | [1.24, 1.51] | [0.75, 2.00] | 0.001 | 0.02 | |
+| organ: what it does in this organ only | **-0.56** | [-0.86, -0.26] | [-1.72, 0.60] | 1.0 | 0.87 | 0.75 |
+
+- **H632.2 is not called.** By the readings fixed before, an upper limit below 0.3 would mean "the organ's part is not in these cells". **This reading is withdrawn:** cells cannot keep less than nothing of a part, so the value shows a misfit, and the registered interval is far too narrow (next point).
+- **What was wrong (post hoc, `post632.py`, `fit632.py`).** The fit used one rule for all organs on how much of an organ's day is shared, and one size of rhythm for all atlases; the planted runs had both built in. In new planted runs where organs share 0.1 to 0.7 of their day and atlases differ in size, the estimate is right on average, but scatters by 0.4 to 0.7 where the exchanges state 0.10. Exchanging donors tests "no link at all", not "no organ's part beside a shared one".
+- **Fit without these assumptions (post hoc; chosen on planted runs before the real values were read):** one pair of values per organ, then their mean. Planted 1.13, 0.57 and 0 come back as 1.18, 0.57 and 0.02; the organ's part is called in 0.73, 0.57 and 0.03 of the runs. **Real data: 0.42 +- 0.28 (all errors), not decided.** Subcutaneous fat 0.72 +- 0.40 and heart 0.17 +- 0.45 carry it; the other organs have errors above 1.
+- **The breast is no fair test here:** 96 of the 128 GTEx donors of that tissue are men, both breast atlases are of women. Without it the registered fit gives 0.92 +- 0.22 (shared) and 0.22 +- 0.30 (organ).
+- **The shared part is firm.** 0.92 to 1.49 when any organ or any kind of cell is left out; 1.19 with GTEx read by the recorded hour of death, without a clock gene on that side; only 1 of 99 sets of genes in place of the clock reaches its evidence. **It is there in organs that GTEx lacks (post hoc):** 1.21 +- 0.27 over six atlases, eye 1.40 +- 0.27, optic nerve 1.56 +- 0.35. How much of it belongs to the cell type and how much to the gene whoever makes it cannot be told apart in the atlases (1.2 +- 1.0 and 1.7 +- 1.3).
+- **What can be said.** Fibroblasts, endothelium, smooth muscle and macrophages carry a day that they share between organs, in single cells of other people and other laboratories, about as large as in whole tissue. The organ's large part (0.65 to 0.70 in GTEx) stands in two groups of GTEx donors and still waits for a confirmation outside GTEx.
+- **What would decide it.** More organs with an atlas and GTEx tissue, not more people per atlas: eight organs are read, six of them with errors above 1.
+<!-- src: paper/exploratory/A632_organ_or_cell/output/{bulk_score,bulk_without_organ,bulk_labels,bulk_found_again,cell_score,cell_companions,cell_without,cell_units,bulk_power,cell_power}.csv, output/post/{summary,organs_organ,planted_fit,planted_summary}.csv -->
