@@ -20256,3 +20256,58 @@ The estimate is right (median 0.10, 0.50, 0.95 at 0, 0.5, 1); without a link the
 **Limits.** Strength and size are read in the same libraries. Six atlases, two of them cortex, two eye. An association between cell types does not say that the clock sets the size.
 **Use.** To the user; then the table of what was expected and what was found. Draft and storyline are not touched.
 **Code.** `paper/exploratory/A631_cells_inside_organs/scripts/score631.py` (ran through with `--blind`).
+
+## A632 (2026-12-28, user: "Okay let's try this", to the question "Do you want me to run those simulations, then register and run the tests that have enough power?"; registered, with its power, before the split is read in any ventilated donor or in any single cell): does the split "organ 70, cell type 20, gene 10" hold in other people, and inside the cells?
+**Why.** A624 (H624.3) split the day of a gene that one kind of cell makes: 0.10 belongs to the gene, 0.20 to the cell type wherever it sits, 0.70 to this cell type in this organ. It was read in whole tissue of one group of people, sudden deaths of GTEx. Two things are open: whether other people show it, and whether the organ's large part is in the cells themselves or comes from what else differs between whole tissues.
+**Seen.** A624 to A631. Of ventilated donors: they keep 0.78 of the common and 0.54 of the organs' own part of the daily programme (A612), the same share for every maker (A627). Of the atlases: single cell types keep 0.63 of the common and 0.29 of the organ's own part, whoever makes the gene (A612); how well every cell type goes with the day of its own organ's bulk (A626, `units.csv`); the same cell type agrees no better across organs than different ones when both sides are atlases (A610: 0.02 [-0.02, 0.06]). **BLIND:** any agreement between organs by maker in ventilated donors; any split of what a cell of an atlas shares with the bulk into the part of its organ and the part of its kind.
+
+### Test 1: other people (`bulk632.py`, `score_bulk632.py`)
+Genes daily in sudden deaths (21 GTEx tissues of 14 organs that both groups have) are read in donors who died on a ventilator (26 tissues, 19 organs, 74 to 319 donors each): once in the same organ, which says how much of the day is left there, once in every other organ. Of the day that an organ keeps from one group of people to the other, how much is found in the other organs, and is it more where the same cells make the gene? Estimator of A624 (`daily.components`); errors from donors left out in 20 groups on both sides and from genes. 
+- *Gate.* The organ's part is what is not found elsewhere, so it would read 1 if there were no day at all. A tissue is read only if it shows at least 0.15 of its programme again in the same organ of the other people, and the test only if at least 17 of the 21 do (5 to 12 do with donors exchanged, 20 or 21 in planted runs).
+- **H632.1a: the organ counts more than the cell type**, R - C > 0 (one-sided 95 %).
+- **H632.1b: the cell type counts**, C > 0 (one-sided 95 %), and C stands above 95 % of 199 draws with the makers exchanged between genes of one level and one top share (companion of A624).
+- Errors count at 0.8 of their stated size: in planted runs the stated ones are 1.5 times the scatter; at 0.8 of them 0.97 or more of the 95 % intervals hold the truth.
+- Estimates: the split in sudden deaths on the same tissues; learned in ventilated donors and read in sudden deaths; amounts of the cell types out; every organ left out.
+
+### Test 2: inside the cells (`cells632.py`, `score_cells632.py`)
+Fibroblasts, endothelium, smooth muscle (with pericytes) and macrophages, the cell types that sit in many organs, in the untimed atlases of healthy people. The day comes from GTEx (sudden deaths, amounts of the cell types out), the cells from an atlas: other people, another laboratory. For every gene that the cell type makes (share >= 0.5 in this organ and in two others that are not its neighbours; level at least a quarter of the highest in the atlas) three predictions of its day: from **its own organ**, from **other organs where the same cell type makes it**, from **other organs where other cells make it** (share < 0.1). The atlas' clock state of a person is read in the person's other cell types (A631), in units of the clock genes' rhythm as in GTEx.
+- What a prediction is worth is measured in GTEx alone, in donors and organs that did not make it. The fit then gives how much of each part of the bulk's day is found in the cells (1: as in whole tissue): **shared** (gene and cell type: what the same kind of cell does in other organs) and **organ** (what it does in this organ only).
+- 59 cell types in 16 atlases. 33 of them, in 10 atlases (lung, heart, liver, muscle, breast 2, fat 2, colon 2), sit in an organ that GTEx has; the others (eye, optic nerve, ileum 2, kidney, endometrium) inform the shared part only.
+- **H632.2: the organ's part is inside the cells**, organ > 0. Called if at most 2.5 % of 999 exchanges of donors (one exchange for all cell types of an atlas, within its strata) reach it.
+- *Is it this organ's?* Every atlas read 99 times with the day of a wrong organ in place of its own (the true one and its neighbours left out everywhere; wrong organs are those where at least three of the four cell types make 100 genes or more, 12 organs): at most 5 % reach the evidence of the true one (value over its own scatter with donors exchanged). Without this companion the call reads "the cells hold more than the shared part", not "the organ's".
+- *Is it the clock's?* 99 sets of genes in place of the clock (A631): at most 5 % reach its evidence; otherwise "not credited to the clock".
+- The shared part is reported with the same numbers, as a check: it is expected (A612).
+- Interval of the estimates: 1.5 times the scatter of the exchanges. Beside it: atlases left out in turn, GTEx donors left out in 20 groups.
+- Estimates: the organ's share of the day inside the cells = 0.7 organ / (0.3 shared + 0.7 organ), against 0.70 in whole tissue; gene and cell type apart; every organ and every kind of cell left out; GTEx read by the recorded hour of death in place of the clock genes; every cell type.
+
+### Readings, fixed now
+- *1a and 1b pass:* the split holds in other people. *Only 1a:* the organ counts most there too, the cell type's part is not decided. *R - C below 0 (upper limit):* the split belongs to sudden deaths.
+- *H632.2 passes with the wrong-organ companion:* the same kind of cell has a day of its own in every organ, inside the cells. *Not called and the upper limit below 0.3:* the organ's part of whole tissue is not in these cells. *Anything else:* not decided.
+
+### Power (donors exchanged as wholes, planted days, everything read again)
+Test 1 (30 runs per case; gene part 0.10; ventilated donors' rhythms at 0.6 of the size):
+
+| planted C / R | C read | R read | H632.1b called | H632.1a called |
+|---|---|---|---|---|
+| 0 / 0.90 | 0.00 | 0.89 | 0.00 | 1.00 |
+| 0.20 / 0.70 | 0.21 | 0.68 | 0.93 | 0.83 |
+| 0.60 / 0.30 | 0.59 | 0.30 | 1.00 | 0.00 |
+
+**Dropped, because planted runs show that they cannot answer:** the split read within slow deaths (C 0.13 for 0.60) and within ventilated donors alone (0.44 for 0.60).
+
+Test 2 (40 runs per case; 0.10 / 0.20 / 0.70 planted in whole tissue, each part kept in the cells by the amounts given):
+
+| kept: gene, cell type, organ | organ read (SD) | shared read | H632.2 called | organ's share of the day, median (SD); truth |
+|---|---|---|---|---|
+| 0.6, 0.6, 0.6 | 0.48 (0.14) | 0.49 | 1.00 | 0.70 (0.07); 0.70 |
+| 0.3, 0.3, 0.3 | 0.24 (0.09) | 0.26 | 0.78 | 0.66 (0.15); 0.70 |
+| 0.6, 0, 0.6 | 0.42 (0.14) | 0.28 | 0.95 | 0.77 (0.09); 0.85 |
+| 0.6, 0.6, 0 | 0.03 (0.10) | 0.53 | 0.03 | |
+| 0.6, 0, 0 | -0.02 (0.08) | 0.27 | 0.03 | |
+
+What is kept reads about a fifth too low, in both parts alike, so the organ's share reads right.
+**Chosen on planted runs or exchanged donors only:** the size of the errors in both tests; in test 2 how a prediction's worth is measured (one rule for all cell types; a shrinkage fitted per organ; one organ left out in turn), the units of the atlas' state, and the rule of the call (atlases left out in turn give errors 1.8 times too wide).
+**Changed against the message to the user:** the atlases were to be compared with each other; read against GTEx instead, organ and laboratory are no longer mixed up.
+**Limits.** Ventilated donors are intensive-care patients. Test 2 speaks of four supporting cell types, not of the organs' working cells, which sit in one organ each. The breast atlases carry much of its weight. Shares of 0.5 and more leave part of a gene's mRNA to other cells of the organ.
+**Use.** To the user; then the table of what was expected and what was found. Draft and storyline are not touched.
+**Code.** `paper/exploratory/A632_organ_or_cell/scripts/`; both scoring scripts ran through on exchanged donors (`--dry`), which found two faults in the companions of test 2 and the need of the gate in test 1.
