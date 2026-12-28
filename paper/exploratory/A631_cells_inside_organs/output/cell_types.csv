@@ -1,0 +1,70 @@
+atlas,cell,family,donors,clock
+brain_HBCC,OPC,OPC,141,0.770998125637597
+brain_HBCC,astrocyte,astrocyte,128,0.8976975011076128
+brain_HBCC,excitatory,excitatory,133,1.213380192551122
+brain_HBCC,inhibitory_CGE,inhibitory,132,0.8943552750660752
+brain_HBCC,inhibitory_MGE,inhibitory,134,1.070636248445936
+brain_HBCC,inhibitory_other,inhibitory,99,0.8336875465643486
+brain_HBCC,microglia,macrophage,135,1.0737371321422313
+brain_HBCC,vascular,endothelium,126,2.1453003364940315
+brain_MSSM,OPC,OPC,251,0.577510908869192
+brain_MSSM,astrocyte,astrocyte,254,0.47995885876481026
+brain_MSSM,excitatory,excitatory,244,0.7303163360386967
+brain_MSSM,inhibitory_CGE,inhibitory,237,0.6838104462154417
+brain_MSSM,inhibitory_MGE,inhibitory,223,0.7474855445845293
+brain_MSSM,inhibitory_other,inhibitory,144,0.6023882761973458
+brain_MSSM,microglia,macrophage,224,0.6956065941933725
+brain_MSSM,vascular,endothelium,100,1.2830279612128948
+breast_Kumar,endothelial,endothelium,126,2.1020222220481632
+breast_Kumar,epithelial,breast_Kumar epithelial,120,1.6505580718631934
+breast_Kumar,fibroblast_stromal,fibroblast,126,3.7793179991825765
+breast_Kumar,macrophage_DC,macrophage,116,1.640418830111351
+breast_Kumar,mural_smooth_muscle,mural,114,1.1692066801628997
+eye,ciliary_endothelial,endothelium,54,1.8038497668305897
+eye,ciliary_epithelial,eye ciliary_epithelial,59,2.159938526091026
+eye,ciliary_fibroblast_stromal,fibroblast,59,2.194417969169968
+eye,ciliary_glia_neuron,glia or neuron,58,1.3086835353570319
+eye,ciliary_macrophage_DC,macrophage,59,1.3826957715612436
+eye,ciliary_melanocyte,melanocyte,57,1.2429008380151556
+eye,ciliary_mural_smooth_muscle,mural,51,1.8063445951952453
+eye,ciliary_muscle,eye muscle,59,0.9908846225776949
+eye,trabecular_fibroblast_stromal,fibroblast,25,2.2101874538395614
+eye,trabecular_glia_neuron,glia or neuron,25,0.9265181448551084
+eye,trabecular_macrophage_DC,macrophage,24,1.9793842433301578
+eye,trabecular_melanocyte,melanocyte,24,1.2814934261623052
+eye,trabecular_muscle,eye muscle,25,1.4537014761886808
+heart_global,cardiomyocyte,heart_global cardiomyocyte,45,1.2171613510089128
+heart_global,endothelial,endothelium,44,1.2757084639748584
+heart_global,fibroblast,fibroblast,45,2.5874458615713256
+heart_global,mural,mural,45,1.1764505732330426
+heart_global,myeloid,macrophage,41,1.5150676081960717
+ileum_IBD,enterocyte,ileum_IBD enterocyte,231,1.6646489395552437
+ileum_IBD,myeloid,macrophage,193,1.1499889920485422
+ileum_IBD,secretory,ileum_IBD secretory,226,1.3185050316568674
+ileum_IBD,stem,ileum_IBD stem,219,1.4055725911157448
+liver_MASLD,cholangiocyte,liver_MASLD cholangiocyte,28,1.3861305051943764
+liver_MASLD,endothelial,endothelium,58,1.958378190307978
+liver_MASLD,hepatocyte,liver_MASLD hepatocyte,62,1.8737035544126395
+liver_MASLD,macrophage,macrophage,39,1.147706005038844
+liver_MASLD,stellate,fibroblast,47,1.8749110460876472
+lung_HLCA,AT1,lung_HLCA AT1,57,1.9032506169839856
+lung_HLCA,AT2,lung_HLCA AT2,106,1.830491082215653
+lung_HLCA,EC_arterial,endothelium,33,2.107321749065741
+lung_HLCA,EC_capillary,endothelium,48,1.360699103976594
+lung_HLCA,EC_venous,endothelium,60,1.9912496419729597
+lung_HLCA,T,lymphocyte,93,0.6035920940530584
+lung_HLCA,fibroblast,fibroblast,77,1.85065177134998
+lung_HLCA,macrophage,macrophage,127,1.2856524755820617
+lung_HLCA,multiciliated,lung_HLCA multiciliated,111,0.9443140511249176
+lung_HLCA,secretory,lung_HLCA secretory,97,1.7814203656478949
+optic_nerve,head_endothelial,endothelium,38,1.8330433010078737
+optic_nerve,head_fibroblast_stromal,fibroblast,40,2.2761499453864458
+optic_nerve,head_glia_neuron,glia or neuron,44,1.2302098284707512
+optic_nerve,head_macrophage_DC,macrophage,38,1.4337724499233933
+optic_nerve,head_mural_smooth_muscle,mural,30,2.2127494440060254
+optic_nerve,nerve_endothelial,endothelium,58,1.3764529297335457
+optic_nerve,nerve_fibroblast_stromal,fibroblast,62,2.42216170946804
+optic_nerve,nerve_glia_neuron,glia or neuron,63,1.1966435720545037
+optic_nerve,nerve_macrophage_DC,macrophage,62,1.6063041203921296
+optic_nerve,nerve_mural_smooth_muscle,mural,51,1.2108731436309847
+optic_nerve,nerve_progenitor,optic_nerve nerve_progenitor,45,1.8557617456971667

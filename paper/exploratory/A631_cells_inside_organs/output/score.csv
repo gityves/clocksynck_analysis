@@ -1,0 +1,23 @@
+reading,atlases,cells,s,low,high,p
+main,6,50,0.55,0.15,1.0,0.0088
+"main, cell types exchanged in each atlas on its own",6,50,0.55,0.15,0.95,0.0147
+genes that are not daily,6,50,0.4,-0.0,0.8,0.0515
+daily genes above their own error only,6,50,0.55,0.2,0.95,0.0076
+strength at equal depth and number of cells,6,50,0.5,0.15,0.95,0.0125
+depth in place of the strength,6,50,-0.15,-0.25,-0.05,0.0328
+genes at half of the highest level or more,6,50,0.5,0.15,0.95,0.0115
+without brain_HBCC,5,42,0.55,0.1,1.1,0.0198
+without brain_MSSM,5,42,0.55,0.15,1.1,0.0151
+without breast_Kumar,5,45,0.55,0.05,1.15,0.033
+without eye,5,37,0.75,0.35,1.35,0.0004
+without heart_global,5,45,0.55,0.15,1.05,0.0172
+without optic_nerve,5,39,0.3,-0.05,0.65,0.1147
+brain_HBCC alone,1,8,0.55,-0.4,1.4,0.2032
+brain_MSSM alone,1,8,0.4,-0.45,1.25,0.2657
+breast_Kumar alone,1,5,0.45,-4.0,6.0,0.118
+eye alone,1,13,-0.25,-1.8,1.25,0.7324
+heart_global alone,1,5,0.4,-1.0,2.7,0.3711
+optic_nerve alone,1,11,2.5,0.4,5.15,0.0242
+without fibroblast,6,44,0.55,-0.05,1.2,0.0742
+without endothelium,6,43,0.5,-0.05,1.1,0.0941
+without macrophage,6,42,0.5,0.1,1.0,0.0309
