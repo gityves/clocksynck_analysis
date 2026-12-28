@@ -20218,3 +20218,41 @@ Share of 40 runs that found it (one-sided 5 %, before Holm); scatter of the size
 The mouse can only show a part near all: a miss there says nothing.
 **Limits.** Maps are human. Agreement says that the organ matters, not what in it.
 **Use.** As A628. **Code.** `paper/exploratory/A630_cells_agree/scripts/agree.py`.
+
+## A631 (2026-12-28, user: "Yes go ahead", to the question "Do you want me to register the comparison of cell types inside one organ, then run it on the nine single-cell atlases?"; registered, with its power, before the clock of any cell type is set against the size of its daily genes): inside one organ, do the cell types with the stronger clock have the stronger daily genes?
+**Why.** Between organs the strength of the clock says little about how strongly the daily genes of the same kind of cell swing (A628: s 0.10 [-0.25, 0.45]; A629: working cells 0.10 [-0.25, 0.50]). Organs differ in much else. The cell types of one organ, read in the same people, share hour, laboratory and body, and untimed atlases can be used.
+**Seen.** A628 to A630; the strength of every cell type's clock (`cell_types.csv`); the mean rhythm of the daily genes per atlas, no cell type told apart; for supporting cells, sizes of the rhythm of clock genes and of the bulk's daily genes per atlas, side by side in a table (A626, `posthoc_units.csv`; no relation computed, another reading). **BLIND:** every relation between a cell type's clock and the size of its daily genes.
+**Data.** Healthy donors, donor x cell type sums (>= 30 cells, >= 1e5 molecules, >= 15 donors), cell types with a clear clock (at least 3 errors and a quarter of the strongest of the atlas; list fixed on 2026-12-28) and >= 10 clock genes. Nine atlases were foreseen, **six are scored: cortex (2), breast (Kumar), eye, heart, optic nerve; 50 cell types.** Lung, ileum and liver are left out by a rule on planted runs (`readable.csv`): there the daily genes swing too little for the number of donors, and sizes read share 0.02, 0.14 and 0.35 of their variance with the sizes planted (bar 0.5; the others 0.81 to 0.98).
+**Reading** (`inside.py`).
+- *Clock state of a person:* factor score of the person's OTHER cell types, all in one unit. (A plain mean of the others changes its unit with the cell type left out, which moves clock and genes of that cell type together and fakes a link; this spread the strengths too widely in the design note.)
+- *Strength:* slope of a cell type's clock genes on this state. *Size:* one factor that stretches the rhythms of all its daily genes, every gene compared between the cell types that express it (`loud.curves`).
+- *Daily genes:* daily in the bulk of the same organ or in >= 3 GTEx tissues (A624), without clock and responsive genes. *Floor:* as many genes of the same level that are daily in no tissue; daily genes are read as what they show above them in the same cell type.
+- *Leaking RNA:* a gene counts in a cell type only at a quarter or more of its highest level in the atlas.
+- Slope s: size ~ strength ** s, cell types of an atlas against each other, one s for all atlases (s = 1: twice the clock, twice the daily genes; 0: no link). Strengths exchanged between cell types 9,999 times, families of cell alike in all atlases (fibroblasts, endothelium, ... recur, so six atlases are not six votes). Errors of the strengths from planted runs.
+- **H631 (one test).** s differs from 0. Called at p <= 0.02, because at 0.05 planted runs without a link are called in 11 %, at 0.02 in 7 %.
+**Is it the clock?** "The stronger clock goes with stronger daily genes" needs H631 and all three:
+- *(a)* 99 sets of genes in place of the clock (matched in level, the clock's amplitudes and hours handed to them; states, strengths and sizes all read again): at most 5 % reach the s of the clock.
+- *(b)* at equal sequencing depth and number of cells s stays above 0 (lower limit). With donors exchanged, depth alone goes with the size read (-0.35, p 0.001), so depth can mislead.
+- *(c)* genes at half or more of the highest level (less room for leaked RNA): s stays above 0 (lower limit).
+If one fails: a link is there, "not told apart from" what that companion stands for.
+**Readings, fixed now.**
+- *Called above 0, companions pass:* inside an organ a cell's clock and its daily genes go together; "in full" if the interval holds 1 and not 0.5.
+- *Not called and the upper limit below 0.5:* also between cells of one organ the strength of the clock says little about the size of the daily genes (this happens in 4 % of planted runs with s 0.5 and in none with s 1).
+- *Called below 0:* reported as it is, with the same companions.
+- *Anything else:* not decided, with the power below.
+**Estimates, no test.** Each atlas alone and left out; without fibroblasts, endothelium or macrophages; cell types exchanged in each atlas on its own; daily genes above their own error only; genes that are not daily.
+**Power** (`power631.py`, 40 runs per case; end to end: the rhythm that goes with the real state taken out of every gene, a new state per person and planted strengths and sizes put in, everything read again from the expression). *Scatter:* SD of the log size around the line; *family:* the scatter belongs to the kind of cell in all atlases.
+
+| called at p <= 0.02 | s = 0 | s = 0.5 | s = 1 | half-width |
+|---|---|---|---|---|
+| scatter 0.35 | 0.08 | 0.60 | 1.00 | 0.32 |
+| scatter 0.35, family | 0.12 | 0.72 | 0.95 | 0.35 |
+| scatter 0.60 | 0.00 | 0.40 | 0.90 | 0.51 to 0.55 |
+| scatter 0.60, family | 0.05 | 0.32 | 0.62 | 0.60 to 0.64 |
+| 10 % / 25 % of the RNA leaked, scatter 0.35 | 0.08 / 0.02 | | | 0.36 / 0.43 |
+
+The estimate is right (median 0.10, 0.50, 0.95 at 0, 0.5, 1); without a link the upper limit is below 0.5 in 42 % of the runs. **This is less than the design note and the message to the user promised** (nine atlases, a full link found in over 90 %, half of it in 50 to 90 %): three atlases cannot be read. A full link is found in 62 to 100 %, half of it in 32 to 72 %.
+**Chosen on planted runs or exchanged donors only:** the common unit, the floor, the errors of the strengths, the rule that drops atlases, the bar of 0.02.
+**Limits.** Strength and size are read in the same libraries. Six atlases, two of them cortex, two eye. An association between cell types does not say that the clock sets the size.
+**Use.** To the user; then the table of what was expected and what was found. Draft and storyline are not touched.
+**Code.** `paper/exploratory/A631_cells_inside_organs/scripts/score631.py` (ran through with `--blind`).
