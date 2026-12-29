@@ -20313,10 +20313,35 @@ What is kept reads about a fifth too low, in both parts alike, so the organ's sh
 **Code.** `paper/exploratory/A632_organ_or_cell/scripts/`; both scoring scripts ran through on exchanged donors (`--dry`), which found two faults in the companions of test 2 and the need of the gate in test 1.
 
 ## A633 (2026-12-29, user: which cues drive the shared rhythms, MARA in single cells; then: top hits of the reference table combined with our data): NOT registered as a test, stopped at the power gate; no real link to the clock was read
-- **Design simulated.** 120 cell types of 19 untimed atlases, 14 organs; factor readings on the clock state of the donor's other cell types, donors exchanged as wholes, a cue planted in 300 target genes (size 1: a normal daily rhythm).
+- **Design simulated.** 120 cell types of 19 untimed atlases, 14 organs; factor readings on the clock state of the donor's other cell types, donors exchanged as wholes, a cue planted in 300 target genes (size 1: half the median daily amplitude of the rhythmic genes of A100, as in A624 and A632; size 2: a normal daily rhythm. Corrected 2026-12-29: first written as size 1 = normal).
 - **Averaged ChIP-Atlas binding (156 factors)** is not specific (a factor has a median of 13,228 bound genes, one axis holds 54 % of the variance between factors) and hardly finds a planted cue: at size 2 the best factor (HSF1) ranks first in 23 % of runs.
 - **Top 200 targets among the genes a cell type expresses** are specific (median overlap of two factors 3 %) but lack power. Thresholds taken from runs without a cue, targets concentrated in the top hits, cue in every cell type: a single factor named in advance is found in 15 % of runs at size 1 and 42 % at size 2; after 156 factors 0 % and 9 %.
 - **Organs weighted by precision** (12 runs per factor, threshold from 12 runs without a cue, so rough): at size 2, 60 % for one factor, 48 % among five named in advance, 29 % among 156; not simulated at size 1. The test itself works: cues of size 16 are found in 98 % or more.
 - **Corrections.** In `power633.py` a cell type with fewer than 5 genes of a list emptied the whole pattern, counted as a call (cortisol, activity): its list rows are not valid. The p of `tophits633.py` is too strict (0.4 % of factors below 0.05 without a cue); use `tophits_calibrated.csv`.
 - **Reading.** Uninformative about cues: says nothing about whether cortisol, heat or any other cue acts in these cells.
 <!-- src: paper/exploratory/A633_drivers_in_cells/output/{power,tophits_power,tophits_false,tophits_noise,tophits_calibrated,inventory_factors}.csv -->
+
+## A634 (2026-12-29, user: "Yes go ahead", to the question "Do you want me to simulate the top-hits version in GTEx, then register and run it if it has enough power?"; registered, with its power, before any reading of top targets against the clock): do the best targets of a cue's factor have a day of their own in whole tissue?
+**Why.** The daily programme has parts shared by organs and parts of one organ (A612, A624, A632). Which cues stand behind them is open. A613 read nine cue factors in the same donors with averaged binding of all genes and called none; that table is not specific (A633), and 402 clock-like and cue-responsive genes were left out.
+**NOT BLIND to the data:** A613 (cues p 0.08 to 0.95; clock factors CRY1, ARNTL, HLF, TEF called), A606, A612. **BLIND:** every reading of top targets, every reading with the cue genes in, every reading of a factor in one organ.
+**Data.** GTEx, sudden deaths with a recorded hour, 29 tissues of 15 organs, 54 to 214 donors each. State: clock of the donor's other organs. Cue-responsive genes in; clock and clock-like genes out (FKBP5, PER1 and the like among them where they count as clock-like).
+**Reading.** Mean slope on the clock of a factor's 200 best bound genes (ChIP-Atlas, start site) among the genes the tissue expresses, minus all its other genes. Everywhere: mean over organs weighted by precision (brain 0.27, skin 0.12, nerve 0.10). Organ: one organ minus the others. Noise: donors exchanged as wholes, plus slopes exchanged between genes of like level, breadth and binding in general.
+- **Control:** BMAL1 everywhere, p < 0.05. If it fails, no cue is read.
+- **H634.1:** cortisol (NR3C1), heat (HSF1), low oxygen (HIF1A), cholesterol and feeding (SREBF1), physical activity (SRF) everywhere; Holm over five.
+- **H634.2:** the same five in one organ against the others; Holm over 75.
+- **Is it the clock's?** For every call: other gene sets in the place of the clock (A615: processes, targets of factors; the first 99 that can be read; sets with five or more genes of the cue's targets left out): at most 5 % reach the clock's evidence. Otherwise "not credited to the clock".
+- **Recorded hour of death:** shown for every call. It is the same donors and the same expression, so agreement is expected even without a cue (65 % in planted runs) and is not independent evidence; disagreement would count against a call.
+- Shown, exploratory: all 156 factors (q within a pattern), top 100 and 500, lists of known targets, size over BMAL1's.
+**Readings.** *Called and credited:* the factor's targets have a day in step with the body's clock; a lead to the cue, not proof, since factors share targets and the clock itself can drive a cue's targets. *Not called everywhere:* a cue that gives 20 or more of the 200 targets a normal day at one hour in all organs is unlikely; targets at different hours, or fewer of them, stay open. *Not called in an organ:* uninformative except in heart and muscle for 40 or more targets.
+**Power** (donors exchanged, a third of the background day common to the organs, targets with the median daily amplitude of A100's rhythmic genes at one hour; 30 runs per factor; the limit is 0.05 over the number of tests):
+
+| targets with the cue, of 200 | everywhere | heart only | muscle only | liver only |
+|---|---|---|---|---|
+| 10 | 0.48 | | | |
+| 20 | 0.98 | 0.51 | 0.25 | 0.10 |
+| 40 | 1.00 | 1.00 | 0.93 | 0.67 |
+
+Any of five called without a cue: 0.06 everywhere, 0.03 in organs. The depth of 200 was chosen on planted runs (100 and 500 do worse). Planted targets come from the table that reads them, so real power is lower. A first planting with 300 genes per cue was always found and is not used.
+**Limits.** Binding from cell lines, start sites only. Whole tissue: no statement about the cell type that answers. The ten main axes of expression are taken out; a cue that moves a large part of the genes would go with them.
+**Code.** `paper/exploratory/A634_cues_in_tissues/scripts/{cues634,power634,score634}.py`; the scoring script ran through on exchanged donors.
+<!-- src: paper/exploratory/A634_cues_in_tissues/output/{power,power_false}.csv -->
