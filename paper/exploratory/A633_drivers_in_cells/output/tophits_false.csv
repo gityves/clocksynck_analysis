@@ -1,0 +1,55 @@
+pattern,kind,runs,empty,p < 0.05,p < 0.01,p < 0.001
+cell type: endothelium,list,60,0.0,0.0233,0.005,0.0
+cell type: endothelium,own,60,0.0,0.0076,0.0015,0.0001
+cell type: endothelium,raw,60,0.0,0.004,0.0002,0.0
+cell type: fibroblast,list,60,0.0,0.0283,0.0,0.0
+cell type: fibroblast,own,60,0.0,0.0042,0.0007,0.0
+cell type: fibroblast,raw,60,0.0,0.0032,0.0004,0.0
+cell type: macrophage,list,60,0.0,0.025,0.005,0.0017
+cell type: macrophage,own,60,0.0,0.0057,0.0005,0.0001
+cell type: macrophage,raw,60,0.0,0.0025,0.0003,0.0001
+cell type: smooth muscle,list,60,0.0,0.0233,0.0117,0.0067
+cell type: smooth muscle,own,60,0.0,0.0062,0.0016,0.0003
+cell type: smooth muscle,raw,60,0.0,0.0053,0.0012,0.0003
+everywhere,list,60,0.0,0.0267,0.005,0.0017
+everywhere,own,60,0.0,0.0062,0.0004,0.0001
+everywhere,raw,60,0.0,0.0038,0.0004,0.0001
+organ: breast,list,60,0.0,0.03,0.015,0.0017
+organ: breast,own,60,0.0,0.0082,0.0026,0.0005
+organ: breast,raw,60,0.0,0.0035,0.0007,0.0
+organ: colon,list,60,0.0,0.0383,0.005,0.0017
+organ: colon,own,60,0.0,0.0151,0.0028,0.0
+organ: colon,raw,60,0.0,0.008,0.0016,0.0002
+organ: endometrium,list,60,0.0,0.04,0.005,0.0033
+organ: endometrium,own,60,0.0,0.0218,0.009,0.0018
+organ: endometrium,raw,60,0.0,0.0116,0.0032,0.0005
+organ: eye,list,60,0.0,0.03,0.005,0.0033
+organ: eye,own,60,0.0,0.0106,0.0012,0.0
+organ: eye,raw,60,0.0,0.0072,0.0003,0.0001
+organ: heart,list,60,0.0,0.03,0.0033,0.0
+organ: heart,own,60,0.0,0.0093,0.001,0.0
+organ: heart,raw,60,0.0,0.0068,0.0006,0.0
+organ: ileum,list,60,0.0,0.015,0.0033,0.0
+organ: ileum,own,60,0.0,0.0045,0.0002,0.0
+organ: ileum,raw,60,0.0,0.0029,0.0001,0.0
+organ: kidney,list,60,0.0,0.0267,0.005,0.0017
+organ: kidney,own,60,0.0,0.0047,0.0005,0.0001
+organ: kidney,raw,60,0.0,0.0061,0.0014,0.0004
+organ: liver,list,60,0.0,0.02,0.0033,0.0
+organ: liver,own,60,0.0,0.0038,0.0002,0.0
+organ: liver,raw,60,0.0,0.0027,0.0001,0.0
+organ: lung,list,60,0.0,0.0433,0.0217,0.0033
+organ: lung,own,60,0.0,0.0083,0.0018,0.0002
+organ: lung,raw,60,0.0,0.0051,0.0009,0.0001
+organ: muscle,list,60,0.0,0.0317,0.0067,0.0017
+organ: muscle,own,60,0.0,0.0111,0.0012,0.0
+organ: muscle,raw,60,0.0,0.0056,0.0006,0.0
+organ: optic nerve,list,60,0.0,0.05,0.0117,0.0033
+organ: optic nerve,own,60,0.0,0.0167,0.0045,0.0005
+organ: optic nerve,raw,60,0.0,0.0105,0.002,0.0004
+organ: subcutaneous fat,list,60,0.0,0.0417,0.0133,0.0017
+organ: subcutaneous fat,own,60,0.0,0.0163,0.003,0.0004
+organ: subcutaneous fat,raw,60,0.0,0.0129,0.0025,0.0006
+organ: visceral fat,list,60,0.0,0.04,0.01,0.0033
+organ: visceral fat,own,60,0.0,0.0111,0.0014,0.0001
+organ: visceral fat,raw,60,0.0,0.0082,0.0006,0.0

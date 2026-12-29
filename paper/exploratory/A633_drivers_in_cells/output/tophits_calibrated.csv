@@ -1,0 +1,53 @@
+run,truth,size,factor,runs,single,narrow,family
+plain,broad,1.0,NR3C1,20,0.0,0.0,0.0
+plain,broad,1.0,HSF1,20,0.2,0.0,0.0
+plain,broad,1.0,HIF1A,20,0.05,0.0,0.0
+plain,broad,1.0,SREBF1,20,0.1,0.0,0.0
+plain,broad,1.0,ARNTL,20,0.25,0.0,0.0
+plain,sharp,1.0,NR3C1,20,0.15,0.1,0.0
+plain,sharp,1.0,HSF1,20,0.2,0.0,0.0
+plain,sharp,1.0,HIF1A,20,0.15,0.0,0.0
+plain,sharp,1.0,SREBF1,20,0.2,0.05,0.0
+plain,sharp,1.0,ARNTL,20,0.05,0.0,0.0
+plain,broad,2.0,NR3C1,20,0.2,0.05,0.0
+plain,broad,2.0,HSF1,20,0.05,0.0,0.0
+plain,broad,2.0,HIF1A,20,0.3,0.0,0.0
+plain,broad,2.0,SREBF1,20,0.5,0.05,0.0
+plain,broad,2.0,ARNTL,20,0.2,0.0,0.0
+plain,sharp,2.0,NR3C1,20,0.35,0.1,0.1
+plain,sharp,2.0,HSF1,20,0.35,0.05,0.05
+plain,sharp,2.0,HIF1A,20,0.3,0.1,0.1
+plain,sharp,2.0,SREBF1,20,0.6,0.35,0.15
+plain,sharp,2.0,ARNTL,20,0.5,0.25,0.05
+"noise run, plain",sharp,2.0,NR3C1,12,0.333,0.0,0.0
+"noise run, plain",sharp,2.0,HSF1,12,0.333,0.0,0.0
+"noise run, plain",sharp,2.0,SREBF1,12,0.583,0.083,0.0
+"noise run, plain",sharp,2.0,ARNTL,12,0.333,0.0,0.0
+"noise run, plain",sharp,4.0,NR3C1,12,0.75,0.25,0.25
+"noise run, plain",sharp,4.0,HSF1,12,0.333,0.167,0.167
+"noise run, plain",sharp,4.0,SREBF1,12,0.75,0.417,0.417
+"noise run, plain",sharp,4.0,ARNTL,12,0.583,0.333,0.333
+"noise run, plain",sharp,8.0,NR3C1,12,1.0,0.417,0.417
+"noise run, plain",sharp,8.0,HSF1,12,0.917,0.583,0.583
+"noise run, plain",sharp,8.0,SREBF1,12,0.917,0.583,0.583
+"noise run, plain",sharp,8.0,ARNTL,12,1.0,0.75,0.75
+"noise run, plain",sharp,16.0,NR3C1,12,1.0,1.0,1.0
+"noise run, plain",sharp,16.0,HSF1,12,1.0,0.833,0.833
+"noise run, plain",sharp,16.0,SREBF1,12,0.917,0.917,0.917
+"noise run, plain",sharp,16.0,ARNTL,12,1.0,1.0,1.0
+"noise run, weighted",sharp,2.0,NR3C1,12,0.583,0.583,0.417
+"noise run, weighted",sharp,2.0,HSF1,12,0.417,0.25,0.167
+"noise run, weighted",sharp,2.0,SREBF1,12,0.667,0.417,0.25
+"noise run, weighted",sharp,2.0,ARNTL,12,0.75,0.667,0.333
+"noise run, weighted",sharp,4.0,NR3C1,12,0.583,0.583,0.333
+"noise run, weighted",sharp,4.0,HSF1,12,0.5,0.417,0.333
+"noise run, weighted",sharp,4.0,SREBF1,12,0.667,0.583,0.583
+"noise run, weighted",sharp,4.0,ARNTL,12,0.917,0.917,0.75
+"noise run, weighted",sharp,8.0,NR3C1,12,1.0,1.0,0.75
+"noise run, weighted",sharp,8.0,HSF1,12,0.833,0.833,0.75
+"noise run, weighted",sharp,8.0,SREBF1,12,0.917,0.917,0.75
+"noise run, weighted",sharp,8.0,ARNTL,12,0.917,0.917,0.917
+"noise run, weighted",sharp,16.0,NR3C1,12,1.0,1.0,0.917
+"noise run, weighted",sharp,16.0,HSF1,12,1.0,1.0,1.0
+"noise run, weighted",sharp,16.0,SREBF1,12,1.0,1.0,1.0
+"noise run, weighted",sharp,16.0,ARNTL,12,1.0,1.0,1.0

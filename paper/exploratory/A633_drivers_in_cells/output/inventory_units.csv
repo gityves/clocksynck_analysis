@@ -1,0 +1,137 @@
+atlas,organ,cell,family,donors,free,genes,cue_genes,clock_genes
+lung HLCA,lung,B / plasma cell,B / plasma cell,58,37,5439,96,8
+lung HLCA,lung,T / NK cell,T / NK cell,98,72,7335,152,11
+lung HLCA,lung,airway epithelium,airway epithelium,132,100,8245,153,14
+lung HLCA,lung,alveolar type 1,alveolar type 1,57,38,8364,148,14
+lung HLCA,lung,alveolar type 2,alveolar type 2,106,78,7171,132,14
+lung HLCA,lung,endothelium,endothelium,92,63,8071,177,13
+lung HLCA,lung,fibroblast,fibroblast,77,51,8337,200,14
+lung HLCA,lung,lymphatic endothelium,lymphatic endothelium,23,16,7761,160,12
+lung HLCA,lung,macrophage,macrophage,144,113,7158,178,13
+lung HLCA,lung,mast cell,mast cell,21,13,6588,148,8
+lung HLCA,lung,mural cell,smooth muscle,20,11,7183,177,12
+heart,heart,T / NK cell,T / NK cell,32,19,7709,159,10
+heart,heart,adipocyte,adipocyte,26,15,7694,159,12
+heart,heart,cardiomyocyte,cardiomyocyte,48,33,6936,107,14
+heart,heart,endothelium,endothelium,50,35,8531,192,14
+heart,heart,fibroblast,fibroblast,50,35,8542,188,14
+heart,heart,macrophage,macrophage,50,35,8246,188,14
+heart,heart,mural cell,smooth muscle,50,35,8093,159,14
+heart,heart,neuron,neuron,29,17,8468,179,11
+liver MASLD controls,liver,T / NK cell,T / NK cell,40,30,8595,171,13
+liver MASLD controls,liver,cholangiocyte,cholangiocyte,28,19,9035,173,11
+liver MASLD controls,liver,endothelium,endothelium,58,45,8526,156,13
+liver MASLD controls,liver,fibroblast,fibroblast,47,36,8676,182,11
+liver MASLD controls,liver,hepatocyte,hepatocyte,62,49,8294,145,14
+liver MASLD controls,liver,macrophage,macrophage,39,29,8461,193,11
+liver Xu,liver,B / plasma cell,B / plasma cell,17,11,6443,140,9
+liver Xu,liver,T / NK cell,T / NK cell,20,13,7330,167,12
+liver Xu,liver,endothelium,endothelium,18,11,8456,205,12
+liver Xu,liver,macrophage,macrophage,24,16,7520,206,12
+breast Kumar,breast,B / plasma cell,B / plasma cell,74,62,3890,76,10
+breast Kumar,breast,T / NK cell,T / NK cell,118,104,7232,141,12
+breast Kumar,breast,basal epithelium,basal epithelium,108,94,7760,191,14
+breast Kumar,breast,endothelium,endothelium,126,112,7767,200,14
+breast Kumar,breast,fibroblast,fibroblast,126,112,8036,214,14
+breast Kumar,breast,luminal epithelium,luminal epithelium,116,102,7828,176,14
+breast Kumar,breast,lymphatic endothelium,lymphatic endothelium,71,59,8084,180,11
+breast Kumar,breast,macrophage,macrophage,116,102,6977,213,11
+breast Kumar,breast,mural cell,smooth muscle,114,100,7586,210,13
+breast HBCA,breast,basal epithelium,basal epithelium,53,43,8348,209,13
+breast HBCA,breast,endothelium,endothelium,52,42,8008,234,14
+breast HBCA,breast,fibroblast,fibroblast,54,44,8324,255,14
+breast HBCA,breast,luminal epithelium,luminal epithelium,55,45,7973,209,14
+breast HBCA,breast,lymphatic endothelium,lymphatic endothelium,45,36,7961,218,14
+breast HBCA,breast,mural cell,smooth muscle,53,43,7646,233,14
+cortex HBCC,cortex,astrocyte,astrocyte,128,113,8458,145,14
+cortex HBCC,cortex,excitatory neuron,excitatory neuron,133,118,8296,92,14
+cortex HBCC,cortex,inhibitory neuron,inhibitory neuron,136,121,8734,105,14
+cortex HBCC,cortex,microglia,microglia,135,120,8456,172,13
+cortex HBCC,cortex,oligodendrocyte,oligodendrocyte,126,111,7880,104,14
+cortex HBCC,cortex,oligodendrocyte precursor,oligodendrocyte precursor,141,126,8363,123,14
+cortex HBCC,cortex,vascular cell,vascular cell,126,111,9007,217,13
+cortex MSSM,cortex,astrocyte,astrocyte,254,239,8396,145,14
+cortex MSSM,cortex,excitatory neuron,excitatory neuron,244,229,8441,95,14
+cortex MSSM,cortex,inhibitory neuron,inhibitory neuron,238,223,8684,107,14
+cortex MSSM,cortex,microglia,microglia,224,209,8402,179,13
+cortex MSSM,cortex,oligodendrocyte,oligodendrocyte,253,238,7940,107,14
+cortex MSSM,cortex,oligodendrocyte precursor,oligodendrocyte precursor,251,236,8422,127,14
+cortex MSSM,cortex,vascular cell,vascular cell,100,85,8872,219,12
+muscle,muscle,T / NK cell,T / NK cell,19,12,7130,182,11
+muscle,muscle,endothelium,endothelium,40,26,8418,198,14
+muscle,muscle,fibroblast,fibroblast,42,28,8684,200,14
+muscle,muscle,macrophage,macrophage,39,26,7908,194,13
+muscle,muscle,mural cell,smooth muscle,37,24,8160,177,14
+muscle,muscle,muscle fibre,muscle fibre,33,23,6917,106,14
+muscle,muscle,satellite cell,satellite cell,31,20,8224,181,14
+subcutaneous fat,subcutaneous fat,T / NK cell,T / NK cell,29,18,8792,181,12
+subcutaneous fat,subcutaneous fat,adipocyte,adipocyte,23,18,8221,134,14
+subcutaneous fat,subcutaneous fat,endothelium,endothelium,32,20,9303,204,13
+subcutaneous fat,subcutaneous fat,fibroblast,fibroblast,38,26,9314,213,13
+subcutaneous fat,subcutaneous fat,macrophage,macrophage,36,24,8946,211,13
+subcutaneous fat,subcutaneous fat,mural cell,smooth muscle,20,14,9493,205,12
+visceral fat,visceral fat,T / NK cell,T / NK cell,17,12,9042,188,10
+visceral fat,visceral fat,adipocyte,adipocyte,22,17,8105,141,14
+visceral fat,visceral fat,endothelium,endothelium,20,15,9263,186,13
+visceral fat,visceral fat,fibroblast,fibroblast,21,16,9237,185,13
+visceral fat,visceral fat,lymphatic endothelium,lymphatic endothelium,19,14,8893,181,11
+visceral fat,visceral fat,macrophage,macrophage,21,16,8781,181,12
+visceral fat,visceral fat,mesothelium,mesothelium,17,12,9458,188,14
+visceral fat,visceral fat,mural cell,smooth muscle,19,14,9321,196,12
+colon Kong,colon,B / plasma cell,B / plasma cell,20,15,5306,114,12
+colon Kong,colon,T / NK cell,T / NK cell,20,15,7019,155,11
+colon Kong,colon,epithelium,epithelium,20,15,7838,150,14
+colon Kong,colon,fibroblast,fibroblast,16,11,8724,217,12
+colon Kong,colon,macrophage,macrophage,19,14,7393,209,10
+colon CRC controls,colon,B / plasma cell,B / plasma cell,34,24,3882,69,10
+colon CRC controls,colon,T / NK cell,T / NK cell,34,24,6891,140,10
+colon CRC controls,colon,endothelium,endothelium,17,13,8678,229,10
+colon CRC controls,colon,epithelium,epithelium,35,25,7337,155,14
+colon CRC controls,colon,fibroblast,fibroblast,19,14,8469,222,9
+colon CRC controls,colon,macrophage,macrophage,19,14,7282,195,6
+eye,eye,Schwann cell|ciliary,Schwann cell,58,46,8959,160,13
+eye,eye,Schwann cell|trabecular,Schwann cell,25,17,8876,157,13
+eye,eye,endothelium|ciliary,endothelium,54,43,8204,179,12
+eye,eye,endothelium|trabecular,endothelium,25,17,8339,179,12
+eye,eye,epithelium|ciliary,epithelium,59,47,8990,148,14
+eye,eye,fibroblast|ciliary,fibroblast,59,47,8662,184,14
+eye,eye,fibroblast|trabecular,fibroblast,25,17,8853,188,14
+eye,eye,macrophage|ciliary,macrophage,59,47,8535,204,13
+eye,eye,macrophage|trabecular,macrophage,24,19,8553,208,13
+eye,eye,melanocyte|ciliary,melanocyte,57,45,8392,131,14
+eye,eye,melanocyte|trabecular,melanocyte,24,19,8275,139,13
+eye,eye,smooth muscle|ciliary,smooth muscle,51,40,8230,164,12
+optic nerve,optic,Schwann cell|head,Schwann cell,44,34,9249,175,14
+optic nerve,optic,Schwann cell|nerve,Schwann cell,63,51,8737,131,14
+optic nerve,optic,endothelium|head,endothelium,38,29,8195,201,12
+optic nerve,optic,endothelium|nerve,endothelium,58,46,8013,189,12
+optic nerve,optic,epithelium|head,epithelium,23,19,8048,123,14
+optic nerve,optic,epithelium|nerve,epithelium,45,35,8250,100,13
+optic nerve,optic,fibroblast|head,fibroblast,40,30,8904,202,13
+optic nerve,optic,fibroblast|nerve,fibroblast,62,50,8799,181,14
+optic nerve,optic,macrophage|head,macrophage,38,29,8457,193,13
+optic nerve,optic,macrophage|nerve,macrophage,62,50,8378,182,13
+optic nerve,optic,melanocyte|head,melanocyte,16,12,7959,132,9
+optic nerve,optic,smooth muscle|head,smooth muscle,30,22,8260,181,11
+optic nerve,optic,smooth muscle|nerve,smooth muscle,51,40,7916,182,12
+ileum IBD controls,ileum,B / plasma cell,B / plasma cell,214,200,7241,125,12
+ileum IBD controls,ileum,T / NK cell,T / NK cell,237,223,8439,163,13
+ileum IBD controls,ileum,epithelium,epithelium,232,218,9192,178,14
+ileum IBD controls,ileum,fibroblast,fibroblast,25,18,9795,224,11
+ileum IBD controls,ileum,macrophage,macrophage,193,179,8690,200,11
+ileum Kong,ileum,B / plasma cell,B / plasma cell,26,18,5919,128,12
+ileum Kong,ileum,T / NK cell,T / NK cell,28,20,7144,146,13
+ileum Kong,ileum,endothelium,endothelium,21,17,8906,188,13
+ileum Kong,ileum,epithelium,epithelium,29,21,7572,148,14
+ileum Kong,ileum,fibroblast,fibroblast,25,17,9031,195,13
+ileum Kong,ileum,macrophage,macrophage,26,18,7558,205,13
+ileum Kong,ileum,mast cell,mast cell,19,15,5958,144,4
+kidney,kidney,endothelium,endothelium,25,16,9043,192,13
+kidney,kidney,epithelium,epithelium,23,18,9261,189,14
+kidney,kidney,fibroblast,fibroblast,23,18,8583,196,10
+kidney,kidney,macrophage,macrophage,16,11,7839,218,9
+endometrium,endometrium,T / NK cell,T / NK cell,18,12,9240,200,10
+endometrium,endometrium,endothelium,endothelium,25,17,9721,203,14
+endometrium,endometrium,epithelium,epithelium,25,17,9881,228,14
+endometrium,endometrium,fibroblast,fibroblast,25,17,9644,196,14
+endometrium,endometrium,macrophage,macrophage,23,17,8916,234,10

@@ -1,0 +1,37 @@
+pattern,kind,runs,p_scatter < 0.05,p_scatter < 0.01,p_size < 0.05,p_size < 0.01,p_both < 0.05,p_both < 0.01
+cell type: endothelium,factor,30,0.029,0.0,0.021,0.0,0.008,0.001
+cell type: endothelium,list,30,0.243,0.0,0.247,0.0,0.047,0.013
+cell type: fibroblast,factor,30,0.03,0.0,0.028,0.0,0.007,0.001
+cell type: fibroblast,list,30,0.227,0.0,0.257,0.0,0.04,0.017
+cell type: macrophage,factor,30,0.04,0.0,0.021,0.0,0.004,0.001
+cell type: macrophage,list,30,0.24,0.0,0.257,0.0,0.027,0.007
+cell type: smooth muscle,factor,30,0.031,0.0,0.008,0.0,0.004,0.001
+cell type: smooth muscle,list,30,0.217,0.0,0.213,0.0,0.013,0.0
+everywhere,factor,30,0.037,0.0,0.034,0.0,0.007,0.001
+everywhere,list,30,0.233,0.0,0.243,0.0,0.037,0.007
+organ: breast,factor,30,0.042,0.0,0.01,0.0,0.004,0.0
+organ: breast,list,30,0.223,0.0,0.223,0.0,0.02,0.01
+organ: colon,factor,30,0.034,0.0,0.019,0.0,0.011,0.002
+organ: colon,list,30,0.227,0.0,0.23,0.0,0.033,0.017
+organ: endometrium,factor,30,0.039,0.0,0.027,0.0,0.015,0.005
+organ: endometrium,list,30,0.24,0.0,0.263,0.0,0.053,0.017
+organ: eye,factor,30,0.042,0.0,0.026,0.0,0.004,0.0
+organ: eye,list,30,0.267,0.0,0.217,0.0,0.013,0.0
+organ: heart,factor,30,0.037,0.0,0.03,0.0,0.008,0.001
+organ: heart,list,30,0.26,0.0,0.257,0.0,0.03,0.007
+organ: ileum,factor,30,0.038,0.0,0.031,0.0,0.013,0.003
+organ: ileum,list,30,0.243,0.0,0.27,0.0,0.06,0.027
+organ: kidney,factor,30,0.038,0.0,0.012,0.0,0.006,0.001
+organ: kidney,list,30,0.24,0.0,0.217,0.0,0.013,0.003
+organ: liver,factor,30,0.04,0.0,0.023,0.0,0.004,0.001
+organ: liver,list,30,0.24,0.0,0.243,0.0,0.023,0.003
+organ: lung,factor,30,0.035,0.0,0.019,0.0,0.006,0.001
+organ: lung,list,30,0.23,0.0,0.24,0.0,0.023,0.003
+organ: muscle,factor,30,0.04,0.0,0.034,0.0,0.016,0.004
+organ: muscle,list,30,0.233,0.0,0.233,0.0,0.03,0.02
+organ: optic nerve,factor,30,0.031,0.0,0.025,0.0,0.009,0.001
+organ: optic nerve,list,30,0.223,0.0,0.24,0.0,0.04,0.01
+organ: subcutaneous fat,factor,30,0.05,0.0,0.033,0.0,0.012,0.003
+organ: subcutaneous fat,list,30,0.25,0.0,0.257,0.0,0.06,0.023
+organ: visceral fat,factor,30,0.036,0.0,0.026,0.0,0.012,0.004
+organ: visceral fat,list,30,0.24,0.0,0.24,0.0,0.043,0.01
